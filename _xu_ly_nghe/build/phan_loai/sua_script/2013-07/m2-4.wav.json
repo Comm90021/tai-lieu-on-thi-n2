@@ -1,0 +1,109 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "d:\\N2\\_cong_cu\\whisper_I\\models\\ggml-small.bin",
+		"language": "ja",
+		"translate": false
+	},
+	"result": {
+		"language": "ja"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:09,960"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 9960
+			},
+			"text": "4番 ラジオで女の人が交通情報を伝えています"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,960",
+				"to": "00:00:17,200"
+			},
+			"offsets": {
+				"from": 9960,
+				"to": 17200
+			},
+			"text": "どうして明日の高速道路は混雑すると言っていますか 明日です"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,000",
+				"to": "00:00:50,200"
+			},
+			"offsets": {
+				"from": 30000,
+				"to": 50200
+			},
+			"text": "7月3日連休最終日の日曜日午後7時の高速道路の交通情報をお伝えします"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:50,200",
+				"to": "00:00:58,560"
+			},
+			"offsets": {
+				"from": 50200,
+				"to": 58560
+			},
+			"text": "午後5時に発生した事故の処理は先ほど終了しております 恐怖の影響により一部で重体が発生しておりますが"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:58,560",
+				"to": "00:01:10,920"
+			},
+			"offsets": {
+				"from": 58560,
+				"to": 70920
+			},
+			"text": "今夜中には解消されるでしょう 明日は連休で中断されていました道路工事の再開による混雑が予想されますので運転にはご注意ください"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:14,880",
+				"to": "00:01:20,840"
+			},
+			"offsets": {
+				"from": 74880,
+				"to": 80840
+			},
+			"text": "どうして明日の高速道路は混雑すると言っていますか"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:28,560",
+				"to": "00:01:30,560"
+			},
+			"offsets": {
+				"from": 88560,
+				"to": 90560
+			},
+			"text": "(音楽)"
+		}
+	]
+}

@@ -1,0 +1,140 @@
+﻿=== 2011-07 2026-11-25T00:54:00
+2011-07 {"errors": [], "warnings": ["m4-1: key unread", "m4-2: key unread", "m4-3: key unread", "m4-4: key unread", "m4-5: key unread", "m4-6: key unread", "m4-7: key unread", "m4-8: key unread", "m4-10: key unread", "m1-5.mp3 low confidence", "m2-1.mp3 low confidence"], "answer_differences": [], "correlation": 0.881, "worst10": [{"id": "n2-2011-07-m2-1", "chars": 303, "speech_window": 37.8, "residual_sec": -44.8}, {"id": "n2-2011-07-m1-5", "chars": 317, "speech_window": 22.6, "residual_sec": -44.5}, {"id": "n2-2011-07-m2-2", "chars": 394, "speech_window": 76.0, "residual_sec": -31.5}, {"id": "n2-2011-07-m4-10", "chars": 153, "speech_window": 25.9, "residual_sec": -30.0}, {"id": "n2-2011-07-m4-8", "chars": 146, "speech_window": 24.7, "residual_sec": -28.6}, {"id": "n2-2011-07-m5-3-1", "chars": 520, "speech_window": 170.1, "residual_sec": 28.5}, {"id": "n2-2011-07-m1-3", "chars": 301, "speech_window": 84.7, "residual_sec": 21.0}, {"id": "n2-2011-07-m2-6", "chars": 319, "speech_window": 99.9, "residual_sec": 12.9}, {"id": "n2-2011-07-m1-1", "chars": 236, "speech_window": 61.7, "residual_sec": 11.8}, {"id": "n2-2011-07-m2-4", "chars": 303, "speech_window": 92.4, "residual_sec": 9.7}], "minimum_confidence": 0.43}
+=== 2011-12 2026-11-25T00:54:56
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix2.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 57, in run
+    if result["errors"]:raise ValueError(f'{len(result["errors"])} validation errors')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: 2 validation errors
+2011-12 {"errors": ["n2-2011-12-m3-1 options", "n2-2011-12-m3-2 options"], "warnings": ["m4-1: key unread", "m4-2: key unread", "m4-3: key unread", "m4-4: key unread", "m4-5: key unread", "m4-6: key unread", "m4-8: key unread", "m4-9: key unread", "m4-10: key unread", "m4-11: key unread"], "answer_differences": [], "correlation": 0.907, "worst10": [{"id": "n2-2011-12-m4-1", "chars": 67, "speech_window": 53.8, "residual_sec": 30.5}, {"id": "n2-2011-12-m2-3", "chars": 385, "speech_window": 107.7, "residual_sec": -27.4}, {"id": "n2-2011-12-m1-3", "chars": 422, "speech_window": 68.1, "residual_sec": -25.1}, {"id": "n2-2011-12-m5-3-1", "chars": 567, "speech_window": 160.9, "residual_sec": 20.4}, {"id": "n2-2011-12-m5-2", "chars": 637, "speech_window": 138.8, "residual_sec": -19.1}, {"id": "n2-2011-12-m1-4", "chars": 258, "speech_window": 75.5, "residual_sec": 18.6}, {"id": "n2-2011-12-m1-1", "chars": 372, "speech_window": 100.0, "residual_sec": 17.9}, {"id": "n2-2011-12-m1-5", "chars": 302, "speech_window": 50.2, "residual_sec": -16.5}, {"id": "n2-2011-12-m2-4", "chars": 206, "speech_window": 87.6, "residual_sec": 15.4}, {"id": "n2-2011-12-m2-2", "chars": 326, "speech_window": 102.1, "residual_sec": -12.3}], "minimum_confidence": 0.659}
+=== 2010-12 2026-11-25T00:55:56
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix2.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 57, in run
+    if result["errors"]:raise ValueError(f'{len(result["errors"])} validation errors')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: 1 validation errors
+2010-12 {"errors": ["n2-2010-12-m5-3-2 missing text"], "warnings": ["m4-1: key unread", "m4-2: key unread", "m4-3: key unread", "m4-4: key unread", "m4-5: key unread", "m4-6: key unread", "m4-7: key unread", "m4-8: key unread", "m4-9: key unread", "m4-10: key unread", "m4-12: key unread", "m4-1.mp3 low confidence"], "answer_differences": [[5, "2", 2, 4], [5, "3-1", 3, 2]], "correlation": 0.905, "worst10": [{"id": "n2-2010-12-m4-1", "chars": 86, "speech_window": 77.5, "residual_sec": 43.6}, {"id": "n2-2010-12-m2-1", "chars": 239, "speech_window": 111.7, "residual_sec": 34.1}, {"id": "n2-2010-12-m1-5", "chars": 331, "speech_window": 50.1, "residual_sec": -27.9}, {"id": "n2-2010-12-m5-3-1", "chars": 500, "speech_window": 166.9, "residual_sec": 23.8}, {"id": "n2-2010-12-m1-3", "chars": 261, "speech_window": 84.0, "residual_sec": 22.5}, {"id": "n2-2010-12-m1-4", "chars": 378, "speech_window": 70.9, "residual_sec": -18.1}, {"id": "n2-2010-12-m4-10", "chars": 111, "speech_window": 26.0, "residual_sec": -17.7}, {"id": "n2-2010-12-m2-6", "chars": 359, "speech_window": 101.0, "residual_sec": -15.6}, {"id": "n2-2010-12-m5-2", "chars": 488, "speech_window": 126.1, "residual_sec": -13.6}, {"id": "n2-2010-12-m4-7", "chars": 80, "speech_window": 24.9, "residual_sec": -6.6}], "minimum_confidence": 0.498}
+=== 2012-07 2026-11-25T00:56:24
+2012-07 {"errors": [], "warnings": ["m5-2: key unread", "m5-3-1: key unread", "m5-3-2: key unread", "m2-intro.mp3 low confidence", "m2-6.mp3 low confidence", "m3-1.mp3 low confidence", "m5-intro.mp3 low confidence"], "answer_differences": [], "correlation": 0.905, "worst10": [{"id": "n2-2012-07-m2-6", "chars": 433, "speech_window": 82.3, "residual_sec": -44.8}, {"id": "n2-2012-07-m2-1", "chars": 265, "speech_window": 49.2, "residual_sec": -28.6}, {"id": "n2-2012-07-m2-5", "chars": 318, "speech_window": 117.4, "residual_sec": 24.1}, {"id": "n2-2012-07-m1-4", "chars": 272, "speech_window": 85.8, "residual_sec": 22.1}, {"id": "n2-2012-07-m2-3", "chars": 276, "speech_window": 103.0, "residual_sec": 22.1}, {"id": "n2-2012-07-m1-2", "chars": 369, "speech_window": 69.6, "residual_sec": -16.9}, {"id": "n2-2012-07-m3-4", "chars": 288, "speech_window": 49.4, "residual_sec": -8.8}, {"id": "n2-2012-07-m2-4", "chars": 313, "speech_window": 98.1, "residual_sec": 6.2}, {"id": "n2-2012-07-m2-2", "chars": 297, "speech_window": 81.2, "residual_sec": -5.9}, {"id": "n2-2012-07-m4-4", "chars": 53, "speech_window": 22.6, "residual_sec": 5.7}], "minimum_confidence": 0.398}
+=== 2012-12 2026-11-25T00:56:50
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix2.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 57, in run
+    if result["errors"]:raise ValueError(f'{len(result["errors"])} validation errors')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: 9 validation errors
+2012-12 {"errors": ["n2-2012-12-m4-4 options", "n2-2012-12-m4-5 options", "n2-2012-12-m4-6 options", "n2-2012-12-m4-7 options", "n2-2012-12-m4-8 options", "n2-2012-12-m4-9 options", "n2-2012-12-m4-10 options", "n2-2012-12-m4-11 options", "n2-2012-12-m4-12 options"], "warnings": ["m1-5.mp3 low confidence", "m2-1.mp3 low confidence", "m3-4.mp3 low confidence", "m4-1.mp3 low confidence"], "answer_differences": [], "correlation": 0.803, "worst10": [{"id": "n2-2012-12-m1-5", "chars": 404, "speech_window": 16.3, "residual_sec": -59.0}, {"id": "n2-2012-12-m2-1", "chars": 306, "speech_window": 35.8, "residual_sec": -51.4}, {"id": "n2-2012-12-m3-1", "chars": 323, "speech_window": 31.2, "residual_sec": -49.8}, {"id": "n2-2012-12-m1-4", "chars": 240, "speech_window": 85.0, "residual_sec": 40.3}, {"id": "n2-2012-12-m2-2", "chars": 296, "speech_window": 57.7, "residual_sec": -26.7}, {"id": "n2-2012-12-m4-1", "chars": 61, "speech_window": 2.8, "residual_sec": -17.8}, {"id": "n2-2012-12-m1-3", "chars": 385, "speech_window": 55.6, "residual_sec": -16.2}, {"id": "n2-2012-12-m1-2", "chars": 350, "speech_window": 79.8, "residual_sec": 14.6}, {"id": "n2-2012-12-m2-3", "chars": 261, "speech_window": 86.0, "residual_sec": 11.6}, {"id": "n2-2012-12-m5-3-1", "chars": 471, "speech_window": 123.1, "residual_sec": 11.5}], "minimum_confidence": 0.31}
+=== 2013-12 2026-11-25T00:57:18
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix2.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 57, in run
+    if result["errors"]:raise ValueError(f'{len(result["errors"])} validation errors')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: 9 validation errors
+2013-12 {"errors": ["n2-2013-12-m4-4 options", "n2-2013-12-m4-5 options", "n2-2013-12-m4-6 options", "n2-2013-12-m4-7 options", "n2-2013-12-m4-8 options", "n2-2013-12-m4-9 options", "n2-2013-12-m4-10 options", "n2-2013-12-m4-11 options", "n2-2013-12-m4-12 options"], "warnings": ["m1-5.mp3 low confidence", "m2-1.mp3 low confidence", "m3-5.mp3 low confidence", "m4-1.mp3 low confidence", "m4-4.mp3 low confidence"], "answer_differences": [], "correlation": 0.89, "worst10": [{"id": "n2-2013-12-m1-5", "chars": 317, "speech_window": 12.6, "residual_sec": -51.7}, {"id": "n2-2013-12-m2-1", "chars": 261, "speech_window": 33.6, "residual_sec": -40.2}, {"id": "n2-2013-12-m3-1", "chars": 285, "speech_window": 31.5, "residual_sec": -39.8}, {"id": "n2-2013-12-m2-2", "chars": 275, "speech_window": 47.5, "residual_sec": -30.2}, {"id": "n2-2013-12-m5-1", "chars": 689, "speech_window": 133.9, "residual_sec": -29.3}, {"id": "n2-2013-12-m1-4", "chars": 483, "speech_window": 74.0, "residual_sec": -24.1}, {"id": "n2-2013-12-m4-1", "chars": 75, "speech_window": 4.2, "residual_sec": -22.9}, {"id": "n2-2013-12-m1-2", "chars": 334, "speech_window": 85.6, "residual_sec": 17.8}, {"id": "n2-2013-12-m3-5", "chars": 336, "speech_window": 67.4, "residual_sec": -16.7}, {"id": "n2-2013-12-m1-3", "chars": 386, "speech_window": 93.7, "residual_sec": 15.3}], "minimum_confidence": 0.275}
+=== 2018-07 2026-11-25T00:57:45
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix2.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 57, in run
+    if result["errors"]:raise ValueError(f'{len(result["errors"])} validation errors')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: 1 validation errors
+2018-07 {"errors": ["n2-2018-07-m3-4 options"], "warnings": ["m2-1.mp3 low confidence"], "answer_differences": [[4, "10", 2, 1]], "correlation": 0.689, "worst10": [{"id": "n2-2018-07-m5-3-1", "chars": 121, "speech_window": 179.1, "residual_sec": 146.5}, {"id": "n2-2018-07-m2-1", "chars": 370, "speech_window": 37.0, "residual_sec": -64.7}, {"id": "n2-2018-07-m1-2", "chars": 300, "speech_window": 104.7, "residual_sec": 53.5}, {"id": "n2-2018-07-m5-2", "chars": 670, "speech_window": 141.3, "residual_sec": -39.4}, {"id": "n2-2018-07-m2-2", "chars": 393, "speech_window": 74.0, "residual_sec": -34.0}, {"id": "n2-2018-07-m3-2", "chars": 531, "speech_window": 114.4, "residual_sec": -31.4}, {"id": "n2-2018-07-m2-3", "chars": 246, "speech_window": 79.8, "residual_sec": 12.2}, {"id": "n2-2018-07-m3-1", "chars": 244, "speech_window": 78.6, "residual_sec": 11.5}, {"id": "n2-2018-07-m1-4", "chars": 351, "speech_window": 69.9, "residual_sec": 9.9}, {"id": "n2-2018-07-m1-3", "chars": 478, "speech_window": 72.0, "residual_sec": -9.7}], "minimum_confidence": 0.403}
+=== 2018-12 2026-11-25T00:58:07
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix2.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 57, in run
+    if result["errors"]:raise ValueError(f'{len(result["errors"])} validation errors')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: 1 validation errors
+2018-12 {"errors": ["n2-2018-12-m3-1 options"], "warnings": ["m5-1: key unread", "m5-2: key unread", "m5-3: key unread", "m1-5.mp3 low confidence", "m2-1.mp3 low confidence", "m3-5.mp3 low confidence"], "answer_differences": [], "correlation": 0.866, "worst10": [{"id": "n2-2018-12-m1-5", "chars": 429, "speech_window": 18.7, "residual_sec": -72.9}, {"id": "n2-2018-12-m2-1", "chars": 375, "speech_window": 39.2, "residual_sec": -58.2}, {"id": "n2-2018-12-m3-1", "chars": 375, "speech_window": 36.3, "residual_sec": -52.4}, {"id": "n2-2018-12-m2-2", "chars": 404, "speech_window": 67.6, "residual_sec": -37.3}, {"id": "n2-2018-12-m1-2", "chars": 321, "speech_window": 96.5, "residual_sec": 27.9}, {"id": "n2-2018-12-m3-5", "chars": 294, "speech_window": 48.8, "residual_sec": -20.9}, {"id": "n2-2018-12-m1-1", "chars": 350, "speech_window": 91.5, "residual_sec": 16.7}, {"id": "n2-2018-12-m5-3", "chars": 642, "speech_window": 156.8, "residual_sec": 12.7}, {"id": "n2-2018-12-m1-3", "chars": 479, "speech_window": 92.3, "residual_sec": -10.1}, {"id": "n2-2018-12-m2-3", "chars": 386, "speech_window": 109.5, "residual_sec": 9.2}], "minimum_confidence": 0.092}
+=== 2019-12 2026-11-25T00:58:29
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix2.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 57, in run
+    if result["errors"]:raise ValueError(f'{len(result["errors"])} validation errors')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: 1 validation errors
+2019-12 {"errors": ["n2-2019-12-m4-5 options"], "warnings": ["m3-1.mp3 low confidence", "m3-2.mp3 low confidence", "m3-3.mp3 low confidence", "m5-3.mp3 low confidence"], "answer_differences": [], "correlation": 0.906, "worst10": [{"id": "n2-2019-12-m2-1", "chars": 390, "speech_window": 67.4, "residual_sec": -40.7}, {"id": "n2-2019-12-m3-1", "chars": 411, "speech_window": 33.6, "residual_sec": -37.5}, {"id": "n2-2019-12-m5-3-1", "chars": 608, "speech_window": 174.3, "residual_sec": 36.4}, {"id": "n2-2019-12-m3-5", "chars": 279, "speech_window": 84.5, "residual_sec": 36.2}, {"id": "n2-2019-12-m3-4", "chars": 309, "speech_window": 78.8, "residual_sec": 25.3}, {"id": "n2-2019-12-m1-1", "chars": 375, "speech_window": 61.2, "residual_sec": -23.8}, {"id": "n2-2019-12-m3-3", "chars": 281, "speech_window": 31.4, "residual_sec": -17.2}, {"id": "n2-2019-12-m2-4", "chars": 323, "speech_window": 99.6, "residual_sec": 10.1}, {"id": "n2-2019-12-m4-1", "chars": 78, "speech_window": 31.4, "residual_sec": 7.2}, {"id": "n2-2019-12-m2-5", "chars": 298, "speech_window": 89.5, "residual_sec": 6.9}], "minimum_confidence": 0.271}
+=== 2023-07 2026-11-25T00:58:49
+2023-07 {"errors": [], "warnings": ["m5-2.mp3 low confidence"], "answer_differences": [[1, "5", 4, 3]], "correlation": 0.927, "worst10": [{"id": "n2-2023-07-m5-1", "chars": 622, "speech_window": 142.3, "residual_sec": -51.4}, {"id": "n2-2023-07-m5-2-1", "chars": 562, "speech_window": 221.5, "residual_sec": 46.4}, {"id": "n2-2023-07-m2-3", "chars": 467, "speech_window": 119.3, "residual_sec": -13.6}, {"id": "n2-2023-07-m2-5", "chars": 275, "speech_window": 90.9, "residual_sec": 12.6}, {"id": "n2-2023-07-m1-5", "chars": 201, "speech_window": 54.4, "residual_sec": 11.3}, {"id": "n2-2023-07-m3-2", "chars": 255, "speech_window": 76.8, "residual_sec": 10.3}, {"id": "n2-2023-07-m2-4", "chars": 438, "speech_window": 114.8, "residual_sec": -9.8}, {"id": "n2-2023-07-m2-6", "chars": 314, "speech_window": 98.2, "residual_sec": 8.9}, {"id": "n2-2023-07-m3-5", "chars": 402, "speech_window": 97.8, "residual_sec": -7.1}, {"id": "n2-2023-07-m3-4", "chars": 281, "speech_window": 80.3, "residual_sec": 6.9}], "minimum_confidence": 0.287}
+=== 2019-07 2026-11-25T00:59:05
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix2.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 52, in run
+    seg=cut(ky,mp3,blocks,dest)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97, in cut
+    analysis=detect(path,dest);segments=plan(blocks,analysis)
+                                        ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 84, in plan
+    if not curr:raise ValueError(f"no silence path at m{m}-{no}")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: no silence path at m5-3
+ALLDONE

@@ -1,0 +1,159 @@
+[
+  {
+    "id": "n2-2011-12-m2-1",
+    "script_vi": [
+      "Tại công ty, một người phụ nữ và một người đàn ông đang nói chuyện. Người đàn ông nói tại sao hôm nay không thể họp thảo luận được?",
+      "Morita này, ngại quá nhưng hôm nay cậu ở lại thêm một chút được không? Tôi muốn họp thảo luận về buổi thuyết trình tuần sau.",
+      "Xin lỗi trưởng phòng. Thực ra từ hôm qua sức khỏe của vợ em không được tốt.",
+      "Ủa, có sao không đấy?",
+      "Dạ, sáng nay em đưa đi bệnh viện thì có vẻ chỉ là cảm cúm thông thường thôi, em nghĩ chắc sẽ nhanh khỏi thôi ạ.",
+      "Vậy à.",
+      "Thế nên hôm nay em phải đi đón con ở nhà trẻ thay cho vợ ạ.",
+      "Vậy à. Thế thì cậu nên về sớm giúp cô ấy nhé.",
+      "Em xin lỗi ạ. Sáng mai em có cuộc họp khác rồi, nhưng nếu là buổi chiều thì em được ạ.",
+      "Vậy thì hẹn 2 giờ chiều mai nhé. Từ giờ đến lúc đó, nhờ cậu chuẩn bị tài liệu dùng trong buổi thuyết trình nhé.",
+      "Người đàn ông nói tại sao hôm nay không thể họp thảo luận được?"
+    ],
+    "options_vi": [
+      "Vì đưa vợ đi bệnh viện",
+      "Vì đi đón con ở nhà trẻ",
+      "Vì có lịch họp thảo luận khác",
+      "Vì chưa chuẩn bị tài liệu"
+    ],
+    "explain_vi": "Người đàn ông từ chối ở lại họp hôm nay vì phải thay vợ đi đón con. Trích nguyên văn lời người đàn ông: 「それで、今日は妻のかわりに子供を保育園に迎えに行かなければなりませんので。」 (Thế nên hôm nay em phải đi đón con ở nhà trẻ thay cho vợ ạ). Do đó, lý do chính xác là anh phải đi đón con, đáp án đúng là phương án số 2. Việc đưa vợ đi khám đã diễn ra vào sáng nay, còn cuộc họp khác và việc chuẩn bị tài liệu là chuyện của ngày mai.",
+    "traps_vi": "Phương án 1: Dễ nhầm vì nghe thấy 「今朝病院につれて行ったら」, nhưng việc đưa vợ đi viện đã làm từ sáng nay rồi, không phải lý do của chiều tối nay.\nPhương án 3: Dễ nhầm vì nghe thấy 「明日の午前は他の打ち合わせが入っている」, nhưng đây là lịch bận vào sáng mai chứ không phải hôm nay.\nPhương án 4: Dễ nhầm vì nghe thấy 「プレゼンで使う資料の準備、お願いね」 ở cuối bài, nhưng đây là nhiệm vụ trưởng phòng giao làm trước cuộc họp ngày mai chứ không phải lý do từ chối họp hôm nay.",
+    "vocab": [
+      {"w": "打ち合わせ", "r": "うちあわせ", "vi": "cuộc họp trao đổi, thảo luận"},
+      {"w": "具合が悪い", "r": "ぐあいがわるい", "vi": "sức khỏe không tốt, mệt"},
+      {"w": "保育園", "r": "ほいくえん", "vi": "nhà trẻ"},
+      {"w": "代わりに", "r": "かわりに", "vi": "thay vì, thay cho"}
+    ]
+  },
+  {
+    "id": "n2-2011-12-m2-2",
+    "script_vi": [
+      "Tại quán ăn, nhân viên và một người phụ nữ đang nói chuyện. Nhân viên nói tại sao hiện tại không thể phục vụ món đặc sản?",
+      "Quý khách đã chọn được món chưa ạ?",
+      "Hôm nay có món chả cá hamburg không em?",
+      "Xin lỗi chị. Thật không may là hiện tại bên em lại không thể phục vụ món đó được ạ. Thành thật xin lỗi chị.",
+      "Ơ kìa, sao thế? Tuần trước cũng không có rồi, bộ quán nghỉ làm món đó luôn rồi hả, món đặc sản nổi tiếng thế mà.",
+      "Dạ không phải ạ, dạo gần đây ngoài chợ không có loại cá nguyên liệu đó, nhưng hôm nay lại có mẻ cá ngon nên bên em đã đặt ngay rồi, gọi cả bên giao hàng rồi mà mãi vẫn chưa tới nơi ạ.",
+      "Thế à. Món đó hết nhanh lắm nên tôi mới tranh thủ đến sớm đấy. Mà thôi, đành chịu vậy.",
+      "Dạ em rất xin lỗi. Dùng loại cá khác cũng làm được nhưng như thế thì lại không ra được hương vị quen thuộc của quán ạ...",
+      "Nhân viên nói tại sao hiện tại không thể phục vụ món đặc sản?"
+    ],
+    "options_vi": [
+      "Vì quán đã ngừng làm món đặc sản",
+      "Vì ngoài chợ không có loại cá hay dùng",
+      "Vì cá hay dùng vẫn chưa được giao đến quán",
+      "Vì món đặc sản đã bán hết sạch rồi"
+    ],
+    "explain_vi": "Nhân viên giải thích lý do hiện tại chưa phục vụ được món ăn là do cá đã đặt nhưng bên vận chuyển chưa mang tới. Trích nguyên văn lời nhân viên: 「早速注文して、配達を頼んだのにまだ届かないんですよ。」 (Bên em đã đặt ngay rồi, gọi cả bên giao hàng rồi mà mãi vẫn chưa tới nơi ạ). Vì vậy, đáp án đúng là phương án số 3. Món ăn không phải bị ngừng bán, chợ hôm nay đã có cá ngon, và quán chưa hề làm ra mẻ nào để bán hết.",
+    "traps_vi": "Phương án 1: Dễ nhầm vì khách hàng thắc mắc 「もう作るのやめちゃったんですか」, nhưng nhân viên đã phủ nhận ngay bằng 「いえ」.\nPhương án 2: Dễ nhầm vì nhân viên có nói 「この頃市場に出てなかったんですけど、今日はいいのがありましてね」, nghĩa là trước đó không có nhưng hôm nay chợ đã có cá rồi.\nPhương án 4: Dễ nhầm vì khách hàng buông câu than vãn 「あれすぐに売り切れちゃうから」, đây chỉ là thói quen đến sớm mua hàng của khách chứ không phải tình trạng hôm nay.",
+    "vocab": [
+      {"w": "名物料理", "r": "めいぶつりょうり", "vi": "món ăn đặc sản"},
+      {"w": "あいにく", "r": "あいにく", "vi": "không may, đáng tiếc"},
+      {"w": "市場", "r": "いちば", "vi": "chợ"},
+      {"w": "配達", "r": "はいたつ", "vi": "sự giao hàng, phân phát"},
+      {"w": "売り切れる", "r": "うりきれる", "vi": "bán hết sạch"}
+    ]
+  },
+  {
+    "id": "n2-2011-12-m2-3",
+    "script_vi": [
+      "Tại công ty, một người phụ nữ và một người đàn ông đang nói chuyện. Người đàn ông nói điều gì là quan trọng nhất khi thuyết trình?",
+      "Anh ơi, tuần sau em phải đi thuyết trình về kế hoạch mới ở bên thực phẩm Yamada, em nên chú ý những điểm gì ạ?",
+      "À ừ. Anh nghĩ có nhiều điều cần chú ý đấy, nhưng quan trọng nhất vẫn là dù đang giữa bài giải thích, nếu họ có câu hỏi thì cứ để họ hỏi và trả lời ngay tại chỗ.",
+      "Ơ, làm vậy thì mạch giải thích không bị thay đổi sao ạ?",
+      "Không đâu, điểm mấu chốt là phải làm cho đối phương hiểu được, nên mình phải linh hoạt theo đối phương chứ.",
+      "Thế ạ?",
+      "Ừ. Thêm nữa, dùng biểu đồ hay hình ảnh thì không tồi đâu, nhưng đừng phụ thuộc hoàn toàn vào chúng nhé. Với lại, tài liệu in sẵn thì nên phát sau. Nếu phát trước thì có người chỉ mải cắm cúi xem tài liệu thôi.",
+      "Em hiểu rồi ạ. Em cảm ơn anh.",
+      "Người đàn ông nói điều gì là quan trọng nhất khi thuyết trình?"
+    ],
+    "options_vi": [
+      "Tiếp nhận câu hỏi ngay giữa bài nói",
+      "Không làm thay đổi mạch giải thích",
+      "Sử dụng biểu đồ và hình ảnh",
+      "Phát trước tài liệu in sẵn"
+    ],
+    "explain_vi": "Người đàn ông nhấn mạnh việc quan trọng nhất bằng từ 「とにかく大切」 (hết sức quan trọng/quan trọng nhất). Trích nguyên văn: 「やっぱり、説明の途中でも質問があったらしてもらって、その場で答えていくことがとにかく大切だね。」 (Quan trọng nhất vẫn là dù đang giữa bài giải thích, nếu họ có câu hỏi thì cứ để họ hỏi và trả lời ngay tại chỗ). Do đó, đáp án đúng là phương án số 1. Các ý như dùng hình ảnh hay phát tài liệu chỉ là lời khuyên phụ, trong khi người đàn ông khuyên nên linh hoạt theo người nghe chứ không phải cố giữ mạch nói.",
+    "traps_vi": "Phương án 2: Dễ nhầm vì cô gái lo lắng 「説明の流れが変わったりしませんか」, nhưng người đàn ông gạt đi và bảo cần ưu tiên cho người nghe hiểu 「相手に合わせるんだよ」.\nPhương án 3: Dễ nhầm vì người đàn ông có nhắc tới 「図や写真とかを使う」, nhưng dặn thêm là không được phụ thuộc vào nó 「それだけに頼らないようにね」, không phải điều quan trọng nhất.\nPhương án 4: Trái ngược hoàn toàn với lời khuyên trong bài; người đàn ông khuyên nên phát sau 「印刷した資料はあとで配ったほうがいい」 chứ không được phát trước.",
+    "vocab": [
+      {"w": "企画", "r": "きかく", "vi": "kế hoạch, dự án"},
+      {"w": "流れ", "r": "ながれ", "vi": "dòng chảy, mạch (bài nói, diễn biến)"},
+      {"w": "頼る", "r": "たよる", "vi": "phụ thuộc, dựa dẫm"},
+      {"w": "印刷", "r": "いんさつ", "vi": "sự in ấn"}
+    ]
+  },
+  {
+    "id": "n2-2011-12-m2-4",
+    "script_vi": [
+      "Tại lớp học thể dục, cô giáo đang hướng dẫn. Cô giáo nói điều gì là quan trọng nhất?",
+      "Vâng, bây giờ chúng ta cùng bắt đầu bài tập thể dục dẻo dai nhé. Các bạn đứng hai chân mở rộng bằng vai, cứ thế cúi gập người về phía trước, nhịp nhàng chạm tay xuống sàn nào. Ai không chạm tới thì đừng gắng gượng quá nhé. Ơ kìa, chị Takeda, đừng nín thở thế chứ. Việc vừa hít thở vừa vận động cơ thể mới là quan trọng nhất đấy. Ai thấy mệt quá thì nghỉ giữa chừng cũng không sao đâu nhé. Chúng ta hãy cứ tiếp tục theo nhịp độ của riêng mình nào.",
+      "Cô giáo nói điều gì là quan trọng nhất?"
+    ],
+    "options_vi": [
+      "Chạm chuẩn tay xuống sàn",
+      "Bắt nhịp thật chuẩn xác",
+      "Tiếp tục hít thở trong suốt bài tập",
+      "Không nghỉ ngơi giữa chừng khi tập"
+    ],
+    "explain_vi": "Cô giáo nhắc nhở học viên không được nín thở và nhấn mạnh điều quan trọng nhất bằng từ 「もっとも大切」. Trích nguyên văn lời cô giáo: 「呼吸しながら体を動かすことがもっとも大切ですよ。」 (Việc vừa hít thở vừa vận động cơ thể mới là quan trọng nhất đấy). Vì vậy, việc duy trì nhịp thở trong lúc tập chính là điều cốt lõi, đáp án đúng là phương án số 3. Việc chạm tay xuống sàn không bắt buộc người tập phải cố quá, và học viên hoàn toàn có thể nghỉ nếu mệt.",
+    "traps_vi": "Phương án 1: Dễ nhầm vì có động tác 「手を床につけましょう」, nhưng cô giáo dặn ngay sau đó ai không làm được thì không cần cố 「つかない人は無理しないで」.\nPhương án 2: Dễ nhầm vì nghe thấy 「リズムに合わせて」, đây chỉ là cách thực hiện động tác chứ không phải điều được nhấn mạnh là quan trọng nhất.\nPhương án 4: Trái ngược với lời hướng dẫn; cô giáo cho phép ai mệt thì nghỉ giữa chừng 「辛い人は途中で休んでもかまいませんよ」.",
+    "vocab": [
+      {"w": "柔軟体操", "r": "じゅうなんたいそう", "vi": "bài tập thể dục dẻo dai, khởi động"},
+      {"w": "肩幅", "r": "かたはば", "vi": "chiều rộng của vai"},
+      {"w": "息を止める", "r": "いきをとめる", "vi": "nín thở"},
+      {"w": "呼吸", "r": "こきゅう", "vi": "hô hấp, hít thở"},
+      {"w": "ペース", "r": "ペース", "vi": "nhịp độ, tốc độ"}
+    ]
+  },
+  {
+    "id": "n2-2011-12-m2-5",
+    "script_vi": [
+      "Một người đàn ông đang phát biểu tại đám cưới của bạn mình. Hai người kết hôn quen nhau từ khi nào?",
+      "Takashi, Yoshiko, chúc mừng hai bạn nhân ngày cưới hôm nay nhé. Nghe nói hai bạn gặp gỡ nhau với tư cách là đồng nghiệp cùng chỗ làm, rồi nhờ cơ duyên học cùng trường đại học mà nói chuyện rất hợp cạ, từ đó khoảng cách giữa hai người được rút ngắn nhanh chóng. Đây là chuyện sau khi quen nhau rồi mới vỡ lẽ ra, đó là tuy không cùng thời điểm nhưng hai bạn từng học chung trường mẫu giáo, và ngạc nhiên hơn nữa là cấp ba cũng cùng một trường đấy. Quả thật cảm thấy giữa hai bạn có mối duyên kỳ lạ nào đó. Hôm nay thật lòng xin chúc mừng hai bạn.",
+      "Hai người kết hôn quen nhau từ khi nào?"
+    ],
+    "options_vi": [
+      "Khi còn đi học mẫu giáo",
+      "Khi còn học cấp ba",
+      "Khi còn học đại học",
+      "Khi trở thành đồng nghiệp cùng công ty"
+    ],
+    "explain_vi": "Thời điểm hai người thực sự gặp gỡ và quen biết nhau là khi cùng đi làm ở một nơi. Trích nguyên văn lời người phát biểu: 「お2人は職場の同僚として出会い」 (Hai bạn gặp gỡ nhau với tư cách là đồng nghiệp cùng chỗ làm). Do đó, đáp án đúng là phương án số 4. Các chi tiết như trường mầm non, cấp ba hay đại học chỉ là những điểm trùng hợp mà sau khi quen nhau tại chỗ làm họ mới phát hiện ra 「出会ったあとで分かったこと」.",
+    "traps_vi": "Phương án 1 & Phương án 2: Dễ nhầm vì bài nhắc tới 「同じ幼稚園」 và 「高校も同じ」, nhưng người nói khẳng định đây là chuyện sau khi quen nhau rồi mới biết 「これは出会ったあとで分かったことなんですが」.\nPhương án 3: Dễ nhầm vì nghe thấy 「出身大学が同じ」, nhưng thời đại học họ chưa hề quen nhau, chỉ khi đi làm mới biết cùng trường cũ và lấy đó làm cái cớ để nói chuyện 「きっかけ」.",
+    "vocab": [
+      {"w": "同僚", "r": "どうりょう", "vi": "đồng nghiệp"},
+      {"w": "出会う", "r": "であう", "vi": "gặp gỡ (lần đầu)"},
+      {"w": "きっかけ", "r": "きっかけ", "vi": "cơ duyên, động cơ, khởi đầu"},
+      {"w": "急速に", "r": "きゅうそくに", "vi": "một cách nhanh chóng"},
+      {"w": "距離を縮める", "r": "きょりをちぢめる", "vi": "rút ngắn khoảng cách, trở nên thân thiết"},
+      {"w": "ご縁", "r": "ごえん", "vi": "duyên phận, cơ duyên"}
+    ]
+  },
+  {
+    "id": "n2-2011-12-m2-6",
+    "script_vi": [
+      "Bạn đang nghe một thông báo tại siêu thị. Tại sao thời gian giảm giá lại được kéo dài thêm?",
+      "Xin chân thành cảm ơn quý khách đã đến mua sắm hôm nay. Chúng tôi xin gửi tới quý khách một thông báo. Chương trình giảm giá hôm nay trên tờ rơi quảng cáo là đến 4 giờ chiều, tuy nhiên do lượng khách đến đông vượt quá dự tính, chúng tôi xin phép kéo dài thời gian đến 5 giờ chiều. Xin quý khách lưu ý, khi hàng hóa bán hết thì đợt giảm giá cũng sẽ kết thúc. Dự kiến quầy thu ngân sẽ khá đông đúc, kính mong quý khách vui lòng xếp hàng theo hàng để chờ thanh toán.",
+      "Tại sao thời gian giảm giá lại được kéo dài thêm?"
+    ],
+    "options_vi": [
+      "Vì thông tin trên quảng cáo bị sai",
+      "Vì lượng khách đông hơn dự kiến",
+      "Vì siêu thị đã nhập thêm hàng hóa",
+      "Vì quầy thanh toán đang bị quá tải, ùn tắc"
+    ],
+    "explain_vi": "Siêu thị quyết định kéo dài thời gian giảm giá từ 4 giờ đến 5 giờ chiều là do lượng khách đến vượt mức mong đợi. Trích nguyên văn: 「予想を上回る数のお客様にお越しいただいたため、五時まで延長いたします。」 (Do lượng khách đến đông vượt quá dự tính, chúng tôi xin phép kéo dài thời gian đến 5 giờ chiều). Như vậy, lý do chính xác là số lượng khách quá đông, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Dễ nhầm vì nghe thấy 「広告では午後四時までとなっておりましたが」, nhưng quảng cáo ghi đúng lịch trình ban đầu chứ không hề bị in sai.\nPhương án 3: Bài nói không hề đề cập đến việc thêm hàng, trái lại còn thông báo nếu hết hàng thì sẽ kết thúc luôn 「商品が売切れ次第、セールは終了となります」.\nPhương án 4: Dễ nhầm vì đoạn sau có nhắc đến 「レジの混雑が予想されますが」, nhưng việc thu ngân đông đúc chỉ là dự đoán đi kèm để nhắc khách xếp hàng chứ không phải lý do kéo dài đợt sale.",
+    "vocab": [
+      {"w": "ご案内", "r": "ごあんない", "vi": "thông báo, hướng dẫn"},
+      {"w": "上回る", "r": "うわまわる", "vi": "vượt quá, vượt mức"},
+      {"w": "延長", "r": "えんちょう", "vi": "sự kéo dài, gia hạn"},
+      {"w": "次第", "r": "しだい", "vi": "ngay sau khi / tùy thuộc vào"},
+      {"w": "混雑", "r": "こんざつ", "vi": "sự đông đúc, tắc nghẽn"}
+    ]
+  }
+]

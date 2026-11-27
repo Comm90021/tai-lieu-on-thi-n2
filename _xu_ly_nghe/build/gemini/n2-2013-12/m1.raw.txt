@@ -1,0 +1,255 @@
+[
+  {
+    "id": "n2-2013-12-m1-1",
+    "script_vi": [
+      "Tại trường đại học, một bạn nữ và một bạn nam đang nói chuyện với nhau. Bạn nam sau đây trước tiên phải làm gì?",
+      "Saito này, cậu đã nộp đơn xin sử dụng phòng học ở văn phòng khoa chưa đấy?",
+      "Ủa, đơn xin sử dụng phòng học á? Là cái gì thế nhỉ?",
+      "Thì cái phòng học để dùng cho buổi họp câu lạc bộ tuần tới đó mà. Lần này khá đông người tham gia nên phải mượn phòng học lớn chứ.",
+      "Thôi chết, xin lỗi cậu nhé. Tớ suýt nữa thì quên mất. Mà này, thủ tục làm thế nào ấy nhỉ?",
+      "Cậu ra văn phòng khoa lấy mẫu đơn nhé. Lúc nộp đơn thì cần cả con dấu của thầy cô nữa đấy. À còn nữa, hôm trước Saito ứng tiền ra chuẩn bị cho buổi tiệc chào đón tân sinh viên đúng không? Tớ trả lại tiền đó cho cậu đây, cậu đưa tớ hóa đơn được không?",
+      "Hôm nay tớ không mang theo rồi, để buổi họp tuần sau tớ mang đến nhé.",
+      "Bạn nam sau đây trước tiên phải làm gì?"
+    ],
+    "options_vi": [
+      "Lấy giấy xin sử dụng phòng học ở văn phòng khoa",
+      "Tham dự buổi họp câu lạc bộ",
+      "Xin đóng dấu của thầy/cô",
+      "Đưa hóa đơn cho bạn nữ"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 1. Trong đoạn hội thoại, bạn nam hỏi về thủ tục mượn phòng và bạn nữ hướng dẫn bước đầu tiên: 「事務所で用紙をもらってね」 (Cậu ra văn phòng khoa lấy mẫu đơn nhé). Sau đó bạn nữ mới nói bước tiếp theo khi nộp đơn là cần con dấu của giáo viên 「申し込む時は、先生のはんこもいるよ」. Vì vậy, việc cần làm ngay trước mắt chính là ra văn phòng lấy giấy xin phép.",
+    "traps_vi": "Phương án 2: Buổi họp câu lạc bộ là sự kiện diễn ra vào tuần tới chứ không phải việc làm ngay sau cuộc nói chuyện.\nPhương án 3: Việc xin con dấu chỉ làm khi nộp đơn, sau khi đã lấy giấy và điền thông tin.\nPhương án 4: Bạn nam nói hôm nay không mang hóa đơn và hẹn tuần sau mới mang tới (「今日は持ってないから、来週のミーティングの時持ってくる」).",
+    "vocab": [
+      {
+        "w": "使用願い",
+        "r": "しようねがい",
+        "vi": "đơn xin sử dụng"
+      },
+      {
+        "w": "忘れるところだった",
+        "r": "わすれるところだった",
+        "vi": "suýt nữa thì quên"
+      },
+      {
+        "w": "手続き",
+        "r": "てつづき",
+        "vi": "thủ tục"
+      },
+      {
+        "w": "立て替える",
+        "r": "たてかえる",
+        "vi": "trả tiền hộ, ứng tiền trước"
+      },
+      {
+        "w": "新入生歓迎会",
+        "r": "しんにゅうせいかんげいかい",
+        "vi": "tiệc chào đón tân sinh viên"
+      }
+    ]
+  },
+  {
+    "id": "n2-2013-12-m1-2",
+    "script_vi": [
+      "Tại công ty, một người phụ nữ và một người đàn ông đang nói chuyện. Người phụ nữ sau đây trước tiên sẽ làm gì?",
+      "Đàn anh (senpai) ơi, mẫu thiết kế cho lon nước hoa quả đó có vẻ như sắp phải làm lại rồi ạ. Buổi thuyết trình hôm nọ, phản ứng của giám đốc bộ phận không được tốt, sếp bảo là tốt nhất không nên thay đổi quá nhiều so với trước đây. Dù vấn đề ngân sách thì bên em đã giải quyết ổn thỏa rồi.",
+      "Ý nghĩa của thiết kế mới, em đã truyền đạt rõ ràng cho giám đốc bộ phận chưa?",
+      "Dạ rồi, ý nghĩa gửi gắm vào thiết kế hay ý nghĩa của màu sắc, em đều đã dốc sức giải thích rồi ạ.",
+      "Ừm. Thế em đã đưa ra số liệu khách quan chưa?",
+      "A, dạ chưa, em chưa đưa ra gì đặc biệt cả.",
+      "Ý kiến của người tiêu dùng cũng rất quan trọng, sao em không thử khảo sát mức độ yêu thích xem sao? Nếu có số liệu cụ thể thì sẽ có sức thuyết phục hơn. Nếu làm thế mà vẫn không được thì chỉ còn cách làm lại thiết kế mới từ đầu thôi.",
+      "Dạ vâng, đúng vậy ạ. Em sẽ bắt tay vào làm ngay lập tức.",
+      "Người phụ nữ sau đây trước tiên sẽ làm gì?"
+    ],
+    "options_vi": [
+      "Làm lại thiết kế",
+      "Xem xét lại ngân sách",
+      "Nói về ý nghĩa thiết kế cho giám đốc bộ phận",
+      "Thu thập số liệu khách quan"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 4. Sau khi nghe cấp dưới nói sếp chưa ưng thiết kế mới, người đàn anh (senpai) đã gợi ý thu thập số liệu khách quan từ khách hàng để tăng sức thuyết phục qua câu 「消費者の声も大事だから、好感度とか調べてみたら?」 (Ý kiến của người tiêu dùng cũng quan trọng, hay em thử khảo sát mức độ yêu thích xem?). Người phụ nữ đồng ý ngay lập tức: 「そうですね。至急取り掛かります」 (Dạ vâng, em sẽ bắt tay vào làm ngay ạ). Do đó, hành động trước tiên là đi lấy dữ liệu khách quan.",
+    "traps_vi": "Phương án 1: Làm lại thiết kế từ đầu chỉ là phương án cuối cùng nếu việc đưa số liệu khảo sát vẫn không thuyết phục được sếp (「それでもだめなら、またいちから新しくデザインし直すしかないけど」).\nPhương án 2: Vấn đề ngân sách đã được giải quyết xong xuôi từ trước (「予算の問題はクリアしたんですけど」).\nPhương án 3: Việc giải thích ý nghĩa thiết kế và màu sắc đã được người phụ nữ làm hết sức trong buổi thuyết trình trước đó rồi.",
+    "vocab": [
+      {
+        "w": "やり直し",
+        "r": "やりなおし",
+        "vi": "làm lại từ đầu"
+      },
+      {
+        "w": "客観的",
+        "r": "きゃっかんてき",
+        "vi": "khách quan"
+      },
+      {
+        "w": "説得力",
+        "r": "せっとくりょく",
+        "vi": "sức thuyết phục"
+      },
+      {
+        "w": "好感度",
+        "r": "こうかんど",
+        "vi": "mức độ thiện cảm, độ yêu thích"
+      },
+      {
+        "w": "至急",
+        "r": "しきゅう",
+        "vi": "khẩn cấp, ngay lập tức"
+      },
+      {
+        "w": "取り掛かる",
+        "r": "とりかかる",
+        "vi": "bắt tay vào làm"
+      }
+    ]
+  },
+  {
+    "id": "n2-2013-12-m1-3",
+    "script_vi": [
+      "Tại công ty, một người đàn ông và một người phụ nữ đang nói chuyện với nhau. Người phụ nữ trước tiên sẽ làm gì?",
+      "Cô Sato này, về chuyến công tác nước ngoài của giám đốc mà tôi nhờ hôm trước, giờ có chút thay đổi về lịch trình đấy. Tôi được dặn là đổi chuyến bay sang giờ phù hợp.",
+      "Vâng, thay đổi như thế nào ạ?",
+      "Giám đốc dự định về nước vào chiều ngày 17, nhưng vì sáng hôm đó lúc 10 giờ có cuộc họp ở Nhật Bản phát sinh, nên sếp muốn đổi vé máy bay sang ngày hôm trước. Ngày 16 thì lịch trình chỉ bận đến trưa thôi, nên nếu là chuyến bay từ chiều tối trở đi thì không sao đâu nhỉ.",
+      "Vâng. Vậy thì cũng hủy luôn khách sạn ạ?",
+      "Không, việc có ở lại khách sạn đêm cuối hay không thì còn tùy vào giờ bay. Nếu chuyến bay khởi hành vào đêm muộn thì từ lúc đó đến lúc bay, sếp nghỉ ngơi ở khách sạn dù một chút chẳng phải sẽ tốt hơn sao?",
+      "A, đúng vậy ạ.",
+      "Vậy thì, ngay khi chuyến bay về nước được chốt xong, cô hãy liên lạc với giám đốc để hỏi nguyện vọng xem sếp có muốn nghỉ ở khách sạn hay không nhé.",
+      "Vâng, tôi hiểu rồi ạ.",
+      "Người phụ nữ trước tiên sẽ làm gì?"
+    ],
+    "options_vi": [
+      "Đổi chuyến bay",
+      "Hủy đặt phòng khách sạn",
+      "Xác nhận lại lịch trình công tác của giám đốc",
+      "Hỏi giám đốc xem có nghỉ tại khách sạn hay không"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 1. Người đàn ông truyền đạt yêu cầu đổi vé máy bay trước vì lịch họp ở Nhật thay đổi, và việc khách sạn có hủy hay không phụ thuộc vào giờ bay chốt được: 「最終日の宿泊をどうするかは、飛行機の時間次第だね」 (Việc nghỉ đêm cuối thế nào còn tùy vào giờ bay). Người nam chốt thứ tự: 「帰国便が決まり次第、社長にご連絡してホテルで休まれるかどうか希望をお伺いして」 (Sau khi chuyến bay về nước được quyết định xong, hãy liên hệ hỏi ý kiến giám đốc). Như vậy, việc người phụ nữ phải làm trước tiên là đổi chuyến bay.",
+    "traps_vi": "Phương án 2: Chưa hủy khách sạn vội vì phải đợi giờ bay xem có cần phòng để nghỉ tạm trước khi bay đêm hay không.\nPhương án 3: Lịch trình công tác của giám đốc đã được người đàn ông nói rõ trong cuộc hội thoại (ngày 16 bận đến trưa, sáng ngày 17 có họp lúc 10h), không cần đi xác nhận lại.\nPhương án 4: Việc hỏi ý kiến giám đốc về khách sạn chỉ được thực hiện sau khi đã đổi và chốt được chuyến bay (「帰国便が決まり次第」).",
+    "vocab": [
+      {
+        "w": "海外出張",
+        "r": "かいがいしゅっちょう",
+        "vi": "chuyến công tác nước ngoài"
+      },
+      {
+        "w": "日程変更",
+        "r": "にっていへんこう",
+        "vi": "thay đổi lịch trình"
+      },
+      {
+        "w": "便",
+        "r": "びん",
+        "vi": "chuyến bay"
+      },
+      {
+        "w": "次第",
+        "r": "しだい",
+        "vi": "tùy thuộc vào / ngay sau khi"
+      },
+      {
+        "w": "お伺いする",
+        "r": "おうかがいする",
+        "vi": "hỏi, xin ý kiến (khiêm nhường ngữ)"
+      }
+    ]
+  },
+  {
+    "id": "n2-2013-12-m1-4",
+    "script_vi": [
+      "Một nữ du học sinh và một nam du học sinh đang nói chuyện với nhau. Nữ du học sinh sẽ xử lý những đồ dùng không cần đến nữa như thế nào?",
+      "Cuối cùng cũng sắp tốt nghiệp rồi nhỉ. Tớ sắp về nước nên mấy thứ như đồ gia dụng với đồ điện tử sẽ không dùng nữa, làm thế nào thì tốt nhỉ?",
+      "Trường hợp của tớ thì tớ nhượng lại cho mấy người bạn ở chỗ làm thêm.",
+      "Cách đó hay đấy. Đồ của tớ vẫn còn dùng tốt nên vứt đi thì phí quá.",
+      "Hôm nọ tớ thấy trên bảng tin của trường đại học có đoàn thể tình nguyện thu nhận lại đồ gia dụng của các tiền bối rồi tặng lại cho tân sinh viên đấy. Cậu liên hệ là họ đến tận nơi lấy cho, hay là cậu quyên góp cho bên đó đi?",
+      "Ồ, được đấy nhỉ.",
+      "Hoặc là bán cho tiệm đồ cũ cũng được. À nhưng mà, đồ điện tử cũ quá thì có khi họ không mua lại cho đâu.",
+      "Vậy hả cậu. A, hay là bán trên mạng thì sao? Đăng ảnh lên rồi trực tiếp giao dịch với người muốn mua ấy. Không cần phải mang đến tận cửa hàng nên tớ nghĩ vừa nhàn vừa tiện.",
+      "À, cái đó tớ nghĩ nên tránh thì hơn. Tớ nghe nói có nhiều rắc rối liên quan đến việc giao nhận hàng rồi chuyện tiền nong nữa đấy.",
+      "Thế à.",
+      "Dù sao thì cứ để các bạn tân sinh viên vui vẻ nhận đồ chẳng phải tốt hơn sao. Lại không tốn công tốn sức nữa.",
+      "Ừ. Vậy tớ sẽ làm thế.",
+      "Nữ du học sinh sẽ xử lý những đồ dùng không cần đến nữa như thế nào?"
+    ],
+    "options_vi": [
+      "Nhượng lại cho bạn ở chỗ làm thêm",
+      "Quyên góp cho đoàn thể tình nguyện",
+      "Bán cho tiệm đồ cũ",
+      "Bán trên mạng Internet"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 2. Sau khi thảo luận nhiều cách và loại trừ việc bán đồ cũ hay bán qua mạng vì có rủi ro, người nam đã khuyên lại: 「やっぱり、新入生に喜んでもらうのがいいんじゃない。手間かかんないし」 (Dù sao thì để tân sinh viên vui vẻ nhận đồ chẳng phải tốt hơn sao, lại không tốn công nữa). Người nữ liền đồng ý chốt lại: 「うん。じゃ、そうしよう」 (Ừ. Vậy tớ sẽ làm như thế). Hành động này tương ứng với việc quyên góp cho nhóm tình nguyện thu đồ cho tân sinh viên đã nhắc ở trước (「そこに寄付すれば?」).",
+    "traps_vi": "Phương án 1: Nhượng lại cho bạn ở chỗ làm thêm là cách làm của người bạn nam (「僕の場合は、アルバイト先の友達に譲るんだ」), người nữ không chọn cách này.\nPhương án 3: Bán cho tiệm đồ cũ bị bỏ qua vì đồ điện tử cũ sợ tiệm không nhận mua lại (「買い取ってくれないかも」).\nPhương án 4: Bán trên mạng bị gạt đi vì có thể gặp rắc rối khi giao nhận và thanh toán (「避けたほうがいいと思うよ。トラブルもあるって聞くし」).",
+    "vocab": [
+      {
+        "w": "譲る",
+        "r": "ゆずる",
+        "vi": "nhượng lại, để lại"
+      },
+      {
+        "w": "もったいない",
+        "r": "もったいない",
+        "vi": "lãng phí"
+      },
+      {
+        "w": "引き取る",
+        "r": "ひきとる",
+        "vi": "thu nhận lại, lấy lại"
+      },
+      {
+        "w": "寄付",
+        "r": "きふ",
+        "vi": "quyên góp, ủng hộ"
+      },
+      {
+        "w": "買い取る",
+        "r": "かいとる",
+        "vi": "thu mua lại"
+      },
+      {
+        "w": "手間",
+        "r": "てま",
+        "vi": "công sức, thời gian"
+      }
+    ]
+  },
+  {
+    "id": "n2-2013-12-m1-5",
+    "script_vi": [
+      "Bạn đang nghe tin nhắn trong hộp thư thoại từ trưởng phòng Yamaguchi. Sau khi nghe tin nhắn từ trưởng phòng, trước tiên bạn phải làm gì?",
+      "A, alo, tôi là Yamaguchi đây. Tôi gọi đến công ty thì thấy báo cậu đang đi ra ngoài, nên tôi liên lạc vào di động cho cậu. Bây giờ tôi đang trên đường đi Osaka, nhưng tôi lại để quên tài liệu dùng cho cuộc họp ngày mai ở công ty mất rồi. Rất ngại nhưng chỗ để tài liệu chỉ có cậu biết, nên khi nào về tới công ty, cậu ra ngay bưu điện gửi chuyển phát nhanh đến khách sạn ở Osaka giúp tôi nhé. Và này, lúc gửi bưu điện nhớ kiểm tra ngày giờ đến nơi giúp tôi nhé? Ừm... trước hết, nghe xong tin nhắn này, cậu gọi lại ngay cho tôi được không? Tôi muốn báo địa chỉ người nhận nữa. Phiền cậu nhé, nhờ cậu cả đấy.",
+      "Sau khi nghe tin nhắn từ trưởng phòng, trước tiên bạn phải làm gì?"
+    ],
+    "options_vi": [
+      "Gửi tài liệu ở bưu điện",
+      "Tra cứu thời gian tài liệu đến nơi",
+      "Gọi điện thoại lại cho trưởng phòng Yamaguchi",
+      "Tra cứu địa chỉ nơi gửi đến"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 3. Mặc dù trưởng phòng nhờ nhiều việc như đi bưu điện gửi thư chuyển phát nhanh và kiểm tra thời gian tài liệu tới, nhưng ngay sau đó ông nhấn mạnh việc phải làm trước hết bằng từ 「とりあえず」: 「とりあえず、これ聞いたら、折り返し僕のほうにかけてくれない? あて先も教えたいし」 (Trước hết, nghe xong tin này cậu gọi lại ngay cho tôi được không? Tôi còn muốn báo địa chỉ người nhận nữa). Vì vậy, hành động cần làm ngay trước tiên chính là gọi điện lại cho trưởng phòng.",
+    "traps_vi": "Phương án 1: Việc ra bưu điện gửi tài liệu chỉ thực hiện sau khi về công ty lấy được tài liệu và biết địa chỉ qua điện thoại.\nPhương án 2: Việc xác nhận thời gian đến nơi được làm cùng lúc khi gửi thư ở bưu điện (「郵便出す時、到着日時確認してくれる?」), không phải việc làm trước tiên.\nPhương án 4: Địa chỉ khách sạn không phải tự tra cứu mà sẽ được trưởng phòng nói cho biết khi gọi điện lại (「あて先も教えたいし」).",
+    "vocab": [
+      {
+        "w": "留守番電話",
+        "r": "るすばんでんわ",
+        "vi": "hộp thư thoại, máy ghi lời nhắn"
+      },
+      {
+        "w": "速達",
+        "r": "そくたつ",
+        "vi": "chuyển phát nhanh"
+      },
+      {
+        "w": "とりあえず",
+        "r": "とりあえず",
+        "vi": "trước mắt, trước hết"
+      },
+      {
+        "w": "折り返す",
+        "r": "おりかえす",
+        "vi": "gọi lại (điện thoại)"
+      },
+      {
+        "w": "あて先",
+        "r": "あてさき",
+        "vi": "địa chỉ người nhận"
+      }
+    ]
+  }
+]

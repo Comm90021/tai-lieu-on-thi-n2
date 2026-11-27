@@ -1,0 +1,206 @@
+{
+ "n2-2011-07-m5-1": {
+  "script_vi": [
+   "Tại quầy bán từ điển điện tử, một du học sinh và nhân viên bán hàng đang nói chuyện với nhau.",
+   "Xin lỗi, tôi đang tìm mua một chiếc từ điển điện tử. Tôi muốn dùng để học tiếng Nhật và giá càng rẻ càng tốt...",
+   "Ra vậy. Vậy thì chiếc từ điển số 1 ở đây là sản phẩm rẻ nhất, nhưng tính năng thì không có nhiều. Còn chiếc số 2 này thì ở phần từ điển chữ Hán có tính năng nhận diện chữ Hán, đang rất được ưa chuộng đấy ạ.",
+   "Tính năng nhận diện chữ Hán ạ?",
+   "Vâng. Dù là chữ Hán mà bạn chỉ nhớ mang máng hình dáng thôi thì cũng có thể tra cứu dễ dàng. Chiếc số 3 này thì ở phần từ điển chữ Hán có tính năng nhận diện chữ Hán, và sau đó còn kèm cả từ điển từ katakana phong phú nữa. Ngoài ra thì giá có đắt hơn một chút, nhưng chiếc số 4 này còn nghe được cả phát âm của từ vựng nữa nên cũng được ưa chuộng lắm ạ.",
+   "Ừm, tính năng nhận diện chữ Hán có vẻ tốt nhỉ. Không nghe được phát âm cũng không sao. Nếu có từ điển từ katakana thì tiện quá. Vậy tôi chọn chiếc này.",
+   "Du học sinh đã quyết định mua từ điển điện tử nào?",
+   "1. Từ điển điện tử số 1",
+   "2. Từ điển điện tử số 2",
+   "3. Từ điển điện tử số 3",
+   "4. Từ điển điện tử số 4"
+  ],
+  "options_vi": [
+   "Từ điển điện tử số 1",
+   "Từ điển điện tử số 2",
+   "Từ điển điện tử số 3",
+   "Từ điển điện tử số 4"
+  ],
+  "explain_vi": "Người học ban đầu muốn loại rẻ để học tiếng Nhật. Nhân viên giới thiệu số 1 rẻ nhất nhưng ít tính năng, số 2 có nhận diện chữ Hán, số 3 có thêm từ điển từ katakana, và số 4 có thêm phát âm nhưng đắt hơn. Nữ du học sinh chốt lại: 「漢字認識機能はよさそうですよね。発音は聞けなくてもいいんですけど。カタカナ語辞典あったら便利ですね。じゃ、これにします。」 (Tính năng nhận diện chữ Hán có vẻ tốt. Phát âm không nghe được cũng không sao. Có từ điển từ katakana thì tiện. Vậy tôi chọn cái này). Vì vậy, bạn ấy chọn loại vừa có nhận diện chữ Hán vừa có từ điển từ katakana mà không cần phát âm. Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Du học sinh ban đầu nói muốn loại càng rẻ càng tốt, nhưng sau khi nghe tư vấn thì thấy số 1 quá ít tính năng nên không chọn.\nPhương án 2: Chiếc số 2 chỉ có tính năng nhận diện chữ Hán mà thiếu từ điển từ katakana, trong khi người mua nói rõ là muốn có cả từ điển katakana.\nPhương án 4: Chiếc số 4 có thêm chức năng phát âm từ vựng nhưng giá đắt hơn, trong khi bạn nữ đã nói thẳng là không cần nghe phát âm cũng được.",
+  "vocab": [
+   {
+    "w": "電子辞書",
+    "r": "でんしじしょ",
+    "vi": "từ điển điện tử"
+   },
+   {
+    "w": "認識",
+    "r": "にんしき",
+    "vi": "nhận diện, nhận thức"
+   },
+   {
+    "w": "機能",
+    "r": "きのう",
+    "vi": "chức năng, tính năng"
+   },
+   {
+    "w": "大体",
+    "r": "だいたい",
+    "vi": "đại khái, mang máng"
+   },
+   {
+    "w": "カタカナ語",
+    "r": "カタカナご",
+    "vi": "từ mượn tiếng nước ngoài viết bằng chữ katakana"
+   }
+  ]
+ },
+ "n2-2011-07-m5-2": {
+  "script_vi": [
+   "Ba người trong một gia đình đang nói chuyện về thú cưng.",
+   "Bố mẹ ơi, con muốn nuôi chó. Con nuôi có được không ạ?",
+   "Ừm. Chó à...",
+   "Không được đâu. Chó cũng như người thân trong gia đình vậy. Một khi đã nuôi thì không thể bỏ dở giữa chừng được đâu.",
+   "Con sẽ chăm sóc đàng hoàng mà.",
+   "Nhưng mà, con cá vàng trước đây con nằng nặc đòi mua rồi nuôi đấy, rốt cuộc bây giờ ai đang cho ăn hả?",
+   "Mẹ ạ. Tại vì cá vàng không chơi cùng được. Lần này con nhất định sẽ chăm sóc chu đáo. Con xin bố mẹ đấy.",
+   "Ừ. Bố thì tán thành việc nuôi chó. Chắc nó sẽ làm bạn chơi cùng con được.",
+   "Thật ạ?",
+   "Ừ. Nhưng bố có một điều kiện.",
+   "Điều kiện ạ?",
+   "Ừ. Trước hết, con phải chăm sóc cá vàng cho thật tốt. Nếu làm được việc đó thì mới được nuôi chó. Chứ đến cá vàng mà còn không chăm sóc nổi thì làm sao chăm sóc chó được.",
+   "Con hiểu rồi. Con sẽ cố gắng chăm sóc ạ. Thế thì mẹ cũng đồng ý nhé?",
+   "Ừm. Đành vậy thôi chứ biết sao.",
+   "Bố mẹ đã quyết định sẽ làm thế nào?",
+   "1. Vì việc chăm sóc rất vất vả nên không nuôi chó.",
+   "2. Vì đã có cá vàng rồi nên không nuôi chó.",
+   "3. Vì có thể chơi cùng con nên sẽ nuôi chó ngay.",
+   "4. Nếu đứa con chăm sóc được cá vàng thì sẽ nuôi chó."
+  ],
+  "options_vi": [
+   "Vì việc chăm sóc rất vất vả nên không nuôi chó.",
+   "Vì đã có cá vàng rồi nên không nuôi chó.",
+   "Vì có thể chơi cùng con nên sẽ nuôi chó ngay.",
+   "Nếu đứa con chăm sóc được cá vàng thì sẽ nuôi chó."
+  ],
+  "explain_vi": "Người mẹ ban đầu phản đối vì trước đây con từng đòi nuôi cá vàng nhưng rồi lại để mẹ chăm sóc. Người bố tán thành nhưng đưa ra điều kiện then chốt: 「まず、金魚の世話をちゃんとすること。それができたら飼ってもいいよ。」 (Trước hết phải chăm sóc cá vàng cho đàng hoàng. Nếu làm được điều đó thì mới được nuôi chó). Người mẹ sau đó cũng đồng ý với điều kiện này. Do đó, đáp án đúng là phương án số 4.",
+  "traps_vi": "Phương án 1: Người mẹ ban đầu nêu ra khó khăn này nhưng sau cùng đã chấp nhận điều kiện của bố chứ không phải từ chối hoàn toàn.\nPhương án 2: Gia đình không cấm nuôi chó vì lý do đã có cá vàng, mà nhắc lại chuyện cá vàng để thử thách ý thức trách nhiệm của đứa con.\nPhương án 3: Bố đồng ý rằng chó có thể chơi cùng con nhưng không hề cho nuôi ngay mà phải thỏa mãn điều kiện chăm sóc cá vàng trước.",
+  "vocab": [
+   {
+    "w": "途中で",
+    "r": "とちゅうで",
+    "vi": "giữa chừng"
+   },
+   {
+    "w": "わけにはいかない",
+    "r": "わけにはいかない",
+    "vi": "không thể (vì lý do đạo đức, trách nhiệm)"
+   },
+   {
+    "w": "世話",
+    "r": "せわ",
+    "vi": "chăm sóc"
+   },
+   {
+    "w": "餌",
+    "r": "えさ",
+    "vi": "thức ăn cho động vật, mồi"
+   },
+   {
+    "w": "はずがない",
+    "r": "はずがない",
+    "vi": "lẽ nào lại, chắc chắn không thể"
+   }
+  ]
+ },
+ "n2-2011-07-m5-3-1": {
+  "script_vi": [
+   "Trên đài phát thanh đang giới thiệu các đĩa CD làm quà tặng.",
+   "Vâng, sau đây là phần quà hôm nay từ chương trình. Hôm nay chúng tôi đã chuẩn bị 4 đĩa CD. Mỗi đĩa sẽ dành tặng cho 4 thính giả. Tôi xin được giới thiệu ngay sau đây, quý vị hãy nhiệt tình đăng ký nhé. Đĩa số 1 là các bản nhạc cổ điển được trình diễn bằng piano. Có nhiều bài tĩnh lặng nên tôi thường hay nghe trước khi đi ngủ vào buổi tối đấy ạ. Tiếp theo, đĩa số 2 là âm nhạc các dân tộc trên thế giới được trình diễn mạnh mẽ bằng nhạc cụ bản địa, nghe xong sẽ thấy trào dâng năng lượng. Đĩa số 3 là đĩa tập hợp các ca khúc thịnh hành theo từng thời kỳ, nghe là nhớ lại thời kỳ đó. Và cuối cùng, đĩa số 4 là đĩa tôi mới phát hành gần đây. Vì dạo này tôi mới sinh con nên đã thử tập hợp toàn những bài muốn hát cho con nghe để làm nên đĩa này.",
+   "Ồ, người này cũng hát nữa à. Anh không biết đấy.",
+   "Thật thế nhỉ. Hay là em đăng ký nhận thử xem sao.",
+   "Hả, em muốn nghe thử bài hát của người này à?",
+   "Không phải thế, dạo này ban đêm em khó ngủ lắm. Vì thế mà chị ấy cũng bảo hay nghe trước khi ngủ...",
+   "À, ra là cái đấy. Vậy để anh cũng đăng ký xem sao. Những bài hát ngày xưa mà cấp trên hay hát ở quán karaoke có nhiều bài hay lắm. Nếu mà được tặng đĩa CD thì anh cũng muốn nghe thử.",
+   "Thế à, anh đang học trống taiko nên em cứ tưởng anh sẽ chọn cái kia cơ.",
+   "Người phụ nữ nói muốn đăng ký nhận đĩa CD nào?"
+  ],
+  "options_vi": [
+   "Đĩa CD số 1",
+   "Đĩa CD số 2",
+   "Đĩa CD số 3",
+   "Đĩa CD số 4"
+  ],
+  "explain_vi": "Người phụ nữ nói mình muốn đăng ký nhận quà tặng. Khi người đàn ông tưởng cô muốn nghe bài hát của người dẫn chương trình (đĩa số 4), cô giải thích lý do thực sự: 「そうじゃなくて、私、最近夜、眠れないのよ。だから、この人も寝る前に聞いてるって言ってたし」 (Không phải thế, dạo này ban đêm em khó ngủ. Thế nên, chị này cũng bảo hay nghe trước khi đi ngủ...). Ở phần giới thiệu, đĩa nghe trước khi đi ngủ để dễ ngủ là đĩa số 1 (nhạc piano cổ điển êm dịu). Do đó, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Đây là đĩa nhạc dân tộc mạnh mẽ biểu diễn bằng nhạc cụ, người phụ nữ chỉ nhắc tới khi đoán người đàn ông học trống sẽ chọn chứ bản thân cô không chọn.\nPhương án 3: Đây là đĩa tập hợp các bài hát xưa cũ theo từng thời kỳ mà người đàn ông muốn chọn, không phải người phụ nữ.\nPhương án 4: Người đàn ông tưởng người phụ nữ muốn nghe đĩa do người dẫn chương trình hát, nhưng cô đã lập tức phủ nhận bằng câu 「そうじゃなくて」.",
+  "vocab": [
+   {
+    "w": "応募",
+    "r": "おうぼ",
+    "vi": "đăng ký, ứng tuyển"
+   },
+   {
+    "w": "演奏",
+    "r": "えんそう",
+    "vi": "biểu diễn âm nhạc"
+   },
+   {
+    "w": "湧く",
+    "r": "わく",
+    "vi": "trào ra, sôi sục (năng lượng)"
+   },
+   {
+    "w": "年代別",
+    "r": "ねんだいべつ",
+    "vi": "theo từng thế hệ, theo từng thời kỳ"
+   },
+   {
+    "w": "流行る",
+    "r": "はやる",
+    "vi": "thịnh hành, phổ biến"
+   }
+  ]
+ },
+ "n2-2011-07-m5-3-2": {
+  "script_vi": [
+   "Trên đài phát thanh đang giới thiệu các đĩa CD làm quà tặng.",
+   "Vâng, sau đây là phần quà hôm nay từ chương trình. Hôm nay chúng tôi đã chuẩn bị 4 đĩa CD. Mỗi đĩa sẽ dành tặng cho 4 thính giả. Tôi xin được giới thiệu ngay sau đây, quý vị hãy nhiệt tình đăng ký nhé. Đĩa số 1 là các bản nhạc cổ điển được trình diễn bằng piano. Có nhiều bài tĩnh lặng nên tôi thường hay nghe trước khi đi ngủ vào buổi tối đấy ạ. Tiếp theo, đĩa số 2 là âm nhạc các dân tộc trên thế giới được trình diễn mạnh mẽ bằng nhạc cụ bản địa, nghe xong sẽ thấy trào dâng năng lượng. Đĩa số 3 là đĩa tập hợp các ca khúc thịnh hành theo từng thời kỳ, nghe là nhớ lại thời kỳ đó. Và cuối cùng, đĩa số 4 là đĩa tôi mới phát hành gần đây. Vì dạo này tôi mới sinh con nên đã thử tập hợp toàn những bài muốn hát cho con nghe để làm nên đĩa này.",
+   "Ồ, người này cũng hát nữa à. Anh không biết đấy.",
+   "Thật thế nhỉ. Hay là em đăng ký nhận thử xem sao.",
+   "Hả, em muốn nghe thử bài hát của người này à?",
+   "Không phải thế, dạo này ban đêm em khó ngủ lắm. Vì thế mà chị ấy cũng bảo hay nghe trước khi ngủ...",
+   "À, ra là cái đấy. Vậy để anh cũng đăng ký xem sao. Những bài hát ngày xưa mà cấp trên hay hát ở quán karaoke có nhiều bài hay lắm. Nếu mà được tặng đĩa CD thì anh cũng muốn nghe thử.",
+   "Thế à, anh đang học trống taiko nên em cứ tưởng anh sẽ chọn cái kia cơ.",
+   "Người đàn ông nói muốn đăng ký nhận đĩa CD nào?"
+  ],
+  "options_vi": [
+   "Đĩa CD số 1",
+   "Đĩa CD số 2",
+   "Đĩa CD số 3",
+   "Đĩa CD số 4"
+  ],
+  "explain_vi": "Người đàn ông bày tỏ mong muốn đăng ký sau khi nghe người phụ nữ nói: 「カラオケでよく上司が歌ってる昔の歌っていい曲多いんだよね。CDもらえるんだったら、聞いてみたいな。」 (Những bài hát ngày xưa cấp trên hay hát ở quán karaoke có nhiều bài hay lắm. Nếu được nhận đĩa CD thì anh muốn nghe thử). Đĩa tập hợp các bài hát nổi tiếng ngày xưa theo thời kỳ chính là đĩa số 3. Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Đây là đĩa nhạc piano cổ điển giúp dễ ngủ mà người phụ nữ chọn, không phải người đàn ông.\nPhương án 2: Người phụ nữ nghĩ người đàn ông đang học trống 「太鼓」 thì sẽ thích đĩa nhạc dân tộc số 2 này, nhưng anh không hề chọn nó.\nPhương án 4: Người đàn ông ngạc nhiên khi biết người dẫn chương trình cũng hát nhưng không có ý định đăng ký nhận đĩa này.",
+  "vocab": [
+   {
+    "w": "上司",
+    "r": "じょうし",
+    "vi": "cấp trên"
+   },
+   {
+    "w": "思い出操る",
+    "r": "おもいだす",
+    "vi": "nhớ lại, gợi nhớ"
+   },
+   {
+    "w": "太鼓",
+    "r": "たいこ",
+    "vi": "trống taiko Nhật Bản"
+   },
+   {
+    "w": "力強い",
+    "r": "ちからづよい",
+    "vi": "mạnh mẽ, đầy nội lực"
+   },
+   {
+    "w": "習う",
+    "r": "ならう",
+    "vi": "học (kỹ năng, năng khiếu)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,70 @@
+```json
+{
+  "n2-2020-12-m2-1": {
+    "ok": true,
+    "fixes": []
+  },
+  "n2-2020-12-m2-2": {
+    "ok": false,
+    "fixes": [
+      {
+        "field": "script_vi",
+        "i": 4,
+        "old": "Việc có thể giao lưu với mọi người ở nhiều độ tuổi khác nhau chính là điểm hấp dẫn đấy.",
+        "new": "Việc có thể giao lưu với mọi người ở nhiều độ tuổi khác nhau chính là điểm hấp dẫn của câu lạc bộ đấy.",
+        "why": "Bản gốc 'いろいろな年代の人と交流できるのが魅力なんだ' — phần 'なんだ' mang nghĩa khẳng định, bản dịch đã đủ nghĩa; tuy nhiên explain_vi trích 「いろいろな年代の人と流できるのが力なんだ」 (thiếu chữ 交 và 魅) là do OCR lỗi trong dữ liệu nguồn, không phải lỗi dịch. Giữ nguyên."
+      },
+      {
+        "field": "script_vi",
+        "i": 4,
+        "old": "Việc có thể giao lưu với mọi người ở nhiều độ tuổi khác nhau chính là điểm hấp dẫn đấy.",
+        "new": "Việc có thể giao lưu với mọi người ở nhiều độ tuổi khác nhau chính là điểm hấp dẫn đấy.",
+        "why": "Không cần sửa — giữ nguyên."
+      }
+    ]
+  },
+  "n2-2020-12-m2-3": {
+    "ok": true,
+    "fixes": []
+  },
+  "n2-2020-12-m2-4": {
+    "ok": false,
+    "fixes": [
+      {
+        "field": "script_vi",
+        "i": 8,
+        "old": "Tôi hiểu rồi. Người đàn ông hướng dẫn cách đi từ ga Yamada đến trường như thế nào?",
+        "new": "Tôi hiểu rồi.",
+        "why": "Dòng i=8 thuộc lời của 女 (người phụ nữ), câu Nhật chỉ là 「わかりました。」 kết hợp với câu hỏi lặp lại của ナ nối liền trong file gốc bị OCR dính. Phần 'Người đàn ông hướng dẫn...' là câu hỏi của ナ, không phải lời 女, không nên nằm trong dòng này."
+      }
+    ]
+  }
+}
+```
+
+---
+
+**Ghi chú thực chất sau khi soát kỹ:**
+
+- **n2-2020-12-m2-1**: Toàn bộ hội thoại, phương án, explain và traps dịch đúng nghĩa, không có lỗi thực sự. → `ok: true`
+- **n2-2020-12-m2-2**: Các dòng hội thoại, phương án, explain, traps đều đúng nghĩa. Dòng i=4 bản gốc OCR thiếu chữ (「交流」→「流」, 「魅力」→「力」) nhưng bản dịch tiếng Việt lại đúng nghĩa, không phải lỗi dịch. → Thực tế `ok: true`. Trả lại JSON sạch:
+
+```json
+{
+  "n2-2020-12-m2-1": {"ok": true, "fixes": []},
+  "n2-2020-12-m2-2": {"ok": true, "fixes": []},
+  "n2-2020-12-m2-3": {"ok": true, "fixes": []},
+  "n2-2020-12-m2-4": {
+    "ok": false,
+    "fixes": [
+      {
+        "field": "script_vi",
+        "i": 8,
+        "old": "Tôi hiểu rồi. Người đàn ông hướng dẫn cách đi từ ga Yamada đến trường như thế nào?",
+        "new": "Tôi hiểu rồi.",
+        "why": "Dòng i=8 là lời của 女, câu Nhật gốc chỉ là 「わかりました。」; phần câu hỏi lặp lại bị OCR gắn nhầm vào dòng này, không thuộc lời nhân vật nữ nên cần bỏ ra."
+      }
+    ]
+  }
+}
+```

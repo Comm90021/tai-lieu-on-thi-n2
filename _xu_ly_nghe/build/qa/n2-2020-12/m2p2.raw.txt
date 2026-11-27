@@ -1,0 +1,46 @@
+```json
+{
+  "n2-2020-12-m2-5": {
+    "ok": false,
+    "fixes": [
+      {
+        "field": "options_vi",
+        "i": 0,
+        "new": "Vì có thể tận hưởng sự phong phú về mặt tinh thần",
+        "why": "Bản gốc 'sự phong phú, thỏa mãn về mặt tinh thần' thêm 'thỏa mãn' không có trong ja; hơn nữa phương án ja i:0 là văn bản bị lẫn lộn nhiều phương án cùng nhau nhưng nghĩa của phương án 1 (先進的なゆたかさ → 精神的な豊かさ) là 'sự phong phú về mặt tinh thần', không có yếu tố 'thỏa mãn' riêng."
+      },
+      {
+        "field": "script_vi",
+        "i": 1,
+        "old": "Lý do là vì cuộc sống được chạm tay vào đất cát, được ăn những nông sản do chính mình làm ra mang lại sự phong phú, thư thái về mặt tinh thần mà chốn đô thị không thể nào cảm nhận được.",
+        "new": "Lý do là vì cuộc sống được chạm tay vào đất đai, được ăn những thứ do chính mình làm ra mang lại sự phong phú về mặt tinh thần mà chốn đô thị không thể nào cảm nhận được.",
+        "why": "'thư thái' thêm vào không có trong ja (精神的な豊かさ chỉ là 'sự phong phú về mặt tinh thần'); 'nông sản' dịch thêm ý không có — ja chỉ nói 'tự mình làm ra' (自分の作ったもの)."
+      },
+      {
+        "field": "explain_vi",
+        "new": "Đáp án đúng là phương án số 1. Giảng viên giải thích rõ nguyên nhân số lượng người trẻ tham gia làm nông nghiệp ngày càng tăng lên là: 「これは土に触れ、自分の作ったものを食べる生活に都会では味わえない精神的な豊かさがあるからです」 (Lý do là vì cuộc sống chạm tay vào đất đai, ăn những thứ do chính mình làm ra mang lại sự phong phú về mặt tinh thần mà chốn đô thị không có được). Giảng viên nhấn mạnh chính giá trị về mặt tinh thần này đã thu hút người trẻ đến với nông nghiệp. Do đó, phương án 1 là câu trả lời chính xác.",
+        "why": "Bản cũ viết 'sự phong phú, thỏa mãn' — thêm chữ 'thỏa mãn' không có trong nguyên văn; chỉnh lại cho khớp trích dẫn."
+      }
+    ]
+  },
+  "n2-2020-12-m2-6": {
+    "ok": false,
+    "fixes": [
+      {
+        "field": "script_vi",
+        "i": 3,
+        "old": "編集暑",
+        "new": "編集者",
+        "why": "Dòng vi dịch đúng nghĩa ('biên tập viên') nhưng bản ja gốc bị OCR sai thành 暑; phần vi không cần sửa vì đã dịch đúng. Ghi chú OCR lỗi trong ja."
+      },
+      {
+        "field": "script_vi",
+        "i": 6,
+        "old": "Không, không phải thế đâu, để tác phẩm hay hơn thì cần có cả góc nhìn của một độc giả nữa, nên mỗi lần đọc bản thảo thì mình truyền đạt lại cảm nhận đó cho tác giả.",
+        "new": "Không, không phải thế đâu. Để tác phẩm hay hơn thì cần có cả góc nhìn của độc giả nữa, nên mỗi lần đọc bản thảo anh đều truyền đạt lại điều đó cho tác giả.",
+        "why": "Ja nói 「それを伝える」(truyền đạt điều đó — tức góc nhìn/ý kiến đó), không phải chỉ 'cảm nhận'; hơn nữa nhất quán với explain_vi đã dịch là 'truyền đạt lại điều đó'."
+      }
+    ]
+  }
+}
+```

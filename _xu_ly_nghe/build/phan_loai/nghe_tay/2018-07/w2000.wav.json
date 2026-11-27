@@ -1,0 +1,109 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "d:\\N2\\_cong_cu\\whisper_I\\models\\ggml-small.bin",
+		"language": "ja",
+		"translate": false
+	},
+	"result": {
+		"language": "ja"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:18,800"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 18800
+			},
+			"text": "11番 青木さん今回の新製品青木さんの協力なしには完成しなかったよ"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:18,960",
+				"to": "00:00:24,240"
+			},
+			"offsets": {
+				"from": 18960,
+				"to": 24240
+			},
+			"text": "1 完成させられなくて残念です"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,400",
+				"to": "00:00:29,760"
+			},
+			"offsets": {
+				"from": 24400,
+				"to": 29760
+			},
+			"text": "2 協力できなくて申し訳ありません"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,000",
+				"to": "00:00:35,120"
+			},
+			"offsets": {
+				"from": 30000,
+				"to": 35120
+			},
+			"text": "3 お役に立てて嬉しいです"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:47,200",
+				"to": "00:00:57,680"
+			},
+			"offsets": {
+				"from": 47200,
+				"to": 57680
+			},
+			"text": "問題 5 問題5では長めの話を聞きます 目もとっても構いません"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:58,280",
+				"to": "00:01:02,600"
+			},
+			"offsets": {
+				"from": 58280,
+				"to": 62600
+			},
+			"text": "1番 2番"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:02,600",
+				"to": "00:01:05,000"
+			},
+			"offsets": {
+				"from": 62600,
+				"to": 65000
+			},
+			"text": "問題用紙に何も言いなきゃいけない"
+		}
+	]
+}

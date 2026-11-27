@@ -1,0 +1,273 @@
+{
+ "n2-2021-07-m2-1": {
+  "script_vi": [
+   "Tại bưu điện, một người phụ nữ đang định gửi một kiện hàng. Kiện hàng dự kiến khi nào sẽ đến nơi?",
+   "Cái này liệu có đến trước ngày mai được không ạ?",
+   "Xin chị đợi một chút. À, ngày mai thì không kịp rồi ạ.",
+   "Vậy là phải sang ngày kia sao? Đồ ăn mà thế này thì phiền quá, nhưng thôi đành chịu vậy.",
+   "Xin lỗi chị. À, chị có muốn chỉ định khung giờ nhận không? Sớm nhất là vào buổi sáng đấy ạ.",
+   "Vậy thì càng sớm càng tốt, anh cho tôi chọn giờ đó nhé.",
+   "Vâng, buổi sáng đúng không ạ.",
+   "A, chờ đã. Có khi lúc đó người ta lại vắng nhà, nên thôi cho tôi chuyển sang sau 8 giờ tối đi.",
+   "Vâng.",
+   "Kiện hàng dự kiến khi nào sẽ đến nơi?"
+  ],
+  "options_vi": [
+   "Sáng mai",
+   "Tối mai",
+   "Sáng ngày kia",
+   "Tối ngày kia"
+  ],
+  "explain_vi": "Người phụ nữ gửi thực phẩm và ban đầu muốn giao ngay vào ngày mai, nhưng nhân viên bưu điện thông báo ngày mai không kịp nên đành phải lùi sang ngày kia. Về khung giờ giao, lúc đầu cô chọn buổi sáng vì muốn càng sớm càng tốt, nhưng ngay sau đó cô đổi ý vì sợ người nhận vắng nhà: 「あ、待って。留寸にしているかもしれないし、やつばり夜八時以で0」 (A, chờ đã. Có khi lúc đó người ta lại vắng nhà, nên thôi chuyển sang sau 8 giờ tối đi). Vì vậy, kiện hàng sẽ được giao vào buổi tối của ngày kia. Do đó, đáp án đúng là phương án số 4.",
+  "traps_vi": "Phương án 1: Bị loại vì nhân viên bưu điện đã thông báo rõ ràng rằng giao hàng vào ngày mai là không thể thực hiện 「明日は無理ですね」.\nPhương án 2: Bị loại vì việc giao hàng vào ngày mai đã bị từ chối ngay từ đầu, nên dù có chọn buổi tối thì cũng không thể là tối mai.\nPhương án 3: Dễ nhầm vì ban đầu người phụ nữ đã đồng ý với nhân viên chọn khung giờ sớm nhất là sáng ngày kia 「じゃあ、早いほうがいいんで、それでお願いします」, nhưng ngay sau đó cô đã đổi ý sang khung giờ tối.",
+  "vocab": [
+   {
+    "w": "届く",
+    "r": "とどく",
+    "vi": "đến, được chuyển tới"
+   },
+   {
+    "w": "指定",
+    "r": "してい",
+    "vi": "chỉ định, ấn định"
+   },
+   {
+    "w": "留守",
+    "r": "るす",
+    "vi": "vắng nhà"
+   },
+   {
+    "w": "仕方がない",
+    "r": "しかたがない",
+    "vi": "không còn cách nào khác, đành chịu"
+   }
+  ]
+ },
+ "n2-2021-07-m2-2": {
+  "script_vi": [
+   "Trên truyền hình, phát thanh viên và một người đàn ông đang nói chuyện về trận đấu bóng đá. Người đàn ông nói lý do đội Xanh lá thắng",
+   "là gì?",
+   "Phát thanh viên: Thưa bình luận viên Yamada, sau khi theo dõi trận đấu hôm nay thì ông có ấn tượng thế nào ạ?",
+   "Người đàn ông: Vâng, trước trận đấu ai cũng nghĩ đội Xanh dương có nhiều cầu thủ kỹ thuật vượt trội nên sẽ là một trận dễ dàng, nhưng kết quả thật bất ngờ. Sự chênh lệch về thể lực của từng cầu thủ đã thể hiện rõ.",
+   "Phát thanh viên: Vậy sao ạ? Ở đội Xanh lá, huấn luyện viên đã liên tục chỉ đạo từ băng ghế dự bị, điều đó thì sao ạ?",
+   "Người đàn ông: Khi trận đấu đã bắt đầu thì sự phán đoán của các cầu thủ mới là quan trọng. Giọng của huấn luyện viên hầu như chẳng nghe thấy đâu.",
+   "Phát thanh viên: Ra là vậy ạ.",
+   "Người đàn ông: Điều này thì ở đội nào cũng vậy thôi. Hôm nay trời oi bức, đội Xanh dương từ giữa trận đã bị đuối sức và chững lại, nhưng đội Xanh lá thì đến tận cuối trận lượng vận động vẫn không hề giảm sút. Phát thanh viên: Ra là thế, điều đó đã định đoạt thắng bại nhỉ.",
+   "Người đàn ông: Vâng, đúng là như vậy.",
+   "Người đàn ông nói lý do đội Xanh lá thắng là gì?"
+  ],
+  "options_vi": [
+   "Vì có nhiều cầu thủ có kỹ thuật vượt trội",
+   "Vì thể lực của các cầu thủ vượt trội hơn",
+   "Vì các cầu thủ đã lắng nghe kỹ chỉ đạo của huấn luyện viên",
+   "Vì phán đoán của huấn luyện viên rất chuẩn xác"
+  ],
+  "explain_vi": "Trong cuộc trò chuyện, bình luận viên nhận định trận đấu diễn ra rất bất ngờ và mấu chốt nằm ở thể lực: 「選手一人ひとりの体力の差が出ましたね」 (Sự chênh lệch về thể lực của từng cầu thủ đã thể hiện rõ). Ông giải thích thêm rằng do thời tiết oi bức nên đội Xanh dương giữa trận đã đuối sức, trong khi đội Xanh lá thì đến tận phút chót lượng vận động vẫn duy trì tốt 「最後まで運冨が落ちませんでした」. Như vậy, chính thể lực bền bỉ vượt trội của các cầu thủ là nguyên nhân giúp đội Xanh lá giành chiến thắng. Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì người nói có nhắc tới nhiều cầu thủ có kỹ thuật xuất sắc 「術的にれた選早が多くて」, nhưng đây là đặc điểm của đội đối thủ (đội Xanh dương), chứ không phải lý do đội Xanh lá chiến thắng.\nPhương án 3: Bị loại vì người nói nhấn mạnh khi vào trận thì tiếng hét chỉ đạo của huấn luyện viên hầu như không thể nghe thấy 「監督の声はほとんど聞こえないんですよ」.\nPhương án 4: Bị loại vì theo người nói, phán đoán của chính các cầu thủ trên sân mới là điều quan trọng 「選手占の莉嶄が大事なんです」 chứ không đề cập đến phán đoán của huấn luyện viên.",
+  "vocab": [
+   {
+    "w": "上回る",
+    "r": "うわまわる",
+    "vi": "vượt trội hơn, vượt quá"
+   },
+   {
+    "w": "優れる",
+    "r": "すぐれる",
+    "vi": "ưu tú, xuất sắc"
+   },
+   {
+    "w": "蒸し暑い",
+    "r": "むしあつい",
+    "vi": "oi bức, nóng ẩm"
+   },
+   {
+    "w": "勝敗",
+    "r": "しょうはい",
+    "vi": "thắng bại"
+   },
+   {
+    "w": "指示",
+    "r": "しじ",
+    "vi": "chỉ thị, hướng dẫn"
+   }
+  ]
+ },
+ "n2-2021-07-m2-3": {
+  "script_vi": [
+   "Một người phụ nữ và một người đàn ông đang nói chuyện về lớp học tiếng Nhật ở địa phương. Người đàn ông nói điểm tốt của lớp học này là gì?",
+   "Lee này, tiếng Nhật của cậu dạo này nói trôi chảy hơn trước rồi đấy.",
+   "Cảm ơn cậu. Dạo này mỗi tuần một lần sau khi xong việc mình đều đi học ở lớp tiếng Nhật.",
+   "Thế à.",
+   "Đôi khi công việc cũng bận nên nếu được chọn ngày thuận tiện thì tốt quá, nhưng thứ trong tuần lại cố định mất rồi. Điểm đó thì hơi bất tiện một chút. Nhưng mà lớp học hay lắm đấy.",
+   "Ồ thế à. Giáo viên dạy giỏi lắm hả?",
+   "À, gọi là lớp học thế thôi chứ không phải là học ngữ pháp hay từ vựng tiếng Nhật từ giáo viên đâu. Người phụ nữ: Hả, thế là sao cơ?",
+   "Ừm, đây là lớp học thử sử dụng tiếng Nhật thông qua việc lên kế hoạch và chuẩn bị cho các sự kiện ấy mà. Ví dụ tháng sau mọi người cùng đi tiệc nướng ngoài trời, tự bàn bạc xem đi đâu, tự đặt chỗ, những việc như thế đều do bọn mình tự làm cả. Vì thế nên mình nhớ được những cách diễn đạt thực tế sử dụng trong đời sống.",
+   "Chà, nghe thú vị thế.",
+   "Lắng nghe cách nói của những người tham gia khác cũng học hỏi được nhiều điều lắm. Người tham gia có nhiều kiểu người nên trong đó cũng có người mình không hợp tính cho lắm.",
+   "Ra là vậy.",
+   "Người đàn ông nói điểm tốt của lớp học này là gì?"
+  ],
+  "options_vi": [
+   "Điểm có thể tự do tham gia vào thứ trong tuần mình thích",
+   "Vì có giáo viên giải thích ngữ pháp rất giỏi",
+   "Điểm có thể học được tiếng Nhật mang tính thực tế",
+   "Điểm tất cả những người tham gia đều thân thiết với nhau"
+  ],
+  "explain_vi": "Người đàn ông chia sẻ rằng lớp học này không dạy ngữ pháp hay từ vựng trên sách vở, mà là học thông qua trải nghiệm thực tế như tự lên kế hoạch đi dã ngoại, tự thảo luận và gọi điện đặt chỗ. Nhờ vậy, anh đánh giá cao lớp học ở chỗ: 「だから、実際に使う表現が覚えられるんだ」 (Vì thế nên mình nhớ được những cách diễn đạt thực tế hay dùng). Ý 「実際に使う」 (thực tế sử dụng) tương đương với cụm từ 「実用的」 (thực dụng, thực tế). Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Bị loại vì lịch học cố định theo thứ trong tuần chứ không thể tự do lựa chọn, người nói còn bày tỏ điểm này hơi bất tiện 「曜日が決まってて。その点はちょっとね」.\nPhương án 2: Bị loại vì người nói đã đính chính lớp này không phải là học ngữ pháp hay từ vựng cùng giáo viên 「先生に日本語の文法とか言葉とかを習うんじゃないんだ」.\nPhương án 4: Bị loại vì người nói có nhắc tới việc người tham gia rất đa dạng và có cả những người mình không hợp tính 「中にはあまり気が合わない人もいるんだけどね」.",
+  "vocab": [
+   {
+    "w": "スラスラ",
+    "r": "スラスラ",
+    "vi": "trôi chảy, lưu loát"
+   },
+   {
+    "w": "実用的",
+    "r": "じつようてき",
+    "vi": "mang tính thực tế, thực dụng"
+   },
+   {
+    "w": "都合がいい",
+    "r": "つごうがいい",
+    "vi": "thuận tiện (về thời gian, hoàn cảnh)"
+   },
+   {
+    "w": "気が合う",
+    "r": "きがあう",
+    "vi": "hợp tính nhau"
+   },
+   {
+    "w": "表現",
+    "r": "ひょうげん",
+    "vi": "cách diễn đạt, biểu hiện"
+   }
+  ]
+ },
+ "n2-2021-07-m2-4": {
+  "script_vi": [
+   "Một người phụ nữ xem tờ rơi tuyển dụng của siêu thị và đang gọi điện thoại. Người phụ nữ tại sao quyết định không ứng tuyển? Bộ phận tiếp nhận tuyển dụng.",
+   "Vâng, siêu thị Yamada, bộ phận tiếp nhận tuyển dụng xin nghe.",
+   "Tôi xem tờ rơi tuyển dụng nên gọi điện tới, không biết vị trí làm thêm thu ngân ở chi nhánh Sakura còn tuyển không ạ?",
+   "À, thực ra chi nhánh Sakura đã tuyển đủ người và kết thúc đợt tuyển rồi ạ. Chi nhánh Minami trong cùng thành phố cũng đang tuyển, không biết chị thấy thế nào ạ? Công việc ngoài thu ngân thì sẽ nhờ chị lái xe đi giao hàng nữa.",
+   "Vậy sao ạ. Vì chi nhánh Sakura gần nhà nên tôi mới gọi điện, chi nhánh Minami thì hơi xa một chút nhưng chắc vẫn xoay xở được. Công việc thì thu ngân hay giao hàng đều được ạ.",
+   "Chị có bằng lái xe ô tô không ạ?",
+   "Tôi không có bằng xe tải hay gì đâu mà chỉ là bằng xe con thông thường thôi ạ.",
+   "Bằng đó là được rồi ạ. Thêm nữa là ở chi nhánh Minami thì chủ yếu làm việc vào cuối tuần...",
+   "Ngày làm việc như thế thì tôi còn thấy mừng hơn, ừm... nhưng mà xét cho cùng tôi vốn dĩ tìm nơi nào đi lại thuận tiện, nên xin lỗi anh, lần này tôi xin phép thôi ạ.",
+   "Vậy ạ. Lần sau nếu có duyên rất mong được hợp tác với chị. Người phụ nữ tại sao quyết định không ứng tuyển?"
+  ],
+  "options_vi": [
+   "Vì nơi làm việc xa nhà",
+   "Vì nội dung công việc khác với nguyện vọng",
+   "Vì không có bằng lái xe ô tô",
+   "Vì ngày làm việc không phù hợp với nguyện vọng"
+  ],
+  "explain_vi": "Người phụ nữ gọi điện muốn làm ở chi nhánh gần nhà nhưng nơi đó đã hết chỗ, nhân viên gợi ý sang chi nhánh Minami với yêu cầu giao hàng bằng xe ô tô và làm cuối tuần. Cô đều chấp nhận được các điều kiện về bằng lái xe lẫn lịch làm việc, nhưng trở ngại lớn nhất vẫn là khoảng cách đi lại. Cuối cùng cô quyết định từ chối vì: 「ただや。ばりもともと通いやすい場所でしていたので、すみません、今回はやめておきます」 (Nhưng mà xét cho cùng tôi vốn dĩ tìm nơi nào đi lại thuận tiện, nên xin lỗi anh, lần này tôi xin thôi ạ). Do đó, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Bị loại vì người phụ nữ khẳng định làm thu ngân hay giao hàng đều được 「仕事はレジでも配達でもいいんですが」 chứ không phản đối nội dung công việc.\nPhương án 3: Bị loại vì người phụ nữ có bằng lái xe ô tô thông thường 「普通用車の免許」 và nhân viên xác nhận bằng đó hoàn toàn đủ điều kiện 「それで大丈夫です」.\nPhương án 4: Dễ nhầm vì có trao đổi về ngày làm việc cuối tuần, nhưng cô nói rõ nếu làm ngày đó thì cô càng hoan nghênh và cảm ơn hơn 「勗務日はその方がありがたいですが」.",
+  "vocab": [
+   {
+    "w": "求人",
+    "r": "きゅうじん",
+    "vi": "tuyển dụng"
+   },
+   {
+    "w": "チラシ",
+    "r": "チラシ",
+    "vi": "tờ rơi"
+   },
+   {
+    "w": "応募",
+    "r": "おうぼ",
+    "vi": "ứng tuyển"
+   },
+   {
+    "w": "採用",
+    "r": "さいよう",
+    "vi": "tuyển dụng, tiếp nhận"
+   },
+   {
+    "w": "配達",
+    "r": "はいたつ",
+    "vi": "giao hàng, chuyển phát"
+   }
+  ]
+ },
+ "n2-2021-07-m2-5": {
+  "script_vi": [
+   "Trên truyền hình, phát thanh viên đang đưa tin. Thời tiết ngày mai ở Tokyo được dự báo sẽ như thế nào? Là ngày mai. Phát thanh viên: Hôm nay, thứ Năm tại Tokyo thời tiết rất dễ chịu và không một bóng mây, nhưng tình trạng này có vẻ chỉ kéo dài đến sáng mai. Hiện tại trên vùng biển phía Nam đang hình thành một áp thấp nhiệt đới. Do ảnh hưởng này, thời tiết cuối tuần có thể sẽ chuyển biến xấu. Tokyo từ chiều mai trời sẽ chuyển nhiều mây, còn ngày kia dự báo từ sáng trời sẽ mưa lúc tạnh lúc rơi, và đến chiều tối sẽ chuyển thành mưa to.",
+   "Thời tiết ngày mai ở Tokyo được dự báo sẽ như thế nào?"
+  ],
+  "options_vi": [
+   "Buổi sáng trời nắng nhưng từ chiều trời chuyển nhiều mây",
+   "Buổi sáng trời nắng nhưng từ chiều trời đổ mưa",
+   "Buổi sáng trời nhiều mây, từ chiều trời đổ mưa",
+   "Từ sáng trời đổ mưa, từ chiều tối chuyển thành mưa to"
+  ],
+  "explain_vi": "Phát thanh viên cho biết thời tiết đẹp không một bóng mây của hôm nay sẽ chỉ còn duy trì đến buổi sáng ngày mai: 「明日の午前中までとなりそうです」, nghĩa là sáng mai trời vẫn có nắng đẹp. Tiếp đó, phát thanh viên dự báo cụ thể cho ngày mai: 「東京は明日の午後から曇りとなり」 (Tokyo từ chiều mai trời sẽ chuyển nhiều mây). Diễn biến có mưa và mưa to là của ngày kia chứ không phải ngày mai. Do đó, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Dễ nhầm nếu nghe lướt thấy có nhắc đến mưa 「雨が降ったり止んだり」, nhưng hiện tượng mưa chỉ xuất hiện từ ngày kia chứ chiều mai mới chỉ nhiều mây.\nPhương án 3: Bị loại vì sáng mai trời vẫn tiếp tục nắng đẹp chứ chưa có mây, và buổi chiều mới chuyển nhiều mây chứ chưa đổ mưa.\nPhương án 4: Dễ nhầm vì đoạn cuối bản tin có nhắc tới sáng mưa và chiều tối chuyển mưa to 「朝から雨が降ったり... 夕方には大雨に変わるでしよう」, tuy nhiên đây là dự báo thời tiết của ngày kia 「明後日」 chứ không phải ngày mai.",
+  "vocab": [
+   {
+    "w": "爽やか",
+    "r": "さわやか",
+    "vi": "dễ chịu, thoáng đãng, sảng khoái"
+   },
+   {
+    "w": "荒れる",
+    "r": "あれる",
+    "vi": "(thời tiết) chuyển biến xấu, bão bùng"
+   },
+   {
+    "w": "低気圧",
+    "r": "ていきあつ",
+    "vi": "áp thấp"
+   },
+   {
+    "w": "見込み",
+    "r": "みこみ",
+    "vi": "dự kiến, triển vọng"
+   }
+  ]
+ },
+ "n2-2021-07-m2-6": {
+  "script_vi": [
+   "Tại hiện trường vụ hỏa hoạn, phát thanh viên đang đưa tin. Nguyên nhân của vụ cháy là gì?",
+   "Phát thanh viên: Tôi đang có mặt tại hiện trường nơi xảy ra vụ hỏa hoạn đêm qua. Cửa sổ tầng một bị cháy đen thui, và kính cửa phòng tầng hai cũng đã vỡ vụn. Ngôi nhà này có bốn người sinh sống gồm hai đứa trẻ và bố mẹ. Khi tháo chạy, người mẹ bị bỏng nhẹ và đang được chăm sóc điều trị tại bệnh viện gần đây. Hiện tại nguyên nhân vụ cháy đang được điều tra, nhưng phòng khách và nhà bếp ở tầng một là bị cháy rụi nghiêm trọng nhất. Người ta cho rằng rèm cửa đã chạm vào lò sưởi đặt ở phòng khách, bắt lửa và bốc cháy.",
+   "Nguyên nhân của vụ cháy là gì?"
+  ],
+  "options_vi": [
+   "Do lửa từ lò sưởi ở tầng một bốc cháy.",
+   "Do lửa từ lò sưởi ở nhà bếp bốc cháy.",
+   "Do lửa từ lò sưởi bén vào rèm cửa ở nhà bếp.",
+   "Do lửa từ lò sưởi bén vào rèm cửa ở phòng khách."
+  ],
+  "explain_vi": "Bản tin truyền hình tường thuật về hiện trường vụ hỏa hoạn và đưa ra kết luận điều tra ban đầu về nguyên nhân vụ cháy: 「居間に置いてあったストープにカーテンが触れ、火がつき、燃えたものと思われます」 (Người ta cho rằng rèm cửa đã chạm vào chiếc lò sưởi đặt ở phòng khách, bắt lửa và bốc cháy). Điểm cốt lõi là chiếc lò sưởi và rèm cửa bắt lửa đều ở phòng khách, sau đó lửa bén qua rèm cửa chứ không phải lò sưởi tự bốc cháy hay đặt ở nhà bếp. Do đó, đáp án đúng là phương án số 4.",
+  "traps_vi": "Phương án 1: Bị loại vì nguyên nhân trực tiếp không phải do lò sưởi tự bốc cháy mà là do rèm cửa chạm vào lò sưởi rồi bén lửa bùng lên.\nPhương án 2: Bị loại vì lò sưởi gây cháy được đặt ở phòng khách 「居間」 chứ không phải trong nhà bếp 「台所」.\nPhương án 3: Dễ nhầm vì nhà bếp cùng với phòng khách là hai nơi bị thiêu rụi nặng nhất 「居間と台が一番ひどく燃えています」, nhưng rèm cửa bắt lửa gắn liền với lò sưởi là ở phòng khách chứ không phải ở nhà bếp.",
+  "vocab": [
+   {
+    "w": "居間",
+    "r": "いま",
+    "vi": "phòng khách, phòng sinh hoạt chung"
+   },
+   {
+    "w": "焦げる",
+    "r": "こげる",
+    "vi": "cháy sém, cháy đen"
+   },
+   {
+    "w": "触れる",
+    "r": "ふれる",
+    "vi": "chạm vào, tiếp xúc"
+   },
+   {
+    "w": "手当て",
+    "r": "てあて",
+    "vi": "sơ cứu, chữa trị, điều trị"
+   },
+   {
+    "w": "燃え移る",
+    "r": "もえうつる",
+    "vi": "bén lửa sang, cháy lan sang"
+   }
+  ]
+ }
+}

@@ -1,0 +1,167 @@
+```json
+[
+  {
+    "id": "n2-2017-07-m2-1",
+    "script_vi": [
+      "Tại công ty, một người đàn ông và một người phụ nữ đang nói chuyện với nhau. Lý do người phụ nữ mang theo cơm hộp đi làm là gì?",
+      "Chị Inoue này, dạo này buổi trưa không thấy chị ra ngoài ăn nữa nhỉ.",
+      "À, vì tôi tự làm cơm hộp mang theo đấy.",
+      "Ủa, nhưng trước đây chị chẳng từng bảo làm cơm hộp vất vả lắm sao?",
+      "Ừ, đấy là chuyện làm cơm hộp cho con cơ. Ngày trước lúc làm cho con thì phải tính toán cân bằng dinh dưỡng, lại còn muốn cho thật nhiều món con thích vào nữa nên mới tốn công, chứ làm cho riêng mình thì nhẹ nhàng thôi.",
+      "À, ra là vậy à.",
+      "Đấy anh xem, buổi trưa mà đi ra ngoài ăn thì tốn thời gian lắm. Vừa mất công đi đến quán, vừa phải chờ đợi nữa. Giờ nghỉ trưa có mỗi 1 tiếng thôi, nên tôi muốn tranh thủ vận động một chút hoặc học bài, tận dụng thời gian cho thật có ý nghĩa ấy mà.",
+      "Ra là thế. Hay là tôi cũng mang cơm hộp đi nhỉ. Lại còn tiết kiệm được tiền ăn nữa chứ.",
+      "Lý do người phụ nữ mang theo cơm hộp đi làm là gì?"
+    ],
+    "options_vi": [
+      "Vì tiện thể làm cùng với cơm hộp của con",
+      "Vì muốn có bữa ăn cân bằng dinh dưỡng tốt",
+      "Vì muốn sử dụng hiệu quả thời gian nghỉ trưa",
+      "Vì muốn tiết kiệm chi phí ăn uống"
+    ],
+    "explain_vi": "Người phụ nữ giải thích lý do chính khiến mình mang cơm hộp là vì đi ăn ngoài rất mất thời gian đi lại và chờ đợi, trong khi giờ nghỉ chỉ có 1 tiếng nên cô muốn tận dụng thời gian đó một cách hữu ích: 「休憩は1時間しかないから、ちょっと運動したり勉強したり、なんか有意義に時間を使いたいなあと思って」 (Nghỉ trưa chỉ có 1 tiếng, nên tôi muốn vận động một chút, học bài, dùng thời gian cho thật có ý nghĩa). Cụm 「有意義に時間を使いたい」 tương đương với 「時間をゆうこうに使いたい」 (sử dụng thời gian hiệu quả). Vì vậy, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Sai vì trước đây cô mới làm cơm hộp cho con và thấy rất tốn công, còn hiện tại cô nói rõ 「自分のだけならね」 (chỉ làm cho riêng mình thôi) chứ không phải làm tiện thể cho con.\nPhương án 2: Sai vì việc chú trọng cân bằng dinh dưỡng 「栄養のバランス」 là chuyện trước đây khi làm cho con 「前に子どものお弁当を作ってたときは」, không phải lý do hiện tại của cô.\nPhương án 4: Sai vì việc tiết kiệm chi phí ăn uống 「食費の節約」 là suy nghĩ do người đàn ông tự rút ra cho bản thân sau khi nghe xong, chứ không phải lý do của người phụ nữ.",
+    "vocab": [
+      {"w": "手間がかかる", "r": "てまがかかる", "vi": "tốn công sức, phiền phức"},
+      {"w": "有意義", "r": "ゆういぎ", "vi": "có ý nghĩa, hữu ích"},
+      {"w": "有効", "r": "ゆうこう", "vi": "hiệu quả, có hiệu lực"},
+      {"w": "節約", "r": "せつやく", "vi": "tiết kiệm"}
+    ]
+  },
+  {
+    "id": "n2-2017-07-m2-2",
+    "script_vi": [
+      "Một người phụ nữ và một người đàn ông đang nói chuyện về một bộ phim truyền hình. Người đàn ông nói mình thích bộ phim ở điểm nào? Hãy chú ý người đàn ông.",
+      "Này Yamashita, cậu có xem bộ phim truyền hình mới bắt đầu chiếu từ tháng trước không?",
+      "À, phim 'Cảnh sát trên đảo' đó hả? Cậu từng bảo có diễn viên mình thích đóng mà đúng không?",
+      "Ừ. Ban đầu tớ bắt đầu xem là vì thế, nhưng giờ thì thay vì sức hút của diễn viên, tớ xem vì cốt truyện hay cơ. Còn Yamashita thì sao?",
+      "Ừm. Tớ thì nói đúng hơn là bị cuốn hút bởi thị trấn xuất hiện trong phim. Phong cảnh hòn đảo được chọn làm bối cảnh, rồi những ngôi nhà cổ ven biển chẳng hạn, khác hoàn toàn so với nơi tớ đang sống nên xem là cứ muốn đến đó du lịch luôn ấy.",
+      "Hình như nghe đâu hòn đảo đó hiện giờ khách du lịch đang tăng lên đấy.",
+      "Quả nhiên là thế nhỉ. À mà nhắc mới nhớ, bài hát phát ở cuối phim dạo này cũng có vẻ được ưa chuộng lắm đấy.",
+      "Ừ. Bài hát đó cực kỳ hợp với phim, giai điệu tuyệt vời mang lại cảm giác ấm áp ghê.",
+      "Người đàn ông nói mình thích bộ phim ở điểm nào?"
+    ],
+    "options_vi": [
+      "Ở chỗ có diễn viên mình yêu thích tham gia",
+      "Ở chỗ diễn biến câu chuyện thú vị",
+      "Ở chỗ thị trấn bối cảnh của phim rất hấp dẫn",
+      "Ở chỗ bài hát phát ở cuối phim rất hay"
+    ],
+    "explain_vi": "Khi được hỏi về điểm mình thích ở bộ phim, người đàn ông đã nói rõ ràng rằng anh bị cuốn hút bởi thị trấn xuất hiện trong phim: 「僕はどっちかっていうと、ドラマに出てくる町にひかれてる。舞台になってる島の風景とか、海沿いの古い家とか、僕が住んでいるとことは全然違うから、行ってみたくなっちゃうんだ」 (Tôi thì nghiêng về phía bị lôi cuốn bởi thị trấn xuất hiện trong phim hơn. Phong cảnh hòn đảo làm bối cảnh hay những ngôi nhà cổ ven biển khác hẳn nơi tôi sống, làm tôi muốn đến đó thử một lần). Cụm từ 「町にひかれてる」 đồng nghĩa với 「町がみりょくてき」 (thị trấn đầy sức hút, hấp dẫn). Do đó, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Sai vì diễn viên yêu thích 「好きな俳優」 là lý do ban đầu của người phụ nữ chứ không phải của người đàn ông.\nPhương án 2: Sai vì cốt truyện thú vị 「ストーリーが面白くて」 là điểm mà người phụ nữ đang yêu thích hiện tại.\nPhương án 4: Sai vì bài hát cuối phim 「ドラマの最後に流れる歌」 chỉ là chi tiết được người đàn ông nhắc thêm sau đó rằng gần đây đang rất hot, không phải điểm chính khiến anh yêu thích bộ phim.",
+    "vocab": [
+      {"w": "惹かれる", "r": "ひかれる", "vi": "bị thu hút, bị lôi cuốn"},
+      {"w": "舞台", "r": "ぶたい", "vi": "bối cảnh, sân khấu"},
+      {"w": "海沿い", "r": "うみぞい", "vi": "ven biển, dọc bờ biển"},
+      {"w": "魅力", "r": "みりょく", "vi": "sức hút, vẻ quyến rũ"}
+    ]
+  },
+  {
+    "id": "n2-2017-07-m2-3",
+    "script_vi": [
+      "Một người đàn ông và một người phụ nữ đang nói chuyện về thị trưởng mới của thành phố Yamakawa. Người phụ nữ nói muốn thị trưởng bắt tay giải quyết vấn đề nào trước tiên? Hãy chú ý người phụ nữ.",
+      "Trong cuộc bầu cử lần này, thị trưởng mới đã được quyết định rồi nhỉ. Chị Nakata muốn thị trưởng bắt tay vào xử lý vấn đề nào trước tiên? Ở cuộc bầu cử này, việc kinh tế địa phương sa sút đã trở thành vấn đề lớn đấy.",
+      "Đúng thế thật. Nghe nói tìm chỗ làm việc cũng khó khăn lắm. Ừm, bố mẹ nhà tôi thì ngày càng có tuổi nên vấn đề chăm sóc người già tôi cũng bận tâm, nhưng vì nhà có con nhỏ nên tôi mong muốn giải quyết trước vấn đề thiếu bác sĩ nhi khoa hơn.",
+      "Nhà tôi cũng có con nhỏ nên tôi hiểu. Nhà tôi thì vợ vừa muốn đi làm vừa muốn nuôi dạy con, nên tôi mong trước hết hãy giải quyết vấn đề trường mẫu giáo.",
+      "À. Thiếu nhà trẻ mẫu giáo thì chính quyền địa phương nào cũng đang gặp phải nhỉ.",
+      "Người phụ nữ nói muốn thị trưởng bắt tay giải quyết vấn đề nào trước tiên?"
+    ],
+    "options_vi": [
+      "Vấn đề thiếu nơi làm việc (thiếu việc làm)",
+      "Vấn đề thiếu người chăm sóc người cao tuổi",
+      "Vấn đề thiếu bác sĩ khoa nhi",
+      "Vấn đề thiếu nhà trẻ mẫu giáo"
+    ],
+    "explain_vi": "Người phụ nữ tuy có nhắc đến việc làm và vấn đề chăm sóc bố mẹ già, nhưng cô nhấn mạnh việc mình muốn thị trưởng ưu tiên giải quyết trước tiên là tình trạng thiếu bác sĩ nhi: 「子どもがいるから、小児科の先生が足りないって問題を先に解決してほしいなあ」 (Vì nhà có trẻ nhỏ nên tôi muốn giải quyết trước vấn đề thiếu bác sĩ khoa nhi). Từ 「先に解決してほしい」 (muốn giải quyết trước) hoàn toàn khớp với câu hỏi 「まず取り組んでほしい」. Do đó, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Sai vì vấn đề kinh tế sa sút và khó tìm việc 「働くところ見つけるのも大変」 chỉ là tình hình chung được người đàn ông nhắc đến và cô đồng tình, không phải ưu tiên hàng đầu của cô.\nPhương án 2: Sai vì vấn đề chăm sóc người già 「介護の問題」 cô có bận tâm do bố mẹ nhiều tuổi, nhưng cô không chọn ưu tiên trước.\nPhương án 4: Sai vì mong muốn giải quyết vấn đề thiếu nhà trẻ mẫu giáo 「まずは保育所の問題に取り組んでほしい」 là ý kiến của người đàn ông, không phải của người phụ nữ.",
+    "vocab": [
+      {"w": "取り組む", "r": "とりくむ", "vi": "bắt tay vào giải quyết, nỗ lực xử lý"},
+      {"w": "落ち込む", "r": "おちこむ", "vi": "sa sút, suy thoái, sụt giảm"},
+      {"w": "介護", "r": "かいご", "vi": "chăm sóc người già/người bệnh"},
+      {"w": "小児科", "r": "しょうにか", "vi": "khoa nhi"},
+      {"w": "自治体", "r": "じちたい", "vi": "chính quyền địa phương"}
+    ]
+  },
+  {
+    "id": "n2-2017-07-m2-4",
+    "script_vi": [
+      "Tại phòng kế hoạch của một công ty, trưởng phòng và một nữ nhân viên đang nói chuyện. Tại sao trưởng phòng lại nói muốn nhờ nữ nhân viên này thuyết minh về kế hoạch?",
+      "Cô Honda này, về cuốn sổ tay mới mà phòng chúng ta đang lên kế hoạch ấy, cuốn sổ sinh ra từ ý tưởng của cô Honda đó.",
+      "Dạ vâng.",
+      "Tuần tới có cuộc họp với sự tham dự của các giám đốc bộ phận khác như bộ phận kinh doanh, ở đó chúng ta sẽ thuyết minh về kế hoạch sản phẩm đó. Vì vậy, tôi muốn nhờ cô Honda phụ trách phần thuyết minh đó.",
+      "Hả? Tôi ạ?",
+      "Ừ. Cô đã gắn bó với dự án này suốt từ đầu, với lại người nghĩ ra cuốn sổ đó chính là cô mà. Tôi cũng muốn cô nói về cả ý tưởng khởi xướng nữa.",
+      "Ôi, nhưng mà em chưa từng có kinh nghiệm thuyết trình sản phẩm ở các cuộc họp bao giờ cả.",
+      "À, có thể sẽ hơi run một chút, nhưng nếu có chuyện gì thì tôi sẽ ngồi bên cạnh hỗ trợ nên không sao đâu.",
+      "Vâng, em hiểu rồi ạ. Em sẽ cố gắng thử sức.",
+      "Tại sao trưởng phòng lại nói muốn nhờ nữ nhân viên này thuyết minh về kế hoạch?"
+    ],
+    "options_vi": [
+      "Vì nữ nhân viên là người đã nghĩ ra sản phẩm",
+      "Vì trưởng phòng không thể tham dự cuộc họp",
+      "Vì muốn cho nữ nhân viên có kinh nghiệm thuyết minh sản phẩm",
+      "Vì nữ nhân viên thuyết trình rất giỏi"
+    ],
+    "explain_vi": "Trưởng phòng muốn giao việc thuyết minh cho cô Honda vì cô chính là người đã khởi xướng ra ý tưởng sản phẩm này: 「この企画にずっとかかわってきたし、あれ思いついたの、本田さんだから。発想についても話してほしいんだ」 (Cô đã tham gia vào dự án này suốt, và người nghĩ ra sản phẩm đó chính là cô Honda. Tôi muốn cô chia sẻ cả về nguồn gốc ý tưởng nữa). Chi tiết 「あれ思いついたの、本田さんだから」 trùng khớp trực tiếp với đáp án đúng là phương án số 1.",
+    "traps_vi": "Phương án 2: Sai vì trưởng phòng vẫn tham dự cuộc họp và bảo sẽ ngồi cạnh hỗ trợ cô 「横から僕が助けるから」 chứ không phải ông vắng mặt.\nPhương án 3: Sai vì việc chưa có kinh nghiệm 「プレゼンテーションなどした経験がなくて」 là do cô Honda lo lắng nói ra, trưởng phòng không hề bảo muốn nhờ cô vì để rèn luyện kinh nghiệm cho cô.\nPhương án 4: Sai vì cô chưa từng thuyết trình trước cuộc họp bao giờ và đang rất lo sợ, hoàn toàn không có thông tin cô thuyết trình giỏi.",
+    "vocab": [
+      {"w": "手帳", "r": "てちょう", "vi": "sổ tay cá nhân"},
+      {"w": "思いつく", "r": "おもいつく", "vi": "nghĩ ra, nảy ra (ý tưởng)"},
+      {"w": "発想", "r": "はっそう", "vi": "sáng kiến, ý tưởng phát sinh"},
+      {"w": "関わる", "r": "かかわる", "vi": "liên quan, tham gia vào"}
+    ]
+  },
+  {
+    "id": "n2-2017-07-m2-5",
+    "script_vi": [
+      "Một người phụ nữ và một người đàn ông đang nói chuyện với nhau. Đối với người đàn ông, sức hút lớn nhất của việc leo núi là gì?",
+      "Anh Yamada này, nghe nói sở thích của anh là leo núi, vậy sức hút của việc leo núi là gì thế ạ?",
+      "Là gì nhỉ. Khó trả lời ngay được quá. Cứ bước từng bước trong thiên nhiên mà chẳng phải nghĩ ngợi gì thì có thể quên đi cuộc sống và những lo toan thường nhật.",
+      "À. Tức là được giải phóng khỏi cuộc sống đời thường nhỉ.",
+      "Ừm, nhưng khoảnh khắc chạm tới đỉnh núi mới là tuyệt vời nhất đấy. Cảm giác thỏa mãn khi đã đến đích bằng chính đôi chân của mình, điều này là đỉnh nhất, không lời nào tả xiết. Chính vì muốn nếm lại cảm giác đó mà tôi lại đi leo núi. Ừ, quả nhiên là cái này rồi.",
+      "Vậy ạ.",
+      "Cũng có người cho rằng việc cảm nhận thiên nhiên bằng toàn bộ cơ thể là sức hút lớn nhất đấy.",
+      "Nghe anh kể em thấy việc đi dạo giữa thiên nhiên thật tuyệt.",
+      "Ừ, lại còn rèn luyện được cơ bắp chân hông dẻo dai nữa đấy.",
+      "Đối với người đàn ông, sức hút lớn nhất của việc leo núi là gì?"
+    ],
+    "options_vi": [
+      "Được giải phóng khỏi cuộc sống đời thường",
+      "Có được cảm giác hoàn thành mục tiêu (cảm giác thành tựu)",
+      "Được thưởng thức, hòa mình vào thiên nhiên",
+      "Rèn luyện được đôi chân và hông chắc khỏe"
+    ],
+    "explain_vi": "Người đàn ông ban đầu ngập ngừng nhưng sau đó khẳng định cảm giác thỏa mãn khi chinh phục đỉnh núi bằng chính đôi chân mình mới là điều tuyệt vời nhất: 「山頂に着いた瞬間が最高なんだよ。自分の足でゴールに到達したっていう満足感、これが最高。なんとも言えないんだ。だから、またその気分を味わいたくて、山に行くんだ。うん、やっぱりこれだな」 (Khoảnh khắc lên tới đỉnh núi là tuyệt nhất. Cảm giác thỏa mãn khi tự chân mình đi đến đích, đây là đỉnh nhất... Quả nhiên chính là điều này rồi). Cụm 「ゴールに到達したっていう満足感」 (cảm giác thỏa mãn khi tới đích) chính là 「達成感が得られること」 (đạt được cảm giác thành tựu). Vì vậy, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Sai vì việc giải phóng khỏi cuộc sống đời thường 「日常から解放される」 chỉ là suy đoán của người phụ nữ khi nghe anh kể, sau đó anh đã phản bác bằng 「うーん」 để nêu ra điều quan trọng hơn.\nPhương án 3: Sai vì anh bảo cảm nhận thiên nhiên là sức hút lớn nhất đối với người khác 「一番の魅力っていう人もいるけどね」, chứ không phải với bản thân anh.\nPhương án 4: Sai vì rèn luyện chân hông dẻo dai 「足腰鍛えられる」 chỉ là lợi ích phụ được nhắc đến ở cuối câu chuyện, không phải sức hút lớn nhất mà anh khẳng định.",
+    "vocab": [
+      {"w": "到達", "r": "とうたつ", "vi": "đến nơi, đạt tới đích"},
+      {"w": "達成感", "r": "たっせいかん", "vi": "cảm giác thành tựu, mãn nguyện khi hoàn thành"},
+      {"w": "足腰", "r": "あしこし", "vi": "chân và hông, cơ thể phần dưới"},
+      {"w": "鍛える", "r": "きたえる", "vi": "rèn luyện, tôi luyện"}
+    ]
+  },
+  {
+    "id": "n2-2017-07-m2-6",
+    "script_vi": [
+      "Trên truyền hình, một phóng viên đang nói về một sở thú. Tại sao sở thú này gần đây lượng khách tham quan lại tăng lên?",
+      "Hôm nay tôi đang có mặt tại sở thú Minami, nơi đang thu hút rất nhiều sự chú ý. Sở thú này mở cửa từ 20 năm trước, thời đó từng có rất đông người ghé thăm với tư cách là sở thú có thể gặp được những loài động vật quý hiếm. Tuy nhiên, ở các sở thú mới gần đây có những hoạt động như cho động vật ăn trực tiếp nên lượng khách đến đây đã bị giảm sút. Vì vậy, sau khi nơi đây bắt đầu tổ chức sự kiện cho phép ngắm nhìn tận mắt cảnh voi và chim cánh cụt đi lại dạo bước trong khuôn viên, điều này đã thu hút sự yêu thích của đông đảo mọi người và lượng khách tham quan đã tăng vọt lên đáng kể. Hiện tại, để khách có thể quan sát cả tập tính ban đêm của động vật, sở thú cho biết cũng đang xem xét việc mở cửa ban đêm giới hạn vào dịp cuối tuần.",
+      "Tại sao sở thú này gần đây lượng khách tham quan lại tăng lên?"
+    ],
+    "options_vi": [
+      "Vì người ta đã có thể gặp được những loài động vật quý hiếm",
+      "Vì người ta đã có thể trực tiếp cho động vật ăn thức ăn",
+      "Vì người ta đã có thể ngắm nhìn dáng vẻ động vật đi lại ở khoảng cách gần",
+      "Vì người ta đã có thể quan sát được hoạt động ban đêm của động vật"
+    ],
+    "explain_vi": "Bài nói nêu rõ lý do giúp sở thú hút khách trở lại gần đây là nhờ sự kiện cho khách ngắm các loài vật đi dạo ngay trước mắt: 「そこで、象やペンギンが園内を歩く様子を目の前で見られるイベントを始めたところ、これが人気を集め、来場者数が大きくのびたそうです」 (Do đó, khi bắt đầu sự kiện có thể tận mắt ngắm nhìn cảnh voi hay chim cánh cụt đi bộ trong khuôn viên ngay trước mắt, việc này đã thu hút sự chú ý và lượng khách tăng lên đáng kể). Cụm 「歩く様子を目の前で見られる」 đồng nghĩa hoàn toàn với 「歩くすがたを近くで見られる」. Do đó, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Sai vì việc ngắm động vật quý hiếm 「珍しい動物に会える」 là điểm thu hút khách của sở thú thời điểm mới mở cửa 20 năm trước 「当時多くの人が訪れていました」, không phải lý do lượng khách tăng gần đây.\nPhương án 2: Sai vì việc cho ăn trực tiếp 「動物に直接餌をやる」 là dịch vụ của các sở thú mới mở gần đây khiến sở thú này bị sụt giảm khách, chứ không phải sở thú này làm.\nPhương án 4: Sai vì dịch vụ mở cửa ngắm động vật ban đêm 「夜間営業」 mới chỉ đang ở giai đoạn xem xét 「検討している」, chưa áp dụng vào thực tế.",
+    "vocab": [
+      {"w": "話題", "r": "わだい", "vi": "chủ đề nóng, được bàn tán sôi nổi"},
+      {"w": "減少", "r": "げんしょう", "vi": "giảm sút, sụt giảm"},
+      {"w": "来場者", "r": "らいじょうしゃ", "vi": "khách tham quan, người đến dự"},
+      {"w": "伸びる", "r": "のびる", "vi": "tăng trưởng, kéo dài, vươn lên"},
+      {"w": "検討", "r": "けんとう", "vi": "xem xét, cân nhắc"}
+    ]
+  }
+]
+```

@@ -1,0 +1,127 @@
+﻿load_backend: loaded CPU backend from D:\N2\_cong_cu\whisper_I\bin\ggml-cpu-haswell.dll
+whisper_init_from_file_with_params_no_state: loading model from 'D:/N2/_cong_cu/whisper_I/models/ggml-small.bin'
+whisper_init_with_params_no_state: use gpu    = 0
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 1
+whisper_init_with_params_no_state: backends   = 1
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51865
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 768
+whisper_model_load: n_audio_head  = 12
+whisper_model_load: n_audio_layer = 12
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 768
+whisper_model_load: n_text_head   = 12
+whisper_model_load: n_text_layer  = 12
+whisper_model_load: n_mels        = 80
+whisper_model_load: ftype         = 1
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 3 (small)
+whisper_model_load: adding 1608 extra tokens
+whisper_model_load: n_langs       = 99
+whisper_model_load:          CPU total size =   487.01 MB
+whisper_model_load: model size    =  487.01 MB
+whisper_backend_init_gpu: no GPU found
+whisper_init_state: kv self size  =   18.87 MB
+whisper_init_state: kv cross size =   56.62 MB
+whisper_init_state: kv pad  size  =    4.72 MB
+whisper_init_state: compute buffer (conv)   =   22.42 MB
+whisper_init_state: compute buffer (encode) =   33.85 MB
+whisper_init_state: compute buffer (cross)  =    6.20 MB
+whisper_init_state: compute buffer (decode) =   97.28 MB
+main: grammar:
+root ::= root_2 
+s0 ::= symbol s0_5 
+root_2 ::= s0 | 
+symbol ::= [^<U+000D><U+000A>] 
+s1 ::= symbol s1_7 
+s0_5 ::= s1 | 
+s2 ::= symbol s2_9 
+s1_7 ::= s2 | 
+s3 ::= symbol s3_11 
+s2_9 ::= s3 | 
+s4 ::= symbol s4_13 
+s3_11 ::= s4 | 
+s5 ::= symbol s5_15 
+s4_13 ::= s5 | 
+s6 ::= symbol s6_17 
+s5_15 ::= s6 | 
+s7 ::= symbol s7_19 
+s6_17 ::= s7 | 
+s8 ::= symbol s8_21 
+s7_19 ::= s8 | 
+s9 ::= symbol s9_23 
+s8_21 ::= s9 | 
+s10 ::= symbol s10_25 
+s9_23 ::= s10 | 
+s11 ::= symbol s11_27 
+s10_25 ::= s11 | 
+s12 ::= symbol s12_29 
+s11_27 ::= s12 | 
+s13 ::= symbol s13_31 
+s12_29 ::= s13 | 
+s14 ::= symbol s14_33 
+s13_31 ::= s14 | 
+s15 ::= symbol s15_35 
+s14_33 ::= s15 | 
+s16 ::= symbol s16_37 
+s15_35 ::= s16 | 
+s17 ::= symbol s17_39 
+s16_37 ::= s17 | 
+s18 ::= symbol s18_41 
+s17_39 ::= s18 | 
+s19 ::= symbol s19_43 
+s18_41 ::= s19 | 
+s20 ::= symbol s20_45 
+s19_43 ::= s20 | 
+s21 ::= symbol s21_47 
+s20_45 ::= s21 | 
+s22 ::= symbol s22_49 
+s21_47 ::= s22 | 
+s23 ::= symbol s23_51 
+s22_49 ::= s23 | 
+s24 ::= symbol s24_53 
+s23_51 ::= s24 | 
+s25 ::= symbol s25_55 
+s24_53 ::= s25 | 
+s26 ::= symbol s26_57 
+s25_55 ::= s26 | 
+s27 ::= symbol s27_59 
+s26_57 ::= s27 | 
+s28 ::= symbol s28_61 
+s27_59 ::= s28 | 
+s29 ::= symbol s29_63 
+s28_61 ::= s29 | 
+s30 ::= symbol s30_65 
+s29_63 ::= s30 | 
+s31 ::= symbol s31_67 
+s30_65 ::= s31 | 
+s32 ::= symbol s32_69 
+s31_67 ::= s32 | 
+s33 ::= symbol 
+s32_69 ::= s33 | 
+System.Management.Automation.RemoteException
+read_audio_data: reading audio data from 'D:/N2/_xu_ly_nghe/build/tmp_I/length-test.wav' ...
+read_audio_data: trying to decode with miniaudio
+System.Management.Automation.RemoteException
+system_info: n_threads = 4 / 8 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | 
+System.Management.Automation.RemoteException
+main: processing 'D:/N2/_xu_ly_nghe/build/tmp_I/length-test.wav' (64000 samples, 4.0 sec), 4 threads, 1 processors, 1 beams + best of 1, lang = ja, task = transcribe, timestamps = 1 ...
+System.Management.Automation.RemoteException
+
+[00:00:00.000 --> 00:00:02.840]  [龙意思]
+[00:00:02.840 --> 00:00:04.000]  6バンバン
+output_json: saving output to 'D:/N2/_xu_ly_nghe/build/tmp_I/length-test.wav.json'
+System.Management.Automation.RemoteException
+whisper_print_timings:     load time =  1308.27 ms
+whisper_print_timings:     fallbacks =   0 p /   0 h
+whisper_print_timings:      mel time =    36.59 ms
+whisper_print_timings:   sample time =  1292.52 ms /    14 runs (    92.32 ms per run)
+whisper_print_timings:   encode time =  3384.50 ms /     1 runs (  3384.50 ms per run)
+whisper_print_timings:   decode time = 14968.38 ms /    13 runs (  1151.41 ms per run)
+whisper_print_timings:   batchd time =   764.96 ms /     3 runs (   254.99 ms per run)
+whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)
+whisper_print_timings:    total time = 21864.22 ms

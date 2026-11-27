@@ -1,0 +1,251 @@
+{
+ "n2-2016-07-m1-1": {
+  "script_vi": [
+   "Một người đàn ông và một người phụ nữ đang nói chuyện qua điện thoại. Người đàn ông sẽ làm gì ngay sau đây?",
+   "Vâng, văn phòng thiết kế Sakura xin nghe.",
+   "Alo, tôi là Suzuki ở ngân hàng Minami, rất cảm ơn anh vì luôn hỗ trợ chúng tôi.",
+   "A, chào chị Suzuki, tôi vừa mới gửi tài liệu chị yêu cầu qua email xong đấy ạ.",
+   "Vâng, về việc đó thì sau khi xem qua, hình như nội dung lại khác với những gì bên tôi đã nhờ. Tôi nhớ là có nhờ anh chỉnh sửa tài liệu mà nhỉ.",
+   "Ủa, tài liệu vẫn chưa được thay đổi ạ? Thật vô cùng xin lỗi chị. Chắc là tôi đã đính kèm nhầm file trước khi sửa rồi ạ.",
+   "Vậy phiền anh gửi bản mới giúp tôi nhé.",
+   "Vâng, tôi sẽ gửi ngay lập tức.",
+   "Còn về lịch họp từ lần tới trở đi, sau khi kiểm tra tài liệu thì tôi xin phép trao đổi lại với anh sau nhé.",
+   "Tôi hiểu rồi ạ.",
+   "Người đàn ông sẽ làm gì ngay sau đây?"
+  ],
+  "options_vi": [
+   "Chỉnh sửa tài liệu",
+   "Gửi tài liệu đã chỉnh sửa",
+   "Quyết định ngày họp",
+   "Thảo luận về tài liệu"
+  ],
+  "explain_vi": "Người đàn ông nhận ra mình đã gửi nhầm file cũ trước khi sửa: 「間違って修正前のファイルを添付してしまったんだと思います」, điều này có nghĩa là tài liệu đã được sửa xong xuôi từ trước rồi. Khi người phụ nữ yêu cầu gửi bản mới 「では、すみませんが、新しいものを」, người đàn ông lập tức đồng ý: 「はい、直ちに」. Vì vậy, việc cần làm ngay là gửi bản tài liệu đã sửa, đáp án đúng là phương án số 2. Việc quyết định ngày họp hay thảo luận tài liệu được người phụ nữ dặn để sau khi kiểm tra xong mới bàn tiếp.",
+  "traps_vi": "Phương án 1: Dễ nhầm do người phụ nữ nhắc đến việc nhờ sửa tài liệu, nhưng thực tế người đàn ông đã sửa xong từ trước và chỉ gửi nhầm file cũ.\nPhương án 3: Lịch họp được người phụ nữ hẹn là sau khi xem xong tài liệu mới trao đổi lại (「資料を確認したあと、改めてご相談させてください」), không phải làm ngay.\nPhương án 4: Việc thảo luận về tài liệu cũng được hoãn lại sau khi đối tác nhận và kiểm tra xong file mới.",
+  "vocab": [
+   {
+    "w": "依頼",
+    "r": "いらい",
+    "vi": "nhờ vả, yêu cầu"
+   },
+   {
+    "w": "拝見",
+    "r": "はいけん",
+    "vi": "xem, nhìn (khiêm nhường ngữ)"
+   },
+   {
+    "w": "添付",
+    "r": "てんぷ",
+    "vi": "đính kèm"
+   },
+   {
+    "w": "直ちに",
+    "r": "ただちに",
+    "vi": "ngay lập tức"
+   },
+   {
+    "w": "打ち合わせ",
+    "r": "うちあわせ",
+    "vi": "cuộc họp, buổi trao đổi"
+   },
+   {
+    "w": "改めて",
+    "r": "あらためて",
+    "vi": "lại một lần nữa, để dịp khác"
+   }
+  ]
+ },
+ "n2-2016-07-m1-2": {
+  "script_vi": [
+   "Tại văn phòng, trưởng nhóm đang nói chuyện. Các nhân viên sau đây phải làm mới việc gì?",
+   "Mọi người ơi, trong cuộc họp tháng trước tôi có nói về việc cải thiện môi trường văn phòng, mọi người đã bắt tay vào làm chưa? Việc không để thông tin cá nhân bừa bãi trên bàn có vẻ mọi người đã thực hiện rất triệt để rồi. Trước đây tôi thường thấy nhiều máy tính dán đầy giấy ghi chú, nhưng gần đây đã không còn nữa. À, còn về những tài liệu cũ giờ không dùng đến nữa thì vẫn đang để nguyên trong thùng các-tông đấy nhỉ. Mọi người hãy sắp xếp gom vào file theo từng năm nhé. À, nhắc đến file, những thứ trong kệ đã được dán nhãn và sắp xếp gọn gàng, trông khác hẳn trước đây đấy.",
+   "Các nhân viên sau đây phải làm mới việc gì?"
+  ],
+  "options_vi": [
+   "Cất thông tin cá nhân vào ngăn kéo",
+   "Gỡ giấy ghi chú dán trên máy tính",
+   "Sắp xếp tài liệu cũ",
+   "Dán nhãn vào các file trên kệ"
+  ],
+  "explain_vi": "Câu hỏi yêu cầu tìm việc mà nhân viên phải bắt đầu làm thêm (mới phát sinh). Trưởng nhóm đã khen ngợi các việc như cất thông tin cá nhân, gỡ giấy ghi chú và dán nhãn file trên kệ vì nhân viên đều đã hoàn thành tốt. Chỉ riêng phần tài liệu cũ là vẫn nằm nguyên trong thùng các-tông, nên trưởng nhóm yêu cầu: 「年度ごとにファイルにまとめるなどしておいてください」 (Hãy sắp xếp gom vào file theo từng năm). Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Việc không để thông tin cá nhân trên bàn đã được nhân viên thực hiện triệt để từ trước (「徹底してくれているようですね」).\nPhương án 2: Giấy ghi chú trên máy tính trước đây có nhiều nhưng gần đây đã không còn nữa (「最近はなくなりました」), tức là đã dọn xong.\nPhương án 4: Các file trên kệ đã được dán nhãn và sắp xếp ngăn nắp từ trước khiến tủ tài liệu đẹp hẳn lên (「ラベルが付いて整理され、見違えるようになりましたね」).",
+  "vocab": [
+   {
+    "w": "改善",
+    "r": "かいぜん",
+    "vi": "cải thiện"
+   },
+   {
+    "w": "取り組む",
+    "r": "とりくむ",
+    "vi": "bắt tay vào làm, nỗ lực"
+   },
+   {
+    "w": "徹底",
+    "r": "てってい",
+    "vi": "triệt để, làm đến nơi đến chốn"
+   },
+   {
+    "w": "見違える",
+    "r": "みちがえる",
+    "vi": "nhìn khác hẳn, đẹp hơn hẳn"
+   }
+  ]
+ },
+ "n2-2016-07-m1-3": {
+  "script_vi": [
+   "Tại trường học, một cô giáo phụ trách câu lạc bộ hợp xướng đang nói chuyện với thầy hiệu trưởng. Cô giáo sẽ làm gì đầu tiên sau đây?",
+   "Thưa thầy hiệu trưởng, à, em nghe nói trước đây thầy từng chỉ đạo câu lạc bộ hợp xướng phải không ạ. Em có chuyện muốn xin ý kiến thầy về câu lạc bộ hợp xướng của trường mình. Thầy cho em xin một chút thời gian được không ạ?",
+   "Được chứ, có chuyện gì thế?",
+   "Hiện tại các em đang luyện tập để chuẩn bị cho cuộc thi, nhưng giọng hát của học sinh còn thiếu sức biểu cảm một chút. Em có nên tăng cường các bài tập cơ bản như cách phát âm luyện giọng không ạ?",
+   "Ừm, những lúc như thế thì thầy nghĩ nên nhìn lại tổng thể bài hát thì hơn.",
+   "Ơ, thay đổi bài hát ạ?",
+   "Không, ý thầy là dành thời gian để mọi người cùng nhau đọc lời bài hát và thấu hiểu sâu sắc ý nghĩa của nó cơ.",
+   "Dạ vâng.",
+   "Làm như vậy thì cách cảm nhận bài hát sẽ thay đổi, và việc gửi gắm cảm xúc vào bài hát cũng sẽ tốt hơn đấy.",
+   "Ra là vậy ạ.",
+   "Sau đó em cứ theo dõi tình hình, nếu thấy cần thiết thì tăng thêm việc rèn luyện thể lực cũng được. Vì để phát ra giọng vang và khỏe thì cũng cần thể lực tốt mà.",
+   "Em cảm ơn thầy nhiều ạ. Em sẽ làm ngay.",
+   "Cô giáo sẽ làm gì đầu tiên sau đây?"
+  ],
+  "options_vi": [
+   "Tăng cường luyện tập cách phát âm luyện giọng",
+   "Thay đổi bài hát",
+   "Cho học sinh suy nghĩ về ý nghĩa của bài hát",
+   "Tăng cường rèn luyện thể lực"
+  ],
+  "explain_vi": "Khi cô giáo xin lời khuyên về cách biểu cảm, thầy hiệu trưởng đã giải thích: 「みんなで歌詞を読んで、意味を深く理解する時間を取るっていう意味ですよ」 (Ý thầy là dành thời gian để mọi người cùng đọc lời và hiểu sâu ý nghĩa bài hát). Cô giáo đã đồng ý và quyết định thực hiện ngay: 「早速やってみます」. Vì vậy, việc cần làm trước tiên là cho học sinh hiểu ý nghĩa bài hát, đáp án đúng là phương án số 3. Việc rèn luyện thể lực chỉ là bước xem xét làm sau nếu cần thiết.",
+  "traps_vi": "Phương án 1: Đây là ý kiến thăm dò ban đầu của cô giáo (「基礎的な練習を強化したほうがいいんでしようか」), nhưng thầy hiệu trưởng đã hướng sang cách tiếp cận khác.\nPhương án 2: Cô giáo nghe câu nhìn lại tổng thể bài hát nên hiểu nhầm là đổi bài hát (「曲を変更するんですか」), nhưng thầy hiệu trưởng đã phủ nhận ngay (「いや...」).\nPhương án 4: Rèn thể lực là việc để theo dõi sau này rồi mới quyết định (「その後様子を見て、必要だったら」), không phải việc làm trước tiên.",
+  "vocab": [
+   {
+    "w": "乏しい",
+    "r": "とぼしい",
+    "vi": "nghèo nàn, thiếu thốn"
+   },
+   {
+    "w": "強化",
+    "r": "きょうか",
+    "vi": "tăng cường, đẩy mạnh"
+   },
+   {
+    "w": "歌詞",
+    "r": "かし",
+    "vi": "lời bài hát"
+   },
+   {
+    "w": "捉え方",
+    "r": "とらえかた",
+    "vi": "cách nắm bắt, cách cảm nhận"
+   },
+   {
+    "w": "感情を込める",
+    "r": "かんじょうをこめる",
+    "vi": "gửi gắm cảm xúc, dồn tình cảm"
+   }
+  ]
+ },
+ "n2-2016-07-m1-4": {
+  "script_vi": [
+   "Một nhân viên cửa hàng đồ gia dụng Home Center và một người phụ nữ đang nói chuyện qua điện thoại. Người phụ nữ phải làm gì trước khi đến Home Center?",
+   "Vâng, cửa hàng đồ gia dụng Aozora Home Center xin nghe.",
+   "Alo, tôi xem trên mạng thấy bên anh có dạy cách làm đồ gỗ nội thất phải không ạ?",
+   "Vâng, thứ Bảy tuần này chúng tôi có lớp trải nghiệm một ngày dành cho cha mẹ và con cái. Số lượng có hạn nên chị hãy đăng ký sớm nhé.",
+   "À, không phải lớp đó, mà tôi nghe nói có câu lạc bộ tập hợp định kỳ để làm những món đồ thực thụ một chút cơ. Tôi là người mới bắt đầu thôi ạ.",
+   "À, lớp đó thì diễn ra vào chiều Chủ nhật hằng tuần. Có một giáo viên hướng dẫn nên người mới bắt đầu cũng yên tâm nhé. Chị hãy mang theo ảnh chụp món đồ nội thất mà chị muốn làm nhé. Dù chỉ là để tham khảo thôi.",
+   "Tôi hiểu rồi. À, trên trang web có ghi là cần đăng ký hội viên...",
+   "Cái đó thì sau khi chị tham gia thử một lần, nếu quyết định tiếp tục thì đăng ký là được ạ.",
+   "Vậy ạ. Còn dụng cụ thì sao ạ?",
+   "Lần đầu tiên thì chị có thể dùng đồ ở đây. Về sau thì chị hãy mua dần dần cho đủ bộ nhé.",
+   "Tôi hiểu rồi. Vậy Chủ nhật tới tôi sẽ ghé qua. Tôi tên là Saito. Nhờ anh giúp đỡ nhé.",
+   "Người phụ nữ phải làm gì trước khi đến Home Center?"
+  ],
+  "options_vi": [
+   "Đăng ký lớp học trải nghiệm một ngày",
+   "Chuẩn bị ảnh chụp đồ nội thất",
+   "Đăng ký hội viên",
+   "Mua dụng cụ"
+  ],
+  "explain_vi": "Khi người phụ nữ chọn tham gia câu lạc bộ làm đồ nội thất định kỳ vào Chủ nhật, nhân viên cửa hàng đã dặn: 「作りたい家具の写真を持ってきてください」 (Chị hãy mang theo ảnh chụp món đồ nội thất muốn làm nhé). Như vậy, người phụ nữ cần chuẩn bị trước ảnh đồ nội thất trước khi đến, đáp án đúng là phương án số 2. Việc đăng ký hội viên thì sau khi tham gia lần đầu mới cần làm, còn dụng cụ thì buổi đầu được sử dụng đồ có sẵn ở cửa hàng.",
+  "traps_vi": "Phương án 1: Lớp trải nghiệm một ngày vào thứ Bảy là dành cho phụ huynh và con cái (「親子向けの一日体験教室」), người phụ nữ đã từ chối vì muốn tham gia câu lạc bộ định kỳ.\nPhương án 3: Việc đăng ký hội viên được nhân viên hướng dẫn là sau khi tham gia thử một lần rồi mới cần làm nếu muốn tiếp tục (「一度参加されてから、継続すると決められた時で結構です」).\nPhương án 4: Dụng cụ trong lần tham gia đầu tiên sẽ được mượn của cửa hàng (「初回は、このを使っていただけます」), sau này mới tự mua dần.",
+  "vocab": [
+   {
+    "w": "定員",
+    "r": "ていいん",
+    "vi": "số người quy định, chỉ tiêu"
+   },
+   {
+    "w": "本格的",
+    "r": "ほんかくてき",
+    "vi": "mang tính bài bản, thực thụ"
+   },
+   {
+    "w": "初心者",
+    "r": "しょしんしゃ",
+    "vi": "người mới bắt đầu"
+   },
+   {
+    "w": "あくまで",
+    "r": "あくまで",
+    "vi": "chỉ là, đơn thuần chỉ là"
+   },
+   {
+    "w": "揃える",
+    "r": "そろえる",
+    "vi": "chuẩn bị đầy đủ, sắm đủ bộ"
+   }
+  ]
+ },
+ "n2-2016-07-m1-5": {
+  "script_vi": [
+   "Tại văn phòng trường đại học, một người đàn ông và một người phụ nữ đang nói chuyện. Người phụ nữ sẽ làm gì đầu tiên sau đây?",
+   "Cô Yamamoto, về buổi hội thảo chuyên đề diễn ra vào ngày mai ở trường mình, việc chuẩn bị tôi nhờ đã tiến hành đến đâu rồi?",
+   "Dạ vâng. Tài liệu phát cho mọi người đều đã in xong hết rồi ạ.",
+   "Vậy thì cô hãy chuyển ngay đến hội trường nhé.",
+   "Vâng ạ.",
+   "Số lượng khá nhiều đấy. Cô nên tìm vài người phụ giúp thì hơn.",
+   "Sáng nay em đã gọi nhờ được 3 người rồi ạ. Cũng sắp đến giờ các bạn ấy tới rồi.",
+   "Thế à. Còn về chỗ ngồi trong hội trường, lần này có khách mời đến nên phải giữ chỗ cho họ. Cô hãy dán tờ giấy ghi chữ 'Ghế dành cho khách mời' vào 12 ghế ở khu vực chính giữa phía trước nhé.",
+   "Em hiểu rồi ạ.",
+   "Giấy dán vào ghế thì trong lúc nhóm của cô Yamamoto chuyển tài liệu tôi sẽ làm sẵn, lát nữa cô ghé lấy nhé.",
+   "Vâng ạ.",
+   "Còn bữa trưa mời giảng viên đến diễn thuyết thì thế nào rồi?",
+   "Cơm hộp thì em đã đặt trước xong rồi ạ, còn việc xác nhận giao hàng thì theo quy định sẽ làm vào sáng mai, nên em nhất định sẽ làm ạ.",
+   "Vậy à. Nhờ cô nhé.",
+   "Người phụ nữ sẽ làm gì đầu tiên sau đây?"
+  ],
+  "options_vi": [
+   "Chuyển tài liệu đến hội trường",
+   "Tìm người phụ giúp",
+   "Giữ chỗ cho khách mời",
+   "Đặt cơm hộp"
+  ],
+  "explain_vi": "Sau khi nghe báo cáo tài liệu đã in xong, người đàn ông yêu cầu làm ngay việc vận chuyển: 「では早速会場に運んでください」 (Vậy thì cô hãy chuyển ngay đến hội trường nhé). Người phụ nữ cũng đã nhờ sẵn người phụ giúp và họ sắp đến, nên việc vận chuyển tài liệu sẽ được thực hiện trước tiên. Do đó, đáp án đúng là phương án số 1. Việc dán giấy giữ chỗ khách mời sẽ làm sau khi chuyển tài liệu xong (「山本さんたちが資料を運んでる間に、私が作っておきますから、後で取りに来てくれますか」).",
+  "traps_vi": "Phương án 2: Người phụ nữ đã gọi nhờ được 3 người từ sáng rồi và họ sắp đến (「今朝声をかけて3人にお願いしてあります」), không cần phải đi tìm nữa.\nPhương án 3: Giấy dán giữ chỗ do người đàn ông làm trong lúc người phụ nữ vận chuyển tài liệu, nên việc dán giấy giữ chỗ sẽ diễn ra sau.\nPhương án 4: Cơm hộp đã được đặt xong từ trước (「お弁当の予約は済んでるんですが」), việc xác nhận giao hàng chỉ làm vào sáng ngày mai.",
+  "vocab": [
+   {
+    "w": "シンポジウム",
+    "r": "シンポジウム",
+    "vi": "hội thảo chuyên đề"
+   },
+   {
+    "w": "早速",
+    "r": "さっそく",
+    "vi": "ngay lập tức"
+   },
+   {
+    "w": "招待客",
+    "r": "しょうたいきゃく",
+    "vi": "khách mời"
+   },
+   {
+    "w": "講演",
+    "r": "こうえん",
+    "vi": "diễn thuyết, thuyết trình"
+   },
+   {
+    "w": "配達",
+    "r": "はいたつ",
+    "vi": "giao hàng"
+   }
+  ]
+ }
+}

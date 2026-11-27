@@ -1,0 +1,363 @@
+﻿=== 2015-07 2026-11-25T01:00:47
+2015-07 {"errors": [], "warnings": ["m1-5.mp3 low confidence", "m2-1.mp3 low confidence", "m3-5.mp3 low confidence", "m4-1.mp3 low confidence"], "answer_differences": [], "correlation": 0.913, "worst10": [{"id": "n2-2015-07-m5-3-1", "chars": 559, "speech_window": 176.8, "residual_sec": 51.1}, {"id": "n2-2015-07-m3-1", "chars": 293, "speech_window": 31.9, "residual_sec": -42.5}, {"id": "n2-2015-07-m2-1", "chars": 266, "speech_window": 32.3, "residual_sec": -33.2}, {"id": "n2-2015-07-m1-1", "chars": 372, "speech_window": 99.3, "residual_sec": 31.9}, {"id": "n2-2015-07-m1-5", "chars": 253, "speech_window": 14.5, "residual_sec": -31.3}, {"id": "n2-2015-07-m2-2", "chars": 318, "speech_window": 58.0, "residual_sec": -20.4}, {"id": "n2-2015-07-m5-1", "chars": 671, "speech_window": 131.8, "residual_sec": -19.0}, {"id": "n2-2015-07-m3-5", "chars": 318, "speech_window": 62.6, "residual_sec": -18.2}, {"id": "n2-2015-07-m1-2", "chars": 401, "speech_window": 89.6, "residual_sec": 17.0}, {"id": "n2-2015-07-m4-1", "chars": 62, "speech_window": 2.7, "residual_sec": -15.7}], "minimum_confidence": 0.257}
+=== 2014-12 2026-11-25T01:01:21
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2017-12 2026-11-25T01:01:22
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2011-07 2026-11-25T01:01:23
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2011-12 2026-11-25T01:01:24
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2010-12 2026-11-25T01:01:25
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2012-07 2026-11-25T01:01:26
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2012-12 2026-11-25T01:01:27
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2013-12 2026-11-25T01:01:27
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2018-07 2026-11-25T01:01:28
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2018-12 2026-11-25T01:01:29
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2019-12 2026-11-25T01:01:30
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2023-07 2026-11-25T01:01:32
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2019-07 2026-11-25T01:01:33
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2010-07 2026-11-25T01:01:35
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2013-07 2026-11-25T01:01:36
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2014-07 2026-11-25T01:01:37
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2015-12 2026-11-25T01:01:38
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2016-07 2026-11-25T01:01:39
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2016-12 2026-11-25T01:01:40
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+=== 2017-07 2026-11-25T01:01:41
+python.exe : Traceback (most recent call last):
+At C:\Users\user\AppData\Local\Temp\run_fix3.ps1:5 char:3
++   & "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 71, in <module>
+    try:run(ky)
+        ^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\run_ky.py", line 42, in run
+    from segment_audio import cut
+  File "D:\N2\_xu_ly_nghe\scripts\segment_audio.py", line 97
+    analysis=detect(path,dest)\n    try:segments=plan(blocks,analysis)\n    except 
+ValueError:segments=plan(blocks,analysis,cap=330)  # long two-part items (5τò¬ with 3-1/3-2) exceed 245 s
+                               ^
+SyntaxError: unexpected character after line continuation character
+ALLDONE

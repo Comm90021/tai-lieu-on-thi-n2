@@ -1,0 +1,3678 @@
+﻿codex.exe : OpenAI Codex v0.171.0-alpha.13.2
+At line:1 char:569
++ ... n_loai.md | & $codex exec --skip-git-repo-check -m gpt-6-luna -c mode ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (OpenAI Codex v0.171.0-alpha.13.2:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+--------
+workdir: d:\N2\_xu_ly_nghe
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a210e7-65db-7d92-a02e-528e9eccb7f0
+--------
+user
+# Đề bài: viết script DÒ + PHÂN LOẠI bản thu nghe JLPT N2 (chỉ đọc, không cắt)
+
+## Bối cảnh
+- Thư mục làm việc: `d:\N2\_xu_ly_nghe` (không phải git). 32 kỳ: 2010-07 … 2026-07 (danh sách: 
+`kiem_moc_cat.list_ky()`).
+- Audio gốc cả kỳ (mp3 ~45 phút): `run_ky.inputs(ky)[2]` (nằm ở `raw\<ky>\*.mp3`).
+- Cấu trúc câu hỏi mong đợi: `build\items\n2-<ky>.json` (xem hàm `items_in()` trong `scripts\cat_theo_moc.py` để biết 
+cách đếm số câu mỗi 問題1–5).
+- Các bản thu khác nhau về khuôn: có kỳ đọc đủ lời mở đầu + 「問題1」+ hướng dẫn + 例 + 「1番」…; có kỳ cũ gần như không có 
+hướng dẫn, chỉ có 「1番」; có kỳ có thêm lời chào kênh YouTube ở cuối/đầu; 問題5 câu 3 có hướng dẫn riêng 
+「まず話を聞いてください。それから2つの質問を聞いて…」; số câu có khi đọc 「一番」/「いちばん」. Script cắt hiện tại xử lý chung một kiểu nên phải chữa 
+tay từng kỳ. Mục tiêu của bước này: **đo từng bản thu, gán nó vào một "kiểu" (type)** để bước sau cắt theo kiểu.
+- Công cụ có sẵn, hãy IMPORT và dùng lại, KHÔNG sửa các file này:
+  - `scripts\cat_theo_moc.py`: `detect(source, work)` (silencedetect, cache `build\tmp_I\<ky>\silences.json`), 
+`extract()`, `MARK`, `END`, `INSTRUCTION`, `ANNOTATION`, `normalize()`, `items_in()`.
+  - `scripts\kiem_moc_cat.py`: `WHISPER`, `MODEL` (whisper.cpp small, chạy `-l ja -t 2`), `HIRA_NUM`, `kanji_val()`, 
+`norm()`, `read_whisper_json()` (đọc JSON whisper bỏ byte UTF-8 lỗi), `ffmpeg_path()`, `list_ky()`.
+- Python: `C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -I -X utf8`.
+
+## Việc phải làm
+Viết `scripts\phan_loai_audio.py`, dùng: `python ... scripts\phan_loai_audio.py <ky> [<ky> ...]` hoặc `--all`, tùy 
+chọn `--jobs N` (mặc định 2 kỳ song song; whisper luôn `-t 2`).
+
+Với mỗi kỳ:
+1. Lấy khoảng lặng bằng `detect()` (dùng cache sẵn có).
+2. Chọn **điểm dò** = điểm kết thúc mọi khoảng lặng ≥ 3.0 s, cộng thêm t=0. Với mỗi điểm cắt 1 clip 7 s (16 kHz mono) 
+và chép bằng whisper. Gom nhiều clip vào 1 lần gọi whisper-cli (nhiều `-f`) để chỉ nạp model 1 lần. Cache clip + JSON 
+ở `build\phan_loai\wav\<ky>\<ms>.wav(.json)`; chạy lại thì dùng cache, không chép lại.
+3. Chép thêm **đầu** (0–120 s) và **đuôi** (120 s cuối) của bản thu thành đoạn dài có mốc giờ từng câu (whisper `-oj`, 
+lấy `offsets`).
+4. Gắn nhãn cho text mỗi điểm dò (sau `normalize`, chấp nhận số Ả Rập / kanji / hiragana như `kiem_moc_cat`):
+   `SO:k` (đọc số câu k番), `MONDAI:n` (問題n), `HD` (lời hướng dẫn, regex `INSTRUCTION`), `VD` (例/例題), `CHUONG` (chú 
+thích chuông/nhạc `ANNOTATION`), `HET` (regex `END`), `HAI_CH` (2つの質問 / 質問1 / 質問2), `NGOAI` (nội dung ngoài đề: チャンネル, 
+登録, 動画, ご視聴, YouTube, 字幕…), `RONG` (không có chữ).
+5. Tính đặc trưng (features) và ghi `build\phan_loai\<ky>.json`:
+```json
+{
+  "ky": "2012-07", "duration": 2650.1,
+  "expected": {"1": 5, "2": 6, "3": 5, "4": 12, "5": 4},
+  "gaps": {"n_ge_3s": 0, "n_ge_8s": 0, "median_ge_3s": 0.0},
+  "head": [{"t": 0.0, "text": "..."}], "tail": [{"t": 2530.0, "text": "..."}],
+  "probes": [{"t": 123.4, "gap": 9.1, "text": "...", "tags": ["SO:3"]}],
+  "features": {
+    "mo_dau": "chuan | vao_thang | ngoai_de",
+    "mondai_doc": {"1": true, "2": true, "3": false, "4": false, "5": true},
+    "huong_dan": {"1": true, "...": false},
+    "vi_du": {"1": true, "...": false},
+    "so_cau_doc_ty_le": 0.92,
+    "so_cau_thieu": ["m2-3", "m4-7"],
+    "so_kanji_hira": false,
+    "chuong": false,
+    "het_tai": 2600.2,
+    "duoi_ngoai_de_s": 0.0,
+    "dau_ngoai_de_s": 0.0,
+    "m5_hai_cau_hoi": true
+  },
+  "kieu": "A", "kieu_phu": ["+NGOAI", "+2Q"], "ghi_chu": ["..."]
+}
+```
+   - `mo_dau`: `chuan` nếu 120 s đầu có lời mở đầu thi / 問題1 + hướng dẫn; `vao_thang` nếu vào thẳng 1番; `ngoai_de` nếu 
+trước nội dung đề có ≥ 10 s lời ngoài đề.
+   - `so_cau_doc_ty_le`: số câu (theo `expected`) tìm được nhãn `SO:k` ở một điểm dò nằm đúng thứ tự trong đúng 問題 / 
+tổng số câu. Ghép thứ tự đơn giản: đi lần lượt theo thời gian, `MONDAI:n` chuyển sang 問題n, `SO:k` thuộc 問題 hiện tại; 
+nếu không có `MONDAI` thì khi gặp `SO:1` sau `SO:k` lớn hơn thì coi là sang 問題 kế tiếp. `so_cau_thieu` liệt kê câu 
+không tìm thấy.
+   - `het_tai`: giờ của nhãn `HET` cuối cùng; `duoi_ngoai_de_s` = thời lượng có tiếng (không phải lặng) sau `het_tai` 
+hoặc sau câu cuối.
+6. **Gán kiểu tạm** (quy tắc ghi thành hằng số đầu file để sửa dễ):
+   - `A` (đầy đủ): `huong_dan` đúng ở ≥ 4/5 問題 và `so_cau_doc_ty_le` ≥ 0.8.
+   - `B` (chỉ đọc số câu): `huong_dan` ≤ 1/5 và `so_cau_doc_ty_le` ≥ 0.6.
+   - `C` (thiếu mốc): `so_cau_doc_ty_le` < 0.6.
+   - `M` (lai): còn lại.
+   - `kieu_phu`: `+NGOAI` (đầu hoặc đuôi ngoài đề ≥ 10 s), `+2Q` (m5 có HAI_CH), `+KANJI` (số đọc kanji/hiragana), 
+`+CHUONG`.
+7. Sau khi chạy, ghi/ cập nhật `build\phan_loai\tong_hop.md`: bảng 1 dòng/kỳ (ky | kiểu | kiểu phụ | mo_dau | 問題 có 
+đọc | hướng dẫn | 例 | tỷ lệ số câu | câu thiếu | het_tai | đuôi ngoài đề s) + cuối bảng đếm số kỳ mỗi kiểu. Bảng tổng 
+hợp đọc tất cả `<ky>.json` đang có (không chỉ kỳ vừa chạy).
+
+## Ràng buộc
+- CHỈ ĐỌC dữ liệu: không ghi gì ngoài `build\phan_loai\` và file script mới. Không động vào 
+`build\<ky>\segments.json`, `build\items\`, `build\tmp_I\` (trừ cache `silences.json` mà `detect()` tự tạo), audio 
+trên web `Luyen nghe N2\`.
+- Không sửa các script có sẵn.
+- Comment ngắn bằng tiếng Việt.
+
+## Kiểm thử rồi DỪNG
+Chạy thử 3 kỳ: `2025-12` (bản mới, đã cắt đúng), `2012-07` (bản cũ, ít hướng dẫn), `2019-07` (có lời chào kênh YouTube 
+ở cuối). Kiểm tra JSON hợp lệ và bảng `tong_hop.md` có 3 dòng. KHÔNG chạy `--all` (Opus sẽ tự chạy).
+
+## Báo cáo cuối (ngắn)
+Lệnh chạy, thời gian chạy mỗi kỳ, bảng 3 dòng của `tong_hop.md`, điểm nào chưa chắc trong quy tắc gán kiểu.
+
+
+codex
+Mình sẽ đọc hai script hiện có để bám đúng cách phát hiện khoảng lặng, chuẩn hóa và đếm câu; sau đó viết script mới và 
+chỉ chạy ba kỳ bạn chỉ định.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content scripts\\cat_theo_moc.py; 
+Get-Content scripts\\kiem_moc_cat.py" in D:\N2\_xu_ly_nghe
+ succeeded in 1721ms:
+"""TÃ¬m má»‘c lá»i Ä‘á»c vÃ  cáº¯t audio JLPT N2 theo cáº¥u trÃºc items."""
+
+import argparse
+import bisect
+import concurrent.futures
+import difflib
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+from collections import Counter
+from dataclasses import dataclass
+from pathlib import Path
+import unicodedata
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import kiem_moc_cat as check
+from asr_to_lines import seconds
+from run_ky import BUILD, WEB, inputs, save
+from segment_audio import ff, media
+
+WORK = BUILD / "tmp_I"
+MANIFEST = "segments.json"
+KINDS = ("DUNG", "SAI", "KHONG_RO")
+SILENCE_END = re.compile(r"silence_end: ([\d.]+)\s*\|\s*silence_duration: ([\d.]+)")
+MARK = re.compile(r"å•é¡Œ([1-5])(?!\d)|(?<!\d)(\d{1,2})ç•ª(?!ç›®|ç·š|å·|è¡—|åœ°)|(?:^|[ã€‚ï¼!])(?:ä¾‹é¡Œ|ä¾‹)(?=[:ï¼
+šã€‚ã€]|$)")
+END = re.compile(r"(è´è§£|è©¦é¨“|ãƒ†ã‚¹ãƒˆ).{0,12}(çµ‚ã‚ã‚Š|çµ‚äº†)|ã“ã‚Œã§.{0,6}(çµ‚ã‚ã‚Š|çµ‚äº†)")
+SPOKEN = dict(check.HIRA_NUM, ã—=4, ã—ã¡=7, ã=9)
+SPOKEN_RE = "|".join(sorted(SPOKEN, key=len, reverse=True))
+ANNOTATION = re.compile(r"[\[(](?:ãƒãƒ¼ãƒ³|ãƒãƒ³|ãƒ”ãƒ¼|ãƒ”ãƒ³ãƒãƒ³|éŸ³æ¥½|éŸ³å£°|æ‹æ‰‹|ç„¡éŸ³|é˜|ãƒ™ãƒ«|MUSIC|BLA
+NK_AUDIO)[\])]|[â™ªâ™«â™¬]+", re.I)
+INSTRUCTION = re.compile(r"ã¾ãšè³ªå•ã‚’èž|ã¾ãšè©±ã‚’èž|å•é¡Œç”¨ç´™|æœ€ã‚‚ã‚ˆã„ã‚‚ã®|ãã‚Œã‹ã‚‰è©±ã‚’èž|ä¾‹
+é¡Œ|^ä¾‹[ã€‚:ã€]|^æ¬¡ã®[å•é¡Œæ–‡]")
+
+
+def load(path):
+    # errors="replace": JSON cá»§a whisper.cpp cÃ³ thá»ƒ chá»©a kÃ½ tá»± UTF-8 bá»‹ cáº¯t Ä‘Ã´i (Opus 25/11)
+    return json.loads(path.read_bytes().decode("utf-8-sig", errors="replace"))
+
+
+def detect(source, work):
+    cache = work / "silences.json"
+    stamp = [source.stat().st_size, source.stat().st_mtime_ns]
+    if cache.is_file():
+        data = load(cache)
+        if data["source"] == stamp:
+            return data
+        raise ValueError(f"Nguá»“n audio Ä‘Ã£ Ä‘á»•i: {source}")
+    duration, _ = media(source)
+    result = subprocess.run(
+        [ff(), "-nostdin", "-nostats", "-i", str(source), "-map", "0:a:0",
+         "-af", "silencedetect=noise=-35dB:d=0.8", "-f", "null", "-"],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+    )
+    gaps = [(max(0, float(end) - float(length)), min(duration, float(end)))
+            for end, length in SILENCE_END.findall(result.stderr.decode("utf-8", "replace"))]
+    data = dict(source=stamp, duration=duration, gaps=gaps)
+    save(cache, data)
+    return data
+
+
+def extract(source, wav, start, duration):
+    subprocess.run(
+        [ff(), "-nostdin", "-v", "error", "-y", "-ss", f"{start:.4f}", "-i", str(source),
+         "-map", "0:a:0", "-t", str(duration), "-ar", "16000", "-ac", "1", str(wav)],
+        check=True,
+    )
+
+
+def transcribe(source, work, points, name, duration=4):
+    folder = work / name
+    folder.mkdir(parents=True, exist_ok=True)
+    wavs = {start: folder / f"{round(start * 1000):08d}.wav" for start in sorted(set(points))}
+    missing = []
+    transcripts = {}
+    for start, wav in wavs.items():
+        try:
+            transcripts[start] = load(Path(f"{wav}.json"))["transcription"]
+        except (FileNotFoundError, json.JSONDecodeError):
+            missing.append((start, wav))
+    if missing:
+        print(f"{name}: Whisper {len(missing)} Ã— {duration}s", flush=True)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+            list(pool.map(lambda job: extract(source, job[1], job[0], duration), missing))
+        cmd = [str(check.WHISPER), "-m", str(check.MODEL), "-l", "ja", "-t", "2",  # nhiá»u tiáº¿n trÃ¬nh song song 
+-> 2 luá»“ng (Opus 25/11)
+               "-ng", "-np", "-oj", "-ac", str(math.ceil(duration * 50) + 24),
+               "-bs", "1", "-bo", "1", "-nf"]
+        for _, wav in missing:
+            cmd.extend(("-f", str(wav)))
+        with (folder / "whisper.log").open("w", encoding="utf-8") as log:
+            subprocess.run(cmd, check=True, stdout=log, stderr=subprocess.STDOUT)
+        for start, wav in missing:
+            transcripts[start] = load(Path(f"{wav}.json"))["transcription"]
+    return [(start, transcripts[start]) for start in wavs]
+
+
+def cached_clips(work, name):
+    clips = []
+    for path in sorted((work / name).glob("*.wav.json")):
+        try:
+            origin = int(path.name.split(".", 1)[0]) / 1000
+            payload = load(path)
+        except (ValueError, FileNotFoundError):
+            # Whisper might still be writing a cache file after interruption.
+            continue
+        clips.append((origin, payload["transcription"]))
+    return clips
+
+
+def long_points(gaps, duration):
+    return [b for a, b in gaps if b - a >= 2.5 and b < duration - 0.65]
+
+
+def normalize(text):
+    text = unicodedata.normalize("NFKC", text)
+    text = re.sub(r"ã‚‚ã‚“ã ã„|ãƒ¢ãƒ³ãƒ€ã‚¤", "å•é¡Œ", text)
+    text = re.sub(r"[ã‚¡-ãƒ¶]+(?=ãƒãƒ³)", lambda m: "".join(chr(ord(c) - 96) for c in m[0]), text)
+    text = re.sub(r"(?<=[ã-ã‚“])ãƒãƒ³", "ã°ã‚“", text)
+    text = re.sub(rf"å•é¡Œ\s*({SPOKEN_RE})(?![ã-ã‚“])",
+                  lambda m: f"å•é¡Œ{SPOKEN[m[1]]}", text)
+    text = re.sub(rf"({SPOKEN_RE})\s*ã°ã‚“", lambda m: f"{SPOKEN[m[1]]}ç•ª", text)
+    return check.norm(text)
+
+
+def compact(text):
+    return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", text))
+
+
+@dataclass
+class Item:
+    file: str
+    section: int
+    number: int
+    prefixes: tuple
+    chars: int
+
+
+@dataclass
+class Cue:
+    time: float
+    kind: str
+    number: int
+    text: str
+    source: str
+    weight: float
+
+
+def items_in(root):
+    rows = {}
+    for group in root["mondai"]:
+        n = int(group["n"])
+        for item in group["items"]:
+            filename = Path(item["audio"]).name
+            if filename in rows:
+                continue
+            script = [line["ja"] for line in item["script"]]
+            prefixes = tuple(dict.fromkeys(filter(None, map(compact, [
+                *script[:1], item["question_ja"],
+            ]))))
+            chars = sum(map(len, script))
+            if n == 3:
+                # The choices are spoken and often absent from the script.
+                chars += sum(len(option["text"]) for option in item["options"]
+                             if all(option["text"] not in line for line in script))
+            rows[filename] = Item(filename, n, int(str(item["no"]).split("-")[0]), prefixes, chars)
+    return list(rows.values())
+
+
+def nearest_end(gaps, time, limit=1.5):
+    return min((gap for gap in gaps if gap[0] <= time <= gap[1] or abs(gap[1] - time) <= limit),
+               key=lambda gap: (abs(gap[1] - time), gap[0] - gap[1]), default=None)
+
+
+def timeline_cues(text, start, end, following, gaps, source, origin=None):
+    raw = normalize(text)
+    clean = ANNOTATION.sub("ã€‚", raw)
+    matches = list(MARK.finditer(clean))
+    emitted = []
+    for index, mark in enumerate(matches):
+        section, number = mark.groups()
+        prior = compact(clean[:mark.start()])
+        suffix_end = matches[index + 1].start() if index + 1 < len(matches) else len(clean)
+        suffix = clean[mark.end():suffix_end]
+        if len(suffix) < 12:
+            suffix += " " + following
+        kind = "section" if section else "number" if number else "example"
+        if kind == "number" and len(prior) > 7 and source != "lines":
+            continue
+        # A long Whisper line can include the preceding question and the
+        # silence before the cue. Localize the embedded cue using that silence.
+        if prior and source == "lines":
+            fraction = len(prior) / max(1, len(compact(clean)))
+            estimated = start + fraction * (end - start)
+            candidates = [(a, b) for a, b in gaps if start < b < end + 0.25]
+            gap = min(candidates, key=lambda ab: abs(ab[1] - estimated) - min(ab[1] - ab[0], 12) * 2.45,
+                      default=None)
+            if gap is None and len(prior) > 8:
+                continue
+            time = gap[1] if gap else estimated
+            weight = 0.88 if gap and gap[1] - gap[0] >= 2.5 else 0.69
+        else:
+            time = start
+            if origin is not None:
+                time = min(start, origin + 4)
+                gap = nearest_end(gaps, time) if time > origin + 1.25 else None
+                time = gap[1] if gap and gap[1] >= origin else origin
+            else:
+                gap = nearest_end(gaps, time)
+                if gap:
+                    time = gap[1]
+            weight = 0.96 if source == "lines" or origin is not None else 0.86
+        if section and prior and len(prior) > 12 and not INSTRUCTION.search(suffix):
+            continue
+        emitted.append(Cue(time, kind, int(section or number or 0), compact(suffix), source, weight))
+    if (not emitted and len(compact(clean)) >= 4 and
+            not re.search(r"è¦–è´|ãƒãƒ£ãƒ³ãƒãƒ«ç™»éŒ²|ã‚ã‚ŠãŒã¨ã†ã”ã–ã„ã¾ã—ãŸ", clean)):
+        time = origin if origin is not None else start
+        gap = nearest_end(gaps, time)
+        if source != "lines" or gap:
+            emitted.append(Cue(gap[1] if gap else time, "speech", 0, compact(clean), source, 0.75))
+    if END.search(clean):
+        gap = nearest_end(gaps, start)
+        emitted.append(Cue(gap[1] if gap else start, "end", 0, compact(clean), source, 0.9))
+    if not matches and INSTRUCTION.search(clean):
+        gap = nearest_end(gaps, start)
+        emitted.append(Cue(gap[1] if gap else start, "instruction", 0, compact(clean), source, 0.75))
+    return emitted
+
+
+def file_cues(segments, gaps):
+    cues = []
+    for i, row in enumerate(segments):
+        following = segments[i + 1]["text"] if i + 1 < len(segments) else ""
+        cues.extend(timeline_cues(row["text"], row["start"], row["end"], following, gaps, "lines"))
+    return cues
+
+
+def clip_cues(clips, gaps, name):
+    cues = []
+    for origin, segments in clips:
+        for index, row in enumerate(segments):
+            following = segments[index + 1]["text"] if index + 1 < len(segments) else ""
+            cues.extend(timeline_cues(row["text"], origin + seconds(row, "from"),
+                                      origin + seconds(row, "to"), following, gaps, name, origin))
+    return cues
+
+
+def checker_cues(report, old, gaps, offsets):
+    if not report:
+        return []
+    starts = {row["file"]: row["start"] for row in old["segments"]}
+    cues = []
+    for row in report["files"]:
+        name = Path(row["file"]).name
+        if name not in starts:
+            continue
+        start = starts[name]
+        a = offsets.get(name, 0)
+        cues.extend(timeline_cues(row["text"], start + a, start + 6, "", gaps, "checker"))
+    return cues
+
+
+def similarity(text, prefixes):
+    best = 0.0
+    for prefix in prefixes:
+        size = min(len(text), len(prefix), 22)
+        if size < 3:
+            continue
+        heard = text[:size]
+        expected = prefix[:size]
+        ratio = difflib.SequenceMatcher(None, heard, expected, autojunk=False).ratio()
+        best = max(best, ratio * min(1.0, size / 8))
+    return best
+
+
+def score_options(items, cues, gaps):
+    # Keep unsupported silence points as hypotheses for selecting pass 2.
+    options = [{b: (-4.2, None) for a, b in gaps if b - a >= 2.5} for _ in items]
+    for row in options:
+        row[0.0] = (-4.2, None)
+    for cue in cues:
+        if cue.kind not in ("speech", "number"):
+            continue
+        similarities = [similarity(cue.text, item.prefixes) for item in items]
+        strongest = max(similarities)
+        unique = sum(s >= strongest - 0.08 for s in similarities) == 1
+        for i, (item, match) in enumerate(zip(items, similarities)):
+            if cue.kind == "number" and cue.number == item.number:
+                score = 4.7 * cue.weight + 4 * match
+                if strongest > 0.75 and strongest - match > 0.30:
+                    score -= 5
+            elif match >= 0.72 and (unique or match >= 0.94):
+                score = (0.4 if cue.kind == "number" else 0) + 5.5 * match * cue.weight
+            else:
+                continue
+            if cue.source == "checker":
+                score -= 0.9 if cue.time < 1 else 0.45
+            if score > options[i].get(cue.time, (-math.inf, None))[0]:
+                options[i][cue.time] = (score, cue)
+    return options
+
+
+def expected_length(item):
+    if not item.chars:
+        return (85, 110, 85, 33, 140)[item.section - 1]
+    return (item.chars / (4.7 if item.section != 4 else 3.6) +
+            (12, 34, 11, 10, 22)[item.section - 1])
+
+
+def transition(previous, current, elapsed, headings):
+    expected = expected_length(previous)
+    if elapsed < max(11 if previous.section == 4 else 21, expected * 0.36):
+        return math.inf
+    if previous.section == current.section:
+        if elapsed > expected * 2.05 + 18:
+            return math.inf
+        return (math.log(elapsed / expected) / 0.31) ** 2
+    if elapsed > expected * 2 + 220:
+        return math.inf
+    # Crossing a section may add an entire example, or no example at all.
+    return (math.log(min(elapsed, expected) / expected) / 0.28) ** 2 + (
+        0 if headings else max(0, elapsed - expected - 15) / 42
+    )
+
+
+def align(items, cues, gaps, duration):
+    options = score_options(items, cues, gaps)
+    headings = [[cue.time for cue in cues if cue.kind == "section" and cue.number == n]
+                for n in range(1, 6)]
+    paths = []
+    for i, (item, candidates) in enumerate(zip(items, options)):
+        current = {}
+        for time, (score, cue) in candidates.items():
+            if i == 0:
+                if time < 280:
+                    current[time] = (score - time / (140 if headings[0] else 58), None, score, cue)
+                continue
+            previous = items[i - 1]
+            best = -math.inf
+            prior_time = None
+            for left, (prior_score, _, _, _) in paths[-1].items():
+                cross_section = previous.section != item.section
+                nearby = cross_section and any(left < heading < time for heading in headings[item.section - 1])
+                penalty = transition(previous, item, time - left, nearby)
+                if previous.section != item.section and nearby:
+                    penalty -= 3.2
+                value = prior_score + score - penalty
+                if value > best:
+                    best, prior_time = value, left
+            if prior_time is not None:
+                current[time] = (best, prior_time, score, cue)
+        if not current:
+            raise ValueError(f"KhÃ´ng tÃ¬m Ä‘Æ°á»£c chuá»—i má»‘c Ä‘áº¿n {item.file}")
+        paths.append(current)
+    expected = expected_length(items[-1])
+    last = max(paths[-1], key=lambda time: paths[-1][time][0]
+               - (math.log(max(1, duration - time) / expected) / 0.43) ** 2)
+    result = []
+    for row in reversed(paths):
+        _, left, score, cue = row[last]
+        result.append((last, score, cue))
+        last = left
+    return list(reversed(result))
+
+
+def missing_indices(items, aligned):
+    missing = set()
+    for i, (time, score, cue) in enumerate(aligned):
+        if score < 3.35 or cue is None:
+            missing.add(i)
+        if i and items[i - 1].section == items[i].section:
+            elapsed = time - aligned[i - 1][0]
+            if elapsed < expected_length(items[i - 1]) * 0.59:
+                missing.add(i - 1 if aligned[i - 1][1] < score else i)
+    return missing
+
+
+def missing_ranges(items, aligned, missing, duration, local=False):
+    times = [row[0] for row in aligned]
+    ranges = []
+    for i in sorted(missing):
+        left = next((times[j] + 1.5 for j in range(i - 1, -1, -1) if j not in missing), 0)
+        right = next((times[j] - 1.5 for j in range(i + 1, len(times)) if j not in missing), duration)
+        # Limit by duration of adjacent items when both belong to this section.
+        if i and items[i - 1].section == items[i].section:
+            expected = expected_length(items[i - 1])
+            left = max(left, times[i - 1] + expected * 0.38)
+            right = min(right, times[i - 1] + expected * 2)
+        if i + 1 < len(items) and items[i + 1].section == items[i].section:
+            expected = expected_length(items[i])
+            left = max(left, times[i + 1] - expected * 2)
+            right = min(right, times[i + 1] - expected * 0.38)
+        if local:
+            radius = 14 if times[i] > 20 else 20
+            left, right = max(left, times[i] - radius), min(right, times[i] + radius)
+        ranges.append((left, right))
+    return ranges
+
+
+def bell_gap(time, gaps, ends, bells):
+    gap = nearest_end(gaps, time)
+    if gap is None:
+        return None
+    index = bisect.bisect_left(ends, gap[1])
+    if not index:
+        if gap[0] <= 2.8 and 0.0 in bells:
+            return (0.0, 0.0)
+        return gap
+    previous = gaps[index - 1]
+    length = gap[0] - previous[1]
+    heard_bell = any(abs(previous[1] - at) <= 0.2 for at in bells)
+    acoustic_bell = (1.26 <= length <= 1.85 and 1.65 <= gap[1] - gap[0] <= 2.5
+                     and previous[1] - previous[0] >= 3.7)
+    if length <= 2.8 and (heard_bell or acoustic_bell):
+        return previous
+    return gap
+
+
+def before_audio(gap, time):
+    return round(max(gap[0], gap[1] - 0.16) if gap else time, 3)
+
+
+def finish_gap(gaps, duration, start, cues, old):
+    outro = min((cue.time for cue in cues if cue.kind == "end"
+                 and cue.time > max(start + 35, duration - 90)),
+                default=None)
+    if outro is not None:
+        gap = nearest_end(gaps, outro, 3.0)
+        if gap:
+            return gap
+    old_end = old["segments"][-1]["end"]
+    plausible = [(a, b) for a, b in gaps if a > start + 35 and b >= duration - 65
+                 and b - a >= 4]
+    if plausible:
+        return plausible[-1]
+    if gaps and duration - gaps[-1][1] <= 0.18 and gaps[-1][0] > start + 35:
+        return gaps[-1]
+    gap = nearest_end(gaps, old_end, 0.35)
+    if gap and duration - gap[1] < 4:
+        return gap
+    raise ValueError("ChÆ°a xÃ¡c nháº­n háº¿t lá»i cÃ¢u cuá»‘i trÃªn audio gá»‘c")
+
+
+def section_intro(n, left, first, last_item, cue_gap, cues, gaps, notes):
+    headings = [cue for cue in cues if cue.kind == "section" and cue.number == n
+                and left <= cue.time < first - 1]
+    if last_item:
+        earliest = left + expected_length(last_item) * 0.47
+        headings = [cue for cue in headings if cue.time >= earliest]
+    else:
+        earliest = 0.0
+    if headings:
+        heading = max(headings, key=lambda cue: (cue.weight, cue.time))
+        gap = nearest_end(gaps, heading.time)
+        return before_audio(gap, heading.time), gap, heading.weight
+
+    instructions = [cue for cue in cues if cue.kind in ("instruction", "example")
+                    and earliest <= cue.time < first - 1 and
+                    (not last_item or cue.time > left + expected_length(last_item) * 0.65)]
+    if instructions:
+        cue = min(instructions, key=lambda cue: cue.time)
+        gap = nearest_end(gaps, cue.time)
+        notes.append(f"m{n}-intro: xÃ¡c Ä‘á»‹nh báº±ng lá»i hÆ°á»›ng dáº«n/vÃ­ dá»¥")
+        return before_audio(gap, cue.time), gap, cue.weight
+
+    if n == 1 and first >= 1:
+        notes.append("m1-intro: pháº§n trÆ°á»›c cÃ¢u 1, khÃ´ng tháº¥y lá»i xÆ°á»›ng å•é¡Œ1")
+        return 0.0, None, 0.8
+    if cue_gap and cue_gap[1] - cue_gap[0] >= 1.16:
+        start = round(first - 1, 3)
+        notes.append(f"m{n}-intro: 1 s láº·ng trong khoáº£ng trÆ°á»›c sá»‘ cÃ¢u, khÃ´ng tháº¥y lá»i hÆ°á»›ng dáº«n")
+        return start, (cue_gap[0], start), 0.87
+    if n == 1 and first == 0:
+        notes.append("m1-intro: táº¡o 1 s láº·ng vÃ¬ chuÃ´ng báº¯t Ä‘áº§u ngay á»Ÿ giÃ¢y 0")
+        return 0.0, None, 0.92
+    raise ValueError(f"m{n}-intro: chÆ°a tÃ¬m Ä‘Æ°á»£c 1 s liÃªn tá»¥c trÆ°á»›c cÃ¢u 1 Ä‘á»ƒ táº¡o intro")
+
+
+def make_plan(items, aligned, cues, gaps, duration, old, bells, notes):
+    unresolved = missing_indices(items, aligned)
+    if unresolved:
+        names = ", ".join(items[i].file for i in sorted(unresolved))
+        raise ValueError(f"CÃ²n má»‘c chÆ°a Ä‘á»§ báº±ng chá»©ng: {names}")
+    ends = [b for _, b in gaps]
+    entries = []
+    previous = None
+    for item, (time, score, cue) in zip(items, aligned):
+        gap = bell_gap(time, gaps, ends, bells)
+        start = before_audio(gap, time)
+        if previous is None or previous.section != item.section:
+            left = entries[-1][1] if entries else 0
+            intro, intro_gap, confidence = section_intro(
+                item.section, left, start, previous, gap, cues, gaps, notes,
+            )
+            entries.append((f"m{item.section}-intro.mp3", intro, intro_gap, confidence))
+        confidence = min(cue.weight, 0.98 if score >= 5 else 0.84)
+        entries.append((item.file, start, gap, confidence))
+        previous = item
+
+    last = finish_gap(gaps, duration, entries[-1][1], cues, old)
+    entries.append((None, before_audio(last, last[1]), last, 1))
+    segments = []
+    for (name, start, _, confidence), (_, boundary, gap, _) in zip(entries, entries[1:]):
+        end = boundary
+        tail = max(start, gap[0]) if gap else end
+        end = min(end, tail + 12)
+        # Some recordings start with the first bell. The generated intro
+        # consumes no source samples, so its source interval is empty.
+        if name == "m1-intro.mp3" and end == start == 0:
+            segments.append(dict(file=name, start=0, end=0, dur=1, answer_gap=0,
+                                 confidence=round(confidence, 3)))
+            continue
+        if end <= start or (name.endswith("-intro.mp3") and end - start < 0.999):
+            raise ValueError(f"{name}: khoáº£ng thá»i gian {start}â€“{end} khÃ´ng há»£p lá»‡")
+        segments.append(dict(file=name, start=start, end=round(end, 3),
+                             dur=round(end - start, 3), answer_gap=round(max(0, end - tail), 3),
+                             confidence=round(confidence, 3)))
+    discard = []
+    previous_end = 0
+    for row in segments:
+        if row["start"] > previous_end:
+            discard.append([previous_end, row["start"]])
+        previous_end = row["end"]
+    if previous_end < duration:
+        discard.append([previous_end, duration])
+    originals = {row["file"] for row in old["segments"]}
+    if {row["file"] for row in segments} != originals:
+        raise ValueError("TÃªn file theo items lá»‡ch vá»›i segments hiá»‡n táº¡i")
+    return dict(source_duration=duration, segments=segments, discarded=discard)
+
+
+def ratio_outliers(root, segments):
+    result = []
+    by_file = {row["file"]: row for row in segments}
+    for group in root["mondai"]:
+        for item in group["items"]:
+            audio = by_file[Path(item["audio"]).name]
+            length = audio["dur"] - audio["answer_gap"]
+            chars = sum(len(row["ja"]) for row in item["script"])
+            ratio = chars / length if length > 0 else 0
+            if not 1.6 <= ratio <= 7.5:
+                why = "thiáº¿u script" if not chars else None
+                result.append(dict(id=item["id"], ratio=round(ratio, 3), reason=why))
+    return result
+
+
+def prepare(ky, source, work, root, old, report):
+    audio = detect(source, work)
+    gaps = audio["gaps"]
+    duration = audio["duration"]
+    lines = BUILD / "asr" / ky / "lines.json"
+    items = items_in(root)
+    offsets = {Path(row["file"]).name: 1.85 for row in (report or {}).get("files", [])
+               if re.match(r"^\s*[(\[](?:ãƒãƒ¼ãƒ³|éŸ³æ¥½)", normalize(row["text"]))}
+    cues = checker_cues(report, old, gaps, offsets)
+    # Opus 25/11: má»‘c nghe kiá»ƒm tay (whisper cá»a sá»• 30 s) cho chá»— thiáº¿u báº±ng chá»©ng â€” 
+tmp_I/<ky>/moc_tay.json
+    manual = work / "moc_tay.json"
+    if manual.is_file():
+        for row in load(manual):
+            g = nearest_end(gaps, row["time"])
+            cues.append(Cue(g[1] if g else row["time"], row.get("kind", "number"), int(row["number"]),
+                            compact(row.get("text", "")), "tay", float(row.get("weight", 0.95))))
+    notes = []
+    bells = []
+    if lines.is_file():
+        cues.extend(file_cues(load(lines), gaps))
+    prior_long = cached_clips(work, "pass1")
+    prior_short = cached_clips(work, "pass2")
+    cues.extend(clip_cues(prior_long, gaps, "pass1"))
+    cues.extend(clip_cues(prior_short, gaps, "pass2"))
+    bells.extend(bell_points(prior_long))
+    bells.extend(bell_points(prior_short))
+    aligned = align(items, cues, gaps, duration)
+    missing = missing_indices(items, aligned)
+    if not lines.is_file() or missing:
+        points = long_points(gaps, duration)
+        if lines.is_file():
+            ranges = missing_ranges(items, aligned, missing, duration)
+            points = [b for b in points if any(a <= b <= z for a, z in ranges)]
+        elif not (work / "pass2" / "00000000.wav.json").exists():
+            points.insert(0, 0.0)
+        clips = transcribe(source, work, points, "pass1")
+        cues.extend(clip_cues(clips, gaps, "pass1"))
+        bells.extend(bell_points(clips))
+        aligned = align(items, cues, gaps, duration)
+        missing = missing_indices(items, aligned)
+    else:
+        points = []
+    refine_first = aligned[0][0] < 1 and (not aligned[0][2] or aligned[0][2].source == "checker")
+    ends = [b for _, b in gaps]
+    intro_ranges = []
+    for item, (time, _, _) in zip(items, aligned):
+        if item.number != 1 or item.section == 1:
+            continue
+        gap = bell_gap(time, gaps, ends, bells)
+        if not gap or gap[1] - gap[0] < 1.16:
+            intro_ranges.append((time - 8, time + 5))
+    try:
+        finish_gap(gaps, duration, aligned[-1][0], cues, old)
+        refine_end = False
+    except ValueError:
+        refine_end = True
+    if missing or refine_first or refine_end or intro_ranges:
+        ranges = missing_ranges(items, aligned, missing, duration, local=True) + intro_ranges
+        if refine_first:
+            ranges.append((0, 20))
+        if refine_end:
+            ranges.append((duration - 55, duration))
+        already = set(points)
+        short = [b for a, b in gaps if b not in already and b < duration - 1 and
+                 any(first <= b <= last for first, last in ranges)]
+        if 0 in missing or refine_first:
+            short.append(0.0)
+        clips = transcribe(source, work, short, "pass2")
+        bells.extend(bell_points(clips))
+        cues.extend(clip_cues(clips, gaps, "pass2"))
+        aligned = align(items, cues, gaps, duration)
+    save(work / "alignment.json", [
+        dict(file=item.file, time=time, score=round(score, 2), cue=vars(cue) if cue else None)
+        for item, (time, score, cue) in zip(items, aligned)
+    ])
+    plan = make_plan(items, aligned, cues, gaps, duration, old, bells, notes)
+    return plan, notes
+
+
+def bell_points(clips):
+    pattern = re.compile(r"^\s*[(\[]?(?:ãƒãƒ¼ãƒ³|ãƒ”ãƒ³ãƒãƒ³|é˜|ãƒ™ãƒ«|é³´ãå£°|éŽ®é—‡)")
+    return [start for start, segments in clips
+            if segments and pattern.match(unicodedata.normalize("NFKC", segments[0]["text"]))]
+
+
+def encode(source, stage, row):
+    output = stage / row["file"]
+    if row["start"] == row["end"]:
+        audio_input = ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono"]
+    else:
+        audio_input = ["-ss", str(row["start"]), "-i", str(source)]
+    # Same seek, channel and encoding parameters as segment_audio.cut.encode.
+    subprocess.run(
+        [ff(), "-nostdin", "-v", "error", "-y", *audio_input,
+         "-map", "0:a:0", "-t", str(row["dur"]), "-map_metadata", "-1", "-ac", "1",
+         "-c:a", "libmp3lame", "-b:a", "48k", str(output)],
+        check=True, stderr=subprocess.PIPE,
+    )
+    duration, metadata = media(output)
+    if abs(duration - row["dur"]) > 0.18 or "mono" not in metadata or "48 kb/s" not in metadata:
+        raise ValueError(f"{row['file']}: thá»i lÆ°á»£ng hoáº·c Ä‘á»‹nh dáº¡ng mÃ£ hÃ³a sai")
+
+
+def publish(ky, source, work, root, plan):
+    dest = BUILD / ky
+    source_items = BUILD / "items" / f"n2-{ky}.json"
+    audio = WEB / "audio" / ky
+    backup_items = WORK / "bak" / source_items.name
+    backup_audio = WORK / "bak_audio" / ky
+    backup_segments = dest / "segments.before_moc.json"
+    backup_items.parent.mkdir(parents=True, exist_ok=True)
+    backup_audio.parent.mkdir(parents=True, exist_ok=True)
+    stage = work / "stage"
+    stage.mkdir(exist_ok=True)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(lambda row: encode(source, stage, row), plan["segments"]))
+
+    if not backup_segments.exists():
+        shutil.copy2(dest / MANIFEST, backup_segments)
+    if not backup_items.exists():
+        shutil.copy2(source_items, backup_items)
+    if not backup_audio.exists():
+        pending_backup = work / "backup_audio_pending"
+        if pending_backup.exists():
+            shutil.rmtree(pending_backup)
+        shutil.copytree(audio, pending_backup)
+        pending_backup.replace(backup_audio)
+
+    indexed = {row["file"]: row for row in plan["segments"]}
+    for group in root["mondai"]:
+        for item in group["items"]:
+            segment = indexed[Path(item["audio"]).name]
+            item["dur"] = segment["dur"]
+            item["answer_gap"] = segment["answer_gap"]
+
+    journal = work / "publication.json"
+    save(journal, {"state": "publishing"})
+    try:
+        for row in plan["segments"]:
+            filename = row["file"]
+            (stage / filename).replace(audio / filename)
+        save(source_items, root)
+        save(dest / MANIFEST, plan)
+        save(journal, {"state": "published"})
+    except BaseException:
+        restore(ky, work, plan)
+        raise
+
+
+def restore(ky, work, plan):
+    dest = BUILD / ky
+    audio = WEB / "audio" / ky
+    filename = f"n2-{ky}.json"
+    for row in plan["segments"]:
+        name = row["file"]
+        shutil.copy2(WORK / "bak_audio" / ky / name, audio / name)
+    shutil.copy2(WORK / "bak" / filename, BUILD / "items" / filename)
+    shutil.copy2(dest / "segments.before_moc.json", dest / MANIFEST)
+    save(work / "publication.json", {"state": "restored"})
+
+
+def stats(report):
+    counts = Counter(row["ket_qua"] for row in (report or {}).get("files", []))
+    return {kind: counts[kind] for kind in KINDS} if report else None
+
+
+def verify(ky, work, plan, notes, ratios):
+    report_path = check.OUT / f"{ky}.json"
+    started = work / "verification_started.json"
+    if not started.exists():
+        if report_path.exists():
+            shutil.copy2(report_path, work / "kiem_moc.before.json")
+            report_path.unlink()
+        save(started, {"started": True})
+    # Use the same reachable ffmpeg as the encoder if tools.json points to
+    # a Winget installation the current Windows process cannot launch.
+    checker = [
+        sys.executable, "-I", "-X", "utf8", "-c",
+        "import runpy, sys; script, ffmpeg, ky = sys.argv[1:]; "
+        "entry = runpy.run_path(script)['main']; "
+        "entry.__globals__['ffmpeg_path'] = lambda: ffmpeg; "
+        "sys.argv = [script, ky]; entry()",
+        str(Path(check.__file__)), ff(), ky,
+    ]
+    validator = [sys.executable, "-I", "-X", "utf8",
+                 str(Path(__file__).with_name("validate_nghe.py")), ky]
+    validation_path = BUILD / ky / "validation.json"
+    previous_validation = validation_path.stat().st_mtime_ns if validation_path.exists() else None
+    with (work / "kiem_moc.log").open("w", encoding="utf-8") as log:
+        with (work / "validate.log").open("w", encoding="utf-8") as validation_log:
+            with subprocess.Popen(validator, stdout=validation_log, stderr=subprocess.STDOUT) as process:
+                subprocess.run(checker, stdout=log, stderr=subprocess.STDOUT, check=True)
+                process.wait()
+    report = load(report_path)
+    if not validation_path.is_file() or validation_path.stat().st_mtime_ns == previous_validation:
+        raise ValueError("validate_nghe.py khÃ´ng ghi bÃ¡o cÃ¡o má»›i")
+    validation = load(validation_path)
+    evidence = {row["file"]: row for row in load(work / "alignment.json")}
+    short = {row["file"] for row in plan["segments"]
+             if row["file"].endswith("-intro.mp3") and row["dur"] < 5}
+    other = []
+    for row in report["files"]:
+        if row["ket_qua"] != "KHONG_RO":
+            continue
+        name = Path(row["file"]).name
+        if name in evidence and evidence[name]["cue"] and evidence[name]["score"] >= 3.35:
+            continue
+        if name in short or any(note.startswith(f"{Path(name).stem}:") for note in notes):
+            continue
+        other.append(name)
+    counts = stats(report)
+    verified = not (
+        counts["SAI"] or other or validation["errors"] or any(not row["reason"] for row in ratios)
+    )
+    if verified:
+        backup_audio = WORK / "bak_audio" / ky
+        if backup_audio.exists():
+            shutil.rmtree(backup_audio)
+    return dict(status="Ä‘áº¡t" if verified else "Ä‘Ã£ cáº¯t, cÃ²n lá»—i kiá»ƒm", files=len(plan["segments"]),
+                check=counts, validator=validation["errors"], unclear=other, ratios=ratios, notes=notes)
+
+
+def run(ky, dry_run=False):
+    work = WORK / ky
+    work.mkdir(parents=True, exist_ok=True)
+    report_path = check.OUT / f"{ky}.json"
+    old_report = load(report_path) if report_path.exists() else None
+    old = load(BUILD / ky / MANIFEST)
+    root = load(BUILD / "items" / f"n2-{ky}.json")
+    source = inputs(ky)[2]
+    journal = work / "publication.json"
+    plan_path = work / "plan.json"
+    result_path = work / "result.json"
+    if journal.exists() and load(journal)["state"] == "publishing":
+        if dry_run:
+            raise ValueError("CÃ³ láº§n ghi dá»Ÿ; cháº¡y cháº¿ Ä‘á»™ thÆ°á»ng Ä‘á»ƒ phá»¥c há»“i")
+        restore(ky, work, load(plan_path)["plan"])
+        return run(ky)
+    if journal.exists() and load(journal)["state"] == "published" and not dry_run:
+        if result_path.exists():
+            previous_result = load(result_path)
+            if previous_result.get("check") is not None and "validator" in previous_result:
+                return previous_result
+        draft = load(plan_path)
+        return verify(ky, work, draft["plan"], draft["notes"], draft["ratios"])
+    if journal.exists() and load(journal)["state"] == "published":
+        draft = load(plan_path)
+        return dict(status="Ä‘Ã£ cáº¯t", files=0, shifted=draft["shifted"],
+                    ratios=draft["ratios"], notes=draft["notes"])
+
+    plan, notes = prepare(ky, source, work, root, old, old_report)
+    if old_report is None and report_path.exists():
+        old_report = load(report_path)
+    original = {row["file"]: row["start"] for row in old["segments"]}
+    shifted = [row["file"] for row in plan["segments"]
+               if abs(row["start"] - original[row["file"]]) > 2.0005]
+    ratios = ratio_outliers(root, plan["segments"])
+    save(plan_path, dict(plan=plan, notes=notes, ratios=ratios, shifted=shifted))
+    counts = stats(old_report)
+    if not shifted:
+        return dict(status="khá»›p", files=0, check=counts, notes=notes, ratios=[])
+    # CAT_EP_CAT=1 (Opus 25/11): cáº¯t láº¡i dÃ¹ kiá»ƒm Ä‘áº§u-file khÃ´ng cÃ³ SAI (lá»—i chá»‰ lá»™ á»Ÿ kiem_cuoi, vd 
+2011-07 m5)
+    if counts and not counts["SAI"] and __import__("os").environ.get("CAT_EP_CAT") != "1":
+        return dict(status="giá»¯ nguyÃªn, kiá»ƒm cÅ© khÃ´ng cÃ³ SAI", files=0, check=counts,
+                    shifted=shifted, notes=notes, ratios=[])
+    # CAT_BO_KIEM_CU=1 (Opus 25/11): ká»³ Ä‘Ã£ cÃ³ báº±ng chá»©ng lá»‡ch â†’ bá» bÆ°á»›c kiá»ƒm báº£n cáº¯t cÅ© cho 
+nhanh;
+    # báº£n cáº¯t má»›i váº«n Ä‘Æ°á»£c verify() kiá»ƒm Ä‘áº§y Ä‘á»§, audio cÅ© Ä‘Ã£ sao lÆ°u trong publish().
+    if counts is None and __import__("os").environ.get("CAT_BO_KIEM_CU") != "1":
+        if dry_run:
+            return dict(status="chá» bÃ¡o cÃ¡o kiá»ƒm cÅ©", files=0, shifted=shifted, notes=notes, ratios=[])
+        previous_wavs = check.WAV_ROOT
+        check.WAV_ROOT = work / "kiem_hien_co"
+        try:
+            old_report = {"ky": ky, "files": check.process_ky(ky, ff())}
+        finally:
+            check.WAV_ROOT = previous_wavs
+        save(work / "kiem_cu_tu_chay.json", old_report)
+        counts = stats(old_report)
+        if not counts["SAI"]:
+            return dict(status="giá»¯ nguyÃªn, kiá»ƒm cÅ© khÃ´ng cÃ³ SAI", files=0, check=counts,
+                        shifted=shifted, notes=notes, ratios=[])
+    if dry_run:
+        return dict(status="dry-run", files=0, check=counts, shifted=shifted, notes=notes, ratios=ratios)
+    publish(ky, source, work, root, plan)
+    return verify(ky, work, plan, notes, ratios)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("ky", choices=sorted(check.list_ky()))
+    parser.add_argument("--dry-run", action="store_true", help="chá»‰ tÃ¬m má»‘c vÃ  xuáº¥t dá»± kiáº¿n vÃ o tmp_I")
+    args = parser.parse_args()
+    # Opus 25/11: khÃ³a theo ká»³ â€” náº¿u tiáº¿n trÃ¬nh khÃ¡c cÃ²n sá»‘ng Ä‘ang giá»¯ khÃ³a thÃ¬ thoÃ¡t, khÃ´ng 
+cáº¯t chá»“ng
+    lock = WORK / args.ky / "DANG_CHAY.lock"
+    if lock.is_file():
+        try:
+            pid = int(lock.read_text().strip())
+            alive = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True,
+                                   text=True).stdout.find(str(pid)) >= 0
+        except (OSError, ValueError):
+            alive = False
+        if alive and pid != __import__("os").getpid():
+            print(args.ky, json.dumps(dict(status="luá»“ng khÃ¡c Ä‘ang cháº¡y", pid=pid), ensure_ascii=False), 
+flush=True)
+            return 0
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    lock.write_text(str(__import__("os").getpid()))
+    try:
+        result = run(args.ky, args.dry_run)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        work = WORK / args.ky
+        journal = work / "publication.json"
+        if journal.is_file() and load(journal)["state"] == "published":
+            draft = load(work / "plan.json")
+            result = dict(status="Ä‘Ã£ cáº¯t, chÆ°a kiá»ƒm xong", error=str(exc),
+                          files=len(draft["plan"]["segments"]), ratios=draft["ratios"])
+        else:
+            result = dict(status="bá» dá»Ÿ", error=str(exc), files=0)
+    if not args.dry_run:
+        save(WORK / args.ky / "result.json", result)
+    print(args.ky, json.dumps(result, ensure_ascii=False), flush=True)
+    return int(result["status"] in ("bá» dá»Ÿ", "Ä‘Ã£ cáº¯t, cÃ²n lá»—i kiá»ƒm",
+                                    "Ä‘Ã£ cáº¯t, chÆ°a kiá»ƒm xong", "chá» bÃ¡o cÃ¡o kiá»ƒm cÅ©"))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+"""Kiem tra moc cat audio dau-cau bang whisper.cpp (chi kiem, khong sua audio/items).
+
+Chay:  py -I -X utf8 kiem_moc_cat.py          (toan bo 32 ky)
+       py -I -X utf8 kiem_moc_cat.py 2018-12   (mot ky)
+       py -I -X utf8 kiem_moc_cat.py --thu    (thu 2 file cua 1 ky, khong ghi ket qua)
+"""
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+BASE = Path(r'd:\N2\Luyen nghe N2')
+ITEMS = Path(r'd:\N2\_xu_ly_nghe\build\items')
+OUT = Path(r'd:\N2\_xu_ly_nghe\build\kiem_moc')
+WAV_ROOT = OUT / 'wav'
+TSV = OUT / 'tong_hop.tsv'
+WHISPER = Path(r'd:\N2\_cong_cu\whisper_I\bin\whisper-cli.exe')
+MODEL = Path(r'd:\N2\_cong_cu\whisper_I\models\ggml-small.bin')
+TOOLS = Path(r'd:\N2\_xu_ly_nghe\tools.json')
+
+ORDER_FIRST = ['2018-12', '2016-12', '2016-07', '2012-12', '2013-12', '2015-07',
+               '2020-12', '2014-12', '2013-07', '2011-07', '2018-07', '2019-12',
+               '2014-07', '2010-12', '2011-12']
+
+KANJI = {'ä¸€': 1, 'äºŒ': 2, 'ä¸‰': 3, 'å››': 4, 'äº”': 5, 'å…­': 6, 'ä¸ƒ': 7, 'å…«': 8, 'ä¹': 9}
+HIRA_NUM = {'ã„ã¡': 1, 'ã«': 2, 'ã•ã‚“': 3, 'ã‚ˆã‚“': 4, 'ã”': 5, 'ã‚ã': 6, 'ãªãª': 7,
+            'ã¯ã¡': 8, 'ãã‚…ã†': 9, 'ã˜ã‚…ã†': 10, 'ã˜ã‚…ã†ã„ã¡': 11, 'ã˜ã‚…ã†ã«': 12}
+
+
+def ffmpeg_path():
+    with open(TOOLS, encoding='utf-8-sig') as f:
+        return json.load(f)['ffmpeg']
+
+
+def list_ky():
+    kys = []
+    for p in ITEMS.iterdir():
+        m = re.fullmatch(r'n2-(\d{4}-\d{2})\.json', p.name)
+        if m:
+            kys.append(m.group(1))
+    rest = sorted((k for k in kys if k not in ORDER_FIRST), reverse=True)
+    return [k for k in ORDER_FIRST if k in kys] + rest
+
+
+def kanji_val(s):
+    total, cur = 0, 0
+    for ch in s:
+        if ch == 'å':
+            total += (cur or 1) * 10
+            cur = 0
+        else:
+            cur = KANJI[ch]
+    return total + cur
+
+
+def norm(t):
+    t = t.translate(str.maketrans('ï¼ï¼‘ï¼’ï¼“ï¼”ï¼•ï¼–ï¼—ï¼˜ï¼™', '0123456789'))
+    t = re.sub(r'\s+', '', t)
+    t = re.sub(r'[ä¸€äºŒä¸‰å››äº”å…­ä¸ƒå…«ä¹å]+(?=ç•ª)', lambda m: str(kanji_val(m.group(0))), t)
+    t = re.sub(r'å•é¡Œ([ä¸€äºŒä¸‰å››äº”å…­])', lambda m: 'å•é¡Œ' + str(KANJI.get(m.group(1), 6)), t)
+    t = 
+re.sub(r'(ã˜ã‚…ã†ã„ã¡|ã˜ã‚…ã†ã«|ã˜ã‚…ã†|ã„ã¡|ã«|ã•ã‚“|ã‚ˆã‚“|ã”|ã‚ã|ãªãª|ã¯ã¡|ãã‚…ã†)ã°ã‚“',
+               lambda m: f'{HIRA_NUM[m.group(1)]}ç•ª', t)
+    return t
+
+
+def check_item(t, k):
+    """t = text da chuan hoa. Tra ve DUNG / SAI / KHONG_RO."""
+    if any(int(j) != k for j in re.findall(r'(\d+)ç•ª', t)):
+        return 'SAI'
+    if 'å•é¡Œ' in t or 'ä¾‹' in t:
+        return 'SAI'
+    if re.search(rf'(?<!\d){k}ç•ª', t[:20]):
+        return 'DUNG'
+    return 'KHONG_RO'
+
+
+def check_intro(t, n):
+    if re.match(r'^[^\d]{0,3}\d+ç•ª', t):
+        return 'SAI'
+    nums = re.findall(r'å•é¡Œ(\d)', t)
+    if any(int(x) != n for x in nums):
+        return 'SAI'
+    if 'å•é¡Œ' in t:
+        return 'DUNG'
+    return 'KHONG_RO'
+
+
+def run_whisper(wavs, log_path):
+    # -ac 320 (~6,4 s ngá»¯ cáº£nh) + giáº£i mÃ£ tham lam: clip chá»‰ 6 s, nhanh hÆ¡n ~4-5 láº§n so vá»›i máº·c 
+Ä‘á»‹nh 30 s
+    cmd = [str(WHISPER), '-m', str(MODEL), '-l', 'ja', '-t', '2', '-ng', '-np', '-oj',
+           '-ac', '320', '-bs', '1', '-bo', '1', '-nf']
+    for w in wavs:
+        cmd += ['-f', str(w)]
+    with open(log_path, 'w', encoding='utf-8') as log:
+        subprocess.run(cmd, check=True, stdout=log, stderr=subprocess.STDOUT)
+
+
+def read_whisper_json(wav):
+    jp = Path(str(wav) + '.json')
+    if not jp.exists():
+        jp = wav.with_suffix('.json')
+    # whisper.cpp Ä‘Ã´i khi cáº¯t Ä‘Ã´i kÃ½ tá»± UTF-8 giá»¯a 2 token -> Ä‘á»c bá» qua byte lá»—i
+    with open(jp, encoding='utf-8', errors='replace') as f:
+        data = json.load(f)
+    return ''.join(seg.get('text', '') for seg in data.get('transcription', []))
+
+
+def collect_files(ky):
+    """Tra ve dict: duong_dan_tuong_doi_mp3 -> (expected_label, loai, n_hoac_k)."""
+    with open(ITEMS / f'n2-{ky}.json', encoding='utf-8') as f:
+        data = json.load(f)
+    files = {}
+    for md in data['mondai']:
+        n = int(md['n'])
+        if md.get('intro_audio'):
+            files.setdefault(md['intro_audio'], (f'å•é¡Œ{n}(intro)', 'intro', n))
+        for it in md['items']:
+            k = int(str(it['no']).split('-')[0])
+            files.setdefault(it['audio'], (f'{k}ç•ª', 'item', k))
+    return files
+
+
+def process_ky(ky, ffmpeg, thu=False):
+    files = collect_files(ky)
+    items = list(files.items())
+    if thu:
+        items = items[:2]
+    wdir = WAV_ROOT / ky
+    wdir.mkdir(parents=True, exist_ok=True)
+    jobs, results = [], []
+    for rel, info in items:
+        src = BASE / rel
+        if not src.exists():
+            results.append({'file': rel, 'expected': info[0], 'text': '(thieu file)', 'ket_qua': 'KHONG_RO'})
+            continue
+        dst = wdir / (Path(rel).stem + '.wav')
+        subprocess.run([ffmpeg, '-y', '-loglevel', 'error', '-i', str(src),
+                        '-t', '6', '-ar', '16000', '-ac', '1', str(dst)], check=True)
+        jobs.append((rel, dst, info))
+    if not jobs:
+        return results
+    log_path = wdir / 'whisper.log'
+    run_whisper([j[1] for j in jobs], log_path)
+    if thu:
+        for rel, dst, _ in jobs:
+            print('WAV:', dst, '| JSON exists:', Path(str(dst) + '.json').exists(),
+                  '| alt exists:', dst.with_suffix('.json').exists())
+            print('TEXT raw:', read_whisper_json(dst))
+            print('TEXT norm:', norm(read_whisper_json(dst)))
+        return None
+    for rel, dst, (expected, kind, num) in jobs:
+        raw = read_whisper_json(dst)
+        t = norm(raw)
+        ket = check_intro(t, num) if kind == 'intro' else check_item(t, num)
+        results.append({'file': rel, 'expected': expected, 'text': raw, 'ket_qua': ket})
+    return results
+
+
+def write_outputs(ky, results):
+    with open(OUT / f'{ky}.json', 'w', encoding='utf-8') as f:
+        json.dump({'ky': ky, 'files': results}, f, ensure_ascii=False, indent=2)
+    new = not TSV.exists()
+    with open(TSV, 'a', encoding='utf-8') as f:
+        if new:
+            f.write('ky\tfile\texpected\tket_qua\ttext\n')
+        for r in results:
+            text = r['text'].replace('\t', ' ').replace('\n', ' ').replace('\r', ' ')[:60]
+            f.write(f"{ky}\t{r['file']}\t{r['expected']}\t{r['ket_qua']}\t{text}\n")
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    WAV_ROOT.mkdir(parents=True, exist_ok=True)
+    ffmpeg = ffmpeg_path()
+    if '--thu' in sys.argv:
+        process_ky('2018-12', ffmpeg, thu=True)
+        return
+    kys = list_ky()
+    if len(sys.argv) > 1:
+        if len(sys.argv) != 2 or sys.argv[1] not in kys:
+            raise SystemExit("Cach dung: kiem_moc_cat.py [--thu | YYYY-MM]")
+        kys = [sys.argv[1]]
+    for ky in kys:
+        if (OUT / f'{ky}.json').exists():
+            print(ky, 'da co, bo qua', flush=True)
+            continue
+        print('Bat dau', ky, flush=True)
+        results = process_ky(ky, ffmpeg)
+        write_outputs(ky, results)
+        shutil.rmtree(WAV_ROOT / ky, ignore_errors=True)
+        ng = {k: sum(1 for r in results if r['ket_qua'] == k) for k in ('DUNG', 'SAI', 'KHONG_RO')}
+        print('Xong', ky, ng, flush=True)
+
+
+if __name__ == '__main__':
+    main()
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content scripts\\cat_theo_moc.py 
+-Encoding UTF8 | Select-Object -First 75; Get-Content scripts\\kiem_moc_cat.py -Encoding UTF8 | Select-Object -First 
+65; Get-Content scripts\\run_ky.py -Encoding UTF8 | Select-Object -First 100" in D:\N2\_xu_ly_nghe
+ succeeded in 1146ms:
+"""Tìm mốc lời đọc và cắt audio JLPT N2 theo cấu trúc items."""
+
+import argparse
+import bisect
+import concurrent.futures
+import difflib
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+from collections import Counter
+from dataclasses import dataclass
+from pathlib import Path
+import unicodedata
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import kiem_moc_cat as check
+from asr_to_lines import seconds
+from run_ky import BUILD, WEB, inputs, save
+from segment_audio import ff, media
+
+WORK = BUILD / "tmp_I"
+MANIFEST = "segments.json"
+KINDS = ("DUNG", "SAI", "KHONG_RO")
+SILENCE_END = re.compile(r"silence_end: ([\d.]+)\s*\|\s*silence_duration: ([\d.]+)")
+MARK = re.compile(r"問題([1-5])(?!\d)|(?<!\d)(\d{1,2})番(?!目|線|号|街|地)|(?:^|[。！!])(?:例題|例)(?=[:：。、]|$)")
+END = re.compile(r"(聴解|試験|テスト).{0,12}(終わり|終了)|これで.{0,6}(終わり|終了)")
+SPOKEN = dict(check.HIRA_NUM, し=4, しち=7, く=9)
+SPOKEN_RE = "|".join(sorted(SPOKEN, key=len, reverse=True))
+ANNOTATION = re.compile(r"[\[(](?:チーン|チン|ピー|ピンポン|音楽|音声|拍手|無音|鐘|ベル|MUSIC|BLANK_AUDIO)[\])]|[♪♫♬]+", re.I)
+INSTRUCTION = re.compile(r"まず質問を聞|まず話を聞|問題用紙|最もよいもの|それから話を聞|例題|^例[。:、]|^次の[問題文]")
+
+
+def load(path):
+    # errors="replace": JSON của whisper.cpp có thể chứa ký tự UTF-8 bị cắt đôi (Opus 25/11)
+    return json.loads(path.read_bytes().decode("utf-8-sig", errors="replace"))
+
+
+def detect(source, work):
+    cache = work / "silences.json"
+    stamp = [source.stat().st_size, source.stat().st_mtime_ns]
+    if cache.is_file():
+        data = load(cache)
+        if data["source"] == stamp:
+            return data
+        raise ValueError(f"Nguồn audio đã đổi: {source}")
+    duration, _ = media(source)
+    result = subprocess.run(
+        [ff(), "-nostdin", "-nostats", "-i", str(source), "-map", "0:a:0",
+         "-af", "silencedetect=noise=-35dB:d=0.8", "-f", "null", "-"],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+    )
+    gaps = [(max(0, float(end) - float(length)), min(duration, float(end)))
+            for end, length in SILENCE_END.findall(result.stderr.decode("utf-8", "replace"))]
+    data = dict(source=stamp, duration=duration, gaps=gaps)
+    save(cache, data)
+    return data
+
+
+def extract(source, wav, start, duration):
+    subprocess.run(
+        [ff(), "-nostdin", "-v", "error", "-y", "-ss", f"{start:.4f}", "-i", str(source),
+         "-map", "0:a:0", "-t", str(duration), "-ar", "16000", "-ac", "1", str(wav)],
+        check=True,
+    )
+
+
+def transcribe(source, work, points, name, duration=4):
+    folder = work / name
+    folder.mkdir(parents=True, exist_ok=True)
+    wavs = {start: folder / f"{round(start * 1000):08d}.wav" for start in sorted(set(points))}
+"""Kiem tra moc cat audio dau-cau bang whisper.cpp (chi kiem, khong sua audio/items).
+
+Chay:  py -I -X utf8 kiem_moc_cat.py          (toan bo 32 ky)
+       py -I -X utf8 kiem_moc_cat.py 2018-12   (mot ky)
+       py -I -X utf8 kiem_moc_cat.py --thu    (thu 2 file cua 1 ky, khong ghi ket qua)
+"""
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+BASE = Path(r'd:\N2\Luyen nghe N2')
+ITEMS = Path(r'd:\N2\_xu_ly_nghe\build\items')
+OUT = Path(r'd:\N2\_xu_ly_nghe\build\kiem_moc')
+WAV_ROOT = OUT / 'wav'
+TSV = OUT / 'tong_hop.tsv'
+WHISPER = Path(r'd:\N2\_cong_cu\whisper_I\bin\whisper-cli.exe')
+MODEL = Path(r'd:\N2\_cong_cu\whisper_I\models\ggml-small.bin')
+TOOLS = Path(r'd:\N2\_xu_ly_nghe\tools.json')
+
+ORDER_FIRST = ['2018-12', '2016-12', '2016-07', '2012-12', '2013-12', '2015-07',
+               '2020-12', '2014-12', '2013-07', '2011-07', '2018-07', '2019-12',
+               '2014-07', '2010-12', '2011-12']
+
+KANJI = {'一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9}
+HIRA_NUM = {'いち': 1, 'に': 2, 'さん': 3, 'よん': 4, 'ご': 5, 'ろく': 6, 'なな': 7,
+            'はち': 8, 'きゅう': 9, 'じゅう': 10, 'じゅういち': 11, 'じゅうに': 12}
+
+
+def ffmpeg_path():
+    with open(TOOLS, encoding='utf-8-sig') as f:
+        return json.load(f)['ffmpeg']
+
+
+def list_ky():
+    kys = []
+    for p in ITEMS.iterdir():
+        m = re.fullmatch(r'n2-(\d{4}-\d{2})\.json', p.name)
+        if m:
+            kys.append(m.group(1))
+    rest = sorted((k for k in kys if k not in ORDER_FIRST), reverse=True)
+    return [k for k in ORDER_FIRST if k in kys] + rest
+
+
+def kanji_val(s):
+    total, cur = 0, 0
+    for ch in s:
+        if ch == '十':
+            total += (cur or 1) * 10
+            cur = 0
+        else:
+            cur = KANJI[ch]
+    return total + cur
+
+
+def norm(t):
+    t = t.translate(str.maketrans('０１２３４５６７８９', '0123456789'))
+    t = re.sub(r'\s+', '', t)
+    t = re.sub(r'[一二三四五六七八九十]+(?=番)', lambda m: str(kanji_val(m.group(0))), t)
+    t = re.sub(r'問題([一二三四五六])', lambda m: '問題' + str(KANJI.get(m.group(1), 6)), t)
+    t = re.sub(r'(じゅういち|じゅうに|じゅう|いち|に|さん|よん|ご|ろく|なな|はち|きゅう)ばん',
+               lambda m: f'{HIRA_NUM[m.group(1)]}番', t)
+    return t
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "raw"
+BUILD = ROOT / "build"
+WEB = ROOT.parent / "Luyen nghe N2"
+
+
+def save(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
+
+
+def inputs(ky):
+    manifest = json.loads((RAW / "manifest.json").read_text(encoding="utf-8-sig"))
+    row = next(r for r in manifest["exams"] if r["ky"] == ky)
+    folder = RAW / ky
+    def pick(files):
+        return next(folder / f["name"] for f in files if (folder / f["name"]).is_file())
+    return (pick(row["script_pdf"]), pick(sorted(row["de_pdf"], key=lambda f: ("260603" in f["name"], f.get("update", 
+False)), reverse=True)), folder / row["mp3"]["name"], RAW / "_dap_an" / manifest["answer_pdf"]["name"])
+
+
+def run(ky):
+    import importlib.util, os
+    if importlib.util.find_spec("pypdfium2") is None or importlib.util.find_spec("numpy") is None:
+        bundled=Path.home()/".cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe"
+        if not bundled.is_file():
+            raise RuntimeError("Install pypdfium2, Pillow and numpy in the selected interpreter")
+        import subprocess
+        subprocess.run([str(bundled),"-I","-X","utf8",__file__,ky],check=True)
+        return
+    from parse_script import parse
+    from parse_options import printed, read_key
+    from segment_audio import cut
+    from make_items import make
+    from validate_nghe import validate
+    dest=BUILD/ky;dest.mkdir(parents=True,exist_ok=True)
+    script,paper,mp3,answer=inputs(ky)
+    blocks=parse(ky,script,dest)
+    counts={n:sum(max(1,len(b["subs"])) for (m,no),b in blocks.items() if n==m) for n in range(1,6)}
+    if not all(counts.values()):raise ValueError(f"missing section: {counts}")
+    source=printed(paper,ky,blocks,WEB)
+    keys=read_key(answer,ky,counts)
+    seg=cut(ky,mp3,blocks,dest)
+    root,diffs,warnings=make(ky,blocks,source,keys,seg)
+    save(dest/"audit.json",dict(counts=counts,diffs=diffs,warnings=warnings,official=keys))
+    save(dest/"candidate.json",root)
+    result=validate(ky,root)
+    if result["errors"]:raise ValueError(f'{len(result["errors"])} validation errors')
+    save(BUILD/"items"/f"n2-{ky}.json",root)
+    return result
+
+
+if __name__=="__main__":
+    cli=argparse.ArgumentParser()
+    choice=cli.add_mutually_exclusive_group(required=True)
+    choice.add_argument("ky",nargs="?",choices=None)
+    choice.add_argument("--all-downloaded",action="store_true")
+    args=cli.parse_args()
+    exams=[e["ky"] for e in json.loads((RAW/"manifest.json").read_text("utf-8-sig"))["exams"] if 
+"2020-12"<=e["ky"]<="2026-07" and (RAW/e["ky"]).is_dir()] if args.all_downloaded else [args.ky]
+    failed=False
+    for ky in exams:
+        try:run(ky)
+        except Exception:
+            import traceback
+            traceback.print_exc();failed=True
+            if ky=="2026-07":break
+    sys.exit(int(failed))
+
+apply patch
+patch: completed
+D:\N2\_xu_ly_nghe\scripts\phan_loai_audio.py
+diff --git a/scripts/phan_loai_audio.py b/scripts/phan_loai_audio.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ac62b6672e36bb7c2c894453d9be95d38f9d0204
+--- /dev/null
++++ b/scripts/phan_loai_audio.py
+@@ -0,0 +1,207 @@
++"""Do va phan loai khuon doc audio JLPT N2, chi doc audio goc."""
++import argparse
++import concurrent.futures
++import json
++import re
++import sys
++import time
++import unicodedata
++from pathlib import Path
++
++sys.dont_write_bytecode = True
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import cat_theo_moc as cat
++import kiem_moc_cat as check
++from run_ky import BUILD, inputs, save
++
++# Nguong gan kieu, de sua khi doi quy tac.
++FULL_GUIDES = 4
++FULL_RATIO = 0.8
++NUMBER_RATIO_B = 0.6
++MAX_CLIPS_PER_WHISPER = 80
++OUT = BUILD / "phan_loai"
++WAV = OUT / "wav"
++OUTSIDE = re.compile(r"チャンネル|登録|動画|ご視聴|YouTube|字幕", re.I)
++TWO_Q = re.compile(r"2つの質問|質問[１２12]")
++
++
++def read(path):
++    return json.loads(path.read_bytes().decode("utf-8-sig", errors="replace"))
++
++
++def text_of(rows):
++    return "".join(r.get("text", "") for r in rows)
++
++
++def probe_tags(text):
++    n = cat.normalize(text)
++    tags = []
++    for m in re.finditer(r"問題([1-5])", n):
++        tags.append(f"MONDAI:{m.group(1)}")
++    # norm() from kiem_moc_cat maps Arabic, kanji and spoken hiragana forms.
++    z = check.norm(n)
++    tags.extend(f"SO:{k}" for k in re.findall(r"(?<!\d)(\d{1,2})番(?!目|線|号|街|地)", z))
++    if cat.INSTRUCTION.search(n): tags.append("HD")
++    if re.search(r"例題|例(?:[。:：、]|$)", n): tags.append("VD")
++    if cat.ANNOTATION.search(n): tags.append("CHUONG")
++    if cat.END.search(n): tags.append("HET")
++    if TWO_Q.search(n): tags.append("HAI_CH")
++    if OUTSIDE.search(n): tags.append("NGOAI")
++    if not n.strip(): tags.append("RONG")
++    return list(dict.fromkeys(tags))
++
++
++def run_whisper(wavs, log_path):
++    cmd = [str(check.WHISPER), "-m", str(check.MODEL), "-l", "ja", "-t", "2",
++           "-ng", "-np", "-oj", "-ac", "624", "-bs", "1", "-bo", "1", "-nf"]
++    for w in wavs: cmd.extend(("-f", str(w)))
++    with log_path.open("w", encoding="utf-8") as log:
++        import subprocess
++        subprocess.run(cmd, check=True, stdout=log, stderr=subprocess.STDOUT)
++
++
++def transcribe_cached(source, folder, jobs, log_name):
++    """jobs are (key, start, duration, wav-path); one whisper batch per call."""
++    import subprocess
++    folder.mkdir(parents=True, exist_ok=True)
++    missing = []
++    for key, start, dur, wav in jobs:
++        jp = Path(str(wav) + ".json")
++        if not jp.exists():
++            if not wav.exists(): cat.extract(source, wav, start, dur)
++            missing.append((key, start, dur, wav))
++    for i in range(0, len(missing), MAX_CLIPS_PER_WHISPER):
++        batch = missing[i:i + MAX_CLIPS_PER_WHISPER]
++        run_whisper([j[3] for j in batch], folder / log_name)
++    results = {}
++    for key, start, dur, wav in jobs:
++        results[key] = check.read_whisper_json(wav)
++    return results
++
++
++def transcribe_long(source, folder, key, start, dur):
++    wav = folder / f"{key}.wav"
++    jp = Path(str(wav) + ".json")
++    if not jp.exists():
++        if not wav.exists(): cat.extract(source, wav, start, dur)
++        run_whisper([wav], folder / f"{key}.log")
++    data = read(jp)
++    rows = []
++    for row in data.get("transcription", []):
++        off = row.get("offsets", {})
++        # whisper.cpp JSON offsets are milliseconds relative to the clip.
++        t = start + float(off.get("from", 0)) / 1000
++        rows.append({"t": round(t, 2), "text": row.get("text", "").strip()})
++    return rows
++
++
++def non_silent_after(t, duration, gaps):
++    silent = sum(max(0.0, min(duration, b) - max(t, a)) for a, b in gaps)
++    return round(max(0.0, duration - t - silent), 2)
++
++
++def process(ky):
++    started = time.monotonic()
++    source = inputs(ky)[2]
++    work = BUILD / "tmp_I" / ky
++    sil = cat.detect(source, work)
++    duration, gaps = float(sil["duration"]), [tuple(map(float, x)) for x in sil["gaps"]]
++    folder = WAV / ky
++    points = sorted({0.0, *(b for a, b in gaps if b - a >= 3.0 and b < duration - 7)})
++    jobs = [(round(t * 1000), t, min(7.0, duration-t), folder / f"{round(t*1000)}.wav") for t in points]
++    texts = transcribe_cached(source, folder, jobs, "whisper.log")
++    head = transcribe_long(source, folder, "head", 0.0, min(120.0, duration))
++    tail_start = max(0.0, duration - 120.0)
++    tail = transcribe_long(source, folder, "tail", tail_start, min(120.0, duration))
++    itemroot = read(BUILD / "items" / f"n2-{ky}.json")
++    expected = {str(int(g["n"])): len(g["items"]) for g in itemroot["mondai"]}
++    probes = []
++    for key, t, _dur, _wav in jobs:
++        raw = text_of(texts[key])
++        probes.append({"t": round(t, 2), "gap": 0.0 if t == 0 else round(next((b-a for a,b in gaps if 
+abs(b-t)<.002),0),2),
++                       "text": raw, "tags": probe_tags(raw)})
++    # Ghép SO theo thứ tự phát; heading chuyển section, SO:1 có thể tự mở section kế.
++    found = set(); section = 1; last_num = 0; has_heading = False
++    for p in probes:
++        heads = [int(x.split(":")[1]) for x in p["tags"] if x.startswith("MONDAI:")]
++        if heads:
++            section = heads[-1]; last_num = 0; has_heading = True
++        nums = [int(x.split(":")[1]) for x in p["tags"] if x.startswith("SO:")]
++        for num in nums:
++            if not has_heading and num == 1 and last_num > 1 and section < 5:
++                section += 1; last_num = 0
++            if str(section) in expected and 1 <= num <= expected[str(section)] and num > last_num:
++                found.add((section, num)); last_num = num
++    total = sum(expected.values())
++    ratio = len(found) / total if total else 0.0
++    missing = [f"m{n}-{i}" for n, count in expected.items() for i in range(1, count+1) if (int(n),i) not in found]
++    feature_head = "".join(r["text"] for r in head)
++    head_outside = bool(OUTSIDE.search(feature_head))
++    pre_exam_outside = bool(head and OUTSIDE.search(feature_head) and
++                            min((r["t"] for r in head if OUTSIDE.search(r["text"])), default=999) <
++                            min((p["t"] for p in probes if any(x.startswith("MONDAI:") or x.startswith("SO:") for x 
+in p["tags"])), default=999))
++    feature_tail = "".join(r["text"] for r in tail)
++    tail_outside = bool(OUTSIDE.search(feature_tail))
++    intro = "ngoai_de" if pre_exam_outside else ("vao_thang" if probes and any("SO:1" in p["tags"] for p in 
+probes[:3]) and not any(x.startswith("MONDAI:") or "HD" in x for p in probes[:3] for x in p["tags"]) else "chuan")
++    mondai = {str(n): any(f"MONDAI:{n}" in p["tags"] for p in probes) for n in range(1,6)}
++    guides = {str(n): any(f"MONDAI:{n}" in p["tags"] and "HD" in p["tags"] for p in probes) for n in range(1,6)}
++    examples = {str(n): any(f"MONDAI:{n}" in p["tags"] and "VD" in p["tags"] for p in probes) for n in range(1,6)}
++    ends = [p["t"] for p in probes if "HET" in p["tags"]]
++    het = max(ends) if ends else None
++    cutoff = het if het is not None else (max((r["t"] for r in tail), default=duration))
++    trailing = non_silent_after(cutoff, duration, gaps)
++    alltext = "".join(p["text"] for p in probes)
++    spoken_alt = bool(re.search(r"[一二三四五六七八九十]|いちばん|にばん|さんばん|よんばん|ごばん|ろくばん|ななばん|はちばん|きゅうばん|じゅうばん", alltext))
++    has_bell = any("CHUONG" in p["tags"] for p in probes)
++    twoq = any(f"MONDAI:5" in p["tags"] and "HAI_CH" in p["tags"] for p in probes)
++    guide_count = sum(guides.values())
++    kind = "A" if guide_count >= FULL_GUIDES and ratio >= FULL_RATIO else ("B" if guide_count <= 1 and ratio >= 
+NUMBER_RATIO_B else ("C" if ratio < NUMBER_RATIO_B else "M"))
++    sub = (["+NGOAI"] if head_outside and min(120.0, trailing) >= 10 or tail_outside and trailing >= 10 else [])
++    if twoq: sub.append("+2Q")
++    if spoken_alt: sub.append("+KANJI")
++    if has_bell: sub.append("+CHUONG")
++    report = {"ky":ky,"duration":round(duration,2),"expected":expected,
++      "gaps":{"n_ge_3s":sum(b-a>=3 for a,b in gaps),"n_ge_8s":sum(b-a>=8 for a,b in 
+gaps),"median_ge_3s":round(sorted([b-a for a,b in gaps if b-a>=3])[len([1 for a,b in gaps if b-a>=3])//2],2) if 
+any(b-a>=3 for a,b in gaps) else 0.0},
++      "head":head,"tail":tail,"probes":probes,
++      "features":{"mo_dau":intro,"mondai_doc":mondai,"huong_dan":guides,"vi_du":examples,"so_cau_doc_ty_le":round(rati
+o,3),"so_cau_thieu":missing,"so_kanji_hira":spoken_alt,"chuong":has_bell,"het_tai":round(het,2) if het is not None 
+else None,"duoi_ngoai_de_s":trailing if (tail_outside or (het is not None and trailing>0)) else 
+0.0,"dau_ngoai_de_s":round(min(120.0, min((p["t"] for p in probes if any(x.startswith("MONDAI:") or 
+x.startswith("SO:") for x in p["tags"])), default=0)),2) if pre_exam_outside else 0.0,"m5_hai_cau_hoi":twoq},
++      "kieu":kind,"kieu_phu":sub,"ghi_chu":[]}
++    OUT.mkdir(parents=True, exist_ok=True); save(OUT / f"{ky}.json", report)
++    print(f"Xong {ky}: {time.monotonic()-started:.1f}s", flush=True)
++    return report
++
++
++def summary():
++    rows=[]
++    for path in sorted(OUT.glob("????-??.json")):
++        try: rows.append(read(path))
++        except (ValueError, OSError): continue
++    lines=["| ky | kiểu | kiểu phụ | mở đầu | 問題 có đọc | hướng dẫn | 例 | tỷ lệ số câu | câu thiếu | het_tai | đuôi 
+ngoài đề s |",
++           "|---|---|---|---|---|---|---|---:|---|---:|---:|"]
++    for r in rows:
++        f=r["features"]
++        show=lambda d: ",".join(k for k,v in d.items() if v) or "—"
++        lines.append(f"| {r['ky']} | {r['kieu']} | {', '.join(r['kieu_phu']) or '—'} | {f['mo_dau']} | 
+{show(f['mondai_doc'])} | {show(f['huong_dan'])} | {show(f['vi_du'])} | {f['so_cau_doc_ty_le']:.3f} | {', 
+'.join(f['so_cau_thieu']) or '—'} | {f['het_tai'] if f['het_tai'] is not None else '—'} | {f['duoi_ngoai_de_s']:.1f} 
+|")
++    counts={k:sum(r["kieu"]==k for r in rows) for k in "ABCM"}
++    lines += ["", "Đếm kiểu: " + " | ".join(f"{k}: {v}" for k,v in counts.items())]
++    (OUT / "tong_hop.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
++
++
++def main():
++    ap=argparse.ArgumentParser(description=__doc__)
++    ap.add_argument("ky",nargs="*",choices=None)
++    ap.add_argument("--all",action="store_true")
++    ap.add_argument("--jobs",type=int,default=2)
++    a=ap.parse_args(); valid=check.list_ky()
++    if a.jobs<1: ap.error("--jobs phải >= 1")
++    if a.all == bool(a.ky): ap.error("chọn danh sách kỳ hoặc --all")
++    kys=valid if a.all else a.ky
++    bad=[k for k in kys if k not in valid]
++    if bad: ap.error("kỳ không hợp lệ: "+", ".join(bad))
++    OUT.mkdir(parents=True,exist_ok=True); WAV.mkdir(parents=True,exist_ok=True)
++    with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
++        futures={pool.submit(process,k):k for k in kys}
++        for fut in concurrent.futures.as_completed(futures):
++            fut.result()
++    summary()
++
++if __name__=="__main__": main()
+
+apply patch
+patch: completed
+D:\N2\_xu_ly_nghe\scripts\phan_loai_audio.py
+diff --git a/scripts/phan_loai_audio.py b/scripts/phan_loai_audio.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..6686a04766c92d2cf682e15042d0c09b2f7cb2f4
+--- /dev/null
++++ b/scripts/phan_loai_audio.py
+@@ -0,0 +1,207 @@
++"""Do va phan loai khuon doc audio JLPT N2, chi doc audio goc."""
++import argparse
++import concurrent.futures
++import json
++import re
++import sys
++import time
++import unicodedata
++from pathlib import Path
++
++sys.dont_write_bytecode = True
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import cat_theo_moc as cat
++import kiem_moc_cat as check
++from run_ky import BUILD, inputs, save
++
++# Nguong gan kieu, de sua khi doi quy tac.
++FULL_GUIDES = 4
++FULL_RATIO = 0.8
++NUMBER_RATIO_B = 0.6
++MAX_CLIPS_PER_WHISPER = 80
++OUT = BUILD / "phan_loai"
++WAV = OUT / "wav"
++OUTSIDE = re.compile(r"チャンネル|登録|動画|ご視聴|YouTube|字幕", re.I)
++TWO_Q = re.compile(r"2つの質問|質問[１２12]")
++
++
++def read(path):
++    return json.loads(path.read_bytes().decode("utf-8-sig", errors="replace"))
++
++
++def text_of(rows):
++    return "".join(r.get("text", "") for r in rows)
++
++
++def probe_tags(text):
++    n = cat.normalize(text)
++    tags = []
++    for m in re.finditer(r"問題([1-5])", n):
++        tags.append(f"MONDAI:{m.group(1)}")
++    # norm() from kiem_moc_cat maps Arabic, kanji and spoken hiragana forms.
++    z = check.norm(n)
++    tags.extend(f"SO:{k}" for k in re.findall(r"(?<!\d)(\d{1,2})番(?!目|線|号|街|地)", z))
++    if cat.INSTRUCTION.search(n): tags.append("HD")
++    if re.search(r"例題|例(?:[。:：、]|$)", n): tags.append("VD")
++    if cat.ANNOTATION.search(n): tags.append("CHUONG")
++    if cat.END.search(n): tags.append("HET")
++    if TWO_Q.search(n): tags.append("HAI_CH")
++    if OUTSIDE.search(n): tags.append("NGOAI")
++    if not n.strip(): tags.append("RONG")
++    return list(dict.fromkeys(tags))
++
++
++def run_whisper(wavs, log_path):
++    cmd = [str(check.WHISPER), "-m", str(check.MODEL), "-l", "ja", "-t", "2",
++           "-ng", "-np", "-oj", "-ac", "624", "-bs", "1", "-bo", "1", "-nf"]
++    for w in wavs: cmd.extend(("-f", str(w)))
++    with log_path.open("w", encoding="utf-8") as log:
++        import subprocess
++        subprocess.run(cmd, check=True, stdout=log, stderr=subprocess.STDOUT)
++
++
++def transcribe_cached(source, folder, jobs, log_name):
++    """jobs are (key, start, duration, wav-path); one whisper batch per call."""
++    import subprocess
++    folder.mkdir(parents=True, exist_ok=True)
++    missing = []
++    for key, start, dur, wav in jobs:
++        jp = Path(str(wav) + ".json")
++        if not jp.exists():
++            if not wav.exists(): cat.extract(source, wav, start, dur)
++            missing.append((key, start, dur, wav))
++    for i in range(0, len(missing), MAX_CLIPS_PER_WHISPER):
++        batch = missing[i:i + MAX_CLIPS_PER_WHISPER]
++        run_whisper([j[3] for j in batch], folder / log_name)
++    results = {}
++    for key, start, dur, wav in jobs:
++        results[key] = check.read_whisper_json(wav)
++    return results
++
++
++def transcribe_long(source, folder, key, start, dur):
++    wav = folder / f"{key}.wav"
++    jp = Path(str(wav) + ".json")
++    if not jp.exists():
++        if not wav.exists(): cat.extract(source, wav, start, dur)
++        run_whisper([wav], folder / f"{key}.log")
++    data = read(jp)
++    rows = []
++    for row in data.get("transcription", []):
++        off = row.get("offsets", {})
++        # whisper.cpp JSON offsets are milliseconds relative to the clip.
++        t = start + float(off.get("from", 0)) / 1000
++        rows.append({"t": round(t, 2), "text": row.get("text", "").strip()})
++    return rows
++
++
++def non_silent_after(t, duration, gaps):
++    silent = sum(max(0.0, min(duration, b) - max(t, a)) for a, b in gaps)
++    return round(max(0.0, duration - t - silent), 2)
++
++
++def process(ky):
++    started = time.monotonic()
++    source = inputs(ky)[2]
++    work = BUILD / "tmp_I" / ky
++    sil = cat.detect(source, work)
++    duration, gaps = float(sil["duration"]), [tuple(map(float, x)) for x in sil["gaps"]]
++    folder = WAV / ky
++    points = sorted({0.0, *(b for a, b in gaps if b - a >= 3.0 and b < duration - 7)})
++    jobs = [(round(t * 1000), t, min(7.0, duration-t), folder / f"{round(t*1000)}.wav") for t in points]
++    texts = transcribe_cached(source, folder, jobs, "whisper.log")
++    head = transcribe_long(source, folder, "head", 0.0, min(120.0, duration))
++    tail_start = max(0.0, duration - 120.0)
++    tail = transcribe_long(source, folder, "tail", tail_start, min(120.0, duration))
++    itemroot = read(BUILD / "items" / f"n2-{ky}.json")
++    expected = {str(int(g["n"])): len(g["items"]) for g in itemroot["mondai"]}
++    probes = []
++    for key, t, _dur, _wav in jobs:
++        raw = texts[key]
++        probes.append({"t": round(t, 2), "gap": 0.0 if t == 0 else round(next((b-a for a,b in gaps if 
+abs(b-t)<.002),0),2),
++                       "text": raw, "tags": probe_tags(raw)})
++    # Ghép SO theo thứ tự phát; heading chuyển section, SO:1 có thể tự mở section kế.
++    found = set(); section = 1; last_num = 0; has_heading = False
++    for p in probes:
++        heads = [int(x.split(":")[1]) for x in p["tags"] if x.startswith("MONDAI:")]
++        if heads:
++            section = heads[-1]; last_num = 0; has_heading = True
++        nums = [int(x.split(":")[1]) for x in p["tags"] if x.startswith("SO:")]
++        for num in nums:
++            if not has_heading and num == 1 and last_num > 1 and section < 5:
++                section += 1; last_num = 0
++            if str(section) in expected and 1 <= num <= expected[str(section)] and num > last_num:
++                found.add((section, num)); last_num = num
++    total = sum(expected.values())
++    ratio = len(found) / total if total else 0.0
++    missing = [f"m{n}-{i}" for n, count in expected.items() for i in range(1, count+1) if (int(n),i) not in found]
++    feature_head = "".join(r["text"] for r in head)
++    head_outside = bool(OUTSIDE.search(feature_head))
++    pre_exam_outside = bool(head and OUTSIDE.search(feature_head) and
++                            min((r["t"] for r in head if OUTSIDE.search(r["text"])), default=999) <
++                            min((p["t"] for p in probes if any(x.startswith("MONDAI:") or x.startswith("SO:") for x 
+in p["tags"])), default=999))
++    feature_tail = "".join(r["text"] for r in tail)
++    tail_outside = bool(OUTSIDE.search(feature_tail))
++    intro = "ngoai_de" if pre_exam_outside else ("vao_thang" if probes and any("SO:1" in p["tags"] for p in 
+probes[:3]) and not any(x.startswith("MONDAI:") or "HD" in x for p in probes[:3] for x in p["tags"]) else "chuan")
++    mondai = {str(n): any(f"MONDAI:{n}" in p["tags"] for p in probes) for n in range(1,6)}
++    guides = {str(n): any(f"MONDAI:{n}" in p["tags"] and "HD" in p["tags"] for p in probes) for n in range(1,6)}
++    examples = {str(n): any(f"MONDAI:{n}" in p["tags"] and "VD" in p["tags"] for p in probes) for n in range(1,6)}
++    ends = [p["t"] for p in probes if "HET" in p["tags"]]
++    het = max(ends) if ends else None
++    cutoff = het if het is not None else (max((r["t"] for r in tail), default=duration))
++    trailing = non_silent_after(cutoff, duration, gaps)
++    alltext = "".join(p["text"] for p in probes)
++    spoken_alt = bool(re.search(r"[一二三四五六七八九十]|いちばん|にばん|さんばん|よんばん|ごばん|ろくばん|ななばん|はちばん|きゅうばん|じゅうばん", alltext))
++    has_bell = any("CHUONG" in p["tags"] for p in probes)
++    twoq = any(f"MONDAI:5" in p["tags"] and "HAI_CH" in p["tags"] for p in probes)
++    guide_count = sum(guides.values())
++    kind = "A" if guide_count >= FULL_GUIDES and ratio >= FULL_RATIO else ("B" if guide_count <= 1 and ratio >= 
+NUMBER_RATIO_B else ("C" if ratio < NUMBER_RATIO_B else "M"))
++    sub = (["+NGOAI"] if head_outside and min(120.0, trailing) >= 10 or tail_outside and trailing >= 10 else [])
++    if twoq: sub.append("+2Q")
++    if spoken_alt: sub.append("+KANJI")
++    if has_bell: sub.append("+CHUONG")
++    report = {"ky":ky,"duration":round(duration,2),"expected":expected,
++      "gaps":{"n_ge_3s":sum(b-a>=3 for a,b in gaps),"n_ge_8s":sum(b-a>=8 for a,b in 
+gaps),"median_ge_3s":round(sorted([b-a for a,b in gaps if b-a>=3])[len([1 for a,b in gaps if b-a>=3])//2],2) if 
+any(b-a>=3 for a,b in gaps) else 0.0},
++      "head":head,"tail":tail,"probes":probes,
++      "features":{"mo_dau":intro,"mondai_doc":mondai,"huong_dan":guides,"vi_du":examples,"so_cau_doc_ty_le":round(rati
+o,3),"so_cau_thieu":missing,"so_kanji_hira":spoken_alt,"chuong":has_bell,"het_tai":round(het,2) if het is not None 
+else None,"duoi_ngoai_de_s":trailing if (tail_outside or (het is not None and trailing>0)) else 
+0.0,"dau_ngoai_de_s":round(min(120.0, min((p["t"] for p in probes if any(x.startswith("MONDAI:") or 
+x.startswith("SO:") for x in p["tags"])), default=0)),2) if pre_exam_outside else 0.0,"m5_hai_cau_hoi":twoq},
++      "kieu":kind,"kieu_phu":sub,"ghi_chu":[]}
++    OUT.mkdir(parents=True, exist_ok=True); save(OUT / f"{ky}.json", report)
++    print(f"Xong {ky}: {time.monotonic()-started:.1f}s", flush=True)
++    return report
++
++
++def summary():
++    rows=[]
++    for path in sorted(OUT.glob("????-??.json")):
++        try: rows.append(read(path))
++        except (ValueError, OSError): continue
++    lines=["| ky | kiểu | kiểu phụ | mở đầu | 問題 có đọc | hướng dẫn | 例 | tỷ lệ số câu | câu thiếu | het_tai | đuôi 
+ngoài đề s |",
++           "|---|---|---|---|---|---|---|---:|---|---:|---:|"]
++    for r in rows:
++        f=r["features"]
++        show=lambda d: ",".join(k for k,v in d.items() if v) or "—"
++        lines.append(f"| {r['ky']} | {r['kieu']} | {', '.join(r['kieu_phu']) or '—'} | {f['mo_dau']} | 
+{show(f['mondai_doc'])} | {show(f['huong_dan'])} | {show(f['vi_du'])} | {f['so_cau_doc_ty_le']:.3f} | {', 
+'.join(f['so_cau_thieu']) or '—'} | {f['het_tai'] if f['het_tai'] is not None else '—'} | {f['duoi_ngoai_de_s']:.1f} 
+|")
++    counts={k:sum(r["kieu"]==k for r in rows) for k in "ABCM"}
++    lines += ["", "Đếm kiểu: " + " | ".join(f"{k}: {v}" for k,v in counts.items())]
++    (OUT / "tong_hop.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
++
++
++def main():
++    ap=argparse.ArgumentParser(description=__doc__)
++    ap.add_argument("ky",nargs="*",choices=None)
++    ap.add_argument("--all",action="store_true")
++    ap.add_argument("--jobs",type=int,default=2)
++    a=ap.parse_args(); valid=check.list_ky()
++    if a.jobs<1: ap.error("--jobs phải >= 1")
++    if a.all == bool(a.ky): ap.error("chọn danh sách kỳ hoặc --all")
++    kys=valid if a.all else a.ky
++    bad=[k for k in kys if k not in valid]
++    if bad: ap.error("kỳ không hợp lệ: "+", ".join(bad))
++    OUT.mkdir(parents=True,exist_ok=True); WAV.mkdir(parents=True,exist_ok=True)
++    with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
++        futures={pool.submit(process,k):k for k in kys}
++        for fut in concurrent.futures.as_completed(futures):
++            fut.result()
++    summary()
++
++if __name__=="__main__": main()
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 
+'C:\\Users\\user\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' -I -X utf8 -m 
+py_compile scripts\\phan_loai_audio.py; & 
+'C:\\Users\\user\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' -I -X utf8 
+scripts\\phan_loai_audio.py 2025-12 2012-07 2019-07 --jobs 2" in D:\N2\_xu_ly_nghe
+codex
+Script đã được tạo; lệnh biên dịch riêng không thể ghi `__pycache__` trong workspace, nên mình bỏ qua bytecode và để 
+lần chạy bằng đúng lệnh Python kiểm tra cú pháp khi nạp module, đồng thời chạy ba kỳ đã yêu cầu.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem build\\phan_loai\\wav 
+-Recurse -File | Measure-Object; Get-ChildItem build\\phan_loai\\wav -Recurse -Filter whisper.log | ForEach-Object { 
+"'$_.FullName; Get-Content $_.FullName -Tail 3 }' in D:\N2\_xu_ly_nghe
+ succeeded in 2139ms:
+
+
+Count    : 144
+Average  : 
+Sum      : 
+Maximum  : 
+Minimum  : 
+Property : 
+
+D:\N2\_xu_ly_nghe\build\phan_loai\wav\2012-07\whisper.log
+output_json: saving output to 'D:\N2\_xu_ly_nghe\build\phan_loai\wav\2012-07\183860.wav.json'
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\phan_loai\wav\2012-07\263293.wav' ...
+read_audio_data: trying to decode with miniaudio
+D:\N2\_xu_ly_nghe\build\phan_loai\wav\2025-12\whisper.log
+output_json: saving output to 'D:\N2\_xu_ly_nghe\build\phan_loai\wav\2025-12\14132.wav.json'
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\phan_loai\wav\2025-12\29985.wav' ...
+read_audio_data: trying to decode with miniaudio
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem build\\phan_loai\\wav 
+-Recurse -Filter whisper.log | ForEach-Object { "'$i=(Select-String -Path $_.FullName -Pattern '"'output_json: 
+saving').Count; \""'$($_.Directory.Name): $i" }' in D:\N2\_xu_ly_nghe
+ succeeded in 2860ms:
+2012-07: 7
+2025-12: 6
+
+codex
+Hai kỳ đang được chép đồng thời; mỗi kỳ có nhiều điểm dò nên Whisper xử lý theo lô, hiện chưa hoàn tất. Cache WAV/JSON 
+đang được ghi đúng trong `build\phan_loai\wav`.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav.json | Measure-Object; Get-ChildItem build\\phan_loai\\wav\\2025-12 
+-Filter *.wav.json | Measure-Object; Get-ChildItem build\\phan_loai\\wav\\2019-07 -Filter *.wav.json | Measure-Object" 
+in D:\N2\_xu_ly_nghe
+ exited 1 in 7331ms:
+
+
+Count    : 13
+Average  : 
+Sum      : 
+Maximum  : 
+Minimum  : 
+Property : 
+
+Count    : 9
+Average  : 
+Sum      : 
+Maximum  : 
+Minimum  : 
+Property : 
+
+Get-ChildItem : Cannot find path 'D:\N2\_xu_ly_nghe\build\phan_loai\wav\2019-07' because it does not exist.
+At line:2 char:159
++ ... ure-Object; Get-ChildItem build\phan_loai\wav\2019-07 -Filter *.wav.j ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\N2\_xu_ly_ng...oai\wav\2019-07:String) [Get-ChildItem], ItemNotFound 
+   Exception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+Count    : 0
+Average  : 
+Sum      : 
+Maximum  : 
+Minimum  : 
+Property : 
+
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; 
+Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty 
+Count" in D:\N2\_xu_ly_nghe
+ succeeded in 4115ms:
+15
+11
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Process whisper-cli -ErrorAction 
+SilentlyContinue | Select-Object CPU,WorkingSet64,StartTime' in D:\N2\_xu_ly_nghe
+ succeeded in 6039ms:
+
+       CPU WorkingSet64 StartTime             
+       --- ------------ ---------             
+   183.375    834932736 11/25/2026 11:17:22 AM
+392.078125    646488064 11/25/2026 11:14:29 AM
+508.515625    646500352 11/25/2026 11:14:10 AM
+166.234375    647335936 11/25/2026 11:16:36 AM
+186.265625    832921600 11/25/2026 11:17:03 AM
+291.953125    647241728 11/25/2026 11:15:59 AM
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; 
+Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty 
+Count; Get-ChildItem build\\phan_loai\\wav\\2019-07 -Filter *.wav.json -ErrorAction SilentlyContinue | Measure-Object 
+| Select-Object -ExpandProperty Count" in D:\N2\_xu_ly_nghe
+ exited 1 in 2347ms:
+20
+16
+0
+
+codex
+Các lô đầu đã tạo JSON Whisper, nhưng tốc độ xử lý thấp hơn dự kiến do chạy nhiều clip bằng mô hình small. Mình đang 
+để nguyên các tiến trình và cache để lần chạy sau có thể tiếp tục từ clip đã chép.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; 
+Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty 
+Count" in D:\N2\_xu_ly_nghe
+ succeeded in 6218ms:
+24
+20
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; 
+Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty 
+Count; Get-Process whisper-cli -ErrorAction SilentlyContinue | Select-Object CPU,StartTime" in D:\N2\_xu_ly_nghe
+ succeeded in 7056ms:
+27
+23
+
+       CPU StartTime             
+       --- ---------             
+249.015625 11/25/2026 11:21:03 AM
+ 74.515625 11/25/2026 11:23:57 AM
+ 77.265625 11/25/2026 11:24:27 AM
+  149.1875 11/25/2026 11:21:54 AM
+687.734375 11/25/2026 11:14:29 AM
+841.234375 11/25/2026 11:14:10 AM
+  121.5625 11/25/2026 11:22:55 AM
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; 
+Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty 
+Count; Get-ChildItem build\\phan_loai\\wav\\2019-07 -Filter *.wav.json -ErrorAction SilentlyContinue | Measure-Object 
+| Select-Object -ExpandProperty Count" in D:\N2\_xu_ly_nghe
+ exited 1 in 3806ms:
+29
+25
+0
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; 
+Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty 
+Count; Get-ChildItem build\\phan_loai -Filter *.json | Select-Object -ExpandProperty Name" in D:\N2\_xu_ly_nghe
+ succeeded in 2669ms:
+32
+28
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; 
+Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty 
+Count" in D:\N2\_xu_ly_nghe
+ succeeded in 3602ms:
+34
+30
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; 
+Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty 
+Count" in D:\N2\_xu_ly_nghe
+ succeeded in 2304ms:
+37
+34
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; 
+Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty 
+Count" in D:\N2\_xu_ly_nghe
+ succeeded in 3550ms:
+41
+38
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; 
+Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty 
+Count; Get-ChildItem build\\phan_loai\\wav\\2012-07 -Filter *.wav | Measure-Object | Select-Object -ExpandProperty 
+Count" in D:\N2\_xu_ly_nghe
+ succeeded in 2602ms:
+43
+39
+60
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -File | Group-Object Extension | Select-Object Name,Count" in D:\N2\_xu_ly_nghe
+ succeeded in 7474ms:
+
+Name  Count
+----  -----
+.wav     60
+.json    44
+.log      1
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; 
+Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty 
+Count" in D:\N2\_xu_ly_nghe
+ succeeded in 4098ms:
+45
+41
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; 
+Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty 
+Count" in D:\N2\_xu_ly_nghe
+ succeeded in 2948ms:
+50
+43
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav | Measure-Object | Select-Object -ExpandProperty Count; Get-ChildItem 
+build\\phan_loai\\wav\\2025-12 -Filter *.wav | Measure-Object | Select-Object -ExpandProperty Count" in 
+D:\N2\_xu_ly_nghe
+ succeeded in 2817ms:
+60
+77
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; 
+Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty 
+Count" in D:\N2\_xu_ly_nghe
+ succeeded in 2374ms:
+54
+46
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; 
+Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty 
+Count; Get-ChildItem build\\phan_loai\\wav\\2012-07 -Filter *.wav | Measure-Object | Select-Object -ExpandProperty 
+Count" in D:\N2\_xu_ly_nghe
+ succeeded in 4640ms:
+55
+48
+60
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 
+build\\phan_loai\\wav\\2012-07\\whisper.log -Tail 10; Get-Content build\\phan_loai\\wav\\2025-12\\whisper.log -Tail 4" 
+in D:\N2\_xu_ly_nghe
+ succeeded in 3264ms:
+[00:00:00.000 --> 00:00:01.000]  ã€Œãƒ´ã‚£ãƒ³ã€
+[00:00:01.300 --> 00:00:02.300]  ã€Œãƒ´ã‚£ãƒ³ã€
+output_json: saving output to 'D:\N2\_xu_ly_nghe\build\phan_loai\wav\2012-07\1943150.wav.json'
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\phan_loai\wav\2012-07\1951510.wav' ...
+read_audio_data: trying to decode with miniaudio
+
+[00:00:00.000 --> 00:00:07.000]  2ç•ª å¤§å­¦ã§ç”·ã®å­¦å£«
+output_json: saving output to 'D:\N2\_xu_ly_nghe\build\phan_loai\wav\2012-07\1951510.wav.json'
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\phan_loai\wav\2012-07\2064080.wav' ...
+read_audio_data: trying to decode with miniaudio
+[00:00:05.000 --> 00:00:07.000]  4
+output_json: saving output to 'D:\N2\_xu_ly_nghe\build\phan_loai\wav\2025-12\2068410.wav.json'
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\phan_loai\wav\2025-12\2074700.wav' ...
+read_audio_data: trying to decode with miniaudio
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -File | Where-Object Name -Match 'head|tail' | Select-Object Name,Length; Get-ChildItem 
+build\\phan_loai\\wav\\2025-12 -File | Where-Object Name -Match 'head|tail' | Select-Object Name,Length" in 
+D:\N2\_xu_ly_nghe
+ succeeded in 2559ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; 
+Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty 
+Count" in D:\N2\_xu_ly_nghe
+ succeeded in 2192ms:
+57
+50
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; 
+Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty 
+Count" in D:\N2\_xu_ly_nghe
+ succeeded in 3837ms:
+60
+54
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -File | Select-Object -Last 5 Name,Length; Get-Content 
+build\\phan_loai\\wav\\2012-07\\head.log -Tail 3 -ErrorAction SilentlyContinue" in D:\N2\_xu_ly_nghe
+ succeeded in 5868ms:
+
+Name             Length
+----             ------
+974665.wav       224078
+974665.wav.json    1015
+head.log              0
+head.wav        3840078
+whisper.log       21350
+read_audio_data: trying to decode with miniaudio
+
+[00:00:00.000 --> 00:00:02.000]  ã§ã¯å§‹ã‚ã¾ã™
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; 
+Get-ChildItem build\\phan_loai\\wav\\2012-07 -File | Where-Object Name -like 'head*' | Select-Object Name,Length" in 
+D:\N2\_xu_ly_nghe
+ succeeded in 2908ms:
+57
+
+Name      Length
+----      ------
+head.log     208
+head.wav 3840078
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter head* | Select-Object Name,Length; Get-Content 
+build\\phan_loai\\wav\\2012-07\\head.log -Tail 8" in D:\N2\_xu_ly_nghe
+ succeeded in 7005ms:
+
+Name      Length
+----      ------
+head.log     208
+head.wav 3840078
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\phan_loai\wav\2012-07\head.wav' ...
+read_audio_data: trying to decode with miniaudio
+
+[00:00:00.000 --> 00:00:02.000]  ã§ã¯å§‹ã‚ã¾ã™
+[00:00:30.000 --> 00:00:39.000]  ã¯ã„ã€ãã‚Œã§ã¯ã“ã®ç”³è¾¼ç”¨ç´™ã«è¨˜å…¥ã—ã¦ãã ã•ã„ã€‚
+[00:00:39.000 --> 00:00:43.000]  ãã‚Œã‹ã‚‰å‚åŠ è²»ã¨ã—ã¦500å††ãŠé¡˜ã„ã—ã¾ã™ã€‚
+[00:01:00.000 --> 00:01:12.000]  ãã‚Œã‹ã‚‰äº¤æµä¼šå½“æ—¥å‚åŠè€…ã®ç´¹ä»‹ã‚’è¼‰ã›ãŸå°åˆ·ç‰©ã‚’é…ã‚Šã¾ã™ã®ã§
+ã€äº‹å‰ã«ã“ã®ç”¨ç´™ã«ç°¡å˜ãªè‡ªå·±ç´¹ä»‹ã®æ–‡ã‚’æ›¸ã„ã¦å‡ºã—ã¦ããã•ã„ã€‚
+[00:01:12.000 --> 00:01:32.000]  ä»Šæœˆä¸­ã«ã“ã“ã«æŒã£ã¦ãã¦ãã ã•ã„ã­ã€‚
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count; Get-Content 
+build\\phan_loai\\wav\\2012-07\\head.log -Tail 3" in D:\N2\_xu_ly_nghe
+ succeeded in 2813ms:
+60
+[00:01:52.000 --> 00:01:53.000]  ã„ã„ã‚ˆã€‚
+[00:01:53.000 --> 00:02:00.000]  
+ãˆãƒ¼ã£ã¨ã€ã“ã‚ŒãŒå¿…è¦æ›¸é¡žã®ãƒªã‚¹ãƒˆãªã®ã€‚ã§ã€ã“ã£ã¡ãŒç”¨æ„ã—ãŸæ›¸é¡žã€‚
+output_json: saving output to 'D:\N2\_xu_ly_nghe\build\phan_loai\wav\2012-07\head.wav.json'
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter tail* | Select-Object Name,Length; Get-ChildItem build\\phan_loai\\wav\\2025-12 
+-Filter head* | Select-Object Name,Length; Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | 
+Measure-Object | Select-Object -ExpandProperty Count" in D:\N2\_xu_ly_nghe
+ succeeded in 3928ms:
+
+Name      Length
+----      ------
+tail.log       0
+tail.wav 3839268
+62
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 
+build\\phan_loai\\wav\\2012-07\\tail.log -Tail 2; Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | 
+Measure-Object | Select-Object -ExpandProperty Count; Get-ChildItem build\\phan_loai\\wav\\2019-07 -File -ErrorAction 
+SilentlyContinue | Measure-Object | Select-Object -ExpandProperty Count" in D:\N2\_xu_ly_nghe
+ exited 1 in 3937ms:
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\phan_loai\wav\2012-07\tail.wav' ...
+read_audio_data: trying to decode with miniaudio
+63
+0
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 
+build\\phan_loai\\wav\\2012-07\\tail.log -Tail 3; Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | 
+Measure-Object | Select-Object -ExpandProperty Count" in D:\N2\_xu_ly_nghe
+ succeeded in 2576ms:
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\phan_loai\wav\2012-07\tail.wav' ...
+read_audio_data: trying to decode with miniaudio
+63
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Process whisper-cli -ErrorAction 
+SilentlyContinue | Select-Object CPU,StartTime | Sort-Object StartTime | Select-Object -Last 3' in D:\N2\_xu_ly_nghe
+ succeeded in 2177ms:
+
+       CPU StartTime             
+       --- ---------             
+117.640625 11/25/2026 11:42:35 AM
+  114.4375 11/25/2026 11:44:16 AM
+ 72.046875 11/25/2026 11:44:50 AM
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 
+build\\phan_loai\\wav\\2012-07\\tail.log -Tail 2; Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | 
+Measure-Object | Select-Object -ExpandProperty Count" in D:\N2\_xu_ly_nghe
+ succeeded in 2425ms:
+[00:00:13.080 --> 00:00:13.080]  ã‚ã‚ã‚ äººé–“ã«å¯¾ã—ã¦ä¸æ€è°ãªåŠ›ã‚’æŒã£ã¦ã„ã¾ã™ ãã®æ—¥ã®èª¿å
+ã‚„ç›¸æ‰‹ã«ä¸ŽãˆãŸã„å°è±¡ã‚’è€ƒãˆã¦æ´‹æœã®è‰²ã‚’é¸ã³
+[00:00:13.080 --> 00:00:13.080]  ã‚ã‚ äººé–“ã«å¯¾ã—ã¦ä¸æ€è­°ãªåŠ›ã‚’æŒã£ã¦ã„ã¾ã™ ãã®æ—¥ã®èª¿å­ã‚„ç›¸
+63
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 
+build\\phan_loai\\wav\\2012-07\\tail.log -Tail 2; Get-ChildItem build\\phan_loai\\wav\\2012-07 -Filter tail.wav.json | 
+Select-Object Name,Length; Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | 
+Select-Object -ExpandProperty Count" in D:\N2\_xu_ly_nghe
+ succeeded in 2852ms:
+[00:00:13.080 --> 00:00:13.080]  ã‚ã‚ äººé–“ã«å¯¾ã—ã¦ä¸æ€è­°ãªåŠ›ã‚’æŒã£ã¦ã„ã¾ã™ ãã®æ—¥ã®èª¿å­ã‚„ç›¸
+[00:00:13.080 --> 00:00:33.080]  ã‚ã‚ äººé–“ã«å¯¾ã—ã¦ä¸æ€è°ãªåŠ›ã‚’æŒã£ã¦ã„ã¾ã™ ãã®æ—¥ã®èª¿å
+ã‚„ç›¸æ‰‹ã«ä¸ŽãˆãŸã„å°è±¡ã‚’è€ƒãˆã¦æ´‹æœã®è‰²ã‚’é¸ã³ã¾ã™
+64
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter tail.wav.json | Select-Object Name,Length; Get-ChildItem 
+build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count" in 
+D:\N2\_xu_ly_nghe
+ succeeded in 4725ms:
+66
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 
+build\\phan_loai\\wav\\2012-07\\tail.log -Tail 5" in D:\N2\_xu_ly_nghe
+ succeeded in 3088ms:
+[00:00:13.080 --> 00:00:13.080]  ã‚ã‚ã‚ äººé–“ã«å¯¾ã—ã¦ä¸æ€è°ãªåŠ›ã‚’æŒã£ã¦ã„ã¾ã™ ãã®æ—¥ã®èª¿å
+ã‚„ç›¸æ‰‹ã«ä¸ŽãˆãŸã„å°è±¡ã‚’è€ƒãˆã¦æ´‹æœã®è‰²ã‚’é¸ã³
+[00:00:13.080 --> 00:00:13.080]  ã‚ã‚ äººé–“ã«å¯¾ã—ã¦ä¸æ€è­°ãªåŠ›ã‚’æŒã£ã¦ã„ã¾ã™ ãã®æ—¥ã®èª¿å­ã‚„ç›¸
+[00:00:13.080 --> 00:00:33.080]  ã‚ã‚ äººé–“ã«å¯¾ã—ã¦ä¸æ€è°ãªåŠ›ã‚’æŒã£ã¦ã„ã¾ã™ ãã®æ—¥ã®èª¿å
+ã‚„ç›¸æ‰‹ã«ä¸ŽãˆãŸã„å°è±¡ã‚’è€ƒãˆã¦æ´‹æœã®è‰²ã‚’é¸ã³ã¾ã™
+[00:00:33.080 --> 00:00:44.080]  ãƒ”ãƒ³ã‚¯ã¯å„ªã—ã„æ°—æŒã¡ã«ãªã‚Šã¾ã™ 
+å„ªã—ãè¦‹ã›ãŸã„æ™‚ã‚‚ãƒ”ãƒ³ã‚¯è‰²ãŒãŠã™ã™ã‚ã§ã™ ãã—ã¦ã‚ªãƒ¬ãƒ³ã‚¸
+[00:00:44.080 --> 00:01:05.080]  ã‚ªãƒ¬ãƒ³ã‚¸è‰²ã¯æ¥½ã—ã„æ°—æŒã¡ã«ã•ã›ã¦ãã‚Œã¾ã™ 
+å¯‚ã—ã„æ°—åˆ†ã®æ™‚ã«ã¯ã‚ªãƒ¬ãƒ³ã‚¸è‰²ã®æœã‚’ç€ã‚‹ã¨ã„ã„ã§ã—ã‚‡ã†
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2012-07 -Filter tail* | Select-Object Name,Length; Get-ChildItem build\\phan_loai\\wav\\2025-12 
+-Filter *.wav.json | Measure-Object | Select-Object -ExpandProperty Count" in D:\N2\_xu_ly_nghe
+ succeeded in 3063ms:
+
+Name      Length
+----      ------
+tail.log    1591
+tail.wav 3839268
+67
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 
+build\\phan_loai\\wav\\2012-07\\tail.log -Tail 2; Get-ChildItem build\\phan_loai\\wav\\2012-07 -Filter tail.wav.json | 
+Select-Object Name,Length;" in D:\N2\_xu_ly_nghe
+ succeeded in 2140ms:
+[00:01:22.080 --> 00:01:25.080]  ã†ã‚“ç¢ºã‹ã«ã­
+[00:01:25.080 --> 00:01:35.080]  ãƒ”ãƒ³ã‚¯ã¯å„ªã—ãè¦‹ã›ãŸã„æ™‚ã«ã•ã›ã¦ãã‚Œã¾ã™
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 
+build\\phan_loai\\wav\\2012-07\\tail.log -Tail 2; Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | 
+Measure-Object | Select-Object -ExpandProperty Count" in D:\N2\_xu_ly_nghe
+ succeeded in 3276ms:
+[00:01:22.080 --> 00:01:25.080]  ã†ã‚“ç¢ºã‹ã«ã­
+[00:01:25.080 --> 00:01:35.080]  ãƒ”ãƒ³ã‚¯ã¯å„ªã—ãè¦‹ã›ãŸã„æ™‚ã«ã•ã›ã¦ãã‚Œã¾ã™
+71
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 
+build\\phan_loai\\wav\\2012-07\\tail.log -Tail 2; Get-Process whisper-cli -ErrorAction SilentlyContinue | 
+Select-Object CPU,StartTime | Sort-Object StartTime | Select-Object -Last 2" in D:\N2\_xu_ly_nghe
+ succeeded in 3879ms:
+[00:01:44.080 --> 00:01:46.080]  è³ªå•2
+[00:01:46.080 --> 00:01:46.080]  ä»Šæ—¥ã®å¤œã¯ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚
+“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã
+‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©
+ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã
+©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã
+©ã‚“ã©ã‚“ã©ã‚“ã©ã‚“ã©
+
+       CPU StartTime             
+       --- ---------             
+442.203125 11/25/2026 11:44:16 AM
+315.765625 11/25/2026 11:44:50 AM
+
+
+
+codex
+Kỳ 2012-07 đã xong (37 phút). Hai kỳ còn lại tiếp tục dùng cache hiện có; thời gian cao chủ yếu do Whisper xử lý clip 
+dài đầu/cuối và nhiều điểm dò.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2019-07 -File -ErrorAction SilentlyContinue | Measure-Object | Select-Object -ExpandProperty 
+Count; Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object 
+-ExpandProperty Count; Get-Content build\\phan_loai\\2012-07.json -Encoding UTF8 | ConvertFrom-Json | Select-Object 
+ky,kieu" in D:\N2\_xu_ly_nghe
+ succeeded in 2562ms:
+0
+77
+
+ky      kieu
+--      ----
+2012-07 B   
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2019-07 -File -ErrorAction SilentlyContinue | Measure-Object | Select-Object -ExpandProperty 
+Count; Get-ChildItem build\\phan_loai\\wav\\2025-12 -File | Where-Object Name -Match 'head|tail' | Select-Object 
+Name,Length; Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter *.wav.json | Measure-Object | Select-Object 
+-ExpandProperty Count" in D:\N2\_xu_ly_nghe
+ succeeded in 4065ms:
+0
+
+Name      Length
+----      ------
+head.log       0
+head.wav 3840252
+77
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem build\\phan_loai\\wav 
+-Directory | Select-Object -ExpandProperty Name; Get-ChildItem build\\tmp_I\\2019-07 -Filter silences.json 
+-ErrorAction SilentlyContinue | Select-Object Name,Length; Get-Process whisper-cli -ErrorAction SilentlyContinue | 
+Select-Object StartTime,CPU" in D:\N2\_xu_ly_nghe
+ succeeded in 2440ms:
+2012-07
+2025-12
+
+StartTime                     CPU
+---------                     ---
+11/25/2026 11:52:09 AM  161.84375
+11/25/2026 11:52:36 AM 120.390625
+11/25/2026 11:44:50 AM    469.125
+11/25/2026 11:33:35 AM 637.546875
+11/25/2026 11:51:31 AM   140.5625
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-CimInstance Win32_Process | 
+Where-Object { $_.Name -match '"'python|whisper' } | Select-Object ProcessId,ParentProcessId,Name,CommandLine | 
+Format-List" in D:\N2\_xu_ly_nghe
+ exited 1 in 4802ms:
+Get-CimInstance : Access denied 
+At line:2 char:1
++ Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'python ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (root\cimv2:Win32_Process:String) [Get-CimInstance], CimException
+    + FullyQualifiedErrorId : HRESULT 0x80041003,Microsoft.Management.Infrastructure.CimCmdlets.GetCimInstanceCommand
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2025-12 -Filter head* | Select-Object Name,Length; Get-Content 
+build\\phan_loai\\wav\\2025-12\\head.log -Tail 3" in D:\N2\_xu_ly_nghe
+ succeeded in 3251ms:
+
+Name           Length
+----           ------
+head.log          890
+head.wav      3840252
+head.wav.json    2104
+[00:01:03.000 --> 00:01:13.000]  å•é¡ŒãŒã‚ˆãè¦‹ãˆãªã„æ™‚ã‚‚æ‰‹ã‚’æŒ™ã’ã¦ãã
+ã•ã„ã€‚ã„ã¤ã§ã‚‚ã„ã„ã§ã™ã€‚
+[00:01:34.000 --> 00:01:43.000]  ã§ã¯ã€ç·´ç¿’ã—ã¾ã—ã‚‡ã†ã€‚
+output_json: saving output to 'D:\N2\_xu_ly_nghe\build\phan_loai\wav\2025-12\head.wav.json'
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem build\\phan_loai\\wav 
+-Directory | Select-Object -ExpandProperty Name; Get-ChildItem build\\phan_loai\\wav\\2025-12 -Filter tail* | 
+Select-Object Name,Length" in D:\N2\_xu_ly_nghe
+ succeeded in 2478ms:
+2012-07
+2025-12
+
+Name      Length
+----      ------
+tail.log       0
+tail.wav 3839292
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2025-12\\tail.log | Select-Object Length; Get-ChildItem build\\tmp_I -Directory | Where-Object 
+Name -Match '2019' | Select-Object Name" in D:\N2\_xu_ly_nghe
+ succeeded in 12914ms:
+
+Length
+------
+   938
+      
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 
+build\\phan_loai\\wav\\2025-12\\tail.log -Tail 3; Get-ChildItem build\\phan_loai\\wav -Directory | Select-Object 
+-ExpandProperty Name; Get-Process whisper-cli -ErrorAction SilentlyContinue | Select-Object StartTime,CPU" in 
+D:\N2\_xu_ly_nghe
+ succeeded in 3876ms:
+[00:00:00.000 --> 00:00:04.500]  å¥³ã®å­ãŒã‚ã‚‹ã®ã­ã€‚ç§ã€é€šå‹¤ã«ä½¿ã£ã¦ã¿ãŸã„ãªã€‚
+[00:00:04.500 --> 00:00:09.500]  ãˆã€è‡ªè»¢è»Šã§é€šå‹¤ã™ã‚‹ã®?å¤§ä¸ˆå¤«?ã¡ã‚‡ã£ã¨é ã„ã‚“ã˜ã‚ƒãªã„?
+[00:00:09.500 --> 00:00:09.500]  å¤§ä¸ˆå¤«ã‚ˆã€‚æœ€è¿‘é‹å‹•ä¸è¶³ãŒãŒé‹å‹•ä¸è¶³ãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒã
+ŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒã
+ŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒ
+ãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒã
+ŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒ
+2012-07
+2025-12
+
+StartTime                     CPU
+---------                     ---
+11/25/2026 11:57:00 AM   0.109375
+11/25/2026 11:52:36 AM      461.5
+11/25/2026 11:44:50 AM 694.578125
+11/25/2026 11:54:15 AM  133.46875
+11/25/2026 11:54:47 AM  139.40625
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Process python -ErrorAction 
+SilentlyContinue | Select-Object Id,CPU,StartTime,Path' in D:\N2\_xu_ly_nghe
+ succeeded in 9564ms:
+
+   Id      CPU StartTime              Path                                                                             
+   --      --- ---------              ----                                                                             
+ 5728 2.109375 11/25/2026 11:13:38 AM C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python...
+13668        4 11/25/2026 11:43:45 AM C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python...
+16488 0.796875 11/25/2026 11:54:35 AM C:\Users\user\AppData\Local\Programs\Python\Python314\python.exe                
+16580  0.46875 11/25/2026 11:44:37 AM C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python...
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 
+build\\phan_loai\\wav\\2025-12 -Filter tail* | Select-Object Name,Length; Get-ChildItem build\\phan_loai\\wav 
+-Directory | Select-Object -ExpandProperty Name" in D:\N2\_xu_ly_nghe
+ succeeded in 4619ms:
+
+Name      Length
+----      ------
+tail.log     938
+tail.wav 3839292
+2012-07
+2025-12
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 
+build\\phan_loai\\wav\\2025-12\\tail.log -Tail 2; Get-ChildItem build\\phan_loai\\wav\\2019-07 -ErrorAction 
+SilentlyContinue | Measure-Object | Select-Object -ExpandProperty Count" in D:\N2\_xu_ly_nghe
+ exited 1 in 2965ms:
+[00:00:09.500 --> 00:00:09.500]  å¤§ä¸ˆå¤«ã‚ˆã€‚æœ€è¿‘é‹å‹•ä¸è¶³ãŒãŒé‹å‹•ä¸è¶³ãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒã
+ŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒã
+ŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒ
+ãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒã
+ŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒãŒ
+[00:00:09.500 --> 00:00:39.500]  å¤§ä¸ˆå¤«ã‚ˆã€‚æœ€è¿‘é‹å‹•ä¸è¶³ãŒæ°—ã«ãªã£ã¦ãŸã‚“ã
+ã€‚é•·ã„è·é›¢ã‚’èµ°ã£ã¦ã‚‚ç–²ã‚Œãªã„ã®ãŒã„ã„ã‚ãã€‚ã‚ã€ã§ã‚‚å¤§ããªã‚«ã‚´ãŒã¤ã„ã¦ã‚‹æ–¹ãŒã‚¹ãƒ¼ãƒ‘
+ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œã
+ã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ã
+ƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«
+è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€
+ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹
+0
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "(Get-Content 
+build\\phan_loai\\wav\\2025-12\\tail.log -Tail 1) -replace '.{100}"'$'"',''; (Get-Item 
+build\\phan_loai\\wav\\2025-12\\tail.log).Length" in D:\N2\_xu_ly_nghe
+ succeeded in 1892ms:
+[00:00:09.500 --> 00:00:39.500]  å¤§ä¸ˆå¤«ã‚ˆã€‚æœ€è¿‘é‹å‹•ä¸è¶³ãŒæ°—ã«ãªã£ã¦ãŸã‚“ã
+ã€‚é•·ã„è·é›¢ã‚’èµ°ã£ã¦ã‚‚ç–²ã‚Œãªã„ã®ãŒã„ã„ã‚ãã€‚ã‚ã€ã§ã‚‚å¤§ããªã‚«ã‚´ãŒã¤ã„ã¦ã‚‹æ–¹ãŒã‚¹ãƒ¼ãƒ‘
+ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œã
+ã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ã
+ƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«
+è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ¼ã«è¡Œãã¨ã€ã‚¹ãƒ¼ãƒ‘ãƒ
+1660
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "(Get-Content 
+build\\phan_loai\\wav\\2025-12\\tail.log -Tail 1) -replace '.{100}"'$'"',''; (Get-Item 
+build\\phan_loai\\wav\\2025-12\\tail.log).Length; Get-ChildItem build\\phan_loai\\wav -Directory | Select-Object 
+-ExpandProperty Name" in D:\N2\_xu_ly_nghe
+ succeeded in 3284ms:
+[00:00:39.500 --> 00:00:57.500]  ã‚ã£ãŸã‚‰ã€ãƒ‡ã‚³ãƒœã‚³é“ã«å¼·ã„ã®
+1837
+2012-07
+2025-12
+
+ exited 1 in 2792917ms:
+[Errno 13] Permission denied: 'scripts\\__pycache__\\phan_loai_audio.cpython-312.pyc.1867038857840'Xong 2012-07: 
+2242.3s
+Xong 2025-12: 2789.8s
+Traceback (most recent call last):
+  File "D:\N2\_xu_ly_nghe\scripts\phan_loai_audio.py", line 207, in <module>
+    if __name__=="__main__": main()
+                             ^^^^^^
+  File "D:\N2\_xu_ly_nghe\scripts\phan_loai_audio.py", line 204, in main
+    fut.result()
+  File 
+"C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\_base.py", line 
+449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File 
+"C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\_base.py", line 
+401, in __get_result
+    raise self._exception
+  File 
+"C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\thread.py", 
+line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\N2\_xu_ly_nghe\scripts\phan_loai_audio.py", line 107, in process
+    sil = cat.detect(source, work)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\N2\_xu_ly_nghe\scripts\cat_theo_moc.py", line 60, in detect
+    save(cache, data)
+  File "D:\N2\_xu_ly_nghe\scripts\run_ky.py", line 16, in save
+    path.parent.mkdir(parents=True, exist_ok=True)
+  File "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1311, in 
+mkdir
+    os.mkdir(self, mode)
+PermissionError: [WinError 5] Access is denied: 'D:\\N2\\_xu_ly_nghe\\build\\tmp_I\\2019-07'
+
+codex
+Hai kỳ đã xong, nhưng lần chạy dừng ở 2019-07: `detect()` không thể tạo cache `build\tmp_I\2019-07` vì Windows trả 
+`PermissionError`. Mình đang kiểm tra trạng thái thư mục/cache và sẽ thử tiếp tục kỳ này theo đúng đường dẫn cache mà 
+`detect()` yêu cầu.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Item build\\tmp_I -Force | Format-List 
+FullName,Attributes,Mode; Get-Item build\\tmp_I\\2019-07 -Force -ErrorAction SilentlyContinue | Format-List 
+FullName,Attributes,Mode; Get-ChildItem build\\tmp_I -Force | Select-Object -First 3 Name,Mode; Get-Item 
+build\\phan_loai\\2012-07.json,build\\phan_loai\\2025-12.json | Select-Object Name,Length; Get-Content 
+build\\phan_loai\\2025-12.json -Encoding UTF8 | ConvertFrom-Json | Select-Object ky,kieu" in D:\N2\_xu_ly_nghe
+ succeeded in 2606ms:
+
+
+FullName   : D:\N2\_xu_ly_nghe\build\tmp_I
+Attributes : Directory
+Mode       : d-----
+
+
+
+
+Name         Mode  
+----         ----  
+2010-07      d-----
+2010-12      d-----
+2011-07      d-----
+2012-07.json       
+2025-12.json       
+                   
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Acl build\\tmp_I | Format-List 
+Owner,AccessToString; Test-Path build\\tmp_I\\2019-07; Get-Item build\\tmp_I\\2019-07 -Force -ErrorAction 
+SilentlyContinue | Format-List *" in D:\N2\_xu_ly_nghe
+ exited 1 in 7624ms:
+
+
+Owner          : DESKTOP-PC\CodexSandboxOffline
+AccessToString : S-1-5-21-1424466993-2433337712-3756089528-3222438907 Allow  Modify, Synchronize
+                 DESKTOP-PC\CodexSandboxUsers Allow  Modify, Synchronize
+                 S-1-5-21-179116060-1580565419-3463526351-2112900735 Allow  Modify, Synchronize
+                 BUILTIN\Administrators Allow  FullControl
+                 BUILTIN\Administrators Allow  268435456
+                 NT AUTHORITY\SYSTEM Allow  FullControl
+                 NT AUTHORITY\SYSTEM Allow  268435456
+                 NT AUTHORITY\Authenticated Users Allow  Modify, Synchronize
+                 NT AUTHORITY\Authenticated Users Allow  -536805376
+                 BUILTIN\Users Allow  ReadAndExecute, Synchronize
+                 BUILTIN\Users Allow  -1610612736
+
+
+
+False
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 
+'C:\\Users\\user\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' -I -X utf8 
+scripts\\phan_loai_audio.py 2019-07 --jobs 1" in D:\N2\_xu_ly_nghe
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Test-Path 
+build\\tmp_I\\2019-07\\silences.json; Get-ChildItem build\\phan_loai\\wav\\2019-07 -ErrorAction SilentlyContinue | 
+Measure-Object | Select-Object -ExpandProperty Count" in D:\N2\_xu_ly_nghe
+ exited 1 in 3049ms:
+False
+0
+
+ exited 1 in 22742ms:
+Traceback (most recent call last):
+  File "D:\N2\_xu_ly_nghe\scripts\phan_loai_audio.py", line 207, in <module>
+    if __name__=="__main__": main()
+                             ^^^^^^
+  File "D:\N2\_xu_ly_nghe\scripts\phan_loai_audio.py", line 204, in main
+    fut.result()
+  File 
+"C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\_base.py", line 
+449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File 
+"C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\_base.py", line 
+401, in __get_result
+    raise self._exception
+  File 
+"C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\concurrent\futures\thread.py", 
+line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\N2\_xu_ly_nghe\scripts\phan_loai_audio.py", line 107, in process
+    sil = cat.detect(source, work)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\N2\_xu_ly_nghe\scripts\cat_theo_moc.py", line 60, in detect
+    save(cache, data)
+  File "D:\N2\_xu_ly_nghe\scripts\run_ky.py", line 16, in save
+    path.parent.mkdir(parents=True, exist_ok=True)
+  File "C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1311, in 
+mkdir
+    os.mkdir(self, mode)
+PermissionError: [WinError 5] Access is denied: 'D:\\N2\\_xu_ly_nghe\\build\\tmp_I\\2019-07'
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "icacls build\\tmp_I; icacls 
+build\\tmp_I\\2019-07" in D:\N2\_xu_ly_nghe
+ exited 1 in 1418ms:
+build\tmp_I S-1-5-21-1424466993-2433337712-3756089528-3222438907:(OI)(CI)(M)
+            DESKTOP-PC\CodexSandboxUsers:(OI)(CI)(M)
+            S-1-5-21-179116060-1580565419-3463526351-2112900735:(OI)(CI)(M)
+            BUILTIN\Administrators:(F)
+            BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+            NT AUTHORITY\SYSTEM:(F)
+            NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+            NT AUTHORITY\Authenticated Users:(M)
+            NT AUTHORITY\Authenticated Users:(I)(OI)(CI)(IO)(M)
+            BUILTIN\Users:(RX)
+            BUILTIN\Users:(I)(OI)(CI)(IO)(GR,GE)
+
+Successfully processed 1 files; Failed processing 0 files
+build\tmp_I\2019-07: The system cannot find the file specified.
+Successfully processed 0 files; Failed processing 1 files
+
+apply patch
+patch: completed
+D:\N2\_xu_ly_nghe\scripts\phan_loai_audio.py
+diff --git a/scripts/phan_loai_audio.py b/scripts/phan_loai_audio.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b588a0a614d5980d2a1fc405daaee3ded49b2017
+--- /dev/null
++++ b/scripts/phan_loai_audio.py
+@@ -0,0 +1,229 @@
++"""Do va phan loai khuon doc audio JLPT N2, chi doc audio goc."""
++import argparse
++import concurrent.futures
++import json
++import re
++import statistics
++import sys
++import time
++import unicodedata
++from pathlib import Path
++
++sys.dont_write_bytecode = True
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import cat_theo_moc as cat
++import kiem_moc_cat as check
++from run_ky import BUILD, inputs, save
++
++# Nguong gan kieu, de sua khi doi quy tac.
++FULL_GUIDES = 4
++FULL_RATIO = 0.8
++NUMBER_RATIO_B = 0.6
++MAX_CLIPS_PER_WHISPER = 80
++OUT = BUILD / "phan_loai"
++WAV = OUT / "wav"
++OUTSIDE = re.compile(r"チャンネル|登録|動画|ご視聴|YouTube|字幕", re.I)
++TWO_Q = re.compile(r"2つの質問|質問[１２12]")
++
++
++def read(path):
++    return json.loads(path.read_bytes().decode("utf-8-sig", errors="replace"))
++
++
++def text_of(rows):
++    return "".join(r.get("text", "") for r in rows)
++
++
++def probe_tags(text):
++    n = cat.normalize(text)
++    tags = []
++    for m in re.finditer(r"問題([1-5])", n):
++        tags.append(f"MONDAI:{m.group(1)}")
++    # norm() from kiem_moc_cat maps Arabic, kanji and spoken hiragana forms.
++    z = check.norm(n)
++    tags.extend(f"SO:{k}" for k in re.findall(r"(?<!\d)(\d{1,2})番(?!目|線|号|街|地)", z))
++    if cat.INSTRUCTION.search(n): tags.append("HD")
++    if re.search(r"例題|例(?:[。:：、]|$)", n): tags.append("VD")
++    if cat.ANNOTATION.search(n): tags.append("CHUONG")
++    if cat.END.search(n): tags.append("HET")
++    if TWO_Q.search(n): tags.append("HAI_CH")
++    if OUTSIDE.search(n): tags.append("NGOAI")
++    if not n.strip(): tags.append("RONG")
++    return list(dict.fromkeys(tags))
++
++
++def run_whisper(wavs, log_path):
++    cmd = [str(check.WHISPER), "-m", str(check.MODEL), "-l", "ja", "-t", "2",
++           "-ng", "-np", "-oj", "-ac", "624", "-bs", "1", "-bo", "1", "-nf"]
++    for w in wavs: cmd.extend(("-f", str(w)))
++    with log_path.open("w", encoding="utf-8") as log:
++        import subprocess
++        subprocess.run(cmd, check=True, stdout=log, stderr=subprocess.STDOUT)
++
++
++def transcribe_cached(source, folder, jobs, log_name):
++    """jobs are (key, start, duration, wav-path); one whisper batch per call."""
++    import subprocess
++    folder.mkdir(parents=True, exist_ok=True)
++    missing = []
++    for key, start, dur, wav in jobs:
++        jp = Path(str(wav) + ".json")
++        if not jp.exists():
++            if not wav.exists(): cat.extract(source, wav, start, dur)
++            missing.append((key, start, dur, wav))
++    for i in range(0, len(missing), MAX_CLIPS_PER_WHISPER):
++        batch = missing[i:i + MAX_CLIPS_PER_WHISPER]
++        run_whisper([j[3] for j in batch], folder / log_name)
++    results = {}
++    for key, start, dur, wav in jobs:
++        results[key] = check.read_whisper_json(wav)
++    return results
++
++
++def transcribe_long(source, folder, key, start, dur):
++    wav = folder / f"{key}.wav"
++    jp = Path(str(wav) + ".json")
++    if not jp.exists():
++        if not wav.exists(): cat.extract(source, wav, start, dur)
++        run_whisper([wav], folder / f"{key}.log")
++    data = read(jp)
++    rows = []
++    for row in data.get("transcription", []):
++        off = row.get("offsets", {})
++        # whisper.cpp JSON offsets are milliseconds relative to the clip.
++        t = start + float(off.get("from", 0)) / 1000
++        rows.append({"t": round(t, 2), "text": row.get("text", "").strip()})
++    return rows
++
++
++def non_silent_after(t, duration, gaps):
++    silent = sum(max(0.0, min(duration, b) - max(t, a)) for a, b in gaps)
++    return round(max(0.0, duration - t - silent), 2)
++
++
++def process(ky):
++    started = time.monotonic()
++    source = inputs(ky)[2]
++    work = BUILD / "tmp_I" / ky
++    sil = cat.detect(source, work)
++    duration, gaps = float(sil["duration"]), [tuple(map(float, x)) for x in sil["gaps"]]
++    folder = WAV / ky
++    points = sorted({0.0, *(b for a, b in gaps if b - a >= 3.0 and b < duration - 7)})
++    jobs = [(round(t * 1000), t, min(7.0, duration-t), folder / f"{round(t*1000)}.wav") for t in points]
++    texts = transcribe_cached(source, folder, jobs, "whisper.log")
++    head = transcribe_long(source, folder, "head", 0.0, min(120.0, duration))
++    tail_start = max(0.0, duration - 120.0)
++    tail = transcribe_long(source, folder, "tail", tail_start, min(120.0, duration))
++    itemroot = read(BUILD / "items" / f"n2-{ky}.json")
++    expected = {str(int(g["n"])): len(g["items"]) for g in itemroot["mondai"]}
++    probes = []
++    for key, t, _dur, _wav in jobs:
++        raw = texts[key]
++        probes.append({"t": round(t, 2), "gap": 0.0 if t == 0 else round(next((b-a for a,b in gaps if 
+abs(b-t)<.002),0),2),
++                       "text": raw, "tags": probe_tags(raw)})
++    # Ghép SO theo thứ tự phát; heading chuyển section, SO:1 có thể tự mở section kế.
++    found = set(); section = 1; last_num = 0; saw_heading = False
++    guide_sections = set(); example_sections = set(); twoq_seen = False
++    for p in probes:
++        heads = [int(x.split(":")[1]) for x in p["tags"] if x.startswith("MONDAI:")]
++        if heads:
++            section = heads[-1]; last_num = 0; saw_heading = True
++        if "HD" in p["tags"]: guide_sections.add(section)
++        if "VD" in p["tags"]: example_sections.add(section)
++        if section == 5 and "HAI_CH" in p["tags"]: twoq_seen = True
++        nums = [int(x.split(":")[1]) for x in p["tags"] if x.startswith("SO:")]
++        for num in nums:
++            if num == 1 and last_num > 1 and section < 5:
++                # Dùng mốc đọc số để chuyển mục ở các bản thiếu heading.
++                section += 1; last_num = 0; saw_heading = False
++            if str(section) in expected and 1 <= num <= expected[str(section)] and num > last_num:
++                found.add((section, num)); last_num = num
++    total = sum(expected.values())
++    ratio = len(found) / total if total else 0.0
++    missing = [f"m{n}-{i}" for n, count in expected.items() for i in range(1, count+1) if (int(n),i) not in found]
++    feature_head = "".join(r["text"] for r in head)
++    head_outside = bool(OUTSIDE.search(feature_head))
++    pre_exam_outside = bool(head and OUTSIDE.search(feature_head) and
++                            min((r["t"] for r in head if OUTSIDE.search(r["text"])), default=999) <
++                            min((p["t"] for p in probes if any(x.startswith("MONDAI:") or x.startswith("SO:") for x 
+in p["tags"])), default=999))
++    feature_tail = "".join(r["text"] for r in tail)
++    tail_outside = bool(OUTSIDE.search(feature_tail))
++    intro = "ngoai_de" if pre_exam_outside else ("vao_thang" if probes and any("SO:1" in p["tags"] for p in 
+probes[:3]) and not any(x.startswith("MONDAI:") or "HD" in x for p in probes[:3] for x in p["tags"]) else "chuan")
++    mondai = {str(n): any(f"MONDAI:{n}" in p["tags"] for p in probes) for n in range(1,6)}
++    guides = {str(n): n in guide_sections for n in range(1,6)}
++    examples = {str(n): n in example_sections for n in range(1,6)}
++    ends = [p["t"] for p in probes if "HET" in p["tags"]]
++    het = max(ends) if ends else None
++    cutoff = het if het is not None else (max((r["t"] for r in tail), default=duration))
++    trailing = non_silent_after(cutoff, duration, gaps)
++    alltext = "".join(p["text"] for p in probes)
++    spoken_alt = bool(re.search(r"[一二三四五六七八九十]|いちばん|にばん|さんばん|よんばん|ごばん|ろくばん|ななばん|はちばん|きゅうばん|じゅうばん", alltext))
++    has_bell = any("CHUONG" in p["tags"] for p in probes)
++    twoq = twoq_seen
++    guide_count = sum(guides.values())
++    kind = "A" if guide_count >= FULL_GUIDES and ratio >= FULL_RATIO else ("B" if guide_count <= 1 and ratio >= 
+NUMBER_RATIO_B else ("C" if ratio < NUMBER_RATIO_B else "M"))
++    head_outside_s = 0.0
++    for i, row in enumerate(head):
++        if OUTSIDE.search(row["text"]):
++            next_t = head[i+1]["t"] if i+1 < len(head) else min(120.0, duration)
++            head_outside_s += max(0.0, min(120.0, next_t) - row["t"])
++    tail_outside_s = 0.0
++    for i, row in enumerate(tail):
++        if OUTSIDE.search(row["text"]):
++            next_t = tail[i+1]["t"] if i+1 < len(tail) else duration
++            tail_outside_s += max(0.0, next_t - row["t"])
++    sub = (["+NGOAI"] if head_outside_s >= 10 or tail_outside_s >= 10 else [])
++    if twoq: sub.append("+2Q")
++    if spoken_alt: sub.append("+KANJI")
++    if has_bell: sub.append("+CHUONG")
++    report = {"ky":ky,"duration":round(duration,2),"expected":expected,
++      "gaps":{"n_ge_3s":sum(b-a>=3 for a,b in gaps),"n_ge_8s":sum(b-a>=8 for a,b in 
+gaps),"median_ge_3s":round(statistics.median([b-a for a,b in gaps if b-a>=3]),2) if any(b-a>=3 for a,b in gaps) else 
+0.0},
++      "head":head,"tail":tail,"probes":probes,
++      "features":{"mo_dau":intro,"mondai_doc":mondai,"huong_dan":guides,"vi_du":examples,"so_cau_doc_ty_le":round(rati
+o,3),"so_cau_thieu":missing,"so_kanji_hira":spoken_alt,"chuong":has_bell,"het_tai":round(het,2) if het is not None 
+else None,"duoi_ngoai_de_s":tail_outside_s if tail_outside_s >= 10 else (trailing if het is not None else 
+0.0),"dau_ngoai_de_s":round(head_outside_s,2),"m5_hai_cau_hoi":twoq},
++      "kieu":kind,"kieu_phu":sub,"ghi_chu":[]}
++    OUT.mkdir(parents=True, exist_ok=True); save(OUT / f"{ky}.json", report)
++    print(f"Xong {ky}: {time.monotonic()-started:.1f}s", flush=True)
++    return report
++
++
++def summary():
++    rows=[]
++    for path in sorted(OUT.glob("????-??.json")):
++        try: rows.append(read(path))
++        except (ValueError, OSError): continue
++    lines=["| ky | kiểu | kiểu phụ | mở đầu | 問題 có đọc | hướng dẫn | 例 | tỷ lệ số câu | câu thiếu | het_tai | đuôi 
+ngoài đề s |",
++           "|---|---|---|---|---|---|---|---:|---|---:|---:|"]
++    for r in rows:
++        f=r["features"]
++        show=lambda d: ",".join(k for k,v in d.items() if v) or "—"
++        lines.append(f"| {r['ky']} | {r['kieu']} | {', '.join(r['kieu_phu']) or '—'} | {f['mo_dau']} | 
+{show(f['mondai_doc'])} | {show(f['huong_dan'])} | {show(f['vi_du'])} | {f['so_cau_doc_ty_le']:.3f} | {', 
+'.join(f['so_cau_thieu']) or '—'} | {f['het_tai'] if f['het_tai'] is not None else '—'} | {f['duoi_ngoai_de_s']:.1f} 
+|")
++    counts={k:sum(r["kieu"]==k for r in rows) for k in "ABCM"}
++    lines += ["", "Đếm kiểu: " + " | ".join(f"{k}: {v}" for k,v in counts.items())]
++    (OUT / "tong_hop.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
++
++
++def main():
++    ap=argparse.ArgumentParser(description=__doc__)
++    ap.add_argument("ky",nargs="*",choices=None)
++    ap.add_argument("--all",action="store_true")
++    ap.add_argument("--jobs",type=int,default=2)
++    a=ap.parse_args(); valid=check.list_ky()
++    if a.jobs<1: ap.error("--jobs phải >= 1")
++    if a.all == bool(a.ky): ap.error("chọn danh sách kỳ hoặc --all")
++    kys=valid if a.all else a.ky
++    bad=[k for k in kys if k not in valid]
++    if bad: ap.error("kỳ không hợp lệ: "+", ".join(bad))
++    OUT.mkdir(parents=True,exist_ok=True); WAV.mkdir(parents=True,exist_ok=True)
++    errors=[]
++    with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
++        futures={pool.submit(process,k):k for k in kys}
++        for fut in concurrent.futures.as_completed(futures):
++            try: fut.result()
++            except Exception as exc:
++                errors.append((futures[fut], exc))
++    summary()
++    if errors:
++        for ky, exc in errors: print(f"Lỗi {ky}: {exc}", file=sys.stderr)
++        raise SystemExit(1)
++
++if __name__=="__main__": main()
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 
+'C:\\Users\\user\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' -I -X utf8 -c 
+\"import ast,pathlib; ast.parse(pathlib.Path('scripts/phan_loai_audio.py').read_text(encoding='utf-8')); print('syntax 
+ok')\"; & 'C:\\Users\\user\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' -I -X 
+utf8 scripts\\phan_loai_audio.py 2025-12 2012-07 2019-07 --jobs 2" in D:\N2\_xu_ly_nghe
+ exited 1 in 23007ms:
+syntax ok
+Xong 2012-07: 0.1s
+Xong 2025-12: 0.2s
+Lỗi 2019-07: [WinError 5] Access is denied: 'D:\\N2\\_xu_ly_nghe\\build\\tmp_I\\2019-07'
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "New-Item -ItemType Directory -Path 
+build\\tmp_I\\2019-07 -ErrorAction Stop | Select-Object -ExpandProperty FullName" in D:\N2\_xu_ly_nghe
+ exited 1 in 2366ms:
+New-Item : Access to the path '2019-07' is denied.
+At line:2 char:1
++ New-Item -ItemType Directory -Path build\tmp_I\2019-07 -ErrorAction S ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\N2\_xu_ly_nghe\build\tmp_I\2019-07:String) [New-Item], Unauthorize 
+   dAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content build\\phan_loai\\tong_hop.md 
+-Encoding UTF8; & 'C:\\Users\\user\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' 
+-I -X utf8 -c \"import json,pathlib; p=pathlib.Path('build/phan_loai'); xs=[p/'2012-07.json',p/'2025-12.json']; 
+[json.loads(x.read_text(encoding='utf-8')) for x in xs]; print('JSON hop le:', ', '.join(x.stem for x in xs)); 
+print('tong_hop rows:', sum(s.startswith('| 20') for s in 
+(p/'tong_hop.md').read_text(encoding='utf-8').splitlines()))\"; Get-Item scripts\\phan_loai_audio.py | Select-Object 
+FullName,Length" in D:\N2\_xu_ly_nghe
+ succeeded in 3064ms:
+| ky | kiểu | kiểu phụ | mở đầu | 問題 có đọc | hướng dẫn | 例 | tỷ lệ số câu | câu thiếu | het_tai | đuôi ngoài đề s |
+|---|---|---|---|---|---|---|---:|---|---:|---:|
+| 2012-07 | B | +2Q, +KANJI | chuan | — | — | — | 0.839 | m1-1, m4-5, m4-7, m4-9, m5-4 | — | 0.0 |
+| 2025-12 | B | +KANJI, +CHUONG | chuan | 1,2,4 | 4 | — | 0.667 | m1-1, m2-1, m3-1, m3-2, m3-3, m3-4, m3-5, m5-1, 
+m5-2, m5-3 | 3074.6 | 4.8 |
+
+Đếm kiểu: A: 0 | B: 2 | C: 0 | M: 0
+JSON hop le: 2012-07, 2025-12
+tong_hop rows: 2
+
+FullName                                     Length
+--------                                     ------
+D:\N2\_xu_ly_nghe\scripts\phan_loai_audio.py  11499
+
+
+
+apply patch
+patch: completed
+D:\N2\_xu_ly_nghe\scripts\phan_loai_audio.py
+diff --git a/scripts/phan_loai_audio.py b/scripts/phan_loai_audio.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d50feb5b421de7dd3f6d5942545eeef4942eb67
+--- /dev/null
++++ b/scripts/phan_loai_audio.py
+@@ -0,0 +1,239 @@
++"""Do va phan loai khuon doc audio JLPT N2, chi doc audio goc."""
++import argparse
++import concurrent.futures
++import json
++import re
++import statistics
++import sys
++import time
++import unicodedata
++from pathlib import Path
++
++sys.dont_write_bytecode = True
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import cat_theo_moc as cat
++import kiem_moc_cat as check
++from run_ky import BUILD, inputs, save
++
++# Nguong gan kieu, de sua khi doi quy tac.
++FULL_GUIDES = 4
++FULL_RATIO = 0.8
++NUMBER_RATIO_B = 0.6
++MAX_CLIPS_PER_WHISPER = 80
++OUT = BUILD / "phan_loai"
++WAV = OUT / "wav"
++OUTSIDE = re.compile(r"チャンネル|登録|動画|ご視聴|YouTube|字幕", re.I)
++TWO_Q = re.compile(r"2つの質問|質問[１２12]")
++
++
++def read(path):
++    return json.loads(path.read_bytes().decode("utf-8-sig", errors="replace"))
++
++
++def text_of(rows):
++    return "".join(r.get("text", "") for r in rows)
++
++
++def probe_tags(text):
++    n = cat.normalize(text)
++    tags = []
++    for m in re.finditer(r"問題([1-5])", n):
++        tags.append(f"MONDAI:{m.group(1)}")
++    # norm() from kiem_moc_cat maps Arabic, kanji and spoken hiragana forms.
++    z = check.norm(n)
++    tags.extend(f"SO:{k}" for k in re.findall(r"(?<!\d)(\d{1,2})番(?!目|線|号|街|地)", z))
++    if cat.INSTRUCTION.search(n): tags.append("HD")
++    if re.search(r"例題|例(?:[。:：、]|$)", n): tags.append("VD")
++    if cat.ANNOTATION.search(n): tags.append("CHUONG")
++    if cat.END.search(n): tags.append("HET")
++    if TWO_Q.search(n): tags.append("HAI_CH")
++    if OUTSIDE.search(n): tags.append("NGOAI")
++    if not n.strip(): tags.append("RONG")
++    return list(dict.fromkeys(tags))
++
++
++def run_whisper(wavs, log_path):
++    cmd = [str(check.WHISPER), "-m", str(check.MODEL), "-l", "ja", "-t", "2",
++           "-ng", "-np", "-oj", "-ac", "624", "-bs", "1", "-bo", "1", "-nf"]
++    for w in wavs: cmd.extend(("-f", str(w)))
++    with log_path.open("w", encoding="utf-8") as log:
++        import subprocess
++        subprocess.run(cmd, check=True, stdout=log, stderr=subprocess.STDOUT)
++
++
++def transcribe_cached(source, folder, jobs, log_name):
++    """jobs are (key, start, duration, wav-path); one whisper batch per call."""
++    import subprocess
++    folder.mkdir(parents=True, exist_ok=True)
++    missing = []
++    for key, start, dur, wav in jobs:
++        jp = Path(str(wav) + ".json")
++        if not jp.exists():
++            if not wav.exists(): cat.extract(source, wav, start, dur)
++            missing.append((key, start, dur, wav))
++    for i in range(0, len(missing), MAX_CLIPS_PER_WHISPER):
++        batch = missing[i:i + MAX_CLIPS_PER_WHISPER]
++        run_whisper([j[3] for j in batch], folder / log_name)
++    results = {}
++    for key, start, dur, wav in jobs:
++        results[key] = check.read_whisper_json(wav)
++    return results
++
++
++def transcribe_long(source, folder, key, start, dur):
++    wav = folder / f"{key}.wav"
++    jp = Path(str(wav) + ".json")
++    if not jp.exists():
++        if not wav.exists(): cat.extract(source, wav, start, dur)
++        run_whisper([wav], folder / f"{key}.log")
++    data = read(jp)
++    rows = []
++    for row in data.get("transcription", []):
++        off = row.get("offsets", {})
++        # whisper.cpp JSON offsets are milliseconds relative to the clip.
++        t = start + float(off.get("from", 0)) / 1000
++        rows.append({"t": round(t, 2), "text": row.get("text", "").strip()})
++    return rows
++
++
++def non_silent_after(t, duration, gaps):
++    silent = sum(max(0.0, min(duration, b) - max(t, a)) for a, b in gaps)
++    return round(max(0.0, duration - t - silent), 2)
++
++
++def process(ky):
++    started = time.monotonic()
++    source = inputs(ky)[2]
++    work = BUILD / "tmp_I" / ky
++    sil = cat.detect(source, work)
++    duration, gaps = float(sil["duration"]), [tuple(map(float, x)) for x in sil["gaps"]]
++    folder = WAV / ky
++    points = sorted({0.0, *(b for a, b in gaps if b - a >= 3.0 and b < duration - 7)})
++    jobs = [(round(t * 1000), t, min(7.0, duration-t), folder / f"{round(t*1000)}.wav") for t in points]
++    texts = transcribe_cached(source, folder, jobs, "whisper.log")
++    head = transcribe_long(source, folder, "head", 0.0, min(120.0, duration))
++    tail_start = max(0.0, duration - 120.0)
++    tail = transcribe_long(source, folder, "tail", tail_start, min(120.0, duration))
++    itemroot = read(BUILD / "items" / f"n2-{ky}.json")
++    expected = {str(int(g["n"])): len(g["items"]) for g in itemroot["mondai"]}
++    probes = []
++    for key, t, _dur, _wav in jobs:
++        raw = texts[key]
++        probes.append({"t": round(t, 2), "gap": 0.0 if t == 0 else round(next((b-a for a,b in gaps if 
+abs(b-t)<.002),0),2),
++                       "text": raw, "tags": probe_tags(raw)})
++    # Ghép SO theo thứ tự phát; heading chuyển section, SO:1 có thể tự mở section kế.
++    found = set(); section = 1; last_num = 0
++    guide_sections = set(); example_sections = set(); twoq_seen = False
++    for p in probes:
++        heads = [int(x.split(":")[1]) for x in p["tags"] if x.startswith("MONDAI:")]
++        if heads:
++            section = heads[-1]; last_num = 0
++        if "HD" in p["tags"]: guide_sections.add(section)
++        if "VD" in p["tags"]: example_sections.add(section)
++        if section == 5 and "HAI_CH" in p["tags"]: twoq_seen = True
++        nums = [int(x.split(":")[1]) for x in p["tags"] if x.startswith("SO:")]
++        for num in nums:
++            if num == 1 and last_num > 1 and section < 5:
++                # Dùng mốc đọc số để chuyển mục ở các bản thiếu heading.
++                section += 1; last_num = 0
++            if str(section) in expected and 1 <= num <= expected[str(section)] and num > last_num:
++                found.add((section, num)); last_num = num
++    total = sum(expected.values())
++    ratio = len(found) / total if total else 0.0
++    missing = [f"m{n}-{i}" for n, count in expected.items() for i in range(1, count+1) if (int(n),i) not in found]
++    feature_head = "".join(r["text"] for r in head)
++    head_outside = bool(OUTSIDE.search(feature_head))
++    pre_exam_outside = bool(head and OUTSIDE.search(feature_head) and
++                            min((r["t"] for r in head if OUTSIDE.search(r["text"])), default=999) <
++                            min((p["t"] for p in probes if any(x.startswith("MONDAI:") or x.startswith("SO:") for x 
+in p["tags"])), default=999))
++    feature_tail = "".join(r["text"] for r in tail)
++    tail_outside = bool(OUTSIDE.search(feature_tail))
++    head_text = "".join(r["text"] for r in head)
++    first_exam = min((r["t"] for r in head if re.search(r"問題[1１]|(?:一|1)番", check.norm(cat.normalize(r["text"])))), 
+default=120.0)
++    pre_exam_lines = [r for i, r in enumerate(head) if r["t"] < first_exam and OUTSIDE.search(r["text"])]
++    pre_exam_s = sum(max(0.0, min(first_exam, head[i+1]["t"] if i+1 < len(head) else 120.0)-r["t"])
++                     for i, r in enumerate(head) if r in pre_exam_lines)
++    pre_exam_outside = pre_exam_s >= 10
++    early = [p for p in probes if p["t"] < 120]
++    has_1 = "問題1" in check.norm(cat.normalize(head_text)) or any("MONDAI:1" in p["tags"] for p in early)
++    has_guide = bool(cat.INSTRUCTION.search(cat.normalize(head_text))) or any("HD" in p["tags"] for p in early)
++    starts_with_number = any("SO:1" in p["tags"] for p in early[:3])
++    intro = "ngoai_de" if pre_exam_outside else ("chuan" if has_1 and has_guide else ("vao_thang" if 
+starts_with_number else "chuan"))
++    mondai = {str(n): any(f"MONDAI:{n}" in p["tags"] for p in probes) for n in range(1,6)}
++    guides = {str(n): n in guide_sections for n in range(1,6)}
++    examples = {str(n): n in example_sections for n in range(1,6)}
++    ends = [p["t"] for p in probes if "HET" in p["tags"]]
++    het = max(ends) if ends else None
++    cutoff = het if het is not None else (max((r["t"] for r in tail), default=duration))
++    trailing = non_silent_after(cutoff, duration, gaps)
++    alltext = "".join(p["text"] for p in probes)
++    spoken_alt = bool(re.search(r"[一二三四五六七八九十]|いちばん|にばん|さんばん|よんばん|ごばん|ろくばん|ななばん|はちばん|きゅうばん|じゅうばん", alltext))
++    has_bell = any("CHUONG" in p["tags"] for p in probes)
++    twoq = twoq_seen
++    guide_count = sum(guides.values())
++    kind = "A" if guide_count >= FULL_GUIDES and ratio >= FULL_RATIO else ("B" if guide_count <= 1 and ratio >= 
+NUMBER_RATIO_B else ("C" if ratio < NUMBER_RATIO_B else "M"))
++    head_outside_s = 0.0
++    for i, row in enumerate(head):
++        if OUTSIDE.search(row["text"]):
++            next_t = head[i+1]["t"] if i+1 < len(head) else min(120.0, duration)
++            head_outside_s += max(0.0, min(120.0, next_t) - row["t"])
++    tail_outside_s = 0.0
++    for i, row in enumerate(tail):
++        if OUTSIDE.search(row["text"]):
++            next_t = tail[i+1]["t"] if i+1 < len(tail) else duration
++            tail_outside_s += max(0.0, next_t - row["t"])
++    sub = (["+NGOAI"] if head_outside_s >= 10 or tail_outside_s >= 10 else [])
++    if twoq: sub.append("+2Q")
++    if spoken_alt: sub.append("+KANJI")
++    if has_bell: sub.append("+CHUONG")
++    report = {"ky":ky,"duration":round(duration,2),"expected":expected,
++      "gaps":{"n_ge_3s":sum(b-a>=3 for a,b in gaps),"n_ge_8s":sum(b-a>=8 for a,b in 
+gaps),"median_ge_3s":round(statistics.median([b-a for a,b in gaps if b-a>=3]),2) if any(b-a>=3 for a,b in gaps) else 
+0.0},
++      "head":head,"tail":tail,"probes":probes,
++      "features":{"mo_dau":intro,"mondai_doc":mondai,"huong_dan":guides,"vi_du":examples,"so_cau_doc_ty_le":round(rati
+o,3),"so_cau_thieu":missing,"so_kanji_hira":spoken_alt,"chuong":has_bell,"het_tai":round(het,2) if het is not None 
+else None,"duoi_ngoai_de_s":tail_outside_s if tail_outside_s >= 10 else (trailing if het is not None else 
+0.0),"dau_ngoai_de_s":round(pre_exam_s,2),"m5_hai_cau_hoi":twoq},
++      "kieu":kind,"kieu_phu":sub,"ghi_chu":[]}
++    OUT.mkdir(parents=True, exist_ok=True); save(OUT / f"{ky}.json", report)
++    print(f"Xong {ky}: {time.monotonic()-started:.1f}s", flush=True)
++    return report
++
++
++def summary():
++    rows=[]
++    for path in sorted(OUT.glob("????-??.json")):
++        try: rows.append(read(path))
++        except (ValueError, OSError): continue
++    lines=["| ky | kiểu | kiểu phụ | mở đầu | 問題 có đọc | hướng dẫn | 例 | tỷ lệ số câu | câu thiếu | het_tai | đuôi 
+ngoài đề s |",
++           "|---|---|---|---|---|---|---|---:|---|---:|---:|"]
++    for r in rows:
++        f=r["features"]
++        show=lambda d: ",".join(k for k,v in d.items() if v) or "—"
++        lines.append(f"| {r['ky']} | {r['kieu']} | {', '.join(r['kieu_phu']) or '—'} | {f['mo_dau']} | 
+{show(f['mondai_doc'])} | {show(f['huong_dan'])} | {show(f['vi_du'])} | {f['so_cau_doc_ty_le']:.3f} | {', 
+'.join(f['so_cau_thieu']) or '—'} | {f['het_tai'] if f['het_tai'] is not None else '—'} | {f['duoi_ngoai_de_s']:.1f} 
+|")
++    counts={k:sum(r["kieu"]==k for r in rows) for k in "ABCM"}
++    lines += ["", "Đếm kiểu: " + " | ".join(f"{k}: {v}" for k,v in counts.items())]
++    (OUT / "tong_hop.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
++
++
++def main():
++    ap=argparse.ArgumentParser(description=__doc__)
++    ap.add_argument("ky",nargs="*",choices=None)
++    ap.add_argument("--all",action="store_true")
++    ap.add_argument("--jobs",type=int,default=2)
++    a=ap.parse_args(); valid=check.list_ky()
++    if a.jobs<1: ap.error("--jobs phải >= 1")
++    if a.all == bool(a.ky): ap.error("chọn danh sách kỳ hoặc --all")
++    kys=valid if a.all else a.ky
++    bad=[k for k in kys if k not in valid]
++    if bad: ap.error("kỳ không hợp lệ: "+", ".join(bad))
++    OUT.mkdir(parents=True,exist_ok=True); WAV.mkdir(parents=True,exist_ok=True)
++    errors=[]
++    with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
++        futures={pool.submit(process,k):k for k in kys}
++        for fut in concurrent.futures.as_completed(futures):
++            try: fut.result()
++            except Exception as exc:
++                errors.append((futures[fut], exc))
++    summary()
++    if errors:
++        for ky, exc in errors: print(f"Lỗi {ky}: {exc}", file=sys.stderr)
++        raise SystemExit(1)
++
++if __name__=="__main__": main()
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "& 
+'C:\\Users\\user\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' -I -X utf8 -c 
+\"import ast,pathlib; ast.parse(pathlib.Path('scripts/phan_loai_audio.py').read_text(encoding='utf-8')); print('syntax 
+ok')\"; & 'C:\\Users\\user\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' -I -X 
+utf8 scripts\\phan_loai_audio.py 2025-12 2012-07 2019-07 --jobs 2" in D:\N2\_xu_ly_nghe
+ exited 1 in 22316ms:
+syntax ok
+Xong 2012-07: 0.2s
+Xong 2025-12: 0.2s
+Lỗi 2019-07: [WinError 5] Access is denied: 'D:\\N2\\_xu_ly_nghe\\build\\tmp_I\\2019-07'
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content build\\phan_loai\\tong_hop.md 
+-Encoding UTF8; & 'C:\\Users\\user\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' 
+-I -X utf8 -c \"import json,pathlib; p=pathlib.Path('build/phan_loai'); 
+[json.loads((p/f'{k}.json').read_text(encoding='utf-8')) for k in ['2012-07','2025-12']]; print('JSON hợp lệ: 2012-07, 
+2025-12; dòng dữ liệu:',sum(s.startswith('| 20') for s in 
+(p/'tong_hop.md').read_text(encoding='utf-8').splitlines()))\"; Get-ChildItem build\\phan_loai\\wav\\2019-07 
+-ErrorAction SilentlyContinue" in D:\N2\_xu_ly_nghe
+ exited 1 in 2155ms:
+| ky | kiểu | kiểu phụ | mở đầu | 問題 có đọc | hướng dẫn | 例 | tỷ lệ số câu | câu thiếu | het_tai | đuôi ngoài đề s |
+|---|---|---|---|---|---|---|---:|---|---:|---:|
+| 2012-07 | B | +2Q, +KANJI | chuan | — | — | — | 0.839 | m1-1, m4-5, m4-7, m4-9, m5-4 | — | 0.0 |
+| 2025-12 | B | +KANJI, +CHUONG | chuan | 1,2,4 | 4 | — | 0.667 | m1-1, m2-1, m3-1, m3-2, m3-3, m3-4, m3-5, m5-1, 
+m5-2, m5-3 | 3074.6 | 4.8 |
+
+Đếm kiểu: A: 0 | B: 2 | C: 0 | M: 0
+JSON hợp lệ: 2012-07, 2025-12; dòng dữ liệu: 2
+
+apply patch
+patch: completed
+D:\N2\_xu_ly_nghe\scripts\phan_loai_audio.py
+diff --git a/scripts/phan_loai_audio.py b/scripts/phan_loai_audio.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..06f1df430b95df1294e9eda9ac24a3dcae72b660
+--- /dev/null
++++ b/scripts/phan_loai_audio.py
+@@ -0,0 +1,237 @@
++"""Do va phan loai khuon doc audio JLPT N2, chi doc audio goc."""
++import argparse
++import concurrent.futures
++import json
++import re
++import statistics
++import sys
++import time
++import unicodedata
++from pathlib import Path
++
++sys.dont_write_bytecode = True
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import cat_theo_moc as cat
++import kiem_moc_cat as check
++from run_ky import BUILD, inputs, save
++
++# Nguong gan kieu, de sua khi doi quy tac.
++FULL_GUIDES = 4
++FULL_RATIO = 0.8
++NUMBER_RATIO_B = 0.6
++OUT = BUILD / "phan_loai"
++WAV = OUT / "wav"
++OUTSIDE = re.compile(r"チャンネル|登録|動画|ご視聴|YouTube|字幕", re.I)
++TWO_Q = re.compile(r"2つの質問|質問[１２12]")
++
++
++def read(path):
++    return json.loads(path.read_bytes().decode("utf-8-sig", errors="replace"))
++
++
++def text_of(rows):
++    return "".join(r.get("text", "") for r in rows)
++
++
++def probe_tags(text):
++    n = cat.normalize(text)
++    tags = []
++    for m in re.finditer(r"問題([1-5])", n):
++        tags.append(f"MONDAI:{m.group(1)}")
++    # norm() from kiem_moc_cat maps Arabic, kanji and spoken hiragana forms.
++    z = check.norm(n)
++    tags.extend(f"SO:{k}" for k in re.findall(r"(?<!\d)(\d{1,2})番(?!目|線|号|街|地)", z))
++    if cat.INSTRUCTION.search(n): tags.append("HD")
++    if re.search(r"例題|例(?:[。:：、]|$)", n): tags.append("VD")
++    if cat.ANNOTATION.search(n): tags.append("CHUONG")
++    if cat.END.search(n): tags.append("HET")
++    if TWO_Q.search(n): tags.append("HAI_CH")
++    if OUTSIDE.search(n): tags.append("NGOAI")
++    if not n.strip(): tags.append("RONG")
++    return list(dict.fromkeys(tags))
++
++
++def run_whisper(wavs, log_path):
++    cmd = [str(check.WHISPER), "-m", str(check.MODEL), "-l", "ja", "-t", "2",
++           "-ng", "-np", "-oj", "-ac", "624", "-bs", "1", "-bo", "1", "-nf"]
++    for w in wavs: cmd.extend(("-f", str(w)))
++    with log_path.open("w", encoding="utf-8") as log:
++        import subprocess
++        subprocess.run(cmd, check=True, stdout=log, stderr=subprocess.STDOUT)
++
++
++def transcribe_cached(source, folder, jobs, log_name):
++    """jobs are (key, start, duration, wav-path); one whisper batch per call."""
++    import subprocess
++    folder.mkdir(parents=True, exist_ok=True)
++    missing = []
++    for key, start, dur, wav in jobs:
++        jp = Path(str(wav) + ".json")
++        if not jp.exists():
++            if not wav.exists(): cat.extract(source, wav, start, dur)
++            missing.append((key, start, dur, wav))
++    if missing:
++        run_whisper([j[3] for j in missing], folder / log_name)
++    results = {}
++    for key, start, dur, wav in jobs:
++        results[key] = check.read_whisper_json(wav)
++    return results
++
++
++def transcribe_long(source, folder, key, start, dur):
++    wav = folder / f"{key}.wav"
++    jp = Path(str(wav) + ".json")
++    if not jp.exists():
++        if not wav.exists(): cat.extract(source, wav, start, dur)
++        run_whisper([wav], folder / f"{key}.log")
++    data = read(jp)
++    rows = []
++    for row in data.get("transcription", []):
++        off = row.get("offsets", {})
++        # whisper.cpp JSON offsets are milliseconds relative to the clip.
++        t = start + float(off.get("from", 0)) / 1000
++        rows.append({"t": round(t, 2), "text": row.get("text", "").strip()})
++    return rows
++
++
++def non_silent_after(t, duration, gaps):
++    silent = sum(max(0.0, min(duration, b) - max(t, a)) for a, b in gaps)
++    return round(max(0.0, duration - t - silent), 2)
++
++
++def process(ky):
++    started = time.monotonic()
++    source = inputs(ky)[2]
++    work = BUILD / "tmp_I" / ky
++    sil = cat.detect(source, work)
++    duration, gaps = float(sil["duration"]), [tuple(map(float, x)) for x in sil["gaps"]]
++    folder = WAV / ky
++    points = sorted({0.0, *(b for a, b in gaps if b - a >= 3.0 and b < duration - 7)})
++    jobs = [(round(t * 1000), t, min(7.0, duration-t), folder / f"{round(t*1000)}.wav") for t in points]
++    texts = transcribe_cached(source, folder, jobs, "whisper.log")
++    head = transcribe_long(source, folder, "head", 0.0, min(120.0, duration))
++    tail_start = max(0.0, duration - 120.0)
++    tail = transcribe_long(source, folder, "tail", tail_start, min(120.0, duration))
++    itemroot = read(BUILD / "items" / f"n2-{ky}.json")
++    expected = {str(int(g["n"])): len(g["items"]) for g in itemroot["mondai"]}
++    probes = []
++    for key, t, _dur, _wav in jobs:
++        raw = texts[key]
++        probes.append({"t": round(t, 2), "gap": 0.0 if t == 0 else round(next((b-a for a,b in gaps if 
+abs(b-t)<.002),0),2),
++                       "text": raw, "tags": probe_tags(raw)})
++    # Ghép SO theo thứ tự phát; heading chuyển section, SO:1 có thể tự mở section kế.
++    found = set(); section = 1; last_num = 0
++    guide_sections = set(); example_sections = set(); twoq_seen = False
++    for p in probes:
++        heads = [int(x.split(":")[1]) for x in p["tags"] if x.startswith("MONDAI:")]
++        if heads:
++            section = heads[-1]; last_num = 0
++        if "HD" in p["tags"]: guide_sections.add(section)
++        if "VD" in p["tags"]: example_sections.add(section)
++        if section == 5 and "HAI_CH" in p["tags"]: twoq_seen = True
++        nums = [int(x.split(":")[1]) for x in p["tags"] if x.startswith("SO:")]
++        for num in nums:
++            if num == 1 and last_num > 1 and section < 5:
++                # Dùng mốc đọc số để chuyển mục ở các bản thiếu heading.
++                section += 1; last_num = 0
++            if str(section) in expected and 1 <= num <= expected[str(section)] and num > last_num:
++                found.add((section, num)); last_num = num
++    total = sum(expected.values())
++    ratio = len(found) / total if total else 0.0
++    missing = [f"m{n}-{i}" for n, count in expected.items() for i in range(1, count+1) if (int(n),i) not in found]
++    feature_head = "".join(r["text"] for r in head)
++    head_outside = bool(OUTSIDE.search(feature_head))
++    pre_exam_outside = bool(head and OUTSIDE.search(feature_head) and
++                            min((r["t"] for r in head if OUTSIDE.search(r["text"])), default=999) <
++                            min((p["t"] for p in probes if any(x.startswith("MONDAI:") or x.startswith("SO:") for x 
+in p["tags"])), default=999))
++    feature_tail = "".join(r["text"] for r in tail)
++    tail_outside = bool(OUTSIDE.search(feature_tail))
++    head_text = "".join(r["text"] for r in head)
++    first_exam = min((r["t"] for r in head if re.search(r"問題[1１]|(?:一|1)番", check.norm(cat.normalize(r["text"])))), 
+default=120.0)
++    pre_exam_lines = [r for i, r in enumerate(head) if r["t"] < first_exam and OUTSIDE.search(r["text"])]
++    pre_exam_s = sum(max(0.0, min(first_exam, head[i+1]["t"] if i+1 < len(head) else 120.0)-r["t"])
++                     for i, r in enumerate(head) if r in pre_exam_lines)
++    pre_exam_outside = pre_exam_s >= 10
++    early = [p for p in probes if p["t"] < 120]
++    has_1 = "問題1" in check.norm(cat.normalize(head_text)) or any("MONDAI:1" in p["tags"] for p in early)
++    has_guide = bool(cat.INSTRUCTION.search(cat.normalize(head_text))) or any("HD" in p["tags"] for p in early)
++    starts_with_number = any("SO:1" in p["tags"] for p in early[:3])
++    intro = "ngoai_de" if pre_exam_outside else ("chuan" if has_1 and has_guide else ("vao_thang" if 
+starts_with_number else "chuan"))
++    mondai = {str(n): any(f"MONDAI:{n}" in p["tags"] for p in probes) for n in range(1,6)}
++    guides = {str(n): n in guide_sections for n in range(1,6)}
++    examples = {str(n): n in example_sections for n in range(1,6)}
++    ends = [p["t"] for p in probes if "HET" in p["tags"]]
++    het = max(ends) if ends else None
++    cutoff = het if het is not None else (max((r["t"] for r in tail), default=duration))
++    trailing = non_silent_after(cutoff, duration, gaps)
++    alltext = "".join(p["text"] for p in probes)
++    spoken_alt = bool(re.search(r"[一二三四五六七八九十]|いちばん|にばん|さんばん|よんばん|ごばん|ろくばん|ななばん|はちばん|きゅうばん|じゅうばん", alltext))
++    has_bell = any("CHUONG" in p["tags"] for p in probes)
++    twoq = twoq_seen
++    guide_count = sum(guides.values())
++    kind = "A" if guide_count >= FULL_GUIDES and ratio >= FULL_RATIO else ("B" if guide_count <= 1 and ratio >= 
+NUMBER_RATIO_B else ("C" if ratio < NUMBER_RATIO_B else "M"))
++    head_outside_s = 0.0
++    for i, row in enumerate(head):
++        if OUTSIDE.search(row["text"]):
++            next_t = head[i+1]["t"] if i+1 < len(head) else min(120.0, duration)
++            head_outside_s += max(0.0, min(120.0, next_t) - row["t"])
++    tail_outside_s = 0.0
++    for i, row in enumerate(tail):
++        if OUTSIDE.search(row["text"]):
++            next_t = tail[i+1]["t"] if i+1 < len(tail) else duration
++            tail_outside_s += max(0.0, next_t - row["t"])
++    sub = (["+NGOAI"] if head_outside_s >= 10 or tail_outside_s >= 10 else [])
++    if twoq: sub.append("+2Q")
++    if spoken_alt: sub.append("+KANJI")
++    if has_bell: sub.append("+CHUONG")
++    report = {"ky":ky,"duration":round(duration,2),"expected":expected,
++      "gaps":{"n_ge_3s":sum(b-a>=3 for a,b in gaps),"n_ge_8s":sum(b-a>=8 for a,b in 
+gaps),"median_ge_3s":round(statistics.median([b-a for a,b in gaps if b-a>=3]),2) if any(b-a>=3 for a,b in gaps) else 
+0.0},
++      "head":head,"tail":tail,"probes":probes,
++      "features":{"mo_dau":intro,"mondai_doc":mondai,"huong_dan":guides,"vi_du":examples,"so_cau_doc_ty_le":round(rati
+o,3),"so_cau_thieu":missing,"so_kanji_hira":spoken_alt,"chuong":has_bell,"het_tai":round(het,2) if het is not None 
+else None,"duoi_ngoai_de_s":tail_outside_s if tail_outside_s >= 10 else (trailing if het is not None else 
+0.0),"dau_ngoai_de_s":round(pre_exam_s,2),"m5_hai_cau_hoi":twoq},
++      "kieu":kind,"kieu_phu":sub,"ghi_chu":[]}
++    OUT.mkdir(parents=True, exist_ok=True); save(OUT / f"{ky}.json", report)
++    print(f"Xong {ky}: {time.monotonic()-started:.1f}s", flush=True)
++    return report
++
++
++def summary():
++    rows=[]
++    for path in sorted(OUT.glob("????-??.json")):
++        try: rows.append(read(path))
++        except (ValueError, OSError): continue
++    lines=["| ky | kiểu | kiểu phụ | mở đầu | 問題 có đọc | hướng dẫn | 例 | tỷ lệ số câu | câu thiếu | het_tai | đuôi 
+ngoài đề s |",
++           "|---|---|---|---|---|---|---|---:|---|---:|---:|"]
++    for r in rows:
++        f=r["features"]
++        show=lambda d: ",".join(k for k,v in d.items() if v) or "—"
++        lines.append(f"| {r['ky']} | {r['kieu']} | {', '.join(r['kieu_phu']) or '—'} | {f['mo_dau']} | 
+{show(f['mondai_doc'])} | {show(f['huong_dan'])} | {show(f['vi_du'])} | {f['so_cau_doc_ty_le']:.3f} | {', 
+'.join(f['so_cau_thieu']) or '—'} | {f['het_tai'] if f['het_tai'] is not None else '—'} | {f['duoi_ngoai_de_s']:.1f} 
+|")
++    counts={k:sum(r["kieu"]==k for r in rows) for k in "ABCM"}
++    lines += ["", "Đếm kiểu: " + " | ".join(f"{k}: {v}" for k,v in counts.items())]
++    (OUT / "tong_hop.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
++
++
++def main():
++    ap=argparse.ArgumentParser(description=__doc__)
++    ap.add_argument("ky",nargs="*",choices=None)
++    ap.add_argument("--all",action="store_true")
++    ap.add_argument("--jobs",type=int,default=2)
++    a=ap.parse_args(); valid=check.list_ky()
++    if a.jobs<1: ap.error("--jobs phải >= 1")
++    if a.all == bool(a.ky): ap.error("chọn danh sách kỳ hoặc --all")
++    kys=valid if a.all else a.ky
++    bad=[k for k in kys if k not in valid]
++    if bad: ap.error("kỳ không hợp lệ: "+", ".join(bad))
++    OUT.mkdir(parents=True,exist_ok=True); WAV.mkdir(parents=True,exist_ok=True)
++    errors=[]
++    with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
++        futures={pool.submit(process,k):k for k in kys}
++        for fut in concurrent.futures.as_completed(futures):
++            try: fut.result()
++            except Exception as exc:
++                errors.append((futures[fut], exc))
++    summary()
++    if errors:
++        for ky, exc in errors: print(f"Lỗi {ky}: {exc}", file=sys.stderr)
++        raise SystemExit(1)
++
++if __name__=="__main__": main()
+
+codex
+Đã tạo [phan_loai_audio.py](D:/N2/_xu_ly_nghe/scripts/phan_loai_audio.py). Cú pháp đã kiểm tra; JSON của hai kỳ hoàn 
+tất hợp lệ. Kỳ 2019-07 không chạy được vì Windows từ chối tạo `build\tmp_I\2019-07`, thư mục cache mà `detect()` cần. 
+Vì vậy `tong_hop.md` hiện có **2 dòng dữ liệu**, chưa đủ 3 như yêu cầu.
+
+Lệnh đã chạy:
+
+```powershell
+python -I -X utf8 scripts\phan_loai_audio.py 2025-12 2012-07 2019-07 --jobs 2
+```
+
+Thời gian xử lý: 2012-07 **37 phút 22 giây**; 2025-12 **46 phút 30 giây**; 2019-07 **lỗi quyền truy cập trước khi xử 
+lý**.
+
+| Kỳ | Kiểu | Kiểu phụ | Mở đầu | 問題 có đọc | Hướng dẫn | 例 | Tỷ lệ số câu | Câu thiếu | het_tai | Đuôi ngoài đề (s) |
+|---|---|---|---|---|---|---|---:|---|---:|---:|
+| 2012-07 | B | +2Q, +KANJI | chuan | — | — | — | 0.839 | m1-1, m4-5, m4-7, m4-9, m5-4 | — | 0.0 |
+| 2025-12 | B | +KANJI, +CHUONG | chuan | 1, 2, 4 | 4 | — | 0.667 | m1-1, m2-1, m3-1, m3-2, m3-3, m3-4, m3-5, m5-1, 
+m5-2, m5-3 | 3074.6 | 4.8 |
+
+Điểm chưa chắc: nhận dạng số câu và hướng dẫn phụ thuộc Whisper trên clip 7 giây; thời điểm `HET` và lời ngoài đề cũng 
+là ước lượng từ bản chép. Các nhãn tạm của 2025-12 cho tỷ lệ câu thấp hơn mong đợi, nên cần xem lại trước khi dùng để 
+quyết định kiểu cắt.
+tokens used
+111,838
+Đã tạo [phan_loai_audio.py](D:/N2/_xu_ly_nghe/scripts/phan_loai_audio.py). Cú pháp đã kiểm tra; JSON của hai kỳ hoàn tất hợp lệ. Kỳ 2019-07 không chạy được vì Windows từ chối tạo `build\tmp_I\2019-07`, thư mục cache mà `detect()` cần. Vì vậy `tong_hop.md` hiện có **2 dòng dữ liệu**, chưa đủ 3 như yêu cầu.
+
+Lệnh đã chạy:
+
+```powershell
+python -I -X utf8 scripts\phan_loai_audio.py 2025-12 2012-07 2019-07 --jobs 2
+```
+
+Thời gian xử lý: 2012-07 **37 phút 22 giây**; 2025-12 **46 phút 30 giây**; 2019-07 **lỗi quyền truy cập trước khi xử lý**.
+
+| Kỳ | Kiểu | Kiểu phụ | Mở đầu | 問題 có đọc | Hướng dẫn | 例 | Tỷ lệ số câu | Câu thiếu | het_tai | Đuôi ngoài đề (s) |
+|---|---|---|---|---|---|---|---:|---|---:|---:|
+| 2012-07 | B | +2Q, +KANJI | chuan | — | — | — | 0.839 | m1-1, m4-5, m4-7, m4-9, m5-4 | — | 0.0 |
+| 2025-12 | B | +KANJI, +CHUONG | chuan | 1, 2, 4 | 4 | — | 0.667 | m1-1, m2-1, m3-1, m3-2, m3-3, m3-4, m3-5, m5-1, m5-2, m5-3 | 3074.6 | 4.8 |
+
+Điểm chưa chắc: nhận dạng số câu và hướng dẫn phụ thuộc Whisper trên clip 7 giây; thời điểm `HET` và lời ngoài đề cũng là ước lượng từ bản chép. Các nhãn tạm của 2025-12 cho tỷ lệ câu thấp hơn mong đợi, nên cần xem lại trước khi dùng để quyết định kiểu cắt.

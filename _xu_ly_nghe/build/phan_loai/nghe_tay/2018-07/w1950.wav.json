@@ -1,0 +1,142 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "d:\\N2\\_cong_cu\\whisper_I\\models\\ggml-small.bin",
+		"language": "ja",
+		"translate": false
+	},
+	"result": {
+		"language": "ja"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:04,680"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 4680
+			},
+			"text": "ち 何時頃いらっしゃいますか"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,680",
+				"to": "00:00:09,640"
+			},
+			"offsets": {
+				"from": 4680,
+				"to": 9640
+			},
+			"text": "に いらっしゃってから始めるんですね"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,640",
+				"to": "00:00:14,960"
+			},
+			"offsets": {
+				"from": 9640,
+				"to": 14960
+			},
+			"text": "3 途中で抜けられるということですか"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,760",
+				"to": "00:00:29,400"
+			},
+			"offsets": {
+				"from": 24760,
+				"to": 29400
+			},
+			"text": "10番 この旅館設備はともかくサービスは"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:29,400",
+				"to": "00:00:31,920"
+			},
+			"offsets": {
+				"from": 29400,
+				"to": 31920
+			},
+			"text": "満点だね"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:32,120",
+				"to": "00:00:38,240"
+			},
+			"offsets": {
+				"from": 32120,
+				"to": 38240
+			},
+			"text": "1 ほんと設備もサービスも最高だね"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,360",
+				"to": "00:00:43,720"
+			},
+			"offsets": {
+				"from": 38360,
+				"to": 43720
+			},
+			"text": "2 設備も良ければもんくないのにね"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:43,960",
+				"to": "00:00:49,480"
+			},
+			"offsets": {
+				"from": 43960,
+				"to": 49480
+			},
+			"text": "3 サービスさえ良ければいいんだけどね"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:59,400",
+				"to": "00:01:02,800"
+			},
+			"offsets": {
+				"from": 59400,
+				"to": 62800
+			},
+			"text": "11番 青木さん"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:02,800",
+				"to": "00:01:05,000"
+			},
+			"offsets": {
+				"from": 62800,
+				"to": 65000
+			},
+			"text": "今回の新製品青木さんの"
+		}
+	]
+}

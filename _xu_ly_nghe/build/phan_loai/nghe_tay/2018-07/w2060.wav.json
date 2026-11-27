@@ -1,0 +1,175 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "d:\\N2\\_cong_cu\\whisper_I\\models\\ggml-small.bin",
+		"language": "ja",
+		"translate": false
+	},
+	"result": {
+		"language": "ja"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,440"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2440
+			},
+			"text": "2番"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,640",
+				"to": "00:00:08,080"
+			},
+			"offsets": {
+				"from": 2640,
+				"to": 8080
+			},
+			"text": "問題用紙に何も印刷されていません"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,280",
+				"to": "00:00:12,480"
+			},
+			"offsets": {
+				"from": 8280,
+				"to": 12480
+			},
+			"text": "まず話を聞いてください"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,680",
+				"to": "00:00:17,000"
+			},
+			"offsets": {
+				"from": 12680,
+				"to": 17000
+			},
+			"text": "それから質問と選択肢を聞いて"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,200",
+				"to": "00:00:24,760"
+			},
+			"offsets": {
+				"from": 17200,
+				"to": 24760
+			},
+			"text": "1から4の中から最も良いものを一つ選んでください"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,880",
+				"to": "00:00:29,640"
+			},
+			"offsets": {
+				"from": 25880,
+				"to": 29640
+			},
+			"text": "では始めます"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,880",
+				"to": "00:00:36,040"
+			},
+			"offsets": {
+				"from": 30880,
+				"to": 36040
+			},
+			"text": "1番"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:36,040",
+				"to": "00:00:42,320"
+			},
+			"offsets": {
+				"from": 36040,
+				"to": 42320
+			},
+			"text": "旅行代理店で女の人と店の人が話しています"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:42,480",
+				"to": "00:00:49,520"
+			},
+			"offsets": {
+				"from": 42480,
+				"to": 49520
+			},
+			"text": "来月の12日13日に森山市に行くので止まるところを予約したいんですが"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:49,520",
+				"to": "00:00:54,240"
+			},
+			"offsets": {
+				"from": 49520,
+				"to": 54240
+			},
+			"text": "森山大学で会議があるので会場に近いところがいいんですが"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:54,240",
+				"to": "00:00:59,440"
+			},
+			"offsets": {
+				"from": 54240,
+				"to": 59440
+			},
+			"text": "来月の12日13日で森山大学の近くですね"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:59,440",
+				"to": "00:01:02,040"
+			},
+			"offsets": {
+				"from": 59440,
+				"to": 62040
+			},
+			"text": "1万円くらいであると嬉しいです"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:02,040",
+				"to": "00:01:05,000"
+			},
+			"offsets": {
+				"from": 62040,
+				"to": 65000
+			},
+			"text": "少々お待ちください"
+		}
+	]
+}

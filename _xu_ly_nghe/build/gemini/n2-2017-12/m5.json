@@ -1,0 +1,220 @@
+{
+ "n2-2017-12-m5-1": {
+  "script_vi": [
+   "Tại một câu lạc bộ thể thao, một người đàn ông đang nói chuyện với nhân viên tiếp tân.",
+   "À, tôi muốn đăng ký tham gia câu lạc bộ, tôi muốn bơi ở bể bơi vài buổi một tuần kể cả thứ Bảy và Chủ nhật.",
+   "Anh muốn sử dụng bể bơi đúng không ạ. Ngoài bể bơi ra, anh có nguyện vọng sử dụng phòng tập gym không ạ?",
+   "Ừm, nếu nằm trong ngân sách thì tôi cũng muốn dùng. Tôi muốn khống chế phí hội viên hằng tháng trong khoảng dưới 10.000 yên.",
+   "Vâng, các gói hội viên gần với ngân sách của anh có 4 loại ạ. Trước hết, với gói hội viên Lucky, anh không chỉ dùng được bể bơi mà còn được dùng cả phòng gym vào bất kỳ thứ mấy, bất cứ lúc nào tùy thích, học phí là 11.000 yên, rất ưu đãi ạ.",
+   "Ừm.",
+   "Tiếp theo, gói hội viên Silver cũng cho phép sử dụng tất cả cơ sở vật chất suốt cả ngày mỗi ngày. Phí tháng sẽ lên tới 15.000 yên, nhưng vì có huấn luyện viên chuyên nghiệp kèm cặp nên đây là gói rất được ưa chuộng ạ.",
+   "Ừm, thế à.",
+   "Với những ai chỉ muốn dùng bể bơi thì có gói hội viên Blue. Tuy chỉ giới hạn ở bể bơi, nhưng anh có thể sử dụng bao nhiêu tùy thích bất kể ngày nào trong tuần. Gói này có phí hội viên là 8.000 yên ạ.",
+   "Vâng.",
+   "Nếu anh muốn dùng phòng gym thì mỗi lần có thể trả 1.000 yên để sử dụng, vì vậy nếu một tháng anh dùng từ 2 lần trở xuống thì sẽ hời hơn gói hội viên Lucky đấy ạ. À, với những ai sử dụng sau giờ làm việc thì gói hội viên Nighter rất đáng để cân nhắc. Anh có thể dùng bể bơi từ sau 8 giờ tối các ngày trong tuần, trừ thứ Bảy, Chủ nhật và ngày lễ, với giá 7.000 yên. Ơ, mà anh có dùng cả ngày nghỉ nữa nhỉ.",
+   "Vâng. Ừm, phòng gym thì khi nào có hứng tôi mới dùng, một tháng giỏi lắm là đi một lần hoặc chẳng đi lần nào, vậy cho tôi đăng ký gói này nhé.",
+   "Người đàn ông sẽ đăng ký gói hội viên nào?",
+   "1. Hội viên Lucky",
+   "2. Hội viên Silver",
+   "3. Hội viên Blue",
+   "4. Hội viên Nighter"
+  ],
+  "options_vi": [
+   "Hội viên Lucky",
+   "Hội viên Silver",
+   "Hội viên Blue",
+   "Hội viên Nighter"
+  ],
+  "explain_vi": "Người đàn ông muốn bơi vào cả ngày nghỉ cuối tuần và muốn giữ chi phí dưới 10.000 yên. Sau khi nhân viên tư vấn gói 「プルー会員」 (hội viên Blue) giá 8.000 yên cho phép bơi thoải mái không giới hạn ngày và có thể trả thêm 1.000 yên mỗi lần tập gym, người đàn ông đã quyết định chốt gói này khi nói: 「ジムは気が向いたとき、月に1回利用するかしないかだし、じゃ、これでお願いします」 (Phòng gym thì khi nào hứng lên tôi mới dùng, tháng đi một lần hoặc không, vậy cho tôi lấy gói này). Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Gói 「ラッキー会員」 có giá 11.000 yên, vượt quá mức ngân sách dưới 10.000 yên của người đàn ông và anh ấy cũng không tập gym nhiều đến mức cần gói trọn gói này.\nPhương án 2: Gói 「シルバー会員」 có phí lên đến 15.000 yên, vượt xa ngân sách dự kiến của anh ấy.\nPhương án 4: Gói 「ナイター会員」 chỉ áp dụng các buổi tối ngày thường và loại trừ thứ Bảy, Chủ nhật, ngày lễ (「土日、祝日を除く」), trong khi người đàn ông nói rõ ngay từ đầu là muốn đi cả cuối tuần.",
+  "vocab": [
+   {
+    "w": "入会",
+    "r": "にゅうかい",
+    "vi": "nhập hội, gia nhập câu lạc bộ"
+   },
+   {
+    "w": "抑える",
+    "r": "おさえる",
+    "vi": "kiềm chế, khống chế, giữ ở mức"
+   },
+   {
+    "w": "お得",
+    "r": "おとく",
+    "vi": "ưu đãi, có lợi, hời"
+   },
+   {
+    "w": "終日",
+    "r": "しゅうじつ",
+    "vi": "cả ngày, suốt ngày"
+   },
+   {
+    "w": "指導員",
+    "r": "しどういん",
+    "vi": "huấn luyện viên, người hướng dẫn"
+   },
+   {
+    "w": "問わず",
+    "r": "とわず",
+    "vi": "bất kể, không phân biệt"
+   },
+   {
+    "w": "気が向く",
+    "r": "きがむく",
+    "vi": "có hứng thú, nổi hứng"
+   }
+  ]
+ },
+ "n2-2017-12-m5-2": {
+  "script_vi": [
+   "Trong một cuộc họp ở trung tâm thương mại, cấp trên và hai nhân viên đang thảo luận.",
+   "Hôm nay tôi muốn nghe ý kiến về phương án tận dụng tầng thượng. Hiện tại chúng ta đang đặt bàn ghế và mở cửa như một nơi nghỉ ngơi, nhưng thực trạng là lượng khách sử dụng rất ít. Giá mà có cách tận dụng tốt hơn thì hay quá.",
+   "Đúng vậy ạ. Cửa hàng chúng ta có tỷ lệ khách hàng là người đi làm và người cao tuổi khá lớn, hay là chúng ta làm một khu vườn tươi sáng ngập tràn cây xanh để những đối tượng đó có thể thư giãn ạ?",
+   "Ừm, vườn tươi sáng nhỉ.",
+   "Tôi thì nghĩ nên tạo một khu vui chơi cho trẻ em. Chúng ta đặt các trò chơi giống như ở công viên chẳng hạn như xích đu, vì tỷ lệ khách hàng đi cùng con nhỏ ở cửa hàng chúng ta đang thấp, nếu khách đến vì nhắm tới khu vui chơi thì cũng sẽ thúc đẩy doanh thu nữa.",
+   "Ừm, tôi thì muốn trân trọng những khách hàng hiện tại đang đến hơn, à, hay mở một quán cà phê thì sao? Uống cà phê dưới bầu trời xanh thì tuyệt vời lắm đấy.",
+   "Ra là vậy.",
+   "Tôi thấy cũng không tệ, nhưng quả nhiên cách sử dụng có thể lôi kéo khách hàng dẫn theo con nhỏ vẫn tốt hơn chứ ạ? Cửa hàng đối thủ cuối tuần hay tổ chức sự kiện anime đấy thôi. Bên mình cũng tổ chức sự kiện cho cả gia đình cùng thưởng thức thì sao ạ?",
+   "Ừm, tôi thấy phương án nào cũng hay cả, nhưng mà này. Việc định kỳ lên kế hoạch và triển khai sự kiện thì gánh nặng cho nhân viên quá lớn. Hơn nữa, ở khu nhà hàng tầng 12 cũng đã có quán lấy điểm nhấn là ngắm cảnh từ sân hiên rồi, làm tương tự thế thì cũng không ổn, lần này chúng ta hãy thử làm phương án lúc nãy, phương án có thể kỳ vọng thu hút khách đi cùng gia đình xem sao.",
+   "Người ta đã quyết định làm gì để tận dụng tầng thượng?",
+   "1. Làm khu vườn có không khí tươi sáng",
+   "2. Làm khu vui chơi cho trẻ em",
+   "3. Mở quán cà phê",
+   "4. Tổ chức sự kiện dành cho gia đình"
+  ],
+  "options_vi": [
+   "Làm khu vườn có không khí tươi sáng",
+   "Làm khu vui chơi cho trẻ em",
+   "Mở quán cà phê",
+   "Tổ chức sự kiện dành cho gia đình"
+  ],
+  "explain_vi": "Trong cuộc họp, nhân viên nữ đưa ra hai ý kiến: làm sân chơi cho trẻ em và tổ chức sự kiện cho gia đình. Cấp trên đã phân tích và bác bỏ ý kiến sự kiện vì gây quá tải cho nhân viên (「スタッフの負担が大きすぎますね」), bác bỏ ý kiến mở cà phê vì trùng lặp với tầng 12, và chốt lại: 「今回は、親子連れのお客様の呼び込みが期待できそうな、さっきの案、やってみましょ」 (Lần này hãy thử làm phương án lúc nãy mà có thể kỳ vọng thu hút khách đi cùng con nhỏ xem sao). Phương án trước đó chính là làm khu vui chơi cho trẻ em, do đó đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Ý tưởng làm vườn tràn ngập cây xanh (「明るい庭」) của nam nhân viên chỉ được nhắc đến ở đầu và không được cấp trên lựa chọn vì không nhắm tới đối tượng khách mới.\nPhương án 3: Ý tưởng mở quán cà phê (「カフェを作る」) bị từ chối vì ở khu nhà hàng tầng 12 đã có quán ngắm cảnh từ sân hiên tương tự.\nPhương án 4: Ý tưởng tổ chức sự kiện định kỳ (「家族で楽しめるイベント」) bị cấp trên bác bỏ thẳng thừng do tạo gánh nặng quá lớn cho đội ngũ nhân viên (「スタッフの負担が大きすぎる」).",
+  "vocab": [
+   {
+    "w": "活用",
+    "r": "かつよう",
+    "vi": "tận dụng, ứng dụng"
+   },
+   {
+    "w": "開放",
+    "r": "かいほう",
+    "vi": "mở cửa tự do, mở ra cho sử dụng"
+   },
+   {
+    "w": "目当て",
+    "r": "めあて",
+    "vi": "mục đích, nhắm tới"
+   },
+   {
+    "w": "格別",
+    "r": "かくべつ",
+    "vi": "đặc biệt, tuyệt vời khác hẳn"
+   },
+   {
+    "w": "呼び込む",
+    "r": "よびこむ",
+    "vi": "thu hút, mời gọi (khách)"
+   },
+   {
+    "w": "負担",
+    "r": "ふたん",
+    "vi": "gánh nặng, trách nhiệm"
+   }
+  ]
+ },
+ "n2-2017-12-m5-3-1": {
+  "script_vi": [
+   "Tại trung tâm cộng đồng, một người phụ nữ đang giới thiệu về các khóa học văn hóa. Tôi xin giới thiệu 4 khóa học mới sẽ bắt đầu vào tháng tới. Đầu tiên, khóa 1: khóa học này hướng tới mục tiêu giúp bạn viết chữ đẹp bằng bút bi và bút máy, giảng viên sẽ chỉ bảo tận tình. Khóa 2 là cách phối màu trong thời trang, bạn sẽ học cách phối hợp khéo léo quần áo, giày dép, túi xách để rèn giũa gu thời trang của mình. Khóa 3 là lớp học Kimono, ngoài cách chọn và mặc Kimono, bạn còn được học về lịch sử biến đổi từ Kimono sang Âu phục và các phép tắc lịch sự trong phòng trải chiếu tatami. Khóa 4 cuối cùng là lớp hội thoại tiếng Anh dành cho du lịch nước ngoài, bạn sẽ nghe nhiều tiếng Anh thực tế và nâng cao vững chắc năng lực ngôn ngữ.",
+   "Chà, có nhiều khóa học thật đấy. Tôi cũng muốn đăng ký học thử một khóa xem sao. Chữ tôi xấu, chắc học lớp luyện chữ đẹp là hay nhỉ.",
+   "Thế nhưng thời buổi này cái gì người ta cũng viết bằng điện thoại với máy tính cả rồi. Có khi lại chẳng giúp ích được mấy đâu.",
+   "Ừm, cũng đúng nhỉ. Mariko có thấy khóa nào hay không? Thấy cậu bảo sang năm đi du học mà, khóa ngoại ngữ thì sao?",
+   "Ừm, cái đó thì sang bên kia rồi học cũng được, không cần học ở đây đâu. Hơn thế, để có thể giới thiệu rõ ràng về đất nước mình ở nơi du học, tớ từng nghĩ giá mà có khóa học nào đó về văn hóa hay quy tắc ứng xử của Nhật Bản thì tốt biết mấy. Có khóa học vừa vặn luôn này, nhưng mà trong lúc nghe giới thiệu, tớ lại thấy việc học về cách ăn mặc đẹp cũng hay hay.",
+   "Ừ ừ, tớ thì không tự tin vào cách ăn mặc của mình, nên tớ sẽ chọn khóa đó đấy.",
+   "Thế à, tớ thì đang phân vân giữa hai khóa, nhưng chắc tớ sẽ chọn khóa giúp chuẩn bị cho việc du học.",
+   "Người đàn ông nói mình sẽ đăng ký khóa học nào?"
+  ],
+  "options_vi": [
+   "Khóa 1",
+   "Khóa 2",
+   "Khóa 3",
+   "Khóa 4"
+  ],
+  "explain_vi": "Người đàn ông ban đầu định chọn khóa 1 để luyện viết chữ đẹp, nhưng người phụ nữ bảo không thực tế. Sau khi nghe người phụ nữ nhắc đến khóa học về thời trang (khóa 2: 「おしゃれについて学べる」), người đàn ông liền đưa ra quyết định cuối cùng: 「うんうん、僕は服装に自信ないから、それにするよ」 (Ừ ừ, tớ không tự tin về trang phục nên tớ sẽ chọn khóa đó). Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Khóa 1 (luyện chữ đẹp) chỉ là ý định thoáng qua lúc đầu của người đàn ông (「字が上手になれるのがいいかなあ」), nhưng đã bị cô gái can ngăn vì ít hữu ích trong thời đại máy tính.\nPhương án 3: Khóa 3 (lớp học Kimono và văn hóa, lễ nghi Nhật Bản) là khóa học mà người phụ nữ lựa chọn để chuẩn bị du học, không phải người đàn ông.\nPhương án 4: Khóa 4 (tiếng Anh) là khóa học người đàn ông gợi ý cho người phụ nữ vì cô ấy sắp đi du học, chứ bản thân anh ấy không định học khóa này.",
+  "vocab": [
+   {
+    "w": "受講",
+    "r": "じゅこう",
+    "vi": "tham gia khóa học, thụ giảng"
+   },
+   {
+    "w": "磨く",
+    "r": "みがく",
+    "vi": "mài giũa, trau dồi (kỹ năng, cảm nhận)"
+   },
+   {
+    "w": "作法",
+    "r": "さほう",
+    "vi": "phép tắc, quy tắc ứng xử"
+   },
+   {
+    "w": "おしゃれ",
+    "r": "おしゃれ",
+    "vi": "ăn mặc đẹp, thời trang, sành điệu"
+   },
+   {
+    "w": "備える",
+    "r": "そなえる",
+    "vi": "chuẩn bị, phòng bị"
+   }
+  ]
+ },
+ "n2-2017-12-m5-3-2": {
+  "script_vi": [
+   "Tại trung tâm cộng đồng, một người phụ nữ đang giới thiệu về các khóa học văn hóa. Tôi xin giới thiệu 4 khóa học mới sẽ bắt đầu vào tháng tới. Đầu tiên, khóa 1: khóa học này hướng tới mục tiêu giúp bạn viết chữ đẹp bằng bút bi và bút máy, giảng viên sẽ chỉ bảo tận tình. Khóa 2 là cách phối màu trong thời trang, bạn sẽ học cách phối hợp khéo léo quần áo, giày dép, túi xách để rèn giũa gu thời trang của mình. Khóa 3 là lớp học Kimono, ngoài cách chọn và mặc Kimono, bạn còn được học về lịch sử biến đổi từ Kimono sang Âu phục và các phép tắc lịch sự trong phòng trải chiếu tatami. Khóa 4 cuối cùng là lớp hội thoại tiếng Anh dành cho du lịch nước ngoài, bạn sẽ nghe nhiều tiếng Anh thực tế và nâng cao vững chắc năng lực ngôn ngữ.",
+   "Chà, có nhiều khóa học thật đấy. Tôi cũng muốn đăng ký học thử một khóa xem sao. Chữ tôi xấu, chắc học lớp luyện chữ đẹp là hay nhỉ.",
+   "Thế nhưng thời buổi này cái gì người ta cũng viết bằng điện thoại với máy tính cả rồi. Có khi lại chẳng giúp ích được mấy đâu.",
+   "Ừm, cũng đúng nhỉ. Mariko có thấy khóa nào hay không? Thấy cậu bảo sang năm đi du học mà, khóa ngoại ngữ thì sao?",
+   "Ừm, cái đó thì sang bên kia rồi học cũng được, không cần học ở đây đâu. Hơn thế, để có thể giới thiệu rõ ràng về đất nước mình ở nơi du học, tớ từng nghĩ giá mà có khóa học nào đó về văn hóa hay quy tắc ứng xử của Nhật Bản thì tốt biết mấy. Có khóa học vừa vặn luôn này, nhưng mà trong lúc nghe giới thiệu, tớ lại thấy việc học về cách ăn mặc đẹp cũng hay hay.",
+   "Ừ ừ, tớ thì không tự tin vào cách ăn mặc của mình, nên tớ sẽ chọn khóa đó đấy.",
+   "Thế à, tớ thì đang phân vân giữa hai khóa, nhưng chắc tớ sẽ chọn khóa giúp chuẩn bị cho việc du học.",
+   "Người phụ nữ nói mình sẽ đăng ký khóa học nào?"
+  ],
+  "options_vi": [
+   "Khóa 1",
+   "Khóa 2",
+   "Khóa 3",
+   "Khóa 4"
+  ],
+  "explain_vi": "Người phụ nữ phân vân giữa khóa 2 (thời trang) và khóa 3 (Kimono, văn hóa và lễ nghi Nhật Bản). Cuối cùng cô đã đưa ra lựa chọn: 「わたしは二つのうち、どっちにするか迷うけど、留学に備えられるほうにする」 (Tớ phân vân giữa hai khóa nhưng tớ sẽ chọn khóa giúp chuẩn bị cho việc du học). Khóa học giúp cô giới thiệu văn hóa và quy tắc Nhật Bản khi đi du học chính là khóa 3. Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Khóa 1 (viết chữ đẹp) bị chính người phụ nữ chê là không có ích nhiều thời nay, nên cô chắc chắn không chọn.\nPhương án 2: Khóa 2 (phối màu thời trang) khiến người phụ nữ dao động thích thú (「おしゃれについて学べるのもいいかなあって」), nhưng cuối cùng cô đã quyết định chọn khóa phục vụ mục đích du học hơn.\nPhương án 4: Khóa 4 (tiếng Anh) được người đàn ông gợi ý, nhưng cô gái đã gạt đi vì cho rằng sang nước ngoài học cũng được (「向こうに行ってから学べるし、ここでしなくてもいいよ」).",
+  "vocab": [
+   {
+    "w": "講座",
+    "r": "こうざ",
+    "vi": "khóa học"
+   },
+   {
+    "w": "丁寧",
+    "r": "ていねい",
+    "vi": "tỉ mỉ, tận tình, cẩn thận"
+   },
+   {
+    "w": "組み合わせ",
+    "r": "くみあわせ",
+    "vi": "sự kết hợp, phối hợp"
+   },
+   {
+    "w": "マナー",
+    "r": "マナー",
+    "vi": "phép lịch sự, văn hóa ứng xử"
+   },
+   {
+    "w": "迷う",
+    "r": "まよう",
+    "vi": "phân vân, do dự"
+   }
+  ]
+ }
+}

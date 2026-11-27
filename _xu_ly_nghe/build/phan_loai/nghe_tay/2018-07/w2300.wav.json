@@ -1,0 +1,120 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "d:\\N2\\_cong_cu\\whisper_I\\models\\ggml-small.bin",
+		"language": "ja",
+		"translate": false
+	},
+	"result": {
+		"language": "ja"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:11,440"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 11440
+			},
+			"text": "あの何か目標みたいなものを立てるのはどうですか 今までやってなかったけどコンサートを企画して私たちの歌を聴いてもらう機会を作るとかそうねー"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,440",
+				"to": "00:00:19,440"
+			},
+			"offsets": {
+				"from": 11440,
+				"to": 19440
+			},
+			"text": "または今までよりちょっと難しい曲にチャレンジするだけでもいいと思います 頑張ろうって気持ちが起きるんじゃないですか"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,440",
+				"to": "00:00:30,520"
+			},
+			"offsets": {
+				"from": 19440,
+				"to": 30520
+			},
+			"text": "コンサートはメンバーのやる気は出そうですが準備が大変ですよね 曲なら今度の練習からでも取り入れられそうですがそうねー"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,520",
+				"to": "00:00:39,000"
+			},
+			"offsets": {
+				"from": 30520,
+				"to": 39000
+			},
+			"text": "コンサートは一度みんなに相談してみましょう 練習の場所を変えるにしても少し先のことになりそうだから"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:39,000",
+				"to": "00:00:43,280"
+			},
+			"offsets": {
+				"from": 39000,
+				"to": 43280
+			},
+			"text": "すぐ始められることからやってみましょう"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:47,240",
+				"to": "00:00:52,880"
+			},
+			"offsets": {
+				"from": 47240,
+				"to": 52880
+			},
+			"text": "このサークルではまず何をすることにしましたか"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:53,000",
+				"to": "00:00:57,960"
+			},
+			"offsets": {
+				"from": 53000,
+				"to": 57960
+			},
+			"text": "1 練習する場所を変える"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:59,000",
+				"to": "00:01:04,840"
+			},
+			"offsets": {
+				"from": 59000,
+				"to": 64840
+			},
+			"text": "2 他のサークルと合同で練習する"
+		}
+	]
+}

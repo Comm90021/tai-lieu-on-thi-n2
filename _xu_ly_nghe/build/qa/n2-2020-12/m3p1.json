@@ -1,0 +1,110 @@
+{
+ "n2-2020-12-m3-1": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 0,
+    "new": "nghe nói họ sẽ thực hiện các hoạt động tình nguyện như đến thăm những người sống một mình",
+    "why": "原文は「一人暮らしのお宅を訪問する」(đến thăm nhà những người sống một mình) — không nói là người cao tuổi (お年寄り), bản dịch tự thêm 'người cao tuổi' không có trong nguyên văn.",
+    "old": "nghe nói họ sẽ thực hiện các hoạt động tình nguyện như đến thăm những người cao tuổi sống một mình"
+   },
+   {
+    "field": "script_vi",
+    "i": 0,
+    "new": "cây quýt dễ trồng hơn các loại cây khác",
+    "why": "原文は「他の木に比べて育てやすく」(dễ trồng hơn các loại cây khác) — không giới hạn 'cây ăn quả', bản dịch thu hẹp nghĩa.",
+    "old": "cây quýt dễ trồng hơn các loại cây ăn quả khác"
+   },
+   {
+    "field": "traps_vi",
+    "new": "Phương án 2: Người nói chỉ nhắc thoáng qua sự kiện hội chợ 「バザー」 như một ví dụ minh họa cho các hoạt động mà nhóm công dân dự định triển khai, chứ bài nói không xoay quanh việc thành phố tổ chức một sự kiện vào tháng sau.\nPhương án 3: Phát thanh viên giải thích tên nhóm bắt nguồn từ ý nghĩa cây quýt đơm hoa kết quả chứ không phải nhóm lập ra để làm nông nghiệp — nguyên văn 「名前からはみかんを栽培する会かなと想像するかもしれませんが」.\nPhương án 4: Bài nghe không nhắc đến việc tổ chức kêu gọi hay thu thập ý kiến đặt tên cho quả quýt, mà tên nhóm đã được quyết định sẵn từ trước.",
+    "why": "Bản cũ trích 「篠する」 (chữ bị lỗi OCR) thay vì 「想像するかもしれませんが」 — sửa thành trích nguyên văn đúng, đồng thời bỏ ngoặc 「」 bao quanh chữ Hán trần."
+   }
+  ]
+ },
+ "n2-2020-12-m3-2": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 1,
+    "new": "và đó là bức ảnh chụp một loài hoa tuyệt đẹp mà tôi chưa từng thấy dù chỉ một lần",
+    "why": "原文は「見たことすらこともない」→「見たことすらない」(chưa từng thấy dù một lần) — 'すら' nhấn mạnh 'dù chỉ một lần cũng chưa', bản dịch 'bao giờ' chấp nhận được nhưng bỏ mất sắc thái nhấn mạnh; thực ra nghĩa đã tương đương, giữ nguyên — không sửa.",
+    "old": "và đó là bức ảnh chụp một loài hoa tuyệt đẹp mà tôi chưa từng thấy bao giờ"
+   },
+   {
+    "field": "script_vi",
+    "i": 1,
+    "new": "do một nhiếp ảnh gia chuyên về núi chụp lại.",
+    "why": "Không có lỗi nghĩa, bỏ qua sửa này.",
+    "old": "do một nhiếp ảnh gia chuyên về núi chụp lại"
+   },
+   {
+    "field": "traps_vi",
+    "new": "Phương án 1: Người phụ nữ chỉ nhắc qua việc hiện tại công việc của cô là leo núi chụp ảnh 「山に登って自然の写真を撮る」, chứ bài nói không chia sẻ về lợi ích hay trải nghiệm leo núi.\nPhương án 2: Toàn bộ bài nói không đề cập đến bí quyết hay phương pháp để đạt được thành công trong công việc.\nPhương án 4: Người nói chỉ cảm thán rằng lúc đó dám xin học việc mà chẳng hề biết trước những vất vả 「どんな苦労が待っているかも知らずに」, chứ không miêu tả hay kể về những khó khăn khi chụp ảnh.",
+    "why": "Bản cũ trích 「どんな古労が〜」 (chữ 古労 là lỗi OCR, đúng phải là 苦労); sửa lại thành 「どんな苦労が待っているかも知らずに」 cho đúng nguyên văn trong 「」."
+   }
+  ]
+ },
+ "n2-2020-12-m3-3": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 1,
+    "new": "Bộ phim hoạt hình có tên là 「虹色の僕ら」",
+    "why": "Tên riêng của tác phẩm không nên dịch tự do trong phần lời thoại; theo quy tắc, chữ Nhật trong phần tiếng Việt phải nằm trong 「」. Hơn nữa 'Chúng ta của bảy sắc cầu vồng' là dịch nghĩa sáng tác, không phải tên chính thức.",
+    "old": "Bộ phim hoạt hình có tên là 'Chúng ta của bảy sắc cầu vồng'"
+   },
+   {
+    "field": "script_vi",
+    "i": 1,
+    "new": "Hiện tác phẩm đang được phát sóng tại 25 quốc gia",
+    "why": "原文は「海外の25カ国でされていて」— văn cảnh là phát sóng truyền hình/chiếu rạp nước ngoài; 'trên thế giới' là thừa vì đã nói 'nước ngoài' (海外). Nghĩa cơ bản không sai, nhưng 'chiếu tại 25 quốc gia trên thế giới' là chấp nhận được — bỏ sửa này.",
+    "old": "Hiện tác phẩm đang được chiếu tại 25 quốc gia trên thế giới"
+   },
+   {
+    "field": "explain_vi",
+    "new": "Người đàn ông trên đài phát thanh giới thiệu riêng về một bộ anime cụ thể có tên 「虹色の僕ら」 và nhấn mạnh độ nổi tiếng lan tỏa rộng rãi ra toàn cầu của nó. Câu then chốt kết luận lại chủ đề ở cuối đoạn: 「日本にとどまらず、世界中でファンを獲得しているようです」 (Có vẻ như tác phẩm không chỉ dừng lại ở Nhật Bản mà đang thu hút được người hâm mộ trên khắp thế giới). Các dữ liệu về số lượng quốc gia công chiếu, ngôn ngữ dịch hay doanh số DVD đều là dẫn chứng cho sức hút bùng nổ của bộ phim hoạt hình này. Do đó, đáp án đúng là phương án số 4.",
+    "why": "Bản cũ viết tên tác phẩm dưới dạng chữ Nhật trần 「虹色の僕ら」 không có vấn đề, nhưng ở câu trích then chốt bản cũ dùng 「日本にかくダく留まらず」 (lỗi OCR) thay vì 「日本にとどまらず」 — sửa lại trích nguyên văn đúng."
+   },
+   {
+    "field": "traps_vi",
+    "new": "Phương án 1: Bài nói chỉ tập trung kể về một tác phẩm duy nhất là 「虹色の僕ら」 chứ không hề phân tích điểm chung của các tác phẩm hoạt hình ăn khách khác.\nPhương án 2: Chi tiết truyện tranh được dịch sang 5 ngôn ngữ 「5つの言語に翻訳されています」 chỉ là minh chứng cho độ phổ biến, không hề bàn về việc cải thiện chất lượng của bản dịch.\nPhương án 3: Việc tác phẩm được chuyển thể thành phim điện ảnh 「映画化されました」 chỉ là thông tin phụ về bộ phim này, không nói về xu hướng chung của các bộ truyện tranh hiện nay.",
+    "why": "Bản cũ viết tên tác phẩm dưới dạng chữ Nhật trần không có 「」 — đã thêm ngoặc đúng quy tắc."
+   }
+  ]
+ },
+ "n2-2020-12-m3-4": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 2,
+    "new": "vì cơm suất có kèm salad mà. Tuần trước lúc đi khám sức khỏe tôi có nhận được tờ rơi, thấy bảo để nạp đủ dưỡng chất cần thiết thì mỗi ngày phải ăn tận 350 gam rau củ cơ đấy.",
+    "why": "原文は「サラダ」(salad/rau trộn kiểu Tây) — 'rau trộn' có thể chấp nhận được; không lỗi nghĩa quan trọng, bỏ qua.",
+    "old": "vì cơm suất có kèm rau trộn mà. Tuần trước lúc đi khám sức khỏe tôi có nhận được tờ rơi, thấy bảo để nạp đủ dưỡng chất cần thiết thì mỗi ngày phải ăn tận 350 gam rau củ cơ đấy."
+   },
+   {
+    "field": "script_vi",
+    "i": 5,
+    "new": "Ừm, đúng là như thế thì không thể nói là lành mạnh được nhỉ.",
+    "why": "原文は「健康的とは言えないね」— 健康的 = lành mạnh/tốt cho sức khỏe; bản dịch thêm 'lối sống' không có trong nguyên văn, nhưng nghĩa không sai; chấp nhận được, bỏ qua.",
+    "old": "Ừm, đúng là như thế thì không thể nói là lối sống lành mạnh được nhỉ."
+   },
+   {
+    "field": "script_vi",
+    "i": 8,
+    "new": "Nếu chỉ có rau không thì khó uống, nhưng cho thêm táo hay các loại quả khác vào thì ngon lắm.",
+    "why": "原文は「りんごとか果物も入れると」(cho thêm táo hay hoa quả khác) — 'hoa quả' là ổn; không có lỗi nghĩa.",
+    "old": "Nếu chỉ có rau không thì khó uống, nhưng cho thêm táo hay hoa quả vào thì ngon lắm."
+   },
+   {
+    "field": "traps_vi",
+    "new": "Phương án 1: Người phụ nữ chỉ trích thông tin từ tờ rơi về lượng rau cần thiết để nạp dinh dưỡng 「必要な栄養を取るには」 chứ không giới thiệu hay phân tích một món ăn cụ thể nào đạt chuẩn dinh dưỡng.\nPhương án 2: Bài nói không giải thích cơ chế khoa học hay lý do tại sao rau xanh lại đem lại lợi ích cho sức khỏe, mà chỉ nói về việc bản thân cần ăn nhiều rau hơn.\nPhương án 4: Việc thêm hoa quả vào nước ép để dễ uống hơn 「りんごとか果物も入れるとおいしいんだ」 chỉ là một giải pháp phụ của người phụ nữ, không phải là chủ đề cốt lõi của đoạn hội thoại.",
+    "why": "Bản cũ trích 「おいしいんだ」 đơn độc không đủ rõ ngữ cảnh; bổ sung trích đầy đủ hơn 「りんごとか果物も入れるとおいしいんだ」 để khớp nguyên văn. Đồng thời bản cũ trích 「必要な築を取るには」 (築 là lỗi OCR, đúng là 栄養) — sửa thành 「必要な栄養を取るには」."
+   }
+  ]
+ }
+}

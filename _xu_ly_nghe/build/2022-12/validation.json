@@ -1,0 +1,71 @@
+{
+  "errors": [],
+  "warnings": [
+    "m1-3.mp3 low confidence"
+  ],
+  "answer_differences": [],
+  "correlation": 0.961,
+  "worst10": [
+    {
+      "id": "n2-2022-12-m2-2",
+      "chars": 272,
+      "speech_window": 95.9,
+      "residual_sec": 16.4
+    },
+    {
+      "id": "n2-2022-12-m2-6",
+      "chars": 499,
+      "speech_window": 131.2,
+      "residual_sec": -14.5
+    },
+    {
+      "id": "n2-2022-12-m2-1",
+      "chars": 318,
+      "speech_window": 106.8,
+      "residual_sec": 13.9
+    },
+    {
+      "id": "n2-2022-12-m2-4",
+      "chars": 355,
+      "speech_window": 93.3,
+      "residual_sec": -10.4
+    },
+    {
+      "id": "n2-2022-12-m2-5",
+      "chars": 445,
+      "speech_window": 121.0,
+      "residual_sec": -9.0
+    },
+    {
+      "id": "n2-2022-12-m2-3",
+      "chars": 367,
+      "speech_window": 114.6,
+      "residual_sec": 7.4
+    },
+    {
+      "id": "n2-2022-12-m3-4",
+      "chars": 344,
+      "speech_window": 89.4,
+      "residual_sec": -6.6
+    },
+    {
+      "id": "n2-2022-12-m3-2",
+      "chars": 313,
+      "speech_window": 91.9,
+      "residual_sec": 4.6
+    },
+    {
+      "id": "n2-2022-12-m1-4",
+      "chars": 384,
+      "speech_window": 83.6,
+      "residual_sec": -3.6
+    },
+    {
+      "id": "n2-2022-12-m4-8",
+      "chars": 98,
+      "speech_window": 28.2,
+      "residual_sec": -2.9
+    }
+  ],
+  "minimum_confidence": 0.421
+}

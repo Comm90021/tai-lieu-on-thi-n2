@@ -1,0 +1,416 @@
+{
+ "n2-2010-07-m4-2": {
+  "script_vi": [
+   "Kính chào quý khách. Quý khách đang tìm món đồ gì ạ?",
+   "1. À, tôi chỉ xem một chút thôi.",
+   "2. Không, tôi vừa mới đến lúc nãy.",
+   "3. Vâng, cái gì cũng được ạ."
+  ],
+  "options_vi": [
+   "À, tôi chỉ xem một chút thôi.",
+   "Không, tôi vừa mới đến lúc nãy.",
+   "Vâng, cái gì cũng được ạ."
+  ],
+  "explain_vi": "Đây là tình huống giao tiếp bán hàng khi nhân viên chào hỏi và ngỏ ý hỗ trợ: 「いらっしゃいませ。何かお探しですか。」. Khi vào cửa hàng ngắm đồ mà chưa có ý định mua cụ thể hoặc muốn tự do xem trước, câu trả lời từ chối khéo quen thuộc của khách là 「あ、ちょっと見てるだけです。」 (À, tôi chỉ đang xem một chút thôi). Do đó, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Trả lời lệch trọng tâm khi nói về thời điểm mình đến 「さっき来たばかりです」, hoàn toàn không đáp lại câu hỏi tìm kiếm đồ của nhân viên.\nPhương án 3: Dùng mẫu 「なんでもけっこうです」 (cái gì cũng được) chỉ thích hợp khi được đề nghị lựa chọn đồ ăn hoặc thức uống, không phù hợp khi trả lời nhân viên bán hàng.",
+  "vocab": [
+   {
+    "w": "いらっしゃる",
+    "r": "いらっしゃる",
+    "vi": "đến, ở, đi (kính ngữ)"
+   },
+   {
+    "w": "探す",
+    "r": "さがす",
+    "vi": "tìm kiếm"
+   },
+   {
+    "w": "ばかり",
+    "r": "ばかり",
+    "vi": "vừa mới (làm gì xong)"
+   },
+   {
+    "w": "結構",
+    "r": "けっこう",
+    "vi": "được, ổn, đủ"
+   }
+  ]
+ },
+ "n2-2010-07-m4-3": {
+  "script_vi": [
+   "Những gì có thể làm thì cũng đã làm hết rồi, giờ chỉ còn chờ ngày công bố kết quả đỗ thôi nhỉ.",
+   "1. Tiếc thật đấy nhỉ.",
+   "2. Chỉ còn cách cố gắng thêm một chút nữa thôi sao.",
+   "3. Lần này nhất định muốn đỗ cậu nhỉ."
+  ],
+  "options_vi": [
+   "Tiếc thật đấy nhỉ.",
+   "Chỉ còn cách cố gắng thêm một chút nữa thôi sao.",
+   "Lần này nhất định muốn đỗ cậu nhỉ."
+  ],
+  "explain_vi": "Người nói chia sẻ tâm trạng sau khi đã hoàn thành kỳ thi và nỗ lực hết mình: 「やるだけのことはやったし、あとは合格発表の日を待つだけだね。」. Vì kỳ thi đã kết thúc và chỉ còn đợi kết quả, câu đáp lại cần thể hiện sự đồng cảm và hy vọng vào kết quả tốt đẹp. Do đó, đáp án đúng là phương án số 3: 「今度こそ、受かりたいよね。」 (Lần này nhất định muốn đỗ cậu nhỉ).",
+  "traps_vi": "Phương án 1: Dùng từ 「悔しい」 (tiếc nuối, cay cú) chỉ phù hợp khi đã biết kết quả là thi trượt hoặc thất bại, trong khi ở đây kết quả chưa công bố.\nPhương án 2: Nói 「もう少し頑張るしかないか」 (chỉ còn cách cố gắng thêm chút nữa thôi sao) mâu thuẫn vì kỳ thi đã kết thúc rồi, không còn gì để cố gắng thêm nữa.",
+  "vocab": [
+   {
+    "w": "合格発表",
+    "r": "ごうかくはっぴょう",
+    "vi": "công bố kết quả đỗ"
+   },
+   {
+    "w": "悔しい",
+    "r": "くやしい",
+    "vi": "tiếc nuối, cay cú"
+   },
+   {
+    "w": "しかない",
+    "r": "しかない",
+    "vi": "chỉ còn cách"
+   },
+   {
+    "w": "受かる",
+    "r": "うかる",
+    "vi": "thi đỗ, trúng tuyển"
+   }
+  ]
+ },
+ "n2-2010-07-m4-6": {
+  "script_vi": [
+   "Hình như ngày mai là buổi họp lớp hồi cấp hai đúng không? Cậu sẽ đi chứ?",
+   "1. Tớ đang rất mong đợi đây.",
+   "2. Đi chơi vui vẻ nhé.",
+   "3. Chắc là vui lắm nhỉ."
+  ],
+  "options_vi": [
+   "Tớ đang rất mong đợi đây.",
+   "Đi chơi vui vẻ nhé.",
+   "Chắc là vui lắm nhỉ."
+  ],
+  "explain_vi": "Người nói hỏi xác nhận xem đối phương có đi dự buổi họp lớp vào ngày mai hay không: 「たしか、あした中学の時のクラス会だったよね。行くんでしょう。」. Câu trả lời tự nhiên nhất để khẳng định việc mình chắc chắn sẽ đi là bày tỏ sự háo hức, mong chờ sự kiện: 「楽しみにしてるんだ。」. Do đó, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Dùng câu chúc 「楽しんできてね」 (đi chơi vui vẻ nhé) dành cho người khác đi chơi chứ không phải nói về bản thân mình.\nPhương án 3: Dùng đuôi phỏng đoán hoặc tìm kiếm đồng tình 「たのしいでしよう」 (chắc là vui lắm nhỉ) không trả lời được câu hỏi bản thân có đi hay không.",
+  "vocab": [
+   {
+    "w": "確か",
+    "r": "たしか",
+    "vi": "chắc là, hình như (nhớ mang máng)"
+   },
+   {
+    "w": "クラス会",
+    "r": "くらすかい",
+    "vi": "buổi họp lớp"
+   },
+   {
+    "w": "楽しみにする",
+    "r": "たのしみにする",
+    "vi": "mong đợi, trông ngóng"
+   }
+  ]
+ },
+ "n2-2010-07-m4-8": {
+  "script_vi": [
+   "Cuốn sách cậu nói lúc nãy, lần tới cậu cho tớ mượn thì thích quá.",
+   "1. Phía tớ mới là được giúp đỡ đấy.",
+   "2. Ừ, tớ sẽ chú ý để không quên.",
+   "3. Thế thì ngại quá, nhưng nhờ cậu nhé."
+  ],
+  "options_vi": [
+   "Phía tớ mới là được giúp đỡ đấy.",
+   "Ừ, tớ sẽ chú ý để không quên.",
+   "Thế thì ngại quá, nhưng nhờ cậu nhé."
+  ],
+  "explain_vi": "Đây là lời ngỏ ý nhờ vả khéo léo xin mượn sách: 「さっき言ってた本、今度、貸してもらえるとうれしいんだけど。」 (sử dụng mẫu câu nguyện vọng 「〜てもらえるとうれしい」). Khi nhận được lời nhờ mượn đồ vào lần gặp tới, người được nhờ đồng ý và hứa sẽ nhớ mang theo: 「うん、忘れないようにするね。」. Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Dùng câu cảm ơn đáp lễ 「こっちこそ、助かったよ」 (chính phía tôi mới là người được giúp đỡ), không ăn khớp với lời ngỏ ý mượn sách.\nPhương án 3: Bị đảo ngược vai vế khi dùng câu nhờ vả lại 「じゃあ、悪いけど、お願いね」 (thế thì làm phiền nhờ cậu nhé), trong khi bản thân là người được đối phương nhờ cho mượn.",
+  "vocab": [
+   {
+    "w": "貸す",
+    "r": "かす",
+    "vi": "cho mượn"
+   },
+   {
+    "w": "うれしい",
+    "r": "うれしい",
+    "vi": "vui mừng, hạnh phúc"
+   },
+   {
+    "w": "助かる",
+    "r": "たすかる",
+    "vi": "được giúp đỡ, may quá"
+   },
+   {
+    "w": "ようにする",
+    "r": "ようにする",
+    "vi": "cố gắng làm gì, chú ý làm gì"
+   }
+  ]
+ },
+ "n2-2010-07-m4-10": {
+  "script_vi": [
+   "A, anh là chồng của chị Tanaka phải không ạ? Rất vui được gặp anh lần đầu.",
+   "1. Đã lâu lắm rồi không liên lạc với anh/chị.",
+   "2. Vâng, tôi vẫn bình thường như mọi khi.",
+   "3. Vợ tôi đang được anh/chị giúp đỡ nhiều ạ."
+  ],
+  "options_vi": [
+   "Đã lâu lắm rồi không liên lạc với anh/chị.",
+   "Vâng, tôi vẫn bình thường như mọi khi.",
+   "Vợ tôi đang được anh/chị giúp đỡ nhiều ạ."
+  ],
+  "explain_vi": "Người nói chào hỏi chồng của đồng nghiệp hoặc người quen trong lần đầu gặp gỡ: 「ああ、田中さんのご主人ですか。初めまして。」. Trong văn hóa giao tiếp Nhật Bản, khi gặp gỡ người quen của vợ mình lần đầu, câu xã giao chuẩn mực là cảm ơn đối phương đã luôn quan tâm và giúp đỡ vợ mình: 「妻がお世話になっております。」. Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Dùng cụm từ chào hỏi xã giao dành cho người quen đã lâu ngày không liên lạc 「大変こ無沙汰しております」, mâu thuẫn trực tiếp với câu chào lần đầu gặp 「初めまして」.\nPhương án 2: Dùng 「相変わらずです」 (vẫn như mọi khi) để trả lời về tình hình sức khỏe hoặc công việc khi được người quen cũ hỏi thăm, không dùng cho lần đầu gặp mặt.",
+  "vocab": [
+   {
+    "w": "ご主人",
+    "r": "ごしゅじん",
+    "vi": "chồng (của người khác)"
+   },
+   {
+    "w": "初めまして",
+    "r": "はじめまして",
+    "vi": "rất vui được gặp lần đầu"
+   },
+   {
+    "w": "ご無沙汰",
+    "r": "ごぶさた",
+    "vi": "lâu không liên lạc, lâu không gặp"
+   },
+   {
+    "w": "相変わらず",
+    "r": "あいかわらず",
+    "vi": "vẫn như mọi khi, như thường lệ"
+   }
+  ]
+ },
+ "n2-2010-07-m4-11": {
+  "script_vi": [
+   "Hôm qua nhé, ở khúc cua này tớ suýt nữa thì đâm phải xe đạp đấy.",
+   "1. Chỗ này nguy hiểm thật nhỉ.",
+   "2. Chà, chắc là đau lắm nhỉ.",
+   "3. Ở đây thì không có vấn đề gì đâu."
+  ],
+  "options_vi": [
+   "Nguy hiểm thật đấy nhỉ.",
+   "Chà, chắc là đau lắm nhỉ.",
+   "Ở đây thì không có vấn đề gì đâu."
+  ],
+  "explain_vi": "Người nói kể lại tình huống suýt xảy ra tai nạn: 「きのうね、この角で、自転車にぶつかりそうになっちゃったんだ。」 (ngữ pháp 「〜そうになる」 diễn tả việc suýt nữa thì xảy ra). Khi nghe đối phương kể về một điểm giao thông nguy hiểm, câu đáp phù hợp là đồng tình về mức độ nguy hiểm của khu vực này: 「あぶないんだよね。」. Do đó, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Dùng 「痛かったでしよう」 (chắc là đau lắm nhỉ) bị sai vì người nói mới chỉ suýt va chạm 「ぶつかりそうになった」 chứ thực tế chưa va chạm và không hề bị đau.\nPhương án 3: Nói 「こは問題ないよ」 (chỗ này thì không vấn đề gì đâu) mâu thuẫn hoàn toàn với thực tế vừa có người suýt gặp tai nạn nguy hiểm ở góc đường này.",
+  "vocab": [
+   {
+    "w": "角",
+    "r": "かど",
+    "vi": "góc đường, khúc cua"
+   },
+   {
+    "w": "ぶつかる",
+    "r": "ぶつかる",
+    "vi": "đâm, va chạm"
+   },
+   {
+    "w": "そうになる",
+    "r": "そうになる",
+    "vi": "suýt nữa thì (làm gì)"
+   },
+   {
+    "w": "危ない",
+    "r": "あぶない",
+    "vi": "nguy hiểm"
+   }
+  ]
+ },
+ "n2-2010-07-m4-12": {
+  "script_vi": [
+   "Cậu, cậu đã làm ra cái chuyện gì thế này hả?",
+   "1. Dạ không, không có gì to tát đâu ạ.",
+   "2. Tôi thật lấy làm áy náy ạ.",
+   "3. Tôi vô cùng xin lỗi ạ."
+  ],
+  "options_vi": [
+   "Dạ không, không có gì to tát đâu ạ.",
+   "Tôi thật lấy làm áy náy ạ.",
+   "Tôi vô cùng xin lỗi ạ."
+  ],
+  "explain_vi": "Câu nói là lời quở trách, khiển trách gay gắt từ cấp trên: 「君、なんてことをしてくれたんだ。」 (mẫu câu 「なんてことをする」 biểu thị sự phẫn nộ trước hậu quả tồi tệ mà người khác gây ra). Khi bị cấp trên quở trách vì làm hỏng việc hoặc gây ra lỗi lầm nghiêm trọng, thái độ đúng đắn duy nhất là thành khẩn nhận lỗi: 「申し訳ございません。」. Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Hiểu sai ý câu quở trách thành lời khen ngợi nên dùng câu khiêm tốn từ chối 「いいえ、とんでないですきようしゆく」 (dạ không có gì to tát đâu ạ).\nPhương án 2: Dùng 「恐縮です」 (tôi rất lấy làm áy náy/ngại ngùng) thường dùng khi được người khác khen ngợi hoặc ưu ái giúp đỡ, không dùng làm câu tạ lỗi khi bị quở trách vì sai sót nghiêm trọng.",
+  "vocab": [
+   {
+    "w": "なんてことをする",
+    "r": "なんてことをする",
+    "vi": "làm ra cái chuyện tồi tệ"
+   },
+   {
+    "w": "恐縮",
+    "r": "きょうしゅく",
+    "vi": "áy náy, cảm kích (khi được đối phương chiếu cố/khen)"
+   },
+   {
+    "w": "申し訳ございません",
+    "r": "もうしわけございません",
+    "vi": "tôi vô cùng xin lỗi (kính ngữ trang trọng)"
+   }
+  ]
+ },
+ "n2-2010-07-m4-1": {
+  "script_vi": [
+   "A, bóng đèn nhà bếp bị cháy mất rồi.",
+   "1. A, tớ tắt điện ngay đây.",
+   "2. Ơ, phải đi mua cái mới về thôi.",
+   "3. Ừ, dọn dẹp nhà bếp cho sạch sẽ nhé."
+  ],
+  "options_vi": [
+   "A, tớ tắt điện ngay đây.",
+   "Ơ, phải đi mua cái mới về thôi.",
+   "Ừ, dọn dẹp nhà bếp cho sạch sẽ nhé."
+  ],
+  "explain_vi": "Người nói thông báo một sự việc bất ngờ và phiền toái xảy ra ở nhà bếp qua câu 「あ、台所の電球、切れちゃったよ。」 (A, bóng đèn nhà bếp bị cháy mất rồi). Động từ 「切れる」 khi dùng với bóng đèn mang nghĩa là bóng đèn bị đứt tóc, bị cháy hỏng. Trong tình huống bóng đèn bị cháy, phản xạ phù hợp và tự nhiên nhất là nhận biết sự việc và đưa ra hành động khắc phục, cụ thể là phải đi mua bóng đèn mới về thay. Mẫu câu 「〜なきゃ」 là cách nói thân mật rút gọn của 「〜なければならない」 diễn đạt nghĩa phải làm gì đó. Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Dễ nhầm do bắt gặp từ liên quan đến điện 「電気」, nhưng 「消す」 là chủ động tắt điện, không phù hợp khi bóng đèn đã bị cháy hỏng.\nPhương án 3: Bị đánh lừa bởi từ 「台所」 (nhà bếp), nhưng việc yêu cầu dọn dẹp nhà bếp không giải quyết tình huống bóng đèn bị hỏng.",
+  "vocab": [
+   {
+    "w": "電球",
+    "r": "でんきゅう",
+    "vi": "bóng đèn"
+   },
+   {
+    "w": "切れる",
+    "r": "きれる",
+    "vi": "đứt, hỏng (bóng đèn), hết hạn"
+   },
+   {
+    "w": "台所",
+    "r": "だいどころ",
+    "vi": "nhà bếp"
+   }
+  ]
+ },
+ "n2-2010-07-m4-4": {
+  "script_vi": [
+   "Xin lỗi, bạn dùng chút trà nhé?",
+   "1. Cảm ơn vì đã luôn giúp đỡ tôi.",
+   "2. Vâng, đã rất ngon ạ.",
+   "3. Xin lỗi. Xin bạn đừng bận tâm, cứ để mặc tôi ạ."
+  ],
+  "options_vi": [
+   "Cảm ơn vì đã luôn giúp đỡ tôi.",
+   "Vâng, đã rất ngon ạ.",
+   "Xin lỗi. Xin bạn đừng bận tâm, cứ để mặc tôi ạ."
+  ],
+  "explain_vi": "Người nói đưa ra lời mời hoặc đề nghị tiếp đãi một cách lịch sự qua câu 「あのう、お茶でもいかがですか。」 (Xin lỗi, bạn dùng chút trà nhé?). Khi được chủ nhà hoặc đối phương mời trà bánh, nếu muốn từ chối một cách khéo léo và lịch sự để không làm phiền đối phương, người Nhật dùng câu cửa miệng quen thuộc là 「どうぞおかまいなく」 mang nghĩa xin đừng bận tâm tiếp đãi. Cụm từ 「すみません」 ở đầu dùng để bày tỏ sự ngại ngùng vì đã làm phiền. Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Câu chào hỏi giao tiếp thông thường trong kinh doanh khi gặp đối tác, không dùng để đáp lại một lời mời dùng đồ uống tức thời.\nPhương án 2: Dùng thì quá khứ 「おいしかったです」 (đã rất ngon), chỉ dùng sau khi đã ăn uống xong xuôi, không hợp lý khi đối phương mới chỉ vừa ngỏ lời mời.",
+  "vocab": [
+   {
+    "w": "いかが",
+    "r": "いかが",
+    "vi": "như thế nào (cách nói lịch sự)"
+   },
+   {
+    "w": "構う",
+    "r": "かまう",
+    "vi": "để tâm, bận tâm, chăm sóc"
+   },
+   {
+    "w": "お世話になる",
+    "r": "おせわになる",
+    "vi": "được giúp đỡ, được chăm sóc"
+   }
+  ]
+ },
+ "n2-2010-07-m4-5": {
+  "script_vi": [
+   "Này Yamada, nếu không tham gia được thì cậu phải báo sớm hơn một chút chứ.",
+   "1. Ơ, cần phải liên lạc cơ à.",
+   "2. Ừ, lần tới mà được cậu chỉ cho thì tốt biết mấy.",
+   "3. Tớ đã muốn tham gia càng sớm càng tốt mà."
+  ],
+  "options_vi": [
+   "Ơ, cần phải liên lạc cơ à.",
+   "Ừ, lần tới mà được cậu chỉ cho thì tốt biết mấy.",
+   "Tớ đã muốn tham gia càng sớm càng tốt mà."
+  ],
+  "explain_vi": "Người nói đưa ra lời trách móc nhẹ nhàng đối với Yamada qua câu 「ねえ、山田さん、参加できないのなら、もう少し早く教えてくれなくちゃ。」 (Này Yamada, nếu không tham gia được thì cậu phải báo sớm hơn một chút chứ). Mẫu ngữ pháp 「〜てくれなくちゃ」 là dạng nói tắt thân mật của 「〜てくれなくてはならない」, mang sắc thái phàn nàn vì đối phương đã không làm việc đáng lẽ phải làm. Câu đáp lại phù hợp của người bị trách móc khi ngạc nhiên vì không biết quy định phải báo trước là tỏ vẻ bất ngờ và phân trần rằng bản thân không biết việc liên lạc là cần thiết. Do đó, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Nhầm lẫn nghĩa của 「教えてもらえる」 (được chỉ dạy) thành truyền đạt thông tin, đồng thời ngôi thứ và ngữ cảnh hoàn toàn không ăn khớp với lời trách móc hướng vào bản thân.\nPhương án 3: Lạc đề vì câu gốc trách móc việc không báo sớm khi vắng mặt, chứ không nói về việc muốn tham gia sớm hay muộn.",
+  "vocab": [
+   {
+    "w": "参加",
+    "r": "さんか",
+    "vi": "tham gia"
+   },
+   {
+    "w": "連絡",
+    "r": "れんらく",
+    "vi": "liên lạc, thông báo"
+   },
+   {
+    "w": "必要",
+    "r": "ひつよう",
+    "vi": "cần thiết"
+   }
+  ]
+ },
+ "n2-2010-07-m4-7": {
+  "script_vi": [
+   "Hôm qua cậu lại để nguyên đèn bật sáng mà ngủ rồi đấy nhé.",
+   "1. Cậu đã bật sẵn giúp tớ nhỉ. Cảm ơn nhé.",
+   "2. Vì tớ thích chỗ tối hơn mà.",
+   "3. Xin lỗi nhé. Hình như tớ mải đọc sách rồi ngủ quên mất."
+  ],
+  "options_vi": [
+   "Cậu đã bật sẵn giúp tớ nhỉ. Cảm ơn nhé.",
+   "Vì tớ thích chỗ tối hơn mà.",
+   "Xin lỗi nhé. Hình như tớ mải đọc sách rồi ngủ quên mất."
+  ],
+  "explain_vi": "Người nói nhắc nhở hoặc phàn nàn về một thói quen xấu của đối phương qua câu 「昨日、また電気、つけっぱなしで寝てたね。」 (Hôm qua cậu lại để nguyên đèn bật sáng mà ngủ rồi đấy nhé). Cấu trúc 「〜っぱなし」 diễn tả trạng thái hành động bị bỏ mặc giữ nguyên như thế mà không thực hiện hành động cần thiết tiếp theo, ở đây là bật đèn rồi cứ thế đi ngủ mà không tắt. Khi bị nhắc nhở về lỗi lầm này, phản xạ tự nhiên nhất là nói lời xin lỗi và đưa ra lý do giải thích cho sự lỡ đãng đó, cụ thể là do đọc sách rồi vô tình ngủ thiếp đi mất. Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Bị nhầm lẫn cấu trúc; 「〜ておく」 diễn tả hành động chuẩn bị trước hoặc làm sẵn có chủ đích, không khớp với việc bị trách vì quên tắt điện.\nPhương án 2: Mâu thuẫn logic, vì câu gốc nói là bật đèn để sáng cả đêm 「つけっぱなし」, trong khi câu này lại bảo thích chỗ tối 「暗い方が好き」.",
+  "vocab": [
+   {
+    "w": "つけっぱなし",
+    "r": "つけっぱなし",
+    "vi": "bật (đèn, thiết bị) để nguyên không tắt"
+   },
+   {
+    "w": "寝る",
+    "r": "ねる",
+    "vi": "ngủ"
+   },
+   {
+    "w": "暗い",
+    "r": "くらい",
+    "vi": "tối, tối tăm"
+   }
+  ]
+ },
+ "n2-2010-07-m4-9": {
+  "script_vi": [
+   "Xin lỗi, tôi có hẹn gặp trưởng phòng Yamada ở đây ạ.",
+   "1. Được gặp anh thì thật tốt quá.",
+   "2. Vâng, xin anh vui lòng đợi một chút ạ.",
+   "3. Chắc chắn tôi xin hứa điều đó ạ."
+  ],
+  "options_vi": [
+   "Được gặp anh thì thật tốt quá.",
+   "Vâng, xin anh vui lòng đợi một chút ạ.",
+   "Chắc chắn tôi xin hứa điều đó ạ."
+  ],
+  "explain_vi": "Khách đến văn phòng thông báo về lịch hẹn từ trước với trưởng phòng qua câu 「あのう、こちらで山田課長とお会いする約束なんですが。」 (Xin lỗi, tôi có hẹn gặp trưởng phòng Yamada ở đây ạ). Đuôi câu 「〜なんですが」 dùng để mở đầu câu chuyện nhẹ nhàng và ngầm yêu cầu người tiếp tân hỗ trợ hoặc thông báo cho người cần gặp. Trong tình huống lễ tân tiếp đón khách có hẹn trước, câu đáp chuẩn mực và lịch sự là xác nhận thông tin và mời khách đợi giây lát để vào thông báo hoặc chuẩn bị phòng tiếp khách. Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Câu chào mừng sau khi đã gặp được người cần gặp, không phù hợp khi đây chỉ là nhân viên tiếp tân tiếp nhận yêu cầu ban đầu của khách.\nPhương án 3: Bị đánh lừa bởi từ 「約束」; ở đây 「お約束いたします」 mang nghĩa là người nói cam kết hoặc hứa hẹn làm một việc gì đó, hoàn toàn sai nghĩa với việc khách thông báo có cuộc hẹn trước.",
+  "vocab": [
+   {
+    "w": "課長",
+    "r": "かちょう",
+    "vi": "trưởng phòng"
+   },
+   {
+    "w": "約束",
+    "r": "やくそく",
+    "vi": "cuộc hẹn, lời hứa"
+   },
+   {
+    "w": "少々",
+    "r": "しょうしょう",
+    "vi": "một chút, một lát (lịch sự)"
+   },
+   {
+    "w": "お会いする",
+    "r": "おあいする",
+    "vi": "gặp gỡ (khiêm nhường ngữ của 「会う」)"
+   }
+  ]
+ }
+}

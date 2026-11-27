@@ -1,0 +1,165 @@
+[
+  {
+    "id": "n2-2010-12-m2-1",
+    "script_vi": [
+      "Một người đàn ông đang thuyết minh tại cuộc họp. Người đàn ông nói nên làm thế nào đối với sản phẩm mới?",
+      "Vâng, hôm nay tôi xin báo cáo kết quả khảo sát sơ bộ về sản phẩm sô-cô-la mới. Về giá bán, chúng tôi nhận được đánh giá là hợp lý. Thiết kế vỏ hộp được nhận xét là có nét độc đáo và không bị trùng lặp với sản phẩm khác, tuy nhiên về hương vị lại có nhiều ý kiến cho rằng hơi quá ngọt, do đó cần phải có phương án xử lý như giảm bớt độ ngọt. Còn tên sản phẩm thì nhận được phản hồi tốt và dễ nhớ.",
+      "Người đàn ông nói nên làm thế nào đối với sản phẩm mới?"
+    ],
+    "options_vi": [
+      "Giảm giá bán của sản phẩm",
+      "Thay đổi thiết kế của sản phẩm",
+      "Điều chỉnh hương vị của sản phẩm",
+      "Thay đổi tên của sản phẩm"
+    ],
+    "explain_vi": "Người đàn ông báo cáo các khía cạnh về sản phẩm mới và chỉ ra duy nhất điểm cần cải thiện là hương vị. Anh ấy nêu rõ: 「味については少し甘すぎるという意見が多く、甘さを抑えるなどの対応が必要となります。」(Về hương vị có nhiều ý kiến cho rằng hơi quá ngọt, nên cần có xử lý như hãm bớt vị ngọt lại). Các yếu tố khác như giá bán, bao bì thiết kế hay tên gọi đều đã được đánh giá tốt hoặc phù hợp nên không cần thay đổi. Vì vậy, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Người nói nêu rõ giá bán đã hợp lý 「販売価格については適切である」 nên không cần giảm giá.\nPhương án 2: Thiết kế vỏ hộp được khen là có cá tính, độc đáo 「箱のテザインは他に似たものがなく個性がある」 chứ không cần đổi.\nPhương án 4: Tên sản phẩm được khen là dễ nhớ và được đón nhận tốt 「商品名は評判がよく覚えやすい」 chứ không phải đổi tên.",
+    "vocab": [
+      {"w": "事前", "r": "じぜん", "vi": "trước, sơ bộ"},
+      {"w": "適切", "r": "てきせつ", "vi": "thích hợp, phù hợp"},
+      {"w": "個性", "r": "こせい", "vi": "cá tính, nét riêng"},
+      {"w": "抑える", "r": "おさえる", "vi": "kìm lại, hạn chế, giảm bớt"},
+      {"w": "評判", "r": "ひょうばん", "vi": "đánh giá, tiếng tăm"}
+    ]
+  },
+  {
+    "id": "n2-2010-12-m2-2",
+    "script_vi": [
+      "Một người đàn ông và một người phụ nữ đang nói chuyện ở công ty. Hai người đã quyết định sẽ làm thế nào về món đồ mang đến nhà giám đốc bộ phận?",
+      "Thứ Bảy tuần này có tiệc trưa ở nhà giám đốc bộ phận nhỉ. Nghe nói vợ giám đốc bộ phận nấu ăn giỏi lắm đấy.",
+      "Ừ, mong chờ thật đấy. À này, tụi mình cùng mang thứ gì đó qua đi chứ?",
+      "Hay mình mua bánh ngọt hay gì đó mang qua nhé?",
+      "Không được đâu, nghe nói vợ giám đốc cũng làm đồ ngọt khéo lắm. Mang bánh mua ngoài tiệm đến thì hơi kỳ. Hay là mình tặng món gì mà con gái giám đốc thích thì thế nào?",
+      "Ý kiến đó hay đấy. Hỏi giám đốc bộ phận thì kiểu gì cũng bảo không cần mang gì đến đâu.",
+      "Vậy hôm nay em sẽ tìm mua sẵn nhé.",
+      "Hai người đã quyết định sẽ làm thế nào về món đồ mang đến nhà giám đốc bộ phận?"
+    ],
+    "options_vi": [
+      "Mua bánh ngọt mà vợ giám đốc thích mang đi",
+      "Mua món đồ mà con của giám đốc có vẻ sẽ thích mang đi",
+      "Mua món đồ mà giám đốc có vẻ sẽ vui mang đi",
+      "Không mang gì đi cả"
+    ],
+    "explain_vi": "Người phụ nữ từ chối mua bánh ngọt tiệm vì vợ giám đốc làm bánh rất khéo, sau đó đề xuất mua quà cho con gái. Câu chốt được người phụ nữ nêu ra và người đàn ông đồng ý ngay là: 「娘さんが喜びそうなをプレゼントするっていうのはどう」「それがいいね。」(Hay mình tặng món đồ mà con gái thích thì sao? - Ý đó hay đấy). Do con gái thuộc nhóm con cái, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Bánh ngọt tiệm đã bị người phụ nữ gạt đi 「お店のケーキを持って行くっていうのもちょっとね」 vì vợ giám đốc khéo tay tự làm được.\nPhương án 3: Không hề có chi tiết bàn về việc chọn mua món giám đốc thích, hai người chỉ bàn tới sở thích của con gái.\nPhương án 4: Giám đốc bộ phận có thể bảo không cần mang gì 「何も持って来なくていい」, nhưng hai người thống nhất là vẫn mua quà cho con gái giám đốc.",
+    "vocab": [
+      {"w": "料理上手", "r": "りょうりじょうず", "vi": "nấu ăn giỏi"},
+      {"w": "お菓子作り", "r": "おかしづくり", "vi": "làm bánh kẹo"},
+      {"w": "喜ぶ", "r": "よろこぶ", "vi": "vui mừng, thích thú"}
+    ]
+  },
+  {
+    "id": "n2-2010-12-m2-3",
+    "script_vi": [
+      "Một người đàn ông và một người phụ nữ đang nói chuyện ở công ty. Người đàn ông nói điều gì là không tốt?",
+      "Ôi, anh vừa bị giám đốc bộ phận mắng xong này.",
+      "Sao thế? Bộ anh đi họp muộn hay sao?",
+      "Không, anh quên mất việc liên lạc với khách hàng mà giám đốc bộ phận đã dặn. Đáng lẽ ra phải liên lạc ngay mới phải chứ.",
+      "Thế à. Gần đây công việc trách nhiệm nặng nề tăng lên nhiều rồi, nên phải cẩn thận đấy nhé.",
+      "Ừ đúng thế. À, anh phải làm tài liệu họp ngày mai ngay mới được. Anh đã ghi chú cẩn thận để không quên rồi đấy.",
+      "Ghi chú quan trọng thật đấy nhỉ. Nhưng em ghi chú nhiều quá nên cũng hay bỏ sót lắm, phải kiểm tra từng cái một mới được.",
+      "Ừ, đúng vậy thật.",
+      "Người đàn ông nói điều gì là không tốt?"
+    ],
+    "options_vi": [
+      "Việc đi họp muộn",
+      "Việc không liên lạc cho khách hàng",
+      "Việc không làm tài liệu cuộc họp",
+      "Việc bỏ sót ghi chú"
+    ],
+    "explain_vi": "Người đàn ông bị giám đốc bộ phận phê bình vì quên liên lạc cho khách và tự trách bản thân về điều đó. Câu then chốt chỉ rõ việc làm không tốt là: 「いや、部長に頼まれてたお客様への連絡を忘れてたんだ。すぐに連絡すべきだったなあ」(Không, anh quên mất việc liên lạc cho khách hàng mà giám đốc bộ phận giao. Đáng lẽ phải liên lạc ngay mới phải). Vì vậy, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Đi họp muộn 「会議に遅刻でもしたの」 chỉ là câu đoán bừa của cô gái và người đàn ông phủ nhận ngay 「いや」.\nPhương án 3: Tài liệu cuộc họp là việc anh ấy chuẩn bị làm ngay tiếp theo 「明日の会議の資料すぐに作らなきゃ」, không phải lý do bị mắng.\nPhương án 4: Bỏ sót ghi chú 「よく見逃す」 là thói quen của cô gái chứ không phải lỗi của người đàn ông.",
+    "vocab": [
+      {"w": "怒る", "r": "おこる", "vi": "tức giận, mắng"},
+      {"w": "遅刻", "r": "ちこく", "vi": "đi muộn, trễ"},
+      {"w": "責任", "r": "せきにん", "vi": "trách nhiệm"},
+      {"w": "見逃す", "r": "みのがす", "vi": "bỏ sót, nhìn lướt qua mà không thấy"}
+    ]
+  },
+  {
+    "id": "n2-2010-12-m2-4",
+    "script_vi": [
+      "Nhân viên công ty chuyển nhà đang nói chuyện với một người phụ nữ. Vào chiếc hộp nhỏ màu đỏ thì nên xếp đồ như thế nào? Là hộp nhỏ màu đỏ.",
+      "Lần này, chúng tôi rất cảm ơn chị đã tin tưởng yêu cầu dịch vụ chuyển nhà.",
+      "Rất mong được bên anh giúp đỡ.",
+      "Hôm nay tôi mang hộp chuyên dùng cho chuyển nhà đến cho chị. Có hai màu là đỏ và xanh. Chị hãy phân loại bằng cách dùng màu đỏ cho đồ cần dùng ngay, còn màu xanh cho đồ tạm thời chưa dùng tới nhé.",
+      "Vâng.",
+      "Thêm vào đó, kích thước hộp chúng tôi cũng chuẩn bị hai loại to và nhỏ. Những đồ nặng như sách vở hay bát đĩa thì xin hãy đóng vào hộp nhỏ, còn đồ nhẹ như quần áo thì đóng vào hộp lớn ạ.",
+      "À, ra là vậy. Các anh sắp xếp khéo léo thật đấy nhỉ.",
+      "Vào chiếc hộp nhỏ màu đỏ thì nên xếp đồ như thế nào?"
+    ],
+    "options_vi": [
+      "Sách và bát đĩa cần dùng ngay",
+      "Quần áo cần dùng ngay",
+      "Sách và bát đĩa tạm thời chưa cần dùng",
+      "Quần áo tạm thời chưa cần dùng"
+    ],
+    "explain_vi": "Đề bài yêu cầu tìm đồ dùng cho hộp có hai tiêu chí kết hợp: màu đỏ và kích thước nhỏ. Về màu đỏ, nhân viên hướng dẫn là đồ cần dùng ngay: 「赤はすぐに使うもの」(Màu đỏ là đồ dùng ngay); về kích thước nhỏ, nhân viên dặn dùng cho đồ nặng: 「本やお皿など、重い物は小さい箱に」(Những đồ nặng như sách vở, bát đĩa thì cho vào hộp nhỏ). Kết hợp cả hai tiêu chí ta được đồ cần dùng ngay như sách vở và bát đĩa, do đó đáp án đúng là phương án số 1.",
+    "traps_vi": "Phương án 2: Quần áo là đồ nhẹ 「衣類など軽い物」 nên phải xếp vào hộp to 「大きい箱にお詰めください」, không hợp với hộp nhỏ.\nPhương án 3: Hộp chứa đồ tạm thời không dùng 「しばらく使わないもの」 là hộp màu xanh 「青」, không phải hộp đỏ.\nPhương án 4: Vừa sai về màu sắc (màu xanh) vừa sai về kích thước hộp (quần áo phải cho vào hộp to).",
+    "vocab": [
+      {"w": "引越し", "r": "ひっこし", "vi": "chuyển nhà"},
+      {"w": "依頼", "r": "いらい", "vi": "yêu cầu, nhờ cậy"},
+      {"w": "使い分ける", "r": "つかいわける", "vi": "dùng phân biệt, dùng đúng mục đích"},
+      {"w": "詰める", "r": "つめる", "vi": "nhét vào, xếp vào, đóng gói"},
+      {"w": "工夫", "r": "くふう", "vi": "công sức bỏ ra tìm tòi, sáng tạo giải pháp"}
+    ]
+  },
+  {
+    "id": "n2-2010-12-m2-5",
+    "script_vi": [
+      "Ở công ty, một người phụ nữ và một người đàn ông đang nói chuyện. Người đàn ông nói tại sao anh ấy lại làm thêm giờ?",
+      "Anh vất vả rồi. Ủa, hôm nay làm thêm giờ à? Chăm chỉ thế.",
+      "Ừm, tài liệu cho cuộc họp chỉ còn một chút nữa là hoàn thành rồi.",
+      "À, tài liệu hôm qua anh làm đấy hả?",
+      "Ừ, vì tuần sau anh nghỉ phép rồi, nên anh muốn hoàn thành xong trong tuần này.",
+      "Bảo là trong tuần này mà chẳng phải chỉ còn mỗi ngày mai thôi sao?",
+      "Ừ, giám đốc bộ phận có bảo sau kỳ nghỉ phép làm cũng được, nhưng mà nếu cứ bận tâm việc công ty đến mức không tận hưởng trọn vẹn kỳ nghỉ thì anh nghĩ thà làm luôn bây giờ còn hơn.",
+      "À, thế thì cũng đúng thật.",
+      "Người đàn ông nói tại sao anh ấy lại làm thêm giờ?"
+    ],
+    "options_vi": [
+      "Vì tài liệu hoàn toàn chưa làm được gì",
+      "Vì hạn chót nộp tài liệu là ngày mai",
+      "Vì bị bảo ở lại làm tài liệu",
+      "Vì muốn hoàn thành tài liệu trước kỳ nghỉ"
+    ],
+    "explain_vi": "Người đàn ông chủ động làm thêm giờ để giải quyết dứt điểm tài liệu trước khi bước vào kỳ nghỉ, tránh việc đi nghỉ mà lòng vẫn vướng bận. Câu then chốt thể hiện rõ lý do là: 「仕事のことが気になって、せつかくの休みが楽しめないくらいなら、今やっといたほうがいいかなって思って」(Nếu cứ bận tâm công việc đến mức không tận hưởng được kỳ nghỉ thì anh nghĩ thà làm xong luôn bây giờ còn hơn). Dù giám đốc bộ phận cho phép để sau kỳ nghỉ nộp, anh vẫn muốn làm xong trước kỳ nghỉ. Vì vậy, đáp án đúng là phương án số 4.",
+    "traps_vi": "Phương án 1: Tài liệu đã gần xong rồi 「後もう少しで完成する」 chứ không phải hoàn toàn chưa làm.\nPhương án 2: Ngày mai chỉ là ngày làm việc cuối tuần này chứ không phải hạn chót bắt buộc của tài liệu.\nPhương án 3: Giám đốc bộ phận bảo sau khi nghỉ phép xong nộp cũng được 「部長には休暇明けでもいいって言われた」, không hề ép anh ở lại làm.",
+    "vocab": [
+      {"w": "残業", "r": "ざんぎょう", "vi": "làm thêm giờ"},
+      {"w": "休暇", "r": "きゅうか", "vi": "kỳ nghỉ phép"},
+      {"w": "せっかく", "r": "せっかく", "vi": "cất công, bõ công (có cơ hội quý)"},
+      {"w": "休暇明け", "r": "きゅうかあけ", "vi": "ngay sau khi hết kỳ nghỉ"}
+    ]
+  },
+  {
+    "id": "n2-2010-12-m2-6",
+    "script_vi": [
+      "Qua điện thoại, một người phụ nữ và một người đàn ông đang nói chuyện về việc sửa máy ảnh. Người đàn ông sẽ làm gì?",
+      "Alo, đây là trung tâm sửa chữa máy ảnh. Cho hỏi đây có phải là nhà của anh Yamada không ạ?",
+      "Vâng, đúng rồi.",
+      "Về chiếc máy ảnh chúng tôi nhận của anh hôm trước, sau khi kiểm tra thì thấy có một bộ phận bị hỏng và cần phải thay thế linh kiện ạ. Chi phí thay linh kiện hết 10.000 yên, không biết ý anh thế nào ạ?",
+      "Hả, máy tôi mới mua thôi mà. Chẳng phải vẫn đang trong thời gian bảo hành sao?",
+      "Dạ rất tiếc là trường hợp lần này không nằm trong phạm vi bảo hành ạ. Về chi phí 3.000 yên kiểm tra tình trạng máy thì chúng tôi xin phép miễn phí cho anh...",
+      "Vậy à.",
+      "Dạ, nếu anh quyết định không sửa nữa thì chúng tôi có thể gửi trả máy ảnh về tận nhà cho anh ạ...",
+      "À, không cần gửi trả đâu. Tôi rất thích chiếc máy ảnh này và vẫn muốn dùng nó tiếp. Vậy nhờ trung tâm sửa giúp tôi nhé.",
+      "Người đàn ông sẽ làm gì?"
+    ],
+    "options_vi": [
+      "Nhờ sửa chữa miễn phí",
+      "Nhờ sửa chữa với giá 10.000 yên",
+      "Nhờ kiểm tra với giá 3.000 yên",
+      "Không sửa mà nhờ gửi trả lại máy"
+    ],
+    "explain_vi": "Mặc dù tiếc vì máy rơi vào trường hợp không được bảo hành, người đàn ông vì yêu thích chiếc máy và muốn dùng tiếp nên đã chấp nhận trả tiền thay linh kiện. Câu mấu chốt thể hiện quyết định của anh là: 「部品の交換には一万円かかりますがいかがいたしましようか」và anh đáp lại:「気に入ってるし、まだ使いたいから。じゃ、お願いします。」(Tôi thích nó và vẫn muốn dùng tiếp. Vậy nhờ bên cô nhé). Lựa chọn của anh là sửa với mức phí 10.000 yên, do đó đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Việc sửa chữa không được miễn phí vì máy rơi vào diện ngoài phạm vi bảo hành 「保障の対象外」.\nPhương án 3: Chi phí kiểm tra 3.000 yên đã được trung tâm miễn phí 「無料とさせていただきます」 và anh đang đưa ra quyết định về việc sửa chứ không phải kiểm tra lại.\nPhương án 4: Khi nhân viên gợi ý gửi trả nếu không sửa 「ご自宅にお送りすることもできますが」, anh lập tức từ chối 「あ、それはいいです」(À, thôi không cần đâu).",
+    "vocab": [
+      {"w": "預かる", "r": "あずかる", "vi": "nhận trông coi, nhận giữ"},
+      {"w": "部品", "r": "ぶひん", "vi": "linh kiện, phụ tùng"},
+      {"w": "交換", "r": "こうかん", "vi": "thay thế, đổi"},
+      {"w": "保障", "r": "ほしょう", "vi": "bảo hành, bảo đảm"},
+      {"w": "対象外", "r": "たいしょうがい", "vi": "ngoài đối tượng, ngoài phạm vi áp dụng"}
+    ]
+  }
+]

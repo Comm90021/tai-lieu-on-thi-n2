@@ -1,0 +1,101 @@
+[
+  {
+    "id": "n2-2020-12-m4-4",
+    "script_vi": [
+      "Hôm nay cảm ơn quý khách rất nhiều vì đã đến tham dự bữa tiệc kỷ niệm của công ty chúng tôi.",
+      "1. Cảm ơn vì đã mời tôi.",
+      "2. Tôi xin phép từ chối.",
+      "3. Xin mời đến."
+    ],
+    "options_vi": [
+      "Cảm ơn vì đã mời tôi",
+      "Tôi xin phép từ chối",
+      "Xin mời đến."
+    ],
+    "explain_vi": "Người nói sử dụng cách nói kính ngữ lịch sự 「本日はわが社の記念パーティーによくお越しくださいました。」 để chào đón và bày tỏ lòng cảm ơn khách mời đã dành thời gian đến dự tiệc kỷ niệm của công ty. Khi được chủ nhà chào đón và cảm ơn vì đã đến dự tiệc, khách mời cần đáp lại bằng lời cảm ơn vì đối phương đã có nhã ý mời mình. Do đó, đáp án đúng là phương án số 1: 「お招きありがとうございます」.",
+    "traps_vi": "Phương án 2: 「ご遠慮申し上げます」 là cách nói khiêm nhường dùng để từ chối một lời mời hoặc đề nghị, không phù hợp vì người này thực tế đã có mặt tại bữa tiệc rồi.\nPhương án 3: 「おいでください。」 là câu mời người khác hãy đến nơi của mình, chỉ dùng để chào mời ban đầu chứ không dùng để đáp lại lời cảm ơn của chủ bữa tiệc.",
+    "vocab": [
+      {
+        "w": "お越しくださる",
+        "r": "おこしくださる",
+        "vi": "đến, tới (kính ngữ)"
+      },
+      {
+        "w": "招く",
+        "r": "まねく",
+        "vi": "mời"
+      },
+      {
+        "w": "遠慮",
+        "r": "えんりょ",
+        "vi": "ngại ngần, từ chối"
+      }
+    ]
+  },
+  {
+    "id": "n2-2020-12-m4-5",
+    "script_vi": [
+      "Ủa? Món quà lưu niệm mua ở công viên giải trí lúc nãy, biến đâu mất tiêu rồi.",
+      "1. Cậu muốn mua quà lưu niệm ở đâu?",
+      "2. Hả? Cậu đã tìm kỹ chưa đấy?",
+      "3. Lẽ ra chọn món khác thì tốt hơn sao?"
+    ],
+    "options_vi": [
+      "Cậu muốn mua quà lưu niệm ở đâu?",
+      "Hả? Cậu đã tìm kỹ chưa đấy?",
+      "Lẽ ra chọn món khác thì tốt hơn sao?"
+    ],
+    "explain_vi": "Người nói thốt lên ngạc nhiên và lo lắng: 「あれ?さっき買った遊園地のお土産、どっか行っちゃった。」 để thông báo rằng món quà lưu niệm vừa mới mua đã bị thất lạc, không thấy đâu nữa. Khi đối phương than phiền vì làm mất đồ, câu đáp tự nhiên nhất là giục đối phương kiểm tra, tìm kiếm lại xung quanh. Vì vậy, đáp án đúng là phương án số 2: 「え?よく探した?」.",
+    "traps_vi": "Phương án 1: 「お土産どこで買いたい?」 hỏi muốn mua ở đâu, bị sai mốc thời gian vì người nói đã mua quà xong rồi qua cụm 「さっき買った」.\nPhương án 3: 「違うものの方がよかった?」 hỏi về việc đổi sang mua món đồ khác, hoàn toàn lạc đề so với tình huống làm thất lạc đồ đạc vừa xảy ra.",
+    "vocab": [
+      {
+        "w": "お土産",
+        "r": "おみやげ",
+        "vi": "quà lưu niệm"
+      },
+      {
+        "w": "遊園地",
+        "r": "ゆうえんち",
+        "vi": "công viên giải trí"
+      },
+      {
+        "w": "探す",
+        "r": "さがす",
+        "vi": "tìm kiếm"
+      }
+    ]
+  },
+  {
+    "id": "n2-2020-12-m4-8",
+    "script_vi": [
+      "Nếu định đi chuyến tàu Shinkansen lúc 3 giờ thì không rời công ty ngay bây giờ là không kịp đâu đấy.",
+      "1. Ừ. Mình đang chuẩn bị đi ngay đây.",
+      "2. Vậy thì không cần vội cũng được nhỉ.",
+      "3. Hả? Bây giờ đi cũng không kịp sao?"
+    ],
+    "options_vi": [
+      "Ừ. Mình đang chuẩn bị đi ngay đây",
+      "Vậy thì không cần vội cũng được nhỉ",
+      "Hả? Bây giờ đi cũng không kịp sao?"
+    ],
+    "explain_vi": "Người phụ nữ lên tiếng giục giã và nhắc nhở: 「3時の新幹線に乗るなら、今すぐ会社出ないと間に合わないよ。」 (Nếu đi tàu lúc ba giờ thì phải rời công ty ngay, nếu không sẽ bị muộn). Đáp lại lời thúc giục cần đi ngay lập tức, người nghe cần xác nhận bản thân đang bắt đầu rời đi ngay lúc này. Do đó, đáp án đúng là phương án số 1: 「うん。今出るところ」.",
+    "traps_vi": "Phương án 2: 「それなら急がなくてもいいね」 nói không cần vội là hiểu ngược hoàn toàn với lời cảnh báo sắp muộn giờ của người phụ nữ.\nPhương án 3: 「え?今出ても間に合わないんた」 hiểu sai vế điều kiện; câu gốc nhắc nhở nếu không đi ngay bây giờ thì mới không kịp chứ không phải bây giờ đi cũng không kịp.",
+    "vocab": [
+      {
+        "w": "新幹線",
+        "r": "しんかんせん",
+        "vi": "tàu siêu tốc Shinkansen"
+      },
+      {
+        "w": "間に合う",
+        "r": "まにあう",
+        "vi": "kịp giờ"
+      },
+      {
+        "w": "急ぐ",
+        "r": "いそぐ",
+        "vi": "vội vã, gấp gáp"
+      }
+    ]
+  }
+]

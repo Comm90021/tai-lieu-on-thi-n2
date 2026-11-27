@@ -1,0 +1,30 @@
+```json
+{
+  "n2-2026-07-m4-1": {"ok": true, "fixes": []},
+  "n2-2026-07-m4-2": {"ok": true, "fixes": []},
+  "n2-2026-07-m4-3": {
+    "ok": false,
+    "fixes": [
+      {
+        "field": "options_vi",
+        "i": 0,
+        "new": "Ừ. Dù rẻ nhưng mình sẽ chỉ lấy một cái thôi.",
+        "why": "「1つ」 là một cái/một gói (đơn vị đếm vật), không phải 'một túi'. 'Túi' (袋) không có trong nguyên văn. Dòng hoi_thoai i=1 cũng cần sửa tương tự."
+      },
+      {
+        "field": "script_vi",
+        "i": 1,
+        "old": "1. Ừ. Dù rẻ nhưng mình sẽ chỉ lấy một túi thôi.",
+        "new": "1. Ừ. Dù rẻ nhưng mình sẽ chỉ lấy một cái thôi.",
+        "why": "「1つだけにする」 là chỉ lấy một cái, không có nghĩa 'một túi' (袋 không xuất hiện trong nguyên văn)."
+      }
+    ]
+  },
+  "n2-2026-07-m4-4": {"ok": true, "fixes": []},
+  "n2-2026-07-m4-5": {"ok": true, "fixes": []},
+  "n2-2026-07-m4-6": {"ok": true, "fixes": []},
+  "n2-2026-07-m4-7": {"ok": true, "fixes": []},
+  "n2-2026-07-m4-8": {"ok": true, "fixes": []},
+  "n2-2026-07-m4-9": {"ok": true, "fixes": []}
+}
+```

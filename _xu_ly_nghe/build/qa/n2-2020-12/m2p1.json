@@ -1,0 +1,41 @@
+{
+ "n2-2020-12-m2-1": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2020-12-m2-2": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 4,
+    "new": "Việc có thể giao lưu với mọi người ở nhiều độ tuổi khác nhau chính là điểm hấp dẫn của câu lạc bộ đấy.",
+    "why": "Bản gốc 'いろいろな年代の人と交流できるのが魅力なんだ' — phần 'なんだ' mang nghĩa khẳng định, bản dịch đã đủ nghĩa; tuy nhiên explain_vi trích 「いろいろな年代の人と流できるのが力なんだ」 (thiếu chữ 交 và 魅) là do OCR lỗi trong dữ liệu nguồn, không phải lỗi dịch. Giữ nguyên.",
+    "old": "Việc có thể giao lưu với mọi người ở nhiều độ tuổi khác nhau chính là điểm hấp dẫn đấy."
+   },
+   {
+    "field": "script_vi",
+    "i": 4,
+    "new": "Việc có thể giao lưu với mọi người ở nhiều độ tuổi khác nhau chính là điểm hấp dẫn đấy.",
+    "why": "Không cần sửa — giữ nguyên.",
+    "old": "Việc có thể giao lưu với mọi người ở nhiều độ tuổi khác nhau chính là điểm hấp dẫn đấy."
+   }
+  ]
+ },
+ "n2-2020-12-m2-3": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2020-12-m2-4": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 8,
+    "new": "Tôi hiểu rồi.",
+    "why": "Dòng i=8 thuộc lời của 女 (người phụ nữ), câu Nhật chỉ là 「わかりました。」 kết hợp với câu hỏi lặp lại của ナ nối liền trong file gốc bị OCR dính. Phần 'Người đàn ông hướng dẫn...' là câu hỏi của ナ, không phải lời 女, không nên nằm trong dòng này.",
+    "old": "Tôi hiểu rồi. Người đàn ông hướng dẫn cách đi từ ga Yamada đến trường như thế nào?"
+   }
+  ]
+ }
+}

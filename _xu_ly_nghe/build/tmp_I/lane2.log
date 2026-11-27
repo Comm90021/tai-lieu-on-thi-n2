@@ -1,0 +1,37 @@
+﻿[2026-11-25T07:13:18] BAT DAU 2016-12,2012-12,2020-12,2013-07,2018-07,2014-07,2011-12,2013-12
+usage: cat_theo_moc.py [-h] [--dry-run]
+                       {2010-07,2010-12,2011-07,2011-12,2012-07,2012-12,2013-07,2013-12,2014-07,2014-12,2015-07,2015-12,2016-07,2016-12,2017-07,2017-12,2018-07,2018-12,2019-07,2019-12,2020-12,2021-07,2021-12,2022-07,2022-12,2023-07,2023-12,2024-07,2024-12,2025-07,2025-12,2026-07}
+cat_theo_moc.py: error: argument ky: invalid choice: '2016-12,2012-12,2020-12,2013-07,2018-07,2014-07,2011-12,2013-12' (choose from 2010-07, 2010-12, 2011-07, 2011-12, 2012-07, 2012-12, 2013-07, 2013-12, 2014-07, 2014-12, 2015-07, 2015-12, 2016-07, 2016-12, 2017-07, 2017-12, 2018-07, 2018-12, 2019-07, 2019-12, 2020-12, 2021-07, 2021-12, 2022-07, 2022-12, 2023-07, 2023-12, 2024-07, 2024-12, 2025-07, 2025-12, 2026-07)
+[2026-11-25T07:13:19] XONG 2016-12,2012-12,2020-12,2013-07,2018-07,2014-07,2011-12,2013-12 exit=2
+[2026-11-25T07:13:19] HET LUONG
+[2026-11-25T07:13:34] BAT DAU 2016-12
+2016-12 {"status": "bỏ dở", "error": "'utf-8' codec can't decode bytes in position 1136-1137: invalid continuation byte", "files": 0}
+[2026-11-25T07:13:35] XONG 2016-12 exit=1
+[2026-11-25T07:13:35] BAT DAU 2012-12
+2012-12 {"status": "đã cắt, còn lỗi kiểm", "files": 35, "check": {"DUNG": 25, "SAI": 0, "KHONG_RO": 10}, "validator": ["m2-intro.mp3 encoded duration/format", "m3-intro.mp3 encoded duration/format", "m4-intro.mp3 encoded duration/format", "m5-intro.mp3 encoded duration/format"], "unclear": [], "ratios": [], "notes": ["m1-intro: phần trước câu 1, không thấy lời xướng 問題1", "m2-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m3-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m4-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m5-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn"]}
+[2026-11-25T07:18:39] XONG 2012-12 exit=1
+[2026-11-25T07:18:39] BAT DAU 2020-12
+pass1: Whisper 57 × 4s
+pass2: Whisper 16 × 4s
+2020-12 {"status": "đạt", "files": 34, "check": {"DUNG": 26, "SAI": 0, "KHONG_RO": 8}, "validator": [], "unclear": [], "ratios": [], "notes": ["m1-intro: phần trước câu 1, không thấy lời xướng 問題1", "m2-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m3-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m4-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m5-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn"]}
+[2026-11-25T07:49:57] XONG 2020-12 exit=0
+[2026-11-25T07:49:57] BAT DAU 2013-07
+pass1: Whisper 26 × 4s
+pass2: Whisper 34 × 4s
+2013-07 {"status": "bỏ dở", "error": "Còn mốc chưa đủ bằng chứng: m3-3.mp3, m5-3.mp3", "files": 0}
+[2026-11-25T08:02:49] XONG 2013-07 exit=1
+[2026-11-25T08:02:49] BAT DAU 2018-07
+pass1: Whisper 72 × 4s
+pass2: Whisper 77 × 4s
+2018-07 {"status": "bỏ dở", "error": "Còn mốc chưa đủ bằng chứng: m3-2.mp3, m5-1.mp3, m5-2.mp3", "files": 0}
+[2026-11-25T08:38:07] XONG 2018-07 exit=1
+[2026-11-25T08:38:07] BAT DAU 2014-07
+2014-07 {"status": "đạt", "files": 36, "check": {"DUNG": 28, "SAI": 0, "KHONG_RO": 8}, "validator": [], "unclear": [], "ratios": [], "notes": ["m1-intro: phần trước câu 1, không thấy lời xướng 問題1", "m2-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m3-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m4-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m5-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn"]}
+[2026-11-25T08:38:07] XONG 2014-07 exit=0
+[2026-11-25T08:38:07] BAT DAU 2011-12
+2011-12 {"status": "đạt", "files": 35, "check": {"DUNG": 29, "SAI": 0, "KHONG_RO": 6}, "validator": [], "unclear": [], "ratios": [], "notes": ["m1-intro: phần trước câu 1, không thấy lời xướng 問題1"]}
+[2026-11-25T08:38:08] XONG 2011-12 exit=0
+[2026-11-25T08:38:08] BAT DAU 2013-12
+2013-12 {"status": "đạt", "files": 36, "check": {"DUNG": 29, "SAI": 0, "KHONG_RO": 7}, "validator": [], "unclear": [], "ratios": [], "notes": ["Opus 25/11 07:55: Codex I bị ngắt ở bước kiểm; Opus chạy lại kiem_moc_cat 2013-12 (DUNG 29, SAI 0, KHONG_RO 7), validate_nghe 0 lỗi (sau khi nới luật intro giữ chỗ), kiem_cuoi ĐẠT."]}
+[2026-11-25T08:38:08] XONG 2013-12 exit=0
+[2026-11-25T08:38:08] HET LUONG

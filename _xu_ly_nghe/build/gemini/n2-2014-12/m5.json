@@ -1,0 +1,218 @@
+{
+ "n2-2014-12-m5-1": {
+  "script_vi": [
+   "Tại quầy thông tin du lịch, một người đàn ông và nhân viên đang vừa xem bản đồ vừa nói chuyện.",
+   "Tôi muốn lái xe dạo quanh khu vực gần đây, bạn có thể chỉ cho tôi cung đường nào đẹp không? Tôi thích cung đường nhìn thấy biển và càng ít đông đúc càng tốt. Ngoài ra, tôi cũng muốn có khoảng một điểm nào đó để tham quan nữa.",
+   "Vâng, để tôi xem. Quanh khu vực này có bốn cung đường lái xe ngắm cảnh. Đầu tiên là cung đường ven biển, cung đường này có thể phóng tầm mắt ngắm biển, dọc đường lại có công viên hoa nên là một cung đường rất được yêu thích để thưởng ngoạn các loài hoa theo mùa. Chỉ có điều hôm nay là ngày nghỉ nên khá đông đấy ạ.",
+   "À, vậy à.",
+   "Cung đường khác cũng nhìn thấy biển là cung đường đường có thu phí. Cung đường này chạy song song với cung đường ven biển, tầm nhìn cũng rất tuyệt vời và đường lại vắng. Tuy nhiên, dọc đường thì không có chỗ nào để đỗ xe ngắm cảnh cả.",
+   "Ừm. Chỉ ngồi suốt trên xe thì hơi chán nhỉ.",
+   "Vậy sao ạ. Thế thì cung đường núi này thì sao? Dọc đường có một bảo tàng mỹ thuật rất hay đấy ạ. Tuy hơi xa biển một chút nhưng đường vắng, và khung cảnh biển nhìn từ đỉnh núi thì trên cả tuyệt vời. Ngoài ra thì...",
+   "Vâng.",
+   "Tuy không nhìn thấy biển nhưng có một cung đường này tôi cũng rất muốn gợi ý. Đó là cung đường chân núi, cung đường này không đi lên phía trên núi nhưng không hề ùn tắc, đi rất dễ chịu, hiện tại hoa cải dầu đang nở rộ trải dài rất đẹp. Thêm vào đó, dọc đường còn có một ngôi đền thần nổi tiếng nữa.",
+   "Vậy à. Quả nhiên đông đúc thì tôi không thích rồi, mà cảnh biển thì cũng khó lòng bỏ qua. Tôi lại còn muốn đi tham quan nữa chứ. Vậy tôi chọn cung đường này.",
+   "Người đàn ông sẽ chọn cung đường nào?",
+   "1. Cung đường ven biển",
+   "2. Cung đường có thu phí",
+   "3. Cung đường đỉnh núi",
+   "4. Cung đường chân núi"
+  ],
+  "options_vi": [
+   "Cung đường ven biển",
+   "Cung đường có thu phí",
+   "Cung đường đỉnh núi",
+   "Cung đường chân núi"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 3. Người đàn ông đưa ra ba tiêu chí rõ ràng ngay từ đầu: ngắm được biển, đường vắng và có ít nhất một điểm tham quan. Nhân viên tư vấn gợi ý cung đường núi: 「途中にいい美術館もありますよ。海からすこし離れてしまいますが、空いていますし、山頂からの海の景色は最高ですよ」(Dọc đường có bảo tàng mỹ thuật rất hay. Tuy hơi xa biển một chút nhưng đường vắng, và cảnh biển từ đỉnh núi thì trên cả tuyệt vời). Sau khi cân nhắc kỹ, người đàn ông chốt lại: 「やつばり込んでいるのは嫌だし、海の眺めも捨てがたいな。観光もしたいし。じゃ、このコースにします」(Đông đúc thì tôi không thích rồi, mà cảnh biển thì cũng khó bỏ qua, lại còn muốn tham quan nữa. Vậy tôi chọn cung đường này). Do đó, cung đường đỉnh núi đáp ứng đầy đủ cả ba nguyện vọng của người đàn ông.",
+  "traps_vi": "Phương án 1: Cung đường ven biển nhìn thấy biển và có công viên hoa, nhưng bị loại vì nhân viên thông báo hôm nay là ngày nghỉ nên rất đông (「今日は休日だから、込んでますね」).\nPhương án 2: Cung đường có thu phí nhìn thấy biển và vắng xe, nhưng bị loại vì dọc đường không có chỗ dừng đỗ xe tham quan (「途中に車をとめて見るようなところはありません」).\nPhương án 4: Cung đường chân núi tuy vắng và có đền thần nổi tiếng nhưng bị loại vì không nhìn thấy biển (「海は見えないんですが」), trái với mong muốn ngắm biển của người đàn ông.",
+  "vocab": [
+   {
+    "w": "見渡す",
+    "r": "みわたす",
+    "vi": "nhìn bao quát, phóng tầm mắt ngắm nhìn"
+   },
+   {
+    "w": "混雑",
+    "r": "こんざつ",
+    "vi": "đông đúc, hỗn tạp, ùn tắc"
+   },
+   {
+    "w": "捨てがたい",
+    "r": "すてがたい",
+    "vi": "khó lòng từ bỏ, không nỡ bỏ qua"
+   },
+   {
+    "w": "麓",
+    "r": "ふもと",
+    "vi": "chân núi"
+   },
+   {
+    "w": "菜の花",
+    "r": "なのはな",
+    "vi": "hoa cải dầu"
+   }
+  ]
+ },
+ "n2-2014-12-m5-2": {
+  "script_vi": [
+   "Chủ doanh nghiệp của một công ty taxi đang nói chuyện với hai nhân viên.",
+   "Gần đây doanh thu chưa được tốt lắm nên tôi đang tính mở thêm dịch vụ mới, muốn lắng nghe ý kiến của các tài xế hiểu rõ thực tế hiện trường như các cậu. Có dịch vụ nào hay không nhỉ?",
+   "Dạ vâng, thỉnh thoảng tôi có chở khách đi viếng mộ, và những vị khách đi viếng mộ thường hay dọn dẹp phần mộ luôn. Nhiều người trong số họ đã cao tuổi rồi, nên hay là mình làm gói kết hợp vừa đưa đón vừa hỗ trợ dọn dẹp phần mộ xem sao ạ?",
+   "Nhưng liệu có thể kỳ vọng nhu cầu này nhiều đến mức nào chứ?",
+   "Đúng thế thật. Viếng mộ thì người ta cũng không đi thường xuyên đến vậy.",
+   "Vậy thì tôi nghĩ việc không chỉ đưa đón khách đến siêu thị hay trung tâm thương mại mà còn giúp đỡ họ mua sắm sẽ có nhu cầu cao đấy ạ. Người lớn tuổi chắc hẳn việc xách đồ nặng cũng rất vất vả mà.",
+   "Nếu thế thì có vẻ sẽ được khách hàng sử dụng quanh năm suốt tháng đấy nhỉ.",
+   "Về khía cạnh xã hội già hóa, để những người cần chăm sóc cũng có thể ra ngoài được, mình triển khai dịch vụ hỗ trợ việc lên xuống xe taxi hay di chuyển bằng xe lăn thì sao ạ? Tôi nghĩ là các tài xế sẽ cần phải tham gia khóa tập huấn...",
+   "Đúng là nếu có dịch vụ như thế thì người cao tuổi cũng an tâm hơn. Có điều việc tập huấn chắc sẽ mất khá nhiều thời gian đấy.",
+   "Vậy sao ạ. Ngoài ra, so với trước đây thì lượng khách nước ngoài đang tăng lên. Nếu tổ chức tập huấn ngoại ngữ cho tài xế để có thể hướng dẫn bằng tiếng nước ngoài thì chắc khách sẽ rất thích.",
+   "Ừm. Việc đó thì tôi nghĩ phải mất thời gian dài mới thấy được thành quả.",
+   "Đúng vậy. Về lâu dài thì cần phải trau dồi kỹ năng và năng lực cho tài xế thật, nhưng lần này chúng ta hãy chọn cái gì có thể bắt tay vào làm ngay và kỳ vọng nhu cầu sẽ mở rộng nhé.",
+   "Lần này, công ty đã quyết định triển khai dịch vụ nào?",
+   "1. Dịch vụ hỗ trợ dọn dẹp phần mộ",
+   "2. Dịch vụ hỗ trợ mua sắm",
+   "3. Dịch vụ chăm sóc người cao tuổi",
+   "4. Dịch vụ hướng dẫn bằng tiếng nước ngoài"
+  ],
+  "options_vi": [
+   "Dịch vụ hỗ trợ dọn dẹp phần mộ",
+   "Dịch vụ hỗ trợ mua sắm",
+   "Dịch vụ chăm sóc người cao tuổi",
+   "Dịch vụ hướng dẫn bằng tiếng nước ngoài"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 2. Chủ doanh nghiệp đưa ra tiêu chí lựa chọn cho đợt này là: 「今回はすぐ取りかかれて、需要の広がりが期待できるものにしよう」(Lần này hãy chọn cái gì có thể bắt tay vào làm ngay và kỳ vọng nhu cầu mở rộng). Khi nhân viên 1 đề xuất dịch vụ phụ giúp mua sắm cho người cao tuổi, người chủ đã tán đồng: 「それだったら一年中利用してもらえそうだね」(Nếu thế thì có vẻ sẽ được sử dụng quanh năm suốt tháng đấy nhỉ). Dịch vụ này vừa có nhu cầu ổn định quanh năm, vừa không đòi hỏi phải mất nhiều thời gian tập huấn như các phương án khác nên đã được quyết định lựa chọn.",
+  "traps_vi": "Phương án 1: Dịch vụ hỗ trợ dọn dẹp phần mộ bị bác bỏ vì người chủ cho rằng việc đi viếng mộ không diễn ra thường xuyên (「お墓参りはそうしょっちゅう行くものでもないし」), nhu cầu không cao.\nPhương án 3: Dịch vụ chăm sóc và hỗ trợ người khuyết tật/người già di chuyển bị loại vì cần phải tập huấn tài xế và mất nhiều thời gian chuẩn bị (「ただ研修には時間がかかりそうだな」).\nPhương án 4: Dịch vụ hướng dẫn bằng tiếng nước ngoài bị loại vì việc đào tạo ngoại ngữ cho tài xế cần thời gian dài mới đem lại kết quả (「成果が出るまで時間がかかる」), không thể áp dụng ngay lập tức.",
+  "vocab": [
+   {
+    "w": "売上",
+    "r": "うりあげ",
+    "vi": "doanh thu"
+   },
+   {
+    "w": "今一つ",
+    "r": "いまひとつ",
+    "vi": "chưa thật tốt, còn thiếu một chút"
+   },
+   {
+    "w": "墓参り",
+    "r": "はかまいり",
+    "vi": "viếng mộ, tảo mộ"
+   },
+   {
+    "w": "しょっちゅう",
+    "r": "しょっちゅう",
+    "vi": "thường xuyên, luôn luôn"
+   },
+   {
+    "w": "取りかかる",
+    "r": "とりかかる",
+    "vi": "bắt tay vào làm"
+   },
+   {
+    "w": "磨く",
+    "r": "みがく",
+    "vi": "trau dồi, rèn luyện"
+   }
+  ]
+ },
+ "n2-2014-12-m5-3-1": {
+  "script_vi": [
+   "Một người đàn ông đang nói chuyện trên đài phát thanh. Chúng tôi thường nghe thấy những lời than phiền như trong nhà đồ đạc ngập tràn, hay bản thân dọn dẹp rất kém. Vì vậy, lần này tôi xin đề xuất tới quý vị và các bạn 4 phương pháp. Phương pháp thứ nhất khuyên dùng cho những ai có nhiều người quen. Nếu có những món đồ còn dùng được nhưng bản thân không dùng nữa, bạn hãy tìm chủ mới cho chúng và nhanh chóng đem tặng lại đi nhé. Phương pháp thứ hai gợi ý cho những ai muốn nhượng lại nhưng việc tự mình tìm chủ mới lại khó khăn. Những người như vậy thì hãy sử dụng cửa hàng đồ cũ tái chế. Không chỉ quần áo, mà sách hay đĩa CD họ cũng đều thu mua cho bạn. Phương pháp thứ ba là sử dụng hiệu quả những đồ đang có để đồ đạc không tăng thêm. Chẳng hạn, thay vì cứ liên tục mua quần áo mới, bạn hãy tạo sự biến tấu cho những bộ quần áo hiện có bằng khăn quàng hoặc thắt lưng. Phương pháp thứ tư là khéo léo biến hóa trong khâu cất chứa đồ đạc. Bạn hãy thử nhìn quanh ngôi nhà xem sao. Những nơi như gầm cầu thang hay gầm giường, chẳng phải có những không gian có thể dùng để chứa đồ hay sao? Nếu cất đồ bằng giá kệ hay giỏ đựng, căn phòng sẽ trở nên vô cùng gọn gàng ngăn nắp đấy.",
+   "Nhà mình đồ đạc cũng tăng lên nhiều đau đầu thật đấy anh nhỉ. Nhân cơ hội tốt này, vợ chồng mình thử làm xem sao đi.",
+   "Ừ. Anh cũng bận tâm về chuyện đó suốt. Nếu dọn dẹp thì với anh chắc chắn là đĩa CD rồi. Nhân dịp này, anh đem tặng bạn bè vậy.",
+   "Vâng. Hoặc là anh mang ra tiệm bán cũng được mà.",
+   "Ừ. Nhưng mà quả nhiên cái nào anh cũng không nỡ bỏ đi chút nào. Hay là anh lắp thêm kệ gắn sát lên tận trần nhà ở ngoài hành lang nhỉ. Nếu là kệ chuyên để đĩa CD thì cũng không tốn nhiều diện tích đâu.",
+   "Cách đó có vẻ hay đấy anh. Em thì chắc chắn là quần áo rồi. Em sẽ không mua thêm đồ mới nữa mà phối biến tấu bằng các phụ kiện nhỏ.",
+   "Ơ kìa, chẳng phải quần áo đã tràn cả ra khỏi tủ rồi sao em. Em mang ra tiệm bán đi.",
+   "Biến tấu phối đồ thì đúng là không thành giải pháp triệt để được rồi. Vậy thì đằng nào chắc cũng kiếm lại được chút tiền, em sẽ dứt khoát dọn dẹp đem bán vậy.",
+   "Người đàn ông sẽ thử làm theo phương pháp nào?"
+  ],
+  "options_vi": [
+   "Phương pháp thứ nhất",
+   "Phương pháp thứ hai",
+   "Phương pháp thứ ba",
+   "Phương pháp thứ tư"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 4. Người đàn ông lúc đầu tính tặng đĩa CD cho bạn hoặc đem ra tiệm, nhưng vì thấy đĩa nào cũng tiếc nuối không nỡ bỏ nên anh đã quyết định: 「廊下に天井まで棚を取りつけることにしようかなあ。CD用の棚ならそんなに場所取らないし」(Hay là anh lắp thêm kệ gắn sát lên tận trần nhà ở ngoài hành lang nhỉ. Kệ để đĩa CD thì không tốn diện tích lắm). Việc lắp thêm giá kệ để cất đồ gọn gàng mà không chiếm diện tích chính là nội dung của phương pháp thứ tư được giới thiệu trên đài: 「4つ目の方法は、収納で工夫するというものです」(Phương pháp thứ tư là khéo léo biến hóa trong khâu cất chứa đồ đạc, tận dụng kệ và giỏ đựng).",
+  "traps_vi": "Phương án 1: Người đàn ông ban đầu có nói định tặng đĩa CD cho bạn bè (「この際、友達にあげよう」- ứng với phương pháp thứ nhất), nhưng sau đó đổi ý vì nhận thấy đĩa nào cũng tiếc, không nỡ đem cho.\nPhương án 2: Người vợ có gợi ý mang đĩa ra tiệm bán (「お店に持ってってもいいんじゃない」- ứng với phương pháp thứ hai), nhưng người đàn ông không chọn bán mà chọn giữ lại và đóng kệ để chứa.\nPhương án 3: Phương pháp thứ ba là phối đồ phụ kiện để không mua thêm quần áo mới, đây là phương pháp người vợ từng tính áp dụng chứ người đàn ông không hề chọn.",
+  "vocab": [
+   {
+    "w": "溢れる",
+    "r": "あふれる",
+    "vi": "ngập tràn, tràn trề"
+   },
+   {
+    "w": "譲る",
+    "r": "ゆずる",
+    "vi": "nhường lại, tặng lại"
+   },
+   {
+    "w": "買い取る",
+    "r": "かいとる",
+    "vi": "thu mua lại"
+   },
+   {
+    "w": "収納",
+    "r": "しゅうのう",
+    "vi": "thu dọn, cất giữ đồ đạc"
+   },
+   {
+    "w": "すっきり",
+    "r": "すっきり",
+    "vi": "gọn gàng, thoáng đãng, dễ chịu"
+   },
+   {
+    "w": "思い切る",
+    "r": "おもいきる",
+    "vi": "dứt khoát, quyết tâm"
+   }
+  ]
+ },
+ "n2-2014-12-m5-3-2": {
+  "script_vi": [
+   "Một người đàn ông đang nói chuyện trên đài phát thanh. Chúng tôi thường nghe thấy những lời than phiền như trong nhà đồ đạc ngập tràn, hay bản thân dọn dẹp rất kém. Vì vậy, lần này tôi xin đề xuất tới quý vị và các bạn 4 phương pháp. Phương pháp thứ nhất khuyên dùng cho những ai có nhiều người quen. Nếu có những món đồ còn dùng được nhưng bản thân không dùng nữa, bạn hãy tìm chủ mới cho chúng và nhanh chóng đem tặng lại đi nhé. Phương pháp thứ hai gợi ý cho những ai muốn nhượng lại nhưng việc tự mình tìm chủ mới lại khó khăn. Những người như vậy thì hãy sử dụng cửa hàng đồ cũ tái chế. Không chỉ quần áo, mà sách hay đĩa CD họ cũng đều thu mua cho bạn. Phương pháp thứ ba là sử dụng hiệu quả những đồ đang có để đồ đạc không tăng thêm. Chẳng hạn, thay vì cứ liên tục mua quần áo mới, bạn hãy tạo sự biến tấu cho những bộ quần áo hiện có bằng khăn quàng hoặc thắt lưng. Phương pháp thứ tư là khéo léo biến hóa trong khâu cất chứa đồ đạc. Bạn hãy thử nhìn quanh ngôi nhà xem sao. Những nơi như gầm cầu thang hay gầm giường, chẳng phải có những không gian có thể dùng để chứa đồ hay sao? Nếu cất đồ bằng giá kệ hay giỏ đựng, căn phòng sẽ trở nên vô cùng gọn gàng ngăn nắp đấy.",
+   "Nhà mình đồ đạc cũng tăng lên nhiều đau đầu thật đấy anh nhỉ. Nhân cơ hội tốt này, vợ chồng mình thử làm xem sao đi.",
+   "Ừ. Anh cũng bận tâm về chuyện đó suốt. Nếu dọn dẹp thì với anh chắc chắn là đĩa CD rồi. Nhân dịp này, anh đem tặng bạn bè vậy.",
+   "Vâng. Hoặc là anh mang ra tiệm bán cũng được mà.",
+   "Ừ. Nhưng mà quả nhiên cái nào anh cũng không nỡ bỏ đi chút nào. Hay là anh lắp thêm kệ gắn sát lên tận trần nhà ở ngoài hành lang nhỉ. Nếu là kệ chuyên để đĩa CD thì cũng không tốn nhiều diện tích đâu.",
+   "Cách đó có vẻ hay đấy anh. Em thì chắc chắn là quần áo rồi. Em sẽ không mua thêm đồ mới nữa mà phối biến tấu bằng các phụ kiện nhỏ.",
+   "Ơ kìa, chẳng phải quần áo đã tràn cả ra khỏi tủ rồi sao em. Em mang ra tiệm bán đi.",
+   "Biến tấu phối đồ thì đúng là không thành giải pháp triệt để được rồi. Vậy thì đằng nào chắc cũng kiếm lại được chút tiền, em sẽ dứt khoát dọn dẹp đem bán vậy.",
+   "Người phụ nữ sẽ thử làm theo phương pháp nào?"
+  ],
+  "options_vi": [
+   "Phương pháp thứ nhất",
+   "Phương pháp thứ hai",
+   "Phương pháp thứ ba",
+   "Phương pháp thứ tư"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 2. Ban đầu người phụ nữ định phối phụ kiện cho quần áo (phương pháp 3), nhưng sau khi nghe chồng chỉ ra là quần áo đã tràn ra khỏi tủ và khuyên mang ra tiệm bán, cô đã đồng ý: 「アレンジじゃ、確かに解決策にならないか。それじゃ、やつばり少しはお金になるだろうから、思い切って整理しよう」(Biến tấu phối đồ thì đúng là không thành giải pháp triệt để được rồi. Vậy thì đằng nào chắc cũng kiếm lại được chút tiền, em sẽ dứt khoát dọn dẹp đem bán vậy). Việc mang đồ ra tiệm bán lại kiếm tiền (「リサイクルショップを利用しましょう」) chính là phương pháp thứ hai được nhắc đến trên đài phát thanh.",
+  "traps_vi": "Phương án 1: Phương pháp thứ nhất là tìm người quen để tặng lại đồ, người phụ nữ không hề nhắc tới việc tìm người quen tặng quần áo.\nPhương án 3: Người phụ nữ lúc đầu dự định không mua đồ mới mà biến tấu bằng phụ kiện (「新しく買い足さないで、小物でアレンジしよう」- phương pháp 3), nhưng sau đó đã đổi ý vì nhận ra cách này không giải quyết triệt để vấn đề tủ đồ bị tràn.\nPhương án 4: Phương pháp thứ tư là làm thêm kệ tủ chứa đồ, đây là lựa chọn của người đàn ông chứ người phụ nữ không áp dụng.",
+  "vocab": [
+   {
+    "w": "持ち主",
+    "r": "もちぬし",
+    "vi": "chủ sở hữu, người sở hữu"
+   },
+   {
+    "w": "有効利用",
+    "r": "ゆうこうりよう",
+    "vi": "sử dụng hiệu quả, tận dụng"
+   },
+   {
+    "w": "買い足す",
+    "r": "かいたす",
+    "vi": "mua thêm"
+   },
+   {
+    "w": "小物",
+    "r": "こもの",
+    "vi": "phụ kiện nhỏ"
+   },
+   {
+    "w": "解決策",
+    "r": "かいけつさく",
+    "vi": "biện pháp giải quyết"
+   }
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+{
+  "errors": [],
+  "warnings": [
+    "m5-1: key unread",
+    "m5-2: key unread",
+    "m5-3: key unread"
+  ],
+  "answer_differences": [],
+  "correlation": 0.981,
+  "worst10": [
+    {
+      "id": "n2-2018-12-m5-2",
+      "chars": 751,
+      "speech_window": 160.8,
+      "residual_sec": -22.6
+    },
+    {
+      "id": "n2-2018-12-m2-1",
+      "chars": 375,
+      "speech_window": 112.7,
+      "residual_sec": 9.6
+    },
+    {
+      "id": "n2-2018-12-m1-3",
+      "chars": 479,
+      "speech_window": 96.5,
+      "residual_sec": -8.8
+    },
+    {
+      "id": "n2-2018-12-m3-1",
+      "chars": 394,
+      "speech_window": 91.1,
+      "residual_sec": -8.6
+    },
+    {
+      "id": "n2-2018-12-m2-5",
+      "chars": 384,
+      "speech_window": 99.7,
+      "residual_sec": -5.8
+    },
+    {
+      "id": "n2-2018-12-m3-4",
+      "chars": 359,
+      "speech_window": 85.0,
+      "residual_sec": -5.8
+    },
+    {
+      "id": "n2-2018-12-m3-5",
+      "chars": 294,
+      "speech_window": 80.2,
+      "residual_sec": 5.8
+    },
+    {
+      "id": "n2-2018-12-m2-2",
+      "chars": 404,
+      "speech_window": 105.5,
+      "residual_sec": -5.4
+    },
+    {
+      "id": "n2-2018-12-m4-10",
+      "chars": 101,
+      "speech_window": 28.5,
+      "residual_sec": -5.0
+    },
+    {
+      "id": "n2-2018-12-m1-5",
+      "chars": 429,
+      "speech_window": 89.7,
+      "residual_sec": -4.5
+    }
+  ],
+  "minimum_confidence": 0.84
+}

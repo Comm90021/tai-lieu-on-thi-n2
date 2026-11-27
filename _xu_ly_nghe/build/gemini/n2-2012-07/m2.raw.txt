@@ -1,0 +1,255 @@
+[
+  {
+    "id": "n2-2012-07-m2-1",
+    "script_vi": [
+      "Tại công ty, một người phụ nữ và một người đàn ông đang nói chuyện với nhau. Hôm nay tại sao người đàn ông lại không đi bằng xe đạp?",
+      "Ơ kìa, hôm nay anh đi tàu điện đấy à? Không phải anh bắt đầu đạp xe đi làm để giảm cân rồi hay sao?",
+      "Tôi giảm được tận 3 cân rồi nên thôi không cần nữa. Đùa tí thôi, tôi nói dối đấy.",
+      "Gì vậy trời. À, ra thế. Chắc vì nghe nói chiều nay trời mưa nên anh mới thế à?",
+      "Ủa, thế hả? Tôi có biết đâu. Mà này, nghe nói bữa tiệc hôm nay có loại rượu ngoại hiếm lắm đấy.",
+      "Tôi hiểu rồi. Ra là anh tính uống cho say lảo đảo luôn chứ gì.",
+      "Chuẩn luôn.",
+      "Vậy lúc về anh đi taxi à?",
+      "Không, tôi định xin ngủ nhờ ở nhà bạn cơ.",
+      "Hôm nay tại sao người đàn ông lại không đi bằng xe đạp?"
+    ],
+    "options_vi": [
+      "Vì chiều nay trời có vẻ sắp mưa",
+      "Vì không cần phải giảm cân nữa",
+      "Vì muốn uống nhiều rượu",
+      "Vì dự định đi taxi về"
+    ],
+    "explain_vi": "Người phụ nữ ban đầu phỏng đoán người đàn ông không đi xe đạp là do sợ trời mưa, nhưng anh khẳng định không biết tin đó. Tiếp theo, khi anh hào hứng kể về bữa tiệc có rượu ngoại hiếm và người phụ nữ đoán 「ふらふらになるまで飲もうってわけね」(Ra là tính uống cho say lảo đảo luôn chứ gì), người đàn ông lập tức xác nhận 「正解」(Chuẩn luôn). Anh cũng tính trước sẽ ngủ lại nhà bạn chứ không đạp xe về sau khi uống say. Vì vậy, lý do chính là anh muốn uống nhiều rượu, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Người phụ nữ đoán do trời sắp mưa, nhưng người đàn ông đáp 「知らなかったよ」 (tôi có biết đâu) nên đây không phải là lý do của anh.\nPhương án 2: Người đàn ông nói đùa rằng đã giảm được 3 kg nên không cần đạp xe nữa, nhưng liền đính chính ngay 「うそうそ」 (tôi nói dối đấy/đùa đấy).\nPhương án 4: Người phụ nữ hỏi lúc về có đi taxi không, nhưng người đàn ông đã phủ nhận 「ううん、友達のうちに泊めてもらおうと思って」 (Không, tôi định ngủ nhờ nhà bạn).",
+    "vocab": [
+      {
+        "w": "通勤",
+        "r": "つうきん",
+        "vi": "đi làm"
+      },
+      {
+        "w": "珍しい",
+        "r": "めずらしい",
+        "vi": "hiếm, quý hiếm"
+      },
+      {
+        "w": "ふらふら",
+        "r": "ふらふら",
+        "vi": "say lảo đảo, choáng váng"
+      },
+      {
+        "w": "泊める",
+        "r": "とめる",
+        "vi": "cho trọ lại, cho ngủ nhờ"
+      }
+    ]
+  },
+  {
+    "id": "n2-2012-07-m2-2",
+    "script_vi": [
+      "Tại công ty, một người phụ nữ đang nói về sản phẩm mới. Người phụ nữ nói điểm quan trọng nhất trong việc phát triển sản phẩm là gì?",
+      "Vâng, từ trước đến nay, trà của công ty chúng ta vốn được đánh giá rất cao chủ yếu bởi phái nữ nhờ lý do tốt cho sức khỏe và hợp với mọi món ăn. Tuy nhiên lần này, nhắm vào đối tượng nam giới trẻ tuổi, chúng tôi đã phát triển sản phẩm mới là trà xanh tươi mát này. Sản phẩm này, nhờ việc thêm hương chanh vào trà, đã tạo ra một sự thanh mát sảng khoái chưa từng có. Đương nhiên, đặc tính tốt cho sức khỏe vẫn không có gì thay đổi. Ngoài ra, về phần chai đựng, chúng tôi vẫn giữ nguyên thiết kế dễ cầm như trước đây, nhưng đã đổi màu sắc để tạo nên sự mới mẻ.",
+      "Người phụ nữ nói điểm quan trọng nhất trong việc phát triển sản phẩm là gì?"
+    ],
+    "options_vi": [
+      "Điểm sử dụng nguyên liệu tốt cho sức khỏe",
+      "Điểm chọn phụ nữ làm đối tượng mục tiêu",
+      "Điểm tạo ra mùi hương mới",
+      "Điểm thay đổi hình dáng chai"
+    ],
+    "explain_vi": "Người phụ nữ giới thiệu về dòng trà xanh mới dành cho nam giới trẻ tuổi và nêu rõ điểm mấu chốt: 「この商品、お茶にレモンの香りを加えることで、かってないさわやかさを生み出した」(Sản phẩm này, nhờ việc thêm hương chanh vào trà, đã tạo ra một sự thanh mát sảng khoái chưa từng có). Việc tốt cho sức khỏe chỉ là đặc tính kế thừa từ trước, còn kiểu dáng thân chai vẫn được giữ nguyên. Do đó, điểm đổi mới cốt lõi nhất chính là việc bổ sung hương thơm mới lạ, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Tính chất tốt cho sức khỏe là điểm vốn có từ các sản phẩm trước đó, người nói nhấn mạnh 「健康にもいいということに変わりはありません」 (đặc tính tốt cho sức khỏe vẫn không có gì thay đổi), không phải điểm mới quan trọng nhất.\nPhương án 2: Sản phẩm cũ từng hướng đến đối tượng nữ giới 「女性を中心に」, còn sản phẩm mới lần này nhắm tới nam giới trẻ tuổi 「若い男性をターゲットに」.\nPhương án 4: Hình dáng chai dễ cầm vẫn được giữ nguyên như cũ 「今までの持ちやすいデザインをそのまま採用しましたが」, công ty chỉ đổi màu sắc chứ không thay đổi hình dáng.",
+    "vocab": [
+      {
+        "w": "ターゲット",
+        "r": "ターゲット",
+        "vi": "đối tượng mục tiêu"
+      },
+      {
+        "w": "かつてない",
+        "r": "かつてない",
+        "vi": "chưa từng có"
+      },
+      {
+        "w": "さわやか",
+        "r": "さわやか",
+        "vi": "sảng khoái, thanh mát"
+      },
+      {
+        "w": "採用",
+        "r": "さいよう",
+        "vi": "áp dụng, sử dụng"
+      }
+    ]
+  },
+  {
+    "id": "n2-2012-07-m2-3",
+    "script_vi": [
+      "Tại trường đại học, một nữ sinh và một nam sinh đang nói chuyện với nhau. Vì sao nam sinh lại quyết định trở thành giám đốc bộ phận (trưởng ban) của câu lạc bộ?",
+      "Này này Yamada, tớ nghe rồi nhé. Nghe nói đợt tới cậu làm giám đốc bộ phận câu lạc bộ đấy à. Đỉnh thế!",
+      "Ừ, tớ lỡ nhận lời mất rồi, thành viên thì đông mà tớ lại rất dở việc làm thủ lĩnh dẫn dắt nhiều người. Bây giờ tớ lại còn đang phải đi tìm việc nữa.",
+      "Không có chuyện đó đâu. Tớ nghĩ Yamada rất hợp làm giám đốc bộ phận đấy.",
+      "Thế à? Mọi người cứ tha thiết bảo tớ nhất định hãy làm đi, nên tớ nghĩ nếu thế thì chỉ còn cách làm thôi.",
+      "Vậy à, có thể sẽ vất vả nhưng chắc chắn sẽ là một trải nghiệm tốt đấy chứ nhỉ?",
+      "Dù sao thì tớ cũng sẽ cố hết sức trong khả năng xem sao.",
+      "Vì sao nam sinh lại quyết định trở thành giám đốc bộ phận (trưởng ban) của câu lạc bộ?"
+    ],
+    "options_vi": [
+      "Vì thích tập hợp, dẫn dắt mọi người",
+      "Vì có ích cho hoạt động tìm việc",
+      "Vì được mọi người tiến cử",
+      "Vì sẽ là một trải nghiệm tốt"
+    ],
+    "explain_vi": "Nam sinh viên tâm sự rằng bản thân không hề giỏi việc làm thủ lĩnh và hiện tại cũng đang bận rộn tìm việc làm. Tuy nhiên, lý do khiến cậu quyết định nhận chức là do: 「みんなにぜひやってくれって言われて、それなら、やるしかないと思ったんだ」(Mọi người cứ tha thiết bảo tớ nhất định hãy làm đi, nên tớ nghĩ nếu thế thì chỉ còn cách làm thôi). Việc đây là một trải nghiệm tốt chỉ là lời động viên sau đó của bạn nữ. Vì vậy, nguyên nhân thực sự là do được mọi người tin tưởng tiến cử, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Cậu bạn thừa nhận bản thân rất dở khoản làm người dẫn dắt, gắn kết mọi người 「たくさんの人をまとめるリーダーなんて苦手なんだけどね」.\nPhương án 2: Chuyện tìm việc làm 「今、就職活動もあるし」 là trở ngại, khó khăn về thời gian đối với cậu ấy chứ không phải lý do nhận chức.\nPhương án 4: Ý kiến cho rằng đây sẽ là trải nghiệm tốt 「きっといい経験になるんじゃない」 là lời nhận xét, khích lệ của bạn nữ chứ không phải lý do ban đầu của cậu bạn.",
+    "vocab": [
+      {
+        "w": "引き受ける",
+        "r": "ひきうける",
+        "vi": "nhận, đảm nhận"
+      },
+      {
+        "w": "まとめる",
+        "r": "まとめる",
+        "vi": "tập hợp, dẫn dắt"
+      },
+      {
+        "w": "向いている",
+        "r": "むいている",
+        "vi": "phù hợp, thích hợp"
+      },
+      {
+        "w": "就職活動",
+        "r": "しゅうしょくかつどう",
+        "vi": "hoạt động tìm việc"
+      }
+    ]
+  },
+  {
+    "id": "n2-2012-07-m2-4",
+    "script_vi": [
+      "Một người phụ nữ làm nông đang thảo luận với người đàn anh (senpai). Đâu là nguyên nhân khiến sâu hại trên cây táo tăng lên?",
+      "Sâu hại lại tăng nhiều đến mức này rồi ạ. Cây cũng chẳng có sức sống nữa.",
+      "Đúng thật nhỉ. Liệu có đủ dinh dưỡng không đấy?",
+      "Dạ có chứ, em đã bón đúng chuẩn phân lượng được bảo rồi ạ...",
+      "Lúc làm việc đó, cô tự đi bộ để rải đấy à? Chắc không dùng xe cơ giới đấy chứ?",
+      "Dạ... có ạ.",
+      "Ừm, nhìn là biết cô dùng xe rồi. Đất quanh gốc cây bị nén cứng lại, cỏ thì dập nát hết cả. Thế này là không được đâu. Phải giữ cho đất tơi xốp chứ. Làm thế thì cỏ mới mọc, các loài bọ có ích mới tăng lên để ăn lũ sâu hại bám trên cây táo.",
+      "Vâng ạ.",
+      "Đành chịu thôi. Lần này chỉ còn cách dùng thuốc trừ sâu. Dù thực ra không nên dùng thuốc trừ sâu thì tốt hơn...",
+      "Đâu là nguyên nhân khiến sâu hại trên cây táo tăng lên?"
+    ],
+    "options_vi": [
+      "Bón quá nhiều chất dinh dưỡng",
+      "Không sử dụng thuốc trừ sâu",
+      "Sử dụng xe khiến đất bị nén cứng",
+      "Đi bộ làm giẫm nát cỏ"
+    ],
+    "explain_vi": "Người đàn anh (senpai) sau khi kiểm tra đã chỉ ra việc người phụ nữ dùng xe cơ giới thay vì đi bộ đã gây hại: 「木の周りの土が固くなって、草がつぶれてる。これじゃ、だめだよ。土はやわらかくしとかないと。そうすれば、草が生えていい虫が増えて、りんごにくつついた悪い虫を食べてくれるんだよ」(Đất quanh gốc cây bị nén cứng lại, cỏ thì dập nát hết cả; phải giữ đất tơi xốp thì cỏ mới mọc, bọ có ích mới tăng lên để ăn sâu hại bám vào táo). Việc đất bị nén cứng do xe chạy đã triệt tiêu môi trường của bọ có ích, khiến sâu hại bùng phát. Do đó, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Người phụ nữ khẳng định đã bón chuẩn xác liều lượng dinh dưỡng được hướng dẫn 「ちゃんと言われた通りの分量を」 chứ không hề bón thừa.\nPhương án 2: Người đàn anh giải thích vốn dĩ không dùng thuốc trừ sâu mới là tốt 「農薬は本当は使わないほうがいい」, và việc dùng thuốc trừ sâu lúc này chỉ là biện pháp khắc phục tạm thời chứ không phải nguyên nhân sâu tăng.\nPhương án 4: Người đàn anh khuyên nên tự đi bộ rải phân 「自分の足で歩いて撒いた」; cỏ bị dập nát là do lái xe chứ không phải do đi bộ.",
+    "vocab": [
+      {
+        "w": "分量",
+        "r": "ぶんりょう",
+        "vi": "phân lượng, liều lượng"
+      },
+      {
+        "w": "撒く",
+        "r": "まく",
+        "vi": "rải, rắc"
+      },
+      {
+        "w": "つぶれる",
+        "r": "つぶれる",
+        "vi": "bị đè nát, bẹp dí"
+      },
+      {
+        "w": "農薬",
+        "r": "のうやく",
+        "vi": "thuốc bảo vệ thực vật, thuốc trừ sâu"
+      }
+    ]
+  },
+  {
+    "id": "n2-2012-07-m2-5",
+    "script_vi": [
+      "Trên truyền hình, một người đàn ông đang trả lời phỏng vấn. Cơ duyên nào khiến người đàn ông bắt đầu làm điêu khắc?",
+      "Anh Sato này, vì sao anh lại quyết định trở thành nhà điêu khắc vậy ạ?",
+      "À vâng. Bố tôi vốn là họa sĩ, nhưng hồi nhỏ tôi chẳng có chút hứng thú nào với tranh ảnh hay điêu khắc cả. Chuyện đó là khi nào ấy nhỉ... Lần đầu tiên khi tôi đi du lịch châu Âu một mình, nhìn thấy một bức tượng điêu khắc ở một viện bảo tàng mỹ thuật, khoảnh khắc đó tôi đã vô cùng xúc động. Và rồi rốt cuộc tôi đã chọn đi theo con đường này. Mẹ tôi thì vốn không ủng hộ việc tôi thành nhà điêu khắc, bởi về mặt kinh tế thì đây tuyệt đối không phải là công việc an nhàn sung túc gì. Chỉ là, niềm vui được tự tay mình tạo ra đồ vật thì chẳng gì có thể đánh đổi được. 10 năm trước tôi đã nhận được một giải thưởng lớn, khi ấy mẹ tôi cũng đã rất vui, tôi thấy hạnh phúc lắm.",
+      "Cơ duyên nào khiến người đàn ông bắt đầu làm điêu khắc?"
+    ],
+    "options_vi": [
+      "Vì người cha là họa sĩ",
+      "Vì nhìn thấy một bức tượng điêu khắc ở nơi du lịch",
+      "Vì biết được niềm vui khi sáng tạo tác phẩm",
+      "Vì được người mẹ khuyên bảo nhiệt tình"
+    ],
+    "explain_vi": "Người đàn ông kể rằng tuy bố là họa sĩ nhưng từ nhỏ ông không quan tâm đến nghệ thuật, mẹ ông cũng từng phản đối kịch liệt. Bước ngoặt dẫn ông đến với nghề là: 「初めて一人でヨーロッパを旅行した時ある美術館で一つの彫刻を見てその瞬間強く感動して。で、結局この道を選んでしまいました」(Lần đầu tiên khi tôi đi du lịch châu Âu một mình, nhìn thấy một bức tượng điêu khắc ở một viện bảo tàng mỹ thuật, khoảnh khắc đó tôi đã vô cùng xúc động; và rốt cuộc tôi đã chọn con đường này). Như vậy, sự việc nhìn thấy tác phẩm điêu khắc trong chuyến đi chính là cơ duyên khởi đầu, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Bố ông đúng là họa sĩ 「父が画家でしたが」, nhưng từ bé ông không hề quan tâm đến tranh ảnh hay tượng điêu khắc.\nPhương án 3: Cảm nhận được niềm vui khi tự tay tạo ra đồ vật 「自分の手で物を作り出す喜び」 là suy nghĩ trong quá trình làm nghề sau này chứ không phải nguyên cớ khởi đầu.\nPhương án 4: Người mẹ ban đầu không hề đồng ý cho ông theo nghề 「母は私が彫刻家になることに賛成してませんでした」 vì sợ khó khăn kinh tế, chứ không phải người khuyên ông làm điêu khắc.",
+    "vocab": [
+      {
+        "w": "彫刻",
+        "r": "ちょうこく",
+        "vi": "điêu khắc"
+      },
+      {
+        "w": "きっかけ",
+        "r": "きっかけ",
+        "vi": "cơ duyên, bước ngoặt"
+      },
+      {
+        "w": "感動",
+        "r": "かんどう",
+        "vi": "xúc động, cảm động"
+      },
+      {
+        "w": "賛成",
+        "r": "さんせい",
+        "vi": "tán thành, ủng hộ"
+      }
+    ]
+  },
+  {
+    "id": "n2-2012-07-m2-6",
+    "script_vi": [
+      "Tại công ty, một người phụ nữ đang nói chuyện với giám đốc bộ phận. Sáng mai người phụ nữ sẽ làm gì?",
+      "Thưa giám đốc bộ phận, vừa rồi giám đốc công ty Điện khí Hayashi có gọi điện đến. Hình như bên đó có chút rắc rối, họ muốn em sáng sớm mai đến công ty họ ngay. Vì em là người phụ trách nên xin giám đốc cho phép em đi ạ.",
+      "Hả... Nhưng chẳng phải sáng mai em có lịch thuyết trình về dự án mới trong cuộc họp sao? Đến nước này rồi thì đổi lịch làm sao được nữa.",
+      "Dạ vâng, vì thế em đang tính nhờ Yamada thuyết trình thay em, liệu có được không ạ? Tài liệu thuyết trình em cũng đã làm xong rồi, vả lại cô ấy cũng giúp em suốt từ đầu đến giờ.",
+      "Ừm... Nhưng nhân viên mới như Yamada thì vẫn còn hơi non, liệu không thể cử cô ấy đi sang bên kia thay em được à?",
+      "Dạ, nhưng vụ này từ trước đến nay em vẫn luôn trực tiếp phụ trách, chính vì vậy em nghĩ Yamada sẽ không thể xử lý nổi. Đương nhiên em cũng muốn bài thuyết trình thành công nên em sẽ họp trao đổi thật kỹ lưỡng với Yamada trước ạ.",
+      "Vậy à. Tôi hiểu rồi. Thế thì tôi quyết định giao cho em đấy. Trông cậy cả vào em nhé.",
+      "Sáng mai người phụ nữ sẽ làm gì?"
+    ],
+    "options_vi": [
+      "Đi gặp giám đốc công ty Điện khí Hayashi",
+      "Thuyết trình trong cuộc họp",
+      "Giúp đỡ chuẩn bị tài liệu",
+      "Họp trao đổi bàn bạc với đồng nghiệp"
+    ],
+    "explain_vi": "Người phụ nữ xin phép giám đốc bộ phận được đi xử lý sự cố tại công ty Điện khí Hayashi vào sáng mai. Mặc dù trùng lịch thuyết trình, cô đã thuyết phục để nhân viên mới Yamada thuyết trình thay trong cuộc họp ở công ty, còn bản thân cô sẽ trực tiếp sang giải quyết sự cố với đối tác vì cô là người phụ trách lâu nay. Giám đốc bộ phận cuối cùng đã đồng ý theo phương án này: 「それじゃ、君に任せることにしよう」(Thế thì tôi quyết định giao cho em đấy). Do đó, sáng mai cô sẽ đi gặp đối tác, đáp án đúng là phương án số 1.",
+    "traps_vi": "Phương án 2: Bài thuyết trình 「プレゼン」 trong cuộc họp sáng mai đã được cô chuyển giao lại cho đồng nghiệp Yamada làm thay 「山田さんにかわりにやってもらう」.\nPhương án 3: Tài liệu cho buổi thuyết trình vốn đã được chuẩn bị xong xuôi từ trước 「資料ももうできていますし」, không phải việc cần làm vào sáng mai.\nPhương án 4: Việc họp bàn bạc, thống nhất kỹ với đồng nghiệp Yamada 「山田さんとしつかり打ち合わせしておきます」 sẽ được thực hiện trước đó (trong ngày hôm nay) chứ không phải để đến sáng mai.",
+    "vocab": [
+      {
+        "w": "朝一番",
+        "r": "あさいちばん",
+        "vi": "đầu giờ sáng, việc đầu tiên buổi sáng"
+      },
+      {
+        "w": "日程変更",
+        "r": "にっていへんこう",
+        "vi": "thay đổi lịch trình"
+      },
+      {
+        "w": "対処",
+        "r": "たいしょ",
+        "vi": "ứng phó, xử lý"
+      },
+      {
+        "w": "打ち合わせ",
+        "r": "うちあわせ",
+        "vi": "họp bàn, trao đổi trước"
+      }
+    ]
+  }
+]

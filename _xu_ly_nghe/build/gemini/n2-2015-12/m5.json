@@ -1,0 +1,212 @@
+{
+ "n2-2015-12-m5-1": {
+  "script_vi": [
+   "Một nam sinh và một nữ sinh đang thảo luận về địa điểm luyện tập bóng đá.",
+   "Honda này, cái ngày tháng sau sân vận động của trường đại học không dùng được ấy, cậu đã tìm được sân tập thay thế chưa? Nếu được thì là nơi có trang bị dàn đèn chiếu sáng ban đêm để có thể tập từ chiều tối trở đi nhé.",
+   "À, vâng. Nơi có hệ thống chiếu sáng đúng không ạ. Tiền thuê dưới 20.000 yên, và nếu được thì gần trường đại học, cậu dặn thế đúng không. Tớ đã chọn ra 4 nơi rồi. Nơi thứ nhất là \"Sân bóng đá Midori\", chỗ này có dàn đèn, giá 12.000 yên và cũng gần trường. Nghe nói việc có được dùng hay không thì quyết định bằng bốc thăm. Vì họ quyết định lịch tháng sau vào cuối mỗi tháng, nên việc bốc thăm sẽ còn phải chờ một thời gian nữa.",
+   "Thế à. Đến khi có kết quả bốc thăm thì vẫn chưa biết có được dùng hay không nhỉ.",
+   "Vâng. Tiếp theo là \"Sân bóng đá Kuroiwa\" cũng rẻ, 15.000 yên. Không có dàn đèn nhưng nơi này gần trường, và đặt trước theo thứ tự ai đến trước được trước, ngày mình định dùng vẫn còn trống.",
+   "Giữ được chỗ ngay từ bây giờ thì tốt đấy.",
+   "Vâng. Hai chỗ còn lại hiện cũng còn trống nhưng lại vượt ngân sách. Ừm, \"Câu lạc bộ Aoi\" là 22.000 yên. Nơi này trang bị đầy đủ dàn đèn ban đêm, mới xây năm ngoái nên cơ sở vật chất rất mới và tốt. Chỉ có điều, đi bộ từ trường đến đó không phải là không thể nhưng hơi xa một chút. Ừm, còn \"Công viên Akai\" ngay sau trường học thì có dàn đèn, giá 25.000 yên. Ta tính sao đây?",
+   "Ra vậy. Dù sao thì sau khi trời tối vẫn luyện tập được thì tốt hơn nhỉ.",
+   "Đúng vậy ạ.",
+   "Vậy thì, cậu làm thủ tục ở chỗ hiện có thể đặt ngay mà gần trường hơn giúp tớ nhé. Vượt ngân sách một chút nhưng đành chịu thôi.",
+   "Họ đã quyết định đặt sân tập nào?",
+   "1. Sân bóng đá Midori",
+   "2. Sân bóng đá Kuroiwa",
+   "3. Câu lạc bộ Aoi",
+   "4. Công viên Akai"
+  ],
+  "options_vi": [
+   "Sân bóng đá Midori",
+   "Sân bóng đá Kuroiwa",
+   "Câu lạc bộ Aoi",
+   "Công viên Akai"
+  ],
+  "explain_vi": "Ban đầu hai người tìm sân bóng đá có dàn đèn chiếu sáng ban đêm, giá dưới 20.000 yên và gần trường đại học. Nam sinh khẳng định lại ưu tiên hàng đầu là phải có đèn: 「やつばり日が暮れてからも練習できたほうがいいなあ」 (Dù sao thì sau khi trời tối vẫn luyện tập được thì tốt hơn), nên sân không có đèn bị loại bỏ. Sau đó, cậu đưa ra quyết định chốt: 「じゃ、今予約できるところで大学に近いほう、手続きしてくれる~予算オーバーだけどしょうがない」 (Vậy thì cậu làm thủ tục ở chỗ hiện có thể đặt ngay mà gần trường hơn giúp tớ, vượt ngân sách nhưng đành chịu thôi). Giữa hai sân có đèn và đặt được ngay là 「青井クラブ」 và 「赤井公園」, thì 「赤井公園」 nằm ngay phía sau trường học nên gần hơn. Do đó, đáp án đúng là phương án số 4.",
+  "traps_vi": "Phương án 1: Dù có đèn và giá rẻ nhưng phải bốc thăm (「抽選」) và đến cuối tháng mới có kết quả nên không thể chắc chắn đặt được ngay.\nPhương án 2: Dù giá rẻ, gần trường và đặt được ngay nhưng không có dàn đèn (「照明はない」), không đáp ứng được yêu cầu tập luyện khi trời tối.\nPhương án 3: Có đèn và đặt được ngay nhưng khoảng cách xa trường hơn so với phương án 4 (「少し距離はあります」).",
+  "vocab": [
+   {
+    "w": "照明",
+    "r": "しょうめい",
+    "vi": "chiếu sáng, đèn chiếu sáng"
+   },
+   {
+    "w": "抽選",
+    "r": "ちゅうせん",
+    "vi": "bốc thăm, rút thăm"
+   },
+   {
+    "w": "確保",
+    "r": "かくほ",
+    "vi": "giữ chỗ, bảo đảm"
+   },
+   {
+    "w": "完備",
+    "r": "かんび",
+    "vi": "trang bị đầy đủ"
+   },
+   {
+    "w": "手続き",
+    "r": "てつづき",
+    "vi": "thủ tục"
+   },
+   {
+    "w": "予算",
+    "r": "よさん",
+    "vi": "ngân sách, dự toán"
+   }
+  ]
+ },
+ "n2-2015-12-m5-2": {
+  "script_vi": [
+   "Tại một ngân hàng, cấp trên và các nhân viên ngân hàng đang nói chuyện về buổi hội thảo.",
+   "Về buổi hội thảo quản trị kinh doanh mà chúng ta tổ chức hàng năm, số lượng người tham gia đang giảm dần. Không biết có cách nào tốt để tăng lượng người tham dự không nhỉ?",
+   "Từ trước đến giờ chúng ta chỉ mới phát tờ rơi ở các chi nhánh và quảng bá trên trang chủ, nếu đăng cả quảng cáo lên báo chí nữa thì liệu có thu hút được sự chú ý của nhiều người hơn không ạ?",
+   "Ra là vậy.",
+   "Thêm nữa, em nghĩ nếu đăng kèm phiếu đăng ký lên báo để tiếp nhận đăng ký qua fax thì mọi người sẽ dễ dàng đăng ký hơn ạ.",
+   "Đúng thế thật. Nhưng mà, phương án báo chí tốn kém chi phí khá nhiều nên hơi khó đấy.",
+   "Dạ, nếu nội dung bài giảng của hội thảo năm nào cũng giống nhau thì những người tham gia một lần rồi sẽ không tham gia nữa. Em nghĩ tăng người mới cũng tốt, nhưng nếu mình xem lại nội dung để nghĩ ra nội dung hữu ích cho cả những người tham gia lần hai, lần ba thì sao ạ?",
+   "Ừ, làm như vậy thì lượng đăng ký có vẻ sẽ tăng lên đấy.",
+   "Ngoài ra, hội thảo trước giờ luôn nhờ thầy Yamada, nhưng ta cũng có thể cân nhắc phương án đổi sang giảng viên khác ạ.",
+   "Thầy Yamada được đánh giá rất tốt nên khó tìm được người thay thế lắm. Hơn nữa nếu là thầy thì em nghĩ thầy cũng sẽ đáp ứng các nguyện vọng từ phía chúng ta thôi.",
+   "Đúng là vậy. Vậy thì, ta hãy thử làm theo cách lúc nãy để mọi người có thể tham gia lặp lại nhiều lần xem sao.",
+   "Để giải quyết vấn đề, họ sẽ làm gì?",
+   "1. Thay đổi phương pháp quảng bá",
+   "2. Thay đổi phương thức đăng ký",
+   "3. Thay đổi nội dung bài giảng",
+   "4. Thay đổi giảng viên"
+  ],
+  "options_vi": [
+   "Thay đổi phương pháp quảng bá",
+   "Thay đổi phương thức đăng ký",
+   "Thay đổi nội dung bài giảng",
+   "Thay đổi giảng viên"
+  ],
+  "explain_vi": "Để khắc phục tình trạng người tham dự hội thảo giảm dần, nhiều giải pháp đã được đưa ra thảo luận. Kế hoạch đăng báo để quảng cáo và nhận fax bị cấp trên từ chối vì quá tốn kém (「費用がかなりかかる」), còn đề xuất đổi giảng viên cũng bị gạt đi vì thầy 「山田」 hiện tại có danh tiếng rất tốt. Cuối cùng, cấp trên quyết định lựa chọn giải pháp của nhân viên nam thứ hai: 「じゃ、さっきの方法で繰り返し参加してもらえるようにしてみよう」 (Vậy thì ta hãy thử làm theo cách lúc nãy để mọi người có thể tham gia lặp lại nhiều lần xem sao). Cách thức được nhắc tới trước đó chính là xem xét lại nội dung bài giảng nhằm giữ chân người học cũ (「内容を見直して」). Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Đăng quảng cáo lên báo chí bị cấp trên từ chối vì chi phí quá đắt đỏ (「費用がかなりかかる」).\nPhương án 2: Đăng mẫu đăng ký lên báo để nhận qua fax cũng thuộc phương án quảng cáo trên báo nên bị bác bỏ do vấn đề chi phí.\nPhương án 4: Đổi giảng viên bị nhân viên nữ phản đối vì thầy 「山田」 hiện có uy tín rất cao (「評判がいい」) và cấp trên đã đồng tình không thay đổi.",
+  "vocab": [
+   {
+    "w": "経営",
+    "r": "けいえい",
+    "vi": "kinh doanh, quản trị"
+   },
+   {
+    "w": "掲載",
+    "r": "けいさい",
+    "vi": "đăng tải, đăng báo"
+   },
+   {
+    "w": "見直す",
+    "r": "みなおす",
+    "vi": "xem xét lại, nhìn nhận lại"
+   },
+   {
+    "w": "評判",
+    "r": "ひょうばん",
+    "vi": "đánh giá, tiếng tăm"
+   },
+   {
+    "w": "応じる",
+    "r": "おうじる",
+    "vi": "đáp ứng, tiếp nhận"
+   }
+  ]
+ },
+ "n2-2015-12-m5-3-1": {
+  "script_vi": [
+   "Tại buổi giải thích về hoạt động tình nguyện, nhân viên của tổ chức tình nguyện đang nói chuyện.",
+   "Cảm ơn quý vị đã đến tham dự buổi giải thích ngày hôm nay. Tôi xin phép giải thích về 4 hoạt động tình nguyện có thể đăng ký hiện nay. Đầu tiên là số 1, hoạt động làm bạn chơi cùng trẻ em. Quý vị sẽ hỗ trợ cho các gia đình đang nuôi con nhỏ. Ba hoạt động còn lại là hỗ trợ sinh hoạt cho người cao tuổi; trước hết số 2 là chăm sóc sân vườn, đây là công việc ngoài trời như nhổ cỏ, cắt tỉa thảm cỏ, chúng tôi xin nhờ những quý vị có thể lực tốt. Tiếp theo là số 3, giúp dọn dẹp sắp xếp phòng ở. Nhiều cụ cao tuổi bày tỏ muốn dọn dẹp phòng nhưng việc di chuyển đồ đạc nặng nhọc quá, vì vậy lần này chúng tôi mới bổ sung thêm hoạt động này. Số 4 là hướng dẫn sử dụng máy tính. Rất nhiều cụ cao tuổi có nguyện vọng muốn học cách dùng mạng internet, nên những ai có thể chỉ dạy cách dùng máy tính xin hãy nhiệt tình tham gia.",
+   "Yumiko thích trẻ con nên chắc là chọn hỗ trợ nuôi dạy trẻ nhỉ?",
+   "Hả? Ừ nhỉ... Ban đầu tớ cũng nghĩ thế, nhưng dạo này tớ đang bị đau lưng nên tạm thời chưa làm được đâu.",
+   "À, thế à. Vậy thì các công việc dùng sức là không được rồi nhỉ.",
+   "Ừ. Vì thế việc tớ có thể làm chỉ có duy nhất một việc thôi. Còn cậu thì sao?",
+   "Tớ thì không khéo chơi với trẻ con, muốn vận động chân tay, nhưng việc dọn dẹp thì tớ lại vụng lắm.",
+   "Đúng thế thật. Vậy là quyết định xong rồi nhé.",
+   "Người phụ nữ sẽ đăng ký hoạt động tình nguyện nào?"
+  ],
+  "options_vi": [
+   "Số 1",
+   "Số 2",
+   "Số 3",
+   "Số 4"
+  ],
+  "explain_vi": "Buổi giới thiệu đưa ra 4 công việc tình nguyện gồm: số 1 chơi cùng trẻ em, số 2 làm vườn, số 3 dọn dẹp nhà, số 4 dạy máy tính. Ban đầu người phụ nữ định chọn hỗ trợ trẻ em nhưng đã từ chối: 「腰痛めてるからしばらくは無理ね」 (Dạo này mình bị đau lưng nên tạm thời không làm được). Người nam nhận định rằng việc dùng sức là không phù hợp và người nữ tán thành: 「だからできるのは一つしかない」 (Vì thế việc mình có thể làm chỉ có duy nhất một việc thôi). Do ba công việc đầu đều đòi hỏi vận động thể lực, chỉ có công việc số 4 là dạy máy tính (「パソコンの指導」) ngồi trong nhà không tốn sức, nên cô chỉ có thể chọn hoạt động này. Do đó, đáp án đúng là phương án số 4.",
+  "traps_vi": "Phương án 1: Đây là công việc chơi cùng trẻ em mà ban đầu người phụ nữ muốn làm, nhưng cô đã từ bỏ vì đang bị đau lưng (「腰痛めてる」).\nPhương án 2: Chăm sóc sân vườn đòi hỏi làm việc nặng ngoài trời và cần thể lực dồi dào (「体力のある方」) nên người đang đau lưng không thể tham gia.\nPhương án 3: Hỗ trợ dọn dẹp phòng phải khuân vác đồ nặng (「重いものを動かす」), hoàn toàn không thích hợp với người đang đau lưng.",
+  "vocab": [
+   {
+    "w": "遊び相手",
+    "r": "あそびあいて",
+    "vi": "bạn chơi cùng"
+   },
+   {
+    "w": "子育て",
+    "r": "こそだて",
+    "vi": "nuôi dạy con cái"
+   },
+   {
+    "w": "支援",
+    "r": "しえん",
+    "vi": "hỗ trợ, viện trợ"
+   },
+   {
+    "w": "手入れ",
+    "r": "ていれ",
+    "vi": "chăm sóc, tỉa tót, bảo dưỡng"
+   },
+   {
+    "w": "指導",
+    "r": "しどう",
+    "vi": "hướng dẫn, chỉ đạo"
+   }
+  ]
+ },
+ "n2-2015-12-m5-3-2": {
+  "script_vi": [
+   "Tại buổi giải thích về hoạt động tình nguyện, nhân viên của tổ chức tình nguyện đang nói chuyện.",
+   "Cảm ơn quý vị đã đến tham dự buổi giải thích ngày hôm nay. Tôi xin phép giải thích về 4 hoạt động tình nguyện có thể đăng ký hiện nay. Đầu tiên là số 1, hoạt động làm bạn chơi cùng trẻ em. Quý vị sẽ hỗ trợ cho các gia đình đang nuôi con nhỏ. Ba hoạt động còn lại là hỗ trợ sinh hoạt cho người cao tuổi; trước hết số 2 là chăm sóc sân vườn, đây là công việc ngoài trời như nhổ cỏ, cắt tỉa thảm cỏ, chúng tôi xin nhờ những quý vị có thể lực tốt. Tiếp theo là số 3, giúp dọn dẹp sắp xếp phòng ở. Nhiều cụ cao tuổi bày tỏ muốn dọn dẹp phòng nhưng việc di chuyển đồ đạc nặng nhọc quá, vì vậy lần này chúng tôi mới bổ sung thêm hoạt động này. Số 4 là hướng dẫn sử dụng máy tính. Rất nhiều cụ cao tuổi có nguyện vọng muốn học cách dùng mạng internet, nên những ai có thể chỉ dạy cách dùng máy tính xin hãy nhiệt tình tham gia.",
+   "Yumiko thích trẻ con nên chắc là chọn hỗ trợ nuôi dạy trẻ nhỉ?",
+   "Hả? Ừ nhỉ... Ban đầu tớ cũng nghĩ thế, nhưng dạo này tớ đang bị đau lưng nên tạm thời chưa làm được đâu.",
+   "À, thế à. Vậy thì các công việc dùng sức là không được rồi nhỉ.",
+   "Ừ. Vì thế việc tớ có thể làm chỉ có duy nhất một việc thôi. Còn cậu thì sao?",
+   "Tớ thì không khéo chơi với trẻ con, muốn vận động chân tay, nhưng việc dọn dẹp thì tớ lại vụng lắm.",
+   "Đúng thế thật. Vậy là quyết định xong rồi nhé.",
+   "Người đàn ông sẽ đăng ký hoạt động tình nguyện nào?"
+  ],
+  "options_vi": [
+   "Số 1",
+   "Số 2",
+   "Số 3",
+   "Số 4"
+  ],
+  "explain_vi": "Khi được hỏi về lựa chọn của mình, người đàn ông đã giải thích rõ tiêu chí: 「子供は苦手だし、体を動かすのがいいんだけど、片付けは苦手だからな」 (Tớ thì không khéo chơi với trẻ con, muốn vận động chân tay, nhưng việc dọn dẹp thì tớ lại vụng lắm). Qua chia sẻ này, anh đã loại bỏ công việc số 1 (trẻ em), số 3 (dọn dẹp sắp xếp phòng) và số 4 (ngồi dạy máy tính vì không được vận động). Vì vậy, chỉ còn công việc số 2 là chăm sóc sân vườn (「庭の手入れ」) vừa là việc ngoài trời vừa thỏa mãn mong muốn được vận động thể chất của anh. Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Người đàn ông nêu rõ mình không biết cách chơi và ngại tiếp xúc với trẻ nhỏ (「子供は苦手」) nên không tham gia.\nPhương án 3: Công việc dọn dẹp phòng ở bị loại bỏ vì người đàn ông thừa nhận mình rất vụng về trong việc dọn dẹp (「片付けは苦手」).\nPhương án 4: Hướng dẫn sử dụng máy tính là công việc ngồi bàn giấy trong nhà, không đáp ứng nhu cầu muốn vận động thể lực (「体を動かすのがいい」) của anh.",
+  "vocab": [
+   {
+    "w": "芝生",
+    "r": "しばふ",
+    "vi": "bãi cỏ, thảm cỏ"
+   },
+   {
+    "w": "刈る",
+    "r": "かる",
+    "vi": "cắt, xén, gặt"
+   },
+   {
+    "w": "苦手",
+    "r": "にがて",
+    "vi": "kém, vụng, ngại"
+   },
+   {
+    "w": "体力",
+    "r": "たいりょく",
+    "vi": "thể lực"
+   },
+   {
+    "w": "片付け",
+    "r": "かたづけ",
+    "vi": "dọn dẹp, sắp xếp"
+   }
+  ]
+ }
+}

@@ -1,0 +1,109 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "d:\\N2\\_cong_cu\\whisper_I\\models\\ggml-small.bin",
+		"language": "ja",
+		"translate": false
+	},
+	"result": {
+		"language": "ja"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:10,560"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 10560
+			},
+			"text": "12番。課長に連絡が取る次第、支給を戻るように伝えて。"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,560",
+				"to": "00:00:15,200"
+			},
+			"offsets": {
+				"from": 10560,
+				"to": 15200
+			},
+			"text": "1. すぐ連絡します。"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,200",
+				"to": "00:00:19,720"
+			},
+			"offsets": {
+				"from": 15200,
+				"to": 19720
+			},
+			"text": "2. 今お返しします。"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,720",
+				"to": "00:00:24,720"
+			},
+			"offsets": {
+				"from": 19720,
+				"to": 24720
+			},
+			"text": "3. 課長が戻ったら伝えます。"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:31,000",
+				"to": "00:00:48,760"
+			},
+			"offsets": {
+				"from": 31000,
+				"to": 48760
+			},
+			"text": "問題5。問題5では、長ねの話を聞きます。この問題には、練習はありません。メモをとっても構いません。"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:48,760",
+				"to": "00:00:53,360"
+			},
+			"offsets": {
+				"from": 48760,
+				"to": 53360
+			},
+			"text": "1番。2番。"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:53,360",
+				"to": "00:00:58,270"
+			},
+			"offsets": {
+				"from": 53360,
+				"to": 58270
+			},
+			"text": "問題用紙に、何も印刷されていません。"
+		}
+	]
+}

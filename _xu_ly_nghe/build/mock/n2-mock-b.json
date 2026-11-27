@@ -1,0 +1,1871 @@
+{
+ "id": "n2-mock-b",
+ "ky": "2025-12",
+ "label": "12/2025 (mock, thiếu dịch)",
+ "status": {
+  "audio": true,
+  "script": true,
+  "answers": true,
+  "vi": false
+ },
+ "mondai": [
+  {
+   "n": 1,
+   "kind": "課題理解",
+   "kind_vi": "Hiểu vấn đề",
+   "intro_audio": "audio/mock/n2-mock-b-m1-intro.wav",
+   "instr_ja": "問題1では、まず質問を聞いてください。それから話を聞いて、問題用紙の1から4の中から、最もよいものを一つ選んでください。",
+   "items": [
+    {
+     "id": "n2-mock-b-m1-1",
+     "no": "1",
+     "audio": "audio/mock/n2-mock-b-m1-1.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "男の人はこのあと何をしなければなりませんか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "資料を印刷する",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "会議室を予約する",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "部長にメールを送る",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "お客さんに電話する",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "会社で男の人と女の人が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "すみません、少しよろしいですか。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "はい、どうしました。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "実は、お願いしたいことがあるんです。会議室を予約することになりそうで。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "分かりました。では、会議室を予約するようにします。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m1-2",
+     "no": "2",
+     "audio": "audio/mock/n2-mock-b-m1-2.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "女の人はまず何をしますか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "図書館で本を借りる",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "先生に相談する",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "レポートを提出する",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "アンケートを作る",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "大学で女の人と男の人が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "すみません、少しよろしいですか。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "はい、どうしました。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "実は、お願いしたいことがあるんです。図書館で本を借りることになりそうで。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "分かりました。では、図書館で本を借りるようにします。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m1-3",
+     "no": "3",
+     "audio": "audio/mock/n2-mock-b-m1-3.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "店員は明日何をしますか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "棚を整理する",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "商品を注文する",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "ポスターを貼る",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "レジを閉める",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 3,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "店で店長と店員が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "すみません、少しよろしいですか。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "はい、どうしました。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "実は、お願いしたいことがあるんです。ポスターを貼ることになりそうで。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "分かりました。では、ポスターを貼るようにします。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m1-4",
+     "no": "4",
+     "audio": "audio/mock/n2-mock-b-m1-4.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "女の人は何を決めなければなりませんか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "ホテルの場所",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "出発の日",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "飛行機の座席",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "旅行の予算",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "旅行会社で男の人と女の人が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "すみません、少しよろしいですか。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "はい、どうしました。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "実は、お願いしたいことがあるんです。出発の日ことになりそうで。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "分かりました。では、出発の日ようにします。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m1-5",
+     "no": "5",
+     "audio": "audio/mock/n2-mock-b-m1-5.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "夫はこのあとまず何をしますか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "洗濯をする",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "買い物に行く",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "部屋を掃除する",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "子どもを迎えに行く",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 4,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "家で夫と妻が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "すみません、少しよろしいですか。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "はい、どうしました。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "実は、お願いしたいことがあるんです。子どもを迎えに行くことになりそうで。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "分かりました。では、子どもを迎えに行くようにします。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "ポイント理解",
+   "kind_vi": "Hiểu điểm chính",
+   "intro_audio": "audio/mock/n2-mock-b-m2-intro.wav",
+   "instr_ja": "問題2では、まず質問を聞いてください。その後、問題用紙のせんたくしを読んでください。読む時間があります。それから話を聞いて、最もよいものを一つ選んでください。",
+   "items": [
+    {
+     "id": "n2-mock-b-m2-1",
+     "no": "1",
+     "audio": "audio/mock/n2-mock-b-m2-1.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "男の人が遅れた理由は何ですか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "電車が止まったから",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "寝坊したから",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "道に迷ったから",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "忘れ物を取りに帰ったから",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "会社で男の人と女の人が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "すみません、遅くなりました。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "どうしたの。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "実は、電車が止まったからんです。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "そうだったんですか。気をつけてくださいね。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m2-2",
+     "no": "2",
+     "audio": "audio/mock/n2-mock-b-m2-2.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "女の人がこの授業を選んだ理由は何ですか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "先生が有名だから",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "単位が取りやすいから",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "友達に勧められたから",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "仕事に役立つから",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 4,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "大学で女の人と男の人が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "すみません、遅くなりました。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "どうしたの。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "実は、仕事に役立つからんです。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "そうだったんですか。気をつけてくださいね。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m2-3",
+     "no": "3",
+     "audio": "audio/mock/n2-mock-b-m2-3.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "男の人が商品を返したい理由は何ですか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "サイズが合わないから",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "色が違うから",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "壊れていたから",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "安く買えたから",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 3,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "店で男の人と女の人が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "すみません、遅くなりました。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "どうしたの。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "実は、壊れていたからんです。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "そうだったんですか。気をつけてくださいね。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m2-4",
+     "no": "4",
+     "audio": "audio/mock/n2-mock-b-m2-4.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "女の人が一番気をつけることは何ですか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "食事の時間",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "運動の量",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "睡眠時間",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "薬の量",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "病院で医者と女の人が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "すみません、遅くなりました。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "どうしたの。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "実は、食事の時間んです。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "そうだったんですか。気をつけてくださいね。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m2-5",
+     "no": "5",
+     "audio": "audio/mock/n2-mock-b-m2-5.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "企画が通らなかった一番の理由は何ですか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "費用が高い",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "期間が短い",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "内容が古い",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "担当者が足りない",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "会社で男の人と女の人が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "すみません、遅くなりました。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "どうしたの。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "実は、期間が短いんです。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "そうだったんですか。気をつけてくださいね。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "概要理解",
+   "kind_vi": "Hiểu khái quát",
+   "intro_audio": "audio/mock/n2-mock-b-m3-intro.wav",
+   "instr_ja": "問題3では、問題用紙に何も印刷されていません。この問題は、全体としてどんな内容かを聞く問題です。話の前に質問はありません。",
+   "items": [
+    {
+     "id": "n2-mock-b-m3-1",
+     "no": "1",
+     "audio": "audio/mock/n2-mock-b-m3-1.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "この話の内容は何ですか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "健康的な朝食の大切さ",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "朝の運動の方法",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "朝早く起きる習慣",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "朝食を作る時間",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "ラジオで女の人が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "皆さん、おはようございます。今日は、健康的な朝食の大切さについてお話しします。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "最近、このことを考える機会が増えました。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m3-2",
+     "no": "2",
+     "audio": "audio/mock/n2-mock-b-m3-2.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "先生は主に何について話していますか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "言葉の歴史",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "方言の特徴",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "外来語の増え方",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "敬語の使い方",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 3,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "大学で先生が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "皆さん、おはようございます。今日は、外来語の増え方についてお話しします。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "最近、このことを考える機会が増えました。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m3-3",
+     "no": "3",
+     "audio": "audio/mock/n2-mock-b-m3-3.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "男の人は何について話していますか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "新しい制度の説明",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "来月の予定",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "先月の売り上げ",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "社員旅行の案内",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "会社で男の人が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "皆さん、おはようございます。今日は、新しい制度の説明についてお話しします。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "最近、このことを考える機会が増えました。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m3-4",
+     "no": "4",
+     "audio": "audio/mock/n2-mock-b-m3-4.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "この人が伝えたいことは何ですか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "節電の工夫",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "ごみの出し方",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "水の大切さ",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "リサイクルの歴史",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "テレビで女の人が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "皆さん、おはようございます。今日は、ごみの出し方についてお話しします。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "最近、このことを考える機会が増えました。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m3-5",
+     "no": "5",
+     "audio": "audio/mock/n2-mock-b-m3-5.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "この人が一番言いたいことは何ですか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "失敗から学ぶこと",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "毎日続けること",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "人を信じること",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "目標を決めること",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "講演会で男の人が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "皆さん、おはようございます。今日は、失敗から学ぶことについてお話しします。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "最近、このことを考える機会が増えました。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "kind": "即時応答",
+   "kind_vi": "Đáp nhanh",
+   "intro_audio": "audio/mock/n2-mock-b-m4-intro.wav",
+   "instr_ja": "問題4では、問題用紙に何も印刷されていません。まず文を聞いてください。それから、それに対する返事を聞いて、1から3の中から、最もよいものを一つ選んでください。",
+   "items": [
+    {
+     "id": "n2-mock-b-m4-1",
+     "no": "1",
+     "audio": "audio/mock/n2-mock-b-m4-1.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "すみません、この資料、コピーしておいていただけますか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "はい、すぐにやります。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "いいえ、コピーしました。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "資料はありません。",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "sp": "女",
+       "ja": "すみません、この資料、コピーしておいていただけますか。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "はい、すぐにやります。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "いいえ、コピーしました。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "資料はありません。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m4-2",
+     "no": "2",
+     "audio": "audio/mock/n2-mock-b-m4-2.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "田中さん、今日の会議、出られそうですか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "ええ、なんとか調整できました。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "会議は終わりました。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "田中さんは出ません。",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "sp": "男",
+       "ja": "田中さん、今日の会議、出られそうですか。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "ええ、なんとか調整できました。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "会議は終わりました。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "田中さんは出ません。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m4-3",
+     "no": "3",
+     "audio": "audio/mock/n2-mock-b-m4-3.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "この荷物、どこに置けばいいでしょうか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "そちらの棚にお願いします。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "荷物は重いですね。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "置いてありました。",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "sp": "女",
+       "ja": "この荷物、どこに置けばいいでしょうか。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "そちらの棚にお願いします。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "荷物は重いですね。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "置いてありました。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m4-4",
+     "no": "4",
+     "audio": "audio/mock/n2-mock-b-m4-4.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "明日の試験、緊張しませんか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "試験は難しいです。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "それが、ちょっと。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "昨日終わりました。",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "sp": "男",
+       "ja": "明日の試験、緊張しませんか。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "試験は難しいです。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "それが、ちょっと。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "昨日終わりました。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m4-5",
+     "no": "5",
+     "audio": "audio/mock/n2-mock-b-m4-5.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "もう少し安くなりませんか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "申し訳ありません、これ以上は難しいです。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "とても安いですね。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "安くなりました。",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "sp": "女",
+       "ja": "もう少し安くなりませんか。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "申し訳ありません、これ以上は難しいです。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "とても安いですね。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "安くなりました。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m4-6",
+     "no": "6",
+     "audio": "audio/mock/n2-mock-b-m4-6.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "先生、レポートの締め切りを延ばしていただけませんか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "では、金曜日までにしましょう。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "締め切りは楽しいです。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "延びませんでした。",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "sp": "男",
+       "ja": "先生、レポートの締め切りを延ばしていただけませんか。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "では、金曜日までにしましょう。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "締め切りは楽しいです。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "延びませんでした。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m4-7",
+     "no": "7",
+     "audio": "audio/mock/n2-mock-b-m4-7.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "課長、お先に失礼します。",
+     "options": [
+      {
+       "so": 1,
+       "text": "お疲れさま。気をつけて。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "先に来ましたね。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "失礼しました。",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "sp": "女",
+       "ja": "課長、お先に失礼します。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "お疲れさま。気をつけて。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "先に来ましたね。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "失礼しました。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m4-8",
+     "no": "8",
+     "audio": "audio/mock/n2-mock-b-m4-8.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "この道、まっすぐ行けば駅に着きますか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "ええ、五分ほどです。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "駅はきれいです。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "道が狭いですか。",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "sp": "男",
+       "ja": "この道、まっすぐ行けば駅に着きますか。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "ええ、五分ほどです。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "駅はきれいです。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "道が狭いですか。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m4-9",
+     "no": "9",
+     "audio": "audio/mock/n2-mock-b-m4-9.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "昨日の映画、どうでしたか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "思ったよりおもしろかったです。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "映画館は大きいです。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "昨日は雨でした。",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "sp": "女",
+       "ja": "昨日の映画、どうでしたか。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "思ったよりおもしろかったです。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "映画館は大きいです。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "昨日は雨でした。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m4-10",
+     "no": "10",
+     "audio": "audio/mock/n2-mock-b-m4-10.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "手伝おうか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "ありがとう、助かる。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "手伝わなかったよ。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "いいえ、知りません。",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "sp": "男",
+       "ja": "手伝おうか。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "ありがとう、助かる。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "手伝わなかったよ。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "いいえ、知りません。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m4-11",
+     "no": "11",
+     "audio": "audio/mock/n2-mock-b-m4-11.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "お待たせして申し訳ありません。",
+     "options": [
+      {
+       "so": 1,
+       "text": "いえ、私も今来たところです。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "待っていません、ありがとう。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "申し訳ありませんでした。",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "sp": "女",
+       "ja": "お待たせして申し訳ありません。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "いえ、私も今来たところです。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "待っていません、ありがとう。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "申し訳ありませんでした。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m4-12",
+     "no": "12",
+     "audio": "audio/mock/n2-mock-b-m4-12.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "そのかばん、素敵ですね。",
+     "options": [
+      {
+       "so": 1,
+       "text": "ありがとうございます。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "かばんは持っていません。",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "素敵ではありません。",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "sp": "男",
+       "ja": "そのかばん、素敵ですね。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "ありがとうございます。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "かばんは持っていません。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "素敵ではありません。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "kind": "統合理解",
+   "kind_vi": "Hiểu tổng hợp",
+   "intro_audio": "audio/mock/n2-mock-b-m5-intro.wav",
+   "instr_ja": "問題5では、長めの話を聞きます。この問題には練習はありません。メモを取ってもかまいません。",
+   "items": [
+    {
+     "id": "n2-mock-b-m5-1",
+     "no": "1",
+     "audio": "audio/mock/n2-mock-b-m5-1.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "新しい社員研修について、三人の意見はどうなりましたか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "オンライン研修にする",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "会場で集まって行う",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "二つを組み合わせる",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "今年は行わない",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 3,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "会社で三人の社員が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "来月の件ですが、どうしましょうか。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "私は、二つを組み合わせるのがいいと思います。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "なるほど。では、そうしましょう。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m5-2",
+     "no": "2",
+     "audio": "audio/mock/n2-mock-b-m5-2.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "旅行の行き先はどこに決まりましたか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "海のある町",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "山の温泉",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "古い城下町",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "家で過ごす",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "家族三人が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "来月の件ですが、どうしましょうか。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "私は、山の温泉のがいいと思います。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "なるほど。では、そうしましょう。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m5-3-1",
+     "no": "3-1",
+     "audio": "audio/mock/n2-mock-b-m5-3-1.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "男の人が選んだのはどれですか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "Aプラン",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "Bプラン",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "Cプラン",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "Dプラン",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "店で店員と夫婦が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "来月の件ですが、どうしましょうか。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "私は、Bプランのがいいと思います。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "なるほど。では、そうしましょう。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    },
+    {
+     "id": "n2-mock-b-m5-3-2",
+     "no": "3-2",
+     "audio": "audio/mock/n2-mock-b-m5-3-2.wav",
+     "dur": 10,
+     "answer_gap": 4.0,
+     "question_ja": "女の人が選んだのはどれですか。",
+     "options": [
+      {
+       "so": 1,
+       "text": "Aプラン",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 2,
+       "text": "Bプラン",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 3,
+       "text": "Cプラン",
+       "vi": null,
+       "img": null
+      },
+      {
+       "so": 4,
+       "text": "Dプラン",
+       "vi": null,
+       "img": null
+      }
+     ],
+     "answer": 3,
+     "script": [
+      {
+       "sp": "ナ",
+       "ja": "店で店員と夫婦が話しています。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "来月の件ですが、どうしましょうか。",
+       "vi": ""
+      },
+      {
+       "sp": "女",
+       "ja": "私は、Cプランのがいいと思います。",
+       "vi": ""
+      },
+      {
+       "sp": "男",
+       "ja": "なるほど。では、そうしましょう。",
+       "vi": ""
+      }
+     ],
+     "explain_vi": "",
+     "traps_vi": "",
+     "vocab": []
+    }
+   ]
+  }
+ ]
+}

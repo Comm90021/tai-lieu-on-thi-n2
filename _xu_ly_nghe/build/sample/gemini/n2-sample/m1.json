@@ -1,0 +1,85 @@
+{
+ "n2-sample-m1-1": {
+  "script_vi": [
+   "Tại công ty, một người nam và một người nữ đang nói chuyện với nhau. Người nam sau đây phải làm việc gì?",
+   "Anh Tanaka, tài liệu cho cuộc họp ngày mai đã xong chưa?",
+   "Vâng, vừa nãy em hoàn thành rồi, và cũng photo sẵn luôn rồi ạ.",
+   "Quả nhiên là nhanh thật. Phòng họp em đã đặt giúp chị chưa?",
+   "Việc đó em cũng làm xong từ hôm qua rồi ạ. Sau việc này chỉ còn gửi email liên lạc cho giám đốc bộ phận nữa thôi ạ.",
+   "Giám đốc bộ phận thì để chị báo cho. Mà hơn thế nữa, số liệu trong tài liệu, em đã nhờ trưởng phòng kiểm tra chưa?",
+   "A, vẫn chưa ạ. Em sẽ nhờ trưởng phòng xem ngay ạ.",
+   "Nhờ em nhé. Có sai sót thì phiền phức lắm."
+  ],
+  "options_vi": [
+   "Photo tài liệu",
+   "Đặt phòng họp",
+   "Gửi email cho giám đốc bộ phận",
+   "Nhờ trưởng phòng xác nhận"
+  ],
+  "explain_vi": "Trong cuộc hội thoại, tài liệu đã được photo và phòng họp cũng đã được người nam đặt xong từ hôm qua. Với việc liên lạc cho giám đốc bộ phận, người nữ bảo sẽ tự mình nhắn. Khi người nữ nhắc nhở kiểm tra lại các con số trong tài liệu, người nam nhận ra mình chưa làm và nói 「あ、まだです。すぐ見てもらいます。」 (A, vẫn chưa ạ. Em sẽ nhờ trưởng phòng xem ngay ạ). Do đó, đáp án đúng là phương án số 4 vì đây là hành động người nam cần phải tiến hành ngay sau khi dứt lời.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì có nhắc đến việc photo tài liệu, nhưng việc này người nam đã làm xong từ trước 「コピーもとってあります」.\nPhương án 2: Dễ nhầm vì phòng họp có được đề cập tới, nhưng người nam đã đặt xong từ hôm qua 「昨日のうちに済ませました」.\nPhương án 3: Dễ nhầm vì người nam định gửi email báo cho giám đốc bộ phận 「あとは部長にメールで連絡するだけです」, nhưng người nữ đã chủ động nhận làm thay 「部長には私から伝えておくよ」.",
+  "vocab": [
+   {
+    "w": "済ませる",
+    "r": "すませる",
+    "vi": "hoàn thành, làm xong"
+   },
+   {
+    "w": "チェック",
+    "r": "チェック",
+    "vi": "kiểm tra"
+   },
+   {
+    "w": "さすが",
+    "r": "さすが",
+    "vi": "quả là, đúng như mong đợi"
+   },
+   {
+    "w": "完成",
+    "r": "かんせい",
+    "vi": "hoàn thành"
+   }
+  ]
+ },
+ "n2-sample-m1-2": {
+  "script_vi": [
+   "Ở nhà, hai vợ chồng đang nói chuyện với nhau. Người phụ nữ hôm nay trước tiên sẽ làm gì?",
+   "Hôm nay em ra ngoài từ buổi chiều à?",
+   "Vâng, em định ghé qua ngân hàng rồi mới đi mua sắm.",
+   "Không phải là có bưu kiện giao đến sao?",
+   "Cái đó thì chiều tối mới tới nên không sao đâu. A, nhưng mà trước lúc đó, em phải đổi lịch hẹn ở bệnh viện đã. Nếu không gọi điện trong hôm nay thì người ta bảo kín lịch cả tuần sau rồi.",
+   "Em đã liên lạc cho mẹ chưa?",
+   "Việc đó để tối cũng được. Trước hết là bệnh viện nhé."
+  ],
+  "options_vi": [
+   "Đi đến ngân hàng",
+   "Nhận bưu kiện",
+   "Gọi điện thoại cho bệnh viện",
+   "Liên lạc cho mẹ"
+  ],
+  "explain_vi": "Người phụ nữ có dự định ghé ngân hàng vào buổi chiều, nhận hàng vào chiều tối và gọi cho mẹ vào ban đêm. Tuy nhiên, cô sực nhớ ra việc cần kíp và nói 「あ、でもその前に、病院の予約を変えなきゃ。今日中に電話しないと、来週いっぱい空いてないって言われてるの。」 (A, nhưng trước đó em phải đổi lịch hẹn bệnh viện đã. Nếu không gọi trong hôm nay thì kín lịch cả tuần sau). Cuối cùng cô chốt lại việc ưu tiên hàng đầu là 「まず病院ね。」 (Trước hết là bệnh viện nhé). Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì người phụ nữ dự định ghé ngân hàng, nhưng đó là lịch trình buổi chiều khi ra ngoài, xếp sau việc gọi cho bệnh viện.\nPhương án 2: Dễ nhầm vì người chồng nhắc tới bưu kiện, nhưng người vợ giải thích là chiều tối mới giao tới 「夕方だから大丈夫」 nên không phải làm ngay.\nPhương án 4: Dễ nhầm vì người chồng hỏi thăm về việc liên lạc cho mẹ, nhưng người vợ nói việc đó để buổi tối làm 「それは夜でいいよ」.",
+  "vocab": [
+   {
+    "w": "寄る",
+    "r": "よる",
+    "vi": "ghé qua"
+   },
+   {
+    "w": "今日中",
+    "r": "きょうじゅう",
+    "vi": "trong ngày hôm nay"
+   },
+   {
+    "w": "～いっぱい",
+    "r": "いっぱい",
+    "vi": "toàn bộ, trọn vẹn (khoảng thời gian)"
+   },
+   {
+    "w": "予約",
+    "r": "よやく",
+    "vi": "lịch hẹn, đặt trước"
+   }
+  ]
+ }
+}

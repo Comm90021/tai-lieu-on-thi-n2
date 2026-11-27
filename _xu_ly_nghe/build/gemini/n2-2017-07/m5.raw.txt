@@ -1,0 +1,136 @@
+```json
+[
+  {
+    "id": "n2-2017-07-m5-1",
+    "script_vi": [
+      "Tại công ty, giám đốc bộ phận và một nữ nhân viên đang nói chuyện về sự kiện nội bộ công ty.",
+      "Shimada này, kế hoạch tổ chức sự kiện nội bộ diễn ra vào tháng 8 hàng năm mà tôi nhờ cô chuẩn bị đến đâu rồi?",
+      "Vâng, vì mấy lần trước toàn là tiệc ăn uống ở nhà hàng nên lần này giám đốc muốn có ý tưởng gì đó mới mẻ đúng không ạ?",
+      "Ừ, tạm quên chuyện công việc đi, nhưng mục đích ban đầu là thắt chặt tình đoàn kết giao lưu giữa các nhân viên thì vẫn giữ nguyên nhé. Ngân sách vẫn như mọi khi, trong khoảng dưới 3.000 yên một người.",
+      "Vâng ạ. Đầu tiên là phương án tiệc nướng ngoài trời BBQ. Chúng ta có thể tổ chức ở công viên Asahi cách đây 1 giờ đi ô tô. Chi phí nguyên liệu dường như cũng gói gọn trong ngân sách, vả lại việc mọi người cùng nhau ăn uống giữa thiên nhiên sẽ rất thoải mái, phóng khoáng và cuộc trò chuyện cũng sẽ rôm rả hơn ạ.",
+      "Đi ô tô mất 1 tiếng cơ à?",
+      "Vâng. Tiếp theo là sự kiện vận động cơ thể. Gần công ty mình có sân bowling đấy ạ. Họ có gói dành cho khách đoàn bao gồm cả suất ăn tại quán gần đó. Nếu chia đội thi đấu bowling thì sẽ tăng cường giao lưu với những người bình thường ít nói chuyện và tinh thần gắn kết cũng tăng lên ạ. Tuy nhiên sẽ vượt quá ngân sách một chút.",
+      "Thế à.",
+      "Ngoài ra, em thấy có những công ty tham gia hoạt động dọn dẹp vệ sinh khu vực như một sự kiện nội bộ. Ở công viên gần công ty mình cũng hay có hoạt động nhặt rác đúng không ạ? Dù cái này thiên về giao lưu giữa nhân viên với người dân địa phương hơn là giữa các nhân viên với nhau.",
+      "Ra vậy. Ý đó cũng mới lạ đấy.",
+      "Còn lại là tiệc ăn uống như mọi khi, nhưng nếu đổi sang quán khác thì em nghĩ sẽ mang lại cảm giác khác biệt so với trước giờ. Cũng có quán ăn được món ngon mà vẫn nằm trong ngân sách ạ.",
+      "Cái nào nghe cũng hay nhỉ. Ừm, nhưng mà hãy thử quyết đoán thay đổi hẳn hoạt động xem sao. Làm được trong ngân sách và phù hợp với mục đích ban đầu là tốt nhất.",
+      "Giám đốc bộ phận nói việc gì là thích hợp để làm trong sự kiện nội bộ công ty?",
+      "1. Tiệc nướng ngoài trời BBQ",
+      "2. Chơi bowling",
+      "3. Hoạt động nhặt rác",
+      "4. Tiệc ăn uống ở nhà hàng"
+    ],
+    "options_vi": [
+      "Tiệc nướng ngoài trời BBQ",
+      "Chơi bowling",
+      "Hoạt động nhặt rác",
+      "Tiệc ăn uống ở nhà hàng"
+    ],
+    "explain_vi": "Để lựa chọn phương án cho sự kiện nội bộ, giám đốc bộ phận đưa ra ba tiêu chí quyết định ở câu cuối: 「一度思い切ってやることを変えてみよう。で予算内でできて、本来の目的にあっているのがいいね」 (Hãy thử quyết tâm thay đổi hẳn việc làm xem sao. Vừa làm được trong ngân sách lại vừa phù hợp với mục đích ban đầu thì tốt). Tiêu chí đổi mới hoạt động giúp loại bỏ tiệc ăn uống nhà hàng quen thuộc. Tiêu chí nằm trong ngân sách loại bỏ chơi bowling vì bị quá ngân sách, còn tiêu chí đúng mục đích giao lưu giữa các nhân viên giúp loại bỏ hoạt động nhặt rác vì hoạt động đó hướng đến cư dân địa phương. Như vậy, chỉ có tiệc nướng BBQ đáp ứng trọn vẹn cả ba điều kiện, do đó đáp án đúng là phương án số 1.",
+    "traps_vi": "Phương án 2: Bị loại vì cô nhân viên đã nói rõ phương án này bị quá ngân sách qua câu 「ただ予算オーバーになりますが」.\nPhương án 3: Bị loại vì không đáp ứng đúng mục đích ban đầu là gắn kết nhân viên nội bộ, như cô nhân viên thừa nhận 「社員同士というよりは社員と地域住民との交流になりますが」.\nPhương án 4: Bị loại vì giám đốc bộ phận muốn thay đổi hẳn hình thức chứ không muốn lặp lại tiệc ăn uống như mọi khi 「一度思い切ってやることを変えてみよう」.",
+    "vocab": [
+      {"w": "交流を深める", "r": "こうりゅうをふかめる", "vi": "thắt chặt/làm sâu sắc thêm mối quan hệ giao lưu"},
+      {"w": "思い切る", "r": "おもいきる", "vi": "dứt khoát, quyết tâm, hạ quyết tâm"},
+      {"w": "開放的", "r": "かいほうてき", "vi": "cởi mở, thoáng đãng, phóng khoáng"},
+      {"w": "一体感", "r": "いったいかん", "vi": "cảm giác gắn kết, tinh thần đoàn kết"},
+      {"w": "盛り上がる", "r": "もりあがる", "vi": "sôi nổi, rôm rả, hào hứng"},
+      {"w": "清掃活動", "r": "せいそうかつどう", "vi": "hoạt động quét dọn, vệ sinh"}
+    ]
+  },
+  {
+    "id": "n2-2017-07-m5-2",
+    "script_vi": [
+      "Tại công ty, một đàn anh/chị (senpai) và hai đàn em đang nói chuyện với nhau.",
+      "Chỉ còn 1 tháng nữa là đến ngày giám đốc bộ phận nghỉ hưu rồi nhỉ. Hồi chúng mình mới vào công ty được giám đốc chăm sóc đặc biệt nhiều, nên trước có bàn là sẽ tặng quà mừng, giờ tính sao đây? Hình như toàn thể phòng kinh doanh sẽ tặng bó hoa rồi đúng không?",
+      "Vâng ạ. Vì giám đốc từng bảo sở thích của bác ấy là cắm hoa ikebana. Hay là mình tặng bình hoa đi ạ?",
+      "Bình hoa à. Chắc bác ấy sẽ thích đấy, nhưng đồ xịn thì đắt lắm.",
+      "Nếu vậy thì nhóm mình cũng tặng hoa bó đi ạ? Chọn loại hoa khác với của phòng kinh doanh. Vì giám đốc thích hoa nên dù có nhận được nhiều hoa thì em nghĩ bác ấy vẫn vui thôi ạ.",
+      "Ừm...",
+      "Nhưng tặng món đồ giống nhau thì hơi... Em nghĩ nhân dịp này, tặng thứ gì đó mà bác ấy có thể dùng được lâu dài thì sẽ tốt hơn ạ.",
+      "Đúng thế thật.",
+      "Giám đốc thỉnh thoảng hay quàng khăn choàng hợp với bộ vest đúng không ạ? Vậy khăn choàng họa tiết hoa thì sao ạ?",
+      "Cũng có lý. Chỉ có điều, đã là đồ mặc lên người thì phải cực kỳ hợp gu cơ. Liệu chúng mình có chọn trúng gu được không.",
+      "Thế thì đồ dùng ăn uống chén đĩa thì sao ạ? Kiểu như tách cà phê chẳng hạn?",
+      "Cái đó cũng giống như khăn choàng thôi, tùy theo gu thẩm mỹ của từng người nữa.",
+      "Đúng vậy. Cái gì cũng thấy khó chọn, nhưng mà, có lẽ tặng đồ dùng cho sở thích vẫn là tốt nhất. Cả ba đứa mình cùng góp tiền vào thì sẽ mua được món đồ tương đối tốt đấy. Hãy chọn món nào mà bác ấy có thể dùng lâu dài nhé.",
+      "Món quà tặng cho giám đốc bộ phận cuối cùng được quyết định là gì?",
+      "1. Bình hoa",
+      "2. Bó hoa",
+      "3. Khăn choàng",
+      "4. Đồ dùng ăn uống chén đĩa"
+    ],
+    "options_vi": [
+      "Bình hoa",
+      "Bó hoa",
+      "Khăn choàng",
+      "Đồ dùng ăn uống chén đĩa"
+    ],
+    "explain_vi": "Ở phần thảo luận cuối cùng, người đàn chị chốt lại hướng lựa chọn qua câu 「何でも難しいんだけど、まあ、趣味に使ってもらえるものがいいかな。3人で出し合えば、それなりにいいもの買えるよね。長く使ってもらえそうなもの、選ぼう」 (Cái gì cũng khó cả, nhưng tặng đồ dùng cho sở thích vẫn hơn. Ba người góp tiền vào thì mua được món tương đối tốt, hãy chọn món dùng được lâu dài nhé). Trước đó, đàn em 2 đã nhắc đến sở thích cắm hoa của giám đốc và đề xuất chiếc bình cắm hoa, nhưng lúc đầu đàn chị e ngại giá đắt. Khi thống nhất cùng nhau góp tiền mua đồ dùng phục vụ sở thích và dùng được lâu dài, món quà được chọn chính là chiếc bình hoa, do đó đáp án đúng là phương án số 1.",
+    "traps_vi": "Phương án 2: Bị loại vì toàn bộ phòng kinh doanh đã tặng hoa bó rồi và nam nhân viên phản đối việc tặng món trùng lặp 「でも、同じものっていうのは」.\nPhương án 3: Bị loại vì khăn choàng là đồ mặc trên người, rất khó nắm bắt đúng sở thích và gu thẩm mỹ của sếp 「身につけるものとなると、よほど好みに合ったものじゃないとね」.\nPhương án 4: Bị loại vì đồ chén đĩa tách cà phê cũng gặp vấn đề kén gu thẩm mỹ tương tự như khăn choàng 「それもスカーフと同じで、好みがありますよ」.",
+    "vocab": [
+      {"w": "退職", "r": "たいしょく", "vi": "nghỉ việc, về hưu"},
+      {"w": "生け花", "r": "いけばな", "vi": "nghệ thuật cắm hoa kiểu Nhật (ikebana)"},
+      {"w": "花瓶", "r": "かびん", "vi": "bình hoa, lọ hoa"},
+      {"w": "身につける", "r": "みにつける", "vi": "mặc, đeo, diện (lên người)"},
+      {"w": "出し合う", "r": "だしあう", "vi": "cùng đóng góp, góp tiền chung"},
+      {"w": "それなり", "r": "それなり", "vi": "tương xứng, ở mức độ nhất định"}
+    ]
+  },
+  {
+    "id": "n2-2017-07-m5-3-1",
+    "script_vi": [
+      "Trên đài phát thanh đang giới thiệu về vé xem thi đấu bóng chày. Hôm nay chúng tôi xin thông báo về các loại vé ưu đãi giúp quý vị tận hưởng trọn vẹn hơn bóng chày chuyên nghiệp trong kỳ nghỉ hè. Tại sân vận động Star, chúng tôi đang mở bán 4 loại vé đặc biệt để quý vị thưởng thức trận đấu tuyệt vời hơn. Loại vé thứ nhất mang tên Kirakira Ticket là loại vé cho phép quý vị chụp ảnh lưu niệm cùng các cầu thủ nổi tiếng trước trận đấu. Quý vị thấy thế nào nếu chọn loại này để làm kỷ niệm xem bóng chày? Loại vé thứ hai mang tên Nikoniko Ticket sẽ đi kèm một suất cơm hộp và đồ dùng cổ vũ. Trong số các món đồ cổ vũ còn có cả quả bóng có chữ ký của cầu thủ nổi tiếng nữa đấy. Loại vé thứ ba là Wakuwaku Ticket, cho phép quý vị thong thả theo dõi trận đấu từ vị trí cạnh cửa sổ của nhà hàng nhìn xuống sân cỏ. Quý vị thấy thế nào khi vừa thưởng thức bữa ăn cùng gia đình, bạn bè lại vừa cổ vũ trận đấu? Loại thứ tư là Dokidoki Ticket, loại vé giúp quý vị theo dõi trận đấu ở hàng ghế đặc biệt phía trước, rất gần với mặt sân. Loại vé này cũng có kèm theo cơm hộp và đồ uống.",
+      "Bố anh mê bóng chày lắm đấy. Anh đang tìm quà sinh nhật cho bố nên cái này khéo lại vừa hay.",
+      "Nếu làm quà tặng thì loại được chụp ảnh cùng cầu thủ chẳng phải rất hay sao? Sẽ là một kỷ niệm đẹp đấy.",
+      "Bố anh ngại bị chụp ảnh lắm. Có vẻ quả bóng có chữ ký của cầu thủ sẽ làm bố vui hơn, nên anh sẽ chọn loại đó. Yamada hay đi xem cùng gia đình nhỉ. Mọi người vừa ăn cơm vừa xem cũng vui đấy chứ?",
+      "Vâng. Nhà em cũng đang bảo tháng sau đi đây, nhưng em muốn xem ở khoảng cách gần hơn cơ. Em sẽ thử chọn loại có thể nhìn thấy lối chơi của các cầu thủ ngay cự ly gần xem sao.",
+      "Khéo bóng lại bay tới tận chỗ ngồi ấy chứ.",
+      "Được thế thì thích quá ạ.",
+      "Người đàn ông nói muốn tặng bố loại vé nào làm quà?"
+    ],
+    "options_vi": [
+      "Vé Kirakira (Lấp lánh)",
+      "Vé Nikoniko (Cười tươi)",
+      "Vé Wakuwaku (Háo hức)",
+      "Vé Dokidoki (Hồi hộp)"
+    ],
+    "explain_vi": "Trong phần giới thiệu của đài phát thanh, loại vé thứ hai 「二つ目のにこにこチケット」 có đặc quyền đi kèm quả bóng có chữ ký của cầu thủ nổi tiếng 「人気選手のサイン入りボールが入っていますよ」. Khi người phụ nữ gợi ý loại vé chụp ảnh, người đàn ông đã từ chối vì bố ngại chụp ảnh và khẳng định rõ: 「父は写真を撮られるの苦手だからね。選手のサイン入りボールのほうが喜びそうだから、そっちにするよ」 (Bố anh ngại bị chụp ảnh lắm. Có vẻ quả bóng có chữ ký của cầu thủ sẽ khiến bố vui hơn nên anh sẽ chọn loại đó). Vì vậy, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Bị loại vì người phụ nữ gợi ý loại vé chụp ảnh kỷ niệm này, nhưng người đàn ông từ chối do bố mình ngại chụp hình 「父は写真を撮られるの苦手だからね」.\nPhương án 3: Bị loại vì đây là loại vé ngồi ăn uống ngắm trận đấu mà người đàn ông gợi ý cho gia đình cô gái 「みんなで食事しながら、見るっていうのも楽しいんじゃない?」 chứ không phải mua tặng bố.\nPhương án 4: Bị loại vì đây là loại vé ngồi sát sân thi đấu mà người phụ nữ muốn chọn mua cho gia đình mình.",
+    "vocab": [
+      {"w": "観戦", "r": "かんせん", "vi": "xem trận đấu, theo dõi trận đấu"},
+      {"w": "記念撮影", "r": "きねんさつえい", "vi": "chụp ảnh lưu niệm"},
+      {"w": "見下ろす", "r": "みおろす", "vi": "nhìn xuống, trông xuống từ trên cao"},
+      {"w": "間近", "r": "まぢか", "vi": "ngay sát bên, cự ly rất gần"},
+      {"w": "サイン入り", "r": "サインいり", "vi": "có kèm chữ ký"}
+    ]
+  },
+  {
+    "id": "n2-2017-07-m5-3-2",
+    "script_vi": [
+      "Trên đài phát thanh đang giới thiệu về vé xem thi đấu bóng chày. Hôm nay chúng tôi xin thông báo về các loại vé ưu đãi giúp quý vị tận hưởng trọn vẹn hơn bóng chày chuyên nghiệp trong kỳ nghỉ hè. Tại sân vận động Star, chúng tôi đang mở bán 4 loại vé đặc biệt để quý vị thưởng thức trận đấu tuyệt vời hơn. Loại vé thứ nhất mang tên Kirakira Ticket là loại vé cho phép quý vị chụp ảnh lưu niệm cùng các cầu thủ nổi tiếng trước trận đấu. Quý vị thấy thế nào nếu chọn loại này để làm kỷ niệm xem bóng chày? Loại vé thứ hai mang tên Nikoniko Ticket sẽ đi kèm một suất cơm hộp và đồ dùng cổ vũ. Trong số các món đồ cổ vũ còn có cả quả bóng có chữ ký của cầu thủ nổi tiếng nữa đấy. Loại vé thứ ba là Wakuwaku Ticket, cho phép quý vị thong thả theo dõi trận đấu từ vị trí cạnh cửa sổ của nhà hàng nhìn xuống sân cỏ. Quý vị thấy thế nào khi vừa thưởng thức bữa ăn cùng gia đình, bạn bè lại vừa cổ vũ trận đấu? Loại thứ tư là Dokidoki Ticket, loại vé giúp quý vị theo dõi trận đấu ở hàng ghế đặc biệt phía trước, rất gần với mặt sân. Loại vé này cũng có kèm theo cơm hộp và đồ uống.",
+      "Bố anh mê bóng chày lắm đấy. Anh đang tìm quà sinh nhật cho bố nên cái này khéo lại vừa hay.",
+      "Nếu làm quà tặng thì loại được chụp ảnh cùng cầu thủ chẳng phải rất hay sao? Sẽ là một kỷ niệm đẹp đấy.",
+      "Bố anh ngại bị chụp ảnh lắm. Có vẻ quả bóng có chữ ký của cầu thủ sẽ làm bố vui hơn, nên anh sẽ chọn loại đó. Yamada hay đi xem cùng gia đình nhỉ. Mọi người vừa ăn cơm vừa xem cũng vui đấy chứ?",
+      "Vâng. Nhà em cũng đang bảo tháng sau đi đây, nhưng em muốn xem ở khoảng cách gần hơn cơ. Em sẽ thử chọn loại có thể nhìn thấy lối chơi của các cầu thủ ngay cự ly gần xem sao.",
+      "Khéo bóng lại bay tới tận chỗ ngồi ấy chứ.",
+      "Được thế thì thích quá ạ.",
+      "Người phụ nữ nói muốn mua loại vé nào?"
+    ],
+    "options_vi": [
+      "Vé Kirakira (Lấp lánh)",
+      "Vé Nikoniko (Cười tươi)",
+      "Vé Wakuwaku (Háo hức)",
+      "Vé Dokidoki (Hồi hộp)"
+    ],
+    "explain_vi": "Trong phần giới thiệu của đài phát thanh, loại vé thứ tư 「四つ目のどきどきチケット」 là loại vé có vị trí đặc biệt ngồi phía trước gần sân cỏ 「グラウンドに近い、前のほうの特別席で観戦できるチケット」. Khi người đàn ông gợi ý mua vé ngồi nhà hàng ăn uống xem thi đấu, người phụ nữ đã từ chối và nêu rõ mong muốn xem ở cự ly thật gần: 「もっと近くでみたいな。選手たちのプレーを間近で見られるっていうのにしてみる」 (Em muốn xem ở cự ly gần hơn cơ. Em sẽ thử chọn loại xem được lối chơi của cầu thủ ngay cự ly gần). Điều này khớp hoàn toàn với đặc điểm của loại vé thứ tư, do đó đáp án đúng là phương án số 4.",
+    "traps_vi": "Phương án 1: Bị loại vì đây là vé chụp ảnh kỷ niệm mà cô gái gợi ý cho chàng trai tặng bố chứ bản thân cô không chọn.\nPhương án 2: Bị loại vì đây là vé tặng kèm bóng có chữ ký mà người đàn ông quyết định mua cho bố của mình.\nPhương án 3: Bị loại vì đây là loại vé ngồi ăn tại nhà hàng ngắm trận đấu mà người đàn ông gợi ý, nhưng cô gái không chọn vì muốn được xem thật gần sân bóng 「もっと近くでみたいな」.",
+    "vocab": [
+      {"w": "応援グッズ", "r": "おうえんグッズ", "vi": "vật dụng, phụ kiện cổ vũ"},
+      {"w": "窓際", "r": "まどぎわ", "vi": "bên cạnh cửa sổ, phía cửa sổ"},
+      {"w": "特別席", "r": "とくべつせき", "vi": "chỗ ngồi đặc biệt, ghế VIP"},
+      {"w": "グラウンド", "r": "グラウンド", "vi": "sân đấu, mặt sân cỏ"}
+    ]
+  }
+]
+```

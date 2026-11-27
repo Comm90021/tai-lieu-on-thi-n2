@@ -1,0 +1,258 @@
+[
+  {
+    "id": "n2-2014-07-m3-1",
+    "script_vi": [
+      "Bạn đang nghe tin nhắn trong hộp thư thoại.",
+      "Chào Lin-san, tôi là Takahashi đây. Về sự kiện nấu món ăn nước ngoài ở buổi giao lưu công dân vào tuần tới, người mà chúng tôi nhờ làm giảng viên lại không thể đến được nữa. Vì thế chúng tôi đang tìm người thay thế, và tôi tự hỏi liệu có thể nhờ Lin-san được không. Món ăn mà Lin-san đã làm mang tới vào bữa tiệc lần trước ngon như món phục vụ ở nhà hàng và được mọi người khen ngợi rất nhiều, nên dù đột ngột thế này thật ngại quá, nhưng liệu bạn có thể nhận lời giúp chúng tôi không? Tôi chờ phản hồi từ bạn nhé.",
+      "Điều người phụ nữ muốn truyền đạt là gì?",
+      "1. Muốn đối phương dạy cách nấu ăn tại buổi giao lưu",
+      "2. Muốn đối phương mang món ăn đến buổi giao lưu",
+      "3. Muốn đối phương chỉ cho nhà hàng có món ăn ngon",
+      "4. Muốn đối phương giới thiệu người có thể dạy nấu ăn"
+    ],
+    "options_vi": [
+      "Muốn đối phương dạy cách nấu ăn tại buổi giao lưu",
+      "Muốn đối phương mang món ăn đến buổi giao lưu",
+      "Muốn đối phương chỉ cho nhà hàng có món ăn ngon",
+      "Muốn đối phương giới thiệu người có thể dạy nấu ăn"
+    ],
+    "explain_vi": "Người phụ nữ để lại lời nhắn giải thích rằng người nhận lời làm giảng viên dạy nấu món ăn nước ngoài cho sự kiện giao lưu tuần tới bận không đến được, nên đang tìm người thay thế. Do nhớ lại lần trước món ăn Lin nấu được mọi người khen ngợi hết lời, cô ấy tha thiết nhờ Lin nhận lời đứng lớp thay: 「急なことで恐縮なんですがお引き受けいただけないでしようか」. Điều này đồng nghĩa với việc muốn Lin tới dạy cách nấu ăn tại buổi giao lưu. Do đó, đáp án đúng là phương án số 1.",
+    "traps_vi": "Phương án 2: Dễ nhầm vì nghe thấy cụm 「作ってきてくださった料理」, nhưng đó là lời khen về món ăn Lin từng mang đến trong bữa tiệc lần trước chứ không phải yêu cầu của lần này.\nPhương án 3: Dễ nhầm do người nói có so sánh món ăn ngon như ở nhà hàng (「レストランで出されるものみたいにおいしい」), chứ không hề có ý hỏi thăm địa chỉ quán ăn ngon.\nPhương án 4: Dễ nhầm vì người nói có nhắc đến việc đang tìm người thay thế (「代わりの方を探している」), nhưng mục đích là trực tiếp ngỏ lời nhờ Lin giúp chứ không phải nhờ Lin giới thiệu người khác.",
+    "vocab": [
+      {
+        "w": "交流会",
+        "r": "こうりゅうかい",
+        "vi": "buổi giao lưu"
+      },
+      {
+        "w": "講師",
+        "r": "こうし",
+        "vi": "giảng viên, người hướng dẫn"
+      },
+      {
+        "w": "評判",
+        "r": "ひょうばん",
+        "vi": "tiếng tăm, sự đánh giá"
+      },
+      {
+        "w": "恐縮",
+        "r": "きょうしゅく",
+        "vi": "áy náy, cảm thấy ngại (khi làm phiền)"
+      },
+      {
+        "w": "引き受ける",
+        "r": "ひきうける",
+        "vi": "nhận lời, đảm nhận"
+      }
+    ]
+  },
+  {
+    "id": "n2-2014-07-m3-2",
+    "script_vi": [
+      "Hướng dẫn viên du lịch đang nói chuyện ở trước một tòa thành.",
+      "Đây là thành Yamada, tòa thành được xây dựng bởi Yamada Masamune. Quý vị có nhận thấy rằng có rất nhiều tượng ngựa được đặt ở đây không ạ? Yamada Masamune, người xây dựng tòa thành này, rất yêu ngựa và vô cùng cưng chiều con ngựa mình nuôi. Có một lần, vì con ngựa đó đã bảo vệ Masamune khỏi kẻ thù, nên Masamune đã cho làm các bức tượng ngựa và đặt ở khắp nơi trong thành. Đặc biệt, bức tượng ở lối vào thành được cho là do chính tay Yamada Masamune làm ra. Vì Masamune từ nhỏ đã nổi tiếng là thần đồng xuất chúng, nên người ta truyền tai nhau rằng nếu xoa đầu bức tượng ngựa này thì sẽ trở nên thông minh.",
+      "Hướng dẫn viên du lịch chủ yếu đang nói về điều gì?",
+      "1. Lịch sử của thành Yamada",
+      "2. Lý do có nhiều tượng ngựa ở thành Yamada",
+      "3. Cuộc đời của Yamada Masamune",
+      "4. Đặc điểm của những con ngựa được nuôi ở thành Yamada"
+    ],
+    "options_vi": [
+      "Lịch sử của thành Yamada",
+      "Lý do có nhiều tượng ngựa ở thành Yamada",
+      "Cuộc đời của Yamada Masamune",
+      "Đặc điểm của những con ngựa được nuôi ở thành Yamada"
+    ],
+    "explain_vi": "Người hướng dẫn viên mở đầu bài giới thiệu bằng việc thu hút sự chú ý vào các bức tượng ngựa trong thành: 「皆さま馬の像がたくさん置かれていることにお気付きでしようか」. Tiếp theo, cô giải thích nguồn gốc xuất hiện của những bức tượng này xuất phát từ việc con ngựa từng cứu mạng chủ nhân khỏi kẻ thù: 「あるとき、その馬が正宗を敵から守ったことから、正宗は馬の像を作らせ、城のあちこちに置いたのです」. Toàn bộ bài nói đều xoay quanh nguồn gốc và ý nghĩa của những bức tượng ngựa được đặt tại thành. Do đó, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Dễ nhầm vì có nhắc đến thành Yamada và người xây dựng, nhưng bài nói không hề trình bày các mốc thời gian hay tiến trình lịch sử thăng trầm của tòa thành.\nPhương án 3: Dễ nhầm vì có nhắc chi tiết Yamada Masamune từ nhỏ đã thông minh (「幼い頃から秀才」), nhưng đây chỉ là chi tiết phụ giải thích cho bức tượng ở cổng chứ không thuật lại toàn bộ cuộc đời ông.\nPhương án 4: Dễ nhầm vì có nhắc đến con ngựa mà ông Masamune từng nuôi (「飼っていた馬」), nhưng bài nói không miêu tả đặc điểm giống loài hay ngoại hình của những con ngựa nuôi ở đây.",
+    "vocab": [
+      {
+        "w": "像",
+        "r": "ぞう",
+        "vi": "bức tượng"
+      },
+      {
+        "w": "可愛がる",
+        "r": "かわいがる",
+        "vi": "yêu thương, cưng chiều"
+      },
+      {
+        "w": "敵",
+        "r": "てき",
+        "vi": "kẻ địch, kẻ thù"
+      },
+      {
+        "w": "自ら",
+        "r": "みずから",
+        "vi": "tự mình, đích thân"
+      },
+      {
+        "w": "秀才",
+        "r": "しゅうさい",
+        "vi": "thần đồng, người xuất chúng"
+      },
+      {
+        "w": "撫でる",
+        "r": "なでる",
+        "vi": "xoa (đầu), vuốt ve"
+      }
+    ]
+  },
+  {
+    "id": "n2-2014-07-m3-3",
+    "script_vi": [
+      "Trong bản tin truyền hình, phát thanh viên đang nói chuyện. Mới đây, một công ty bất động sản lớn đã công bố bảng xếp hạng từ vị trí thứ nhất đến thứ mười về những thành phố đáng sống nhất. Khảo sát được thực hiện bằng cách đánh giá bảng câu hỏi khảo sát cư dân về mức độ hài lòng đối với giáo dục, y tế, an toàn, cũng như số lượng cơ sở giáo dục, y tế và sự thuận tiện trong việc di chuyển đến các khu vực trung tâm. Kết quả là thành phố Fujikawa đã giành vị trí thứ nhất. Thành phố Fujikawa đang trong làn sóng xây dựng các khu chung cư mới và dân số cũng có xu hướng gia tăng. Những người sống ở thành phố Fujikawa chia sẻ rằng họ rất vui khi thành phố mình đang sống được lựa chọn.",
+      "Phát thanh viên đang nói về điều gì?",
+      "1. Kết quả cuộc khảo sát về các thành phố đáng sống",
+      "2. Tầm quan trọng của giáo dục và y tế",
+      "3. Khảo sát do thành phố Fujikawa thực hiện",
+      "4. Đặc điểm của các khu chung cư đáng sống"
+    ],
+    "options_vi": [
+      "Kết quả cuộc khảo sát về các thành phố đáng sống",
+      "Tầm quan trọng của giáo dục và y tế",
+      "Khảo sát do thành phố Fujikawa thực hiện",
+      "Đặc điểm của các khu chung cư đáng sống"
+    ],
+    "explain_vi": "Mở đầu bản tin, phát thanh viên nêu rõ chủ đề về việc công bố thứ hạng thành phố đáng sống: 「先日大手不動産会社が住みやすい町の一位から十位を発表しました」. Sau đó, bản tin trình bày các tiêu chí đánh giá khảo sát và thông báo thành phố quán quân là Fujikawa: 「その結果一位は富士川市となりました」 kèm theo phản hồi của cư dân. Xuyên suốt đoạn tin tức là thông tin chi tiết về cuộc bình chọn xếp hạng các thành phố đáng sống. Do đó, đáp án đúng là phương án số 1.",
+    "traps_vi": "Phương án 2: Dễ nhầm vì bài có nhắc đến 「教育」 và 「医療」, nhưng đây chỉ là hai trong số các tiêu chí để đánh giá mức độ hài lòng chứ bản tin không bàn luận sâu về tầm quan trọng của chúng.\nPhương án 3: Dễ nhầm vì thành phố Fujikawa đứng đầu danh sách, nhưng đơn vị trực tiếp thực hiện khảo sát là công ty bất động sản lớn (「大手不動産会社」) chứ không phải do chính quyền thành phố Fujikawa đứng ra làm.\nPhương án 4: Dễ nhầm vì có nhắc đến làn sóng xây chung cư mới ở Fujikawa (「新しいマンションの建設ラッシュ」), nhưng không hề đề cập đến những đặc điểm cấu thành một căn hộ chung cư đáng sống.",
+    "vocab": [
+      {
+        "w": "不動産会社",
+        "r": "ふどうさんがいしゃ",
+        "vi": "công ty bất động sản"
+      },
+      {
+        "w": "満足度",
+        "r": "まんぞくど",
+        "vi": "mức độ hài lòng"
+      },
+      {
+        "w": "評価",
+        "r": "ひょうか",
+        "vi": "đánh giá"
+      },
+      {
+        "w": "建設ラッシュ",
+        "r": "けんせつラッシュ",
+        "vi": "làn sóng bùng nổ xây dựng"
+      },
+      {
+        "w": "増加傾向",
+        "r": "ぞうかけいこう",
+        "vi": "xu hướng gia tăng"
+      }
+    ]
+  },
+  {
+    "id": "n2-2014-07-m3-4",
+    "script_vi": [
+      "Trên đài phát thanh, một người phụ nữ đang nói chuyện. Mọi người đã bao giờ nghe cụm từ 'thưởng thức món ăn bằng mắt' chưa? Vốn dĩ món ăn là thứ để nếm bằng lưỡi và ăn, nhưng liệu ta có thực sự nếm được bằng mắt không? Thực ra, có một thí nghiệm đã chứng minh rằng vẻ bề ngoài và hương vị có mối liên hệ với nhau. Khi cho mọi người uống cà phê có vị hoàn toàn giống nhau nhưng đựng trong các ly có màu sắc khác nhau, nhiều người đã trả lời rằng vị của chúng khác nhau. Hơn nữa, khi cho ăn những viên kẹo có cùng một vị nhưng màu sắc khác nhau, người ta cho biết hơn một nửa số người cũng trả lời rằng vị khác nhau. Quý vị có thấy thú vị không nào?",
+      "Người phụ nữ chủ yếu đang nói về điều gì?",
+      "1. Phương pháp thưởng thức món ăn bằng mắt",
+      "2. Sự nhạy bén của vị giác",
+      "3. Việc vẻ bề ngoài và hương vị món ăn không liên quan đến nhau",
+      "4. Việc vẻ bề ngoài ảnh hưởng đến cảm nhận về hương vị"
+    ],
+    "options_vi": [
+      "Phương pháp thưởng thức món ăn bằng mắt",
+      "Sự nhạy bén của vị giác",
+      "Việc vẻ bề ngoài và hương vị món ăn không liên quan đến nhau",
+      "Việc vẻ bề ngoài ảnh hưởng đến cảm nhận về hương vị"
+    ],
+    "explain_vi": "Người phụ nữ mở đầu bằng câu hỏi gợi mở về việc thưởng thức món ăn bằng mắt và khẳng định: 「実は、見た目と味には関係があるということを証明した実験があります」. Để chứng minh cho nhận định này, cô dẫn chứng hai thí nghiệm cho thấy cùng một loại cà phê hoặc kẹo nhưng khi đổi màu ly hoặc màu kẹo thì người ăn lại cảm nhận vị giác hoàn toàn khác nhau. Điều này chứng tỏ yếu tố nhìn (thị giác) tác động trực tiếp đến cách con người cảm nhận hương vị. Do đó, đáp án đúng là phương án số 4.",
+    "traps_vi": "Phương án 1: Dễ nhầm vì đoạn mở đầu nhắc đến câu thành ngữ 「目で料理を味わう」, nhưng bài nói không hề đưa ra phương pháp hay bí quyết trình bày món ăn sao cho đẹp mắt.\nPhương án 2: Dễ nhầm vì có nhắc tới việc cảm nhận hương vị bằng lưỡi (「舌で味わって」), nhưng các thí nghiệm lại cho thấy vị giác dễ bị thị giác chi phối chứ không nhấn mạnh sự sắc bén của đầu lưỡi.\nPhương án 3: Ngược hoàn toàn với nội dung bài nói, vì thí nghiệm chỉ ra diện mạo và mùi vị có mối liên hệ mật thiết (「見た目と味には関係がある」), trái với việc không có quan hệ gì.",
+    "vocab": [
+      {
+        "w": "味わう",
+        "r": "あじわう",
+        "vi": "thưởng thức, nếm"
+      },
+      {
+        "w": "本来",
+        "r": "ほんらい",
+        "vi": "vốn dĩ, bản chất"
+      },
+      {
+        "w": "見た目",
+        "r": "みため",
+        "vi": "vẻ bề ngoài, diện mạo"
+      },
+      {
+        "w": "証明",
+        "r": "しょうめい",
+        "vi": "chứng minh"
+      },
+      {
+        "w": "容器",
+        "r": "ようき",
+        "vi": "đồ đựng, hộp/ly chứa"
+      },
+      {
+        "w": "異なる",
+        "r": "ことなる",
+        "vi": "khác nhau"
+      }
+    ]
+  },
+  {
+    "id": "n2-2014-07-m3-5",
+    "script_vi": [
+      "Trên truyền hình, một nữ phát thanh viên đang phỏng vấn một người đàn ông. Hôm nay chúng tôi sẽ phỏng vấn anh Nakata, người vừa phát triển và mở bán bộ dụng cụ trồng cà chua mới.",
+      "Anh Nakata này, nghe nói sản phẩm này có thể giúp trồng cà chua tại nhà một cách dễ dàng, nhưng từ trước đến nay tôi nghĩ cũng đã có những sản phẩm trồng rau tại nhà rồi chứ nhỉ?",
+      "Vâng, đúng vậy. Tuy nhiên, những sản phẩm đó dù có nói là tiện lợi đến đâu thì rốt cuộc vẫn phải ra ngoài trời xới đất, bón dinh dưỡng, rồi hầu như ngày nào cũng phải tưới nước.",
+      "Đúng là vất vả thật đấy nhỉ.",
+      "Đúng thế ạ. Thế nhưng sản phẩm này thì từ khâu gieo hạt cho đến thu hoạch, tất cả đều có thể làm hoàn toàn trong nhà.",
+      "Ơ, hoàn toàn không cần mang ra ngoài trời luôn sao ạ?",
+      "Vâng. Nhưng xin hãy đặt ở nơi có nhiều ánh nắng. Hộp đựng đã được cải tiến kỹ thuật nên mỗi tháng chỉ cần tưới nước 2 đến 3 lần là được, vô cùng đơn giản.",
+      "Quả là một sản phẩm phá vỡ định kiến thông thường rằng trồng rau thì tốn nhiều công sức nhỉ.",
+      "Vâng, bên trong hộp đã có sẵn đất và các chất dinh dưỡng cần thiết cho cây phát triển rồi, nên hoàn toàn không tốn công sức đâu ạ.",
+      "Thế ạ. Như vậy thì ở nhà lúc nào cũng có thể thưởng thức cà chua tươi ngon rồi.",
+      "Người đàn ông đang nói về điều gì?",
+      "1. Sự vất vả khi phát triển sản phẩm",
+      "2. Đặc điểm của sản phẩm mới",
+      "3. Thời điểm thu hoạch cà chua",
+      "4. Dinh dưỡng cần thiết cho rau củ"
+    ],
+    "options_vi": [
+      "Sự vất vả khi phát triển sản phẩm",
+      "Đặc điểm của sản phẩm mới",
+      "Thời điểm thu hoạch cà chua",
+      "Dinh dưỡng cần thiết cho rau củ"
+    ],
+    "explain_vi": "Người đàn ông giới thiệu bộ dụng cụ trồng cà chua mới thông qua việc so sánh với các sản phẩm truyền thống để làm bật lên những tính năng vượt trội. Anh nhấn mạnh các điểm cải tiến như có thể trồng trọt trọn vẹn trong nhà: 「種をまくところから収穫まで全て室内でできる」, mỗi tháng chỉ tưới nước 2-3 lần: 「水は一ヶ月に23回やるだけでいい」, và hoàn toàn không tốn công chăm sóc: 「手間いらず」. Tất cả các thông tin anh chia sẻ đều nhằm làm rõ tính năng và điểm đặc biệt của mặt hàng mới này. Do đó, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Dễ nhầm vì đoạn hội thoại có nhắc đến sự vất vả (「大変ですよね」) và việc nghiên cứu phát triển (「新たに開発し」), nhưng đó là sự cực nhọc của người trồng rau thông thường chứ không kể về khó khăn của nhóm sáng chế.\nPhương án 3: Dễ nhầm vì có nghe thoáng qua từ ngữ thu hoạch (「収穫まで」), nhưng người nói không hề đề cập tới mùa vụ hay thời điểm lý tưởng để thu hoạch cà chua.\nPhương án 4: Dễ nhầm vì người đàn ông có nói bên trong hộp đã trộn sẵn dưỡng chất (「必要な栄養分が入っています」), tuy nhiên đây chỉ là một chi tiết phụ nhằm chứng minh cho tính tiện lợi của sản phẩm.",
+    "vocab": [
+      {
+        "w": "栽培",
+        "r": "さいばい",
+        "vi": "trồng trọt, canh tác"
+      },
+      {
+        "w": "手軽",
+        "r": "てがる",
+        "vi": "tiện lợi, dễ dàng"
+      },
+      {
+        "w": "土をいじる",
+        "r": "つちをいじる",
+        "vi": "nghịch đất, làm đất"
+      },
+      {
+        "w": "種をまく",
+        "r": "たねをまく",
+        "vi": "gieo hạt"
+      },
+      {
+        "w": "工夫",
+        "r": "くふう",
+        "vi": "cải tiến, tìm tòi công phu"
+      },
+      {
+        "w": "手間いらず",
+        "r": "てまいらず",
+        "vi": "không tốn công sức, nhàn nhã"
+      }
+    ]
+  }
+]

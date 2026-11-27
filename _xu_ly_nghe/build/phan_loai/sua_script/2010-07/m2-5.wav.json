@@ -1,0 +1,131 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "d:\\N2\\_cong_cu\\whisper_I\\models\\ggml-small.bin",
+		"language": "ja",
+		"translate": false
+	},
+	"result": {
+		"language": "ja"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:08,800"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 8800
+			},
+			"text": "5番 ルスバン電話のメッセージを聞いています"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,800",
+				"to": "00:00:14,760"
+			},
+			"offsets": {
+				"from": 8800,
+				"to": 14760
+			},
+			"text": "女の人はどうして勉強会に参加できませんか"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,000",
+				"to": "00:00:32,000"
+			},
+			"offsets": {
+				"from": 30000,
+				"to": 32000
+			},
+			"text": "ん"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:39,520",
+				"to": "00:00:48,200"
+			},
+			"offsets": {
+				"from": 39520,
+				"to": 48200
+			},
+			"text": "あ木村です明日の勉強会のことなんだけど悪いけど急に行けなくなっちゃったの"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:48,200",
+				"to": "00:00:58,720"
+			},
+			"offsets": {
+				"from": 48200,
+				"to": 58720
+			},
+			"text": "風を引いたからバイトを変わってほしいって頼まれちゃって私もこの前旅行した時変わってもらったから断りにくくて"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:58,720",
+				"to": "00:01:06,280"
+			},
+			"offsets": {
+				"from": 58720,
+				"to": 66280
+			},
+			"text": "急でごめんねー あと借りてた本返すの今度大学で会った時でいいかな"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:06,280",
+				"to": "00:01:10,720"
+			},
+			"offsets": {
+				"from": 66280,
+				"to": 70720
+			},
+			"text": "また後で電話するね じゃあ"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:17,880",
+				"to": "00:01:23,840"
+			},
+			"offsets": {
+				"from": 77880,
+				"to": 83840
+			},
+			"text": "女の人はどうして勉強会に参加できませんか"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:28,720",
+				"to": "00:01:30,720"
+			},
+			"offsets": {
+				"from": 88720,
+				"to": 90720
+			},
+			"text": "ん"
+		}
+	]
+}

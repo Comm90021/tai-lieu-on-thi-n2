@@ -1,0 +1,166 @@
+[
+  {
+    "id": "n2-2017-12-m2-1",
+    "script_vi": [
+      "Ở nhà, hai vợ chồng đang nói chuyện với nhau. Chiếc mũ của con trai Takashi đã được trả lại bằng cách nào?",
+      "Hôm nọ lúc Takashi đi trung tâm thương mại, em có bảo là làm mất cái mũ đồng phục tiểu học rồi đúng không?",
+      "Ừ, anh đã hỏi quầy dịch vụ của trung tâm thương mại rồi nhưng mà không tìm thấy nhỉ.",
+      "Em cứ ngỡ là thôi đành chịu rồi, thế mà trên đời này vẫn có người tốt bụng thật. Anh thấy đấy, mặt sau mũ có ghi tên trường và tên con mà.",
+      "Hả, người nhặt được cất công mang đến tận trường à?",
+      "Không, nghe nói là gửi bưu điện tới đấy.",
+      "Chà. Anh cũng từng nhặt được đồ rơi rồi đem nộp ở đồn cảnh sát, nhưng làm được đến mức đó thì thật là tốt quá. Mình phải cảm ơn người ta mới được.",
+      "Nhưng khổ nỗi lại không ghi tên người gửi, chỉ có mỗi mẩu giấy ghi là nhặt được ở gần trung tâm thương mại thôi.",
+      "Vậy à, có lẽ người ta không muốn mình phải bận lòng chuyện cảm ơn nên mới nghĩ thế chăng. Chiếc mũ của con trai Takashi đã được trả lại bằng cách nào?"
+    ],
+    "options_vi": [
+      "Người nhặt được đã mang đến nộp cho trung tâm thương mại",
+      "Người nhặt được đã gửi tới trường học",
+      "Người nhặt được đã gửi tới nhà",
+      "Người nhặt được đã mang đến nộp cho đồn cảnh sát"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 2. Khi người chồng hỏi có phải người nhặt cất công mang tới trường không qua câu 「えっ~播った人がわざわざ学校に持ってきてくれたの~」, người vợ đã phủ nhận và nói rõ phương thức gửi qua câu 「ううん、郵してくれたんだって」 (Không, nghe nói là đã gửi bưu điện tới đấy). Người nhặt đã nhìn thấy tên trường và tên học sinh ghi ở mặt sau chiếc mũ nên đã gửi trả về trường. Do đó, chiếc mũ đã được gửi tới trường học.",
+    "traps_vi": "Phương án 1: Người chồng từng đến quầy dịch vụ của trung tâm thương mại hỏi 「デパートのサービスカウンターに聞いたけど」 nhưng không có đồ thất lạc ở đó.\nPhương án 3: Chiếc mũ chỉ ghi tên trường và tên học sinh nên người nhặt không biết địa chỉ nhà để gửi về, và người vợ cũng nói không có thông tin người gửi để liên hệ.\nPhương án 4: Chi tiết mang nộp ở đồn cảnh sát 「交番に届けた」 chỉ là trải nghiệm cá nhân trước đây của người chồng, không phải hành động của người nhặt chiếc mũ.",
+    "vocab": [
+      {"w": "サービスカウンター", "r": "サービスカウンター", "vi": "quầy dịch vụ"},
+      {"w": "諦める", "r": "あきらめる", "vi": "từ bỏ, bỏ cuộc"},
+      {"w": "わざわざ", "r": "わざわざ", "vi": "cất công"},
+      {"w": "落とし物", "r": "おとしもの", "vi": "đồ đánh rơi"},
+      {"w": "交番", "r": "こうばん", "vi": "đồn cảnh sát"},
+      {"w": "差出人", "r": "さしだしにん", "vi": "người gửi"},
+      {"w": "気を遣う", "r": "きをつかう", "vi": "bận tâm, để ý giữ kẽ"}
+    ]
+  },
+  {
+    "id": "n2-2017-12-m2-2",
+    "script_vi": [
+      "Nhân viên thư viện và một người đàn ông đang nói chuyện qua điện thoại. Tại sao người đàn ông không thể gia hạn thời gian mượn sách?",
+      "Vâng, thư viện Kitayama xin nghe.",
+      "A lô, xin lỗi cho tôi hỏi, sách tôi đang mượn hiện tại có gia hạn thời hạn trả được không ạ?",
+      "Vâng, nếu chưa quá ngày trả thì trong thời gian mượn anh có thể gia hạn một lần duy nhất tại quầy thư viện hoặc trên mạng internet. Tuy nhiên, những cuốn sách đã có người khác đặt trước hoặc sách mượn từ thư viện khác thì không thể gia hạn ạ.",
+      "Vậy à.",
+      "Hiện tại anh có đang cầm thẻ thư viện ở đó không? Nếu anh biết mã số bạn đọc ở dưới mã vạch phía trên bên phải thì tôi có thể tra cứu xem có gia hạn được không giúp anh ạ.",
+      "À nhờ chị xem giúp, mã số là 255127, tên sách là Lịch sử Sumo.",
+      "À, hiện tại thì chưa có ai đặt trước cuốn này cả, nhưng mà thời hạn mượn đã hết từ hôm qua rồi ạ. Anh cần phải mang sách đến trả lại một lần...",
+      "Hả, tôi xin lỗi. Tôi sơ ý quá, trong ngày hôm nay tôi sẽ mang trả. Tại sao người đàn ông không thể gia hạn thời gian mượn sách?"
+    ],
+    "options_vi": [
+      "Vì đã quá ngày hẹn trả sách",
+      "Vì đây là lần gia hạn thứ 2 trong thời gian mượn",
+      "Vì đã có người sử dụng khác đặt trước",
+      "Vì là sách mượn từ thư viện khác chuyển về"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 1. Nhân viên thư viện sau khi tra cứu thông tin sách đã thông báo lý do không thể gia hạn bằng câu: 「あ今のところ予約は入っていないんですが貸出期間が昨日まででした。一度返していただく必要が…」 (Hiện tại thì chưa có ai đặt trước, nhưng hạn mượn sách đã là ngày hôm qua rồi. Anh cần phải mang trả lại một lần...). Trước đó cô cũng nêu rõ quy định chỉ được gia hạn khi chưa quá hạn 「返却日を過ぎていなければ」, do đó lý do người này không thể gia hạn là vì đã quá ngày hẹn trả.",
+    "traps_vi": "Phương án 2: Quy định là chỉ được gia hạn một lần trong thời hạn mượn 「貸出期間中に一度だけ」, người đàn ông chưa từng gia hạn lần nào chứ không phải đang gia hạn lần thứ hai.\nPhương án 3: Nhân viên đã khẳng định cuốn sách hiện tại không có ai đặt trước 「今のところ予約は入っていない」.\nPhương án 4: Trường hợp sách chuyển từ thư viện khác về 「ほかの図書館から取り寄せた本」 chỉ là một điều kiện chung trong quy định của thư viện, không áp dụng cho cuốn sách người này đang mượn.",
+    "vocab": [
+      {"w": "返却", "r": "へんきゃく", "vi": "việc trả lại"},
+      {"w": "期限", "r": "きげん", "vi": "kỳ hạn, hạn chót"},
+      {"w": "延長", "r": "えんちょう", "vi": "gia hạn, kéo dài"},
+      {"w": "取り寄せる", "r": "とりよせる", "vi": "đặt chuyển tới, gửi về"},
+      {"w": "うっかり", "r": "うっかり", "vi": "lơ đễnh, sơ ý"}
+    ]
+  },
+  {
+    "id": "n2-2017-12-m2-3",
+    "script_vi": [
+      "Trên đài phát thanh, phát thanh viên đang nói về việc học thêm kỹ năng của người lớn. Theo khảo sát, câu trả lời học kỹ năng vì mục đích gì là chiếm nhiều nhất?",
+      "Hiện nay, các lớp học kỹ năng hướng tới đối tượng người lớn đang rất được ưa chuộng. Số lượng người lớn tham gia các trường lớp học ngoại ngữ, nhạc cụ, khiêu vũ đang ngày càng tăng. Tờ báo sáng nay có đăng kết quả điều tra về câu hỏi mục đích của việc đi học là gì. Từ kinh nghiệm bản thân, tôi cứ ngỡ tiếp thu kỹ thuật là nhiều nhất, nhưng lý do để thay đổi không khí giải tỏa căng thẳng đã vượt qua kỹ thuật để đứng đầu. Đứng ngay sau hai lý do này là câu trả lời thử thách điều mới, và lý do để tăng thêm người quen cũng khá nhiều, cho thấy mong muốn muốn mở rộng thế giới của bản thân.",
+      "Theo khảo sát, câu trả lời học kỹ năng vì mục đích gì là chiếm nhiều nhất?"
+    ],
+    "options_vi": [
+      "Để nâng cao kỹ thuật",
+      "Để thay đổi không khí, giải tỏa căng thẳng",
+      "Để thử thách với điều mới mẻ",
+      "Để tăng thêm người quen biết"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 2. Phát thanh viên nêu rõ kết quả điều tra bằng câu: 「『気分転換のため』が『技術』を上回りトップでした」 (Lý do để thay đổi không khí giải tỏa căng thẳng đã vượt qua kỹ thuật để vươn lên đứng đầu bảng). Như vậy, lý do chiếm số lượng nhiều nhất chính là để thay đổi tâm trạng, giải tỏa căng thẳng.",
+    "traps_vi": "Phương án 1: Nâng cao kỹ thuật chỉ là suy đoán ban đầu từ kinh nghiệm cá nhân của phát thanh viên 「自分の経験から一番多いのは技術の習得だと思ったのですが」, trên thực tế chỉ đứng thứ hai.\nPhương án 3: Thử thách những điều mới mẻ chỉ là lý do đứng thứ ba ngay sau hai lý do đầu bảng 「この二つに次いで多かった」.\nPhương án 4: Tăng thêm người quen cũng là một câu trả lời phổ biến 「『知り合いを増やすため』というのも多く」 nhưng không phải là nhiều nhất.",
+    "vocab": [
+      {"w": "習い事", "r": "ならいごと", "vi": "môn học thêm, học năng khiếu"},
+      {"w": "ターゲット", "r": "ターゲット", "vi": "đối tượng hướng tới, mục tiêu"},
+      {"w": "気分転換", "r": "きぶんてんかん", "vi": "thay đổi không khí, xả stress"},
+      {"w": "上回る", "r": "うわまわる", "vi": "vượt quá, nhiều hơn"},
+      {"w": "チャレンジ", "r": "チャレンジ", "vi": "thử thách"}
+    ]
+  },
+  {
+    "id": "n2-2017-12-m2-4",
+    "script_vi": [
+      "Một nữ sinh và một nam sinh đang nói chuyện với nhau. Bạn nữ sinh nói lý do vì sao mình không mua sắm ở cửa hàng đồ cũ?",
+      "Chào buổi sáng. Áo khoác đó đẹp thế!",
+      "Kato chào buổi sáng. Cái này tớ tìm thấy ở cửa hàng đồ cũ đấy, có một nghìn yên thôi, rẻ đúng không?",
+      "Chà, tuy không phải mốt thịnh hành bây giờ nhưng mà cá tính, đẹp đấy chứ.",
+      "Ừ, lúc tìm thấy cái này tớ đã reo lên là trúng quả rồi đấy. Kato trông cũng có vẻ thích đồ cũ nhỉ. Quán đó nhiều đồ đẹp lắm, chất lượng tốt đến mức không nghĩ là đồ tái chế đâu, lần tới cậu thử ghé xem?",
+      "Ừm, tớ thì không đi cửa hàng đồ cũ đâu.",
+      "À, quả nhiên là cậu thấy e ngại việc mặc đồ người lạ từng mặc đúng không?",
+      "Không phải thế đâu, nhưng hễ cứ đi là thấy rẻ rồi lại mua cả những thứ thừa thãi không cần thiết để rồi hối hận. Trước đây tớ bị như thế nhiều lần rồi. Cửa hàng đồ cũ tuy không theo xu hướng bây giờ nhưng có rất nhiều đồ bây giờ mặc vẫn thời trang mà. Cứ nhìn thấy mấy đồ đó là tớ không kìm lòng được mà mua mất.",
+      "Tớ hiểu cảm giác đó đấy.",
+      "Bạn nữ sinh nói lý do vì sao mình không mua sắm ở cửa hàng đồ cũ?"
+    ],
+    "options_vi": [
+      "Vì không có đồ đang thịnh hành hiện nay",
+      "Vì chất lượng sản phẩm không tốt lắm",
+      "Vì không muốn mặc đồ người khác đã từng mặc",
+      "Vì sẽ mua cả những đồ không cần thiết"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 4. Khi bạn nam hỏi lý do, bạn nữ đã giải thích rõ nguyên nhân không đi cửa hàng đồ cũ bằng câu: 「行くとやすいからって余計なものまで買って後悔するから」 (Vì cứ hễ đi thì lại nghĩ rẻ rồi mua cả những thứ không cần thiết để rồi hối hận) và 「そういうのを見ると、買わずにはいられなくて」 (Cứ thấy những món đồ đó là không thể không mua). Vì vậy, lý do chính là cô ấy dễ mua phải những món đồ không cần thiết.",
+    "traps_vi": "Phương án 1: Bạn nữ khen đồ cũ tuy không phải xu hướng 「今の流行じゃない」 nhưng vẫn rất phong cách và thời trang, cô không xem đây là lý do bài xích.\nPhương án 2: Bạn nam khen chất lượng đồ tốt không tưởng 「リサイクルとは思えない品質」, bạn nữ hoàn toàn không chê bai chất lượng sản phẩm.\nPhương án 3: Việc ngại mặc đồ người lạ từng mặc 「知らない人が着てたもの着るの、抵抗ある」 chỉ là suy đoán của bạn nam và đã bị bạn nữ phủ nhận ngay sau đó bằng câu 「それはないけど」.",
+    "vocab": [
+      {"w": "古着", "r": "ふるぎ", "vi": "quần áo cũ"},
+      {"w": "揃う", "r": "そろう", "vi": "có đủ, tập hợp đủ"},
+      {"w": "抵抗", "r": "ていこう", "vi": "sự e ngại, cảm giác kháng cự"},
+      {"w": "余計", "r": "よけい", "vi": "thừa thãi, không cần thiết"},
+      {"w": "買わずにはいられない", "r": "かわずにはいられない", "vi": "không thể kiềm chế mua"}
+    ]
+  },
+  {
+    "id": "n2-2017-12-m2-5",
+    "script_vi": [
+      "Tại công ty, một người phụ nữ và một người đàn ông đang nói chuyện. Về việc bật nhạc ở nơi làm việc, người đàn ông có ý kiến như thế nào? Hãy chú ý người đàn ông.",
+      "Này Kimura, tôi nghe giám đốc bộ phận nói là hiện nay để cải thiện môi trường làm việc, công ty đang xem xét việc bật nhạc trong văn phòng vào giờ làm việc đấy.",
+      "À, việc phát nhạc ở nơi làm việc gần đây đang được chú ý vì người ta bảo có thể giúp tăng khả năng tập trung, giúp thư giãn và nâng cao hiệu suất công việc nữa nhỉ.",
+      "Tôi thì thuộc kiểu người khi đang suy nghĩ mà có nhạc bật lên là không tập trung nổi, nên áp dụng ở nơi làm việc thì tôi thấy thế nào ấy. Hơn nữa, tùy từng bài nhạc mà có khi lại chẳng thư giãn được tí nào.",
+      "Không biết họ sẽ bật nhạc gì nhỉ. Có hiệu quả thư giãn hay không thì tôi không rõ, nhưng dù sao nếu không gian im phăng phắc thì tôi lại thuộc tuýp dễ bị phân tâm hơn, nên có nhạc giúp tập trung được thì về mặt cá nhân tôi cực kỳ hoan nghênh.",
+      "Thế à. Vậy thì hiệu suất công việc của Kimura sẽ tăng vọt lên nhỉ.",
+      "Này, đừng có kỳ vọng quá như thế chứ. Về việc bật nhạc ở nơi làm việc, người đàn ông có ý kiến như thế nào?"
+    ],
+    "options_vi": [
+      "Tán thành vì có thể tập trung vào công việc",
+      "Phản đối vì không thể tập trung vào công việc",
+      "Tán thành vì kỳ vọng vào hiệu quả thư giãn",
+      "Phản đối vì tùy từng bản nhạc mà không thư giãn được"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 1. Người đàn ông nêu rõ quan điểm cá nhân ủng hộ việc phát nhạc bằng câu: 「とにかくしーんとしてると、かえって気が散る方だから、集中できて個人的には大歓迎だなあ」 (Dù sao thì nếu im phăng phắc tôi lại dễ bị phân tâm hơn, nên có nhạc giúp tập trung được thì về mặt cá nhân tôi cực kỳ hoan nghênh). Như vậy, anh ấy tán thành vì âm nhạc giúp mình tập trung làm việc hơn.",
+    "traps_vi": "Phương án 2: Đây là ý kiến phản đối của người phụ nữ do cô không thể tập trung khi có nhạc 「音楽が流れてると集中できないタイプだから」, không phải của người đàn ông.\nPhương án 3: Người đàn ông nêu rõ là anh không chắc có hiệu quả thư giãn hay không 「リラックス効果があるかは、僕はわかんないけど」, nên đó không phải là lý do khiến anh ủng hộ.\nPhương án 4: Ý kiến cho rằng tùy bài nhạc mà không thư giãn được 「曲によっては、むしろリラックスできないものだってある」 là lập luận của người phụ nữ.",
+    "vocab": [
+      {"w": "職場環境", "r": "しょくばかんきょう", "vi": "môi trường làm việc"},
+      {"w": "能率", "r": "のうりつ", "vi": "năng suất, hiệu suất"},
+      {"w": "注目", "r": "ちゅうもく", "vi": "sự chú ý, quan tâm"},
+      {"w": "気が散る", "r": "きがちる", "vi": "bị phân tâm, xao nhãng"},
+      {"w": "大歓迎", "r": "だいかんげい", "vi": "cực kỳ hoan nghênh, nhiệt liệt ủng hộ"}
+    ]
+  },
+  {
+    "id": "n2-2017-12-m2-6",
+    "script_vi": [
+      "Trong buổi phỏng vấn xin việc, một nam sinh đang phát biểu. Nam sinh nói điểm nào là khuyết điểm của bản thân mình? Hãy chú ý phần khuyết điểm.",
+      "Từ nhỏ, trong lớp học hay câu lạc bộ em luôn đảm nhận vai trò hỗ trợ người dẫn dắt. Em rất tự tin vào việc biết lắng nghe ý kiến của mọi người xung quanh và ứng phó linh hoạt với mọi sự việc. Nhưng ngược lại, em hay có xu hướng bị động, việc chủ động hành động hay phát biểu ý kiến thì không được thành thạo cho lắm, vì vậy em sẽ chú ý điểm này, và trong công việc em mong muốn vừa duy trì tính linh hoạt trong mọi việc vừa kiên trì nỗ lực hết mình.",
+      "Nam sinh nói điểm nào là khuyết điểm của bản thân mình?"
+    ],
+    "options_vi": [
+      "Điểm không thể ứng phó linh hoạt với mọi việc",
+      "Điểm không thể tự mình chủ động hành động",
+      "Điểm khẳng định ý kiến của bản thân quá mức",
+      "Điểm không thể kiên trì nhẫn nại giải quyết công việc"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 2. Nam sinh tự chỉ ra điểm yếu của bản thân bằng câu: 「反面、つい受身になり、主体的に行動したり意見を述べたりということがあまり得意ではないので」 (Mặt khác, em hay có xu hướng bị động, việc chủ động hành động hay phát biểu ý kiến thì không được thành thạo cho lắm). Cụm từ 「主体的に行動できない」 (không thể chủ động hành động) đồng nghĩa với 「自ら進んで動くことができない」 (không thể tự mình chủ động hành động).",
+    "traps_vi": "Phương án 1: Việc ứng phó linh hoạt 「柔軟に対応すること」 là thế mạnh mà nam sinh rất tự tin 「自信があります」, chứ không phải điểm yếu.\nPhương án 3: Nam sinh nói mình không giỏi nêu ý kiến 「意見を述べたりということがあまり得意ではない」, hoàn toàn trái ngược với việc khẳng định ý kiến quá mức.\nPhương án 4: Kiên trì nỗ lực 「根気強く取り組んでいきたい」 là quyết tâm và định hướng của bạn trong công việc, không phải khuyết điểm được nêu ra.",
+    "vocab": [
+      {"w": "役割を果たす", "r": "やくわりをはたす", "vi": "đảm nhận, hoàn thành vai trò"},
+      {"w": "耳を傾ける", "r": "みみをかたむける", "vi": "lắng nghe cẩn thận"},
+      {"w": "柔軟", "r": "じゅうなん", "vi": "linh hoạt, mềm dẻo"},
+      {"w": "受身", "r": "うけみ", "vi": "thụ động, bị động"},
+      {"w": "主体的", "r": "しゅたいてき", "vi": "chủ động, mang tính tự chủ"},
+      {"w": "根気強い", "r": "こんきづよい", "vi": "kiên trì, nhẫn nại"}
+    ]
+  }
+]

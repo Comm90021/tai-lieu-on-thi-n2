@@ -1,0 +1,221 @@
+[
+  {
+    "id": "n2-2010-07-m5-1",
+    "script_vi": [
+      "Tại thư viện, một người phụ nữ đang nói chuyện với nhân viên về đĩa CD cho mượn.",
+      "Xin lỗi, tôi đang tìm đĩa CD bài hát mà trẻ con có vẻ thích. Cháu nhà tôi vừa mới vào lớp một hồi tháng tư này.",
+      "Dạ, đây là khu vực đĩa CD dành cho trẻ em ạ. Đĩa CD có tên 「みんなで歌おう」 rất được ưa chuộng, nhưng mà tiếc quá đĩa 「みんなで歌おう」 hiện đang có người mượn mất rồi ạ.",
+      "Vậy à.",
+      "À tiếp theo đĩa này, 「懐かしい子供の歌」 là các bài hát hoài niệm ngày xưa dành cho các bé nhỏ tuổi, còn đĩa 「アニメの歌」 này là tập hợp các bài hát trong phim hoạt hình ăn khách trên ti vi.",
+      "Ồ, có nhiều loại nhỉ. So với hoạt hình thì tôi muốn cho con trai nghe những bài hát giống như thời tôi còn bé đã từng hát hơn.",
+      "À, ngoài ra còn có đĩa CD tập hợp các bài hát thiếu nhi của nhiều quốc gia nữa, có tên là 「世界のこどもの歌」, ở đây ạ.",
+      "A, nhưng mà cái này là tiếng nước ngoài nhỉ, tôi vẫn quyết định chọn cái lúc nãy vậy.",
+      "Người phụ nữ hôm nay sẽ mượn đĩa CD nào?",
+      "1. 「みんなで歌おう」",
+      "2. 「懐かしい子供の歌」",
+      "3. 「アニメの歌」",
+      "4. 「世界の子供の歌」"
+    ],
+    "options_vi": [
+      "「Cùng nhau hát nào」",
+      "「Bài hát thiếu nhi hoài niệm」",
+      "「Bài hát hoạt hình」",
+      "「Bài hát thiếu nhi thế giới」"
+    ],
+    "explain_vi": "Người phụ nữ muốn tìm đĩa bài hát thiếu nhi cho con trai mới vào lớp một. Sau khi biết đĩa được gợi ý đầu tiên đã có người mượn, nhân viên giới thiệu tiếp hai đĩa nhạc tuổi thơ và nhạc phim hoạt hình. Người phụ nữ liền bày tỏ rõ mong muốn: 「息子には、アニメより、私が子供のころ歌ったような歌を聞かせたいですね」 (So với hoạt hình thì tôi muốn cho con trai nghe bài hát giống thời tôi còn bé đã từng hát hơn). Dù nhân viên có giới thiệu thêm đĩa nhạc thiếu nhi các nước, nhưng vì là tiếng nước ngoài nên cô đã chốt lại: 「やつばりさっきのにします」 (Tôi vẫn quyết định chọn cái lúc nãy). Do đó, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Đĩa 「みんなで歌おう」 tuy được ưa chuộng nhưng nhân viên đã báo đang có người mượn (「いま貸し出し中ですねえ」) nên hôm nay không thể mượn.\nPhương án 3: Đĩa 「アニメの歌」 bị từ chối rõ ràng vì người mẹ ưu tiên các bài hát tuổi thơ hoài niệm hơn là nhạc hoạt hình.\nPhương án 4: Đĩa 「世界の子供の歌」 bị người mẹ từ chối ở phút chót vì toàn bộ là tiếng nước ngoài (「でもこれ外国語なんですね」).",
+    "vocab": [
+      {
+        "w": "貸し出し",
+        "r": "かしだし",
+        "vi": "cho mượn"
+      },
+      {
+        "w": "あいにく",
+        "r": "あいにく",
+        "vi": "đáng tiếc, không may"
+      },
+      {
+        "w": "懐かしい",
+        "r": "なつかしい",
+        "vi": "hoài niệm, nhớ nhung"
+      },
+      {
+        "w": "集める",
+        "r": "あつめる",
+        "vi": "tập hợp, gom lại"
+      },
+      {
+        "w": "～向け",
+        "r": "むけ",
+        "vi": "dành cho, hướng tới"
+      }
+    ]
+  },
+  {
+    "id": "n2-2010-07-m5-2",
+    "script_vi": [
+      "Ba người trong một gia đình đang lên kế hoạch đi công viên giải trí.",
+      "Hôm nay em nhận được vé miễn phí đi công viên giải trí này.",
+      "Ồ, công viên giải trí à. Được đấy nhỉ. Vậy chủ nhật tới ba người chúng ta cùng đi nhé.",
+      "Ngày nghỉ chắc sẽ đông lắm, nên có lẽ nên đi sớm thì tốt hơn đấy.",
+      "Mẹ ơi mẹ ơi, thứ hai tuần tới con được nghỉ học đấy.",
+      "Ôi, thế à. Thứ hai thì là ngày thường, chắc sẽ vắng vẻ hơn đấy. Này anh, anh có xin nghỉ làm được không?",
+      "Ừm, dạo này anh hơi bận nên khó đấy.",
+      "Nhưng mà con nghe nói ngày nghỉ thì đến việc xếp hàng chơi trò chơi cũng phải đợi lâu lắm. Đi vào ngày vắng thì được chơi nhiều thích hơn chứ ạ.",
+      "Đúng thế nhỉ. Đành chịu thôi. Vậy thì hai mẹ con mình đi nhé. Không có bố, hai mẹ con mình tha hồ tận hưởng ở công viên giải trí vắng người.",
+      "Kìa kìa, sao lại thế. Ừm, được rồi. Anh sẽ cố gắng thu xếp xin nghỉ bằng được.",
+      "Hoan hô!",
+      "Họ sẽ đi công viên giải trí vào khi nào và đi mấy người?",
+      "1. Đi 3 người vào ngày nghỉ.",
+      "2. Đi 2 người vào ngày nghỉ.",
+      "3. Đi 3 người vào ngày thường.",
+      "4. Đi 2 người vào ngày thường."
+    ],
+    "options_vi": [
+      "Đi 3 người vào ngày nghỉ.",
+      "Đi 2 người vào ngày nghỉ.",
+      "Đi 3 người vào ngày thường.",
+      "Đi 2 người vào ngày thường."
+    ],
+    "explain_vi": "Ban đầu người bố đề xuất cả ba người cùng đi vào chủ nhật tới, nhưng đứa con báo thứ hai tuần sau được nghỉ học và ngày thường đi chơi sẽ vắng hơn. Thấy người bố lưỡng lự vì bận việc, người mẹ dỗi định chỉ có hai mẹ con đi vào thứ hai ngày thường mà không có bố. Trước tình thế đó, người bố lập tức đổi ý và khẳng định: 「うーん、わかった。何とか休みを取らせてもらうよ」 (Anh hiểu rồi, anh sẽ cố gắng thu xếp xin nghỉ bằng được). Như vậy, cả ba người sẽ cùng đi vào ngày thường (thứ hai), do đó đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Đi 3 người vào ngày nghỉ chỉ là ý tưởng ban đầu của người bố, sau đó đã đổi sang thứ hai tuần tới vì sợ ngày nghỉ đông đúc.\nPhương án 2: Đi 2 người vào ngày nghỉ hoàn toàn không xuất hiện trong các phương án bàn bạc của gia đình.\nPhương án 4: Đi 2 người vào ngày thường chỉ là lời hờn dỗi của người mẹ khi thấy bố ngần ngại, sau đó người bố đã đồng ý thu xếp nghỉ làm để đi cùng.",
+    "vocab": [
+      {
+        "w": "計画を立てる",
+        "r": "けいかくをたてる",
+        "vi": "lên kế hoạch"
+      },
+      {
+        "w": "混む",
+        "r": "こむ",
+        "vi": "đông đúc"
+      },
+      {
+        "w": "空く",
+        "r": "すく",
+        "vi": "vắng vẻ, trống"
+      },
+      {
+        "w": "乗り物",
+        "r": "のりもの",
+        "vi": "trò chơi tàu xe giải trí"
+      },
+      {
+        "w": "抜き",
+        "r": "ぬき",
+        "vi": "không có, loại trừ ra"
+      },
+      {
+        "w": "思い切り",
+        "r": "おもいきり",
+        "vi": "thỏa thích, hết mình"
+      }
+    ]
+  },
+  {
+    "id": "n2-2010-07-m5-3-1",
+    "script_vi": [
+      "Một người đàn ông và một người phụ nữ đang nghe giải thích về các lộ trình du lịch ngày mai.",
+      "Vâng, ngày mai để quý khách có thể lựa chọn, chúng tôi đã chuẩn bị 4 lộ trình. Mỗi lộ trình là nửa ngày, nên quý khách có thể thoải mái kết hợp tham gia một lộ trình vào buổi sáng và một lộ trình vào buổi chiều, tổng cộng hai lộ trình trong một ngày. Đầu tiên là lộ trình thư giãn 「リラックスコース」, đây là lộ trình thong thả tận hưởng suối nước nóng. Lộ trình hào hứng 「わくわくコース」 là lộ trình trải nghiệm thu hoạch trên đồng ruộng và tiếp xúc với động vật ở trang trại. Ở lộ trình lãng mạn 「ロマンコース」, quý khách sẽ ghé thăm lâu đài từng gây sốt trên phim truyền hình và tự mình cảm nhận lịch sử. Cuối cùng là lộ trình tham lam 「欲張りコース」, ở lộ trình này, sau khi thưởng thức món mì soba đặc sản địa phương, quý khách còn có thể mua sắm tại trung tâm thương mại lớn.",
+      "Chọn cái nào bây giờ nhỉ? Hay là hai đứa mình mỗi người chọn một cái mình thích rồi cùng đi nhé?",
+      "Ừ nhỉ. Anh thì chắc là suối nước nóng rồi chứ gì?",
+      "Ừm, lúc đầu anh tính thế đấy, nhưng nghe giới thiệu xong thì thấy trải nghiệm đủ thứ cũng không tệ nhỉ. Dạo này chẳng mấy khi có cơ hội hòa mình vào thiên nhiên nữa.",
+      "Được đấy chứ. Nhưng anh không ăn mì soba à?",
+      "Mì soba cũng khó lòng bỏ qua thật đấy, nhưng lần này chắc anh vẫn chọn trải nghiệm thôi.",
+      "Thế à, vậy một lộ trình là cái đó nhé. Còn em thì từ lúc xem trên phim truyền hình đã tò mò về lâu đài ở đây rồi, nên muốn đến xem thử một lần.",
+      "Vậy thì lần này mình chốt hai cái đó nhé.",
+      "Người đàn ông đã chọn lộ trình nào?"
+    ],
+    "options_vi": [
+      "Lộ trình thư giãn",
+      "Lộ trình hào hứng",
+      "Lộ trình lãng mạn",
+      "Lộ trình tham lam"
+    ],
+    "explain_vi": "Theo lời hướng dẫn viên, lộ trình 「わくわくコース」 đem lại trải nghiệm thu hoạch nông sản và tiếp xúc với động vật. Người phụ nữ ban đầu nghĩ người đàn ông sẽ chọn đi suối nước nóng, nhưng anh giải thích rằng gần đây ít có dịp hòa mình vào thiên nhiên nên muốn trải nghiệm. Ngay cả khi người phụ nữ nhắc đến món mì soba của lộ trình mua sắm, người đàn ông vẫn khẳng định lựa chọn cuối cùng: 「そばもすてがたいけど、今回はやつばり、体験かな」 (Mì soba cũng khó bỏ qua, nhưng lần này có lẽ vẫn là chọn trải nghiệm thôi). Do đó, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Lộ trình thư giãn 「リラックスコース」 (tắm suối nước nóng) chỉ là dự định lúc đầu của người đàn ông, sau khi nghe giải thích anh đã đổi ý.\nPhương án 3: Lộ trình lãng mạn 「ロマンコース」 (thăm lâu đài) là lựa chọn của người phụ nữ, không phải của người đàn ông.\nPhương án 4: Lộ trình tham lam 「よくばりコース」 (thưởng thức mì soba) được người phụ nữ gợi ý hỏi lại nhưng người đàn ông đã từ chối.",
+    "vocab": [
+      {
+        "w": "組み合わせる",
+        "r": "くみあわせる",
+        "vi": "kết hợp, phối hợp"
+      },
+      {
+        "w": "のんびり",
+        "r": "のんびり",
+        "vi": "thong thả, thảnh thơi"
+      },
+      {
+        "w": "触れ合い",
+        "r": "ふれあい",
+        "vi": "sự tiếp xúc, giao lưu gắn kết"
+      },
+      {
+        "w": "肌で感じる",
+        "r": "はだでかんじる",
+        "vi": "cảm nhận trực tiếp bằng giác quan"
+      },
+      {
+        "w": "欲張り",
+        "r": "よくばり",
+        "vi": "tham lam, muốn nhiều thứ"
+      },
+      {
+        "w": "捨てがたい",
+        "r": "すてがたい",
+        "vi": "khó lòng từ bỏ, khó dứt bỏ"
+      }
+    ]
+  },
+  {
+    "id": "n2-2010-07-m5-3-2",
+    "script_vi": [
+      "Một người đàn ông và một người phụ nữ đang nghe giải thích về các lộ trình du lịch ngày mai.",
+      "Vâng, ngày mai để quý khách có thể lựa chọn, chúng tôi đã chuẩn bị 4 lộ trình. Mỗi lộ trình là nửa ngày, nên quý khách có thể thoải mái kết hợp tham gia một lộ trình vào buổi sáng và một lộ trình vào buổi chiều, tổng cộng hai lộ trình trong một ngày. Đầu tiên là lộ trình thư giãn 「リラックスコース」, đây là lộ trình thong thả tận hưởng suối nước nóng. Lộ trình hào hứng 「わくわくコース」 là lộ trình trải nghiệm thu hoạch trên đồng ruộng và tiếp xúc với động vật ở trang trại. Ở lộ trình lãng mạn 「ロマンコース」, quý khách sẽ ghé thăm lâu đài từng gây sốt trên phim truyền hình và tự mình cảm nhận lịch sử. Cuối cùng là lộ trình tham lam 「欲張りコース」, ở lộ trình này, sau khi thưởng thức món mì soba đặc sản địa phương, quý khách còn có thể mua sắm tại trung tâm thương mại lớn.",
+      "Chọn cái nào bây giờ nhỉ? Hay là hai đứa mình mỗi người chọn một cái mình thích rồi cùng đi nhé?",
+      "Ừ nhỉ. Anh thì chắc là suối nước nóng rồi chứ gì?",
+      "Ừm, lúc đầu anh tính thế đấy, nhưng nghe giới thiệu xong thì thấy trải nghiệm đủ thứ cũng không tệ nhỉ. Dạo này chẳng mấy khi có cơ hội hòa mình vào thiên nhiên nữa.",
+      "Được đấy chứ. Nhưng anh không ăn mì soba à?",
+      "Mì soba cũng khó lòng bỏ qua thật đấy, nhưng lần này chắc anh vẫn chọn trải nghiệm thôi.",
+      "Thế à, vậy một lộ trình là cái đó nhé. Còn em thì từ lúc xem trên phim truyền hình đã tò mò về lâu đài ở đây rồi, nên muốn đến xem thử một lần.",
+      "Vậy thì lần này mình chốt hai cái đó nhé.",
+      "Người phụ nữ đã chọn lộ trình nào?"
+    ],
+    "options_vi": [
+      "Lộ trình thư giãn",
+      "Lộ trình hào hứng",
+      "Lộ trình lãng mạn",
+      "Lộ trình tham lam"
+    ],
+    "explain_vi": "Trong phần giới thiệu, lộ trình tham quan lâu đài từng gây chú ý trên phim truyền hình là lộ trình lãng mạn 「ロマンコース」 (「ロマンコースでは、ドラマでも話題になりましたお城を訪ね…」). Khi người đàn ông đã chọn xong một lộ trình trải nghiệm thiên nhiên, người phụ nữ nêu rõ mong muốn của mình: 「私は、ドラマで見てからここのお城気になってて、度見てみたかったんだ」 (Em thì từ lúc xem trên phim truyền hình đã tò mò về lâu đài ở đây rồi, nên muốn đến xem thử một lần). Do đó, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Lộ trình thư giãn 「リラックスコース」 chỉ là dự đoán của người phụ nữ về sở thích của người đàn ông chứ bản thân cô không chọn.\nPhương án 2: Lộ trình hào hứng 「わくわくコース」 là lựa chọn của người đàn ông chứ không phải của người phụ nữ.\nPhương án 4: Lộ trình tham lam 「よくばりコース」 chỉ được người phụ nữ nhắc đến để hỏi xem người đàn ông có muốn ăn mì soba hay không, bản thân cô không chọn lộ trình này.",
+    "vocab": [
+      {
+        "w": "話題",
+        "r": "わだい",
+        "vi": "chủ đề bàn tán, đề tài nóng"
+      },
+      {
+        "w": "訪ねる",
+        "r": "たずねる",
+        "vi": "ghé thăm, viếng thăm"
+      },
+      {
+        "w": "味わう",
+        "r": "あじわう",
+        "vi": "thưởng thức, nếm trải"
+      },
+      {
+        "w": "名産",
+        "r": "めいさん",
+        "vi": "đặc sản địa phương"
+      },
+      {
+        "w": "気にかかる",
+        "r": "きにかかる",
+        "vi": "bận tâm, tò mò để ý"
+      }
+    ]
+  }
+]

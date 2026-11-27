@@ -1,0 +1,269 @@
+[
+  {
+    "id": "n2-2024-07-m1-1",
+    "script_vi": [
+      "Ở trường đại học, một nữ sinh và một nam sinh đang nói chuyện với nhau. Nam sinh sau đây sẽ làm gì trước tiên?",
+      "Nakamura này. Cậu đã dán áp phích hội thảo chuyên đề lên bảng tin rồi nhỉ. Cảm ơn cậu nhé.",
+      "Ừ, tớ còn việc gì khác cần chuẩn bị trước nữa không?",
+      "Chuẩn bị micro hay hội trường thì làm trước một ngày là được, còn bảng lịch trình ngày hôm đó cho nhân viên thì chưa có nên tớ muốn có cái này. Nhờ cậu làm trong tuần này được không?",
+      "A, được chứ.",
+      "Với lại tài liệu phát vào hôm diễn ra sự kiện là quan trọng nhất, vẫn chưa photo đúng không? 100 bản nhỉ?",
+      "A, về chuyện đó thì tài liệu từ phía các diễn giả vẫn chưa tập hợp đủ đâu.",
+      "Vậy à, toàn là những người bận rộn cả mà... Để tớ liên lạc ngay nhắc các diễn giả gửi tài liệu, gom đủ một cái là photo liền nhé. Tớ sẽ bảo họ nộp vào đầu tuần tới.",
+      "Vâng, tớ hiểu rồi.",
+      "Nam sinh sau đây sẽ làm gì trước tiên?"
+    ],
+    "options_vi": [
+      "Dán áp phích của hội thảo chuyên đề",
+      "Làm bảng lịch trình cho nhân viên vào ngày diễn ra sự kiện",
+      "Photo tài liệu phát vào ngày diễn ra sự kiện",
+      "Liên lạc với người thuyết trình"
+    ],
+    "explain_vi": "Nam sinh hỏi xem mình cần làm việc gì tiếp theo, và bạn nữ đã nhờ làm bảng lịch trình cho nhân viên với câu 「当日のスタッフ用のスケジュール表、これないから欲しいな。今週中にお願いしていい?」 (Bảng lịch trình ngày hôm đó cho nhân viên thì chưa có nên tớ muốn có, nhờ cậu làm trong tuần này được không). Về việc photo tài liệu phát trong ngày, do tài liệu của diễn giả chưa gom đủ nên bạn nữ bảo đợi gom đủ mới photo. Việc liên lạc với người thuyết trình thì chính bạn nữ sẽ lập tức nhận làm (「私から発表者に資料を送ってもらうようにすぐに連絡をするから」). Do đó, việc nam sinh phải làm tiếp theo là lập bảng lịch trình cho nhân viên, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Dán áp phích là việc nam sinh đã hoàn thành từ trước, như bạn nữ đã nói 「シンポジウムのポスター、掲示板に貼ってくれたんだね」.\nPhương án 3: Việc photo tài liệu chưa thể làm ngay vì tài liệu chưa tập hợp đủ, phải đợi gom xong mới photo (「集まり次第コピーしよう」).\nPhương án 4: Việc liên lạc với người thuyết trình để giục nộp tài liệu là do bạn nữ chủ động nhận làm (「私から発表者に資料を送ってもらうようにすぐに連絡をするから」), không phải nam sinh.",
+    "vocab": [
+      {
+        "w": "シンポジウム",
+        "r": "シンポジウム",
+        "vi": "hội thảo chuyên đề"
+      },
+      {
+        "w": "掲示板",
+        "r": "けいじばん",
+        "vi": "bảng tin"
+      },
+      {
+        "w": "配る",
+        "r": "くばる",
+        "vi": "phân phát"
+      },
+      {
+        "w": "集まり次第",
+        "r": "あつまりしだい",
+        "vi": "ngay sau khi tập hợp đủ"
+      },
+      {
+        "w": "週明け",
+        "r": "しゅうあけ",
+        "vi": "đầu tuần"
+      }
+    ]
+  },
+  {
+    "id": "n2-2024-07-m1-2",
+    "script_vi": [
+      "Ở siêu thị, cửa hàng trưởng nam và một nữ nhân viên đang nói chuyện với nhau. Nữ nhân viên sau đây sẽ làm gì trước tiên?",
+      "Chào buổi sáng, Morita. Hôm nay theo kế hoạch thì em sẽ làm công việc dán tem giảm giá lên một số sản phẩm nhỉ.",
+      "Dạ vâng. Em đang chuẩn bị rồi ạ.",
+      "À này, lúc bận rộn thế này nhờ em cũng ngại, nhưng em có thể vào kho đếm xem cà phê Minami còn mấy túi không? Nếu còn ít thì phải đặt hàng ngay trong hôm nay.",
+      "Dạ em hiểu rồi. Có gấp không ạ?",
+      "À, đợi làm xong việc dán tem đó rồi làm cũng được. Đếm xong số túi thì cứ để giấy ghi chú lên bàn tôi nhé.",
+      "Em rõ rồi ạ.",
+      "Khách đang xếp hàng đông ở quầy thu ngân nên tôi cũng phải ra phụ thu ngân ngay đây. Việc xếp hàng hóa đã dán tem giảm giá lên kệ cạnh quầy thu ngân thì để trước giờ mở cửa ngày mai mọi người cùng làm là được. Vậy nhờ em nhé.",
+      "Nữ nhân viên sau đây sẽ làm gì trước tiên?"
+    ],
+    "options_vi": [
+      "Dán tem giảm giá lên sản phẩm",
+      "Đếm số lượng cà phê Minami trong kho",
+      "Phụ giúp ở quầy thu ngân",
+      "Xếp sản phẩm lên kệ cạnh quầy thu ngân"
+    ],
+    "explain_vi": "Cửa hàng trưởng nhờ nữ nhân viên đếm số túi cà phê trong kho, nhưng khi cô hỏi có gấp không thì ông nói 「そのシールを貼る作業が終わってからでいいから」 (Cứ xong việc dán tem đó rồi làm cũng được). Điều này có nghĩa là công việc dán tem giảm giá lên sản phẩm vẫn phải làm trước tiên rồi mới đến việc kiểm đếm trong kho. Việc ra phụ quầy thu ngân là do cửa hàng trưởng làm, còn việc xếp hàng lên kệ thì để sáng mai mọi người cùng làm. Do đó, việc nữ nhân viên phải làm ngay sau đây là dán tem giảm giá lên sản phẩm, đáp án đúng là phương án số 1.",
+    "traps_vi": "Phương án 2: Việc vào kho đếm cà phê được dặn làm sau khi dán tem xong (「そのシールを貼る作業が終わってからでいいから」).\nPhương án 3: Việc ra phụ quầy thu ngân là do cửa hàng trưởng tự đi làm vì đông khách (「私もすぐレジを手伝わなきゃいけなくて」), không phải việc của nữ nhân viên.\nPhương án 4: Việc xếp hàng đã dán tem lên kệ cạnh quầy thu ngân được hoãn lại đến trước giờ mở cửa sáng mai mọi người cùng làm (「明日の開店前にみんなですればいい」).",
+    "vocab": [
+      {
+        "w": "割引き",
+        "r": "わりびき",
+        "vi": "chiết khấu, giảm giá"
+      },
+      {
+        "w": "値引き",
+        "r": "ねびき",
+        "vi": "hạ giá, giảm giá"
+      },
+      {
+        "w": "倉庫",
+        "r": "そうこ",
+        "vi": "nhà kho"
+      },
+      {
+        "w": "レジ",
+        "r": "レジ",
+        "vi": "quầy thu ngân"
+      },
+      {
+        "w": "開店",
+        "r": "かいてん",
+        "vi": "mở cửa hàng"
+      }
+    ]
+  },
+  {
+    "id": "n2-2024-07-m1-3",
+    "script_vi": [
+      "Ở một nhà xuất bản, người phụ nữ và người đàn ông đang nói chuyện với nhau. Người đàn ông phải chụp ảnh về cái gì?",
+      "Xin lỗi anh nhé, nghe nói anh sẽ đi chụp ảnh quán mì soba đăng lên tạp chí thay cho tôi, cảm ơn anh nhiều.",
+      "À vâng. Là quán mì soba trước ga Midori đúng không?",
+      "Vâng. Để tôi giải thích nhé. Thông thường tạp chí này sẽ xin chụp ảnh món ăn được yêu thích nhất của quán, nhưng lần này bức ảnh đó sẽ do phía quán cung cấp.",
+      "Vâng, tôi hiểu rồi.",
+      "Còn về việc chụp quang cảnh bên trong quán thì quán đã cho phép rồi. Anh hãy chụp sao cho không dính khách hàng vào nhé. Ảnh người nấu nướng thì tùy từng quán có thể đăng, nhưng quán này thì nghe nói không được phép đăng.",
+      "Vâng.",
+      "Ảnh lối vào nhìn từ bên ngoài phụ thuộc vào thời tiết nên hôm nọ, nhân ngày trời đẹp tôi đã chụp xong rồi nên không cần nữa. Trăm sự nhờ anh nhé.",
+      "Tôi hiểu rồi.",
+      "Người đàn ông phải chụp ảnh về cái gì?"
+    ],
+    "options_vi": [
+      "Món ăn được yêu thích nhất của quán",
+      "Quang cảnh bên trong quán",
+      "Hình ảnh người đầu bếp của quán",
+      "Quang cảnh lối vào của quán"
+    ],
+    "explain_vi": "Người phụ nữ giải thích cụ thể từng hạng mục chụp ảnh cho người đàn ông, trong đó nhấn mạnh 「それから店内の様子の撮影についてはお店に許可をいただいています。お客様が写り込まないように撮影をお願いしますね」 (Về việc chụp quang cảnh trong quán thì đã được cho phép, anh nhờ chụp đừng để dính khách hàng vào nhé). Về các bức ảnh khác, ảnh món ăn nổi tiếng sẽ do phía quán tự cung cấp, ảnh người nấu bếp thì quán không cho phép đăng, còn ảnh lối vào thì người phụ nữ đã tự chụp từ hôm trước. Do đó, người đàn ông chỉ phải chụp quang cảnh bên trong quán, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Ảnh món ăn nổi tiếng nhất sẽ do phía quán tự cung cấp chứ không cần người đàn ông chụp (「今回この写真はお店から提供していただくことになっています」).\nPhương án 3: Ảnh người nấu nướng thì phía quán thông báo là không được phép đăng tải (「こちらは掲載不可とのことです」).\nPhương án 4: Ảnh lối vào nhìn từ bên ngoài thì người phụ nữ đã tranh thủ ngày đẹp trời đi chụp xong từ trước rồi (「先日、天気が良い日に済ませてきましたので結構です」).",
+    "vocab": [
+      {
+        "w": "載せる",
+        "r": "のせる",
+        "vi": "đăng tải (lên báo, tạp chí)"
+      },
+      {
+        "w": "提供",
+        "r": "ていきょう",
+        "vi": "cung cấp"
+      },
+      {
+        "w": "撮影",
+        "r": "さつえい",
+        "vi": "việc quay phim, chụp ảnh"
+      },
+      {
+        "w": "写り込む",
+        "r": "うつりこむ",
+        "vi": "dính vào khung hình, lọt vào ảnh"
+      },
+      {
+        "w": "掲載",
+        "r": "けいさい",
+        "vi": "đăng tải, đăng bài"
+      },
+      {
+        "w": "左右する",
+        "r": "さゆうする",
+        "vi": "chi phối, ảnh hưởng"
+      }
+    ]
+  },
+  {
+    "id": "n2-2024-07-m1-4",
+    "script_vi": [
+      "Ở trường tiếng Nhật, một nữ nhân viên và nam trưởng phòng đang nói chuyện với nhau. Nữ nhân viên sau đây sẽ làm gì trước tiên?",
+      "Trưởng phòng ơi, về buổi tiệc tốt nghiệp ngày mai thì sau đây cần làm gì nữa ạ?",
+      "Quà lưu niệm tặng cho các bạn tốt nghiệp em đã cho vào túi chưa?",
+      "Dạ vẫn chưa được giao đến đâu ạ.",
+      "À, đồ lưu niệm thì 3 giờ mới giao nhỉ. Còn 1 tiếng nữa cơ à... Vậy thì bình hoa ở lối vào hội trường, em bê cái đó lên sân khấu giúp tôi được không?",
+      "Vâng, bình hoa ạ.",
+      "Với lại trong lúc chờ quà lưu niệm đến, em dán giấy ghi tên người tham dự lên ghế giúp tôi nhé? À phải rồi, tiện lúc chưa quên tôi dặn luôn là đầu giờ sáng mai nhờ em tổng duyệt lời chào mừng với bạn Nguyen đại diện học sinh tốt nghiệp nhé.",
+      "Vâng, em hiểu rồi ạ.",
+      "À, việc chuyển bình hoa thì lỡ làm rơi vỡ thì nguy hiểm nên sau khi chuẩn bị quà lưu niệm xong tôi sẽ làm cùng em nhé.",
+      "Dạ vâng.",
+      "Nữ nhân viên sau đây sẽ làm gì trước tiên?"
+    ],
+    "options_vi": [
+      "Cho quà lưu niệm vào túi",
+      "Bê bình hoa lên sân khấu",
+      "Dán giấy ghi tên người tham dự lên ghế",
+      "Luyện tập chào hỏi với đại diện học sinh"
+    ],
+    "explain_vi": "Ban đầu nam trưởng phòng định nhờ bê bình hoa, nhưng sau đó đã đổi ý bảo 「花瓶の移動なんだけど、落とすといけないから記念品の準備の後で私と一緒にやりましょうか」 (Bê bình hoa thì sợ rơi vỡ nên để sau khi chuẩn bị quà lưu niệm tôi làm cùng em nhé). Về quà lưu niệm thì 1 tiếng nữa mới giao tới, và trưởng phòng đã dặn 「記念品の到着を待ってる間、出席者の名前を書いた紙を椅子に貼ってくれない?」 (Trong lúc đợi quà lưu niệm đến, em dán giấy ghi tên người tham dự lên ghế giúp tôi nhé). Do đó, việc nữ nhân viên phải làm ngay trước mắt trong lúc chờ đợi là dán giấy tên lên ghế, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Quà lưu niệm 1 tiếng nữa mới giao đến (「記念品の納品は3時だったね。あと1時間か」), nên chưa thể cho vào túi ngay bây giờ.\nPhương án 2: Việc bê bình hoa ban đầu được nhắc đến nhưng trưởng phòng đã đổi ý, để lát nữa sau khi chuẩn bị quà xong hai người sẽ cùng bê vì sợ làm rơi vỡ (「記念品の準備の後で私と一緒にやりましょうか」).\nPhương án 4: Việc luyện tập màn chào hỏi với đại diện tốt nghiệp được giao làm vào sáng sớm ngày mai (「明日の朝一番に卒業生代表のグエンさんと挨拶のリハーサルをお願いね」).",
+    "vocab": [
+      {
+        "w": "記念品",
+        "r": "きねんひん",
+        "vi": "quà lưu niệm"
+      },
+      {
+        "w": "納品",
+        "r": "のうひん",
+        "vi": "việc giao hàng"
+      },
+      {
+        "w": "花瓶",
+        "r": "かびん",
+        "vi": "bình hoa"
+      },
+      {
+        "w": "リハーサル",
+        "r": "リハーサル",
+        "vi": "buổi tổng duyệt, tập dượt"
+      },
+      {
+        "w": "朝一番",
+        "r": "あさいちばん",
+        "vi": "đầu giờ sáng, việc làm đầu tiên vào buổi sáng"
+      }
+    ]
+  },
+  {
+    "id": "n2-2024-07-m1-5",
+    "script_vi": [
+      "Ở trường đại học, một nữ sinh và một nam sinh đang nói chuyện với nhau. Nữ sinh sau đây sẽ làm gì?",
+      "Tanaka này, nghe này. Hôm qua tớ để xe đạp ở trước ga, nhưng lúc định lấy xe đi về thì chẳng thấy xe đâu... Ở dưới đất chỗ tớ dựng xe có dán một tờ giấy ghi là 'Đã di dời do nằm trong khu vực cấm đỗ xe đạp'.",
+      "Khu vực trước ga là ngoài bãi đỗ xe ra thì không được đỗ xe đâu đấy.",
+      "Thế à. Giờ tớ phải làm sao đây? Xe đạp thì lên đồn cảnh sát lấy về à?",
+      "Tớ nghĩ không phải đồn cảnh sát đâu... Tờ giấy dán ở đó không ghi nơi lưu giữ xe à?",
+      "Tớ không đọc kỹ nữa.",
+      "Ừm, nếu vậy thì trên trang web của ủy ban thành phố có ghi đấy, cậu kiểm tra xem. Muốn đi lấy thì sau khi tra cứu xong mới đi chứ.",
+      "Tớ hiểu rồi.",
+      "Hình như cần có giấy tờ tùy thân đấy. À, lại còn cần tiền nữa. Khi nhận xe là phải nộp tiền đấy.",
+      "Phải nộp tiền nữa á?",
+      "Ừ, phí lưu giữ xe đạp đấy.",
+      "Nữ sinh sau đây sẽ làm gì?"
+    ],
+    "options_vi": [
+      "Tìm xe đạp ở trước ga",
+      "Đến ủy ban thành phố để lấy xe đạp về",
+      "Tra cứu nơi lưu giữ xe đạp",
+      "Nộp tiền ở đồn cảnh sát"
+    ],
+    "explain_vi": "Khi biết xe đạp bị di dời do đỗ ở khu vực cấm và nữ sinh không đọc kỹ nơi giữ xe trên tờ giấy dán tại chỗ đỗ, nam sinh đã khuyên cô tra cứu trên trang web: 「えーっと、そしたら市役所のホームページに書いてあるから確認して。取りに行くならそれからだよ」 (Nếu vậy thì trên trang web của ủy ban thành phố có ghi đấy, cậu kiểm tra xem. Muốn đi lấy thì sau khi tra cứu xong mới đi chứ). Nữ sinh đã đồng ý với lời khuyên này bằng câu 「わかった」 (Tớ hiểu rồi). Do đó, việc nữ sinh cần làm tiếp theo là tra cứu thông tin địa điểm lưu giữ xe đạp, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Nữ sinh đã biết rõ xe mình bị di dời vì đỗ ở khu vực cấm chứ không phải bị thất lạc hay cần đi tìm ở trước ga (「駐輪禁止区域のため移動しました」).\nPhương án 2: Xe đạp được đưa về bãi tạm giữ chứ chưa chắc ở ủy ban, và nam sinh cũng dặn phải tra cứu thông tin xong xuôi mới đi lấy xe (「取りに行くならそれからだよ」).\nPhương án 4: Nam sinh khẳng định không phải lấy xe hay nộp tiền ở đồn cảnh sát (「警察じゃないと思うけど」), mà tiền phí lưu giữ sẽ nộp khi đến nhận lại xe.",
+    "vocab": [
+      {
+        "w": "駐輪禁止",
+        "r": "ちゅうりんきんし",
+        "vi": "cấm đỗ xe đạp"
+      },
+      {
+        "w": "区域",
+        "r": "くいき",
+        "vi": "khu vực"
+      },
+      {
+        "w": "預かり場所",
+        "r": "あずかりばしょ",
+        "vi": "nơi lưu giữ, địa điểm tạm giữ"
+      },
+      {
+        "w": "市役所",
+        "r": "しやくしょ",
+        "vi": "ủy ban thành phố"
+      },
+      {
+        "w": "ホームページ",
+        "r": "ホームページ",
+        "vi": "trang chủ, trang web"
+      },
+      {
+        "w": "身分証明書",
+        "r": "みぶんしょうめいしょ",
+        "vi": "giấy tờ tùy thân"
+      },
+      {
+        "w": "預かり料",
+        "r": "あずかりりょう",
+        "vi": "phí lưu giữ, phí trông giữ xe"
+      }
+    ]
+  }
+]

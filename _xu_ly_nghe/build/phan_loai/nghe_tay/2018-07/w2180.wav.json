@@ -1,0 +1,131 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "d:\\N2\\_cong_cu\\whisper_I\\models\\ggml-small.bin",
+		"language": "ja",
+		"translate": false
+	},
+	"result": {
+		"language": "ja"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:07,140"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 7140
+			},
+			"text": "5分でお1人8000円です うーんやっぱり温泉がある方がいいなぁ"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,140",
+				"to": "00:00:13,840"
+			},
+			"offsets": {
+				"from": 7140,
+				"to": 13840
+			},
+			"text": "台のくまでバスで10分ぐらいならいいか 少しでも安い方がいいから"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,840",
+				"to": "00:00:17,720"
+			},
+			"offsets": {
+				"from": 13840,
+				"to": 17720
+			},
+			"text": "ここ予約お願いできますか"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:21,880",
+				"to": "00:00:27,160"
+			},
+			"offsets": {
+				"from": 21880,
+				"to": 27160
+			},
+			"text": "女の人はどこを予約することにしましたか"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,320",
+				"to": "00:00:31,360"
+			},
+			"offsets": {
+				"from": 27320,
+				"to": 31360
+			},
+			"text": "1 花旅館"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:32,560",
+				"to": "00:00:36,720"
+			},
+			"offsets": {
+				"from": 32560,
+				"to": 36720
+			},
+			"text": "2 緑ホテル"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:37,800",
+				"to": "00:00:42,160"
+			},
+			"offsets": {
+				"from": 37800,
+				"to": 42160
+			},
+			"text": "3 浅日旅館"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:43,320",
+				"to": "00:00:47,760"
+			},
+			"offsets": {
+				"from": 43320,
+				"to": 47760
+			},
+			"text": "4 ホテル森山"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:57,320",
+				"to": "00:01:04,880"
+			},
+			"offsets": {
+				"from": 57320,
+				"to": 64880
+			},
+			"text": "2番 地域の合唱サークルのリーダーとメンバーが話しています"
+		}
+	]
+}

@@ -1,0 +1,98 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "d:\\N2\\_cong_cu\\whisper_I\\models\\ggml-small.bin",
+		"language": "ja",
+		"translate": false
+	},
+	"result": {
+		"language": "ja"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:12,000"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 12000
+			},
+			"text": "これから音を聴いてください。音がよく聴こえない時は、手を挙げてください。"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,000",
+				"to": "00:00:33,000"
+			},
+			"offsets": {
+				"from": 12000,
+				"to": 33000
+			},
+			"text": "天気がいいから散歩しましょう。"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:33,000",
+				"to": "00:00:42,000"
+			},
+			"offsets": {
+				"from": 33000,
+				"to": 42000
+			},
+			"text": "2025年第2回日本語能力試験「超会N2」"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:42,000",
+				"to": "00:01:03,000"
+			},
+			"offsets": {
+				"from": 42000,
+				"to": 63000
+			},
+			"text": "これからN2の「超会試験」を始めます。問題用紙に目もをとっても構いません。"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:03,000",
+				"to": "00:01:13,000"
+			},
+			"offsets": {
+				"from": 63000,
+				"to": 73000
+			},
+			"text": "問題がよく見えない時も手を挙げてください。いつでもいいです。"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:34,000",
+				"to": "00:01:43,000"
+			},
+			"offsets": {
+				"from": 94000,
+				"to": 103000
+			},
+			"text": "では、練習しましょう。"
+		}
+	]
+}

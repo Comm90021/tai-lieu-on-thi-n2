@@ -1,0 +1,235 @@
+[
+  {
+    "id": "n2-2013-07-m1-1",
+    "script_vi": [
+      "Ở công ty, một người phụ nữ và một người đàn ông đang nói chuyện với nhau. Người đàn ông sẽ mang theo những gì đến cuộc họp?",
+      "Chiều nay là cuộc họp với bên Asahi Shoji đấy. Những thứ cần mang theo, anh đã chuẩn bị xong chưa?",
+      "Vâng. Tôi mang bản đề xuất, catalog và bảng báo giá có được không ạ?",
+      "Ừ, bản đề xuất là đương nhiên rồi, cả catalog nữa, mình cũng đưa cho họ nhé. Còn báo giá thì đợi thảo luận kỹ hơn chút nữa rồi đưa có phải tốt hơn không?",
+      "Vậy ạ? Tôi cứ nghĩ là những con số có thể đưa ra ở giai đoạn này thì nên đưa ra luôn.",
+      "Ừm, những chuyện dính dáng đến tiền nong thì chúng ta hãy cẩn thận nhé.",
+      "Vâng, tôi hiểu rồi.",
+      "Người đàn ông sẽ mang theo những gì đến cuộc họp?"
+    ],
+    "options_vi": [
+      "Chỉ bản đề xuất",
+      "Bản đề xuất và catalog",
+      "Bản đề xuất và bảng báo giá",
+      "Catalog và bảng báo giá"
+    ],
+    "explain_vi": "Người phụ nữ yêu cầu mang theo bản đề xuất và catalog qua câu 「提案書はもちろん、カタログも渡しておきましよう」(Bản đề xuất là đương nhiên rồi, cả catalog nữa, mình cũng đưa cho họ nhé). Đối với bảng báo giá, người phụ nữ khuyên chưa nên đưa vội vì chuyện tiền bạc cần thận trọng qua câu 「見積もりは、もう少し話を詰めたうえでのほうがいいんじゃないですか」(Báo giá thì đợi thảo luận kỹ hơn chút nữa rồi đưa có phải tốt hơn không). Người đàn ông đã đồng ý không mang bảng báo giá nữa. Do đó, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Người nghe dễ nhầm nếu chỉ nghe thấy 「提案書はもちろん」 mà bỏ sót vế sau người phụ nữ yêu cầu đưa thêm cả catalog.\nPhương án 3: Bảng báo giá 「見積書」 do người đàn ông đề xuất ban đầu nhưng đã bị cấp trên gạt đi, yêu cầu bàn bạc kỹ rồi mới đưa ra sau.\nPhương án 4: Thiếu bản đề xuất 「提案書」, tài liệu quan trọng nhất bắt buộc phải mang theo.",
+    "vocab": [
+      {
+        "w": "打ち合わせ",
+        "r": "うちあわせ",
+        "vi": "cuộc họp, trao đổi công việc"
+      },
+      {
+        "w": "提案書",
+        "r": "ていあんしょ",
+        "vi": "bản đề xuất, bản kiến nghị"
+      },
+      {
+        "w": "見積もり",
+        "r": "みつもり",
+        "vi": "bảng báo giá, ước tính chi phí"
+      },
+      {
+        "w": "詰める",
+        "r": "つめる",
+        "vi": "bàn bạc kỹ lưỡng, chốt chi tiết"
+      },
+      {
+        "w": "絡む",
+        "r": "からむ",
+        "vi": "liên quan, dính dáng đến"
+      },
+      {
+        "w": "慎重",
+        "r": "しんちょう",
+        "vi": "thận trọng, cẩn trọng"
+      }
+    ]
+  },
+  {
+    "id": "n2-2013-07-m1-2",
+    "script_vi": [
+      "Một người phụ nữ và một người đàn ông đang nói chuyện qua điện thoại. Người đàn ông bây giờ sẽ làm gì?",
+      "Alo?",
+      "Alo Shimatani à, cậu đang ở đâu thế? Tớ đã tới trước hội trường hòa nhạc rồi này.",
+      "Xin lỗi nhé, tàu bị trễ nên tớ mới vừa tới ga thôi. Chắc mất khoảng 15 phút nữa.",
+      "Tớ biết rồi. Vậy tớ đứng chờ quanh khu vực trước quầy vé nhé.",
+      "Phiền cậu chút, cậu xếp hàng trước ở lối vào giúp tớ được không? Buổi hòa nhạc hôm nay là ghế ngồi tự do, nên nếu không vào sớm thì không lấy được chỗ đẹp đâu.",
+      "Nhưng tớ đâu có giữ vé, làm sao vào được. Cả hai vé đều do Suzuki cầm mà.",
+      "Không sao đâu. Tớ nghĩ tớ sẽ đến kịp trước khi hội trường mở cửa và bắt đầu cho khách vào.",
+      "Được rồi, tớ hiểu rồi.",
+      "Người đàn ông bây giờ sẽ làm gì?"
+    ],
+    "options_vi": [
+      "Chờ người phụ nữ ở ga",
+      "Xếp hàng trước lối vào hội trường",
+      "Ngồi vào ghế chờ",
+      "Mua vé"
+    ],
+    "explain_vi": "Người đàn ông ban đầu định đứng chờ ở quầy vé, nhưng người phụ nữ đã nhờ anh xếp hàng trước ở cửa ra vào qua câu 「先に入口の前で並んでてくれる?」(Cậu xếp hàng trước ở lối vào giúp tớ được không?). Dù người đàn ông lo lắng việc chưa có vé, người phụ nữ cam đoan sẽ đến kịp trước khi mở cửa vào, và người đàn ông đã đồng ý làm theo. Do đó, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Người phụ nữ bảo tàu trễ và vừa đến ga, nhưng dặn người đàn ông ở lại hội trường xếp hàng chứ không bảo anh ra ga đón hay chờ.\nPhương án 3: Chỗ ngồi là vé tự do 「自由席」, phải xếp hàng sớm để vào lấy chỗ chứ chưa vào được hội trường để ngồi chờ.\nPhương án 4: Vé đã có người bạn khác giữ sẵn, người đàn ông không cần phải đi mua vé.",
+    "vocab": [
+      {
+        "w": "自由席",
+        "r": "じゆうせき",
+        "vi": "chỗ ngồi tự do (không đánh số)"
+      },
+      {
+        "w": "入場",
+        "r": "にゅうじょう",
+        "vi": "vào cửa, vào hội trường"
+      },
+      {
+        "w": "遅れる",
+        "r": "おくれる",
+        "vi": "chậm, trễ (giờ, chuyến tàu)"
+      }
+    ]
+  },
+  {
+    "id": "n2-2013-07-m1-3",
+    "script_vi": [
+      "Ở trường đại học, một nam sinh và một nữ sinh đang nói chuyện với nhau. Nam sinh sau đây trước tiên phải làm gì?",
+      "Buổi học nhóm tháng tới tình hình thế nào rồi?",
+      "Tháng sau phòng học quen thuộc không dùng được vì đang sửa chữa. Thế nên tớ đã mượn phòng họp của thư viện rồi.",
+      "À, ra là vậy à.",
+      "Cậu gửi email thông báo cho mọi người giúp tớ được không?",
+      "Ừ, tớ biết rồi.",
+      "Á, trước đó phải chốt một người dẫn dắt chương trình đã, không chốt người đó thì đâu phát thông báo được.",
+      "Ừ nhỉ, vẫn còn khoảng 3 người chưa từng làm vai trò này đúng không.",
+      "Ừ, tớ có lập danh sách hội viên mới rồi đấy, cậu kiểm tra danh sách đó rồi nhờ người ta giúp nhé.",
+      "Ok.",
+      "Nam sinh sau đây trước tiên phải làm gì?"
+    ],
+    "options_vi": [
+      "Đặt phòng ở thư viện",
+      "Gửi email thông báo",
+      "Nhờ người dẫn dắt chương trình",
+      "Lập danh sách hội viên mới"
+    ],
+    "explain_vi": "Ban đầu nữ sinh nhờ nam sinh gửi email thông báo, nhưng sau đó lập tức đổi ý và yêu cầu làm việc khác trước qua câu 「あっその前に進行役一人決めなきや」(Á, trước đó phải chốt một người dẫn dắt chương trình đã). Nữ sinh bảo đã có danh sách hội viên mới rồi và yêu cầu 「それで確認してお願いしといて」(Hãy kiểm tra danh sách đó rồi đi nhờ người ta nhé). Do đó, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Phòng họp thư viện đã được nữ sinh mượn xong từ trước qua câu 「借りといたよ」.\nPhương án 2: Gửi email thông báo là việc làm sau, phải tìm được người dẫn dắt thì mới có thông tin để gửi thông báo 「それ決めないと案内出せないよね」.\nPhương án 4: Danh sách hội viên mới đã được nữ sinh lập sẵn từ trước qua câu 「新しい会員リストをつくってあるから」, nam sinh chỉ việc xem danh sách đó.",
+    "vocab": [
+      {
+        "w": "進行役",
+        "r": "しんこうやく",
+        "vi": "người điều phối, người dẫn chương trình"
+      },
+      {
+        "w": "勉強会",
+        "r": "べんきょうかい",
+        "vi": "buổi học nhóm, buổi nghiên cứu"
+      },
+      {
+        "w": "工事中",
+        "r": "こうじちゅう",
+        "vi": "đang thi công, đang sửa chữa"
+      },
+      {
+        "w": "依頼",
+        "r": "いらい",
+        "vi": "nhờ vả, yêu cầu"
+      }
+    ]
+  },
+  {
+    "id": "n2-2013-07-m1-4",
+    "script_vi": [
+      "Ở trường đại học, một cán bộ đang phổ biến về học bổng. Ngoài đơn xin học bổng, sinh viên phải nộp thêm giấy tờ gì?",
+      "Chào các bạn tân sinh viên, chúc mừng các bạn đã nhập học. Sau đây tôi xin giải thích về các giấy tờ cần thiết để xin học bổng. Trước hết, xin mời các bạn nhìn vào tờ đơn xin vừa được phát. Tại đây các bạn sẽ điền họ tên, địa chỉ và lý do nộp đơn. Lý do nộp đơn là điểm mấu chốt quan trọng trong quá trình xét duyệt nên các bạn hãy viết thật cẩn thận. Mã số sinh viên cũng bắt buộc phải ghi. Số này có trên thẻ sinh viên nên xin hãy chú ý để không ghi nhầm. Tiếp theo, các bạn cần phải có thư giới thiệu, hãy nhờ giảng viên phụ trách viết thư giới thiệu cho nhé. Thông thường thì bảng điểm cũng cần thiết, nhưng các bạn đều đã nộp bảng điểm thời cấp ba rồi nên lần này không cần phải nộp lại nữa.",
+      "Ngoài đơn xin học bổng, sinh viên phải nộp thêm giấy tờ gì?"
+    ],
+    "options_vi": [
+      "Giấy trình bày lý do nộp đơn",
+      "Bản sao thẻ sinh viên",
+      "Thư giới thiệu",
+      "Bảng điểm thành tích"
+    ],
+    "explain_vi": "Người phổ biến nêu rõ ngoài đơn xin 「申請用紙」 thì giấy tờ cần nộp là thư giới thiệu qua câu 「推薦書が必要です推薦書は担当の先生にお願いして書いてもらってください」(Cần có thư giới thiệu, hãy nhờ giảng viên phụ trách viết thư giới thiệu cho nhé). Lý do viết luôn vào đơn chứ không tách riêng, bảng điểm cấp ba đã nộp trước đó nên không phải nộp lại. Do đó, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Lý do xin học bổng được viết trực tiếp vào tờ đơn xin vừa phát 「ここに名前と住所、申請する理由を書きます」 chứ không phải nộp một tờ giấy trình bày lý do riêng biệt.\nPhương án 2: Thẻ sinh viên chỉ được nhắc đến như nguồn để tra mã số sinh viên điền vào đơn, không có yêu cầu nộp bản sao.\nPhương án 4: Bảng điểm 「成績証明書」 đã được nộp từ hồi cấp ba nên lần này không cần nộp lại 「今回改めて出す必要はありません」.",
+    "vocab": [
+      {
+        "w": "奨学金",
+        "r": "しょうがくきん",
+        "vi": "học bổng"
+      },
+      {
+        "w": "申請",
+        "r": "しんせい",
+        "vi": "nộp đơn, đăng ký xin"
+      },
+      {
+        "w": "推薦書",
+        "r": "すいせんしょ",
+        "vi": "thư giới thiệu"
+      },
+      {
+        "w": "選考",
+        "r": "せんこう",
+        "vi": "tuyển chọn, xét duyệt"
+      },
+      {
+        "w": "成績証明書",
+        "r": "せいせきしょうめいしょ",
+        "vi": "bảng điểm, chứng nhận thành tích"
+      }
+    ]
+  },
+  {
+    "id": "n2-2013-07-m1-5",
+    "script_vi": [
+      "Ở công ty, một người đàn ông và một người phụ nữ đang nói chuyện với nhau. Người đàn ông hôm nay từ giờ trở đi phải làm việc gì?",
+      "Thưa giám đốc bộ phận, tôi đã tổng hợp báo cáo chuyến đi thị sát hôm trước cùng chị rồi ạ, chính là bản này đây ạ.",
+      "Cảm ơn cậu vì đã làm việc đến muộn thế này nhé. À, tôi quên mất chưa nói, mấy con số này sau đó đã phát sinh thay đổi đấy.",
+      "Vậy ạ? Thế thì tôi sẽ kiểm tra lại và cập nhật số liệu mới vào.",
+      "Phiền cậu nhé. À, tệp điện tử của báo cáo này, hình như trước đó tôi có nhờ cậu gửi cho tôi, nhưng vì có phát sinh chỉnh sửa nên cậu cứ đợi sửa xong hết rồi hãy gửi nhé.",
+      "Vâng, tôi hiểu rồi. Thêm nữa, đây là những tờ ghi chú trong chuyến thị sát mà tôi đã mượn từ giám đốc bộ phận ạ.",
+      "Cậu đã tổng hợp xong rồi thì tôi không cần nữa đâu. Trong đó có cả thông tin cá nhân nên trước khi về cậu hãy cho vào máy hủy tài liệu rồi vứt đi giúp tôi nhé.",
+      "Tôi rõ rồi ạ. Vậy tôi xin phép đi chỉnh sửa số liệu.",
+      "Hôm nay muộn thế này rồi, để dành sang ngày mai đi. Tối nay tôi sẽ xem kỹ lại bản báo cáo. Có thể sẽ còn phát sinh chỉnh sửa nữa nên việc in ấn thì nhờ cậu in sau khi đã kiểm tra toàn bộ nhé.",
+      "Vâng, tôi hiểu rồi. Vậy hôm nay tôi chỉ làm nốt việc này rồi xin phép ra về.",
+      "Người đàn ông hôm nay từ giờ trở đi phải làm việc gì?"
+    ],
+    "options_vi": [
+      "Chỉnh sửa các con số trong bản báo cáo",
+      "Gửi tệp điện tử của bản báo cáo cho giám đốc bộ phận",
+      "Cho các tờ ghi chú vào máy hủy tài liệu",
+      "In bản báo cáo"
+    ],
+    "explain_vi": "Người đàn ông định sửa số liệu ngay nhưng giám đốc bộ phận bảo hoãn sang mai vì đã muộn qua câu 「今日はもうこんな時間だし、あしたに回して」(Hôm nay muộn thế này rồi, để sang ngày mai đi). Việc duy nhất người phụ nữ yêu cầu phải làm trước khi về hôm nay là tiêu hủy ghi chú có thông tin cá nhân: 「個人情報もあるし、帰る前にシュレッダーにかけて、捨てておいてください」(Trong đó có cả thông tin cá nhân nên trước khi về cậu hãy cho vào máy hủy tài liệu rồi vứt đi nhé). Do đó, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Việc chỉnh sửa số liệu được dặn hoãn lại sang ngày mai 「今日はもうこんな時間だし、あしたに回して」.\nPhương án 2: Tệp điện tử được yêu cầu chỉ gửi sau khi đã hoàn thành toàn bộ chỉnh sửa 「送るのは全部修正が済んでからにしてくれる」 chứ không gửi ngay hôm nay.\nPhương án 4: Việc in ấn tài liệu chỉ được thực hiện sau khi đã kiểm tra và hoàn tất mọi chỉnh sửa 「印刷は全部確認したあとでお願いします」.",
+    "vocab": [
+      {
+        "w": "視察",
+        "r": "しさつ",
+        "vi": "chuyến khảo sát, thị sát"
+      },
+      {
+        "w": "反映",
+        "r": "はんえい",
+        "vi": "phản ánh, cập nhật vào"
+      },
+      {
+        "w": "シュレッダー",
+        "r": "シュレッダー",
+        "vi": "máy hủy tài liệu"
+      },
+      {
+        "w": "目を通す",
+        "r": "めをとおす",
+        "vi": "xem qua, đọc lướt qua"
+      },
+      {
+        "w": "回す",
+        "r": "まわす",
+        "vi": "chuyển sang, dời sang (ngày mai)"
+      }
+    ]
+  }
+]

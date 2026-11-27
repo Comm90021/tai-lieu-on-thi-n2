@@ -1,0 +1,45 @@
+[
+  {
+    "id": "n2-2015-07-m1-4",
+    "script_vi": [
+      "Bạn đang nghe tin nhắn trong hộp thư thoại. Cần phải gửi hành lý đến vào lúc nào?",
+      "Tôi là Watanabe ở khách sạn Shiratori. Cảm ơn quý khách đã luôn ủng hộ. Lần này chúng tôi rất cảm ơn vì quý khách đã chọn khách sạn chúng tôi làm địa điểm tổ chức sự kiện. Về vấn đề hành lý dùng cho sự kiện vào ngày mùng 7 tháng sau, do hội trường vẫn có sự kiện khác sử dụng đến tận tối ngày mùng 6 của ngày hôm trước, nên cho dù quý khách có gửi đến trước thì chúng tôi cũng không thể giữ giúp tại hội trường được. Thật vô cùng xin lỗi. Vì dịch vụ chuyển phát nhanh có thể chỉ định thời gian nhận, nên thật áy náy nhưng không biết quý khách có thể gửi để hành lý đến vào buổi sáng ngày mùng 7 được không ạ? Sự kiện bắt đầu lúc 6 giờ tối nên tôi nghĩ việc chuẩn bị sẽ hoàn toàn kịp thời gian. Rất mong nhận được sự hợp tác của quý khách.",
+      "Cần phải gửi hành lý đến vào lúc nào?"
+    ],
+    "options_vi": [
+      "Buổi sáng ngày hôm trước sự kiện",
+      "Buổi chiều ngày hôm trước sự kiện",
+      "Buổi sáng ngày diễn ra sự kiện",
+      "Buổi chiều ngày diễn ra sự kiện"
+    ],
+    "explain_vi": "Người gọi từ khách sạn thông báo rằng hội trường bận sự kiện khác tới tận tối ngày mùng 6 (ngày hôm trước) nên không thể nhận giữ đồ trước. Sau đó, nhân viên khách sạn đã đưa ra yêu cầu cụ thể: 「恐縮ではございますが、七日の午前中に着くようにお送りいただけないでしようか」 (Thật áy náy nhưng không biết quý khách có thể gửi để đồ đến vào buổi sáng ngày mùng 7 được không ạ?). Ngày mùng 7 chính là ngày diễn ra sự kiện (「イベント当日」). Do đó, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Dễ nhầm vì nghe thấy mốc 「前日の六日」 (ngày mùng 6 hôm trước), nhưng khách sạn đã từ chối nhận đồ vào ngày này vì hội trường đang có sự kiện khác dùng đến tận tối.\nPhương án 2: Dễ nhầm nếu suy đoán gửi chiều hôm trước là được, nhưng thực tế hội trường bị chiếm chỗ đến tận tối hôm trước nên khách sạn không nhận gửi trước ngày diễn ra sự kiện.\nPhương án 4: Dễ nhầm vì sự kiện bắt đầu lúc 6 giờ tối (「夜六時スタート」), nhưng nhân viên khách sạn dặn gửi đến từ sáng để có đủ thời gian chuẩn bị.",
+    "vocab": [
+      {
+        "w": "預かる",
+        "r": "あずかる",
+        "vi": "trông nom, cất giữ"
+      },
+      {
+        "w": "宅配便",
+        "r": "たくはいびん",
+        "vi": "dịch vụ giao hàng tận nơi"
+      },
+      {
+        "w": "指定",
+        "r": "してい",
+        "vi": "chỉ định, hẹn trước"
+      },
+      {
+        "w": "恐縮",
+        "r": "きょうしゅく",
+        "vi": "áy náy, làm phiền (kính ngữ)"
+      },
+      {
+        "w": "間に合う",
+        "r": "まにあう",
+        "vi": "kịp giờ, kịp thời gian"
+      }
+    ]
+  }
+]

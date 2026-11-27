@@ -1,0 +1,109 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "d:\\N2\\_cong_cu\\whisper_I\\models\\ggml-small.bin",
+		"language": "ja",
+		"translate": false
+	},
+	"result": {
+		"language": "ja"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:05,500"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 5500
+			},
+			"text": "他のサークルと合同で練習する。"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,500",
+				"to": "00:00:11,300"
+			},
+			"offsets": {
+				"from": 5500,
+				"to": 11300
+			},
+			"text": "3. コンサートを企画する。"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,300",
+				"to": "00:00:26,500"
+			},
+			"offsets": {
+				"from": 11300,
+				"to": 26500
+			},
+			"text": "4. 難しい曲にチャレンジする。"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,600",
+				"to": "00:00:36,500"
+			},
+			"offsets": {
+				"from": 30600,
+				"to": 36500
+			},
+			"text": "3. まず話を聞いてください。"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:36,500",
+				"to": "00:00:51,500"
+			},
+			"offsets": {
+				"from": 36500,
+				"to": 51500
+			},
+			"text": "それから2つの質問を聞いて、それぞれ問題用紙の1から4の中から最も良いものを1つ選んでください。"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:51,500",
+				"to": "00:00:56,500"
+			},
+			"offsets": {
+				"from": 51500,
+				"to": 56500
+			},
+			"text": "では始めます。"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:00,000",
+				"to": "00:01:05,000"
+			},
+			"offsets": {
+				"from": 60000,
+				"to": 65000
+			},
+			"text": "ラジオで男の人が話しています。"
+		}
+	]
+}

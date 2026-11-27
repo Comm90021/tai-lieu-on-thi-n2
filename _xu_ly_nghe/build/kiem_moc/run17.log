@@ -1,0 +1,84 @@
+﻿Bat dau 2026-07
+Xong 2026-07 {'DUNG': 25, 'SAI': 0, 'KHONG_RO': 9}
+Bat dau 2025-12
+Xong 2025-12 {'DUNG': 27, 'SAI': 0, 'KHONG_RO': 7}
+Bat dau 2025-07
+Xong 2025-07 {'DUNG': 28, 'SAI': 0, 'KHONG_RO': 6}
+Bat dau 2024-12
+Xong 2024-12 {'DUNG': 25, 'SAI': 1, 'KHONG_RO': 8}
+Bat dau 2024-07
+Xong 2024-07 {'DUNG': 20, 'SAI': 0, 'KHONG_RO': 14}
+Bat dau 2023-12
+Xong 2023-12 {'DUNG': 25, 'SAI': 0, 'KHONG_RO': 9}
+Bat dau 2023-07
+Xong 2023-07 {'DUNG': 31, 'SAI': 0, 'KHONG_RO': 3}
+Bat dau 2022-12
+Xong 2022-12 {'DUNG': 28, 'SAI': 0, 'KHONG_RO': 6}
+Bat dau 2022-07
+Xong 2022-07 {'DUNG': 27, 'SAI': 0, 'KHONG_RO': 7}
+Bat dau 2021-12
+Xong 2021-12 {'DUNG': 29, 'SAI': 0, 'KHONG_RO': 5}
+Bat dau 2021-07
+Xong 2021-07 {'DUNG': 30, 'SAI': 0, 'KHONG_RO': 4}
+Bat dau 2019-07
+Xong 2019-07 {'DUNG': 26, 'SAI': 0, 'KHONG_RO': 8}
+Bat dau 2017-12
+powershell : Traceback (most recent call last):
+At line:1 char:302
++ ... tch {} } }; powershell -NoProfile -ExecutionPolicy Bypass -File 'd:\N ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "d:\N2\_xu_ly_nghe\scripts\kiem_moc_cat.py", line 198, in <module>
+    main()
+    ~~~~^^
+  File "d:\N2\_xu_ly_nghe\scripts\kiem_moc_cat.py", line 190, in main
+    results = process_ky(ky, ffmpeg)
+  File "d:\N2\_xu_ly_nghe\scripts\kiem_moc_cat.py", line 145, in process_ky
+    run_whisper([j[1] for j in jobs], log_path)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "d:\N2\_xu_ly_nghe\scripts\kiem_moc_cat.py", line 97, in run_whisper
+    subprocess.run(cmd, check=True, stdout=log, stderr=subprocess.STDOUT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python314\Lib\subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['d:\\N2\\_cong_cu\\whisper_I\\bin\\whisper-cli.exe', '-m', 
+'d:\\N2\\_cong_cu\\whisper_I\\models\\ggml-small.bin', '-l', 'ja', '-t', '2', '-ng', '-np', '-oj', '-ac', '320', 
+'-bs', '1', '-bo', '1', '-nf', '-f', 'd:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m1-intro.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m1-1.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m1-2.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m1-3.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m1-4.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m1-5.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m2-intro.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m2-1.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m2-2.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m2-3.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m2-4.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m2-5.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m2-6.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m3-intro.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m3-1.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m3-2.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m3-3.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m3-4.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m3-5.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m4-intro.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m4-1.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m4-2.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m4-3.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m4-4.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m4-5.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m4-6.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m4-7.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m4-8.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m4-9.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m4-10.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m4-11.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m4-12.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m5-intro.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m5-1.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m5-2.wav', '-f', 
+'d:\\N2\\_xu_ly_nghe\\build\\kiem_moc\\wav\\2017-12\\m5-3.wav']' returned non-zero exit status 11.

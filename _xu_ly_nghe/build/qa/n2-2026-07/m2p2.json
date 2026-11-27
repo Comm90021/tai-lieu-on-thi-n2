@@ -1,0 +1,28 @@
+{
+ "n2-2026-07-m2-5": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m2-6": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 0,
+    "new": "Để khách không bị ảnh hưởng sức khỏe, dù sao chúng tôi cũng nhất quyết muốn ngăn ngừa điều đó.",
+    "why": "「体調を崩さないよう」nghĩa là 'không để sức khỏe bị suy sụp/có vấn đề', không phải 'kiệt sức'; 「とにかく」mang nghĩa nhấn mạnh 'dù sao/nhất quyết', bản dịch cũ chỉ dịch nhẹ là 'dẫu sao cũng' và bỏ sót sắc thái quyết tâm.",
+    "old": "Để không bị kiệt sức, chúng tôi dẫu sao cũng muốn ngăn chặn điều đó xảy ra."
+   },
+   {
+    "field": "explain_vi",
+    "new": "Người nói tiết lộ chủ đích thực sự đằng sau việc đặt bánh kẹo qua cụm 「このお菓子、実は温泉に入る前に何か口にしてほしいという意図があるんです」(Bánh kẹo này thực ra có dụng ý là muốn khách ăn thứ gì đó trước khi tắm suối nước nóng). Lý do được giải thích rõ: 「空腹で入ると貧血や目眩を起こしかねません。体調を崩さないよう、とにかくそれを防ぎたいからなんです」(Nếu tắm khi bụng đói thì dễ bị thiếu máu hay chóng mặt. Để không bị ảnh hưởng sức khỏe, nhất quyết muốn ngăn ngừa điều đó). Đây chính là mục tiêu cốt lõi của chủ nhà trọ — phòng ngừa vấn đề sức khỏe khi tắm suối nước nóng. Do đó, đáp án đúng là phương án số 4. Các yếu tố như đỡ mệt mỏi hay thể hiện lòng hiếu khách chỉ là cảm nhận từ phía khách hàng, không phải chủ đích ban đầu.",
+    "why": "Bản cũ trích thiếu câu giải thích nguyên nhân cụ thể (thiếu máu, chóng mặt) và dịch 「体調を崩さないよう」thành 'kiệt sức' không chính xác; viết lại để trích đầy đủ câu then chốt và lập luận rõ ràng hơn."
+   },
+   {
+    "field": "traps_vi",
+    "new": "Phương án 1: Giúp xua tan mệt mỏi chỉ là điều khách hàng thường cảm nhận và khen ngợi (「お客様から喜んでいただいております」), không phải chủ đích cốt lõi mà nhà trọ hướng đến.\nPhương án 2: Thể hiện sự hiếu khách cũng chỉ là lời nhận xét từ phía khách hàng, không phải lý do căn bản nhất mà người kinh doanh nhà trọ đề ra.\nPhương án 3: Việc khách mua bánh kẹo ở cửa hàng lưu niệm về làm quà chỉ là tác dụng phụ phát sinh thêm (「お土産として買ってくださるお客様も多いです」), không phải mục đích đặt bánh trong phòng.",
+    "why": "Bản cũ ghi 'Phương án 3' cho bẫy về lánh nạn thiên tai (vốn thuộc câu n2-2026-07-m2-5), còn bẫy về 'mua quà lưu niệm' lại ghi là 'Phương án 3' — sai số thứ tự. Cần sửa lại đúng: Phương án 1, 2, 3 tương ứng với 3 phương án sai của câu này."
+   }
+  ]
+ }
+}

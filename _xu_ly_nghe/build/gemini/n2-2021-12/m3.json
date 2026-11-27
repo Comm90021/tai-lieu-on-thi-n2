@@ -1,0 +1,256 @@
+{
+ "n2-2021-12-m3-1": {
+  "script_vi": [
+   "Tại văn phòng khoa của trường, nhân viên văn phòng và một nam sinh đang nói chuyện với nhau.",
+   "Dạ, em là John. Em thấy thông báo bảo đến văn phòng nên em ghé qua ạ.",
+   "À vâng, em là John nhỉ.",
+   "Dạ, có chuyện gì vậy ạ? Tiền học phí thì hôm trước em đã đóng rồi, hay là về chuyện học bổng ạ?",
+   "À, học bổng thì vẫn chưa có kết quả đâu.",
+   "Dạ, vâng.",
+   "À này John, em đang học lớp thứ Sáu của thầy Sato đúng không?",
+   "Dạ vâng.",
+   "Thầy có báo là thứ Sáu ngày kia thầy bận việc đột xuất nên muốn đổi lịch học...",
+   "Dạ vâng.",
+   "Thầy muốn dạy liền 3 tiết vào thứ Sáu tuần sau, liệu em có học được không?",
+   "Dạ được ạ. Vì thứ Sáu em chỉ có mỗi tiết của thầy thôi.",
+   "Vậy à, các bạn sinh viên khác bảo cũng không sao nên nhờ em sắp xếp như thế nhé.",
+   "Dạ vâng.",
+   "Nội dung câu chuyện của nhân viên văn phòng là gì?",
+   "1. Về việc thay đổi giáo viên phụ trách",
+   "2. Về kết quả học bổng",
+   "3. Về việc đóng học phí",
+   "4. Về việc thay đổi lịch học"
+  ],
+  "options_vi": [
+   "Về việc thay đổi giáo viên phụ trách",
+   "Về kết quả học bổng",
+   "Về việc đóng học phí",
+   "Về việc thay đổi lịch học"
+  ],
+  "explain_vi": "Nhân viên văn phòng gọi bạn sinh viên tên John đến để trao đổi về việc dời lịch dạy của thầy giáo. Nhân viên giải thích lý do: 「先生が明後日の金曜日、急にご都合が悪くなり、日程を変更したいというご連絡があったんですが」 (Thầy giáo có việc bận đột xuất vào thứ Sáu ngày kia nên đã liên lạc muốn đổi lịch học). Thầy muốn dời sang thứ Sáu tuần sau học bù 3 tiết liền và hỏi xem John có tham gia được không. Do đó, đáp án đúng là phương án số 4.",
+  "traps_vi": "Phương án 1: Không có thông tin nào nhắc đến việc đổi giáo viên phụ trách môn học, thầy Sato vẫn tiếp tục dạy.\nPhương án 2: Chuyện học bổng chỉ do bạn sinh viên tự phán đoán khi đến văn phòng và đã được nhân viên khẳng định là 「奨学金はまだなんですけど」 (vẫn chưa có kết quả).\nPhương án 3: Học phí cũng chỉ là phán đoán của sinh viên và bạn ấy đã nói rõ là mình đóng từ hôm trước rồi (「授業料は先日支払いましたけど」).",
+  "vocab": [
+   {
+    "w": "掲示",
+    "r": "けいじ",
+    "vi": "bảng thông báo, yết thị"
+   },
+   {
+    "w": "都合が悪い",
+    "r": "つごうがわるい",
+    "vi": "bận, không tiện thời gian"
+   },
+   {
+    "w": "日程",
+    "r": "にってい",
+    "vi": "lịch trình, ngày giờ"
+   },
+   {
+    "w": "変更",
+    "r": "へんこう",
+    "vi": "thay đổi"
+   },
+   {
+    "w": "続けて",
+    "r": "つづけて",
+    "vi": "liên tục, liền một mạch"
+   }
+  ]
+ },
+ "n2-2021-12-m3-2": {
+  "script_vi": [
+   "Một người phụ nữ và một người đàn ông đang chia sẻ cảm nghĩ sau khi xem phim.",
+   "Phim hay ghê anh nhỉ.",
+   "Ừ, công nhận.",
+   "Ủa, anh thấy không hay à?",
+   "Không, không phải là anh thấy dở đâu.",
+   "Thế à?",
+   "Kiểu như mỗi lần xem phim hay là tâm trạng anh lại chùng xuống, em không bị thế bao giờ à?",
+   "Hả, làm gì có chuyện đó chứ!",
+   "Thế à? Anh thì hay bị nghĩ ngợi vẩn vơ xem cuộc đời mình rốt cuộc là cái gì, thế là tinh thần nó cứ...",
+   "Hừm, ra là vậy. Thế nếu xem phim dở thì sao?",
+   "Thì anh lại thấy chán nản vì tự dưng tốn thời gian vô ích.",
+   "Trời ạ. Thế thì anh chỉ có nước xem phim bậc trung chẳng hay chẳng dở thôi.",
+   "Đâu có được, xem thì đương nhiên vẫn muốn xem phim hay chứ.",
+   "Người đàn ông cảm thấy thế nào sau khi xem bộ phim này?",
+   "1. Vì phim hay nên tâm trạng chùng xuống.",
+   "2. Phim không hay nhưng xem lại thấy vui.",
+   "3. Vì phim dở nên tâm trạng trở nên ảm đạm.",
+   "4. Phim không hay cũng không dở nên thấy không vui."
+  ],
+  "options_vi": [
+   "Vì phim hay nên tâm trạng chùng xuống.",
+   "Phim không hay nhưng xem lại thấy vui.",
+   "Vì phim dở nên tâm trạng trở nên ảm đạm.",
+   "Phim không hay cũng không dở nên thấy không vui."
+  ],
+  "explain_vi": "Người đàn ông thừa nhận đây là một bộ phim hay (「いい映画」), nhưng thói quen của anh là hễ xem xong phim hay thì lại suy nghĩ mông lung về cuộc đời khiến tâm trạng bị chùng xuống: 「なんかいい映画見ると気持ちが暗くなることってない」 (Cứ mỗi khi xem phim hay là tâm trạng lại chùng xuống) và 「僕は自分の人生ってなんなんだろうとか考えちゃうんだよ」 (Anh lại cứ nghĩ ngợi xem cuộc đời mình là cái gì). Do đó, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Người đàn ông công nhận phim hay chứ không chê dở, và cảm xúc của anh ấy là chùng xuống chứ không phải thấy vui.\nPhương án 3: Anh ấy công nhận đây là phim hay (「いい映画」); chi tiết phim dở khiến bản thân chán nản chỉ là câu trả lời mang tính giả định khi người phụ nữ hỏi nếu gặp phim dở thì thế nào.\nPhương án 4: Chi tiết phim không hay không dở là lời nói đùa của người phụ nữ, không phải đánh giá về bộ phim vừa xem.",
+  "vocab": [
+   {
+    "w": "沈む",
+    "r": "しずむ",
+    "vi": "chìm đắm, (tâm trạng) chùng xuống"
+   },
+   {
+    "w": "無駄",
+    "r": "むだ",
+    "vi": "lãng phí, vô ích"
+   },
+   {
+    "w": "感想",
+    "r": "かんそう",
+    "vi": "cảm tưởng, cảm nghĩ"
+   },
+   {
+    "w": "気分",
+    "r": "きぶん",
+    "vi": "tâm trạng, cảm xúc"
+   }
+  ]
+ },
+ "n2-2021-12-m3-3": {
+  "script_vi": [
+   "Huấn luyện viên tại phòng tập thể hình đang chia sẻ trên một chương trình truyền hình.",
+   "Tôi thường nghe những người đến phòng tập để rèn luyện cơ thể than phiền rằng dù tập luyện nhưng cơ bắp không phát triển như mong muốn. Có lẽ là do phương pháp tập chưa phù hợp. Không phải cứ vận động nhiều là tốt đâu. Cách tập cơ bản cho mọi bài tập để đạt hiệu quả là mỗi hiệp tập 10 lần, nghỉ giữa hiệp khoảng 2 phút và tập 2 hiệp. Tập quá sức sẽ làm tích tụ mệt mỏi trong cơ thể và gây phản tác dụng. Ngoài ra, sau khi tập một lần, việc để cách quãng khoảng 48 tiếng cho cơ bắp được nghỉ ngơi cũng rất quan trọng.",
+   "Huấn luyện viên phòng tập đang nói về điều gì?",
+   "1. Lợi ích của việc duy trì tập luyện",
+   "2. Phương pháp tập luyện hiệu quả",
+   "3. Thời gian thích hợp trong ngày để tập luyện",
+   "4. Tầm quan trọng của việc tập luyện"
+  ],
+  "options_vi": [
+   "Lợi ích của việc duy trì tập luyện",
+   "Phương pháp tập luyện hiệu quả",
+   "Thời gian thích hợp trong ngày để tập luyện",
+   "Tầm quan trọng của việc tập luyện"
+  ],
+  "explain_vi": "Huấn luyện viên mở đầu bằng việc nhiều người tập mà không lên cơ do 「やり方が適切でない」 (cách tập chưa phù hợp), sau đó hướng dẫn chi tiết cách tập đúng: số hiệp, số lần lặp lại, thời gian nghỉ ngơi và cảnh báo tập quá nhiều sẽ phản tác dụng: 「一セット十回、間に二分程度の休憩を挟みつつ、二セットやるのが効果的です」 (Mỗi hiệp 10 lần, xen kẽ nghỉ khoảng 2 phút, thực hiện 2 hiệp là hiệu quả nhất). Toàn bộ bài nói đều tập trung chỉ ra cách thức tập luyện sao cho đạt hiệu quả. Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Bài nghe không bàn về lợi ích lâu dài của việc duy trì thói quen tập luyện.\nPhương án 3: Bài nghe nhắc đến mốc thời gian 「二分」 (2 phút) nghỉ giữa hiệp và 「四十八時間」 (48 tiếng) nghỉ ngơi cơ bắp, chứ không nói về thời điểm nào trong ngày (sáng, trưa hay tối) thích hợp để tập.\nPhương án 4: Bài nói hướng dẫn kỹ thuật và cách tập đúng chứ không nhằm mục đích kêu gọi hay phân tích tầm quan trọng của việc tập thể thao.",
+  "vocab": [
+   {
+    "w": "鍛える",
+    "r": "きたえる",
+    "vi": "rèn luyện (thân thể)"
+   },
+   {
+    "w": "挟む",
+    "r": "はさむ",
+    "vi": "xen vào, kẹp vào giữa"
+   },
+   {
+    "w": "蓄積",
+    "r": "ちくせき",
+    "vi": "tích tụ, dồn ứ"
+   },
+   {
+    "w": "逆効果",
+    "r": "ぎゃくこうか",
+    "vi": "phản tác dụng"
+   },
+   {
+    "w": "適切",
+    "r": "てきせつ",
+    "vi": "thích hợp, phù hợp"
+   }
+  ]
+ },
+ "n2-2021-12-m3-4": {
+  "script_vi": [
+   "Một phát thanh viên đang nói về một cuộc thi viết văn trên sóng radio. Cuộc thi viết văn dành cho học sinh tiểu học do báo Sakura tổ chức thường niên năm nay lại tiếp tục diễn ra. Chủ đề năm nay là gia đình. Đã có rất nhiều bài dự thi gửi về, trong số đó, bài văn của em Kobayashi Kenta, học sinh lớp 5, viết về những kỉ niệm gắn bó với người ông thân yêu đã vinh dự đạt giải xuất sắc nhất. Bài viết được đánh giá cao nhờ khắc họa sống động như hiện ra trước mắt những cuộc trò chuyện hay lúc cùng chơi đùa với ông, giúp người đọc cảm nhận rõ ông là người như thế nào. Tác phẩm hiện đã được đăng trên trang web của báo Sakura, kính mời quý vị cùng đón đọc.",
+   "Phát thanh viên đang nói về điều gì liên quan đến cuộc thi viết văn này?",
+   "1. Mục đích tổ chức",
+   "2. Lời chia sẻ của người đạt giải",
+   "3. Tác phẩm được chọn trao giải xuất sắc nhất",
+   "4. Cách thức đăng ký dự thi cho lần tới"
+  ],
+  "options_vi": [
+   "Mục đích tổ chức",
+   "Lời chia sẻ của người đạt giải",
+   "Tác phẩm được chọn trao giải xuất sắc nhất",
+   "Cách thức đăng ký dự thi cho lần tới"
+  ],
+  "explain_vi": "Phát thanh viên sau phần giới thiệu ngắn đã dành phần lớn thời lượng để nói chi tiết về bài văn đoạt giải quán quân của em học sinh lớp 5: 「小学五年生の小林健太さんの作文が最優秀賞に輝きました」 (Bài văn của em học sinh lớp 5 Kobayashi Kenta đã vinh dự nhận giải xuất sắc nhất). Đoạn tiếp theo tập trung miêu tả nội dung, giá trị và đánh giá chuyên môn dành cho bài văn đó. Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Người nói chỉ giới thiệu cuộc thi được tổ chức hàng năm và chủ đề năm nay là gia đình, không đi sâu phân tích mục đích tổ chức.\nPhương án 2: Bài nói chỉ thuật lại đánh giá của ban giám khảo chứ không hề có lời phát biểu hay cảm nghĩ trực tiếp nào từ phía thí sinh đạt giải.\nPhương án 4: Đoạn phát thanh chỉ bảo mọi người lên trang chủ xem tác phẩm đạt giải (「是非ご覧ください」), hoàn toàn không nhắc gì đến thể lệ đăng ký cho mùa giải tiếp theo.",
+  "vocab": [
+   {
+    "w": "交流",
+    "r": "こうりゅう",
+    "vi": "giao lưu, tiếp xúc gắn bó"
+   },
+   {
+    "w": "輝く",
+    "r": "かがやく",
+    "vi": "tỏa sáng, vinh dự giành được"
+   },
+   {
+    "w": "鮮やか",
+    "r": "あざやか",
+    "vi": "sống động, rõ nét"
+   },
+   {
+    "w": "掲載",
+    "r": "けいさい",
+    "vi": "đăng tải (trên báo, web)"
+   },
+   {
+    "w": "目に浮かぶ",
+    "r": "めにうかぶ",
+    "vi": "hiện lên mồn một trước mắt"
+   }
+  ]
+ },
+ "n2-2021-12-m3-5": {
+  "script_vi": [
+   "Trên truyền hình, một nữ phát thanh viên và một nhà động vật học đang trò chuyện về một loài chim.",
+   "Hôm nay, chúng tôi rất vui được đón tiếp thầy Ito, chuyên gia nghiên cứu về các loài chim.",
+   "Rất hân hạnh được tham gia chương trình.",
+   "Thưa thầy, trong số các loài chim được nuôi làm thú cưng, có những con hễ mình nói 「xin chào」 là chúng cũng đáp lại 「xin chào」 đúng không ạ?",
+   "Vâng. Nghe thì có vẻ như chúng đang trò chuyện thật, nhưng thực ra không phải là chúng đang nói chuyện đâu.",
+   "Vậy sao ạ?",
+   "Chim mái của những loài này có xu hướng kết đôi với chim trống có giọng hót giống mình, vì vậy chim trống sẽ bắt chước giọng của chim mái để thu hút bạn đời.",
+   "Ồ, ra là vậy.",
+   "Và ngay cả sau khi đã thành đôi, chim trống vẫn tiếp tục hót với giọng giống hơn nữa nhằm thắt chặt mối quan hệ. Đối với hành vi của chim nuôi trong nhà cũng có thể lý giải tương tự như vậy. Tôi nghĩ đó là cách chúng thể hiện tình cảm yêu quý đối với người chủ.",
+   "Nhà động vật học đang nói về điều gì của loài chim này?",
+   "1. Khả năng thấu hiểu ngôn ngữ loài người",
+   "2. Khả năng ghi nhớ tốt",
+   "3. Điểm chung với người nuôi",
+   "4. Lý do bắt chước tiếng người"
+  ],
+  "options_vi": [
+   "Khả năng thấu hiểu ngôn ngữ loài người",
+   "Khả năng ghi nhớ tốt",
+   "Điểm chung với người nuôi",
+   "Lý do bắt chước tiếng người"
+  ],
+  "explain_vi": "Chuyên gia giải thích rằng việc chim bắt chước tiếng nói thực chất bắt nguồn từ tập tính tự nhiên: chim trống bắt chước giọng chim mái để thu hút và gắn kết, và khi nuôi làm thú cưng thì hành vi nhại giọng người cũng mang ý nghĩa tương tự: 「ペットの鳥の行動についても、これと同じように考えられます。飼い主に愛情を示しているのだと思います」 (Hành vi của chim nuôi cảnh cũng có thể hiểu tương tự như thế. Tôi nghĩ là chúng đang thể hiện tình yêu với người chủ). Toàn bộ nội dung tập trung giải thích nguyên nhân vì sao chim lại nhại lại lời con người nói. Do đó, đáp án đúng là phương án số 4.",
+  "traps_vi": "Phương án 1: Chuyên gia đã phủ nhận việc chim hiểu hay thực sự trò chuyện: 「話しているわけではないんですよ」 (Không phải là chúng đang nói chuyện đâu).\nPhương án 2: Bài nói không đề cập đến năng lực hay cơ chế ghi nhớ của chim.\nPhương án 3: Không nhắc đến những điểm chung về đặc tính hay thói quen giữa chim và người nuôi.",
+  "vocab": [
+   {
+    "w": "専門",
+    "r": "せんもん",
+    "vi": "chuyên môn"
+   },
+   {
+    "w": "真似",
+    "r": "まね",
+    "vi": "bắt chước"
+   },
+   {
+    "w": "深める",
+    "r": "ふかめる",
+    "vi": "làm sâu sắc thêm, thắt chặt"
+   },
+   {
+    "w": "愛情",
+    "r": "あいじょう",
+    "vi": "tình cảm yêu thương"
+   },
+   {
+    "w": "示す",
+    "r": "しめす",
+    "vi": "thể hiện, bày tỏ"
+   }
+  ]
+ }
+}

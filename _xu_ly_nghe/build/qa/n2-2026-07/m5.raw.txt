@@ -1,0 +1,24 @@
+```json
+{
+  "n2-2026-07-m5-1": {
+    "ok": false,
+    "fixes": [
+      {
+        "field": "script_vi",
+        "i": 13,
+        "old": "Mẹ cũng thấy thế. Ừm, có điều dù có nhờ ai đến nhà đi nữa thì nếu nhờ người mà Pochi quen thân vẫn an tâm hơn. Lúc trước bà cũng bảo trông tiếp cũng được nên mình nhờ bà nhé. Khoảng hai lần sáng tối thì chắc là được thôi.",
+        "new": "Mẹ cũng thấy thế. Ừm, có điều dù có nhờ ai đến nhà đi nữa thì nhờ người mà Pochi quen thân thì vẫn vững tâm hơn nhỉ. Bà đã bảo trông tiếp cũng được nên mình nhờ bà nhé. Khoảng sáng tối hai lần thì chắc ổn thôi.",
+        "why": "「心強い」nghĩa là 'cảm thấy vững tâm/đáng tin cậy', bản cũ dịch thành 'an tâm hơn' (安心) dễ gây nhầm với 安心 ở câu 12. Ngoài ra 「また見てもいいって言ってくれてたから」= 'bà đã bảo trông tiếp cũng được', bản cũ thêm 'Lúc trước' không có trong nguyên văn câu này."
+      }
+    ]
+  },
+  "n2-2026-07-m5-2-1": {
+    "ok": true,
+    "fixes": []
+  },
+  "n2-2026-07-m5-2-2": {
+    "ok": true,
+    "fixes": []
+  }
+}
+```

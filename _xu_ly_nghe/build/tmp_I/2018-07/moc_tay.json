@@ -1,0 +1,12 @@
+[
+  {"time": 2009.5, "number": 11, "kind": "number", "text": "11番青木さん、今回の新製品、青木さんの協力なしには完成しなかったよ。",
+   "note": "Thợ 25/11 (lần 2): whisper cửa sổ 1950 s: 「11番」 tại 2009.4 s; ffmpeg silencedetect: lặng 2007.55-2009.54 → lời bắt đầu 2009.54. Câu 11 có 3 phương án (2019-2035 s). Không thấy 12番."},
+  {"time": 2047.4, "number": 5, "kind": "section", "text": "問題5",
+   "note": "Thợ 25/11 (lần 2): whisper cửa sổ 2000/2060 s: 「問題5では長めの話を聞きます」 tại 2047.2; silencedetect lặng 2045.75-2047.39 → lời 2047.39. Hướng dẫn kết thúc 「では始めます」 2085.9-2089.6 s."},
+  {"time": 2090.9, "number": 1, "kind": "number", "text": "1番旅行代理店で女の人と店の人が話しています",
+   "note": "Thợ 25/11 (lần 2): whisper cửa sổ 2060 s: 「1番」 2090.9-2096; silencedetect lặng 2087.73-2090.93 → 1番 bắt đầu 2090.93; cảnh 「旅行代理店で…」 2096.0 (trước đó ghi 2095 là lệch)."},
+  {"time": 2233.9, "number": 2, "kind": "number", "text": "2番地域の合唱サークルのリーダーとメンバーが話しています",
+   "note": "Thợ 25/11 (lần 2): silencedetect lặng 2225.92-2233.85 → 「2番」 2233.85-2235.4 (ngắn), lời cảnh 2237.4 (whisper cửa sổ 2180: 「2番 地域の合唱…」 2237.3). Ghi 2231.5 trước đó nằm trong khoảng lặng."},
+  {"time": 2387.0, "number": 3, "kind": "number", "text": "3番ラジオで男の人が話しています。",
+   "note": "Thợ 25/11 (lần 2): silencedetect lặng 2375.03-2386.97 → 「3」 2387 s; whisper cửa sổ 2360 s: 「3. まず話を聞いてください」 2390.6, 「それから2つの質問を聞いて」 2396.5, 「では始めます」 2411.5, cửa sổ 2420 s: 「3番 ラジオで男の人が話しています」 2420.0. 問題5 câu 3 là 3番 (2 câu hỏi)."}
+]

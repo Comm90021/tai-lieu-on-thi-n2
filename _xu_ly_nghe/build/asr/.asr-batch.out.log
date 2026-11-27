@@ -1,0 +1,163 @@
+2026-07 PDF=69
+2025-12 PDF=0 audio=ok
+2025-07 PDF=0 audio=ok
+2024-12 PDF=84
+2024-07 PDF=88
+2023-12 PDF=59
+2023-07 PDF=0 audio=ok
+2022-12 PDF=0 audio=ok
+2022-07 PDF=0 audio=ok
+2021-12 PDF=0 audio=ok
+2021-07 PDF=4 audio=ok
+2020-12 PDF=10 audio=ok
+2019-12 PDF=0 audio=ok
+2019-07 PDF=11 audio=ok
+2018-12 PDF=0 audio=ok
+2018-07 PDF=11 audio=ok
+2017-12 PDF=12 audio=ok
+2017-07 PDF=12 audio=ok
+2016-12 PDF=0 audio=ok
+2016-07 PDF=2 audio=ok
+2015-12 PDF=0 audio=ok
+2015-07 PDF=0 audio=ok
+2014-12 PDF=10 audio=ok
+2014-07 PDF=0 audio=ok
+2013-12 PDF=0 audio=ok
+2013-07 PDF=0 audio=ok
+2012-12 PDF=0 audio=ok
+2012-07 PDF=0 audio=ok
+2011-12 PDF=0 audio=ok
+2011-07 PDF=0 audio=ok
+2010-12 PDF=0 audio=ok
+2010-07 PDF=0 audio=ok
+CLI D:\N2\_cong_cu\whisper\bin\Release\whisper-cli.exe
+START 2025-12 ggml-small.bin audio_s=3082.84
+D:\N2\_xu_ly_nghe\build\asr\2025-12\lines.json (254 lines)
+06:08.290  3番
+17:20.690  3番
+28:26.950  1番
+33:13.540  4番
+34:50.590  5番
+36:53.950  問題4
+38:16.240  問題4 1番
+38:53.120  問題4 2番
+40:01.900  問題4 4番
+40:38.150  問題4 5番
+41:13.110  問題4 6番
+41:46.850  問題4 7番
+42:20.160  問題4 8番
+42:51.810  問題4 9番
+43:38.380  問題4 10番
+44:14.760  問題4 11番
+44:51.090  問題5
+45:08.600  問題5 1番
+DONE 2025-12 audio_s=3082.84 asr_s=2903.19 rtf=0.9417
+VERIFIED 2025-12 lines=254 cues=18
+ffprobe unavailable; validated PCM format with wave
+START 2010-07 ggml-small.bin audio_s=3009.52
+D:\N2\_xu_ly_nghe\build\asr\2010-07\lines.json (224 lines)
+05:07.370  2番
+20:24.810  5番
+24:27.230  問題3
+26:56.960  問題3 1番
+34:22.890  問題4
+42:21.050  問題5
+DONE 2010-07 audio_s=3009.52 asr_s=2090.22 rtf=0.6945
+VERIFIED 2010-07 lines=224 cues=6
+ffprobe unavailable; validated PCM format with wave
+START 2010-12 ggml-small.bin audio_s=2816.45
+D:\N2\_xu_ly_nghe\build\asr\2010-12\lines.json (426 lines)
+00:09.800  1番
+01:46.350  2番
+03:09.390  3番
+04:33.610  4番
+05:54.290  5番
+07:32.980  問題2
+07:35.000  問題2
+09:41.650  問題2
+10:05.280  問題2 1番
+11:35.450  問題2 2番
+13:12.600  問題2 3番
+14:54.600  問題2 4番
+17:51.380  問題2 6番
+20:40.010  問題3
+20:40.010  問題3
+23:04.320  問題3 1番
+27:33.710  問題3 4番
+30:43.930  問題4
+30:43.930  問題4
+38:24.330  問題5
+38:34.310  問題5
+42:47.160  問題5 3番
+43:52.540  問題5 3番
+44:26.970  問題5 3番
+DONE 2010-12 audio_s=2816.45 asr_s=1831.47 rtf=0.6503
+VERIFIED 2010-12 lines=426 cues=24
+ffprobe unavailable; validated PCM format with wave
+START 2011-07 ggml-small.bin audio_s=2456.74
+D:\N2\_xu_ly_nghe\build\asr\2011-07\lines.json (196 lines)
+16:35.840  6番
+24:07.270  4番
+27:42.210  1番
+29:52.030  5番
+33:10.930  11番
+33:47.790  1番
+DONE 2011-07 audio_s=2456.74 asr_s=1547.03 rtf=0.6297
+ffprobe unavailable; validated PCM format with wave
+START 2011-12 ggml-small.bin audio_s=2891.10
+D:\N2\_xu_ly_nghe\build\asr\2011-12\lines.json (215 lines)
+02:58.490  3番
+11:58.160  2番
+15:58.450  4番
+17:38.230  5番
+31:50.170  問題4
+39:22.460  問題5
+DONE 2011-12 audio_s=2891.10 asr_s=1749.62 rtf=0.6052
+ffprobe unavailable; validated PCM format with wave
+START 2012-07 ggml-small.bin audio_s=2216.25
+D:\N2\_xu_ly_nghe\build\asr\2012-07\lines.json (173 lines)
+13:58.970  5番
+28:15.230  7番
+30:13.250  11番
+30:40.920  1番
+DONE 2012-07 audio_s=2216.25 asr_s=1437.55 rtf=0.6486
+ffprobe unavailable; validated PCM format with wave
+START 2012-12 ggml-small.bin audio_s=2198.65
+D:\N2\_xu_ly_nghe\build\asr\2012-12\lines.json (146 lines)
+02:49.480  3番
+12:14.890  4番
+DONE 2012-12 audio_s=2198.65 asr_s=1402.33 rtf=0.6378
+ffprobe unavailable; validated PCM format with wave
+START 2013-07 ggml-small.bin audio_s=2228.43
+D:\N2\_xu_ly_nghe\build\asr\2013-07\lines.json (172 lines)
+07:12.200  1番
+22:28.160  5番
+26:23.730  5番
+29:46.210  11番
+DONE 2013-07 audio_s=2228.43 asr_s=1414.42 rtf=0.6347
+ffprobe unavailable; validated PCM format with wave
+START 2013-12 ggml-small.bin audio_s=2375.33
+D:\N2\_xu_ly_nghe\build\asr\2013-12\lines.json (168 lines)
+12:47.530  4番
+16:13.380  6番
+DONE 2013-12 audio_s=2375.33 asr_s=1552.24 rtf=0.6535
+ffprobe unavailable; validated PCM format with wave
+START 2014-07 ggml-small.bin audio_s=2473.14
+D:\N2\_xu_ly_nghe\build\asr\2014-07\lines.json (186 lines)
+03:09.940  3番
+04:29.620  4番
+07:11.990  1番
+18:02.160  1番
+26:25.940  1番
+DONE 2014-07 audio_s=2473.14 asr_s=2320.39 rtf=0.9382
+ffprobe unavailable; validated PCM format with wave
+START 2014-12 ggml-small.bin audio_s=2482.21
+D:\N2\_xu_ly_nghe\build\asr\2014-12\lines.json (187 lines)
+07:42.160  1番
+11:15.770  3番
+15:21.840  5番
+17:27.690  6番
+32:51.330  12番
+DONE 2014-12 audio_s=2482.21 asr_s=3020.75 rtf=1.2170
+ffprobe unavailable; validated PCM format with wave
+START 2015-07 ggml-small.bin audio_s=2510.79

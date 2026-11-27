@@ -1,0 +1,220 @@
+{
+ "n2-2017-07-m3-1": {
+  "script_vi": [
+   "Tại một công ty, một người phụ nữ và một người đàn ông đang nói chuyện qua điện thoại.",
+   "Alo, tôi là Kitamura ở phòng tổng vụ đây ạ. Tôi gọi để trao đổi về phòng họp đã được đặt từ 3 giờ chiều thứ Sáu tuần tới.",
+   "À, vâng.",
+   "Lúc nãy anh có gọi điện báo lại là số lượng người đã đổi thành 10 người rồi đúng không ạ?",
+   "Dạ vâng...",
+   "Bên tôi vốn đã giữ phòng họp số 1 dành cho 20 người cho bên anh, nhưng thực ra lại vừa có người liên hệ muốn dùng phòng họp 20 người vào đúng ngày giờ đó, mà phòng chứa được chừng đó người thì bên tôi chỉ có một phòng duy nhất thôi ạ.",
+   "À, ra là vậy ạ.",
+   "Nếu là phòng họp số 2 dành cho 10 người thì hiện vẫn còn trống...",
+   "Vậy để tôi trao đổi lại với trưởng phòng rồi gọi lại cho chị nhé.",
+   "Thành thật xin lỗi anh. Hôm đó vào các khung giờ khác thì mọi phòng họp cũng đều kín chỗ rồi, nên nhờ anh giúp tôi nhé.",
+   "Người phụ nữ muốn nói điều gì?",
+   "1. Muốn được cho biết thời gian họp",
+   "2. Muốn được cho biết số người họp",
+   "3. Muốn thay đổi thời gian họp",
+   "4. Muốn thay đổi phòng họp"
+  ],
+  "options_vi": [
+   "Muốn được cho biết thời gian họp",
+   "Muốn được cho biết số người họp",
+   "Muốn thay đổi thời gian họp",
+   "Muốn thay đổi phòng họp"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 4. Người phụ nữ ở phòng tổng vụ liên hệ lại vì phòng họp số 1 dành cho 20 người hiện đang có nhóm khác cần dùng, trong khi nhóm của người đàn ông đã giảm xuống còn 10 người: 「20人用の第一会議室をお取りしていましたが実は同じ日時に20人で会議室を利用したいという連絡がありまして、その人数が入れるのは一部屋しかないんです。」. Sau đó, cô gợi ý chuyển sang phòng nhỏ hơn: 「10人用の第二会議室でしたら、空いておりますが」 (Nếu là phòng họp số 2 dành cho 10 người thì đang trống...). Vì vậy, mục đích chính mà người phụ nữ muốn truyền đạt là mong phía đối phương đổi sang phòng họp khác phù hợp với số lượng người hiện tại.",
+  "traps_vi": "Phương án 1: Người phụ nữ đã nắm rõ thời gian là 3 giờ chiều thứ Sáu tuần tới chứ không hề có nhu cầu hỏi lại thời gian họp.\nPhương án 2: Số lượng người tham gia họp đã được người đàn ông gọi điện báo đổi thành 10 người từ trước, người phụ nữ chỉ nhắc lại để xác nhận chứ không phải hỏi số người.\nPhương án 3: Người phụ nữ nói rõ là ngày hôm đó tất cả các khung giờ khác đều đã kín lịch họp, nên cô không hề yêu cầu dời giờ họp mà là đổi phòng họp.",
+  "vocab": [
+   {
+    "w": "総務",
+    "r": "そうむ",
+    "vi": "phòng tổng vụ"
+   },
+   {
+    "w": "折り返す",
+    "r": "おりかえす",
+    "vi": "gọi lại (điện thoại)"
+   },
+   {
+    "w": "埋まる",
+    "r": "うまる",
+    "vi": "bị lấp đầy, kín chỗ"
+   },
+   {
+    "w": "一部屋",
+    "r": "ひとへや",
+    "vi": "một phòng"
+   }
+  ]
+ },
+ "n2-2017-07-m3-2": {
+  "script_vi": [
+   "Tại một lớp học trường trung học cơ sở, một học sinh đang phát biểu.",
+   "Tôi có một người bạn với sở thích hoàn toàn trái ngược với mình. Tôi thích đọc sách, còn bạn ấy lại thích xem phim. Trong học tập cũng vậy, tôi thích môn quốc ngữ nhưng bạn ấy lại giỏi toán, cứ như vậy mọi thứ đều hoàn toàn khác biệt. Thế nhưng, trước mỗi kỳ thi, tôi lại dạy bạn ấy môn quốc ngữ và bạn ấy dạy lại tôi môn toán. Nhờ giúp đỡ lẫn nhau mà chúng tôi có thể làm được những điều bản thân không thể tự làm một mình. Có bạn bè cùng chung sở thích cũng tốt, nhưng chính nhờ sự khác biệt mà chúng tôi mới có thể mở rộng thế giới của nhau. Điều này có lẽ không chỉ dừng lại trong mối quan hệ bạn bè, mà còn đúng với tất cả các mối quan hệ giao tiếp với mọi người xung quanh.",
+   "Điều học sinh muốn truyền tải là gì?",
+   "1. Sự khó khăn khi kết giao với người khác sở thích",
+   "2. Tình bạn nảy sinh từ việc học cùng nhau",
+   "3. Một khía cạnh bất ngờ của người bạn thân",
+   "4. Điểm tốt của mối quan hệ bù trừ, giúp đỡ lẫn nhau"
+  ],
+  "options_vi": [
+   "Sự khó khăn khi kết giao với người khác sở thích",
+   "Tình bạn nảy sinh từ việc học cùng nhau",
+   "Một khía cạnh bất ngờ của người bạn thân",
+   "Điểm tốt của mối quan hệ bù trừ, giúp đỡ lẫn nhau"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 4. Người nói chia sẻ về người bạn có sở thích và năng lực hoàn toàn trái ngược, nhưng hai người lại hỗ trợ cho nhau môn học mà đối phương còn yếu. Cốt lõi bài phát biểu được khẳng định qua câu: 「助け合うことで、一人ではできないことができるようになります。趣味が同じ友人もいいけれど違うからこそ、お互いに世界を広げることができる。」 (Nhờ giúp đỡ lẫn nhau mà có thể làm được những việc một mình không làm được. Có bạn bè cùng sở thích cũng tốt, nhưng chính vì khác biệt nên mới có thể cùng nhau mở rộng thế giới quan). Qua đó, học sinh muốn truyền tải thông điệp về sự tuyệt vời và lợi ích của mối quan hệ bù trừ, tương trợ lẫn nhau.",
+  "traps_vi": "Phương án 1: Người nói không hề than thở hay thấy khó khăn khi chơi với người khác sở thích, mà ngược lại còn xem sự khác biệt đó là điều tích cực.\nPhương án 2: Chi tiết học cùng nhau trước kỳ thi chỉ là một ví dụ minh họa cho sự bù trừ hỗ trợ lẫn nhau, chứ không phải nói về tình bạn được sinh ra nhờ việc cùng học.\nPhương án 3: Bài nói không đề cập đến bất kỳ tính cách hay khía cạnh bất ngờ, khác lạ nào mới phát hiện của người bạn thân.",
+  "vocab": [
+   {
+    "w": "助け合う",
+    "r": "たすけあう",
+    "vi": "giúp đỡ lẫn nhau"
+   },
+   {
+    "w": "補い合う",
+    "r": "おぎないあう",
+    "vi": "bù đắp, bổ sung cho nhau"
+   },
+   {
+    "w": "当てはまる",
+    "r": "あてはまる",
+    "vi": "áp dụng đúng, thích hợp"
+   },
+   {
+    "w": "同士",
+    "r": "どうし",
+    "vi": "cùng là, giữa... với nhau"
+   }
+  ]
+ },
+ "n2-2017-07-m3-3": {
+  "script_vi": [
+   "Trên truyền hình, phát thanh viên đang nói chuyện.",
+   "Người ta thường nói số người đọc sách đang ngày càng ít đi, nhưng trên thực tế lượng người sử dụng thư viện lại đang có xu hướng gia tăng. Bản thân các thư viện cũng đang tiến hành nhiều thử nghiệm mới mẻ chưa từng có trước đây. Chẳng hạn, có những thư viện đã lập ra không gian vừa có thể uống trà vừa đọc sách, hay phòng nơi các độc giả có thể trò chuyện cùng nhau. Trong đợt khảo sát thực tế lần này, chúng tôi cũng ghi nhận ý kiến của nhiều người trẻ cho biết họ cảm thấy rất vui khi được làm quen và nghe nhiều câu chuyện từ các độc giả cao tuổi ở thư viện, khiến họ thường xuyên lui tới hơn; điều này cho thấy những sáng kiến đó đang mang lại hiệu quả nhất định. Hình ảnh thư viện vốn là nơi chỉ để yên lặng đọc sách trước đây dường như đang dần thay đổi.",
+   "Chủ đề của bài nói chuyện của phát thanh viên là gì?",
+   "1. Sự thay đổi về số lượng thư viện",
+   "2. Quy tắc ứng xử khi sử dụng thư viện",
+   "3. Những thử nghiệm nhằm tăng lượng người sử dụng thư viện",
+   "4. Sự thay đổi về độ tuổi của người sử dụng thư viện"
+  ],
+  "options_vi": [
+   "Sự thay đổi về số lượng thư viện",
+   "Quy tắc ứng xử khi sử dụng thư viện",
+   "Những thử nghiệm nhằm tăng lượng người sử dụng thư viện",
+   "Sự thay đổi về độ tuổi của người sử dụng thư viện"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 3. Sau khi nêu hiện tượng số người đến thư viện đang tăng, phát thanh viên đi thẳng vào nguyên nhân cốt lõi: 「図書館としても、今までにはない、いろいろな試みを行っているんです。」 (Bản thân các thư viện cũng đang tiến hành nhiều thử nghiệm mới mẻ chưa từng có từ trước đến nay). Tiếp đó, bài nói liệt kê các biện pháp cụ thể như tạo không gian uống trà, lập phòng trò chuyện giữa độc giả với nhau, giúp thu hút người trẻ lui tới thư viện nhiều hơn. Do đó, toàn bộ bài nói tập trung vào chủ đề các sáng kiến và thử nghiệm nhằm gia tăng lượng độc giả đến với thư viện.",
+  "traps_vi": "Phương án 1: Bài nói nhắc đến sự gia tăng về số lượng người đến thư viện (「利用者数」), chứ không nói về việc số lượng các tòa nhà thư viện tăng hay giảm.\nPhương án 2: Bài nói đề cập đến việc thư viện cho phép nói chuyện và uống trà như một dịch vụ mới, không hề phê phán hay bàn về quy tắc ứng xử, ý thức văn hóa trong thư viện.\nPhương án 4: Việc người trẻ và người cao tuổi giao lưu với nhau chỉ là một dẫn chứng chứng minh cho hiệu quả của các phòng sinh hoạt mới, không phải bài phân tích về cơ cấu độ tuổi của người dùng.",
+  "vocab": [
+   {
+    "w": "増加傾向",
+    "r": "ぞうかけいこう",
+    "vi": "xu hướng gia tăng"
+   },
+   {
+    "w": "試み",
+    "r": "こころみ",
+    "vi": "thử nghiệm, sáng kiến"
+   },
+   {
+    "w": "取材",
+    "r": "しゅざい",
+    "vi": "thu thập tin tức, phỏng vấn"
+   },
+   {
+    "w": "足を運ぶ",
+    "r": "あしをはこぶ",
+    "vi": "cất công đến, lui tới"
+   }
+  ]
+ },
+ "n2-2017-07-m3-4": {
+  "script_vi": [
+   "Tại hội đồng thị trấn, ngài thị trưởng đang phát biểu.",
+   "Về cơ sở văn hóa tổng hợp của thị trấn dự kiến xây dựng vào năm tới, nơi đây dự kiến sẽ có cả nhà trẻ và thư viện, và tôi tin chắc rằng khi cơ sở này hoàn thành thì cuộc sống của người dân thị trấn sẽ trở nên thuận tiện hơn. Xuất phát từ việc chi phí xây dựng cao, trong cộng đồng cư dân hiện có rất nhiều ý kiến phản đối. Tuy nhiên, một cơ sở mà từ trẻ nhỏ cho đến người cao tuổi, tất cả mọi người đều có thể sử dụng như thế này là một công trình độc đáo mà các khu vực lân cận chưa từng có. Cũng có ý kiến cho rằng địa điểm dự kiến xây dựng cách xa nhà ga nên bất tiện, nhưng về điểm này, chúng tôi sẽ tiếp tục xem xét trong thời gian tới, bao gồm cả khả năng bố trí các tuyến xe buýt đưa đón từ ga.",
+   "Thị trưởng nói như thế nào về việc xây dựng cơ sở này?",
+   "1. Sự phản đối của người dân rất mạnh mẽ, không nên xây dựng",
+   "2. Dù sự phản đối của người dân rất lớn nhưng vẫn nên xây dựng",
+   "3. Sự phản đối của người dân ít nhưng không cần thiết phải xây dựng",
+   "4. Sự phản đối của người dân ít và nên xây dựng"
+  ],
+  "options_vi": [
+   "Sự phản đối của người dân rất mạnh mẽ, không nên xây dựng",
+   "Dù sự phản đối của người dân rất lớn nhưng vẫn nên xây dựng",
+   "Sự phản đối của người dân ít nhưng không cần thiết phải xây dựng",
+   "Sự phản đối của người dân ít và nên xây dựng"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 2. Thị trưởng thừa nhận người dân phản đối nhiều do tốn kém kinh phí: 「建設費が高いということから、町民の皆さまの間には反対意見も多くあります。」 (Vì chi phí xây dựng cao nên trong người dân cũng có nhiều ý kiến phản đối). Tuy nhiên, ông vẫn kiên quyết khẳng định tầm quan trọng và sự cần thiết của cơ sở này: 「しかし、子どもからお年寄りまて、みんなが利用できるこのような施設は周辺地域にもない、ユニークなものです。」 (Thế nhưng, một cơ sở mà từ trẻ em đến người già ai nấy đều dùng được như thế này là điều độc đáo mà vùng xung quanh chưa có), đồng thời ông còn đề xuất hướng khắc phục điểm bất tiện về đi lại bằng xe buýt. Như vậy, lập trường của thị trưởng là dù dân phản đối nhiều thì vẫn nên xây dựng.",
+  "traps_vi": "Phương án 1: Thị trưởng đánh giá cao lợi ích của cơ sở này và đang tìm giải pháp khắc phục vấn đề giao thông, chứ không hề có ý định dừng lại hay cho rằng không nên xây.\nPhương án 3: Thị trưởng khẳng định ý kiến phản đối là nhiều (「反対意見も多くあります」) chứ không phải ít, và ông cho rằng công trình rất có ích chứ không phải không cần thiết.\nPhương án 4: Thị trưởng nói rõ là ý kiến phản đối trong dân chúng rất nhiều, chứ không phải ít.",
+  "vocab": [
+   {
+    "w": "議会",
+    "r": "ぎかい",
+    "vi": "hội đồng, nghị viện"
+   },
+   {
+    "w": "総合",
+    "r": "そうごう",
+    "vi": "tổng hợp"
+   },
+   {
+    "w": "間違いない",
+    "r": "まちがいない",
+    "vi": "chắc chắn, không sai"
+   },
+   {
+    "w": "検討",
+    "r": "けんとう",
+    "vi": "cân nhắc, xem xét"
+   }
+  ]
+ },
+ "n2-2017-07-m3-5": {
+  "script_vi": [
+   "Trên đài phát thanh, phát thanh viên đang nói chuyện.",
+   "Hôm nay đã bước sang tháng 12. Hoạt động tiêu dùng trong dịp cuối năm và năm mới thường rất được chú ý nhằm dự đoán tình hình kinh tế của năm tiếp theo. Vào nửa cuối năm nay, doanh số của các doanh nghiệp dường như đang tăng trưởng đều đặn, nhưng liệu nền kinh tế có thực sự phục hồi tiếp như thế này hay không? Theo các công ty du lịch, đối với các điểm đến trong dịp nghỉ cuối năm và năm mới này, các tour du lịch nội địa được ưa chuộng hơn du lịch nước ngoài, trong đó sự quan tâm tập trung chủ yếu vào các tour đi về trong ngày có chi phí rẻ và dễ dàng tham gia. Khảo sát của các trung tâm thương mại lớn cũng cho thấy trong cuộc chạy đua bán quà tết, các mặt hàng có giá khoảng 3000 yên vẫn bán chạy nhất tương tự năm ngoái. Nhận thấy xu hướng người tiêu dùng hạn chế việc chi tiêu xa xỉ như vậy, người ta nhận định rằng có lẽ vẫn cần thêm thời gian để thực sự cảm nhận được sự phục hồi của nền kinh tế.",
+   "Phát thanh viên đang nói về điều gì?",
+   "1. Triển vọng về tình hình kinh tế năm tới",
+   "2. Động lực giúp nền kinh tế phục hồi",
+   "3. Nỗ lực của doanh nghiệp nhằm gia tăng doanh số",
+   "4. Xu hướng hành vi tiêu dùng trong cả năm"
+  ],
+  "options_vi": [
+   "Triển vọng về tình hình kinh tế năm tới",
+   "Động lực giúp nền kinh tế phục hồi",
+   "Nỗ lực của doanh nghiệp nhằm gia tăng doanh số",
+   "Xu hướng hành vi tiêu dùng trong cả năm"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 1. Phát thanh viên mở đầu bài nói bằng việc liên hệ hành vi tiêu dùng cuối năm với việc dự đoán nền kinh tế tương lai: 「年末年始の消費活動は翌年の景気を占う上で、よく注目されます。」 (Hoạt động tiêu dùng dịp cuối năm và năm mới thường được chú ý để dự đoán tình hình kinh tế của năm sau). Sau khi dẫn chứng các số liệu cho thấy người dân thắt chặt hầu bao qua việc đi tour trong ngày giá rẻ và chọn quà tết bình dân, phát thanh viên đưa ra nhận định chốt lại: 「景気の回復を実感するにはまだ時間がかかると考えられます。」 (Có thể thấy rằng vẫn cần thêm thời gian để thực sự cảm nhận được sự phục hồi kinh tế). Qua đó, toàn bộ bài phát thanh bàn luận về triển vọng và dự báo tình hình kinh tế của năm tới.",
+  "traps_vi": "Phương án 2: Người nói nhận định nền kinh tế thực chất chưa phục hồi rõ rệt và người dân chưa cảm nhận được, chứ không nói về cơ hội hay động lực giúp kinh tế hồi phục.\nPhương án 3: Doanh số doanh nghiệp cuối năm có tăng nhưng bài nói không hề đề cập đến những biện pháp hay nỗ lực cụ thể nào của doanh nghiệp để thúc đẩy doanh thu.\nPhương án 4: Bài nói chỉ phân tích hành vi tiêu dùng cục bộ trong giai đoạn cuối năm và đón năm mới (「年末年始」) để làm cơ sở dự đoán tương lai, chứ không phải khảo cứu xu hướng tiêu dùng của cả một năm.",
+  "vocab": [
+   {
+    "w": "占う",
+    "r": "うらなう",
+    "vi": "dự đoán, tiên đoán"
+   },
+   {
+    "w": "注目",
+    "r": "ちゅうもく",
+    "vi": "chú ý, quan tâm"
+   },
+   {
+    "w": "順調",
+    "r": "じゅんちょう",
+    "vi": "thuận lợi, suôn sẻ"
+   },
+   {
+    "w": "実感",
+    "r": "じっかん",
+    "vi": "cảm nhận thực tế"
+   },
+   {
+    "w": "派手",
+    "r": "はで",
+    "vi": "xa hoa, phô trương"
+   }
+  ]
+ }
+}

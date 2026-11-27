@@ -1,0 +1,233 @@
+{
+ "n2-2018-12-m1-1": {
+  "script_vi": [
+   "Người nam và người nữ đang nói chuyện ở công ty. Người nam sẽ đặt chỗ ngồi trên tàu hỏa như thế nào?",
+   "Giám đốc bộ phận, cuộc họp ở Kyoto sắp tới Chủ tịch cũng đi cùng đúng không ạ?",
+   "Đúng rồi.",
+   "Vậy thì những người đi Kyoto tổng cộng là 3 người đúng không ạ?",
+   "Ừ, Chủ tịch, Tổng giám đốc và tôi nữa là 3 người.",
+   "Dạ vâng. Bây giờ em định đi đặt vé tàu đi Kyoto, nhưng trong tài liệu cuộc họp hôm trước có ghi là đặt 4 chỗ, nên liệu có nhầm lẫn gì không ạ?",
+   "Không, thế là đúng rồi. Tôi muốn Chủ tịch được ngồi thoải mái nên muốn đặt luôn cả ghế bên cạnh nữa, chuyện này tôi chưa nói với cậu nhỉ. Xin lỗi nhé.",
+   "À, thì ra là vậy ạ. Vậy thì ghế ngồi sẽ sắp xếp thế nào ạ? Ngồi hàng trước hàng sau sẽ tốt hơn hay là đặt cùng một hàng ngang qua lối đi ạ?",
+   "Ừm, đặt hàng trước hàng sau giúp tôi nhé.",
+   "Em rõ rồi ạ.",
+   "Người nam sẽ đặt chỗ ngồi trên tàu hỏa như thế nào?"
+  ],
+  "options_vi": [
+   "Phương án 1",
+   "Phương án 2",
+   "Phương án 3",
+   "Phương án 4"
+  ],
+  "explain_vi": "Người nam thắc mắc về cách sắp xếp 4 ghế nên đã hỏi giám đốc bộ phận xem nên đặt ghế hàng trước hàng sau hay đặt ngang qua lối đi (「前後の方がいいでしょうか。それとも通路を挟んで一列で取りましょうか」). Giám đốc bộ phận đã đưa ra quyết định dứt khoát: 「そうですね。前後でお願いします」 (Ừm, đặt hàng trước hàng sau giúp tôi nhé). Dù chỉ có 3 người đi nhưng cần đặt thêm ghế trống cạnh Chủ tịch để Chủ tịch ngồi thoải mái (「会長にはゆったり座っていただきたいので、隣の席も取っておきたくて」). Kết hợp cả hai yêu cầu trên, cách đặt đúng là 4 ghế chia thành hai hàng trước sau, do đó đáp án đúng là phương án số 4.",
+  "traps_vi": "Phương án 1: Dễ nhầm nếu nghĩ rằng chỉ đặt đúng 3 chỗ cho 3 người đi mà quên mất chi tiết đặt thêm một ghế trống cạnh Chủ tịch.\nPhương án 2: Dễ nhầm với cách đặt 4 ghế nằm trên cùng một hàng ngang cách nhau qua lối đi, nhưng phương án này không được giám đốc bộ phận lựa chọn.\nPhương án 3: Dễ nhầm nếu chọn sơ đồ 3 ghế trước sau vì không chú ý đến yêu cầu đặt thêm một ghế cạnh Chủ tịch để ngồi cho thoải mái.",
+  "vocab": [
+   {
+    "w": "いらっしゃる",
+    "r": "いらっしゃる",
+    "vi": "đi, đến (kính ngữ)"
+   },
+   {
+    "w": "切符を取る",
+    "r": "きっぷをとる",
+    "vi": "đặt vé, mua vé"
+   },
+   {
+    "w": "ゆったり",
+    "r": "ユッタリ",
+    "vi": "thoải mái, thong thả"
+   },
+   {
+    "w": "通路を挟む",
+    "r": "つうろをはさむ",
+    "vi": "kẹp giữa lối đi, cách nhau qua lối đi"
+   }
+  ]
+ },
+ "n2-2018-12-m1-2": {
+  "script_vi": [
+   "Một phụ nữ thuộc ban quản lý hội chợ đồ cũ đang nói về công tác chuẩn bị cho hội chợ. Những người phụ giúp hôm nay phải làm gì?",
+   "Cảm ơn mọi người hôm nay đã tập trung đến phụ giúp. Tại hội chợ ngày mốt chúng ta sẽ bán quần áo do mọi người mang đến, hôm nay chúng ta sẽ làm khâu chuẩn bị. À, vì muốn khách hàng dễ lựa chọn nên tôi muốn phân loại theo kích cỡ, nhờ mọi người làm công việc đó nhé. Nếu có món đồ hơi nhăn một chút thì vì không có thời gian nên chúng ta không là ủi mà cứ để nguyên như vậy đem bán. Ngoài ra, phía nhân viên ban quản lý sẽ định giá từ 100 yên đến 500 yên và dán nhãn dán màu khác nhau theo từng mức giá, nên khi bán hàng mọi người chú ý đừng để nhầm lẫn nhé.",
+   "Những người phụ giúp hôm nay phải làm gì?"
+  ],
+  "options_vi": [
+   "Phân loại quần áo theo kích cỡ",
+   "Là (ủi) quần áo",
+   "Dán nhãn dán giá tiền",
+   "Xác nhận giá tiền"
+  ],
+  "explain_vi": "Người phụ nữ phụ trách đã giao nhiệm vụ cụ thể cho những người đến giúp là phân loại quần áo theo cỡ qua câu: 「サイズ別に分類したいと思いますので皆さんはその作業をお願いします」 (Tôi muốn phân loại theo kích cỡ nên nhờ mọi người làm công việc đó nhé). Về việc là ủi, cô dặn không làm vì không có thời gian (「アイロンはかけずにそのまま出します」). Còn việc định giá và dán nhãn dán là do nhân viên ban quản lý phụ trách (「運営スタッフのほうで...シールを貼っておきますので」). Vì vậy, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Dễ nhầm vì bài nghe có nhắc tới việc là ủi quần áo nhăn, nhưng người nói bảo không có thời gian nên bỏ qua bước này.\nPhương án 3: Dễ nhầm vì có nhắc đến việc dán nhãn giá tiền, nhưng đây là việc do nhân viên ban quản lý (「運営スタッフ」) làm chứ không phải người phụ giúp.\nPhương án 4: Dễ nhầm vì người phụ trách có nhắc đừng để nhầm giá, nhưng đây là lưu ý cần nhớ lúc bán hàng ở hội chợ chứ không phải việc phải làm hôm nay.",
+  "vocab": [
+   {
+    "w": "バザー",
+    "r": "バザー",
+    "vi": "hội chợ bán đồ cũ từ thiện"
+   },
+   {
+    "w": "分類",
+    "r": "ぶんるい",
+    "vi": "phân loại"
+   },
+   {
+    "w": "シールを貼る",
+    "r": "シールをはる",
+    "vi": "dán nhãn, dán tem"
+   },
+   {
+    "w": "運営",
+    "r": "うんえい",
+    "vi": "quản lý, vận hành"
+   }
+  ]
+ },
+ "n2-2018-12-m1-3": {
+  "script_vi": [
+   "Một nhân viên trường đại học và một người nam đang nói chuyện qua điện thoại. Người nam sẽ xin cấp giấy chứng nhận bằng cách nào?",
+   "Vâng, Đại học Toshino xin nghe.",
+   "À, tôi là cựu sinh viên, nếu muốn xin giấy chứng nhận tốt nghiệp thì phải làm thế nào ạ?",
+   "Vâng, nếu là giấy chứng nhận thì nếu anh đến trường đăng ký thì có thể nhận ngay trong ngày. Khi đó xin vui lòng mang theo giấy tờ xác nhận đúng chính chủ ạ.",
+   "Thực ra hiện tại tôi đang sống ở nước ngoài nên không đến được...",
+   "Vậy ạ? Chúng tôi cũng tiếp nhận đăng ký qua đường bưu điện nhưng anh phải chuyển khoản lệ phí trước cho chúng tôi. Khi nộp đơn, xin hãy gửi kèm bản sao giấy tờ tùy thân. Hoặc là anh cũng có thể nhờ người đại diện đến quầy đăng ký, khi đó sẽ cần giấy tờ xác nhận mối quan hệ với chính chủ ạ.",
+   "Vậy à, chuyển khoản từ bên này thì hơi vất vả nhỉ.",
+   "Vậy thì anh thử nhờ ai đó đến quầy xem sao ạ?",
+   "Thế thì tôi sẽ làm như vậy. À nhân tiện, không thể đăng ký từ trang web của trường được đúng không ạ?",
+   "Xin lỗi anh, vì đăng ký qua Internet thì không thể xác nhận danh tính chính chủ được nên...",
+   "Đúng vậy nhỉ. Tôi hiểu rồi.",
+   "Người nam sẽ xin cấp giấy chứng nhận bằng cách nào?"
+  ],
+  "options_vi": [
+   "Tự mình đến trường đại học để đăng ký",
+   "Đăng ký qua đường bưu điện",
+   "Nhờ người đại diện đăng ký giúp",
+   "Đăng ký qua Internet"
+  ],
+  "explain_vi": "Người nam đang sống ở nước ngoài nên không thể tự đến trường, và việc chuyển khoản lệ phí từ nước ngoài qua bưu điện cũng quá bất tiện. Khi nhân viên gợi ý nhờ người đến quầy làm thay qua câu: 「ではどなたかに窓口に来ていただくようお願いされてはいかがでしょうか」 (Vậy thì anh thử nhờ ai đó đến quầy xem sao ạ?), người nam đã quyết định ngay: 「じゃそうします」 (Thế thì tôi sẽ làm như vậy). Sau đó anh có hỏi về việc làm thủ tục qua Internet nhưng nhà trường không hỗ trợ vì không xác nhận được danh tính. Vì vậy, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì nhân viên có hướng dẫn đến trường sẽ lấy được giấy trong ngày, nhưng người nam đang ở nước ngoài nên không thể tự đến.\nPhương án 2: Dễ nhầm vì nhân viên có nêu phương án gửi qua bưu điện, nhưng người nam thấy việc chuyển tiền từ nước ngoài quá vất vả nên không chọn.\nPhương án 4: Dễ nhầm vì người nam có hỏi xem có làm trên website được không, nhưng nhân viên đã từ chối do không thể xác thực danh tính qua mạng.",
+  "vocab": [
+   {
+    "w": "卒業証明書",
+    "r": "そつぎょうしょうめいしょ",
+    "vi": "giấy chứng nhận tốt nghiệp"
+   },
+   {
+    "w": "手数料",
+    "r": "てすうりょう",
+    "vi": "lệ phí, phí thủ tục"
+   },
+   {
+    "w": "振り込む",
+    "r": "ふりこむ",
+    "vi": "chuyển khoản ngân hàng"
+   },
+   {
+    "w": "同封",
+    "r": "どうふう",
+    "vi": "gửi kèm, đính kèm trong phong bì"
+   },
+   {
+    "w": "代理",
+    "r": "だいり",
+    "vi": "người đại diện, đại lý"
+   }
+  ]
+ },
+ "n2-2018-12-m1-4": {
+  "script_vi": [
+   "Người nam và người nữ đang nói chuyện ở công ty. Người nữ phải làm gì từ giờ cho tới buổi tập huấn?",
+   "Yamamoto này, tuần sau em tham gia buổi tập huấn nội bộ về phát triển sản phẩm đúng không? Lúc nãy người phụ trách tập huấn có đến, nhưng vì em vắng mặt nên anh đã nhận tài liệu giúp rồi đấy.",
+   "Em cảm ơn anh ạ.",
+   "Tài liệu này là kết quả khảo sát bằng bảng câu hỏi trước khi phát triển sản phẩm bán chạy năm ngoái đấy. Người ta bảo đến hôm đó phải xem số liệu và tổng hợp lại xem nó mang ý nghĩa gì. Bây giờ công việc bận rộn nhưng cố gắng thu xếp thời gian nhé.",
+   "Vâng, em rõ rồi ạ.",
+   "Cũng có sách được giao đọc trước nữa đúng không, em đọc chưa?",
+   "Dạ rồi, đọc cuốn sách được chỉ định xong em thấy nảy sinh nhiều thắc mắc và điểm muốn tìm hiểu về phát triển sản phẩm ạ.",
+   "Thế à. Vậy thì đến buổi tập huấn em cứ đặt câu hỏi rồi thảo luận cho thật kỹ nhé.",
+   "Vâng ạ.",
+   "Trong khóa tập huấn này sẽ làm tới tận bước viết bản kế hoạch sản phẩm mới cơ mà. Nếu suôn sẻ thì thậm chí còn được thương mại hóa thành sản phẩm thực tế nữa đấy, nên cố gắng để viết được bản kế hoạch tốt nhé, anh nghĩ sẽ là trải nghiệm tốt đấy.",
+   "Dạ vâng.",
+   "Người nữ phải làm gì từ giờ cho tới buổi tập huấn?"
+  ],
+  "options_vi": [
+   "Phân tích kết quả khảo sát",
+   "Đọc cuốn sách được chỉ định",
+   "Hỏi về những thắc mắc trong phát triển sản phẩm",
+   "Viết bản kế hoạch sản phẩm mới"
+  ],
+  "explain_vi": "Người nam đã truyền đạt lại yêu cầu của người phụ trách về việc người nữ phải chuẩn bị trước khi tham gia tập huấn: 「当日までにデータ...を見てそれが示す意味をまとめてくるように」 (Đến hôm đó phải xem số liệu và tổng hợp lại xem nó mang ý nghĩa gì), tức là phải phân tích kết quả khảo sát. Về cuốn sách được giao thì người nữ trả lời là mình đã đọc xong rồi (「指定された本を読んで」). Việc đặt câu hỏi thắc mắc cũng như viết bản kế hoạch sản phẩm là những nội dung sẽ làm trong buổi tập huấn chứ không phải làm trước. Do đó, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Dễ nhầm vì có nhắc tới sách được giao đọc, nhưng người nữ đã đọc xong trước đó rồi.\nPhương án 3: Dễ nhầm vì người nữ có nhiều thắc mắc muốn hỏi, nhưng đây là việc sẽ nêu ra để thảo luận trong buổi tập huấn chứ không phải liên hệ hỏi trước.\nPhương án 4: Dễ nhầm vì buổi tập huấn có yêu cầu viết bản kế hoạch, nhưng đây là nhiệm vụ thực hiện trong khóa tập huấn chứ không phải chuẩn bị trước.",
+  "vocab": [
+   {
+    "w": "社内研修",
+    "r": "しゃないけんしゅう",
+    "vi": "tập huấn nội bộ công ty"
+   },
+   {
+    "w": "アンケート調査",
+    "r": "アンケートちょうさ",
+    "vi": "điều tra bằng bảng câu hỏi"
+   },
+   {
+    "w": "課題図書",
+    "r": "かだいとしょ",
+    "vi": "sách được giao đọc, sách chỉ định"
+   },
+   {
+    "w": "企画書",
+    "r": "きかくしょ",
+    "vi": "bản kế hoạch, bản đề án"
+   },
+   {
+    "w": "商品化",
+    "r": "しょうひんか",
+    "vi": "thương mại hóa sản phẩm"
+   }
+  ]
+ },
+ "n2-2018-12-m1-5": {
+  "script_vi": [
+   "Một nữ sinh viên và nam chủ nhiệm câu lạc bộ thư pháp đang nói chuyện ở trường đại học. Bạn nữ sinh phải làm gì?",
+   "Còn bốn tháng nữa là đến triển lãm rồi nhỉ, mình bắt đầu chuẩn bị áp phích được chưa anh?",
+   "Ừ. Về áp phích thì anh đang tính nhờ bạn Watanabe năm hai suy nghĩ thiết kế giúp.",
+   "Tốt quá ạ.",
+   "Còn nữa, em có nhớ năm ngoái có người ở câu lạc bộ trường khác đến xem triển lãm rồi bảo lần tới muốn cùng làm gì đó không?",
+   "Đúng rồi anh nhỉ.",
+   "Anh đã liên lạc với chủ nhiệm bên đó rồi, năm nay tính sẽ làm tác phẩm chung đấy. Anh có thông tin liên lạc của người phụ trách bên đó rồi, em trao đổi cụ thể với họ giúp anh được không?",
+   "Vâng ạ, vậy thì hội trường cũng nên rộng hơn một chút anh nhỉ.",
+   "Ừ. Mọi lần thì làm trong trường, nhưng lần này anh nghĩ mượn cơ sở vật chất ngoài trường xem sao nên vừa mới tìm được vài chỗ rồi.",
+   "Vậy ạ.",
+   "Thêm nữa, để quảng bá thì anh định đăng ảnh tác phẩm lên trang web, những tác phẩm trưng bày ở triển lãm trước anh đã chụp ảnh lưu lại rồi.",
+   "Hay quá ạ.",
+   "Bạn nữ sinh phải làm gì?"
+  ],
+  "options_vi": [
+   "Suy nghĩ thiết kế áp phích",
+   "Liên lạc với người phụ trách của trường Midori",
+   "Tìm địa điểm tổ chức",
+   "Chụp ảnh tác phẩm"
+  ],
+  "explain_vi": "Bạn nam chủ nhiệm câu lạc bộ đã nhờ bạn nữ sinh một việc cụ thể: 「向こうの担当者の連絡先を聞いてるから、詳しいことを相談してくれる？」 (Anh có thông tin liên lạc của người phụ trách bên đó rồi, em trao đổi cụ thể với họ giúp anh được không?). Việc thiết kế áp phích thì dự định giao cho sinh viên năm hai tên Watanabe (「二年生の渡辺さんにデザインを考えてもらおう」). Địa điểm thì bạn nam đã tự tìm xong vài nơi, và ảnh tác phẩm cũng đã được bạn nam chụp lưu lại từ trước. Vì vậy, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì bạn nữ có chủ động hỏi về áp phích, nhưng bạn nam dự định nhờ một sinh viên năm hai khác thiết kế.\nPhương án 3: Dễ nhầm vì có nhắc tới việc cần hội trường rộng hơn, nhưng chính bạn nam chủ nhiệm đã tìm xong vài địa điểm rồi.\nPhương án 4: Dễ nhầm vì có nhắc tới việc đăng ảnh tác phẩm lên trang web, nhưng ảnh đã được chụp và lưu từ các triển lãm trước đó rồi.",
+  "vocab": [
+   {
+    "w": "書道サークル",
+    "r": "しょどうサークル",
+    "vi": "câu lạc bộ thư pháp"
+   },
+   {
+    "w": "共同制作",
+    "r": "きょうどうせいさく",
+    "vi": "hợp tác sản xuất, đồng sáng tác"
+   },
+   {
+    "w": "宣伝",
+    "r": "せんでん",
+    "vi": "tuyên truyền, quảng bá"
+   },
+   {
+    "w": "施設",
+    "r": "しせつ",
+    "vi": "cơ sở vật chất, cơ sở hạ tầng"
+   }
+  ]
+ }
+}

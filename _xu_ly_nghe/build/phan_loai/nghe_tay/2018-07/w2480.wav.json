@@ -1,0 +1,120 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "d:\\N2\\_cong_cu\\whisper_I\\models\\ggml-small.bin",
+		"language": "ja",
+		"translate": false
+	},
+	"result": {
+		"language": "ja"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:06,980"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 6980
+			},
+			"text": "各グループの活動日や時間など 詳細はホームページをご覧ください"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,980",
+				"to": "00:00:15,600"
+			},
+			"offsets": {
+				"from": 6980,
+				"to": 15600
+			},
+			"text": "あの公園いつも綺麗なのはボランティアの人たちのおかげなんだね 私たちもやってみないうんいいね"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,600",
+				"to": "00:00:23,240"
+			},
+			"offsets": {
+				"from": 15600,
+				"to": 23240
+			},
+			"text": "私子どもが好きだから自然体験教室に参加したいけど 工作苦手なんだよね"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,240",
+				"to": "00:00:31,600"
+			},
+			"offsets": {
+				"from": 23240,
+				"to": 31600
+			},
+			"text": "マサオさんは企業だし工作とかも得意じゃない 自分がするのは好きだけど子ども相手はちょっとな"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:31,600",
+				"to": "00:00:41,240"
+			},
+			"offsets": {
+				"from": 31600,
+				"to": 41240
+			},
+			"text": "それよりこの間テレビで植木職人のドキュメンタリーを見て面白いと思ったんだ 名前とかも覚えられるしそのグループがいいな"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:41,240",
+				"to": "00:00:50,160"
+			},
+			"offsets": {
+				"from": 41240,
+				"to": 50160
+			},
+			"text": "私はいつも見てるあの綺麗な下段に何かの形でかかわりたいな それにしよったいいんじゃない"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:50,160",
+				"to": "00:00:54,760"
+			},
+			"offsets": {
+				"from": 50160,
+				"to": 54760
+			},
+			"text": "掃除は苦手だよね 酷い"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:58,960",
+				"to": "00:01:05,000"
+			},
+			"offsets": {
+				"from": 58960,
+				"to": 65000
+			},
+			"text": "質問1 男の人はどのグループのボランティアをしたいと言っ"
+		}
+	]
+}

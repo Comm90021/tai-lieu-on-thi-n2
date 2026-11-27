@@ -1,0 +1,97 @@
+[
+  {
+    "id": "n2-2023-07-m5-1",
+    "script_vi": [
+      "Tại một viện bảo tàng, ba nhân viên đang thảo luận về kế hoạch tổ chức lớp học khoa học dành cho học sinh tiểu học.",
+      "Lớp học khoa học cho trẻ em lần tới có chủ đề là cơ chế truyền âm trong không khí đúng không nhỉ. Kế hoạch khá hay đấy, nhưng nếu cứ để thế này thì dễ bị lố giờ nên tôi muốn cắt bớt nội dung đi.",
+      "Trong phương án hiện tại, bố cục là nửa đầu giải thích cơ chế, nửa sau sẽ cho các em làm thủ công chế tạo nhạc cụ từ những vật dụng quen thuộc đúng không ạ. Cụ thể là làm còi bằng ống hút và làm trống bằng lon rỗng. Nếu muốn cắt giảm nội dung thì hay là mình làm một món thôi thay vì hai món thủ công ạ?",
+      "Ơ kìa, em đã làm thử nghiệm bao nhiêu lần rồi đấy ạ. Giữ lại cả hai món thủ công đi mà.",
+      "Thế thì rút ngắn phần giải thích ở nửa đầu thì sao?",
+      "Phần giải thích thì đã làm cho đủ ngắn lắm rồi mà chị.",
+      "Đúng thế thật. Chỗ đó mà cắt thêm nữa thì sẽ thành ra lớp học thủ công thuần túy mất, như vậy thì không đúng với định hướng kế hoạch ban đầu.",
+      "Hay là mình giới thiệu cả hai món thủ công, rồi cho các em tự chọn làm một trong hai món mà các em thích được không ạ?",
+      "Ra là vậy. Nhưng có lẽ chúng ta cần tính toán cách dẫn dắt chương trình sao cho không mất thời gian vào việc các em phân vân chọn món nào.",
+      "Ngoài ra còn một cách nữa là mình cắt sẵn nguyên liệu làm đồ thủ công như ống hút hay lon rỗng từ trước để rút ngắn thời gian chuẩn bị, nhưng mà...",
+      "Làm thế thì có thực sự tiết kiệm được nhiều thời gian không nhỉ?",
+      "Đúng rồi. Hơn nữa tôi muốn các em nhỏ được trải nghiệm ngay từ khâu chuẩn bị đồ. Vì vậy, ta cứ chốt theo phương án lúc nãy là để bọn trẻ tự chọn nhé.",
+      "Ba người đã quyết định thay đổi nội dung như thế nào?",
+      "1. Chỉ giới thiệu một món thủ công.",
+      "2. Rút ngắn phần giải thích ở nửa đầu.",
+      "3. Chỉ cho các em làm một món thủ công.",
+      "4. Cắt sẵn nguyên liệu làm đồ thủ công từ trước."
+    ],
+    "options_vi": [
+      "Chỉ giới thiệu một món thủ công.",
+      "Rút ngắn phần giải thích ở nửa đầu.",
+      "Chỉ cho các em làm một món thủ công.",
+      "Cắt sẵn nguyên liệu làm đồ thủ công từ trước."
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 3. Ba nhân viên cần rút ngắn thời gian cho buổi học nhưng không muốn bỏ hẳn một trong hai món vì đã thử nghiệm nhiều lần. Nhân viên nam thứ hai đưa ra ý kiến: 「工作は2つ紹介して、どちらかやりたい方を子供が選んで作れるようにしたらどうですか」(Hay là mình giới thiệu cả hai món thủ công, rồi cho các em chọn làm một trong hai món). Người phụ trách nam cuối cùng đã đồng ý và chốt lại: 「そうすると子供に選んでもらうさっきの案にしよう」(Vậy ta cứ chốt theo phương án lúc nãy là để bọn trẻ tự chọn nhé). Điều này đồng nghĩa với việc vẫn giới thiệu cả hai nhưng chỉ cho các em tự làm một món.",
+    "traps_vi": "Phương án 1: Nữ nhân viên từng đề xuất chỉ làm một món thay vì hai món, nhưng nam nhân viên thứ hai muốn giữ cả hai và đề xuất giới thiệu cả hai món chứ không phải chỉ giới thiệu một món.\nPhương án 2: Ý kiến rút ngắn phần giải thích ở nửa đầu bị cả hai nhân viên nam bác bỏ vì phần giải thích đã được rút gọn tối đa rồi, nếu cắt thêm sẽ làm mất đi tính khoa học của buổi học.\nPhương án 4: Ý tưởng cắt sẵn nguyên liệu bị bác bỏ vì vừa không tiết kiệm được mấy thời gian, vừa làm mất đi cơ hội trải nghiệm khâu chuẩn bị của các em nhỏ.",
+    "vocab": [
+      {"w": "仕組み", "r": "しくみ", "vi": "cơ chế, cấu tạo"},
+      {"w": "削る", "r": "けずる", "vi": "cắt giảm, gọt bớt"},
+      {"w": "試作", "r": "しさく", "vi": "làm thử, chế tạo thử nghiệm"},
+      {"w": "短縮", "r": "たんしゅく", "vi": "rút ngắn (thời gian, cự ly)"},
+      {"w": "身近", "r": "みぢか", "vi": "gần gũi, quen thuộc"}
+    ]
+  },
+  {
+    "id": "n2-2023-07-m5-2-1",
+    "script_vi": [
+      "Một nữ sinh và một nam sinh đang nghe radio rồi trò chuyện với nhau.",
+      "Nam phát thanh viên: Từ tuần sau, liên hoan phim Sakura sẽ diễn ra trong vòng một tuần tại thành phố Yamakawa. Sau đây tôi xin giới thiệu bốn bộ phim có cách thưởng thức khá mới lạ. Đầu tiên là bộ phim hoạt hình mang tên \"Những đám mây trắng\". Khán giả có thể vừa xem phim vừa hát hoặc vỗ tay nên sẽ được tận hưởng không khí vô cùng sôi động. Tiếp theo là bộ phim bí ẩn \"Đoàn tàu màu xanh lá\". Ở phim này, một dàn nhạc giao hưởng sẽ biểu diễn trực tiếp nhạc nền đồng bộ cùng với hình ảnh trên phim. Địa điểm chiếu bộ phim tình cảm \"Một ngày tuyệt vời\" là địa điểm ngoài trời duy nhất trong liên hoan phim lần này. Một màn hình chiếu tạm thời sẽ được dựng tại công viên Yamakawa. Mùa này thời tiết đẹp nên chắc hẳn sẽ rất dễ chịu. Cuối cùng là bộ phim ca nhạc \"Bầu trời chuyến đi\". Khán giả có thể vừa thưởng thức bữa ăn tại nhà hàng ở địa điểm chiếu vừa xem phim.",
+      "Liên hoan phim mà người ta vừa nói ấy, tớ có 2 vé đôi này, cậu có muốn đi xem cùng không? Xem được hai bộ phim đấy, nên mỗi người tụi mình chọn một phim nhé.",
+      "Hả!? Thật á? Ừm, trước đây tớ cũng từng đi xem một bộ phim cho phép mọi người cùng hát theo nhạc phim rồi đấy. Có cảm giác hòa làm một vui lắm.",
+      "Ồ thế á! Ở Nhật Bản thì các rạp chiếu phim yêu cầu giữ trật tự khi xem vẫn chiếm đa số mà nhỉ.",
+      "Ừ, tớ muốn được tận hưởng lại bầu không khí đó ghê.",
+      "Hay đấy. Một vé mình chốt chọn phim đó nhé. Còn tớ thì... ừm, vừa xem vừa thưởng thức món ăn ngon cũng hấp dẫn thật đấy, nhưng tớ lại muốn thử xem phim ở ngoài trời thoáng đãng xem sao.",
+      "Thế thì cứ quyết định vậy đi.",
+      "Bạn nam sinh đã chọn bộ phim nào?"
+    ],
+    "options_vi": [
+      "『Những đám mây trắng』",
+      "『Đoàn tàu màu xanh lá』",
+      "『Một ngày tuyệt vời』",
+      "『Bầu trời chuyến đi』"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 1. Trong đoạn phát thanh, bộ phim hoạt hình 「白い雲」 được giới thiệu là có thể vừa xem vừa hát hoặc vỗ tay (「映画を見ながら歌ったり手を叩いたりしてもいい」). Khi nghe xong, bạn nam sinh đã nhắc lại trải nghiệm đi xem phim được hát cùng mọi người rất vui và bày tỏ nguyện vọng: 「うん、あの雰囲気をまた味わいたいな」(Ừ, tớ muốn được tận hưởng lại bầu không khí đó ghê). Bạn nữ lập tức đồng ý: 「いいね。一つはそれにしよう」(Hay đấy. Một vé mình chốt chọn phim đó nhé), do đó bạn nam đã chọn bộ phim 「白い雲」.",
+    "traps_vi": "Phương án 2: Bộ phim có dàn nhạc giao hưởng biểu diễn trực tiếp chỉ được phát thanh viên giới thiệu chứ không có bạn nào lựa chọn.\nPhương án 3: Đây là bộ phim chiếu ngoài trời tại công viên, là lựa chọn của bạn nữ chứ không phải của bạn nam.\nPhương án 4: Đây là bộ phim vừa xem vừa ăn tại nhà hàng, bạn nữ có khen hấp dẫn nhưng cuối cùng lại không chọn.",
+    "vocab": [
+      {"w": "鑑賞", "r": "かんしょう", "vi": "thưởng thức (nghệ thuật, phim ảnh)"},
+      {"w": "臨時", "r": "りんじ", "vi": "tạm thời, lâm thời"},
+      {"w": "一体感", "r": "いったいかん", "vi": "cảm giác hòa làm một, tính đồng lòng"},
+      {"w": "開放感", "r": "かいほうかん", "vi": "cảm giác khoan khoái, phóng khoáng, tự do"},
+      {"w": "生", "r": "なま", "vi": "trực tiếp (biểu diễn sống)"}
+    ]
+  },
+  {
+    "id": "n2-2023-07-m5-2-2",
+    "script_vi": [
+      "Một nữ sinh và một nam sinh đang nghe radio rồi trò chuyện với nhau.",
+      "Nam phát thanh viên: Từ tuần sau, liên hoan phim Sakura sẽ diễn ra trong vòng một tuần tại thành phố Yamakawa. Sau đây tôi xin giới thiệu bốn bộ phim có cách thưởng thức khá mới lạ. Đầu tiên là bộ phim hoạt hình mang tên \"Những đám mây trắng\". Khán giả có thể vừa xem phim vừa hát hoặc vỗ tay nên sẽ được tận hưởng không khí vô cùng sôi động. Tiếp theo là bộ phim bí ẩn \"Đoàn tàu màu xanh lá\". Ở phim này, một dàn nhạc giao hưởng sẽ biểu diễn trực tiếp nhạc nền đồng bộ cùng với hình ảnh trên phim. Địa điểm chiếu bộ phim tình cảm \"Một ngày tuyệt vời\" là địa điểm ngoài trời duy nhất trong liên hoan phim lần này. Một màn hình chiếu tạm thời sẽ được dựng tại công viên Yamakawa. Mùa này thời tiết đẹp nên chắc hẳn sẽ rất dễ chịu. Cuối cùng là bộ phim ca nhạc \"Bầu trời chuyến đi\". Khán giả có thể vừa thưởng thức bữa ăn tại nhà hàng ở địa điểm chiếu vừa xem phim.",
+      "Liên hoan phim mà người ta vừa nói ấy, tớ có 2 vé đôi này, cậu có muốn đi xem cùng không? Xem được hai bộ phim đấy, nên mỗi người tụi mình chọn một phim nhé.",
+      "Hả!? Thật á? Ừm, trước đây tớ cũng từng đi xem một bộ phim cho phép mọi người cùng hát theo nhạc phim rồi đấy. Có cảm giác hòa làm một vui lắm.",
+      "Ồ thế á! Ở Nhật Bản thì các rạp chiếu phim yêu cầu giữ trật tự khi xem vẫn chiếm đa số mà nhỉ.",
+      "Ừ, tớ muốn được tận hưởng lại bầu không khí đó ghê.",
+      "Hay đấy. Một vé mình chốt chọn phim đó nhé. Còn tớ thì... ừm, vừa xem vừa thưởng thức món ăn ngon cũng hấp dẫn thật đấy, nhưng tớ lại muốn thử xem phim ở ngoài trời thoáng đãng xem sao.",
+      "Thế thì cứ quyết định vậy đi.",
+      "Bạn nữ sinh đã chọn bộ phim nào?"
+    ],
+    "options_vi": [
+      "『Những đám mây trắng』",
+      "『Đoàn tàu màu xanh lá』",
+      "『Một ngày tuyệt vời』",
+      "『Bầu trời chuyến đi』"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 3. Đoạn phát thanh giới thiệu bộ phim 「美しい一日」 là phim duy nhất được chiếu ở địa điểm ngoài trời (「唯一の屋外の会場」). Sau khi bạn nam chọn xong phim của mình, bạn nữ đã bộc bạch lựa chọn của bản thân: 「美味しい食事を楽しみながらっていうのも魅力的だけど、開放感がある外で見てみたいな」(Vừa xem vừa thưởng thức món ăn ngon cũng hấp dẫn thật đấy, nhưng tớ lại muốn thử xem phim ở ngoài trời thoáng đãng xem sao). Vì vậy, bạn nữ đã chọn bộ phim được chiếu ngoài trời là 「美しい一日」.",
+    "traps_vi": "Phương án 1: Đây là bộ phim hoạt hình cho phép vừa xem vừa hát, vốn là lựa chọn của bạn nam sinh.\nPhương án 2: Bộ phim bí ẩn có dàn nhạc giao hưởng đệm nhạc trực tiếp, chỉ được nhắc đến trên sóng radio chứ hai bạn không ai chọn.\nPhương án 4: Bạn nữ có khen bộ phim vừa xem vừa ăn món ngon này có điểm hấp dẫn, nhưng từ 「けど」 (nhưng) cho thấy bạn ấy đã chuyển hướng sang chọn xem phim ở ngoài trời.",
+    "vocab": [
+      {"w": "屋外", "r": "おくがい", "vi": "ngoài trời"},
+      {"w": "設置", "r": "せっち", "vi": "lắp đặt, trang bị"},
+      {"w": "魅力的", "r": "みりょくてき", "vi": "đầy sức hút, hấp dẫn"},
+      {"w": "雰囲気", "r": "ふんいき", "vi": "bầu không khí"},
+      {"w": "味わう", "r": "あじわう", "vi": "nếm trải, tận hưởng"}
+    ]
+  }
+]

@@ -1,0 +1,263 @@
+[
+  {
+    "id": "n2-2021-12-m1-1",
+    "script_vi": [
+      "Tại văn phòng của một lớp dạy nhạc, một nữ nhân viên và một nam nhân viên đang nói chuyện với nhau. Nam nhân viên sau đây sẽ làm gì trước tiên?",
+      "Này, chị có chút việc muốn nhờ em một chút.",
+      "Dạ, có chuyện gì vậy chị?",
+      "Yamada, học viên đang theo học lớp ghi-ta sơ cấp theo nhóm, vừa gọi điện đến báo là muốn đổi buổi học từ lớp Chủ nhật sang lớp thứ Bảy kể từ buổi học tới. Lớp sơ cấp thứ Bảy cũng do thầy Kimura phụ trách đấy.",
+      "Vậy trước tiên để em kiểm tra xem lớp học theo nguyện vọng đó còn chỗ trống không nhé?",
+      "À, việc đó thì không sao, đã ổn rồi. Chỉ là dù cùng giáo trình và cùng giáo viên nhưng tùy từng lớp mà tiến độ học có thể khác nhau. Yamada có hỏi chị là buổi tới sẽ học nội dung gì.",
+      "Vâng ạ.",
+      "Vì thế, em có thể gọi điện thoại cho thầy giáo để xác nhận giúp chị được không? Rồi sau đó báo lại việc đó cho Yamada nhé, vì hôm nay chị về sớm.",
+      "Vâng, em hiểu rồi ạ.",
+      "Sau khi liên lạc cho Yamada xong thì nếu em sửa luôn cả danh sách học viên giúp chị thì tốt quá.",
+      "Vâng ạ.",
+      "Nam nhân viên sau đây sẽ làm gì trước tiên?"
+    ],
+    "options_vi": [
+      "Kiểm tra xem lớp thứ Bảy có còn chỗ trống không",
+      "Liên lạc cho Yamada",
+      "Gọi điện thoại cho thầy Kimura",
+      "Chỉnh sửa danh sách học viên"
+    ],
+    "explain_vi": "Nam nhân viên có hỏi có cần kiểm tra xem lớp học thứ Bảy còn trống không thì người nữ bảo việc đó đã xong rồi qua câu 「あ、それは大丈夫だった」. Tiếp đó, người nữ nhờ nam nhân viên gọi cho thầy giáo trước để hỏi về tiến độ qua câu 「先生に電話して確かめてもらえないかな」. Sau khi xác nhận xong mới báo cho Yamada (「それを山田さんに伝えてくれる」) và cuối cùng mới sửa danh sách học viên (「山田さんへの連絡が済んだら、受講生の名簿の修正もしといてもらえると」). Do đó, hành động mà nam nhân viên phải làm trước tiên là gọi điện cho thầy giáo, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Nam nhân viên có đề nghị đi kiểm tra nhưng nữ nhân viên đã nói việc này đã ổn thỏa từ trước rồi (「それは大丈夫だった」).\nPhương án 2: Việc liên lạc cho Yamada chỉ diễn ra sau khi đã gọi điện thoại hỏi thầy Kimura xong.\nPhương án 4: Việc chỉnh sửa danh sách học viên là bước làm cuối cùng sau khi đã liên lạc xong xuôi cho Yamada.",
+    "vocab": [
+      {
+        "w": "受講",
+        "r": "じゅこう",
+        "vi": "tham gia khóa học"
+      },
+      {
+        "w": "担当",
+        "r": "たんとう",
+        "vi": "phụ trách, đảm nhiệm"
+      },
+      {
+        "w": "早退",
+        "r": "そうたい",
+        "vi": "về sớm"
+      },
+      {
+        "w": "名簿",
+        "r": "めいぼ",
+        "vi": "danh sách tên, danh bạ"
+      },
+      {
+        "w": "修正",
+        "r": "しゅうせい",
+        "vi": "chỉnh sửa"
+      }
+    ]
+  },
+  {
+    "id": "n2-2021-12-m1-2",
+    "script_vi": [
+      "Tại công viên, một nhân viên đang nói chuyện với những người tình nguyện viên làm luống hoa. Những người tình nguyện viên sau đây sẽ làm gì trước tiên?",
+      "Xin chào các tình nguyện viên ca chiều, rất mong nhận được sự giúp đỡ của mọi người. Các tình nguyện viên ca sáng đã nhổ cỏ dại và dọn dẹp luống hoa rồi. Chiều nay, mọi người sẽ trồng cây hoa giống. Vì các cây giống sẽ được trồng cách nhau một khoảng, nên bây giờ các nhân viên ở đây sẽ đi đánh dấu các vị trí cần trồng. Trong lúc đó, mọi người sẽ cùng tôi chuyển các cây hoa giống từ kho đằng kia ra. Trước mắt, xin mọi người cứ đặt tạm trước luống hoa. Sau đó, chúng ta sẽ xếp các cây giống thẳng theo các điểm đánh dấu mà nhân viên đã tạo.",
+      "Những người tình nguyện viên sau đây sẽ làm gì trước tiên?"
+    ],
+    "options_vi": [
+      "Nhổ cỏ dại",
+      "Đánh dấu vị trí trồng cây giống",
+      "Vận chuyển cây giống từ trong kho ra",
+      "Xếp cây giống theo các điểm đã đánh dấu"
+    ],
+    "explain_vi": "Người nhân viên thông báo nhóm ca sáng đã nhổ cỏ dại xong (「午前の方には雑草を抜いて、花壇の整備をしていただきました」). Tiếp đó, nhân viên sẽ đi đánh dấu vị trí, và trong thời gian đó các tình nguyện viên sẽ chuyển cây giống từ kho ra theo chỉ dẫn: 「その間に、皆さんには私と一緒にそちらの倉庫から花の苗を運んでいただきます」. Sau khi chuyển cây ra và nhân viên đánh dấu xong thì mới bắt đầu xếp cây theo dấu (「その後、職員が付けた目印に合わせて苗を並べていきます」). Vì vậy, công việc đầu tiên của các tình nguyện viên là vận chuyển cây giống từ kho ra, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Công việc nhổ cỏ dại đã được nhóm tình nguyện viên ca sáng làm xong rồi.\nPhương án 2: Việc đánh dấu vị trí trồng cây do nhân viên công viên thực hiện chứ không phải tình nguyện viên (「こちらの職員が植える場所の目印を付けていきます」).\nPhương án 4: Việc xếp cây giống vào đúng các điểm đánh dấu chỉ diễn ra sau khi đã vận chuyển cây ra khỏi kho và nhân viên đã đánh dấu xong.",
+    "vocab": [
+      {
+        "w": "花壇",
+        "r": "かだん",
+        "vi": "bồn hoa, luống hoa"
+      },
+      {
+        "w": "整備",
+        "r": "せいび",
+        "vi": "chỉnh trang, dọn dẹp"
+      },
+      {
+        "w": "苗",
+        "r": "なえ",
+        "vi": "cây giống, cây con"
+      },
+      {
+        "w": "間隔",
+        "r": "かんかく",
+        "vi": "khoảng cách"
+      },
+      {
+        "w": "目印",
+        "r": "めじるし",
+        "vi": "dấu mốc, dấu hiệu"
+      }
+    ]
+  },
+  {
+    "id": "n2-2021-12-m1-3",
+    "script_vi": [
+      "Một nữ du học sinh và một nam du học sinh đang nói chuyện với nhau. Nữ du học sinh sẽ làm gì với những món đồ không cần dùng nữa?",
+      "Cuối cùng cũng tốt nghiệp rồi nhỉ. Vì sắp về nước nên mấy đồ như đồ đạc trong nhà hay đồ điện gia dụng mình sẽ không cần dùng nữa, không biết nên làm thế nào đây.",
+      "Trường hợp của mình thì mình nhượng lại cho bạn ở chỗ làm thêm.",
+      "Cách đó hay đấy nhỉ. Đồ của mình vẫn còn dùng tốt nên vứt đi thì phí quá.",
+      "Dạo trước mình có thấy trên bảng tin của trường đại học, nghe nói có một tổ chức tình nguyện chuyên nhận đồ đạc của các đàn anh/chị (senpai) để tặng lại cho sinh viên mới đấy. Nếu liên lạc thì họ sẽ đến tận nơi lấy, hay là cậu quyên góp cho chỗ đó đi.",
+      "Ồ, hay đấy.",
+      "Hoặc là bán cho cửa hàng đồ cũ cũng tốt. À, nhưng mà đồ điện cũ thì có khi người ta không mua lại cho đâu.",
+      "Thế à. À, bán trên mạng Internet thì sao nhỉ? Kiểu đăng ảnh lên rồi trao đổi trực tiếp với người muốn mua ấy. Vì không cần phải mang ra tận cửa hàng nên mình nghĩ vừa khỏe vừa tiện.",
+      "À, mình nghĩ nên tránh cách đó thì hơn. Nghe nói cũng hay xảy ra rắc rối trong chuyện giao nhận đồ với tiền bạc lắm.",
+      "Vậy à.",
+      "Quả nhiên cứ để cho các bạn sinh viên mới vui vẻ đón nhận là tốt nhất, lại không tốn nhiều công sức nữa.",
+      "Ừ, vậy mình sẽ làm thế.",
+      "Nữ du học sinh sẽ làm gì với những món đồ không cần dùng nữa?"
+    ],
+    "options_vi": [
+      "Nhượng lại cho bạn ở chỗ làm thêm",
+      "Quyên góp cho một tổ chức tình nguyện",
+      "Bán cho cửa hàng đồ cũ",
+      "Bán trên mạng Internet"
+    ],
+    "explain_vi": "Nam sinh viên giới thiệu về một tổ chức tình nguyện nhận đồ cũ tặng cho sinh viên mới và khuyên bạn nữ quyên góp: 「先輩の家具を引き取って新入生にあげる活動をしているボランティア団体があるんだって…そこに寄付すれば」. Sau khi loại trừ các phương án bán cho tiệm đồ cũ và bán qua mạng vì sợ rắc rối, nam sinh viên chốt lại phương án tặng cho sinh viên mới qua câu 「新入生に喜んでもらうのがいいんじゃない」 và nữ sinh viên đồng ý qua câu 「うん、じゃ、そうしよう」. Do đó, nữ du học sinh quyết định quyên góp đồ cho tổ chức tình nguyện, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Đây chỉ là cách xử lý của riêng bạn nam chứ không phải lựa chọn của bạn nữ (「僕の場合は、アルバイト先の友達に譲るんだ」).\nPhương án 3: Bạn nam có nhắc tới nhưng ngay sau đó cảnh báo đồ điện cũ có thể tiệm sẽ không nhận mua lại (「買い取ってくれないかも」).\nPhương án 4: Bạn nữ có nghĩ tới phương án này nhưng bạn nam đã khuyên nên tránh vì dễ gặp rắc rối khi giao nhận và thanh toán tiền nong.",
+    "vocab": [
+      {
+        "w": "譲る",
+        "r": "ゆずる",
+        "vi": "nhượng lại"
+      },
+      {
+        "w": "掲示板",
+        "r": "けいじばん",
+        "vi": "bảng thông báo"
+      },
+      {
+        "w": "引き取る",
+        "r": "ひきとる",
+        "vi": "nhận lại, thu nhận"
+      },
+      {
+        "w": "寄付",
+        "r": "きふ",
+        "vi": "quyên góp"
+      },
+      {
+        "w": "やり取り",
+        "r": "やりとり",
+        "vi": "trao đổi qua lại"
+      },
+      {
+        "w": "手間",
+        "r": "てま",
+        "vi": "công sức, thời gian"
+      }
+    ]
+  },
+  {
+    "id": "n2-2021-12-m1-4",
+    "script_vi": [
+      "Ở trường đại học, một sinh viên và thầy giáo đang nói về bản thảo bài phát biểu. Sinh viên trước tiên sẽ sửa phần nào của bản thảo?",
+      "Thưa thầy, hôm qua em đã gửi bản thảo bài phát biểu cho thầy rồi ạ...",
+      "À, ừ, thầy xem rồi.",
+      "Thầy thấy thế nào ạ? Em đang lo là bố cục tổng thể không được tốt lắm.",
+      "Ừ, thầy thấy bố cục không tệ đâu, viết rất dễ hiểu. À, chỉ có điều là phần mở đầu, viết chi tiết thì tốt đấy, nhưng xét đến độ dài tổng thể thì nên viết ngắn gọn hơn một chút nhé.",
+      "Ôi, dài quá ạ? Phần ở giữa viết về trải nghiệm của em có nên rút ngắn lại một chút không ạ?",
+      "Ừm, phần viết về trải nghiệm cụ thể là điểm quan trọng nên thầy nghĩ cứ giữ nguyên như thế này là được.",
+      "Thế ạ. Vậy còn phần tổng kết ở cuối thì sao ạ thầy?",
+      "Em đã tóm tắt được ý kiến của mình, viết rất tốt rồi. Chỗ này thầy cảm giác có thể viết dài hơn một chút cũng được, nhưng nếu bài dài thêm nữa thì không hay, nên trước mắt cứ để nguyên như vậy đi.",
+      "Dạ vâng, em hiểu rồi ạ. Vậy em sẽ sửa ngay ạ. Em cảm ơn thầy nhiều ạ.",
+      "Sinh viên trước tiên sẽ sửa phần nào của bản thảo?"
+    ],
+    "options_vi": [
+      "Bố cục tổng thể",
+      "Phần mở đầu",
+      "Phần viết về trải nghiệm của bản thân",
+      "Phần kết luận"
+    ],
+    "explain_vi": "Thầy giáo nhận xét bố cục không tệ, viết dễ hiểu (「構成は悪くないと思いますよ」). Tuy nhiên, thầy chỉ ra phần mở đầu cần sửa cho súc tích hơn qua câu then chốt: 「ただ、導入の部分、詳しく書いてあっていいんですが、全体の長さを考えると、もう少し簡潔にしたほうがいいですね」. Còn phần trải nghiệm và phần kết luận thì thầy đều bảo cứ giữ nguyên như vậy (「このままでいい」, 「とりあえず、このままにしましよう」). Do đó, sinh viên sẽ sửa phần mở đầu trước tiên, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Sinh viên băn khoăn về bố cục tổng thể nhưng thầy giáo đã khẳng định bố cục không tệ và viết rất dễ hiểu.\nPhương án 3: Sinh viên hỏi có cần rút ngắn phần kinh nghiệm không nhưng thầy bảo đây là phần quan trọng nên cứ để nguyên như vậy.\nPhương án 4: Thầy nhận xét phần kết luận viết tốt và bảo trước mắt hãy giữ nguyên chứ không cần sửa.",
+    "vocab": [
+      {
+        "w": "原稿",
+        "r": "げんこう",
+        "vi": "bản thảo"
+      },
+      {
+        "w": "構成",
+        "r": "こうせい",
+        "vi": "bố cục, cấu trúc"
+      },
+      {
+        "w": "導入",
+        "r": "どうにゅう",
+        "vi": "mở đầu, dẫn nhập"
+      },
+      {
+        "w": "簡潔",
+        "r": "かんけつ",
+        "vi": "ngắn gọn, súc tích"
+      },
+      {
+        "w": "具体的",
+        "r": "ぐたいてき",
+        "vi": "cụ thể"
+      }
+    ]
+  },
+  {
+    "id": "n2-2021-12-m1-5",
+    "script_vi": [
+      "Người đàn ông và người phụ nữ đang nhìn vào máy tính và chọn chỗ ngồi trên máy bay. Người đàn ông quyết định chọn ghế nào? Là người đàn ông nhé.",
+      "Mấy ô màu trắng này là những ghế còn trống đúng không ạ?",
+      "À, đúng rồi. Ngồi cạnh cửa sổ thì thoải mái nên tốt thật đấy, nhưng liệu có chỗ nào ngồi cạnh nhau được không nhỉ? Nếu được thì anh cũng muốn trao đổi công việc nữa.",
+      "Đúng rồi ạ. Nếu một ghế cạnh cửa sổ mà lại được ngồi liền nhau thì chỉ còn hàng ghế cuối cùng thôi ạ.",
+      "Nhưng hàng ghế cuối cùng lại không ngả ghế ra sau được nên mệt lắm.",
+      "Ôi, thế ạ. Vậy thì chỗ ngồi cạnh nhau chỉ còn lại ở phía lối đi này thôi ạ.",
+      "Ừm, đành chịu thôi sao.",
+      "Ở phía cửa sổ thì chỗ này còn trống một ghế này anh.",
+      "Ừ.",
+      "Em sẽ chọn ghế ở chếch phía trước bên cạnh ghế đó nhé. Biết đâu người ngồi cạnh em lại đổi chỗ cho trưởng phòng thì sao.",
+      "Ừ nhỉ, như thế thì có khi lại ngồi cạnh nhau được. Vậy cứ làm như thế đi.",
+      "Người đàn ông quyết định chọn ghế nào?"
+    ],
+    "options_vi": [
+      "(Hình 1)",
+      "(Hình 2)",
+      "(Hình 3)",
+      "(Hình 4)"
+    ],
+    "explain_vi": "Người nam (trưởng phòng) thích ngồi ghế cạnh cửa sổ nhưng hàng cuối cùng có hai ghế liền nhau lại không ngả lưng ghế được nên bị loại (「一番後ろって座席が倒せないから苦しいんだよね」). Khi thấy còn một ghế cạnh cửa sổ đơn lẻ, người nữ gợi ý qua câu 「窓側だとここに一つ空いてますね」 và đề xuất bản thân ngồi ghế chếch phía trước để sau đó nhờ người bên cạnh đổi chỗ cho trưởng phòng. Người nam đồng ý với kế hoạch này qua câu 「じゃ、そうしよう」, nghĩa là chọn chiếc ghế cạnh cửa sổ đơn lẻ đó. Do đó, đáp án đúng là phương án số 4.",
+    "traps_vi": "Phương án 1: Đây là vị trí ghế cạnh cửa sổ ở hàng cuối cùng, người nam không chọn vì không thể ngả ghế ra sau được.\nPhương án 2: Đây là vị trí hai ghế ngồi cạnh nhau ở phía lối đi, người nam từng định chấp nhận nhưng sau đó đã đổi ý theo gợi ý của người nữ.\nPhương án 3: Đây là vị trí ghế ở chếch phía trước mà người nữ chọn ngồi chứ không phải vị trí của người nam.",
+    "vocab": [
+      {
+        "w": "窓側",
+        "r": "まどがわ",
+        "vi": "phía cửa sổ"
+      },
+      {
+        "w": "通路側",
+        "r": "つうろがわ",
+        "vi": "phía lối đi"
+      },
+      {
+        "w": "打ち合わせ",
+        "r": "うちあわせ",
+        "vi": "trao đổi, bàn bạc công việc"
+      },
+      {
+        "w": "座席",
+        "r": "ざせき",
+        "vi": "chỗ ngồi, ghế ngồi"
+      },
+      {
+        "w": "倒す",
+        "r": "たおす",
+        "vi": "ngả (ghế), làm đổ"
+      },
+      {
+        "w": "斜め前",
+        "r": "ななめまえ",
+        "vi": "chếch phía trước"
+      }
+    ]
+  }
+]

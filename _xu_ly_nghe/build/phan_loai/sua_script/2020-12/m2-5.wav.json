@@ -1,0 +1,87 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "d:\\N2\\_cong_cu\\whisper_I\\models\\ggml-small.bin",
+		"language": "ja",
+		"translate": false
+	},
+	"result": {
+		"language": "ja"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:16,000"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 16000
+			},
+			"text": "5番 大学で先生が話しています先生は農業を行う若者が増えた理由は何だと言っていますか"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,000",
+				"to": "00:00:49,000"
+			},
+			"offsets": {
+				"from": 30000,
+				"to": 49000
+			},
+			"text": "6番 農業といえば以前は辛い仕事と思われ働き手が減っていましたところが最近は農業につく若者が増えています"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:49,000",
+				"to": "00:00:59,000"
+			},
+			"offsets": {
+				"from": 49000,
+				"to": 59000
+			},
+			"text": "これは土に触れ自分の作ったものを食べる生活に都会では味わえない精神的豊かさがあるからです"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:59,000",
+				"to": "00:01:13,000"
+			},
+			"offsets": {
+				"from": 59000,
+				"to": 73000
+			},
+			"text": "このような若者の中には農業の経験がない人も見られ各自治体は彼らを支援する制度や農業指導体制を検討し始めています"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:13,000",
+				"to": "00:01:25,000"
+			},
+			"offsets": {
+				"from": 73000,
+				"to": 85000
+			},
+			"text": "7番 先生は農業を行う若者が増えた理由は何だと言っていますか"
+		}
+	]
+}

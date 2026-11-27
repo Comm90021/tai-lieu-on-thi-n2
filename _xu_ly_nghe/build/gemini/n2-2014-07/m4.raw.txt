@@ -1,0 +1,35 @@
+[
+  {
+    "id": "n2-2014-07-m4-3",
+    "script_vi": [
+      "Tôi đang bận quá, bạn giúp tôi một tay được không?",
+      "1. Hoàn toàn chẳng tập trung làm được gì cả.",
+      "2. Được chứ. Tôi đang rảnh mà.",
+      "3. Bây giờ tôi đang dùng nó đấy."
+    ],
+    "options_vi": [
+      "Hoàn toàn chẳng tập trung làm được gì cả.",
+      "Được chứ. Tôi đang rảnh mà.",
+      "Bây giờ tôi đang dùng nó đấy."
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 2. Câu thoại mở đầu là một lời đề nghị nhờ vả thân mật: 「忙しいから、ちょっと手を貸してくれない?」 (Tôi đang bận quá, bạn giúp tôi một tay được không?). Quán ngữ 「手を貸す」 có nghĩa là giúp đỡ, phụ giúp người khác một tay. Khi được nhờ giúp đỡ, câu trả lời đồng ý phù hợp và tự nhiên nhất là phương án 2: 「いいよ。私時間あるから。」 (Được chứ. Tôi đang có thời gian/rảnh mà).",
+    "traps_vi": "Phương án 1: Dễ nhầm do dùng quán ngữ có từ 「手」 là 「手に付かない」 (không thể tập trung làm việc gì), không phù hợp để phản hồi một lời nhờ giúp đỡ.\nPhương án 3: Dễ nhầm do người nói hiểu nhầm chữ 「貸す」 (cho mượn đồ vật) thay vì hiểu đúng quán ngữ 「手を貸す」 (giúp một tay), dẫn đến câu trả lời vô nghĩa khi tưởng ai đó mượn đồ của mình.",
+    "vocab": [
+      {
+        "w": "手を貸す",
+        "r": "てをかす",
+        "vi": "giúp một tay, phụ giúp"
+      },
+      {
+        "w": "手に付かない",
+        "r": "てにつかない",
+        "vi": "không thể tập trung làm việc gì"
+      },
+      {
+        "w": "まったく",
+        "r": "まったく",
+        "vi": "hoàn toàn (đi với phủ định: hoàn toàn không)"
+      }
+    ]
+  }
+]

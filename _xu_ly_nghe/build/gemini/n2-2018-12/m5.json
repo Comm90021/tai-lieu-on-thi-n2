@@ -1,0 +1,215 @@
+{
+ "n2-2018-12-m5-1": {
+  "script_vi": [
+   "Ở nhà, một người đàn ông và một người phụ nữ đang vừa xem trang web của thành phố vừa nói chuyện.",
+   "Này xem này, trên trang web của thành phố đang giới thiệu các công viên trong khu vực đấy. Có vẻ có mấy công viên lớn lận, hay lần tới mình đi thử không?",
+   "Vâng, tụi mình chuyển đến đây được hai tuần rồi mà vẫn chưa đi đâu chơi nhỉ.",
+   "Em thích chỗ như thế nào?",
+   "Ừm, liệu có chỗ nào ngắm được hoa đẹp và chơi được tennis không nhỉ? Chỗ đi tầm 10 phút từ đây ấy. Bằng xe đạp nhé.",
+   "Để xem nào. Nếu là công viên Higashi thì đi bộ 10 phút là tới. Nghe nói bãi cỏ trải rộng mênh mông, cây cối xanh tươi lắm, nhưng có vẻ không có khu thể thao. Tiếp theo là công viên Nishi, có sân tennis và cả sân bóng chày nữa đấy, quanh năm đều ngắm được nhiều loại hoa khác nhau. Khoảng cách thì cũng tương đương công viên Higashi.",
+   "Ồ thế ạ.",
+   "Rồi còn công viên Minami, đi xe đạp chắc tầm 10 phút. Ở đó có khu thể thao, à, nghe nói hàng cây hoa anh đào đẹp lắm đấy. Chỗ này có vẻ ổn đấy chứ?",
+   "Em biết chỗ đó. Chỗ đó là công viên nổi tiếng về hoa anh đào đấy. Tầm mùa này chắc đông nghịt người đi ngắm hoa mất thôi.",
+   "Ừ. Còn công viên Kita thì nghe bảo khu tiệc nướng ngoài trời và sân tennis rất đầy đủ tiện nghi, mùa xuân có hoa cải dầu, mùa hè thì hoa hướng dương nở rộ khắp cả cánh đồng. Nhưng nếu đi chỗ này thì phải đi bằng ô tô cơ.",
+   "Hừm. Đúng là gần thì vẫn dễ đi hơn nhỉ. Lâu lắm rồi em mới muốn vung vợt tennis, lại muốn ngắm hoa nhưng cũng muốn tránh chỗ đông đúc, vậy thì chọn chỗ này thôi.",
+   "Người phụ nữ nói muốn đi công viên nào?",
+   "1. Công viên Higashi",
+   "2. Công viên Nishi",
+   "3. Công viên Minami",
+   "4. Công viên Kita"
+  ],
+  "options_vi": [
+   "Công viên Higashi",
+   "Công viên Nishi",
+   "Công viên Minami",
+   "Công viên Kita"
+  ],
+  "explain_vi": "Người phụ nữ đưa ra các tiêu chí gồm: vị trí gần (khoảng 10 phút đi xe đạp), vừa ngắm được hoa lại vừa có thể chơi tennis. Sau khi nghe giới thiệu cả bốn công viên, người phụ nữ đã chốt lại: 「やっぱり近い方が行きやすいよね。久しぶりにラケットを振りたいし花は楽しみたいけと混雑は避けたいしそうするとここね」 (Dù sao thì chỗ gần vẫn dễ đi hơn nhỉ, lâu rồi mới muốn vung vợt và muốn ngắm hoa nhưng lại muốn tránh đông đúc nên chọn chỗ này thôi). Công viên Nishi đáp ứng đầy đủ vì cự ly gần (tương đương đi bộ 10 phút), có sân tennis, ngắm được nhiều loại hoa quanh năm và không bị quá tải người đi hội ngắm hoa như công viên Minami. Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Công viên Higashi tuy gần (đi bộ 10 phút) nhưng người nam đã nói rõ 「運動施設はないみたい」 (hình như không có khu thể thao), không thể chơi tennis.\nPhương án 3: Công viên Minami đi xe đạp 10 phút và có hoa anh đào rất đẹp nhưng người phụ nữ từ chối vì đang đúng dịp hoa nở, chắc chắn sẽ đông nghịt người (「今の時期花見で人がいっぱいなんじゃないかな」).\nPhương án 4: Công viên Kita có sân tennis và cánh đồng hoa bạt ngàn nhưng lại quá xa, phải đi bằng ô tô (「ここに行くなら車だね」) nên không đáp ứng mong muốn đi xe đạp gần nhà.",
+  "vocab": [
+   {
+    "w": "芝生",
+    "r": "しばふ",
+    "vi": "bãi cỏ"
+   },
+   {
+    "w": "充実",
+    "r": "じゅうじつ",
+    "vi": "đầy đủ, phong phú"
+   },
+   {
+    "w": "並木",
+    "r": "なみき",
+    "vi": "hàng cây ven đường"
+   },
+   {
+    "w": "避ける",
+    "r": "さける",
+    "vi": "tránh, né tránh"
+   },
+   {
+    "w": "ラケット",
+    "r": "ラケット",
+    "vi": "cây vợt (tennis, cầu lông)"
+   }
+  ]
+ },
+ "n2-2018-12-m5-2": {
+  "script_vi": [
+   "Ở tòa thị chính, cấp trên và hai nhân viên đang thảo luận về tình trạng đông đúc, chen chúc của lễ hội pháo hoa.",
+   "Lễ hội pháo hoa năm nay là lần thứ hai được tổ chức, nhưng năm ngoái tình trạng chen chúc từ địa điểm bắn pháo hoa đến nhà ga gần nhất ngay sau khi kết thúc rất khủng khiếp, nên tôi muốn tìm cách xử lý. Mọi người có ý tưởng nào hay không?",
+   "Tuy hơi xa địa điểm bắn một chút nhưng trên sân thượng của tòa thị chính cũng ngắm được, vậy chúng ta mở cửa những cơ sở công cộng như thế thì sao ạ? Làm như vậy tôi nghĩ lượng khách xem sử dụng nhà ga sẽ không bị dồn cục vào một nơi.",
+   "Nhưng hôm đó tôi e rằng không bố trí người túc trực quản lý cơ sở được, vì bên lễ hội pháo hoa đã bận tối mắt tối mũi rồi.",
+   "Đúng vậy nhỉ.",
+   "Nếu phương án đó khó thì nhờ các cơ sở thương mại hợp tác thì sao ạ? Vừa ngắm thoải mái từ sân thượng, mà đối với cơ sở thương mại khách hàng cũng tăng lên, tôi thấy rất tốt.",
+   "Ra là vậy.",
+   "Nhưng từ bây giờ mà đi lựa chọn địa điểm thì chẳng phải sẽ rất vất vả hay sao?",
+   "Thế à.",
+   "Thay vì vậy, để sau khi kết thúc pháo hoa mọi người không cùng ùa ra khỏi địa điểm một lúc, tuy có tốn kém chi phí một chút nhưng hay là tổ chức sự kiện gì đó tại chỗ như mời người nổi tiếng về chẳng hạn?",
+   "Tổ chức sự kiện à.",
+   "Ngoài ra, năm ngoái để phần kết của lễ hội thật sôi nổi thì đã bắn tập trung pháo hoa lớn vào phút chót, nhưng năm nay chia thành hai phần và tạo ra hai đợt cao trào thì sao ạ? Trong số pháo hoa dự định bắn cuối cùng, chúng ta dời một nửa về cuối phần một. Tôi nghĩ những người đi cả gia đình có con nhỏ có thể xem xong phần một rồi rời khỏi địa điểm ra về trước.",
+   "Ra là vậy. Khách xem vẫn muốn ngắm từ cự ly gần nên việc phân tán bằng địa điểm có lẽ cũng có giới hạn. Phương án tạo ra sự chênh lệch về thời gian ra về xem ra rất hay. Vì bây giờ khó mà tăng thêm ngân sách nên chúng ta hãy chọn phương án không ảnh hưởng đến ngân sách nhé. Các nhân viên đã quyết định làm thế nào để giải quyết vấn đề?",
+   "1. Mở cửa các cơ sở công cộng cho khách xem pháo hoa",
+   "2. Nhờ các cơ sở thương mại cung cấp địa điểm",
+   "3. Tổ chức sự kiện tại địa điểm sau khi pháo hoa kết thúc",
+   "4. Chia chương trình bắn pháo hoa thành phần một và phần hai"
+  ],
+  "options_vi": [
+   "Mở cửa các cơ sở công cộng cho khách xem pháo hoa",
+   "Nhờ các cơ sở thương mại cung cấp địa điểm",
+   "Tổ chức sự kiện tại địa điểm sau khi pháo hoa kết thúc",
+   "Chia chương trình bắn pháo hoa thành phần một và phần hai"
+  ],
+  "explain_vi": "Cấp trên mong muốn giải quyết việc tắc nghẽn sau sự kiện nhưng với điều kiện tiên quyết là không được làm phát sinh kinh phí: 「今から予算を増やすのは難しいから、予算に影響しない案でいきましょう」 (Bây giờ khó mà tăng thêm ngân sách nên hãy chọn phương án không ảnh hưởng đến ngân sách). Nhân viên nữ đã đề xuất chia màn trình diễn thành hai phần: 「今年は二部構成にして、盛り上がるところを二つ用意するのはどうですか」, nhằm tạo ra sự chênh lệch về thời gian ra về khi các gia đình có con nhỏ có thể về trước sau khi kết thúc phần một (「前半を見て会場を後にする人もいると思います」). Cấp trên đồng ý phương án này vì vừa phân tán được khung giờ di chuyển của khách, vừa giữ nguyên lượng pháo hoa sẵn có mà không tốn thêm chi phí. Do đó, đáp án đúng là phương án số 4.",
+  "traps_vi": "Phương án 1: Ý tưởng mở cửa cơ sở công cộng bị bác bỏ vì nhân lực không thể đáp ứng, ai nấy đều bận rộn lo việc lễ hội (「施設の警備まで対応できないと思います。花火のほうで手一杯で」).\nPhương án 2: Ý tưởng nhờ cơ sở thương mại cung cấp sân thượng bị gạt đi vì thời điểm hiện tại đã quá muộn để đi khảo sát và lựa chọn địa điểm (「今から場所をピックアップするのは大変じゃないでしょうか」).\nPhương án 3: Ý tưởng tổ chức sự kiện mời người nổi tiếng sau lễ hội bị loại bỏ vì làm tốn kém thêm chi phí (「少し費用がかかりますが」), đi ngược lại yêu cầu của cấp trên là không được đụng vào ngân sách.",
+  "vocab": [
+   {
+    "w": "最寄り駅",
+    "r": "もよりえき",
+    "vi": "nhà ga gần nhất"
+   },
+   {
+    "w": "手一杯",
+    "r": "ていっぱい",
+    "vi": "bận ngập đầu, quá tải"
+   },
+   {
+    "w": "盛り上がる",
+    "r": "もりあがる",
+    "vi": "sôi nổi, lên cao trào"
+   },
+   {
+    "w": "家族連れ",
+    "r": "かぞくづれ",
+    "vi": "gia đình đi cùng con cái"
+   },
+   {
+    "w": "予算",
+    "r": "よさん",
+    "vi": "ngân sách, dự toán"
+   }
+  ]
+ },
+ "n2-2018-12-m5-3-1": {
+  "script_vi": [
+   "Tại một trường trung học phổ thông, giáo viên đang giới thiệu các cựu học sinh.",
+   "Để hiểu rõ hơn về công việc tương lai, hôm nay các em sẽ chia nhóm nghe bốn anh chị khóa trước đang làm việc trong các ngành khác nhau chia sẻ. Thầy xin giới thiệu, sau đó các em hãy đến chỗ người mình muốn nghe. Trước tiên là nhà văn Satoru Ishikawa. Anh bắt đầu viết tiểu thuyết vì sở thích, xuất bản cuốn đầu tiên khi còn học đại học rồi theo nghề viết. Tiếp theo là anh Hayashi, hiện dạy toán ở trường trung học cơ sở. Anh đã thực hiện được ước mơ làm giáo viên từ nhỏ và đang hết lòng dạy các em học sinh. Anh Nishida thì vận dụng khả năng ngoại ngữ học được khi du học để làm trong bộ phận kinh doanh quốc tế của một công ty thương mại. Cuối cùng, anh Yamauchi làm công việc biên tập ở nhà xuất bản. Ngày nào anh cũng bận nhưng thấy công việc rất ý nghĩa.",
+   "Tớ thích đọc sách nên từ nhỏ đã mơ làm công việc sản xuất sách hay tạp chí.",
+   "Ồ, nếu thích đọc sách thì cậu nghĩ sao về việc viết tiểu thuyết?",
+   "Tớ chưa từng nghĩ đến chuyện làm nhà văn, nhưng cũng có vẻ thú vị. Suzuki, cậu định đến nghe anh làm ở công ty thương mại à? Năm ngoái cậu đi du học mà. Cậu từng nói muốn làm việc dùng đến ngoại ngữ còn gì.",
+   "Ừm, thật ra hồi mới đi du học tớ không theo kịp bài. Nhưng nhờ một người thầy gặp ở đó, tớ dần hiểu bài và tự tin hơn về ngoại ngữ. Vì thế bây giờ tớ muốn làm công việc giảng dạy. Chưa biết mình có làm được không, nhưng tớ sẽ đến nghe người trong nghề chia sẻ.",
+   "Ồ, ra vậy. Tớ vẫn sẽ đến nghe về công việc mình đã ao ước từ trước.",
+   "Nam sinh sẽ đến nghe anh khóa trên nào chia sẻ?",
+   "Anh Satoru Ishikawa.",
+   "Anh Hayashi.",
+   "Anh Nishida.",
+   "Anh Yamauchi."
+  ],
+  "options_vi": [
+   "Anh Satoru Ishikawa.",
+   "Anh Hayashi.",
+   "Anh Nishida.",
+   "Anh Yamauchi."
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 2. Suzuki nói 「今は教える仕事に就きたいと思ってて」 sau khi kể về người thầy đã giúp cậu theo kịp lớp khi du học. Hayashi đang làm giáo viên toán, nên cậu sẽ nghe anh chia sẻ thực tế của nghề dạy học.",
+  "traps_vi": "Phương án 1: Viết tiểu thuyết là gợi ý Suzuki đưa ra cho bạn nữ vì cô thích đọc sách.\nPhương án 3: Công việc dùng ngoại ngữ là dự định cũ. Trải nghiệm du học khiến Suzuki hiện muốn đi dạy.\nPhương án 4: Biên tập tại nhà xuất bản phù hợp với ước mơ của bạn nữ.",
+  "vocab": [
+   {
+    "w": "理解を深める",
+    "r": "りかいをふかめる",
+    "vi": "hiểu sâu thêm"
+   },
+   {
+    "w": "身につける",
+    "r": "みにつける",
+    "vi": "học để nắm vững một kỹ năng"
+   },
+   {
+    "w": "ついていける",
+    "r": "ついていける",
+    "vi": "theo kịp tốc độ hoặc nội dung"
+   },
+   {
+    "w": "仕事に就く",
+    "r": "しごとにつく",
+    "vi": "bắt đầu làm một công việc"
+   },
+   {
+    "w": "指導に当たる",
+    "r": "しどうにあたる",
+    "vi": "đảm nhận việc hướng dẫn, giảng dạy"
+   }
+  ]
+ },
+ "n2-2018-12-m5-3-2": {
+  "script_vi": [
+   "Tại một trường trung học phổ thông, giáo viên đang giới thiệu các cựu học sinh.",
+   "Để hiểu rõ hơn về công việc tương lai, hôm nay các em sẽ chia nhóm nghe bốn anh chị khóa trước đang làm việc trong các ngành khác nhau chia sẻ. Thầy xin giới thiệu, sau đó các em hãy đến chỗ người mình muốn nghe. Trước tiên là nhà văn Satoru Ishikawa. Anh bắt đầu viết tiểu thuyết vì sở thích, xuất bản cuốn đầu tiên khi còn học đại học rồi theo nghề viết. Tiếp theo là anh Hayashi, hiện dạy toán ở trường trung học cơ sở. Anh đã thực hiện được ước mơ làm giáo viên từ nhỏ và đang hết lòng dạy các em học sinh. Anh Nishida thì vận dụng khả năng ngoại ngữ học được khi du học để làm trong bộ phận kinh doanh quốc tế của một công ty thương mại. Cuối cùng, anh Yamauchi làm công việc biên tập ở nhà xuất bản. Ngày nào anh cũng bận nhưng thấy công việc rất ý nghĩa.",
+   "Tớ thích đọc sách nên từ nhỏ đã mơ làm công việc sản xuất sách hay tạp chí.",
+   "Ồ, nếu thích đọc sách thì cậu nghĩ sao về việc viết tiểu thuyết?",
+   "Tớ chưa từng nghĩ đến chuyện làm nhà văn, nhưng cũng có vẻ thú vị. Suzuki, cậu định đến nghe anh làm ở công ty thương mại à? Năm ngoái cậu đi du học mà. Cậu từng nói muốn làm việc dùng đến ngoại ngữ còn gì.",
+   "Ừm, thật ra hồi mới đi du học tớ không theo kịp bài. Nhưng nhờ một người thầy gặp ở đó, tớ dần hiểu bài và tự tin hơn về ngoại ngữ. Vì thế bây giờ tớ muốn làm công việc giảng dạy. Chưa biết mình có làm được không, nhưng tớ sẽ đến nghe người trong nghề chia sẻ.",
+   "Ồ, ra vậy. Tớ vẫn sẽ đến nghe về công việc mình đã ao ước từ trước.",
+   "Nữ sinh sẽ đến nghe anh khóa trên nào chia sẻ?",
+   "Anh Satoru Ishikawa.",
+   "Anh Hayashi.",
+   "Anh Nishida.",
+   "Anh Yamauchi."
+  ],
+  "options_vi": [
+   "Anh Satoru Ishikawa.",
+   "Anh Hayashi.",
+   "Anh Nishida.",
+   "Anh Yamauchi."
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 4. Điều cô mơ từ nhỏ là 「本とか雑誌を作る仕事に就くのが子供のころからの夢」. Cuối cùng cô quay lại lựa chọn nghề đã yêu thích từ trước, nên sẽ đến nghe Yamauchi kể về công việc biên tập ở nhà xuất bản.",
+  "traps_vi": "Phương án 1: Cô thấy ý tưởng viết tiểu thuyết thú vị khi được gợi ý, nhưng chưa từng nghĩ làm nhà văn và vẫn chọn nghề mơ từ nhỏ.\nPhương án 2: Nghề dạy học là lựa chọn mới của Suzuki.\nPhương án 3: Cô nhắc công ty thương mại khi hỏi Suzuki về ý định làm việc dùng ngoại ngữ trước kia.",
+  "vocab": [
+   {
+    "w": "活躍中",
+    "r": "かつやくちゅう",
+    "vi": "đang hoạt động tích cực trong lĩnh vực của mình"
+   },
+   {
+    "w": "小説家",
+    "r": "しょうせつか",
+    "vi": "nhà văn viết tiểu thuyết"
+   },
+   {
+    "w": "出版社",
+    "r": "しゅっぱんしゃ",
+    "vi": "nhà xuất bản"
+   },
+   {
+    "w": "編集",
+    "r": "へんしゅう",
+    "vi": "biên tập nội dung để xuất bản"
+   },
+   {
+    "w": "憧れる",
+    "r": "あこがれる",
+    "vi": "mơ ước hoặc ngưỡng mộ"
+   }
+  ]
+ }
+}

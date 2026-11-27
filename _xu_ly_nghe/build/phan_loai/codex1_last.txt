@@ -1,0 +1,16 @@
+Đã tạo [phan_loai_audio.py](D:/N2/_xu_ly_nghe/scripts/phan_loai_audio.py). Cú pháp đã kiểm tra; JSON của hai kỳ hoàn tất hợp lệ. Kỳ 2019-07 không chạy được vì Windows từ chối tạo `build\tmp_I\2019-07`, thư mục cache mà `detect()` cần. Vì vậy `tong_hop.md` hiện có **2 dòng dữ liệu**, chưa đủ 3 như yêu cầu.
+
+Lệnh đã chạy:
+
+```powershell
+python -I -X utf8 scripts\phan_loai_audio.py 2025-12 2012-07 2019-07 --jobs 2
+```
+
+Thời gian xử lý: 2012-07 **37 phút 22 giây**; 2025-12 **46 phút 30 giây**; 2019-07 **lỗi quyền truy cập trước khi xử lý**.
+
+| Kỳ | Kiểu | Kiểu phụ | Mở đầu | 問題 có đọc | Hướng dẫn | 例 | Tỷ lệ số câu | Câu thiếu | het_tai | Đuôi ngoài đề (s) |
+|---|---|---|---|---|---|---|---:|---|---:|---:|
+| 2012-07 | B | +2Q, +KANJI | chuan | — | — | — | 0.839 | m1-1, m4-5, m4-7, m4-9, m5-4 | — | 0.0 |
+| 2025-12 | B | +KANJI, +CHUONG | chuan | 1, 2, 4 | 4 | — | 0.667 | m1-1, m2-1, m3-1, m3-2, m3-3, m3-4, m3-5, m5-1, m5-2, m5-3 | 3074.6 | 4.8 |
+
+Điểm chưa chắc: nhận dạng số câu và hướng dẫn phụ thuộc Whisper trên clip 7 giây; thời điểm `HET` và lời ngoài đề cũng là ước lượng từ bản chép. Các nhãn tạm của 2025-12 cho tỷ lệ câu thấp hơn mong đợi, nên cần xem lại trước khi dùng để quyết định kiểu cắt.

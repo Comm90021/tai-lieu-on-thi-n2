@@ -1,0 +1,235 @@
+{
+ "n2-2012-07-m1-1": {
+  "script_vi": [
+   "Tại văn phòng khoa của trường đại học, một nam sinh đang nói chuyện với nhân viên phụ trách. Bạn nam sinh sẽ nộp/xuất trình cái gì vào đúng ngày diễn ra buổi giao lưu?",
+   "Em muốn tham gia buổi giao lưu sinh viên tổ chức vào ngày mùng 10 tháng sau ạ.",
+   "Vâng, vậy thì em hãy điền vào phiếu đăng ký này nhé. Sau đó, xin em nộp 500 yên tiền phí tham gia.",
+   "Đơn đăng ký như thế này đã được chưa ạ? Với lại, gửi chị 500 yên ạ.",
+   "Vâng, tôi đã nhận đủ tiền rồi. Tiếp theo, đây là biên lai nhận tiền của em. Vì giấy này thay cho vé vào cửa nên sẽ cần thiết khi em bước vào hội trường. Em nhớ mang theo đừng quên nhé.",
+   "Vâng ạ.",
+   "Thêm nữa, vào đúng ngày giao lưu, ban tổ chức sẽ phát tài liệu in giới thiệu các thành viên tham gia, nên em hãy viết một đoạn tự giới thiệu ngắn gọn vào tờ giấy này rồi nộp trước nhé. Trong tháng này em hãy mang đến đây nộp nhé.",
+   "Vâng, em hiểu rồi ạ.",
+   "Bạn nam sinh sẽ nộp/xuất trình cái gì vào đúng ngày diễn ra buổi giao lưu?"
+  ],
+  "options_vi": [
+   "Phiếu đăng ký",
+   "Phí tham gia",
+   "Biên lai thu tiền",
+   "Bài viết tự giới thiệu"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 3. Nhân viên phụ trách đã dặn rõ về biên lai rằng: 「これはチケットの代わりになりますので、会場へ入る際に必要になります。忘れすにお持ちくださいね。」 (Cái này thay cho vé vào cửa nên sẽ cần lúc vào hội trường, em nhớ mang theo nhé). Do đó, vào ngày diễn ra giao lưu, nam sinh cần xuất trình biên lai để vào cửa. Phiếu đăng ký và lệ phí thì bạn đã nộp ngay lúc nói chuyện, còn bài tự giới thiệu thì phải nộp trước trong tháng này chứ không phải đợi đến ngày giao lưu mới nộp.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì nam sinh có điền phiếu đăng ký, nhưng việc này đã hoàn thành ngay tại chỗ lúc nói chuyện chứ không phải để đến ngày giao lưu.\nPhương án 2: Dễ nhầm vì nam sinh có nộp 500 yên phí tham gia, nhưng tiền này cũng đã nộp luôn lúc đăng ký tại văn phòng.\nPhương án 4: Dễ nhầm vì có nhắc đến buổi giao lưu phát tài liệu tự giới thiệu, nhưng nhân viên yêu cầu nộp trước trong tháng này qua câu 「今月中にここに持ってきてくださいね」.",
+  "vocab": [
+   {
+    "w": "開催",
+    "r": "かいさい",
+    "vi": "tổ chức (sự kiện, hội nghị)"
+   },
+   {
+    "w": "領収書",
+    "r": "りょうしゅうしょ",
+    "vi": "biên lai, hóa đơn nhận tiền"
+   },
+   {
+    "w": "お預かりする",
+    "r": "おあずかりする",
+    "vi": "nhận lấy, giữ hộ (khiêm nhường ngữ)"
+   },
+   {
+    "w": "印刷物",
+    "r": "いんさつぶつ",
+    "vi": "ấn phẩm, tài liệu in ấn"
+   },
+   {
+    "w": "事前に",
+    "r": "じぜんに",
+    "vi": "trước, từ trước"
+   }
+  ]
+ },
+ "n2-2012-07-m1-2": {
+  "script_vi": [
+   "Ở nhà, hai anh em đang nói chuyện với nhau. Sau đây em gái phải làm gì?",
+   "Anh hai ơi, em đang định nộp đơn vào công ty hôm trước em hỏi ý kiến anh, anh xem qua giấy tờ giúp em chút được không?",
+   "Được chứ.",
+   "Dạ, đây là danh sách giấy tờ cần nộp ạ. Còn bên này là giấy tờ em đã chuẩn bị.",
+   "Chỉ cần kiểm tra xem giấy tờ đã đủ theo danh sách chưa là được nhỉ. Đầu tiên là sơ yếu lý lịch, đây rồi. Ơ, chưa đóng dấu này em.",
+   "Á, đúng thật rồi. Em cứ đinh ninh là mình đóng dấu rồi cơ. Giờ em đóng dấu luôn đây. Xong rồi ạ.",
+   "Rồi, giấy tờ tiếp theo là bản nêu lý do ứng tuyển. Bản này à. Bản này yêu cầu trong vòng 1000 chữ đúng không? So với mức đó thì thế này hơi ngắn đấy. Không viết nhiều thêm chút là để lại ấn tượng không tốt đâu.",
+   "Quả nhiên là vậy sao ạ. Em hiểu rồi.",
+   "Tiếp theo, kết quả khám sức khỏe thì có rồi, ủa, hình như không có giấy chứng nhận kết quả học tập thì phải?",
+   "A, em xin lỗi. Bảng điểm đây ạ. Nãy em vừa xin về xong, quên mất chưa kẹp vào.",
+   "Sau đây em gái phải làm gì?"
+  ],
+  "options_vi": [
+   "Hoàn thiện sơ yếu lý lịch",
+   "Viết lại bản nêu lý do ứng tuyển",
+   "Chuẩn bị giấy khám sức khỏe",
+   "Đi xin bảng điểm"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 2. Sau khi xem qua bản nêu lý do nguyện vọng, người anh nhận xét là quá ngắn và khuyên: 「もっとたくさん書かないと印象悪いよ」 (Không viết nhiều thêm là ấn tượng xấu đấy), và người em đã đồng ý sửa lại: 「やつばりそうか。分かった」 (Quả nhiên là thế, em hiểu rồi). Việc đóng dấu sơ yếu lý lịch em đã làm ngay tại chỗ, còn bảng điểm thì em đã xin sẵn rồi và chỉ việc lấy ra kẹp vào hồ sơ.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì sơ yếu lý lịch bị thiếu dấu mộc, nhưng em gái đã đóng dấu ngay lúc nói chuyện qua câu 「今押しちゃうね」 nên đã xong xuôi.\nPhương án 3: Dễ nhầm vì người anh có kiểm tra mục này, nhưng giấy tờ khám sức khỏe đã có sẵn rồi qua câu 「健康診断の結果があって」.\nPhương án 4: Dễ nhầm vì ban đầu người anh tưởng thiếu bảng điểm, nhưng em gái vừa đi xin về và chỉ quên chưa kẹp vào chứ không cần phải đi xin nữa.",
+  "vocab": [
+   {
+    "w": "応募",
+    "r": "おうぼ",
+    "vi": "ứng tuyển, nộp đơn"
+   },
+   {
+    "w": "揃う",
+    "r": "そろう",
+    "vi": "đầy đủ, tập hợp đủ"
+   },
+   {
+    "w": "志望理由書",
+    "r": "しぼうりゆうしょ",
+    "vi": "bản nêu lý do nguyện vọng ứng tuyển"
+   },
+   {
+    "w": "印鑑",
+    "r": "いんかん",
+    "vi": "con dấu"
+   },
+   {
+    "w": "成績証明書",
+    "r": "せいせきしょうめいしょ",
+    "vi": "bảng điểm, giấy chứng nhận thành tích"
+   }
+  ]
+ },
+ "n2-2012-07-m1-3": {
+  "script_vi": [
+   "Tại bệnh viện, người phụ nữ đang giải thích về thuốc cho một nam bệnh nhân. Tối nay người đàn ông phải bôi loại thuốc nào?",
+   "Thuốc cấp cho anh ngày hôm nay là các loại này ạ.",
+   "Vâng.",
+   "Vì hơi nhiều loại nên tôi xin phép giải thích nhé. Trong lúc còn ngứa thì bôi vào buổi sáng và buổi tối. Anh hãy bôi thuốc ở lọ màu đen này trước, rồi sau đó bôi thuốc ở lọ màu trắng nhé. Tuy nhiên, hôm nay thuốc ở lọ đen này đã được bôi ở viện rồi nên tối nay không cần bôi nữa cũng được.",
+   "Vâng.",
+   "Sau đó, khoảng hai đến ba ngày nếu hết ngứa thì anh ngưng lọ màu trắng, và chuyển sang bôi thuốc ở cái lọ nhỏ này giúp tôi nhé.",
+   "Thuốc lọ đen thì vẫn tiếp tục bôi đúng không ạ?",
+   "Vâng. Trong vòng 2 tuần xin anh đừng ngưng nhé.",
+   "Tối nay người đàn ông phải bôi loại thuốc nào?"
+  ],
+  "options_vi": [
+   "Phương án 1",
+   "Phương án 2",
+   "Phương án 3",
+   "Phương án 4"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 4. Quy tắc bôi thuốc thông thường là bôi lọ màu đen trước rồi đến lọ màu trắng, nhưng người hướng dẫn đã nhấn mạnh trường hợp đặc biệt của tối nay: 「ただ、今日はもうこの黒いのは塗ってありますので今日の夜は塗らないで結構です。」 (Tuy nhiên, hôm nay thuốc lọ đen đã được bôi rồi nên tối nay không bôi cũng được). Như vậy tối nay người đàn ông chỉ phải bôi một loại duy nhất là thuốc ở lọ màu trắng (tương ứng với hình minh họa ở phương án 4).",
+  "traps_vi": "Phương án 1: Dễ nhầm nếu chỉ nghe đoạn đầu 「黒い容器の薬を塗ってから、白いほうの薬を塗ってください」 mà không chú ý câu ngoại lệ tối nay không cần bôi lọ đen.\nPhương án 2: Dễ nhầm sang giai đoạn sau khi đã hết ngứa kết hợp lọ đen với lọ nhỏ.\nPhương án 3: Dễ nhầm vì tưởng rằng lọ đen phải bôi suốt hai tuần nên tối nay cũng bôi, nhưng thực tế hôm nay đã bôi ở viện rồi.",
+  "vocab": [
+   {
+    "w": "容器",
+    "r": "ようき",
+    "vi": "lọ, hộp đựng, đồ chứa"
+   },
+   {
+    "w": "塗る",
+    "r": "ぬる",
+    "vi": "bôi, thoa (thuốc)"
+   },
+   {
+    "w": "痒い",
+    "r": "かゆい",
+    "vi": "ngứa"
+   },
+   {
+    "w": "切り替える",
+    "r": "きりかえる",
+    "vi": "chuyển đổi, thay thế sang"
+   }
+  ]
+ },
+ "n2-2012-07-m1-4": {
+  "script_vi": [
+   "Tại trường đại học, cán bộ văn phòng đang giải thích. Các tân sinh viên hôm nay phải làm gì? Là hôm nay nhé.",
+   "Vâng, sau đây tôi xin tiến hành buổi hướng dẫn dành cho tân sinh viên. Đầu tiên là về thẻ sinh viên, ngày hôm nay, sau buổi hướng dẫn này, chúng tôi sẽ phát thẻ tại phòng Công tác sinh viên. Thẻ này ngoài việc dùng để điểm danh chuyên cần, còn dùng khi mượn sách ở thư viện. Thêm nữa, nếu có thẻ này, các bạn sẽ được giảm giá khi mua giáo trình tại các cửa hàng trong trường. Vì đây là thứ căn bản trong đời sống sinh viên, nên hôm nay các bạn nhất định phải đi nhận nhé. Tiếp đó, từ ngày mai trở đi chúng tôi sẽ tiếp nhận đăng ký môn học. Việc đăng ký sẽ dùng tờ phiếu đăng ký môn học này. Tôi sẽ phát cho các bạn ngay bây giờ.",
+   "Các tân sinh viên hôm nay phải làm gì?"
+  ],
+  "options_vi": [
+   "Nhận thẻ sinh viên",
+   "Làm thẻ thư viện",
+   "Mua sách giáo trình",
+   "Nộp phiếu đăng ký môn học"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 1. Cán bộ văn phòng nhấn mạnh việc phải làm ngay hôm nay: 「学生生活の基本となるものですから、今日必ず受け取りに行ってください」 (Vì là thứ căn bản cho đời sống sinh viên nên hôm nay các bạn nhất định phải đi nhận nhé). Các công việc như mua giáo trình hay mượn sách chỉ là công dụng sau này của thẻ, còn việc đăng ký môn học thì từ ngày mai trở đi mới bắt đầu tiếp nhận.",
+  "traps_vi": "Phương án 2: Dễ nhầm vì bài có nhắc đến thư viện, nhưng chỉ là dùng thẻ sinh viên để mượn sách chứ không có việc làm thẻ thư viện riêng biệt.\nPhương án 3: Dễ nhầm vì có nhắc tới việc mua giáo trình được giảm giá, nhưng đó là công dụng của thẻ sau này chứ không bắt buộc mua hôm nay.\nPhương án 4: Dễ nhầm vì phiếu đăng ký môn học được phát ngay bây giờ, nhưng việc tiếp nhận đăng ký diễn ra từ ngày mai trở đi qua câu 「明日以降授業の登録を受け付けます」.",
+  "vocab": [
+   {
+    "w": "新入生",
+    "r": "しんにゅうせい",
+    "vi": "tân sinh viên"
+   },
+   {
+    "w": "実施",
+    "r": "じっし",
+    "vi": "thực hiện, tiến hành"
+   },
+   {
+    "w": "出席確認",
+    "r": "しゅっせきかくにん",
+    "vi": "điểm danh chuyên cần"
+   },
+   {
+    "w": "割引",
+    "r": "わりびき",
+    "vi": "giảm giá, chiết khấu"
+   },
+   {
+    "w": "受け付ける",
+    "r": "うけつける",
+    "vi": "tiếp nhận (hồ sơ, đăng ký)"
+   }
+  ]
+ },
+ "n2-2012-07-m1-5": {
+  "script_vi": [
+   "Một nam sinh và một nữ sinh đang nói chuyện với nhau. Bạn nam sinh sẽ sửa bài báo cáo như thế nào?",
+   "Chị tiền bối (senpai) ơi, bài báo cáo này sắp đến hạn nộp rồi, chị xem qua giúp em một chút được không ạ?",
+   "Ừ được chứ. \"Ý thức đối với lao động - So sánh giữa Nhật Bản và các nước trên thế giới\", chà, tiêu đề nghe có vẻ thú vị đấy. Có biểu đồ nữa nên rất dễ hiểu. Ơ kìa, số liệu khá cũ đấy, có sao không em?",
+   "Dạ chuyện là cuộc khảo sát này cứ 10 năm mới tổ chức một lần, nên đây đã là số liệu mới nhất rồi ạ.",
+   "Ừm, thế thì chịu rồi. Nhưng mà này, so với cái tiêu đề là so sánh Nhật Bản với các nước trên thế giới, thì việc chỉ so sánh có 3 nước châu Á liệu có hơi ít không nhỉ?",
+   "A, đúng là thế thật ạ. Nhưng bây giờ mà bổ sung số liệu vào thì em lại không có đủ thời gian mất.",
+   "Vậy thì thay vì ghi các nước trên thế giới, em đổi thành so sánh với các nước châu Á xem sao.",
+   "Đúng rồi ạ. Em sẽ làm như thế ạ.",
+   "Những chỗ khác thì để nguyên thế này chắc ổn rồi nhỉ.",
+   "Dạ vậy ạ. Em cảm ơn chị nhiều ạ.",
+   "Bạn nam sinh sẽ sửa bài báo cáo như thế nào?"
+  ],
+  "options_vi": [
+   "Chỉnh biểu đồ cho dễ nhìn hơn",
+   "Sử dụng số liệu mới nhất",
+   "Tăng số lượng quốc gia đem ra so sánh",
+   "Thay đổi tiêu đề"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 4. Khi nghe đàn chị (senpai) góp ý tiêu đề ghi là các nước trên thế giới nhưng số liệu chỉ có 3 nước châu Á, nam sinh không kịp bổ sung dữ liệu nên đàn chị đã gợi ý: 「だったら、世界各国じゃなくて、アジアの国との比較にすれば」 (Vậy thì thay vì các nước trên thế giới, em sửa thành so sánh với các nước châu Á xem). Nam sinh đã đồng ý ngay bằng câu: 「そうですね。そうします。」 (Vâng ạ, em sẽ làm như thế ạ), tức là chọn sửa tiêu đề cho phù hợp với nội dung.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì có nhắc tới biểu đồ, nhưng đàn chị đã khen là biểu đồ dễ hiểu rồi qua câu 「グラフもあってわかりやすいね」 nên không cần sửa.\nPhương án 2: Dễ nhầm vì đàn chị thắc mắc số liệu cũ, nhưng nam sinh giải thích khảo sát 10 năm một lần nên đây đã là mới nhất rồi, không cần đổi.\nPhương án 3: Dễ nhầm vì so sánh 3 nước là hơi ít, nhưng nam sinh nói rõ không còn thời gian thêm số liệu các nước khác qua câu 「今からデータ加えるのはちょっと時間ないな」.",
+  "vocab": [
+   {
+    "w": "提出",
+    "r": "ていしゅつ",
+    "vi": "nộp (bài, tài liệu)"
+   },
+   {
+    "w": "比較",
+    "r": "ひかく",
+    "vi": "so sánh"
+   },
+   {
+    "w": "意識",
+    "r": "いしき",
+    "vi": "ý thức, nhận thức"
+   },
+   {
+    "w": "〜のわりに(は)",
+    "r": "のわりに",
+    "vi": "so với... thì (ngữ pháp N2 biểu thị sự không tương xứng)"
+   },
+   {
+    "w": "加える",
+    "r": "くわえる",
+    "vi": "thêm vào, bổ sung"
+   }
+  ]
+ }
+}

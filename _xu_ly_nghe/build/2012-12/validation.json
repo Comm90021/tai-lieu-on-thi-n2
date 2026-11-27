@@ -1,0 +1,69 @@
+{
+  "errors": [],
+  "warnings": [],
+  "answer_differences": [],
+  "correlation": 0.96,
+  "worst10": [
+    {
+      "id": "n2-2012-12-m2-5",
+      "chars": 379,
+      "speech_window": 102.1,
+      "residual_sec": -17.0
+    },
+    {
+      "id": "n2-2012-12-m2-1",
+      "chars": 306,
+      "speech_window": 107.4,
+      "residual_sec": 11.2
+    },
+    {
+      "id": "n2-2012-12-m5-3-1",
+      "chars": 471,
+      "speech_window": 123.1,
+      "residual_sec": 8.3
+    },
+    {
+      "id": "n2-2012-12-m3-1",
+      "chars": 323,
+      "speech_window": 82.3,
+      "residual_sec": -7.3
+    },
+    {
+      "id": "n2-2012-12-m2-2",
+      "chars": 296,
+      "speech_window": 86.9,
+      "residual_sec": -6.1
+    },
+    {
+      "id": "n2-2012-12-m1-4",
+      "chars": 240,
+      "speech_window": 55.6,
+      "residual_sec": 5.8
+    },
+    {
+      "id": "n2-2012-12-m2-3",
+      "chars": 261,
+      "speech_window": 86.0,
+      "residual_sec": 4.0
+    },
+    {
+      "id": "n2-2012-12-m5-2",
+      "chars": 576,
+      "speech_window": 136.4,
+      "residual_sec": -3.9
+    },
+    {
+      "id": "n2-2012-12-m2-4",
+      "chars": 277,
+      "speech_window": 83.2,
+      "residual_sec": -3.8
+    },
+    {
+      "id": "n2-2012-12-m3-4",
+      "chars": 290,
+      "speech_window": 83.9,
+      "residual_sec": 3.4
+    }
+  ],
+  "minimum_confidence": 0.75
+}

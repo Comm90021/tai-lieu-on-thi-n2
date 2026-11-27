@@ -1,0 +1,87 @@
+﻿
+Can dich: n2-2017-12, n2-2020-12, n2-2021-07, n2-2021-12, n2-2022-07
+===== n2-2017-12 =====
+00:20:54 bat dau: 5 lo can chay, workers=6, model=gemini-3.8-flash-medium
+00:21:51 n2-2017-12/m5 lan 1: JSON hong (Expecting ',' delimiter: line 80 column 5 (char 6812)) 56s
+00:22:32 n2-2017-12/m3 lan 1: 5/5 cau dat, 98s, prompt 5965 ky tu
+00:22:32 n2-2017-12/m3 XONG trong 98s
+00:22:51 n2-2017-12/m1 lan 1: 4/5 cau dat, 118s, prompt 6876 ky tu
+00:22:51    n2-2017-12-m1-1: chu Han/kana ngoai 「」 trong phan Viet: "の" (Người đàn ông hướng dẫn người )
+00:22:55 n2-2017-12/m2 lan 1: 5/6 cau dat, 121s, prompt 7121 ky tu
+00:22:55    n2-2017-12-m2-3: chu Han/kana ngoai 「」 trong phan Viet: "が" (Đáp án đúng là phương án số 2.)
+00:23:03 n2-2017-12/m5 lan 2: 4/4 cau dat, 73s, prompt 7207 ky tu
+00:23:03 n2-2017-12/m5 XONG trong 129s
+00:23:28 n2-2017-12/m4 lan 1: 10/11 cau dat, 154s, prompt 6548 ky tu
+00:23:28    n2-2017-12-m4-4: chu Han/kana ngoai 「」 trong phan Viet: "な" (phải (dạng nói tắt của なければならな)
+00:23:42 n2-2017-12/m1 lan 2: 4/5 cau dat, 50s, prompt 4202 ky tu
+00:23:42    n2-2017-12-m1-1: chu Han/kana ngoai 「」 trong phan Viet: "の" (Người phụ nữ cần vào kho số 2 )
+00:23:51 n2-2017-12/m4 lan 2: 11/11 cau dat, 22s, prompt 3861 ky tu
+00:23:51 n2-2017-12/m4 XONG trong 177s
+00:24:16 n2-2017-12/m2 lan 2: 6/6 cau dat, 80s, prompt 4089 ky tu
+00:24:16 n2-2017-12/m2 XONG trong 202s
+00:24:58 n2-2017-12/m1 lan 3: 5/5 cau dat, 77s, prompt 4202 ky tu
+00:24:58 n2-2017-12/m1 XONG trong 245s
+00:24:58 n2-2017-12.vi.json: 31 cau
+00:24:58 xong 245s: lo OK 5/5, goi 10, goi lai 5, cau dat 31, cau hong 0
+===== n2-2020-12 =====
+00:24:59 bat dau: 5 lo can chay, workers=6, model=gemini-3.8-flash-medium
+00:26:16 n2-2020-12/m5 lan 1: 3/3 cau dat, 77s, prompt 5704 ky tu
+00:26:16 n2-2020-12/m5 XONG trong 77s
+00:26:29 n2-2020-12/m4 lan 1: 8/11 cau dat, 90s, prompt 6310 ky tu
+00:26:29    n2-2020-12-m4-4: chu Han/kana ngoai 「」 trong phan Viet: "く" (đến (kính ngữ của くる/いく))
+00:26:29    n2-2020-12-m4-5: chu Han/kana ngoai 「」 trong phan Viet: "行" (biến mất, đi mất (văn nói của )
+00:26:29    n2-2020-12-m4-8: chu Han/kana ngoai 「」 trong phan Viet: "と" (đúng vào lúc (ngữ pháp V-ru とこ)
+00:26:37 n2-2020-12/m3 lan 1: 5/5 cau dat, 98s, prompt 6239 ky tu
+00:26:37 n2-2020-12/m3 XONG trong 98s
+00:26:58 n2-2020-12/m1 lan 1: 5/5 cau dat, 119s, prompt 6270 ky tu
+00:26:58 n2-2020-12/m1 XONG trong 119s
+00:27:04 n2-2020-12/m4 lan 2: 11/11 cau dat, 35s, prompt 4487 ky tu
+00:27:04 n2-2020-12/m4 XONG trong 125s
+00:27:25 n2-2020-12/m2 lan 1: 6/6 cau dat, 146s, prompt 6888 ky tu
+00:27:25 n2-2020-12/m2 XONG trong 146s
+00:27:25 n2-2020-12.vi.json: 30 cau
+00:27:25 xong 146s: lo OK 5/5, goi 6, goi lai 1, cau dat 30, cau hong 0
+===== n2-2021-07 =====
+00:27:26 bat dau: 5 lo can chay, workers=6, model=gemini-3.8-flash-medium
+00:28:40 n2-2021-07/m3 lan 1: 5/5 cau dat, 74s, prompt 5937 ky tu
+00:28:40 n2-2021-07/m3 XONG trong 74s
+00:28:43 n2-2021-07/m5 lan 1: 3/3 cau dat, 77s, prompt 5630 ky tu
+00:28:43 n2-2021-07/m5 XONG trong 77s
+00:29:23 n2-2021-07/m4 lan 1: 11/11 cau dat, 117s, prompt 6214 ky tu
+00:29:23 n2-2021-07/m4 XONG trong 117s
+00:29:25 n2-2021-07/m1 lan 1: 5/5 cau dat, 119s, prompt 6205 ky tu
+00:29:25 n2-2021-07/m1 XONG trong 119s
+00:30:06 n2-2021-07/m2 lan 1: 6/6 cau dat, 160s, prompt 6789 ky tu
+00:30:06 n2-2021-07/m2 XONG trong 160s
+00:30:06 n2-2021-07.vi.json: 30 cau
+00:30:06 xong 160s: lo OK 5/5, goi 5, goi lai 0, cau dat 30, cau hong 0
+===== n2-2021-12 =====
+00:30:06 bat dau: 5 lo can chay, workers=6, model=gemini-3.8-flash-medium
+00:30:53 n2-2021-12/m3 lan 1: 5/5 cau dat, 47s, prompt 6503 ky tu
+00:30:53 n2-2021-12/m3 XONG trong 47s
+00:31:08 n2-2021-12/m4 lan 1: 10/11 cau dat, 61s, prompt 6406 ky tu
+00:31:08    n2-2021-12-m4-3: vocab can 3-8 muc, co 2
+00:31:19 n2-2021-12/m5 lan 1: 3/3 cau dat, 72s, prompt 5860 ky tu
+00:31:19 n2-2021-12/m5 XONG trong 72s
+00:31:26 n2-2021-12/m4 lan 2: 11/11 cau dat, 19s, prompt 3795 ky tu
+00:31:26 n2-2021-12/m4 XONG trong 80s
+00:32:08 n2-2021-12/m1 lan 1: 5/5 cau dat, 121s, prompt 6556 ky tu
+00:32:08 n2-2021-12/m1 XONG trong 121s
+00:32:16 n2-2021-12/m2 lan 1: 6/6 cau dat, 129s, prompt 6792 ky tu
+00:32:16 n2-2021-12/m2 XONG trong 129s
+00:32:16 n2-2021-12.vi.json: 30 cau
+00:32:16 xong 130s: lo OK 5/5, goi 6, goi lai 1, cau dat 30, cau hong 0
+===== n2-2022-07 =====
+00:32:17 bat dau: 5 lo can chay, workers=6, model=gemini-3.8-flash-medium
+00:33:22 n2-2022-07/m3 lan 1: 5/5 cau dat, 65s, prompt 6243 ky tu
+00:33:22 n2-2022-07/m3 XONG trong 65s
+00:33:32 n2-2022-07/m1 lan 1: 5/5 cau dat, 75s, prompt 6167 ky tu
+00:33:32 n2-2022-07/m1 XONG trong 75s
+00:33:33 n2-2022-07/m5 lan 1: 3/3 cau dat, 76s, prompt 5612 ky tu
+00:33:33 n2-2022-07/m5 XONG trong 76s
+00:33:47 n2-2022-07/m2 lan 1: 6/6 cau dat, 90s, prompt 6862 ky tu
+00:33:47 n2-2022-07/m2 XONG trong 90s
+00:34:05 n2-2022-07/m4 lan 1: 11/11 cau dat, 108s, prompt 6294 ky tu
+00:34:05 n2-2022-07/m4 XONG trong 108s
+00:34:05 n2-2022-07.vi.json: 30 cau
+00:34:05 xong 109s: lo OK 5/5, goi 5, goi lai 0, cau dat 30, cau hong 0

@@ -1,0 +1,336 @@
+{
+  "plan": {
+    "source_duration": 2485.34,
+    "segments": [
+      {
+        "file": "m1-intro.mp3",
+        "start": 0.0,
+        "end": 10.116,
+        "dur": 10.116,
+        "answer_gap": 1.804,
+        "confidence": 0.8
+      },
+      {
+        "file": "m1-1.mp3",
+        "start": 10.116,
+        "end": 96.621,
+        "dur": 86.505,
+        "answer_gap": 11.909,
+        "confidence": 0.96
+      },
+      {
+        "file": "m1-2.mp3",
+        "start": 96.621,
+        "end": 192.59,
+        "dur": 95.969,
+        "answer_gap": 11.975,
+        "confidence": 0.96
+      },
+      {
+        "file": "m1-3.mp3",
+        "start": 192.59,
+        "end": 294.282,
+        "dur": 101.692,
+        "answer_gap": 11.947,
+        "confidence": 0.86
+      },
+      {
+        "file": "m1-4.mp3",
+        "start": 294.282,
+        "end": 385.765,
+        "dur": 91.483,
+        "answer_gap": 11.969,
+        "confidence": 0.86
+      },
+      {
+        "file": "m1-5.mp3",
+        "start": 385.765,
+        "end": 493.277,
+        "dur": 107.512,
+        "answer_gap": 10.944,
+        "confidence": 0.86
+      },
+      {
+        "file": "m2-intro.mp3",
+        "start": 493.277,
+        "end": 494.277,
+        "dur": 1.0,
+        "answer_gap": 1.0,
+        "confidence": 0.87
+      },
+      {
+        "file": "m2-1.mp3",
+        "start": 494.277,
+        "end": 597.772,
+        "dur": 103.495,
+        "answer_gap": 11.895,
+        "confidence": 0.86
+      },
+      {
+        "file": "m2-2.mp3",
+        "start": 597.772,
+        "end": 713.624,
+        "dur": 115.852,
+        "answer_gap": 11.914,
+        "confidence": 0.96
+      },
+      {
+        "file": "m2-3.mp3",
+        "start": 713.624,
+        "end": 831.71,
+        "dur": 118.086,
+        "answer_gap": 11.918,
+        "confidence": 0.86
+      },
+      {
+        "file": "m2-4.mp3",
+        "start": 831.71,
+        "end": 947.272,
+        "dur": 115.562,
+        "answer_gap": 11.9,
+        "confidence": 0.86
+      },
+      {
+        "file": "m2-5.mp3",
+        "start": 947.272,
+        "end": 1071.48,
+        "dur": 124.208,
+        "answer_gap": 11.905,
+        "confidence": 0.86
+      },
+      {
+        "file": "m2-6.mp3",
+        "start": 1071.48,
+        "end": 1167.58,
+        "dur": 96.1,
+        "answer_gap": 10.925,
+        "confidence": 0.84
+      },
+      {
+        "file": "m3-intro.mp3",
+        "start": 1167.58,
+        "end": 1168.58,
+        "dur": 1.0,
+        "answer_gap": 1.0,
+        "confidence": 0.87
+      },
+      {
+        "file": "m3-1.mp3",
+        "start": 1168.58,
+        "end": 1260.72,
+        "dur": 92.14,
+        "answer_gap": 7.922,
+        "confidence": 0.86
+      },
+      {
+        "file": "m3-2.mp3",
+        "start": 1260.72,
+        "end": 1357.47,
+        "dur": 96.75,
+        "answer_gap": 7.937,
+        "confidence": 0.86
+      },
+      {
+        "file": "m3-3.mp3",
+        "start": 1357.47,
+        "end": 1453.36,
+        "dur": 95.89,
+        "answer_gap": 7.875,
+        "confidence": 0.96
+      },
+      {
+        "file": "m3-4.mp3",
+        "start": 1453.36,
+        "end": 1543.96,
+        "dur": 90.6,
+        "answer_gap": 7.904,
+        "confidence": 0.86
+      },
+      {
+        "file": "m3-5.mp3",
+        "start": 1543.96,
+        "end": 1637.81,
+        "dur": 93.85,
+        "answer_gap": 6.902,
+        "confidence": 0.84
+      },
+      {
+        "file": "m4-intro.mp3",
+        "start": 1637.81,
+        "end": 1638.81,
+        "dur": 1.0,
+        "answer_gap": 1.0,
+        "confidence": 0.87
+      },
+      {
+        "file": "m4-1.mp3",
+        "start": 1638.81,
+        "end": 1672.27,
+        "dur": 33.46,
+        "answer_gap": 7.936,
+        "confidence": 0.86
+      },
+      {
+        "file": "m4-2.mp3",
+        "start": 1672.27,
+        "end": 1706.44,
+        "dur": 34.17,
+        "answer_gap": 7.926,
+        "confidence": 0.96
+      },
+      {
+        "file": "m4-3.mp3",
+        "start": 1706.44,
+        "end": 1741.05,
+        "dur": 34.61,
+        "answer_gap": 7.983,
+        "confidence": 0.84
+      },
+      {
+        "file": "m4-4.mp3",
+        "start": 1741.05,
+        "end": 1773.89,
+        "dur": 32.84,
+        "answer_gap": 7.96,
+        "confidence": 0.86
+      },
+      {
+        "file": "m4-5.mp3",
+        "start": 1773.89,
+        "end": 1805.79,
+        "dur": 31.9,
+        "answer_gap": 7.941,
+        "confidence": 0.84
+      },
+      {
+        "file": "m4-6.mp3",
+        "start": 1805.79,
+        "end": 1840.34,
+        "dur": 34.55,
+        "answer_gap": 7.965,
+        "confidence": 0.84
+      },
+      {
+        "file": "m4-7.mp3",
+        "start": 1840.34,
+        "end": 1873.76,
+        "dur": 33.42,
+        "answer_gap": 7.934,
+        "confidence": 0.86
+      },
+      {
+        "file": "m4-8.mp3",
+        "start": 1873.76,
+        "end": 1907.01,
+        "dur": 33.25,
+        "answer_gap": 7.959,
+        "confidence": 0.86
+      },
+      {
+        "file": "m4-9.mp3",
+        "start": 1907.01,
+        "end": 1941.47,
+        "dur": 34.46,
+        "answer_gap": 7.977,
+        "confidence": 0.84
+      },
+      {
+        "file": "m4-10.mp3",
+        "start": 1941.47,
+        "end": 1974.58,
+        "dur": 33.11,
+        "answer_gap": 7.951,
+        "confidence": 0.86
+      },
+      {
+        "file": "m4-11.mp3",
+        "start": 1974.58,
+        "end": 2008.63,
+        "dur": 34.05,
+        "answer_gap": 7.92,
+        "confidence": 0.84
+      },
+      {
+        "file": "m4-12.mp3",
+        "start": 2008.63,
+        "end": 2041.82,
+        "dur": 33.19,
+        "answer_gap": 6.971,
+        "confidence": 0.84
+      },
+      {
+        "file": "m5-intro.mp3",
+        "start": 2041.82,
+        "end": 2042.82,
+        "dur": 1.0,
+        "answer_gap": 1.0,
+        "confidence": 0.87
+      },
+      {
+        "file": "m5-1.mp3",
+        "start": 2042.82,
+        "end": 2185.44,
+        "dur": 142.62,
+        "answer_gap": 7.91,
+        "confidence": 0.84
+      },
+      {
+        "file": "m5-2.mp3",
+        "start": 2185.44,
+        "end": 2326.48,
+        "dur": 141.04,
+        "answer_gap": 7.966,
+        "confidence": 0.86
+      },
+      {
+        "file": "m5-3.mp3",
+        "start": 2326.48,
+        "end": 2485.16,
+        "dur": 158.68,
+        "answer_gap": 11.145,
+        "confidence": 0.86
+      }
+    ],
+    "discarded": [
+      [
+        2485.16,
+        2485.34
+      ]
+    ]
+  },
+  "notes": [
+    "m1-intro: phần trước câu 1, không thấy lời xướng 問題1",
+    "m2-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn",
+    "m3-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn",
+    "m4-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn",
+    "m5-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn"
+  ],
+  "ratios": [],
+  "shifted": [
+    "m1-1.mp3",
+    "m1-2.mp3",
+    "m1-3.mp3",
+    "m1-4.mp3",
+    "m1-5.mp3",
+    "m2-intro.mp3",
+    "m2-1.mp3",
+    "m2-2.mp3",
+    "m3-1.mp3",
+    "m3-5.mp3",
+    "m4-intro.mp3",
+    "m4-1.mp3",
+    "m4-2.mp3",
+    "m4-3.mp3",
+    "m4-4.mp3",
+    "m4-5.mp3",
+    "m4-6.mp3",
+    "m4-7.mp3",
+    "m4-8.mp3",
+    "m4-9.mp3",
+    "m4-10.mp3",
+    "m4-11.mp3",
+    "m4-12.mp3",
+    "m5-intro.mp3",
+    "m5-1.mp3"
+  ]
+}

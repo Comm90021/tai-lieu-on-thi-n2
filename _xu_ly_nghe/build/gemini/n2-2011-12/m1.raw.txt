@@ -1,0 +1,259 @@
+```json
+[
+  {
+    "id": "n2-2011-12-m1-1",
+    "script_vi": [
+      "Tại công ty, một người đàn ông và một người phụ nữ đang nói chuyện với nhau. Người phụ nữ sau đây sẽ làm gì trước tiên?",
+      "Vì Tanaka sẽ nghỉ việc vào cuối tháng này, nên tôi đang tính mọi người cùng tặng quà gì đó.",
+      "A, hay quá nhỉ. Tặng gì thì được đây?",
+      "Tôi đang định thử hỏi xem cô ấy có mong muốn gì không.",
+      "Nhưng chị Tanaka ấy mà, nếu hỏi trực tiếp xem có muốn gì không thì có vẻ chị ấy sẽ bảo là thôi không cần đâu.",
+      "À, đúng rồi. Dạo trước, chẳng phải cô ấy bảo là muốn có một cái nồi xịn sao? Bảo là vì bắt đầu đi học lớp nấu ăn mà.",
+      "Đúng vậy thật nhỉ.",
+      "À, nhưng cũng có thể cô ấy đã mua mất rồi. Cô hãy thử khéo léo dò hỏi chính chủ xem sao nhé. Nếu mà chưa mua thì chúng ta chọn mua nồi.",
+      "Vâng, đúng thế thật. Để lúc ăn trưa hôm nay chẳng hạn...",
+      "Ừ, nhờ cô nhé. Tiền quà thì sau đó sẽ thu từ mọi người, nếu còn thừa tiền thì hôm đó sẽ mua hoa.",
+      "Vâng, việc đặt hoa tôi cũng sẽ nhận làm ạ.",
+      "Người phụ nữ sau đây sẽ làm gì trước tiên?"
+    ],
+    "options_vi": [
+      "Mua nồi",
+      "Nói chuyện với Tanaka",
+      "Thu tiền",
+      "Mua hoa"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 2. Người đàn ông nhờ người phụ nữ khéo léo dò hỏi Tanaka xem đã tự mua nồi hay chưa qua câu: 「それとなく本人に探ってみてよ。」. Người phụ nữ đồng ý sẽ làm việc đó ngay trong bữa trưa hôm nay qua câu 「今日のランチの時にでも~」, do đó việc người phụ nữ phải làm trước tiên là nói chuyện, thăm dò Tanaka. Các việc như thu tiền đóng góp hay mua quà, mua hoa chỉ được tiến hành sau khi đã có kết quả thăm dò.",
+    "traps_vi": "Phương án 1: Mua nồi chỉ được quyết định sau khi đã dò hỏi xem Tanaka đã có hay chưa qua câu 「それでまだだったら、鍋にしようよ」.\nPhương án 3: Việc thu tiền được người đàn ông nói rõ là để sau đó mới gom từ mọi người qua câu 「プレゼント代はその後でみんなから集めて」.\nPhương án 4: Việc mua hoa chỉ thực hiện vào đúng ngày chia tay nếu như số tiền quyên góp còn dư ra qua câu 「もしお金が余ったら、それで当日花を買おう」.",
+    "vocab": [
+      {
+        "w": "退職",
+        "r": "たいしょく",
+        "vi": "nghỉ việc"
+      },
+      {
+        "w": "リクエスト",
+        "r": "リクエスト",
+        "vi": "yêu cầu, nguyện vọng"
+      },
+      {
+        "w": "通い始める",
+        "r": "かよいはじめる",
+        "vi": "bắt đầu đi học (đều đặn)"
+      },
+      {
+        "w": "それとなく",
+        "r": "それとなく",
+        "vi": "khéo léo, kín đáo, tế nhị"
+      },
+      {
+        "w": "探る",
+        "r": "さぐる",
+        "vi": "thăm dò, dò hỏi"
+      },
+      {
+        "w": "余る",
+        "r": "あまる",
+        "vi": "còn dư, thừa"
+      }
+    ]
+  },
+  {
+    "id": "n2-2011-12-m1-2",
+    "script_vi": [
+      "Một người đàn ông đang gọi điện thoại đến câu lạc bộ thể thao. Khi đăng ký gia nhập, người đàn ông phải mang theo những gì?",
+      "Xin lỗi, tôi muốn đăng ký gia nhập câu lạc bộ thể thao bên bạn.",
+      "Vâng, xin cảm ơn quý khách. Vậy phiền quý khách đến chỗ chúng tôi một chuyến ạ.",
+      "Vâng.",
+      "Tại đây có sẵn đơn đăng ký gia nhập, nên khi đến nơi xin quý khách vui lòng điền vào. Trong đơn đăng ký cần có ảnh, nên xin quý khách mang theo một tấm ảnh ạ.",
+      "Vâng.",
+      "Ngoài ra, quý khách có thể mang theo giấy tờ chứng minh danh tính được không ạ?",
+      "Bằng lái xe có được không?",
+      "Vâng, được ạ. Thêm nữa, khi đăng ký chúng tôi sẽ thu phí gia nhập là 3000 yên.",
+      "Xin lỗi, nhưng tôi nghe nói nếu có hội viên giới thiệu thì không phải nộp khoản đó đúng không?",
+      "Ôi xin thất lễ với quý khách. Trong trường hợp đó, quý khách chỉ cần ghi tên người đó vào đơn đăng ký là được ạ.",
+      "Tôi hiểu rồi. Xin cảm ơn cô.",
+      "Khi đăng ký gia nhập, người đàn ông phải mang theo những gì?"
+    ],
+    "options_vi": [
+      "A và C",
+      "A và D",
+      "B và C",
+      "B và D"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 3. Nhân viên câu lạc bộ yêu cầu mang theo ảnh thẻ qua câu 「申込書には写真が必要ですので、一枚お持ちください。」 và giấy tờ tùy thân chứng minh danh tính qua câu 「身分を証明できるものもお持ちいただけますか」 (người đàn ông hỏi dùng bằng lái xe được không và được đồng ý). Riêng khoản phí gia nhập 3000 yên, do người đàn ông có hội viên giới thiệu nên chỉ cần điền tên người giới thiệu vào đơn chứ không phải nộp tiền qua câu 「その場合は、申込書にその方のお名前を書いていただければけっこうです」. Vì vậy, người đàn ông chỉ cần mang ảnh thẻ và bằng lái xe (tương ứng với hai mục B và C).",
+    "traps_vi": "Phương án 1: Bị sai vì có mục A (khoản phí gia nhập 3000 yên) không cần mang theo do đã được miễn nộp khi có người giới thiệu.\nPhương án 2: Bị sai vì vừa có mục A (tiền phí gia nhập không cần mang) vừa có mục D không phải là giấy tờ cần mang theo.\nPhương án 4: Bị sai vì có mục D không phải giấy tờ cần mang đến (thực tế chỉ cần mang ảnh và giấy tờ tùy thân là mục B và C).",
+    "vocab": [
+      {
+        "w": "お越しいただく",
+        "r": "おこしいただく",
+        "vi": "đến nơi (kính ngữ của 「来る」)"
+      },
+      {
+        "w": "記入",
+        "r": "きにゅう",
+        "vi": "điền vào, ghi vào"
+      },
+      {
+        "w": "身分証明",
+        "r": "みぶんしょうめい",
+        "vi": "chứng minh thân phận, giấy tờ tùy thân"
+      },
+      {
+        "w": "運転免許証",
+        "r": "うんてんめんきょしょう",
+        "vi": "bằng lái xe"
+      },
+      {
+        "w": "入会金",
+        "r": "にゅうかいきん",
+        "vi": "phí gia nhập"
+      }
+    ]
+  },
+  {
+    "id": "n2-2011-12-m1-3",
+    "script_vi": [
+      "Tại công ty, một người đàn ông và một người phụ nữ đang nói chuyện với nhau. Người đàn ông tiếp theo phải suy nghĩ về điều gì?",
+      "Thưa giám đốc bộ phận, về chuyện sản phẩm mới là trà đóng chai nhựa, bây giờ chị có tiện chút không ạ? Nữ: Ừ, chuyện đã bàn ở cuộc họp lần trước đúng không.",
+      "Vâng, là chuyện liệu có thể làm chai nhựa có quai cầm giống như tách cà phê thay vì dáng dài thông thường hay không ạ.",
+      "Ừ...",
+      "Tôi đã thử liên hệ hỏi bên nhà sản xuất chai xem thực tế có làm được không, thì nghe nói về mặt kỹ thuật là hoàn toàn khả thi ạ.",
+      "Thế à. Trà thì chủng loại sản phẩm nhiều nên cạnh tranh khốc liệt, nếu tạo được nét đặc trưng bằng hình dáng mới thì thú vị đấy. Thế còn chi phí dành cho phát triển thì sao?",
+      "Có vẻ sẽ nằm trong ngân sách dự toán ạ. Tôi định bắt đầu nghiên cứu về nhãn dán ngay, không biết có được không ạ?",
+      "Đợi chút đã. Vì hình dáng bao bì khác với từ trước đến nay, nên chắc là không bán ở máy bán hàng tự động được, làm sao bán được để phát huy hình dáng này mới là vấn đề đấy.",
+      "Đúng vậy thật ạ.",
+      "Trước buổi họp tiếp theo, cậu có thể cân nhắc trước điểm đó giúp tôi được không?",
+      "Tôi hiểu rồi ạ.",
+      "Người đàn ông tiếp theo phải suy nghĩ về điều gì?"
+    ],
+    "options_vi": [
+      "Hình dáng của chai",
+      "Loại trà",
+      "Chi phí phát triển",
+      "Phương thức bán hàng"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 4. Người phụ nữ (giám đốc bộ phận) nhận định chai hình dáng mới sẽ không bán qua máy bán hàng tự động được và yêu cầu người đàn ông phải tìm cách bán trước cuộc họp tới qua câu: 「この形をいかすにはどうやって売ればいいか、それが問題ね。次回のミーティングまでに、その点を検討しておいてもらえる?」. Do đó, điều người đàn ông phải suy nghĩ tiếp theo là cách thức bán hàng. Hình dáng chai và chi phí phát triển thì người đàn ông đã kiểm tra xong trước đó.",
+    "traps_vi": "Phương án 1: Hình dáng chai đã được người đàn ông hỏi nhà sản xuất và xác nhận là hoàn toàn làm được về mặt kỹ thuật trước đó rồi qua câu 「技術的には可能だそうです」.\nPhương án 2: Loại trà chỉ được người phụ nữ nhắc đến như bối cảnh thị trường đang có cạnh tranh khốc liệt chứ không phải việc cần suy nghĩ tiếp theo.\nPhương án 3: Chi phí phát triển đã được người đàn ông tính toán và báo cáo là nằm gọn trong ngân sách dự toán qua câu 「予責内に収まりそうです」.",
+    "vocab": [
+      {
+        "w": "問い合わせる",
+        "r": "といあわせる",
+        "vi": "hỏi thăm, liên hệ hỏi"
+      },
+      {
+        "w": "激しい",
+        "r": "はげしい",
+        "vi": "khốc liệt, dữ dội"
+      },
+      {
+        "w": "収まる",
+        "r": "おさまる",
+        "vi": "nằm gọn trong, vừa vặn trong"
+      },
+      {
+        "w": "検討",
+        "r": "けんとう",
+        "vi": "xem xét, cân nhắc, nghiên cứu"
+      },
+      {
+        "w": "生かす",
+        "r": "いかす",
+        "vi": "phát huy, tận dụng"
+      }
+    ]
+  },
+  {
+    "id": "n2-2011-12-m1-4",
+    "script_vi": [
+      "Có tin nhắn trong hộp thư thoại từ một người cùng công ty. Người nghe tin nhắn này ngay sau đây phải làm gì?",
+      "À, tôi là Otori đây, vất vả cho anh quá. Vừa nãy anh Hayashi ở trung tâm thương mại Midori có liên lạc bảo muốn gửi bảng lịch trình phát hành sản phẩm mới. Vì thế, tôi đã gửi qua email rồi, nhưng anh ấy lại liên lạc lại và nói rằng có vài chỗ trong nội dung muốn xác nhận. Vì anh ấy sắp ra ngoài nên bảo hãy gọi vào số di động giúp anh ấy. Nghe nói ngày mai anh Hayashi sẽ đi công tác nước ngoài rồi, nên nhờ anh xử lý gấp nhé.",
+      "Người nghe tin nhắn này ngay sau đây phải làm gì?"
+    ],
+    "options_vi": [
+      "Gửi bảng lịch trình cho anh Hayashi",
+      "Chỉnh sửa nội dung bảng lịch trình",
+      "Liên lạc cho anh Hayashi",
+      "Chuẩn bị đi công tác"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 3. Trong tin nhắn thoại, đồng nghiệp thông báo anh Hayashi cần xác nhận vài điểm và yêu cầu người nghe gọi điện vào số di động cho anh ấy gấp: 「外出するので、携帯のほうにかけてほしいとのことです。林さん明日から海外出張だそうですので、至急お願いします。」. Vì vậy, việc người nghe tin nhắn phải làm ngay sau đó là gọi điện liên lạc cho anh Hayashi. Việc gửi lịch trình thì đồng nghiệp đã gửi trước đó rồi.",
+    "traps_vi": "Phương án 1: Việc gửi bảng lịch trình qua email thì đồng nghiệp để lại tin nhắn đã thực hiện xong từ trước qua câu 「私のほうから、メールで送付したんですが」.\nPhương án 2: Anh Hayashi chỉ muốn xác nhận vài nội dung chứ chưa hề yêu cầu chỉnh sửa bảng lịch trình.\nPhương án 4: Người đi công tác nước ngoài vào ngày mai là đối tác Hayashi chứ không phải người nghe tin nhắn.",
+    "vocab": [
+      {
+        "w": "留守番電話",
+        "r": "るすばんでんわ",
+        "vi": "hộp thư thoại"
+      },
+      {
+        "w": "送付",
+        "r": "そうふ",
+        "vi": "gửi đính kèm, gửi đi"
+      },
+      {
+        "w": "再度",
+        "r": "さいど",
+        "vi": "lại một lần nữa"
+      },
+      {
+        "w": "箇所",
+        "r": "かしょ",
+        "vi": "chỗ, điểm, nơi"
+      },
+      {
+        "w": "至急",
+        "r": "しきゅう",
+        "vi": "khẩn cấp, gấp"
+      }
+    ]
+  },
+  {
+    "id": "n2-2011-12-m1-5",
+    "script_vi": [
+      "Trong phòng thí nghiệm của trường đại học, một nam sinh và một nữ sinh đang nói chuyện với nhau. Nữ sinh sẽ dán nhãn vào lọ hóa chất nào?",
+      "Suzuki này, bốn loại hóa chất hôm qua nhờ cậu làm ấy, cậu đã quan sát phản ứng chưa?",
+      "Rồi ạ.",
+      "Trong bốn loại tớ muốn dùng loại tốt nhất cho thí nghiệm tiếp theo. Phản ứng thế nào rồi?",
+      "Dạ, loại số một thì không đổi, loại số hai và số ba thì chuyển sang màu đỏ, loại số bốn chuyển sang màu tím nhạt ạ. Nhưng loại số ba thì mất nhiều thời gian màu mới đổi, khoảng 45 giây cơ. Những loại khác thì đều phản ứng trong vòng 10 giây ạ.",
+      "Thế à. Hóa chất tớ muốn dùng cho thí nghiệm tiếp theo là loại đổi sang màu đỏ, mà phản ứng nhanh thì tốt hơn nhỉ.",
+      "Vậy ạ.",
+      "Cậu dán nhãn vào loại dùng nhé.",
+      "Vâng, tớ hiểu rồi.",
+      "Nữ sinh sẽ dán nhãn vào lọ hóa chất nào?"
+    ],
+    "options_vi": [
+      "Hóa chất số 1",
+      "Hóa chất số 2",
+      "Hóa chất số 3",
+      "Hóa chất số 4"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 2. Nam sinh đưa ra hai tiêu chuẩn để chọn hóa chất cho thí nghiệm tiếp theo là phải chuyển sang màu đỏ và phản ứng nhanh qua câu 「次の実験に使いたい薬品は赤く変化するものなんだけど、反応が早いもののほうがいいね」, đồng thời bảo nữ sinh dán nhãn vào loại được dùng 「使うものにラベル貼っといてね」. Cả loại 2 và 3 đều chuyển sang màu đỏ, nhưng loại 3 mất tận 45 giây mới phản ứng, trong khi loại 2 phản ứng nhanh trong vòng 10 giây. Vì vậy, loại được chọn để dán nhãn là hóa chất số 2.",
+    "traps_vi": "Phương án 1: Hóa chất số 1 bị loại vì không đổi màu đỏ.\nPhương án 3: Hóa chất số 3 tuy chuyển sang màu đỏ nhưng thời gian đổi màu quá chậm (mất khoảng 45 giây), không thỏa mãn tiêu chí phản ứng nhanh dưới 10 giây.\nPhương án 4: Hóa chất số 4 bị loại vì chuyển sang màu tím nhạt chứ không phải màu đỏ.",
+    "vocab": [
+      {
+        "w": "薬品",
+        "r": "やくひん",
+        "vi": "hóa chất, thuốc"
+      },
+      {
+        "w": "容器",
+        "r": "ようき",
+        "vi": "đồ đựng, bình, lọ chứa"
+      },
+      {
+        "w": "反応",
+        "r": "はんのう",
+        "vi": "phản ứng"
+      },
+      {
+        "w": "薄い",
+        "r": "うすい",
+        "vi": "nhạt, lạt"
+      },
+      {
+        "w": "変化する",
+        "r": "へんかする",
+        "vi": "thay đổi, biến đổi"
+      }
+    ]
+  }
+]
+```

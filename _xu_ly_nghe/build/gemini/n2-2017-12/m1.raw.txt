@@ -1,0 +1,53 @@
+[
+  {
+    "id": "n2-2017-12-m1-1",
+    "script_vi": [
+      "Tại công ty, một người phụ nữ và một người đàn ông đang nói chuyện với nhau. Người phụ nữ khi vào kho phải bấm các nút ở lối vào theo thứ tự nào?",
+      "Xin lỗi, tôi muốn xuống nhà kho ở tầng hầm để lấy tài liệu, nhưng tôi không biết cách mở cửa vào...",
+      "À, dạo gần đây việc quản lý trở nên nghiêm ngặt hơn nên phải bấm các nút bên cạnh lối vào mới được đấy. Kho có ba cái, là số mấy vậy?",
+      "Dạ, là số 2 ạ.",
+      "Vậy thì mã số kho là 002 nhé, với lại cũng cần cả mã số bảo mật nữa đấy.",
+      "Vậy ạ? Mã số bảo mật là số mấy thế anh?",
+      "Là 725 đấy. Em hãy bấm các nút cạnh cửa theo thứ tự: mã số bảo mật, nút 「開く」, mã số kho, rồi nút 「開く」. Làm vậy thì cửa sẽ mở ngay.",
+      "Mã số bảo mật, 「開く」, mã số kho...",
+      "Sau đó thêm nút 「開く」 nữa nhé.",
+      "Vâng, em hiểu rồi. Em cảm ơn anh nhiều ạ.",
+      "Người phụ nữ khi vào kho phải bấm các nút ở lối vào theo thứ tự nào?"
+    ],
+    "options_vi": [
+      "002 → nút 「開く」 (mở) → 725",
+      "002 → nút 「開く」 (mở) → 725 → nút 「開く」 (mở)",
+      "725 → nút 「開く」 (mở) → 002",
+      "725 → nút 「開く」 (mở) → 002 → nút 「開く」 (mở)"
+    ],
+    "explain_vi": "Người phụ nữ cần vào kho số 2 để lấy tài liệu và được người đàn ông hướng dẫn cách mở cửa. Người đàn ông cho biết mã kho là 002 qua câu 「倉庫の番号は002だね」 và mã bảo mật là 725 qua câu 「725だよ」. Về thứ tự bấm, người đàn ông hướng dẫn phải nhập mã bảo mật trước, sau đó đến nút 「開く」, tiếp theo là mã kho và cuối cùng bấm thêm nút 「開く」 qua câu nhắc 「そのあとに開くだよ」. Như vậy, trình tự đúng mà người phụ nữ phải thực hiện là 725, tiếp đến nút 「開く」, rồi 002 và kết thúc bằng nút 「開く」. Vì vậy, đáp án đúng là phương án số 4.",
+    "traps_vi": "Phương án 1: Sai vì đây là thứ tự ngược lại (nhập mã kho trước mã bảo mật) và bị thiếu thao tác bấm nút 「開く」 ở cuối cùng.\nPhương án 2: Sai vì đã đổi ngược thứ tự mã kho 002 lên trước mã bảo mật 725.\nPhương án 3: Sai vì dù đã bấm mã bảo mật trước mã kho nhưng lại thiếu nút 「開く」 ở bước cuối cùng.",
+    "vocab": [
+      {
+        "w": "倉庫",
+        "r": "そうこ",
+        "vi": "nhà kho"
+      },
+      {
+        "w": "管理",
+        "r": "かんり",
+        "vi": "quản lý"
+      },
+      {
+        "w": "厳しい",
+        "r": "きびしい",
+        "vi": "nghiêm ngặt, chặt chẽ"
+      },
+      {
+        "w": "暗証番号",
+        "r": "あんしょうばんごう",
+        "vi": "mã số bảo mật, mật mã"
+      },
+      {
+        "w": "順番",
+        "r": "じゅんばん",
+        "vi": "thứ tự, tuần tự"
+      }
+    ]
+  }
+]

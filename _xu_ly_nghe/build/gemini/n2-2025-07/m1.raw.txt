@@ -1,0 +1,247 @@
+[
+  {
+    "id": "n2-2025-07-m1-1",
+    "script_vi": [
+      "Tại thư viện, một nam nhân viên và một nữ nhân viên đang nói chuyện với nhau. Nữ nhân viên sau đây sẽ làm gì trước tiên?",
+      "Nakamura này, sách để xếp vào góc sách mới chuyển đến rồi đấy.",
+      "Thế ạ.",
+      "Sách mới có bị thiếu trang nào không thì Kato đang kiểm tra rồi, xong việc đó thì em nhập dữ liệu sách vào máy tính giúp anh nhé?",
+      "Vâng ạ.",
+      "Còn việc bọc bìa sách thì anh sẽ phụ trách. Sáng thứ Bảy anh sẽ xếp lên góc sách nhé.",
+      "Em hiểu rồi ạ.",
+      "Với lại, về sự kiện dành cho thiếu nhi vào tuần sau nữa, em chọn giúp anh 2 cuốn sách dùng cho sự kiện nhé? Hãy xem tình trạng sách đang cho mượn và đặt trước sắp tới rồi làm trước cuộc họp thứ Sáu tuần sau nhé.",
+      "Vâng ạ.",
+      "Nữ nhân viên sau đây sẽ làm gì trước tiên?"
+    ],
+    "options_vi": [
+      "Kiểm tra xem sách có bị thiếu trang không",
+      "Đăng ký dữ liệu sách vào hệ thống",
+      "Bọc bìa cho sách",
+      "Chọn sách dùng cho sự kiện"
+    ],
+    "explain_vi": "Nữ nhân viên được người nam nhờ nhập dữ liệu sách vào máy tính ngay sau khi anh Kato kiểm tra xong các trang sách. Điều này được thể hiện rõ qua câu nói: 「新しい本に抜けてるべージがないかどうか、今加藤さんが確認してるとこで、それが終わったらパソコンに本のデータを登録してくれる?」 (Kato đang kiểm tra xem sách mới có bị thiếu trang không, xong việc đó thì em nhập dữ liệu sách vào máy tính giúp anh nhé?). Nữ nhân viên đã nhận lời thực hiện việc này trước tiên. Việc bọc bìa sách do chính nhân viên nam phụ trách, còn việc chọn sách cho sự kiện chỉ cần xong trước cuộc họp thứ Sáu tuần sau. Do đó, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Dễ nhầm vì nghe thấy hành động kiểm tra trang sách bị thiếu, nhưng việc này đang do anh Kato thực hiện chứ không phải nhân vật nữ.\nPhương án 3: Bọc bìa sách là phần việc do nam nhân viên tự mình đảm nhiệm (「私が担当する」) chứ không nhờ nhân vật nữ làm.\nPhương án 4: Việc chọn sách dùng cho sự kiện thiếu nhi có hạn hoàn thành trước cuộc họp thứ Sáu tuần sau (「来週の金曜日の会議までに」), không phải việc làm ngay lúc này.",
+    "vocab": [
+      {
+        "w": "抜ける",
+        "r": "ぬける",
+        "vi": "thiếu, sót, rơi rụng"
+      },
+      {
+        "w": "登録",
+        "r": "とうろく",
+        "vi": "đăng ký, nhập dữ liệu"
+      },
+      {
+        "w": "担当",
+        "r": "たんとう",
+        "vi": "đảm nhiệm, phụ trách"
+      },
+      {
+        "w": "ピックアップ",
+        "r": "ピックアップ",
+        "vi": "chọn ra, nhặt ra"
+      },
+      {
+        "w": "貸し出し",
+        "r": "かしだし",
+        "vi": "cho mượn"
+      }
+    ]
+  },
+  {
+    "id": "n2-2025-07-m1-2",
+    "script_vi": [
+      "Tại bảo tàng khoa học, một nam nhân viên và một nữ nhân viên đang nói chuyện về buổi diễn thuyết. Nữ nhân viên sau đây sẽ làm gì?",
+      "Buổi diễn thuyết tuần sau, do trùng lịch với sự kiện khác nên phải đột xuất đổi phòng, may mà vẫn còn phòng trống nhỉ.",
+      "Vâng ạ.",
+      "Gom các câu hỏi đã nhận trước từ người đăng ký tham gia rồi gửi cho thầy giảng viên thì hơn nhỉ. Việc đó để tôi làm cho. Tiện thể tôi cũng đang trao đổi việc khác với thầy.",
+      "Thế ạ. Em cảm ơn anh.",
+      "Việc in tài liệu phát hôm đó liệu có ổn không nhỉ? Với lại cũng cần đăng việc đổi phòng lên trang chủ nữa.",
+      "Việc in tài liệu em đã lùi lại sau mất rồi. Em sẽ bắt tay vào làm ngay ạ. Còn việc cập nhật trang chủ thì chị Yamashita đã nhận làm giúp rồi ạ.",
+      "Thế à, tôi hiểu rồi. Vậy tiếp tục nhờ em nhé.",
+      "Vâng, em rõ rồi ạ.",
+      "Nữ nhân viên sau đây sẽ làm gì?"
+    ],
+    "options_vi": [
+      "Tìm phòng",
+      "Tổng hợp câu hỏi và gửi cho giảng viên",
+      "In tài liệu cho ngày diễn ra",
+      "Cập nhật thông tin trên trang chủ"
+    ],
+    "explain_vi": "Khi nam nhân viên hỏi thăm về việc in tài liệu phát trong buổi diễn thuyết, nữ nhân viên đã trả lời dứt khoát: 「資料の印刷、後回しになってました。すぐ取り掛かります」 (Việc in tài liệu em đã để lại sau mất rồi. Em sẽ bắt tay vào làm ngay ạ). Câu nói này khẳng định ngay sau cuộc trò chuyện, cô sẽ tiến hành in tài liệu. Các công việc khác như đổi phòng đã hoàn thành xong trước đó, gửi câu hỏi do nam nhân viên nhận làm, còn cập nhật trang chủ do chị Yamashita thực hiện. Do đó, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Việc đổi phòng đã được giải quyết từ trước và đã có phòng trống phù hợp (「空いててよかったね」) nên không cần tìm phòng nữa.\nPhương án 2: Gom câu hỏi gửi cho giảng viên là việc nam nhân viên tự nhận làm vì đang tiện trao đổi việc khác với giảng viên (「私がやっておこう」).\nPhương án 4: Việc cập nhật thông tin đổi phòng lên trang chủ đã được chị Yamashita nhận làm giúp (「山下さんが引き受けてくれました」).",
+    "vocab": [
+      {
+        "w": "講演会",
+        "r": "こうえんかい",
+        "vi": "buổi diễn thuyết, thuyết trình"
+      },
+      {
+        "w": "講師",
+        "r": "こうし",
+        "vi": "giảng viên"
+      },
+      {
+        "w": "後回し",
+        "r": "あとまわし",
+        "vi": "hoãn lại, để sau"
+      },
+      {
+        "w": "取り掛かる",
+        "r": "とりかかる",
+        "vi": "bắt tay vào làm"
+      },
+      {
+        "w": "引き受ける",
+        "r": "ひきうける",
+        "vi": "nhận làm, đảm đương"
+      }
+    ]
+  },
+  {
+    "id": "n2-2025-07-m1-3",
+    "script_vi": [
+      "Tại một công ty văn phòng phẩm, trưởng phòng và một nhân viên nam đang nói chuyện với nhau. Người nam sau đây sẽ làm gì trước tiên?",
+      "Ito này. Về đội phát triển sản phẩm mới sắp khởi động mà cậu làm trưởng nhóm ấy.",
+      "Vâng, thưa trưởng phòng, là vụ phát triển sản phẩm kéo dành cho trẻ em đúng không ạ?",
+      "Ừ, tôi đã thử chọn các thành viên phát triển rồi, cậu thấy thế nào?",
+      "Vâng. Dạ, có anh Okada và chị Takahashi. Toàn người có kinh nghiệm phát triển sản phẩm cho trẻ em tham gia nên em thấy rất yên tâm ạ. Nếu thiếu người thì có được bổ sung thêm không ạ?",
+      "Ừ, tất nhiên rồi. Khi đó cậu cứ trao đổi với tôi nhé. Tuần sau tôi sẽ giới thiệu về đội phát triển ở cuộc họp, nên hơi gấp một chút nhưng cậu xem các thành viên rồi quyết định phân công ai làm việc gì giúp tôi được không?",
+      "Vâng, em hiểu rồi ạ. Em sẽ làm thử xem sao.",
+      "Lịch trình sơ bộ về phát triển sản phẩm có ở cuối tài liệu cuộc họp rồi, cậu hãy xem qua nhé.",
+      "Vâng, em rõ rồi ạ.",
+      "Người nam sau đây sẽ làm gì trước tiên?"
+    ],
+    "options_vi": [
+      "Chọn thành viên cho đội",
+      "Giới thiệu đội trong cuộc họp",
+      "Quyết định nội dung công việc của các thành viên",
+      "Lập lịch trình phát triển"
+    ],
+    "explain_vi": "Trưởng phòng yêu cầu nhân viên nam quyết định phân công công việc cụ thể cho từng thành viên: 「早速で悪いけど、メンバーを見て誰にどの仕事を任せるか決めておいてもらえますか?」 (Hơi gấp một chút nhưng cậu xem các thành viên rồi quyết định phân công ai làm việc gì giúp tôi được không?). Người nam đã nhận lời làm ngay việc này: 「わかりました。やってみます」. Các việc khác như chọn thành viên thì trưởng phòng đã chọn từ trước, giới thiệu đội là việc của trưởng phòng tại cuộc họp tuần sau, còn lịch trình thì đã có sẵn trong tài liệu chứ không phải lập mới. Do đó, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Thành viên của đội phát triển đã được chính trưởng phòng lựa chọn xong trước đó (「開発メンバーを私が選んでみたんですけど」).\nPhương án 2: Giới thiệu đội phát triển trong cuộc họp tuần sau là nhiệm vụ của trưởng phòng (「来週の会議で私が紹介するから」).\nPhương án 4: Lịch trình phát triển sản phẩm đã được in sẵn ở phần cuối tài liệu cuộc họp (「資料の最後に載っています」) chứ nhân viên nam không phải tự lập.",
+    "vocab": [
+      {
+        "w": "始動",
+        "r": "しどう",
+        "vi": "khởi động, bắt đầu vận hành"
+      },
+      {
+        "w": "心強い",
+        "r": "こころづよい",
+        "vi": "yên tâm, vững dạ"
+      },
+      {
+        "w": "早速",
+        "r": "さっそく",
+        "vi": "ngay lập tức, gấp gáp"
+      },
+      {
+        "w": "任せる",
+        "r": "まかせる",
+        "vi": "giao phó, phân công"
+      },
+      {
+        "w": "大まか",
+        "r": "おおまか",
+        "vi": "sơ bộ, đại khái"
+      }
+    ]
+  },
+  {
+    "id": "n2-2025-07-m1-4",
+    "script_vi": [
+      "Tại sân bóng chày, một nhân viên ủy ban thành phố đang nói chuyện với các nhân viên làm thêm. Những người làm thêm sau đây sẽ làm gì trước tiên?",
+      "Chào các bạn làm thêm, mọi người vất vả rồi. Giải thi đấu bóng chày của công dân hôm nay đã kết thúc tốt đẹp. Xin cảm ơn các bạn đã thực hiện và thu thập phiếu khảo sát từ người tham gia. Bây giờ chúng ta sẽ dọn dẹp lều. Xét từ góc độ an toàn, các bạn đừng quên đeo găng tay lao động trước khi làm việc nhé. Bàn và ghế ở quầy lễ tân thì hãy chất lên xe tải cùng với lều đã gập lại nhé. Nhờ các bạn giúp đỡ.",
+      "Những người làm thêm sau đây sẽ làm gì trước tiên?"
+    ],
+    "options_vi": [
+      "Thu hồi phiếu khảo sát",
+      "Dọn dẹp lều",
+      "Đeo găng tay lao động",
+      "Chất bàn và ghế lên xe tải"
+    ],
+    "explain_vi": "Người hướng dẫn nhắc nhở các nhân viên làm thêm phải chuẩn bị bảo hộ trước khi tiến hành thu dọn: 「安全の観点から作業の前に作業用手袋をするのを忘れないでくたさい」 (Xét từ góc độ an toàn, các bạn đừng quên đeo găng tay lao động trước khi làm việc nhé). Cụm từ then chốt 「作業の前に」 (trước khi làm việc) chỉ rõ hành động đeo găng tay phải được làm trước tiên rồi mới chuyển sang dọn lều hay mang vác đồ. Khảo sát thì đã kết thúc từ trước, còn bàn ghế được chuyển lên xe tải sau khi đã gập xong lều. Do đó, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Việc thực hiện và thu hồi phiếu khảo sát đã hoàn tất xong xuôi nên người nói mới nói lời cảm ơn (「アンケートの実施ならびに回収もありがとうこざいました」).\nPhương án 2: Dọn dẹp lều là công việc sắp tới, nhưng trước khi bắt đầu dọn dẹp thì bắt buộc phải đeo găng tay lao động trước.\nPhương án 4: Bàn ghế ở quầy lễ tân sẽ được bốc lên xe tải cùng với phần lều đã gập xong (「畳んだテントと一緒に」), tức là thực hiện sau.",
+    "vocab": [
+      {
+        "w": "市役所",
+        "r": "しやくしょ",
+        "vi": "ủy ban thành phố"
+      },
+      {
+        "w": "実施",
+        "r": "じっし",
+        "vi": "thực hiện, tiến hành"
+      },
+      {
+        "w": "回収",
+        "r": "かいしゅう",
+        "vi": "thu hồi, thu thập"
+      },
+      {
+        "w": "観点",
+        "r": "かんてん",
+        "vi": "quan điểm, góc độ"
+      },
+      {
+        "w": "積み込む",
+        "r": "つみこむ",
+        "vi": "chất lên, xếp lên (xe)"
+      }
+    ]
+  },
+  {
+    "id": "n2-2025-07-m1-5",
+    "script_vi": [
+      "Tại trường đại học, trưởng câu lạc bộ mỹ thuật và một nữ sinh viên đang nói chuyện với nhau. Nữ sinh viên sau đây sẽ làm gì trước tiên?",
+      "Cuối cùng thì từ ngày mai triển lãm cũng bắt đầu rồi, nhờ em nhé. Nào, chúng ta cùng kiểm tra lần cuối phòng học dùng cho triển lãm nhé.",
+      "Vâng, nhờ anh giúp đỡ ạ.",
+      "Ừm, bức tranh ở chỗ lối vào ấy, trong cuộc họp lần trước chúng ta đã quyết định đổi với bức tranh ở chỗ lối ra, đổi xong thấy ổn hẳn nhỉ.",
+      "Vâng, đẹp anh nhỉ.",
+      "Nhưng mà ánh sáng của toàn bộ phòng học sáng quá, không giống như anh nghĩ. Tối hơn một chút thì tốt hơn. Dù trong cuộc họp trước anh có nói là muốn cắm hoa để tạo không khí tươi sáng.",
+      "À, đúng thế thật ạ.",
+      "Ngoài ra thì anh cũng có cảm giác muốn nới rộng khoảng cách giữa các bức tranh hơn, nhưng xét diện tích phòng học thì chắc là đành chịu thôi nhỉ.",
+      "Vâng.",
+      "Vậy em điều chỉnh giúp anh chỗ lúc nãy thôi nhé?",
+      "Vâng, em hiểu rồi ạ.",
+      "Nữ sinh viên sau đây sẽ làm gì trước tiên?"
+    ],
+    "options_vi": [
+      "Đổi bức tranh ở lối vào sang bức tranh khác",
+      "Chỉnh ánh sáng tối bớt đi",
+      "Trang trí hoa trong phòng học",
+      "Nới rộng khoảng cách giữa các bức tranh"
+    ],
+    "explain_vi": "Nam sinh viên chê phòng học quá sáng và muốn tối hơn một chút: 「教室全体の照明が明るくて考えていたのとは違うな。もう少し暗めの方がいいな」 (Ánh sáng của toàn bộ phòng học sáng quá, không giống như anh nghĩ. Tối hơn một chút thì tốt hơn). Sau khi bỏ qua ý định chỉnh khoảng cách tranh vì phòng hẹp, anh đã chốt lại yêu cầu: 「じゃ、さっきのところだけ調整してくれる?」 (Vậy em điều chỉnh giúp anh chỗ lúc nãy thôi nhé?). Cụm từ 「さっきのところ」 chính là phần ánh sáng vừa được nhắc tới trước đó. Do đó, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Việc hoán đổi tranh ở lối vào với lối ra đã được thống nhất và hoàn thành từ cuộc trao đổi trước (「変えてよかったね」).\nPhương án 3: Việc cắm hoa chỉ là ý định được nhắc lại từ cuộc họp trước (「前の打ち合わせで花を飾って...と言ったけど」) để giải thích lý do phòng bị quá sáng, chứ không phải việc cần làm ngay lúc này.\nPhương án 4: Ý định mở rộng khoảng cách giữa các bức tranh đã bị hủy bỏ vì diện tích phòng không đủ rộng (「これは教室の広さを考えると仕方ないか」).",
+    "vocab": [
+      {
+        "w": "サークル",
+        "r": "サークル",
+        "vi": "câu lạc bộ"
+      },
+      {
+        "w": "打ち合わせ",
+        "r": "うちあわせ",
+        "vi": "cuộc họp bàn, trao đổi"
+      },
+      {
+        "w": "照明",
+        "r": "しょうめい",
+        "vi": "ánh sáng, thiết bị chiếu sáng"
+      },
+      {
+        "w": "間隔",
+        "r": "かんかく",
+        "vi": "khoảng cách, cự ly"
+      },
+      {
+        "w": "調整",
+        "r": "ちょうせい",
+        "vi": "điều chỉnh"
+      }
+    ]
+  }
+]

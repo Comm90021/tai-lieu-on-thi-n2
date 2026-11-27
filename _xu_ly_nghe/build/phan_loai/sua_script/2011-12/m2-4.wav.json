@@ -1,0 +1,131 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "d:\\N2\\_cong_cu\\whisper_I\\models\\ggml-small.bin",
+		"language": "ja",
+		"translate": false
+	},
+	"result": {
+		"language": "ja"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:09,060"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 9060
+			},
+			"text": "4番 体操教室で先生が話しています"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,060",
+				"to": "00:00:14,660"
+			},
+			"offsets": {
+				"from": 9060,
+				"to": 14660
+			},
+			"text": "先生は何が一番大切だと言っていますか"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,000",
+				"to": "00:00:38,700"
+			},
+			"offsets": {
+				"from": 30000,
+				"to": 38700
+			},
+			"text": "5番 体操教室で先生は何が一番大切だと言っていますか"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,700",
+				"to": "00:00:47,440"
+			},
+			"offsets": {
+				"from": 38700,
+				"to": 47440
+			},
+			"text": "はいでは柔軟体操を始めましょう 足を片幅と同じぐらいに開いて立って"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:47,440",
+				"to": "00:00:55,040"
+			},
+			"offsets": {
+				"from": 47440,
+				"to": 55040
+			},
+			"text": "そのまま体を前に倒して リズムに合わせて手を床につけましょう"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:55,040",
+				"to": "00:01:01,160"
+			},
+			"offsets": {
+				"from": 55040,
+				"to": 61160
+			},
+			"text": "1 2 3 つかない人は無理しないで"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:01,160",
+				"to": "00:01:09,680"
+			},
+			"offsets": {
+				"from": 61160,
+				"to": 69680
+			},
+			"text": "あ、竹田さん息を止めないでください 呼吸しながら体を動かすことが最も大切ですよ"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:09,680",
+				"to": "00:01:17,400"
+			},
+			"offsets": {
+				"from": 69680,
+				"to": 77400
+			},
+			"text": "辛い人は途中で休んでも構いませんよ 自分のペースで続けましょう"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:23,560",
+				"to": "00:01:29,540"
+			},
+			"offsets": {
+				"from": 83560,
+				"to": 89540
+			},
+			"text": "先生は何が一番大切だと言っていますか"
+		}
+	]
+}

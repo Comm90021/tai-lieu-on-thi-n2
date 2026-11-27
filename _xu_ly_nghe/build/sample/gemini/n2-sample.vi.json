@@ -1,0 +1,176 @@
+{
+ "n2-sample-m1-1": {
+  "script_vi": [
+   "Tại công ty, một người nam và một người nữ đang nói chuyện với nhau. Người nam sau đây phải làm việc gì?",
+   "Anh Tanaka, tài liệu cho cuộc họp ngày mai đã xong chưa?",
+   "Vâng, vừa nãy em hoàn thành rồi, và cũng photo sẵn luôn rồi ạ.",
+   "Quả nhiên là nhanh thật. Phòng họp em đã đặt giúp chị chưa?",
+   "Việc đó em cũng làm xong từ hôm qua rồi ạ. Sau việc này chỉ còn gửi email liên lạc cho giám đốc bộ phận nữa thôi ạ.",
+   "Giám đốc bộ phận thì để chị báo cho. Mà hơn thế nữa, số liệu trong tài liệu, em đã nhờ trưởng phòng kiểm tra chưa?",
+   "A, vẫn chưa ạ. Em sẽ nhờ trưởng phòng xem ngay ạ.",
+   "Nhờ em nhé. Có sai sót thì phiền phức lắm."
+  ],
+  "options_vi": [
+   "Photo tài liệu",
+   "Đặt phòng họp",
+   "Gửi email cho giám đốc bộ phận",
+   "Nhờ trưởng phòng xác nhận"
+  ],
+  "explain_vi": "Trong cuộc hội thoại, tài liệu đã được photo và phòng họp cũng đã được người nam đặt xong từ hôm qua. Với việc liên lạc cho giám đốc bộ phận, người nữ bảo sẽ tự mình nhắn. Khi người nữ nhắc nhở kiểm tra lại các con số trong tài liệu, người nam nhận ra mình chưa làm và nói 「あ、まだです。すぐ見てもらいます。」 (A, vẫn chưa ạ. Em sẽ nhờ trưởng phòng xem ngay ạ). Do đó, đáp án đúng là phương án số 4 vì đây là hành động người nam cần phải tiến hành ngay sau khi dứt lời.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì có nhắc đến việc photo tài liệu, nhưng việc này người nam đã làm xong từ trước 「コピーもとってあります」.\nPhương án 2: Dễ nhầm vì phòng họp có được đề cập tới, nhưng người nam đã đặt xong từ hôm qua 「昨日のうちに済ませました」.\nPhương án 3: Dễ nhầm vì người nam định gửi email báo cho giám đốc bộ phận 「あとは部長にメールで連絡するだけです」, nhưng người nữ đã chủ động nhận làm thay 「部長には私から伝えておくよ」.",
+  "vocab": [
+   {
+    "w": "済ませる",
+    "r": "すませる",
+    "vi": "hoàn thành, làm xong"
+   },
+   {
+    "w": "チェック",
+    "r": "チェック",
+    "vi": "kiểm tra"
+   },
+   {
+    "w": "さすが",
+    "r": "さすが",
+    "vi": "quả là, đúng như mong đợi"
+   },
+   {
+    "w": "完成",
+    "r": "かんせい",
+    "vi": "hoàn thành"
+   }
+  ]
+ },
+ "n2-sample-m1-2": {
+  "script_vi": [
+   "Ở nhà, hai vợ chồng đang nói chuyện với nhau. Người phụ nữ hôm nay trước tiên sẽ làm gì?",
+   "Hôm nay em ra ngoài từ buổi chiều à?",
+   "Vâng, em định ghé qua ngân hàng rồi mới đi mua sắm.",
+   "Không phải là có bưu kiện giao đến sao?",
+   "Cái đó thì chiều tối mới tới nên không sao đâu. A, nhưng mà trước lúc đó, em phải đổi lịch hẹn ở bệnh viện đã. Nếu không gọi điện trong hôm nay thì người ta bảo kín lịch cả tuần sau rồi.",
+   "Em đã liên lạc cho mẹ chưa?",
+   "Việc đó để tối cũng được. Trước hết là bệnh viện nhé."
+  ],
+  "options_vi": [
+   "Đi đến ngân hàng",
+   "Nhận bưu kiện",
+   "Gọi điện thoại cho bệnh viện",
+   "Liên lạc cho mẹ"
+  ],
+  "explain_vi": "Người phụ nữ có dự định ghé ngân hàng vào buổi chiều, nhận hàng vào chiều tối và gọi cho mẹ vào ban đêm. Tuy nhiên, cô sực nhớ ra việc cần kíp và nói 「あ、でもその前に、病院の予約を変えなきゃ。今日中に電話しないと、来週いっぱい空いてないって言われてるの。」 (A, nhưng trước đó em phải đổi lịch hẹn bệnh viện đã. Nếu không gọi trong hôm nay thì kín lịch cả tuần sau). Cuối cùng cô chốt lại việc ưu tiên hàng đầu là 「まず病院ね。」 (Trước hết là bệnh viện nhé). Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì người phụ nữ dự định ghé ngân hàng, nhưng đó là lịch trình buổi chiều khi ra ngoài, xếp sau việc gọi cho bệnh viện.\nPhương án 2: Dễ nhầm vì người chồng nhắc tới bưu kiện, nhưng người vợ giải thích là chiều tối mới giao tới 「夕方だから大丈夫」 nên không phải làm ngay.\nPhương án 4: Dễ nhầm vì người chồng hỏi thăm về việc liên lạc cho mẹ, nhưng người vợ nói việc đó để buổi tối làm 「それは夜でいいよ」.",
+  "vocab": [
+   {
+    "w": "寄る",
+    "r": "よる",
+    "vi": "ghé qua"
+   },
+   {
+    "w": "今日中",
+    "r": "きょうじゅう",
+    "vi": "trong ngày hôm nay"
+   },
+   {
+    "w": "～いっぱい",
+    "r": "いっぱい",
+    "vi": "toàn bộ, trọn vẹn (khoảng thời gian)"
+   },
+   {
+    "w": "予約",
+    "r": "よやく",
+    "vi": "lịch hẹn, đặt trước"
+   }
+  ]
+ },
+ "n2-sample-m2-1": {
+  "script_vi": [
+   "Một người đàn ông và một người phụ nữ là bạn bè đang nói chuyện với nhau. Lý do lớn nhất khiến người đàn ông nghỉ việc là gì?",
+   "Nghe nói cậu nghỉ việc rồi à? Chuyện lương bổng thì cậu đã bất mãn từ trước rồi nhỉ.",
+   "Ừ thì đúng là lương thấp thật, nhưng chuyện đó mình vẫn chịu được.",
+   "Thế thì do đi lại xa xôi à?",
+   "Chuyện đó cũng mất một tiếng rưỡi thật, nhưng mình quen rồi. Mối quan hệ đồng nghiệp cũng tốt nữa.",
+   "Vậy thì tại sao chứ?",
+   "Ngày nào cũng lặp đi lặp lại cùng một việc, mình chẳng còn biết công việc của mình đang giúp ích cho ai nữa."
+  ],
+  "options_vi": [
+   "Vì lương thấp",
+   "Vì đi làm vất vả",
+   "Vì công việc không có ý nghĩa, hứng thú",
+   "Vì mối quan hệ đồng nghiệp xấu"
+  ],
+  "explain_vi": "Câu hỏi yêu cầu tìm lý do lớn nhất khiến người đàn ông nghỉ việc, do đó đáp án đúng là phương án số 3. Khi người phụ nữ đoán các nguyên nhân như lương thấp hay đường đi làm xa, người đàn ông đều gạt đi vì anh vẫn chịu đựng và quen được. Cuối cùng, anh nói rõ lý do thật sự là: 「毎日同じことの繰り返しで、自分の仕事が誰の役に立ってるのか、分からなくなっちゃったんだよ。」 (Ngày nào cũng lặp đi lặp lại một việc, chẳng còn biết công việc của mình giúp ích cho ai nữa). Cảm giác công việc vô nghĩa này hoàn toàn tương ứng với việc không tìm thấy giá trị, động lực làm việc.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì người phụ nữ nhắc đến chuyện bất mãn tiền lương, nhưng người đàn ông khẳng định việc lương thấp mình vẫn chịu đựng được.\nPhương án 2: Dễ nhầm vì đi làm mất tận một tiếng rưỡi, nhưng người đàn ông cho biết bản thân đã quen với điều đó nên đây không phải lý do chính.\nPhương án 4: Dễ nhầm vì trong bài có xuất hiện từ ngữ về mối quan hệ, nhưng người đàn ông thực tế nói rằng quan hệ ở chỗ làm rất tốt.",
+  "vocab": [
+   {
+    "w": "不満",
+    "r": "ふまん",
+    "vi": "bất mãn, không hài lòng"
+   },
+   {
+    "w": "我慢",
+    "r": "がまん",
+    "vi": "chịu đựng, nhẫn nại"
+   },
+   {
+    "w": "通勤",
+    "r": "つうきん",
+    "vi": "sự đi làm (quá trình di chuyển)"
+   },
+   {
+    "w": "人間関係",
+    "r": "にんげんかんけい",
+    "vi": "mối quan hệ giữa người với người"
+   },
+   {
+    "w": "繰り返し",
+    "r": "くりかえし",
+    "vi": "sự lặp đi lặp lại"
+   },
+   {
+    "w": "役に立つ",
+    "r": "やくにたつ",
+    "vi": "có ích, giúp ích"
+   }
+  ]
+ },
+ "n2-sample-m4-1": {
+  "script_vi": [
+   "Xin lỗi, anh/chị có thể tổng hợp giúp tôi tập tài liệu này trước ngày mai được không ạ?",
+   "Số 1",
+   "Vâng, chuyện nhỏ thôi mà, tôi sẵn lòng giúp.",
+   "Số 2",
+   "Không, tôi đã được tổng hợp giúp rồi.",
+   "Số 3",
+   "Vâng, ngày mai là ngày nghỉ mà đúng không?"
+  ],
+  "options_vi": [
+   "Vâng, chuyện nhỏ thôi mà, tôi sẵn lòng giúp.",
+   "Không, tôi đã được tổng hợp giúp rồi.",
+   "Vâng, ngày mai là ngày nghỉ mà đúng không?"
+  ],
+  "explain_vi": "Trong câu nói đầu, người nam đưa ra một lời nhờ vả lịch sự qua mẫu câu 「すみません、この資料、明日までにまとめていただけませんか。」 (Xin lỗi, anh/chị có thể tổng hợp giúp tôi tập tài liệu này trước ngày mai được không ạ?). Để phản hồi lại một lời nhờ vả, người nghe cần đồng ý hoặc từ chối một cách hợp lý. Cụm từ 「お安い御用です」 là một thành ngữ quen thuộc mang nghĩa 'chuyện nhỏ, sẵn lòng làm giúp', thể hiện sự vui vẻ nhận lời giúp đỡ đối phương. Do đó, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Sai cấu trúc ngữ pháp tiếp nhận hành động; 「まとめていただきました」 diễn đạt rằng chính mình đã được ai đó làm giúp trong quá khứ, hoàn toàn không khớp với ngữ cảnh người kia đang tới nhờ vả.\nPhương án 3: Sai vì trả lời lạc đề; câu 「明日はお休みですよね」 mang tính chất thắc mắc về lịch nghỉ thay vì trực tiếp nhận lời hay từ chối việc xử lý tài liệu trước ngày mai.",
+  "vocab": [
+   {
+    "w": "まとめる",
+    "r": "まとめる",
+    "vi": "tổng hợp, gom lại"
+   },
+   {
+    "w": "お安い御用",
+    "r": "おやすいごよう",
+    "vi": "chuyện nhỏ, việc dễ ợt"
+   },
+   {
+    "w": "資料",
+    "r": "しりょう",
+    "vi": "tài liệu"
+   },
+   {
+    "w": "～ていただく",
+    "r": "ていただく",
+    "vi": "được ai đó làm giúp cho (kính ngữ)"
+   }
+  ]
+ }
+}

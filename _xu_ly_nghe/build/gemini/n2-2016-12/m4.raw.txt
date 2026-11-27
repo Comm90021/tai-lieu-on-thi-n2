@@ -1,0 +1,428 @@
+[
+  {
+    "id": "n2-2016-12-m4-1",
+    "script_vi": [
+      "Tom này, nếu được thì bữa tối hôm nay bạn ghé nhà tôi dùng bữa nhé?",
+      "1. À, mấy giờ bạn đến được?",
+      "2. Ôi, tôi ghé qua có thật sự được không ạ?",
+      "3. Hôm nay tôi không có ở nhà đâu."
+    ],
+    "options_vi": [
+      "À, mấy giờ bạn đến được?",
+      "Ôi, tôi ghé qua có thật sự được không ạ?",
+      "Hôm nay tôi không có ở nhà đâu."
+    ],
+    "explain_vi": "Câu nói mở đầu là một lời mời cơm thân tình đến nhà: 「トムさん、よかったら今日の夕食、うちにおいでになりませんか。」(Tom này, nếu được thì bữa tối hôm nay bạn ghé nhà tôi dùng bữa nhé?). Trong đó, 「おいでになりませんか」 là dạng phủ định lịch sự của tôn kính ngữ 「おいでになる」 dùng để mời đối phương đến nhà mình. Khi nhận được lời mời bất ngờ và hiếu khách, cách đối đáp tự nhiên, khiêm tốn xin phép xác nhận lại là: 「えつ、伺ってもよろしいんですか。」(Ôi, tôi ghé qua có thật sự được không ạ?), với 「伺う」 là khiêm nhường ngữ mang nghĩa đến thăm. Vì vậy, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Sử dụng kính ngữ 「来られますか」 hỏi ngược lại người mời xem mấy giờ họ đến, đảo lộn hoàn toàn vị trí khách và chủ.\nPhương án 3: Đáp lại bằng câu 「今日はうちにはおりませんが」 (Hôm nay tôi không có ở nhà đâu), hoàn toàn lạc quẻ và bất lịch sự trước lời mời của đối phương.",
+    "vocab": [
+      {
+        "w": "おいでになる",
+        "r": "おいでになる",
+        "vi": "đến / ghé chơi (kính ngữ)"
+      },
+      {
+        "w": "伺う",
+        "r": "うかがう",
+        "vi": "đến thăm (khiêm nhường ngữ)"
+      },
+      {
+        "w": "夕食",
+        "r": "ゆうしょく",
+        "vi": "bữa tối"
+      }
+    ]
+  },
+  {
+    "id": "n2-2016-12-m4-2",
+    "script_vi": [
+      "Nhà hàng nổi tiếng ở trước ga ấy, hôm qua tôi đã đi thử rồi nhưng hương vị chẳng được như kỳ vọng đâu.",
+      "1. Thế à, vậy mà tôi đã chẳng kỳ vọng gì đấy.",
+      "2. À, hèn chi mà quán đông khách thế nhỉ.",
+      "3. Ơ thế á, sao quán đó lại nổi tiếng được nhỉ?"
+    ],
+    "options_vi": [
+      "Thế à, vậy mà tôi đã chẳng kỳ vọng gì đấy.",
+      "À, hèn chi mà quán đông khách thế nhỉ.",
+      "Ơ thế á, sao quán đó lại nổi tiếng được nhỉ?"
+    ],
+    "explain_vi": "Người nói chia sẻ sự thất vọng về chất lượng món ăn của một quán ăn nổi tiếng: 「駅前のあの人気のレストラン、昨日行ってみたけど、味は期待したほどじゃなかったよ。」(Nhà hàng nổi tiếng ở trước ga ấy, hôm qua tôi đã đi thử rồi nhưng hương vị chẳng được như kỳ vọng đâu). Mẫu câu 「〜ほどじゃなかった」 diễn đạt việc không đạt được mức độ như đã mong đợi. Khi nghe quán mang tiếng nổi tiếng mà đồ ăn lại không ngon, phản ứng thắc mắc tự nhiên nhất là: 「ええ~何で人気があるんだろう。」(Ơ thế á, sao quán đó lại nổi tiếng được nhỉ?). Vì vậy, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Dùng câu 「期待してなかったのに」 (Vậy mà đã chẳng mong đợi gì) mâu thuẫn với ngữ cảnh người nói ban đầu có kỳ vọng nhưng rồi thất vọng.\nPhương án 2: Nói 「だから込んでるんだね」 (Hèn chi mà đông khách) là phi lý, vì vị dở không thể là lý do khiến quán đông đúc.",
+    "vocab": [
+      {
+        "w": "人気",
+        "r": "にんき",
+        "vi": "được ưa chuộng / nổi tiếng"
+      },
+      {
+        "w": "期待",
+        "r": "きたい",
+        "vi": "kỳ vọng / mong đợi"
+      },
+      {
+        "w": "込む",
+        "r": "こむ",
+        "vi": "đông đúc"
+      }
+    ]
+  },
+  {
+    "id": "n2-2016-12-m4-3",
+    "script_vi": [
+      "Thưa giám đốc bộ phận, về khảo sát nội bộ thì ngoại trừ anh Yamada ra tôi đã nhận được câu trả lời từ tất cả mọi người rồi ạ.",
+      "1. Anh Yamada trả lời nhanh thật đấy nhỉ.",
+      "2. Anh Yamada chưa trả lời à?",
+      "3. Anh Yamada đã thu thập phần của tất cả mọi người nhỉ."
+    ],
+    "options_vi": [
+      "Anh Yamada trả lời nhanh thật đấy nhỉ.",
+      "Anh Yamada chưa trả lời à?",
+      "Anh Yamada đã thu thập phần của tất cả mọi người nhỉ."
+    ],
+    "explain_vi": "Cấp dưới báo cáo tiến độ thu thập phiếu điều tra cho cấp trên: 「部長、社内アンケート、山田さんを除いて全員から回答を得ました。」(Thưa giám đốc bộ phận, về khảo sát nội bộ thì ngoại trừ anh Yamada ra tôi đã nhận được câu trả lời từ tất cả mọi người rồi ạ). Ngữ pháp 「〜を除いて」 có nghĩa là \"ngoại trừ\", biểu thị Yamada là người duy nhất chưa nộp câu trả lời. Giám đốc bộ phận nghe vậy liền hỏi lại để xác nhận tình trạng của người còn thiếu: 「山田さん、答えてないの。」(Anh Yamada chưa trả lời à?). Vì vậy, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Hiểu sai thông tin thành Yamada trả lời nhanh 「回答早いなあ」, trong khi Yamada là người duy nhất chưa trả lời.\nPhương án 3: Nhầm lẫn Yamada là người phụ trách đi thu thập phiếu của mọi người qua cụm 「全員分集めた」.",
+    "vocab": [
+      {
+        "w": "社内",
+        "r": "しゃない",
+        "vi": "nội bộ công ty"
+      },
+      {
+        "w": "アンケート",
+        "r": "アンケート",
+        "vi": "phiếu khảo sát / thăm dò ý kiến"
+      },
+      {
+        "w": "除く",
+        "r": "のぞく",
+        "vi": "loại trừ / ngoại trừ"
+      },
+      {
+        "w": "回答",
+        "r": "かいとう",
+        "vi": "câu trả lời / hồi đáp"
+      }
+    ]
+  },
+  {
+    "id": "n2-2016-12-m4-4",
+    "script_vi": [
+      "Sato này, ca làm thêm chủ nhật bạn đổi giờ làm với tôi có được không?",
+      "1. Cũng không phiền gì đâu, được chứ.",
+      "2. Ơ, đã đổi đâu nào.",
+      "3. Tôi đâu có nhờ bạn đâu."
+    ],
+    "options_vi": [
+      "Cũng không phiền gì đâu, được chứ.",
+      "Ơ, đã đổi đâu nào.",
+      "Tôi đâu có nhờ bạn đâu."
+    ],
+    "explain_vi": "Người nói đưa ra lời nhờ vả đổi ca làm việc: 「佐藤さん、日曜のバイト、私と時間かわってもらうわけにいかない?」(Sato này, ca làm thêm chủ nhật bạn đổi giờ làm với tôi có được không?). Cấu trúc ngữ pháp 「〜てもらうわけにいかない？」 là một cách thỉnh cầu, nhờ vả đối phương giúp mình một cách lịch sự, khéo léo. Để đồng ý với lời nhờ này, câu trả lời tự nhiên và thiện chí là: 「別にかまいませんけど。」(Cũng không phiền gì đâu, được chứ). Vì vậy, đáp án đúng là phương án số 1.",
+    "traps_vi": "Phương án 2: Dùng thì quá khứ phủ định 「かわってませんけど」 (Đã đổi đâu) do hiểu nhầm rằng việc đổi ca đã xảy ra.\nPhương án 3: Hiểu nhầm thành người kia đang bảo mình nhờ vả nên gắt gỏng 「僕、お願いしてませんけど」 (Tôi đâu có nhờ), không nhận thức được mình mới là đối tượng đang được nhờ giúp.",
+    "vocab": [
+      {
+        "w": "バイト",
+        "r": "バイト",
+        "vi": "công việc làm thêm"
+      },
+      {
+        "w": "かまわない",
+        "r": "かまわない",
+        "vi": "không bận tâm / không phiền"
+      },
+      {
+        "w": "わけにいかない",
+        "r": "わけにいかない",
+        "vi": "không thể (về mặt đạo lý, tình thế)"
+      }
+    ]
+  },
+  {
+    "id": "n2-2016-12-m4-5",
+    "script_vi": [
+      "Hôm qua lần đầu tiên tôi đi xem kịch ở nhà hát đấy, mà giờ lại muốn đi tiếp đến mức không chịu nổi.",
+      "1. Cái gì chưa tích tụ lại cơ?",
+      "2. Cậu lại đi nữa rồi đấy à?",
+      "3. Cậu xúc động đến mức đấy cơ à?"
+    ],
+    "options_vi": [
+      "Cái gì chưa tích tụ lại cơ?",
+      "Cậu lại đi nữa rồi đấy à?",
+      "Cậu xúc động đến mức đấy cơ à?"
+    ],
+    "explain_vi": "Người nói hào hứng bày tỏ cảm xúc say mê sau trải nghiệm xem kịch: 「昨日、初めて劇場で芝居見たんだけど、また行きたくてたまらないんだ。」(Hôm qua lần đầu tiên tôi đi xem kịch ở nhà hát đấy, mà giờ lại muốn đi tiếp đến mức không chịu nổi). Mẫu câu 「〜てたまらない」 thể hiện cảm xúc, ước muốn mãnh liệt đến mức không kìm nén được. Đáp lại niềm yêu thích mãnh liệt đó, câu hỏi đồng cảm phù hợp là: 「そんなに感動したの~」(Cậu xúc động đến mức đấy cơ à?). Vì vậy, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Bắt nhầm từ vựng 「たまらない」 với thể phủ định của động từ tích góp 「溜まる/貯まる」 nên hỏi ngô nghê 「何がたまってないの」 (Cái gì chưa tích góp lại cơ?).\nPhương án 2: Nhầm lẫn hành động thành người nói đã đi xem thêm lần nữa rồi qua câu 「また行っちゃったの」, trong khi đối phương mới chỉ đang thèm muốn được đi.",
+    "vocab": [
+      {
+        "w": "劇場",
+        "r": "げきじょう",
+        "vi": "nhà hát"
+      },
+      {
+        "w": "芝居",
+        "r": "しばい",
+        "vi": "kịch / vở kịch"
+      },
+      {
+        "w": "たまらない",
+        "r": "たまらない",
+        "vi": "không chịu nổi / vô cùng"
+      },
+      {
+        "w": "感動",
+        "r": "かんどう",
+        "vi": "cảm động / ấn tượng sâu sắc"
+      }
+    ]
+  },
+  {
+    "id": "n2-2016-12-m4-6",
+    "script_vi": [
+      "Thưa trưởng phòng, máy in em đã đem đi sửa nhưng người ta bảo chỉ còn cách mua máy mới thay thế thôi ạ.",
+      "1. Thế thì đành phải mua cái mới rồi nhỉ.",
+      "2. Ý là không cần phải mua cái mới thay thế à?",
+      "3. Nếu thế thì nhờ họ sửa cho đi."
+    ],
+    "options_vi": [
+      "Thế thì đành phải mua cái mới rồi nhỉ.",
+      "Ý là không cần phải mua cái mới thay thế à?",
+      "Nếu thế thì nhờ họ sửa cho đi."
+    ],
+    "explain_vi": "Cấp dưới báo cáo tình trạng thiết bị hư hỏng không thể cứu vãn: 「課長、プリンター、修理に出したんですが、もう買い替えるしかないって言われました。」(Thưa trưởng phòng, máy in em đã đem đi sửa nhưng người ta bảo chỉ còn cách mua máy mới thay thế thôi ạ). Mẫu câu 「〜しかない」 biểu thị việc không còn sự lựa chọn nào khác. Trưởng phòng tiếp nhận thông tin và đưa ra quyết định mua máy mới: 「じゃ、新しいの、買わなきゃね。」(Thế thì đành phải mua cái mới rồi nhỉ). Vì vậy, đáp án đúng là phương án số 1.",
+    "traps_vi": "Phương án 2: Hiểu sai hoàn toàn nghĩa của mẫu câu bắt buộc lựa chọn 「買い替えるしかない」 thành không cần thiết phải mua đổi 「買い替える必要ない」.\nPhương án 3: Đưa ra chỉ thị vô lý 「修理してもらおう」 (Nhờ họ sửa cho đi) trong khi thợ sửa chữa đã xác nhận không thể sửa được nữa.",
+    "vocab": [
+      {
+        "w": "プリンター",
+        "r": "プリンター",
+        "vi": "máy in"
+      },
+      {
+        "w": "修理",
+        "r": "しゅうり",
+        "vi": "sửa chữa"
+      },
+      {
+        "w": "買い替える",
+        "r": "かいかえる",
+        "vi": "mua đổi mới / mua thay thế"
+      }
+    ]
+  },
+  {
+    "id": "n2-2016-12-m4-7",
+    "script_vi": [
+      "Kim này, tôi kiểm tra báo cáo rồi nhé. Chỉ cần sửa con số ở đây là không vấn đề gì đâu.",
+      "1. Ngoài con số ra thì còn chỗ nào nữa ạ?",
+      "2. Tôi sẽ đính chính lại ngay ạ.",
+      "3. Thật yên tâm vì chẳng có vấn đề gì cả."
+    ],
+    "options_vi": [
+      "Ngoài con số ra thì còn chỗ nào nữa ạ?",
+      "Tôi sẽ đính chính lại ngay ạ.",
+      "Thật yên tâm vì chẳng có vấn đề gì cả."
+    ],
+    "explain_vi": "Người kiểm tra đưa ra góp ý và chỉ dẫn: 「キムさん、レポートチェックしたよ。ここの数字さえ直せば問題ないよ。」(Kim này, tôi kiểm tra báo cáo rồi nhé. Chỉ cần sửa con số ở đây là không vấn đề gì đâu). Mẫu câu 「〜さえ...ば」 diễn đạt điều kiện tối thiểu \"chỉ cần... là...\". Khi được cấp trên hoặc đồng nghiệp chỉ ra lỗi cần sửa, câu đáp lại thể hiện thái độ tiếp thu nhanh chóng là: 「すぐに訂正します。」(Tôi sẽ đính chính lại ngay ạ). Vì vậy, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Hỏi thêm 「数字のほかはどこですか」 (Ngoài con số ra thì còn chỗ nào nữa ạ?) là thừa thãi vì người kiểm tra đã nói rõ chỉ cần sửa số là xong xuôi.\nPhương án 3: Bỏ qua hoàn toàn lỗi sai về số mà vội vui mừng khẳng định 「何も問題がなくて安心しました」 (Yên tâm vì chẳng có vấn đề gì).",
+    "vocab": [
+      {
+        "w": "レポート",
+        "r": "レポート",
+        "vi": "báo cáo"
+      },
+      {
+        "w": "チェック",
+        "r": "チェック",
+        "vi": "kiểm tra"
+      },
+      {
+        "w": "訂正",
+        "r": "ていせい",
+        "vi": "đính chính / sửa chữa"
+      }
+    ]
+  },
+  {
+    "id": "n2-2016-12-m4-8",
+    "script_vi": [
+      "Phòng họp này, chẳng phải trông rộng rãi hơn có lẽ là nhờ đổi màu tường hay sao nhỉ?",
+      "1. Tôi hiểu rồi. Tôi sẽ làm thử như thế.",
+      "2. Thật đấy, đổi màu tường đúng là chuẩn xác nhỉ.",
+      "3. Do màu sắc mà trông không rộng rãi à?"
+    ],
+    "options_vi": [
+      "Tôi hiểu rồi. Tôi sẽ làm thử như thế.",
+      "Thật đấy, đổi màu tường đúng là chuẩn xác nhỉ.",
+      "Do màu sắc mà trông không rộng rãi à?"
+    ],
+    "explain_vi": "Người nói nhận xét về sự thay đổi tích cực của không gian: 「この会議室、壁の色を変えたせいか広く見えるんじゃない?」(Phòng họp này, chẳng phải trông rộng rãi hơn có lẽ là nhờ đổi màu tường hay sao nhỉ?). Đuôi câu 「〜んじゃない？」 dùng để đưa ra nhận định, suy đoán nhằm tìm kiếm sự đồng tình. Phản ứng đồng thuận và tán thưởng quyết định đổi màu tường là: 「本当、変えて正解ですね。」(Thật đấy, đổi màu tường đúng là chuẩn xác nhỉ). Vì vậy, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Nhầm tưởng đây là lời gợi ý hãy thay đổi màu tường nên đáp 「そうしてみます」 (Tôi sẽ làm thử thế), trong khi việc sơn sửa đã hoàn thành rồi.\nPhương án 3: Hiểu ngược nghĩa câu hỏi khẳng định ngầm thành câu hỏi tiêu cực 「広く見えないんですか」 (Trông không rộng rãi à?).",
+    "vocab": [
+      {
+        "w": "会議室",
+        "r": "かいぎしつ",
+        "vi": "phòng họp"
+      },
+      {
+        "w": "正解",
+        "r": "せいかい",
+        "vi": "chính xác / lựa chọn đúng đắn"
+      },
+      {
+        "w": "見える",
+        "r": "みえる",
+        "vi": "trông có vẻ / nhìn thấy"
+      }
+    ]
+  },
+  {
+    "id": "n2-2016-12-m4-9",
+    "script_vi": [
+      "Căn hộ này, với sơ đồ phòng và trang thiết bị thế này mà tiền thuê lại như vậy thì chẳng còn gì để chê nhỉ.",
+      "1. Thật đấy, giá thuê hơi có vấn đề nhỉ.",
+      "2. Điều kiện tốt thế này thì chẳng tìm đâu ra nơi khác nữa nhỉ.",
+      "3. Vậy thì chúng ta bỏ cuộc nhé."
+    ],
+    "options_vi": [
+      "Thật đấy, giá thuê hơi có vấn đề nhỉ.",
+      "Điều kiện tốt thế này thì chẳng tìm đâu ra nơi khác nữa nhỉ.",
+      "Vậy thì chúng ta bỏ cuộc nhé."
+    ],
+    "explain_vi": "Người nói hết lời khen ngợi điều kiện tuyệt vời của căn hộ: 「このアパート、この間取りと設備でこの家賃、言うことなしだね。」(Căn hộ này, với sơ đồ phòng và trang thiết bị thế này mà tiền thuê lại như vậy thì chẳng còn gì để chê nhỉ). Quán ngữ 「言うことなし」 nghĩa là hoàn hảo, không còn điểm gì để chê bai. Người nghe hoàn toàn đồng tình với đánh giá này: 「こんないい条件、ほかにないよね。」(Điều kiện tốt thế này thì chẳng tìm đâu ra nơi khác nữa nhỉ). Vì vậy, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Chê bai tiền nhà qua lời lấp lửng 「家賃がちょっとね」 (Tiền nhà hơi có vấn đề), trái ngược với lời khen ngợi của đối phương.\nPhương án 3: Nói bỏ cuộc 「あきらめようか」 hoàn toàn vô lý vì điều kiện căn hộ đang quá đỗi lý tưởng.",
+    "vocab": [
+      {
+        "w": "アパート",
+        "r": "アパート",
+        "vi": "căn hộ chung cư"
+      },
+      {
+        "w": "間取り",
+        "r": "まどり",
+        "vi": "sơ đồ căn hộ / cách bố trí phòng"
+      },
+      {
+        "w": "設備",
+        "r": "せつび",
+        "vi": "trang thiết bị"
+      },
+      {
+        "w": "家賃",
+        "r": "やちん",
+        "vi": "tiền thuê nhà"
+      },
+      {
+        "w": "言うことなし",
+        "r": "いうことなし",
+        "vi": "miễn chê / hoàn hảo"
+      }
+    ]
+  },
+  {
+    "id": "n2-2016-12-m4-10",
+    "script_vi": [
+      "Tuần này lịch làm việc kín mít, phát chán lên được mất thôi.",
+      "1. Trông có vẻ bận rộn đấy nhưng đừng làm việc quá sức nhé.",
+      "2. Vẫn chưa chốt được lịch trình à?",
+      "3. Tuần này ít việc nhỉ."
+    ],
+    "options_vi": [
+      "Trông có vẻ bận rộn đấy nhưng đừng làm việc quá sức nhé.",
+      "Vẫn chưa chốt được lịch trình à?",
+      "Tuần này ít việc nhỉ."
+    ],
+    "explain_vi": "Người nói than thở về khối lượng công việc quá tải: 「今週は仕事のスケジュールがぎっしりで、嫌んなっちゃうよ。」(Tuần này lịch làm việc kín mít, phát chán lên được mất thôi). Phó từ 「ぎっしり」 mang nghĩa chật ních, dày đặc; cụm 「嫌んなっちゃう」 diễn tả cảm xúc ngán ngẩm, chán ngấy. Trước lời than thở bận rộn của bạn bè hay đồng nghiệp, câu hồi đáp thể hiện sự an ủi và quan tâm chân thành là: 「忙しそうだけど、無理しないようにね。」(Trông có vẻ bận rộn đấy nhưng đừng làm việc quá sức nhé). Vì vậy, đáp án đúng là phương án số 1.",
+    "traps_vi": "Phương án 2: Hỏi lịch trình chưa chốt à 「まだスケジュールが決まらないの」 mâu thuẫn vì lịch đã lên đầy kín mít.\nPhương án 3: Nói việc ít 「仕事が少ないんだね」 trái ngược hoàn toàn với nghĩa bận tối mắt tối mũi của từ 「ぎっしり」.",
+    "vocab": [
+      {
+        "w": "スケジュール",
+        "r": "スケジュール",
+        "vi": "lịch trình / kế hoạch làm việc"
+      },
+      {
+        "w": "ぎっしり",
+        "r": "ぎっしり",
+        "vi": "dày đặc / kín mít"
+      },
+      {
+        "w": "嫌になる",
+        "r": "いやになる",
+        "vi": "phát chán / ngán ngẩm"
+      },
+      {
+        "w": "無理",
+        "r": "むり",
+        "vi": "quá sức / gắng gượng"
+      }
+    ]
+  },
+  {
+    "id": "n2-2016-12-m4-11",
+    "script_vi": [
+      "Hôm nay là lần đầu tiên sau 5 năm tôi mới lại đi trượt tuyết đấy. Không biết có trượt được không đây.",
+      "1. Nếu là 5 năm thì cơ thể vẫn nhớ cách trượt đấy.",
+      "2. Kể từ hôm nay tận 5 năm không được trượt nữa cơ à?",
+      "3. Duy trì suốt 5 năm liền thì giỏi thật đấy nhỉ."
+    ],
+    "options_vi": [
+      "Nếu là 5 năm thì cơ thể vẫn nhớ cách trượt đấy.",
+      "Kể từ hôm nay tận 5 năm không được trượt nữa cơ à?",
+      "Duy trì suốt 5 năm liền thì giỏi thật đấy nhỉ."
+    ],
+    "explain_vi": "Người nói bày tỏ sự bất an khi đã lâu không chơi thể thao: 「僕、スキーするの、今日五年ぶりですよ。できるかな。」(Hôm nay là lần đầu tiên sau 5 năm tôi mới lại đi trượt tuyết đấy. Không biết có trượt được không đây). Hậu tố 「〜ぶり」 chỉ sự tái diễn một hành động sau khoảng thời gian dài gián đoạn. Để giải tỏa nỗi lo cho đối phương, người nghe đưa ra lời trấn an tinh thần: 「五年なら体が覚えてますよ。」(Nếu là 5 năm thì cơ thể vẫn nhớ cách trượt đấy). Vì vậy, đáp án đúng là phương án số 1.",
+    "traps_vi": "Phương án 2: Hiểu sai hướng thời gian thành từ nay về sau trong 5 năm không thể trượt tuyết qua câu 「今日から五年もできないんですか」.\nPhương án 3: Hiểu nhầm cụm 「五年ぶり」 (sau 5 năm mới làm lại) thành việc đã kiên trì trượt tuyết liên tục suốt 5 năm 「五年間も続けてる」.",
+    "vocab": [
+      {
+        "w": "スキー",
+        "r": "スキー",
+        "vi": "môn trượt tuyết"
+      },
+      {
+        "w": "ぶり",
+        "r": "ぶり",
+        "vi": "sau một khoảng thời gian (tái diễn)"
+      },
+      {
+        "w": "覚える",
+        "r": "おぼえる",
+        "vi": "ghi nhớ / nhớ lại"
+      }
+    ]
+  },
+  {
+    "id": "n2-2016-12-m4-12",
+    "script_vi": [
+      "Thưa viện trưởng, em kiểm tra đồ dùng phòng chống thiên tai ở văn phòng rồi, toàn là đồ bị thiếu thôi ạ.",
+      "1. À, vậy là không có đồ nào bị thiếu nhỉ.",
+      "2. Ơ, chỉ thiếu duy nhất một món thôi à?",
+      "3. Hả, đồ còn thiếu nhiều đến mức ấy cơ à?"
+    ],
+    "options_vi": [
+      "À, vậy là không có đồ nào bị thiếu nhỉ.",
+      "Ơ, chỉ thiếu duy nhất một món thôi à?",
+      "Hả, đồ còn thiếu nhiều đến mức ấy cơ à?"
+    ],
+    "explain_vi": "Cấp dưới báo cáo tình trạng thiếu hụt trầm trọng vật tư khẩn cấp: 「所長、事務所の防災グッズ確認したら、足りないものだらけです。」(Thưa viện trưởng, em kiểm tra đồ dùng phòng chống thiên tai ở văn phòng rồi, toàn là đồ bị thiếu thôi ạ). Hậu tố 「〜だらけ」 mang ý nghĩa \"đầy rẫy, ngập tràn\" những điều tiêu cực, ở đây biểu thị thiếu sót rất nhiều thứ. Người quản lý giật mình ngạc nhiên trước số lượng thiếu hụt lớn: 「え、足りないもの、そんなにあった~」(Hả, đồ còn thiếu nhiều đến mức ấy cơ à?). Vì vậy, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Nghe nhầm thành không có đồ nào thiếu qua câu 「足りないものはなかったんだね」, ngược hoàn toàn với tình hình thực tế.\nPhương án 2: Nói chỉ thiếu có một món 「一つだけ足りなかったの」 là sai, mâu thuẫn trực tiếp với ý nghĩa thiếu la liệt của mẫu 「〜だらけ」.",
+    "vocab": [
+      {
+        "w": "防災",
+        "r": "ぼうさい",
+        "vi": "phòng chống thiên tai"
+      },
+      {
+        "w": "グッズ",
+        "r": "グッズ",
+        "vi": "vật dụng / đồ dùng"
+      },
+      {
+        "w": "だらけ",
+        "r": "だらけ",
+        "vi": "đầy rẫy / toàn là"
+      },
+      {
+        "w": "確認",
+        "r": "かくにん",
+        "vi": "kiểm tra / xác nhận"
+      }
+    ]
+  }
+]

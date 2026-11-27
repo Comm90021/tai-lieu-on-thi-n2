@@ -1,0 +1,461 @@
+{
+ "n2-2017-07-m4-1": {
+  "script_vi": [
+   "Kawano này, thứ Bảy tuần tới công ty tôi có tổ chức buổi giới thiệu sản phẩm mới, bạn nhất định phải đến nhé.",
+   "1. Á, sản phẩm mới vẫn chưa thể công bố được.",
+   "2. Khoảng mấy giờ thì bạn có thể đến được?",
+   "3. Thế à? Địa điểm tổ chức ở đâu vậy?"
+  ],
+  "options_vi": [
+   "Á, sản phẩm mới vẫn chưa thể công bố được.",
+   "Khoảng mấy giờ thì bạn có thể đến được?",
+   "Thế à? Địa điểm tổ chức ở đâu vậy?"
+  ],
+  "explain_vi": "Người nói đưa ra lời mời tham dự buổi giới thiệu sản phẩm mới của công ty mình qua câu then chốt 「うちの新製品の発表会をやるので、ぜひ、お越しください」. Khi nhận được lời mời, phản xạ lịch sự và tự nhiên nhất là thể hiện sự quan tâm và hỏi thông tin chi tiết về địa điểm tổ chức sự kiện. Vì vậy, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Nhầm lẫn đối tượng phát biểu khi người đáp lại tưởng chính mình là người công bố sản phẩm mới qua câu 「新製品はまだ発表できないんです」.\nPhương án 2: Dùng sai kính ngữ và đảo lộn vai vế khi người được mời lại đi hỏi ngược lại người mời bằng câu kính ngữ 「お越しになれますか」 (khi nào bạn có thể đến).",
+  "vocab": [
+   {
+    "w": "新製品",
+    "r": "しんせいひん",
+    "vi": "sản phẩm mới"
+   },
+   {
+    "w": "発表会",
+    "r": "はっぴょうかい",
+    "vi": "buổi giới thiệu, buổi công bố"
+   },
+   {
+    "w": "お越しになる",
+    "r": "おこしになる",
+    "vi": "đến (kính ngữ của 「来る」)"
+   },
+   {
+    "w": "会場",
+    "r": "かいじょう",
+    "vi": "hội trường, địa điểm tổ chức"
+   }
+  ]
+ },
+ "n2-2017-07-m4-2": {
+  "script_vi": [
+   "Lạ thật đấy. Mình cứ đinh ninh là đã bỏ vé xem buổi hòa nhạc hôm nay vào cặp rồi cơ mà.",
+   "1. Cậu xem lại kỹ lần nữa xem nào.",
+   "2. Ơ kìa, chẳng phải hôm nay cậu đã quyết định không đi xem hòa nhạc rồi sao?",
+   "3. Ra vậy. Vé ở trong cặp cơ à."
+  ],
+  "options_vi": [
+   "Cậu xem lại kỹ lần nữa xem nào.",
+   "Ơ kìa, chẳng phải hôm nay cậu đã quyết định không đi xem hòa nhạc rồi sao?",
+   "Ra vậy. Vé ở trong cặp cơ à."
+  ],
+  "explain_vi": "Người nói đang hoang mang vì ngỡ rằng đã cất vé vào cặp nhưng giờ tìm không thấy qua câu 「鞄にいれてきたつもりだったんだけど」 mang mẫu ngữ pháp 「～たつもり」 (đinh ninh là đã làm). Trong tình huống bạn mình tìm đồ không thấy, lời khuyên bảo tự nhiên nhất là bảo bạn kiểm tra kỹ lại lần nữa. Do đó, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Sai lệch nội dung vì người nói đang cầm chắc việc đi xem nên mới chuẩn bị vé, không có chuyện 「行かないことにした」 (đã quyết định không đi).\nPhương án 3: Hiểu sai hiện trạng vì người nói chưa hề tìm thấy vé trong cặp, không thể nói 「かばんの中にあったんだ」 (hóa ra nó ở trong cặp).",
+  "vocab": [
+   {
+    "w": "つもり",
+    "r": "つもり",
+    "vi": "nghĩ rằng, ngỡ là, đinh ninh"
+   },
+   {
+    "w": "もう一度",
+    "r": "もういちど",
+    "vi": "một lần nữa"
+   },
+   {
+    "w": "よく見る",
+    "r": "よくみる",
+    "vi": "nhìn kỹ, kiểm tra kỹ"
+   }
+  ]
+ },
+ "n2-2017-07-m4-3": {
+  "script_vi": [
+   "Dạ đàn anh, đây là bản tóm tắt luận văn tốt nghiệp của em. Nếu anh có thể cho em xin nhận xét thì quý hóa quá ạ.",
+   "1. Bây giờ anh đang bận nên để ngày mai có được không?",
+   "2. Được bạn đọc giúp thì đỡ quá rồi.",
+   "3. Em đã nhận được nhiều nhận xét nhỉ."
+  ],
+  "options_vi": [
+   "Bây giờ anh đang bận nên để ngày mai có được không?",
+   "Được bạn đọc giúp thì đỡ quá rồi.",
+   "Em đã nhận được nhiều nhận xét nhỉ."
+  ],
+  "explain_vi": "Người đàn em đưa ra lời nhờ vả tiền bối xem và góp ý luận văn tốt nghiệp bằng câu 「コメントもらえるとありがたいんですが」 mang cấu trúc 「～てもらえるとありがたい」 (nếu được... thì thật may mắn/biết ơn). Tiền bối có thể nhận lời nhưng hẹn lùi lại thời gian do hiện tại đang bận bằng câu 「今忙しいから、明日でもかまわない」 mang ý hỏi xem mai có được không. Vì vậy, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Sai chủ ngữ hành động và nhầm lẫn ngữ cảnh khi nói 「助かったよ」 như thể chính mình vừa được người khác giúp đỡ.\nPhương án 3: Hiểu sai vai trò giao tiếp khi cho rằng đàn em đã nhận được nhiều góp ý rồi qua cụm 「もらえたんだ」, trong khi em ấy mới chỉ vừa mang đến nhờ.",
+  "vocab": [
+   {
+    "w": "卒業論文",
+    "r": "そつぎょうろんぶん",
+    "vi": "luận văn tốt nghiệp"
+   },
+   {
+    "w": "概要",
+    "r": "がいよう",
+    "vi": "bản tóm tắt, khái yếu"
+   },
+   {
+    "w": "ありがたい",
+    "r": "ありがたい",
+    "vi": "biết ơn, quý hóa"
+   },
+   {
+    "w": "構わない",
+    "r": "かまわない",
+    "vi": "không sao, được"
+   }
+  ]
+ },
+ "n2-2017-07-m4-4": {
+  "script_vi": [
+   "Thưa quý khách Kobayashi, cuốn danh mục máy photocopy hôm nọ quý khách đã xem qua chưa ạ?",
+   "1. Tôi nên đưa danh mục cho quý khách xem vào khi nào thì được ạ?",
+   "2. À chưa, mấy ngày nay bận rộn đủ thứ việc quá nên...",
+   "3. Quý khách đã xem qua rồi nhỉ."
+  ],
+  "options_vi": [
+   "Tôi nên đưa danh mục cho quý khách xem vào khi nào thì được ạ?",
+   "À chưa, mấy ngày nay bận rộn đủ thứ việc quá nên...",
+   "Quý khách đã xem qua rồi nhỉ."
+  ],
+  "explain_vi": "Nhân viên bán hàng dùng tôn kính ngữ 「ご覧いただけましたでしょうか」 để hỏi khách hàng Kobayashi xem đã xem cuốn danh mục sản phẩm gửi hôm trước chưa. Câu đáp phù hợp là khách hàng phân trần lý do vì mấy ngày nay bận rộn nhiều việc nên chưa kịp xem qua câu 「いや、こ数日、何かと忙しかったもので」 với đuôi câu giải thích nhẹ nhàng 「～もので」 (tại vì). Vì vậy, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Nhầm lẫn vai trò người nói khi khách hàng lại hỏi người bán 「いつお見せしたらよろしいですか」 (khi nào tôi cho bạn xem thì được).\nPhương án 3: Dùng sai kính ngữ 「ご覧になったんですね」 dành cho chính hành động của bản thân mình hoặc hiểu lầm người hỏi là người xem.",
+  "vocab": [
+   {
+    "w": "カタログ",
+    "r": "カタログ",
+    "vi": "cuốn danh mục sản phẩm, catalog"
+   },
+   {
+    "w": "ご覧いただく",
+    "r": "ごらんいただく",
+    "vi": "xem (kính ngữ)"
+   },
+   {
+    "w": "この数日",
+    "r": "このすうじつ",
+    "vi": "mấy ngày gần đây"
+   },
+   {
+    "w": "何かと",
+    "r": "なにかと",
+    "vi": "cái này cái kia, đủ thứ việc"
+   },
+   {
+    "w": "もので",
+    "r": "もので",
+    "vi": "bởi vì (trần tình, giải thích)"
+   }
+  ]
+ },
+ "n2-2017-07-m4-5": {
+  "script_vi": [
+   "Này Mori, tôi muốn dọn dẹp tài liệu trong kho, bây giờ bạn có rảnh tay không?",
+   "1. Á, chừng này thì tôi không thể cầm thêm được nữa đâu.",
+   "2. Ơ, tôi giao hết lại cho bạn có được không?",
+   "3. Ừm, nếu chỉ khoảng một tiếng thôi thì được nhé."
+  ],
+  "options_vi": [
+   "Á, chừng này thì tôi không thể cầm thêm được nữa đâu.",
+   "Ơ, tôi giao hết lại cho bạn có được không?",
+   "Ừm, nếu chỉ khoảng một tiếng thôi thì được nhé."
+  ],
+  "explain_vi": "Người nói đang muốn nhờ vả đối phương giúp một tay sắp xếp giấy tờ nên đã thăm dò bằng câu 「今、手空いてますか」 mang quán ngữ 「手が空く」 (rảnh tay, rảnh việc). Câu đáp thể hiện việc chấp nhận hỗ trợ nhưng trong giới hạn thời gian cho phép của bản thân bằng câu 「うーん、1時間ぐらいならいいですよ」. Vì thế, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Hiểu nhầm nghĩa bóng của cụm 「手が空く」 (rảnh tay) sang nghĩa đen là hai tay đang bận bưng bê đồ vật qua câu 「もう持てません」 (không cầm thêm được).\nPhương án 2: Hiểu ngược tình thế khi người ta đang ngỏ ý nhờ mình giúp mà lại hỏi 「おまかせしてもいいんですか」 (giao phó hết cho bạn được không).",
+  "vocab": [
+   {
+    "w": "倉庫",
+    "r": "そうこ",
+    "vi": "nhà kho"
+   },
+   {
+    "w": "書類",
+    "r": "しょるい",
+    "vi": "tài liệu, giấy tờ"
+   },
+   {
+    "w": "整理",
+    "r": "せいり",
+    "vi": "thu dọn, sắp xếp"
+   },
+   {
+    "w": "手が空く",
+    "r": "てがあく",
+    "vi": "rảnh tay, có thời gian rảnh"
+   },
+   {
+    "w": "任せる",
+    "r": "まかせる",
+    "vi": "giao phó"
+   }
+  ]
+ },
+ "n2-2017-07-m4-6": {
+  "script_vi": [
+   "Bão đang đổ bộ thế này thì sự kiện ngoài trời ngày mai đành phải hủy bỏ thôi.",
+   "1. Chúng ta hãy cố gắng thực hiện đúng theo kế hoạch nhé.",
+   "2. Lần này thì đành chịu vậy thôi nhỉ.",
+   "3. Không bị hủy bỏ là tôi nhẹ cả người rồi."
+  ],
+  "options_vi": [
+   "Chúng ta hãy cố gắng thực hiện đúng theo kế hoạch nhé.",
+   "Lần này thì đành chịu vậy thôi nhỉ.",
+   "Không bị hủy bỏ là tôi nhẹ cả người rồi."
+  ],
+  "explain_vi": "Người nói đưa ra nhận định mang tính bắt buộc không thể tránh khỏi qua mẫu câu N2 「中止せざるを得ない」 (đành phải / không thể không hủy bỏ) do ảnh hưởng của bão. Câu đáp phù hợp nhất là thể hiện sự đồng tình trước hoàn cảnh bất khả kháng bằng câu 「今回は仕方ありませんね」 (lần này đành chịu vậy). Vì vậy, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Trái ngược hoàn toàn với tình huống thực tế khi vẫn hô hào cố làm theo kế hoạch bằng câu 「予定通り、がんばってやりましよう」 trong khi bão ập tới.\nPhương án 3: Bị bẫy ngữ pháp phủ định kép 「～ざるを得ない」 nên hiểu nhầm sự kiện không bị hủy qua câu 「中止にならなくて」.",
+  "vocab": [
+   {
+    "w": "屋外",
+    "r": "おくがい",
+    "vi": "ngoài trời"
+   },
+   {
+    "w": "イベント",
+    "r": "イベント",
+    "vi": "sự kiện"
+   },
+   {
+    "w": "中止",
+    "r": "ちゅうし",
+    "vi": "hủy bỏ"
+   },
+   {
+    "w": "～ざるを得ない",
+    "r": "ざるをえない",
+    "vi": "đành phải, buộc phải"
+   },
+   {
+    "w": "仕方ない",
+    "r": "しかたない",
+    "vi": "hết cách, đành chịu"
+   }
+  ]
+ },
+ "n2-2017-07-m4-7": {
+  "script_vi": [
+   "Sato này, lúc nãy khi rời phòng họp, cậu đã tắt điều hòa cẩn thận chưa đấy?",
+   "1. Tôi sẽ đi bật ngay đây.",
+   "2. Lẽ nào lại không được tắt à?",
+   "3. A, có khi tôi quên mất rồi cũng nên."
+  ],
+  "options_vi": [
+   "Tôi sẽ đi bật ngay đây.",
+   "Lẽ nào lại không được tắt à?",
+   "A, có khi tôi quên mất rồi cũng nên."
+  ],
+  "explain_vi": "Người nữ kiểm tra và nhắc nhở xem Sato đã tắt điều hòa sau khi rời phòng họp hay chưa bằng câu 「エアコンちゃんと消してくれた」. Câu đáp phù hợp là Sato nhớ lại và thừa nhận bản thân có thể đã quên làm việc đó bằng câu 「ああ、忘れたかもしれない」 mang cấu trúc 「～かもしれない」 (có lẽ/có thể). Vì thế, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Lạc đề và sai hành động vì nghe nhầm hành động tắt 「消す」 thành bật 「つける」 hoặc chia động từ lộn xộn.\nPhương án 2: Hiểu sai quy tắc cơ bản trong văn phòng bằng câu hỏi vô lý 「消しちゃいけなかった？」 (chẳng lẽ không được tắt sao), trong khi ra khỏi phòng họp thì bắt buộc phải tắt điện.",
+  "vocab": [
+   {
+    "w": "会議室",
+    "r": "かいぎしつ",
+    "vi": "phòng họp"
+   },
+   {
+    "w": "エアコン",
+    "r": "エアコン",
+    "vi": "máy điều hòa"
+   },
+   {
+    "w": "消す",
+    "r": "けす",
+    "vi": "tắt (điện, máy móc)"
+   },
+   {
+    "w": "～かもしれない",
+    "r": "かもしれない",
+    "vi": "có lẽ, có thể"
+   }
+  ]
+ },
+ "n2-2017-07-m4-8": {
+  "script_vi": [
+   "Này Yoshida, hôm nay cậu có thấy trưởng phòng đang rất vui vẻ không?",
+   "1. Chẳng phải là đã có chuyện gì bực mình xảy ra sao?",
+   "2. Không biết là có chuyện gì tốt lành xảy ra nhỉ?",
+   "3. Giá mà tâm trạng sếp tốt trở lại thì hay biết mấy."
+  ],
+  "options_vi": [
+   "Chẳng phải là đã có chuyện gì bực mình xảy ra sao?",
+   "Không biết là có chuyện gì tốt lành xảy ra nhỉ?",
+   "Giá mà tâm trạng sếp tốt trở lại thì hay biết mấy."
+  ],
+  "explain_vi": "Người nói nhận xét về tâm trạng rất tốt, phấn khởi của trưởng phòng qua từ then chốt 「ご機嫌」 (tâm trạng vui vẻ). Câu đáp phù hợp là cùng đồng tình và suy đoán lý do khiến sếp vui bằng câu 「なんかいいことあったのかな?」 (không biết có chuyện gì vui thế nhỉ). Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Hiểu nhầm từ 「ご機嫌」 (tâm trạng vui) thành sếp bực tức, cáu gắt qua câu 「嫌なことでもあったんじゃない?」 (có chuyện gì khó chịu à).\nPhương án 3: Dùng cụm 「機嫌直る」 (nguôi giận, tâm trạng tốt trở lại) vốn chỉ dùng khi người đó đang khó chịu, không khớp với việc sếp đang rất vui vẻ sẵn rồi.",
+  "vocab": [
+   {
+    "w": "課長",
+    "r": "かちょう",
+    "vi": "trưởng phòng"
+   },
+   {
+    "w": "ご機嫌",
+    "r": "ごきげん",
+    "vi": "tâm trạng tốt, vui vẻ, phấn chấn"
+   },
+   {
+    "w": "嫌な",
+    "r": "いやな",
+    "vi": "khó chịu, đáng ghét"
+   },
+   {
+    "w": "機嫌を直す",
+    "r": "きげんをなおす",
+    "vi": "nguôi giận, lấy lại tâm trạng vui"
+   }
+  ]
+ },
+ "n2-2017-07-m4-9": {
+  "script_vi": [
+   "Hori này, dù có mệt mỏi thế nào đi chăng nữa mà lại ngủ gật trong cuộc họp thế kia chứ.",
+   "1. Tôi vô cùng xin lỗi, tôi sẽ chú ý hơn ạ.",
+   "2. Được anh khen ngợi như vậy tôi thấy ngại quá ạ.",
+   "3. Vậy thì tôi xin phép nghỉ ngơi không khách sáo ạ."
+  ],
+  "options_vi": [
+   "Tôi vô cùng xin lỗi, tôi sẽ chú ý hơn ạ.",
+   "Được anh khen ngợi như vậy tôi thấy ngại quá ạ.",
+   "Vậy thì tôi xin phép nghỉ ngơi không khách sáo ạ."
+  ],
+  "explain_vi": "Người nói đang quở trách, phê bình Hori vì đã ngủ gật trong cuộc họp qua cấu trúc 「いくら～からって、～なんて」 (dù có thế nào đi nữa mà làm cái việc... thì thật là). Khi bị cấp trên hoặc đối tác nhắc nhở, thái độ đúng mực là nhận lỗi và hứa sửa đổi bằng câu 「申し訳ありません、気をつけます」. Do đó, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Hiểu sai hoàn toàn ngữ cảnh trách phạt thành lời khen ngợi qua câu 「お褒めいただき、恐縮です」 (được khen tôi ngại quá).\nPhương án 3: Bất lịch sự và lạc đề khi đang bị phê bình lại tự tiện đòi đi nghỉ qua câu 「遠慮なく、休ませていただきます」.",
+  "vocab": [
+   {
+    "w": "打ち合わせ",
+    "r": "うちあわせ",
+    "vi": "cuộc họp bàn, trao đổi công việc"
+   },
+   {
+    "w": "うとうとする",
+    "r": "うとうとする",
+    "vi": "ngủ gật, thiu thiu ngủ"
+   },
+   {
+    "w": "いくら～からって",
+    "r": "いくら～からって",
+    "vi": "dù là... thế nào đi chăng nữa"
+   },
+   {
+    "w": "気をつける",
+    "r": "きをつける",
+    "vi": "chú ý, cẩn thận"
+   },
+   {
+    "w": "恐縮",
+    "r": "きょうしゅく",
+    "vi": "áy náy, ngượng ngùng, cảm kích"
+   }
+  ]
+ },
+ "n2-2017-07-m4-10": {
+  "script_vi": [
+   "Tôi đã xem bộ phim mới nhất của đạo diễn Ishida rồi, nhưng mà thấy chưa tới đâu cả.",
+   "1. Là phim hay nhất từ trước đến nay đấy nhỉ.",
+   "2. Ơ, tôi đang tính đi xem thế mà...",
+   "3. Nếu thú vị đến thế thì tôi sẽ đi xem thử."
+  ],
+  "options_vi": [
+   "Là phim hay nhất từ trước đến nay đấy nhỉ.",
+   "Ơ, tôi đang tính đi xem thế mà...",
+   "Nếu thú vị đến thế thì tôi sẽ đi xem thử."
+  ],
+  "explain_vi": "Người nói đánh giá tiêu cực nhẹ nhàng về bộ phim bằng cụm từ then chốt 「今一つでしたよ」 (chưa thỏa mãn lắm, còn thiếu một chút mới hay). Người nghe khi biết phim bị chê trong khi bản thân đang định đi xem sẽ có phản ứng hụt hẫng, bất ngờ bằng câu 「え、見に行こうと思ってたんですけど」. Vì thế, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Hiểu sai hoàn toàn cụm 「今一つ」 thành xuất sắc nhất từ trước đến giờ qua câu 「今までで一番よかったんですね」.\nPhương án 3: Hiểu ngược nghĩa thành phim rất hay qua câu 「そんなに面白いなら」 (nếu thú vị đến vậy thì tôi sẽ đi xem).",
+  "vocab": [
+   {
+    "w": "監督",
+    "r": "かんとく",
+    "vi": "đạo diễn"
+   },
+   {
+    "w": "最新",
+    "r": "さいしん",
+    "vi": "mới nhất"
+   },
+   {
+    "w": "今一つ",
+    "r": "いまひとつ",
+    "vi": "chưa tới, chưa hay lắm, còn thiếu một chút"
+   },
+   {
+    "w": "見に行く",
+    "r": "みにいく",
+    "vi": "đi xem"
+   }
+  ]
+ },
+ "n2-2017-07-m4-11": {
+  "script_vi": [
+   "Nghe nói cô Kimura ở quầy lễ tân sáng nào cũng đến sớm để dọn dẹp hộ đấy. Thật đáng khâm phục.",
+   "1. Thật là tức chết đi được nhỉ.",
+   "2. Đó là việc không phải ai cũng làm được đâu nhỉ.",
+   "3. Hả? Cô ấy thấy không khỏe trong người à?"
+  ],
+  "options_vi": [
+   "Thật là tức chết đi được nhỉ.",
+   "Đó là việc không phải ai cũng làm được đâu nhỉ.",
+   "Hả? Cô ấy thấy không khỏe trong người à?"
+  ],
+  "explain_vi": "Người phụ nữ bày tỏ sự ngưỡng mộ và khâm phục sâu sắc trước hành động đẹp của Kimura qua câu 「受付の木村さん、毎朝早く来て、掃除してくれてるんだって。頭が下がるよ。」. Cụm quán ngữ 「頭が下がる」 có nghĩa là cúi đầu kính phục, nể phục trước đức tính hay việc làm tốt của người khác. Phương án 2 「なかなかできないことだよね。」 hoàn toàn đồng tình với thái độ tôn trọng đó khi nhận xét rằng đây là điều khó ai làm được. Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Dễ nhầm do người nghe lẫn lộn cụm từ mang nghĩa khâm phục 「頭が下がる」 với cụm từ chỉ sự tức giận, bực mình 「頭にくる」.\nPhương án 3: Dễ nhầm nếu hiểu sai chữ 「頭」 trong quán ngữ thành triệu chứng đau đầu hay vấn đề sức khỏe 「具合悪くなっちゃった」, trong khi câu gốc không nhắc đến bệnh tật.",
+  "vocab": [
+   {
+    "w": "頭が下がる",
+    "r": "あたまがさがる",
+    "vi": "khâm phục, kính nể"
+   },
+   {
+    "w": "頭に来る",
+    "r": "あたまにくる",
+    "vi": "bực mình, tức giận"
+   },
+   {
+    "w": "なかなか",
+    "r": "なかなか",
+    "vi": "khó mà, mãi không (đi với phủ định)"
+   },
+   {
+    "w": "具合",
+    "r": "ぐあい",
+    "vi": "tình trạng sức khỏe"
+   }
+  ]
+ },
+ "n2-2017-07-m4-12": {
+  "script_vi": [
+   "Anh Kato mới vào lần này, dù là lần đầu làm công việc kinh doanh nhưng đang nâng cao thành tích tốt ghê nhỉ.",
+   "1. Nếu đã từng làm kinh doanh rồi thì đương nhiên rồi còn gì.",
+   "2. Không có kinh nghiệm mà đã tạo ra kết quả như vậy thật đấy nhỉ.",
+   "3. Để tụt thành tích đến mức đó thì tệ thật đấy."
+  ],
+  "options_vi": [
+   "Nếu đã từng làm kinh doanh rồi thì đương nhiên rồi còn gì.",
+   "Không có kinh nghiệm mà đã tạo ra kết quả như vậy thật đấy nhỉ.",
+   "Để tụt thành tích đến mức đó thì tệ thật đấy."
+  ],
+  "explain_vi": "Người đàn ông đưa ra lời khen ngợi dành cho Kato qua câu then chốt 「今度入った加藤さん、営業の仕事が初めてのわりには、営業成績上げてるよね。」. Mẫu ngữ pháp 「〜のわりには」 mang ý nghĩa so với việc lần đầu làm quen với công việc thì kết quả đạt được là vượt ngoài kỳ vọng. Câu đáp ở phương án 2 「経験がないのに、結果出してるよね。」 đồng cảm và nhắc lại chính xác tinh thần khen ngợi dù chưa có kinh nghiệm nhưng đã mang lại kết quả tốt. Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Dễ nhầm do nghe nhầm vế 「初めてのわりには」 (tuy lần đầu làm) thành người đã có kinh nghiệm lâu năm 「営業の仕事やってきてる」.\nPhương án 3: Dễ nhầm do nghe nhầm ý tích cực khen đạt thành tích cao 「営業成績上げてる」 thành ý tiêu cực làm sa sút thành tích 「成績落としちゃったら」.",
+  "vocab": [
+   {
+    "w": "割には",
+    "r": "わりには",
+    "vi": "dù... nhưng (so với mức bình thường)"
+   },
+   {
+    "w": "営業成績",
+    "r": "えいぎょうせいせき",
+    "vi": "thành tích kinh doanh, doanh số"
+   },
+   {
+    "w": "成績を上げる",
+    "r": "せいせきをあげる",
+    "vi": "nâng cao thành tích"
+   },
+   {
+    "w": "まずい",
+    "r": "まずい",
+    "vi": "tệ, không ổn"
+   }
+  ]
+ }
+}

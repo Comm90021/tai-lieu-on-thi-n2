@@ -1,0 +1,175 @@
+```json
+[
+  {
+    "id": "n2-2020-12-m2-1",
+    "script_vi": [
+      "Tại bệnh viện thú y, một người phụ nữ và bác sĩ đang nói chuyện với nhau. Bác sĩ nói lý do gần đây chú chó của người phụ nữ hay sủa là gì?",
+      "Thưa bác sĩ, dạo này con chó nhà tôi hay sủa quá, tôi phiền lòng lắm. Người lạ đến nhà mà nó sủa thì tôi hiểu được, nhưng đằng này không phải vậy mà nó cũng cứ hay sủa ấy...",
+      "À, đó gọi là tiếng sủa vô cớ của loài chó. Nhưng loài chó tuyệt đối không bao giờ sủa vô cớ đâu, tôi nghĩ chắc chắn có nguyên nhân nào đó. Chị có thấy điều gì khác thường không?",
+      "Dạ để tôi xem...",
+      "Chẳng hạn như vận động chưa đủ nên muốn đi dạo, hay là cho ăn chưa đủ chẳng hạn...",
+      "Ừm, tôi vẫn dắt nó đi dạo hằng ngày, thức ăn cũng cho ăn đầy đủ... Dạo gần đây tôi có chuyển nhà, chứ trước khi chuyển nhà thì không hề có chuyện như thế này.",
+      "À, ra là vậy à. Thế thì chị cứ tạm thời theo dõi thêm xem sao nhé. Tôi nghĩ khi quen với chỗ ở mới thì nó sẽ tự nhiên hết sủa thôi.",
+      "Bác sĩ nói lý do gần đây chú chó của người phụ nữ hay sủa là gì?"
+    ],
+    "options_vi": [
+      "Vì có nhiều khách đến nhà hơn",
+      "Vì vận động không đủ",
+      "Vì thiếu thức ăn",
+      "Vì môi trường sống thay đổi"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 4. Khi nghe người phụ nữ chia sẻ rằng dạo gần đây mới chuyển nhà chứ trước đó không hề bị như vậy, bác sĩ thú y liền nhận định nguyên nhân đến từ việc chuyển chỗ ở và dặn dò: 「新しいところに慣れれば自然と吠えなくなると思いますよ。」 (Tôi nghĩ khi quen với chỗ ở mới thì nó sẽ tự nhiên hết sủa thôi). Các nguyên nhân khác như thiếu vận động hay thiếu ăn chỉ là phỏng đoán ban đầu của bác sĩ và đã bị người phụ nữ phủ nhận. Vì vậy, lý do chính khiến chó hay sủa là môi trường sống thay đổi.",
+    "traps_vi": "Phương án 1: Dễ nhầm vì người phụ nữ có nhắc đến việc chó sủa khi người lạ đến nhà 「知らない人が家に来たときに吠える」, nhưng cô khẳng định ngay cả lúc bình thường không có khách chó vẫn sủa.\nPhương án 2: Dễ nhầm vì bác sĩ có phỏng đoán nguyên nhân thiếu vận động 「運動が足りない」, nhưng người phụ nữ đã bác bỏ vì ngày nào cô cũng dắt đi dạo 「毎日散歩しています」.\nPhương án 3: Dễ nhầm vì bác sĩ có nêu ví dụ thiếu thức ăn 「餌が足りない」, nhưng người phụ nữ đã khẳng định luôn cho ăn rất đầy đủ 「餌も十分にやってます」.",
+    "vocab": [
+      {"w": "無駄吠え", "r": "むだぼえ", "vi": "tiếng sủa vô cớ (của chó)"},
+      {"w": "原因", "r": "げんいん", "vi": "nguyên nhân"},
+      {"w": "引っ越す", "r": "ひっこす", "vi": "chuyển nhà"},
+      {"w": "様子を見る", "r": "ようすをみる", "vi": "theo dõi tình hình"},
+      {"w": "慣れる", "r": "なれる", "vi": "quen với"}
+    ]
+  },
+  {
+    "id": "n2-2020-12-m2-2",
+    "script_vi": [
+      "Ở trường đại học, một nữ sinh và một nam sinh đang nói chuyện với nhau. Nữ sinh nói lý do vì sao tham gia câu lạc bộ trà đạo? Là nữ sinh nhé.",
+      "Này, tớ quyết định sẽ tham gia câu lạc bộ trà đạo của trường mình đấy.",
+      "À, mục tiêu nhắm tới là mấy món bánh kẹo ngon ăn lúc thưởng trà chứ gì?",
+      "Haha, trượt rồi nhé. Ở câu lạc bộ trà đạo hình như không chỉ có sinh viên đại học mà từ trẻ con đến người lớn đều đến học đấy.",
+      "Việc có thể giao lưu với mọi người ở nhiều độ tuổi khác nhau chính là điểm hấp dẫn đấy.",
+      "Cơ hội như thế hiếm khi có lắm nhỉ. Hơn nữa nếu là trà đạo thì còn học được cả lễ nghi, nghe thú vị đấy chứ.",
+      "Vậy à? Tuần sau tớ đi đấy, cậu có muốn đi cùng thử không? Nghe nói có người mặc kimono đến, nhưng mặc thường phục cũng được nhé.",
+      "Thế thì chắc tớ cũng đi thử xem sao.",
+      "Nữ sinh nói lý do vì sao tham gia câu lạc bộ trà đạo?"
+    ],
+    "options_vi": [
+      "Vì được ăn bánh kẹo ngon",
+      "Vì có thể làm quen với nhiều người ở các thế hệ khác nhau",
+      "Vì có thể học hỏi lễ nghi",
+      "Vì có thể mặc trang phục kimono"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 2. Nữ sinh đã nêu rõ sức hút khiến cô quyết định tham gia câu lạc bộ trà đạo là: 「いろいろな年代の人と交流できるのが魅力なんだ。」 (Việc có thể giao lưu với mọi người ở nhiều độ tuổi khác nhau chính là điểm hấp dẫn). Cô hào hứng kể thêm rằng ở câu lạc bộ có đủ mọi lứa tuổi từ trẻ em đến người lớn đến học. Vì vậy, lý do chính của cô là để làm quen và giao lưu với nhiều thế hệ khác nhau.",
+    "traps_vi": "Phương án 1: Dễ nhầm vì nam sinh có đoán mục đích của cô là được ăn bánh kẹo ngon 「おいしいお菓子」, nhưng nữ sinh đã cười và bảo đoán sai rồi 「はずれ」.\nPhương án 3: Dễ nhầm vì nam sinh có khen học trà đạo thì học được cả lễ nghi 「礼儀も学べる」, nhưng đây là ý kiến của nam sinh chứ không phải lý do của nữ sinh.\nPhương án 4: Dễ nhầm vì nữ sinh có nhắc đến việc có người mặc kimono 「着物を着てくる人」, nhưng cô bảo mặc thường phục cũng được 「普段着でいい」 chứ đây không phải lý do cô tham gia.",
+    "vocab": [
+      {"w": "茶道", "r": "さどう", "vi": "trà đạo"},
+      {"w": "お目当て", "r": "おめあて", "vi": "mục tiêu nhắm tới, mục đích"},
+      {"w": "はずれ", "r": "はずれ", "vi": "trật, trượt, đoán sai"},
+      {"w": "年代", "r": "ねんだい", "vi": "thế hệ, lứa tuổi"},
+      {"w": "交流", "r": "こうりゅう", "vi": "giao lưu"},
+      {"w": "普段着", "r": "ふだんぎ", "vi": "quần áo mặc thường ngày, thường phục"}
+    ]
+  },
+  {
+    "id": "n2-2020-12-m2-3",
+    "script_vi": [
+      "Tại một nhà hàng, một người phụ nữ và người quản lý đang nói chuyện với nhau. Quản lý đưa ra lời khuyên gì về món salad?",
+      "Quản lý ơi, em vừa làm thử món salad cho thực đơn trưa mới mà hôm trước mình bàn, anh xem thế nào ạ?",
+      "À, là món ăn một đĩa salad thôi cũng đủ no và thấy thỏa mãn đó hả. Cho các loại rau lạ vào thế này được đấy. Màu sắc cũng đẹp mắt và mang không khí mùa hè nữa.",
+      "Em cũng thử làm vị nước sốt thanh mát hợp với mùa hè rồi ạ, anh nếm thử một chút xem sao nhé.",
+      "Ừm. Được đấy chứ? Có điều, một đĩa này liệu lượng có hơi ít không nhỉ? Hay là tăng lượng thịt trong món salad lên để ăn cảm giác đã miệng hơn?",
+      "Nhưng làm vậy thì lại phải tăng giá bán lên một chút...",
+      "Ừm, đúng thế thật. Nhưng anh nghĩ nếu suất ăn đầy đặn đẫy đà mà lại ngon thì có đắt hơn một chút cũng chẳng sao đâu.",
+      "Em hiểu rồi ạ.",
+      "Quản lý đưa ra lời khuyên gì về món salad?"
+    ],
+    "options_vi": [
+      "Nên thay đổi các loại rau",
+      "Nên thay đổi hương vị của nước sốt",
+      "Nên tăng lượng thịt cho vào",
+      "Nên giảm giá bán đi một chút"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 3. Sau khi nếm thử món salad mới, người quản lý nhận xét đĩa salad hơi ít lượng đồ ăn và đưa ra lời khuyên trực tiếp: 「サラダに入ってる肉の量を増やして食べ応えがあるようにしたら?」 (Hay là tăng lượng thịt trong món salad lên để ăn cảm giác đã miệng hơn?). Ông đánh giá các loại rau hiếm, màu sắc và vị nước sốt đều đã rất ổn, chỉ cần điều chỉnh thêm thịt cho đĩa salad đầy đặn hơn. Do đó, lời khuyên của người quản lý là tăng lượng thịt cho vào.",
+    "traps_vi": "Phương án 1: Dễ nhầm vì quản lý có khen việc dùng các loại rau hiếm lạ rất hay 「珍しい野菜が入ってていいね」, chứ không khuyên đổi loại rau.\nPhương án 2: Dễ nhầm vì người phụ nữ có giới thiệu vị nước sốt thanh mát 「ドレッシングの味」 và quản lý khen được đấy 「いいんじゃない」 chứ không bảo thay đổi vị.\nPhương án 4: Dễ nhầm vì hai người có nói về giá cả, nhưng quản lý bảo đĩa ăn chất lượng thì đắt hơn một chút cũng không sao 「少しぐらい高くても大丈夫」, hoàn toàn không bảo giảm giá.",
+    "vocab": [
+      {"w": "珍しい", "r": "めずらしい", "vi": "hiếm, lạ"},
+      {"w": "ドレッシング", "r": "ドレッシング", "vi": "nước xốt (cho salad)"},
+      {"w": "さっぱり", "r": "さっぱり", "vi": "thanh mát, sảng khoái"},
+      {"w": "食べ応え", "r": "たべごたえ", "vi": "cảm giác đã miệng, ăn bõ công"},
+      {"w": "ボリューム", "r": "ボリューム", "vi": "khối lượng, độ đầy đặn (của món ăn)"}
+    ]
+  },
+  {
+    "id": "n2-2020-12-m2-4",
+    "script_vi": [
+      "Một người đàn ông và một người phụ nữ đang nói chuyện qua điện thoại. Người đàn ông hướng dẫn cách đi từ ga Yamada đến trường như thế nào?",
+      "Vâng, trường chuyên môn Kono xin nghe ạ.",
+      "Xin lỗi anh. Hôm nay tôi muốn đến trường mình để xem triển lãm ảnh, nhưng không rõ đường đi lắm, anh chỉ giúp tôi được không? Hiện tôi đang ở ga tàu điện ngầm Yamada.",
+      "À, ga Yamada là ga gần nhất của cơ sở 1 ạ. Còn triển lãm ảnh lại diễn ra ở cơ sở 2 cơ ạ.",
+      "Ơ? Vậy ạ?",
+      "Bản hướng dẫn khó hiểu quá, thật xin lỗi chị. Nếu đi từ ga Yamada thì sẽ phải đi bộ khá xa, nên chị đi xe buýt từ ga Minami bên cạnh đến đây thì tiện hơn đấy ạ. Từ ga Minami có chuyến xe buýt đi Trung tâm Thể thao, chị lên xe đó rồi xuống ở trạm trước trường chuyên môn Kono là ngay trước cổng trường luôn ạ.",
+      "Tuyến đi Trung tâm Thể thao đúng không ạ?",
+      "Vâng. Từ ga Minami đi mất khoảng 10 phút là tới nơi. Còn từ ga Yamada thì không có tuyến xe buýt nào cả.",
+      "Tôi hiểu rồi. Người đàn ông hướng dẫn cách đi từ ga Yamada đến trường như thế nào?"
+    ],
+    "options_vi": [
+      "Đi bộ đến trường",
+      "Bắt xe buýt đi thẳng đến trường",
+      "Đi tàu điện ngầm đến ga Minami, rồi từ đó đi bộ",
+      "Đi tàu điện ngầm đến ga Minami, rồi từ đó bắt xe buýt"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 4. Người đàn ông giải thích rằng người phụ nữ đang ở ga tàu điện ngầm Yamada của cơ sở 1, trong khi triển lãm ảnh lại ở cơ sở 2 và ga Yamada không có tuyến xe buýt. Vì đi bộ từ ga Yamada sẽ rất xa, nên anh đã hướng dẫn cách đi thuận tiện nhất: 「隣の南駅からバスでお越しいただくのが便利です。」 (Chị đi xe buýt từ ga Minami bên cạnh đến thì tiện hơn ạ). Do đó, người phụ nữ cần đi tàu điện ngầm sang ga Minami lân cận rồi từ ga Minami bắt xe buýt đến trường.",
+    "traps_vi": "Phương án 1: Dễ nhầm vì người đàn ông có nhắc tới đi bộ, nhưng anh cảnh báo nếu đi từ ga Yamada thì phải đi bộ rất xa 「かなり歩くことになります」 nên không khuyên đi bộ.\nPhương án 2: Dễ nhầm vì có nhắc đến việc đi xe buýt, nhưng người đàn ông đã khẳng định ga Yamada không hề có xe buýt 「山田駅からはバスが出ていません」 nên không thể bắt xe buýt ngay từ đó.\nPhương án 3: Dễ nhầm vì đúng là phải sang ga Minami, nhưng từ ga Minami phải bắt xe buýt 「南駅からバスでお越しいただく」 chứ không phải đi bộ.",
+    "vocab": [
+      {"w": "写真展", "r": "しゃしんてん", "vi": "triển lãm ảnh"},
+      {"w": "キャンパス", "r": "キャンパス", "vi": "khuôn viên, cơ sở trường học"},
+      {"w": "最寄り駅", "r": "もよりえき", "vi": "ga gần nhất"},
+      {"w": "案内", "r": "あんない", "vi": "hướng dẫn, chỉ dẫn"},
+      {"w": "目の前", "r": "めのまえ", "vi": "ngay trước mắt"}
+    ]
+  },
+  {
+    "id": "n2-2020-12-m2-5",
+    "script_vi": [
+      "Tại trường đại học, một giảng viên đang nói chuyện. Giảng viên nói lý do số người trẻ làm nông nghiệp tăng lên là gì?",
+      "Nói đến nông nghiệp, trước đây mọi người thường nghĩ đó là công việc cực nhọc nên lực lượng lao động đã từng sụt giảm. Thế nhưng gần đây số người trẻ bước vào ngành nông nghiệp lại đang tăng lên. Lý do là vì cuộc sống được chạm tay vào đất cát, được ăn những nông sản do chính mình làm ra mang lại sự phong phú, thư thái về mặt tinh thần mà chốn đô thị không thể nào cảm nhận được. Trong số những người trẻ như vậy cũng có những người chưa từng có kinh nghiệm làm nông, và các chính quyền địa phương đang bắt đầu nghiên cứu các chế độ hỗ trợ cũng như việc hướng dẫn nông nghiệp cho họ.",
+      "Giảng viên nói lý do số người trẻ làm nông nghiệp tăng lên là gì?"
+    ],
+    "options_vi": [
+      "Vì có thể tận hưởng sự phong phú, thỏa mãn về mặt tinh thần",
+      "Vì dù không có kinh nghiệm làm nông vẫn có thể bắt đầu",
+      "Vì có chế độ hỗ trợ của chính quyền địa phương",
+      "Vì nhận được sự hướng dẫn về làm nông"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 1. Giảng viên giải thích rõ nguyên nhân số lượng người trẻ tham gia làm nông nghiệp ngày càng tăng lên là: 「これは土に触れ、自分の作ったものを食べる生活に都会では味わえない精神的な豊かさがあるからです」 (Lý do là vì cuộc sống chạm tay vào đất cát, ăn những thứ do chính mình làm ra mang lại sự phong phú về mặt tinh thần mà chốn đô thị không có được). Giảng viên nhấn mạnh chính giá trị và sự thỏa mãn về mặt tinh thần này đã thu hút họ. Do đó, phương án 1 là câu trả lời chính xác.",
+    "traps_vi": "Phương án 2: Dễ nhầm vì bài có nhắc đến việc có những người không có kinh nghiệm làm nông 「農業の経験がない人」, nhưng đây là đặc điểm của một số người chứ không phải lý do thúc đẩy họ tham gia.\nPhương án 3: Dễ nhầm vì bài có đề cập việc chính quyền địa phương xem xét chế độ hỗ trợ 「自治体は彼らを支援する制度」, nhưng đây là chính sách mới đang bắt đầu được nghiên cứu 「検討し始めています」 sau khi giới trẻ tăng lên, chứ không phải nguyên nhân ban đầu.\nPhương án 4: Dễ nhầm vì bài có nhắc đến việc hướng dẫn nông nghiệp 「農業指導」, nhưng đây cũng chỉ là chính sách đang được chính quyền cân nhắc để hỗ trợ người mới.",
+    "vocab": [
+      {"w": "働き手", "r": "はたらきて", "vi": "người lao động, nhân lực"},
+      {"w": "精神的", "r": "せいしんてき", "vi": "thuộc về tinh thần"},
+      {"w": "豊かさ", "r": "ゆたかさ", "vi": "sự phong phú, giàu có, thảnh thơi"},
+      {"w": "自治体", "r": "じちたい", "vi": "chính quyền địa phương"},
+      {"w": "検討", "r": "けんとう", "vi": "xem xét, cân nhắc, nghiên cứu"}
+    ]
+  },
+  {
+    "id": "n2-2020-12-m2-6",
+    "script_vi": [
+      "Một nữ sinh và một người đàn ông đang nói chuyện với nhau. Người đàn ông nói điều quan trọng đối với một người biên tập sách là gì?",
+      "Đàn anh (senpai), anh đang làm công việc biên tập ở nhà xuất bản đúng không ạ?",
+      "Ừ. Anh đang làm biên tập sách, công việc chính là liên hệ đặt bản thảo từ các tác giả mình phụ trách, rồi thu thập và cung cấp những thông tin có thể làm tư liệu tham khảo cho tác phẩm.",
+      "Anh thường xuyên trao đổi với các tác giả nhỉ. Thật ra em cũng hứng thú với nghề này, theo anh thì điều gì là quan trọng đối với một biên tập viên ạ?",
+      "Ừm, chắc là việc truyền đạt ý kiến về tác phẩm cho tác giả chăng?",
+      "Ý anh là đề xuất ý tưởng cho họ ạ?",
+      "Không, không phải thế đâu, để tác phẩm hay hơn thì cần có cả góc nhìn của một độc giả nữa, nên mỗi lần đọc bản thảo thì mình truyền đạt lại cảm nhận đó cho tác giả.",
+      "Để làm được thế thì chắc cũng cần nhiều kiến thức và kinh nghiệm lắm anh nhỉ.",
+      "À thì... Anh cũng có giao lưu với người ở nhiều lĩnh vực khác nhau, rồi thu thập thông tin qua sách báo, nhưng độc giả đại chúng không phải toàn những người dồi dào kiến thức hay kinh nghiệm đâu, nên chuyện đó không cần quá bận tâm đâu em.",
+      "Ra là vậy ạ.",
+      "Người đàn ông nói điều quan trọng đối với một người biên tập sách là gì?"
+    ],
+    "options_vi": [
+      "Đề xuất những ý tưởng thú vị cho tác giả",
+      "Truyền đạt ý kiến từ lập trường của độc giả tới tác giả",
+      "Giao lưu kết bạn với người ở nhiều lĩnh vực khác nhau",
+      "Thu thập nhiều thông tin đa dạng"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 2. Khi được hỏi điều cốt lõi đối với người biên tập là gì, người đàn ông đã giải thích: 「作品を良くするためには読者としての目線も必要だから原稿を読むたびにそれを伝えるっていうことなんだ」 (Để tác phẩm hay hơn thì cần có cả góc nhìn của độc giả, nên mỗi lần đọc bản thảo anh đều truyền đạt lại điều đó). Anh nhấn mạnh biên tập viên cần đứng trên lập trường người đọc để đưa ra ý kiến phản hồi cho tác giả. Các yếu tố như kiến thức rộng hay giao lưu nhiều chỉ là phụ và không cần quá bận tâm.",
+    "traps_vi": "Phương án 1: Dễ nhầm vì nữ sinh có hỏi có phải là đề xuất ý tưởng cho tác giả không 「アイディアを提案したりするんですか」, nhưng người đàn ông đã phủ nhận ngay 「いやそういうんじゃなくて」.\nPhương án 3: Dễ nhầm vì người đàn ông có kể mình có qua lại với nhiều người ở các lĩnh vực 「色々な分野の人と付き合ったり」, nhưng anh bảo độc giả thông thường không cần quá uyên thâm nên người biên tập không cần quá bận tâm điều này 「そこはそんなに気にしなくてもいいかな」.\nPhương án 4: Dễ nhầm vì việc thu thập thông tin 「情報を集めて提供したり」 là công việc thường ngày của anh, nhưng anh khẳng định đây không phải là điều mấu chốt quan trọng nhất.",
+    "vocab": [
+      {"w": "編集者", "r": "へんしゅうしゃ", "vi": "biên tập viên"},
+      {"w": "出版社", "r": "しゅっぱんしゃ", "vi": "nhà xuất bản"},
+      {"w": "原稿", "r": "げんこう", "vi": "bản thảo"},
+      {"w": "依頼", "r": "いらい", "vi": "yêu cầu, nhờ vả, đặt hàng"},
+      {"w": "目線", "r": "めせん", "vi": "góc nhìn, quan điểm, ánh mắt"},
+      {"w": "豊富", "r": "ほうふ", "vi": "phong phú, dồi dào"}
+    ]
+  }
+]
+```

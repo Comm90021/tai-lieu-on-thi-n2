@@ -1,0 +1,19 @@
+23:45:26 bat dau: 3 lo can chay, workers=6, model=gemini-3.8-flash-medium
+23:45:48 n2-sample/m4 lan 1: 1/1 cau dat, 22s, prompt 3160 ky tu
+23:45:48 n2-sample/m4 XONG trong 22s
+23:45:53 n2-sample/m2 lan 1: 0/1 cau dat, 27s, prompt 3250 ky tu
+23:45:53    n2-sample-m2-1: chu Han/kana ngoai 「」 trong phan Viet: "や" (Trong đoạn hội thoại, khi ngườ)
+23:45:54 n2-sample/m1 lan 1: 0/2 cau dat, 28s, prompt 3640 ky tu
+23:45:54    n2-sample-m1-1: chu Han/kana ngoai 「」 trong phan Viet: "さ" (Phương án 1: Dễ nhầm vì nghe t)
+23:45:54    n2-sample-m1-2: chu Han/kana ngoai 「」 trong phan Viet: "そ" (Phương án 1: Người phụ nữ dự đ)
+23:46:18 n2-sample/m2 lan 2: 1/1 cau dat, 25s, prompt 3456 ky tu
+23:46:18 n2-sample/m2 XONG trong 52s
+23:46:28 n2-sample/m1 lan 2: 2/2 cau dat, 34s, prompt 3940 ky tu
+23:46:28 n2-sample/m1 XONG trong 62s
+23:46:28 n2-sample.vi.json: 4 cau
+23:46:28 xong 62s: lo OK 3/3, goi 5, goi lai 2, cau dat 4, cau hong 0
+23:46:50 bat dau: 1 lo can chay, workers=6, model=gemini-3.8-flash-medium
+23:47:24 n2-sample/m1 lan 1: 2/2 cau dat, 34s, prompt 4116 ky tu
+23:47:24 n2-sample/m1 XONG trong 34s
+23:47:24 n2-sample.vi.json: 4 cau
+23:47:24 xong 34s: lo OK 1/1, goi 1, goi lai 0, cau dat 2, cau hong 0

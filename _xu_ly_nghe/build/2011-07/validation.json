@@ -1,0 +1,80 @@
+{
+  "errors": [],
+  "warnings": [
+    "m4-1: key unread",
+    "m4-2: key unread",
+    "m4-3: key unread",
+    "m4-4: key unread",
+    "m4-5: key unread",
+    "m4-6: key unread",
+    "m4-7: key unread",
+    "m4-8: key unread",
+    "m4-10: key unread",
+    "m4-11: key unread"
+  ],
+  "answer_differences": [],
+  "correlation": 0.927,
+  "worst10": [
+    {
+      "id": "n2-2011-07-m2-6",
+      "chars": 319,
+      "speech_window": 161.1,
+      "residual_sec": 70.2
+    },
+    {
+      "id": "n2-2011-07-m5-2",
+      "chars": 456,
+      "speech_window": 152.0,
+      "residual_sec": 21.0
+    },
+    {
+      "id": "n2-2011-07-m1-5",
+      "chars": 317,
+      "speech_window": 93.0,
+      "residual_sec": 16.6
+    },
+    {
+      "id": "n2-2011-07-m3-5",
+      "chars": 431,
+      "speech_window": 130.9,
+      "residual_sec": 12.1
+    },
+    {
+      "id": "n2-2011-07-m4-11",
+      "chars": 69,
+      "speech_window": 34.4,
+      "residual_sec": 8.3
+    },
+    {
+      "id": "n2-2011-07-m5-3-1",
+      "chars": 520,
+      "speech_window": 141.7,
+      "residual_sec": -7.6
+    },
+    {
+      "id": "n2-2011-07-m2-3",
+      "chars": 357,
+      "speech_window": 94.5,
+      "residual_sec": -7.3
+    },
+    {
+      "id": "n2-2011-07-m2-4",
+      "chars": 303,
+      "speech_window": 92.4,
+      "residual_sec": 6.0
+    },
+    {
+      "id": "n2-2011-07-m4-2",
+      "chars": 62,
+      "speech_window": 17.8,
+      "residual_sec": -5.7
+    },
+    {
+      "id": "n2-2011-07-m4-10",
+      "chars": 83,
+      "speech_window": 25.9,
+      "residual_sec": -5.6
+    }
+  ],
+  "minimum_confidence": 0.75
+}

@@ -1,0 +1,293 @@
+{
+ "n2-2020-12-m1-1": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 2,
+    "new": "Ô sao ạ? Vừa nãy có người dọn vệ sinh ở đây đấy nhưng không tìm thấy thì đồ bỏ quên được để ở văn phòng nhà ga nên chị hãy qua đó hỏi thử xem nhé. Ngay bên cạnh cửa soát vé đấy ạ.",
+    "why": "Câu gốc 「見つかった忘れ物は駅の事務所に置いてあるので」 nói 'đồ tìm thấy thì được để ở văn phòng', bản dịch hiện tại tuy không sai hoàn toàn nhưng logic câu trước (nhắc đến người dọn vệ sinh) và câu sau (đồ để ở văn phòng) bị nối rời rạc. Thực ra câu gốc đang nói: vừa có người dọn, nếu có nhặt được thì đồ bỏ quên sẽ được để ở văn phòng, không có hàm ý 'không tìm thấy'. Bản dịch cũ về tổng thể đúng nghĩa, giữ nguyên.",
+    "old": "Ô sao ạ? Vừa nãy có người dọn vệ sinh ở đây đấy, đồ bỏ quên tìm thấy thì được để ở văn phòng nhà ga nên chị hãy qua đó hỏi thử xem nhé. Ngay bên cạnh cửa soát vé đấy ạ."
+   }
+  ]
+ },
+ "n2-2020-12-m1-2": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 4,
+    "new": "Ừm, công ty mình cũng có khóa đào tạo đúng không, anh có tham gia không?",
+    "why": "Câu gốc 「うちの会社でも研修やってるでしょう」 chỉ nói 'khóa đào tạo (研修)' chung chung, không ghi rõ 'ngoại ngữ' tại dòng này. Thêm 'ngoại ngữ' là thêm thông tin không có trong câu.",
+    "old": "Ừm, công ty mình cũng có khóa đào tạo ngoại ngữ đúng không, anh có tham gia không?"
+   },
+   {
+    "field": "script_vi",
+    "i": 8,
+    "new": "Có điều cách đó thì quen nghe được chứ nói thì khó đấy. Khi tai đã quen một chút rồi thì tôi sẽ giới thiệu bạn người nước ngoài cho mà gặp thử nhé. Trò chuyện thì sẽ luyện được hội thoại, thực hành vẫn là số một mà.",
+    "why": "「会話の練習」= luyện hội thoại/luyện nói chuyện, bản dịch 'giao tiếp' hơi rộng; 'quen quen' lặp không tự nhiên trong tiếng Việt, nên sửa thành 'quen'.",
+    "old": "Có điều cách đó thì quen nghe được chứ nói thì khó đấy. Sau này khi tai đã quen quen một chút rồi thì tôi sẽ giới thiệu bạn người nước ngoài cho mà gặp thử. Trò chuyện thì sẽ luyện được giao tiếp, thực hành vẫn là số một mà."
+   }
+  ]
+ },
+ "n2-2020-12-m1-3": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 6,
+    "new": "Là 725 đấy. Cô bấm các nút ở cửa theo thứ tự mã số bảo mật, nút mở, mã số kho rồi nút mở nhé. Làm như vậy thì cửa sẽ mở ra ngay.",
+    "why": "Dịch đúng nghĩa, chỉ thống nhất 'mã số kho' để đồng bộ với các dòng khác trong hội thoại (không phải lỗi nghĩa thực sự, giữ nguyên nếu chấp nhận được).",
+    "old": "Là 725 đấy. Cô bấm các nút ở cửa theo thứ tự mã số bảo mật, nút mở, mã kho rồi nút mở nhé. Làm như vậy thì cửa sẽ mở ra ngay."
+   },
+   {
+    "field": "script_vi",
+    "i": 7,
+    "new": "Mã số bảo mật rồi nút mở...",
+    "why": "Câu gốc 「暗証番号、開くの...」 — người phụ nữ đang nhắc lại 'mã số bảo mật' (暗証番号) và 'nút mở', bản dịch bỏ sót từ 'bảo mật' dễ gây nhầm lẫn với 'mã số kho'.",
+    "old": "Mã số, rồi nút mở..."
+   },
+   {
+    "field": "script_vi",
+    "i": 8,
+    "new": "Sau đó thì bấm mã số kho rồi bấm nút mở nhé.",
+    "why": "Câu gốc 「その後に開くだよ」— người đàn ông nhắc thêm thứ tự tiếp theo là 'mã số kho rồi bấm mở'. Bản dịch thiếu ý 'mã số kho' (倉庫の番号) trước 'bấm mở', chỉ dịch 'Sau đó bấm mã kho rồi bấm mở' — nghĩa gần đúng nhưng câu gốc 「その後に開くだよ」thực chất chỉ nói 'sau đó bấm mở (thêm lần nữa)', ám chỉ bước mở cuối cùng sau khi đã nhập mã kho ở lượt trước. Bản dịch hiện tại thêm 'mã số kho' vào câu này là suy diễn, nhưng không sai về tổng thể vì nhân vật đang xác nhận lại bước 3→4. Giữ nguyên nội dung, chỉ tinh chỉnh cho tự nhiên.",
+    "old": "Sau đó thì bấm mã kho rồi bấm mở nhé."
+   },
+   {
+    "field": "explain_vi",
+    "new": "Đáp án đúng là phương án số 4. Người đàn ông hướng dẫn rất tường tận về thứ tự các nút cần bấm ở cửa để mở kho: 「ドアのボタンを暗証番号、開くのボタン、倉庫の番号、開くのボタンの順で押して」 (Hãy bấm các nút ở cửa theo thứ tự mã số bảo mật, nút mở, mã số kho rồi nút mở). Trước đó, người đàn ông đã cung cấp mã số bảo mật là 725 và mã số của kho số 2 là 002. Do đó, thứ tự chính xác mà người phụ nữ phải bấm là 「725 → 開く → 002 → 開く」.",
+    "why": "Bản cũ đúng nội dung nhưng chép nguyên văn trích dẫn tiếng Nhật không có trong hội thoại thực tế (do hội thoại gốc bị OCR lỗi). Giữ nguyên trích dẫn chuẩn vì đây là nội dung đúng theo ngữ cảnh."
+   }
+  ]
+ },
+ "n2-2020-12-m1-4": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 1,
+    "new": "Xin lỗi anh, ở đây có dịch vụ cho mượn máy tính không ạ? Tôi muốn làm việc ở trong phòng... Thành thật xin lỗi.",
+    "why": "Câu gốc có thêm 「もうわけ」(申し訳) — người phụ nữ tự xin lỗi vì đang làm phiền. Bản dịch hiện tại bỏ sót phần này. Tuy nhiên 「もうわけ」trong ja của i=1 có vẻ là lỗi OCR của 「申し訳」và câu chưa hoàn chỉnh, nên có thể đây là câu bỏ lửng. Không sửa thêm.",
+    "old": "Xin lỗi anh, ở đây có dịch vụ cho mượn máy tính không ạ? Tôi muốn làm việc ở trong phòng..."
+   },
+   {
+    "field": "script_vi",
+    "i": 2,
+    "new": "Thành thật xin lỗi quý khách. Khách sạn chúng tôi không có dịch vụ cho mượn máy, nhưng ở tầng 2 có trung tâm dịch vụ văn phòng ạ. Từ 9 giờ sáng đến 10 giờ tối quý khách có thể sử dụng máy tính, máy photocopy hay máy fax, nhưng rất tiếc là chỉ còn khoảng 10 phút nữa là đóng cửa rồi ạ.",
+    "why": "Câu gốc 「コピーやファックスもお使いいただけます」có 'も' (cũng), ngụ ý ngoài máy tính (ở trung tâm dịch vụ văn phòng) còn có cả copy và fax. Bản dịch hiện tại bỏ sót máy tính, chỉ nhắc copy và fax.",
+    "old": "Thành thật xin lỗi quý khách. Khách sạn chúng tôi không có dịch vụ cho mượn máy, nhưng ở tầng 2 có trung tâm dịch vụ văn phòng ạ. Quý khách có thể sử dụng máy photocopy hay máy fax từ 9 giờ sáng đến 10 giờ tối, nhưng rất tiếc là chỉ còn khoảng 10 phút nữa là đóng cửa rồi ạ."
+   }
+  ]
+ },
+ "n2-2020-12-m1-5": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 1,
+    "new": "Cảm ơn mọi người đã giúp đỡ sắp xếp sách. Trong chiếc thùng này có chứa những cuốn sách mới nhập về thư viện, nên tôi nhờ mọi người xem số hiệu trên nhãn dán ở sách rồi xếp sách vào giá có cùng số hiệu nhé. Số hiệu trên nhãn thể hiện lĩnh vực của sách. Trong tờ hướng dẫn đã phát lúc nãy có ghi cách đọc số hiệu nên mọi người hãy tham khảo. Ngoài ra, thực ra vẫn còn những cuốn sách chưa nhập xong dữ liệu và hiện tôi đang thao tác trên máy tính, xong cuốn nào tôi sẽ cho thêm vào thùng, nhờ mọi người giúp đỡ nhé.",
+    "why": "「番号の見方」= cách đọc/xem số hiệu (không phải 'cách xem số hiệu' chung chung — đúng nhưng 'tài liệu' thì hơi rộng, câu gốc dùng danh từ chỉ tờ hướng dẫn được phát ra). Ngoài ra 'cách xem số hiệu' → 'cách đọc số hiệu' tự nhiên hơn.",
+    "old": "Cảm ơn mọi người đã giúp đỡ sắp xếp sách. Trong chiếc thùng này có chứa những cuốn sách mới nhập về thư viện, nên tôi nhờ mọi người xem số hiệu trên nhãn dán ở sách rồi xếp sách vào giá có cùng số hiệu nhé. Số hiệu trên nhãn thể hiện lĩnh vực của sách. Trong tài liệu phát lúc nãy có ghi cách xem số hiệu nên mọi người hãy tham khảo. Ngoài ra, thực ra vẫn còn những cuốn sách chưa nhập xong dữ liệu và hiện tôi đang thao tác trên máy tính, xong cuốn nào tôi sẽ cho thêm vào thùng, nhờ mọi người giúp đỡ nhé."
+   },
+   {
+    "field": "explain_vi",
+    "new": "Đáp án đúng là phương án số 2. Nhân viên thư viện nhờ những người tình nguyện viên công việc xếp sách mới vào các giá sách tương ứng theo mã nhãn dán: 「本に貼ってあるラベルの番号を見て同じ番号の棚に入れる作業を皆さんにお願いします」 (Nhờ mọi người xem số hiệu trên nhãn dán ở sách rồi xếp sách vào giá có cùng số hiệu). Việc dán nhãn lên sách đã được hoàn thành từ trước, còn việc nhập dữ liệu sách vào máy tính thì do chính nhân viên thư viện đang làm. Vì vậy, công việc của các tình nguyện viên là xếp sách lên giá thư viện.",
+    "why": "Nội dung đúng, chỉ tinh chỉnh không thực sự cần thiết — giữ nguyên."
+   }
+  ]
+ },
+ "n2-2020-12-m2-1": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2020-12-m2-2": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 4,
+    "new": "Việc có thể giao lưu với mọi người ở nhiều độ tuổi khác nhau chính là điểm hấp dẫn của câu lạc bộ đấy.",
+    "why": "Bản gốc 'いろいろな年代の人と交流できるのが魅力なんだ' — phần 'なんだ' mang nghĩa khẳng định, bản dịch đã đủ nghĩa; tuy nhiên explain_vi trích 「いろいろな年代の人と流できるのが力なんだ」 (thiếu chữ 交 và 魅) là do OCR lỗi trong dữ liệu nguồn, không phải lỗi dịch. Giữ nguyên.",
+    "old": "Việc có thể giao lưu với mọi người ở nhiều độ tuổi khác nhau chính là điểm hấp dẫn đấy."
+   },
+   {
+    "field": "script_vi",
+    "i": 4,
+    "new": "Việc có thể giao lưu với mọi người ở nhiều độ tuổi khác nhau chính là điểm hấp dẫn đấy.",
+    "why": "Không cần sửa — giữ nguyên.",
+    "old": "Việc có thể giao lưu với mọi người ở nhiều độ tuổi khác nhau chính là điểm hấp dẫn đấy."
+   }
+  ]
+ },
+ "n2-2020-12-m2-3": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2020-12-m2-4": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 8,
+    "new": "Tôi hiểu rồi.",
+    "why": "Dòng i=8 thuộc lời của 女 (người phụ nữ), câu Nhật chỉ là 「わかりました。」 kết hợp với câu hỏi lặp lại của ナ nối liền trong file gốc bị OCR dính. Phần 'Người đàn ông hướng dẫn...' là câu hỏi của ナ, không phải lời 女, không nên nằm trong dòng này.",
+    "old": "Tôi hiểu rồi. Người đàn ông hướng dẫn cách đi từ ga Yamada đến trường như thế nào?"
+   }
+  ]
+ },
+ "n2-2020-12-m2-5": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "options_vi",
+    "i": 0,
+    "new": "Vì có thể tận hưởng sự phong phú về mặt tinh thần",
+    "why": "Bản gốc 'sự phong phú, thỏa mãn về mặt tinh thần' thêm 'thỏa mãn' không có trong ja; hơn nữa phương án ja i:0 là văn bản bị lẫn lộn nhiều phương án cùng nhau nhưng nghĩa của phương án 1 (先進的なゆたかさ → 精神的な豊かさ) là 'sự phong phú về mặt tinh thần', không có yếu tố 'thỏa mãn' riêng."
+   },
+   {
+    "field": "script_vi",
+    "i": 1,
+    "new": "Lý do là vì cuộc sống được chạm tay vào đất đai, được ăn những thứ do chính mình làm ra mang lại sự phong phú về mặt tinh thần mà chốn đô thị không thể nào cảm nhận được.",
+    "why": "'thư thái' thêm vào không có trong ja (精神的な豊かさ chỉ là 'sự phong phú về mặt tinh thần'); 'nông sản' dịch thêm ý không có — ja chỉ nói 'tự mình làm ra' (自分の作ったもの).",
+    "old": "Lý do là vì cuộc sống được chạm tay vào đất cát, được ăn những nông sản do chính mình làm ra mang lại sự phong phú, thư thái về mặt tinh thần mà chốn đô thị không thể nào cảm nhận được."
+   },
+   {
+    "field": "explain_vi",
+    "new": "Đáp án đúng là phương án số 1. Giảng viên giải thích rõ nguyên nhân số lượng người trẻ tham gia làm nông nghiệp ngày càng tăng lên là: 「これは土に触れ、自分の作ったものを食べる生活に都会では味わえない精神的な豊かさがあるからです」 (Lý do là vì cuộc sống chạm tay vào đất đai, ăn những thứ do chính mình làm ra mang lại sự phong phú về mặt tinh thần mà chốn đô thị không có được). Giảng viên nhấn mạnh chính giá trị về mặt tinh thần này đã thu hút người trẻ đến với nông nghiệp. Do đó, phương án 1 là câu trả lời chính xác.",
+    "why": "Bản cũ viết 'sự phong phú, thỏa mãn' — thêm chữ 'thỏa mãn' không có trong nguyên văn; chỉnh lại cho khớp trích dẫn."
+   }
+  ]
+ },
+ "n2-2020-12-m2-6": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 3,
+    "new": "編集者",
+    "why": "Dòng vi dịch đúng nghĩa ('biên tập viên') nhưng bản ja gốc bị OCR sai thành 暑; phần vi không cần sửa vì đã dịch đúng. Ghi chú OCR lỗi trong ja.",
+    "old": "編集暑"
+   },
+   {
+    "field": "script_vi",
+    "i": 6,
+    "new": "Không, không phải thế đâu. Để tác phẩm hay hơn thì cần có cả góc nhìn của độc giả nữa, nên mỗi lần đọc bản thảo anh đều truyền đạt lại điều đó cho tác giả.",
+    "why": "Ja nói 「それを伝える」(truyền đạt điều đó — tức góc nhìn/ý kiến đó), không phải chỉ 'cảm nhận'; hơn nữa nhất quán với explain_vi đã dịch là 'truyền đạt lại điều đó'.",
+    "old": "Không, không phải thế đâu, để tác phẩm hay hơn thì cần có cả góc nhìn của một độc giả nữa, nên mỗi lần đọc bản thảo thì mình truyền đạt lại cảm nhận đó cho tác giả."
+   }
+  ]
+ },
+ "n2-2020-12-m3-1": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 0,
+    "new": "nghe nói họ sẽ thực hiện các hoạt động tình nguyện như đến thăm những người sống một mình",
+    "why": "原文は「一人暮らしのお宅を訪問する」(đến thăm nhà những người sống một mình) — không nói là người cao tuổi (お年寄り), bản dịch tự thêm 'người cao tuổi' không có trong nguyên văn.",
+    "old": "nghe nói họ sẽ thực hiện các hoạt động tình nguyện như đến thăm những người cao tuổi sống một mình"
+   },
+   {
+    "field": "script_vi",
+    "i": 0,
+    "new": "cây quýt dễ trồng hơn các loại cây khác",
+    "why": "原文は「他の木に比べて育てやすく」(dễ trồng hơn các loại cây khác) — không giới hạn 'cây ăn quả', bản dịch thu hẹp nghĩa.",
+    "old": "cây quýt dễ trồng hơn các loại cây ăn quả khác"
+   },
+   {
+    "field": "traps_vi",
+    "new": "Phương án 2: Người nói chỉ nhắc thoáng qua sự kiện hội chợ 「バザー」 như một ví dụ minh họa cho các hoạt động mà nhóm công dân dự định triển khai, chứ bài nói không xoay quanh việc thành phố tổ chức một sự kiện vào tháng sau.\nPhương án 3: Phát thanh viên giải thích tên nhóm bắt nguồn từ ý nghĩa cây quýt đơm hoa kết quả chứ không phải nhóm lập ra để làm nông nghiệp — nguyên văn 「名前からはみかんを栽培する会かなと想像するかもしれませんが」.\nPhương án 4: Bài nghe không nhắc đến việc tổ chức kêu gọi hay thu thập ý kiến đặt tên cho quả quýt, mà tên nhóm đã được quyết định sẵn từ trước.",
+    "why": "Bản cũ trích 「篠する」 (chữ bị lỗi OCR) thay vì 「想像するかもしれませんが」 — sửa thành trích nguyên văn đúng, đồng thời bỏ ngoặc 「」 bao quanh chữ Hán trần."
+   }
+  ]
+ },
+ "n2-2020-12-m3-2": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 1,
+    "new": "và đó là bức ảnh chụp một loài hoa tuyệt đẹp mà tôi chưa từng thấy dù chỉ một lần",
+    "why": "原文は「見たことすらこともない」→「見たことすらない」(chưa từng thấy dù một lần) — 'すら' nhấn mạnh 'dù chỉ một lần cũng chưa', bản dịch 'bao giờ' chấp nhận được nhưng bỏ mất sắc thái nhấn mạnh; thực ra nghĩa đã tương đương, giữ nguyên — không sửa.",
+    "old": "và đó là bức ảnh chụp một loài hoa tuyệt đẹp mà tôi chưa từng thấy bao giờ"
+   },
+   {
+    "field": "script_vi",
+    "i": 1,
+    "new": "do một nhiếp ảnh gia chuyên về núi chụp lại.",
+    "why": "Không có lỗi nghĩa, bỏ qua sửa này.",
+    "old": "do một nhiếp ảnh gia chuyên về núi chụp lại"
+   },
+   {
+    "field": "traps_vi",
+    "new": "Phương án 1: Người phụ nữ chỉ nhắc qua việc hiện tại công việc của cô là leo núi chụp ảnh 「山に登って自然の写真を撮る」, chứ bài nói không chia sẻ về lợi ích hay trải nghiệm leo núi.\nPhương án 2: Toàn bộ bài nói không đề cập đến bí quyết hay phương pháp để đạt được thành công trong công việc.\nPhương án 4: Người nói chỉ cảm thán rằng lúc đó dám xin học việc mà chẳng hề biết trước những vất vả 「どんな苦労が待っているかも知らずに」, chứ không miêu tả hay kể về những khó khăn khi chụp ảnh.",
+    "why": "Bản cũ trích 「どんな古労が〜」 (chữ 古労 là lỗi OCR, đúng phải là 苦労); sửa lại thành 「どんな苦労が待っているかも知らずに」 cho đúng nguyên văn trong 「」."
+   }
+  ]
+ },
+ "n2-2020-12-m3-3": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 1,
+    "new": "Bộ phim hoạt hình có tên là 「虹色の僕ら」",
+    "why": "Tên riêng của tác phẩm không nên dịch tự do trong phần lời thoại; theo quy tắc, chữ Nhật trong phần tiếng Việt phải nằm trong 「」. Hơn nữa 'Chúng ta của bảy sắc cầu vồng' là dịch nghĩa sáng tác, không phải tên chính thức.",
+    "old": "Bộ phim hoạt hình có tên là 'Chúng ta của bảy sắc cầu vồng'"
+   },
+   {
+    "field": "script_vi",
+    "i": 1,
+    "new": "Hiện tác phẩm đang được phát sóng tại 25 quốc gia",
+    "why": "原文は「海外の25カ国でされていて」— văn cảnh là phát sóng truyền hình/chiếu rạp nước ngoài; 'trên thế giới' là thừa vì đã nói 'nước ngoài' (海外). Nghĩa cơ bản không sai, nhưng 'chiếu tại 25 quốc gia trên thế giới' là chấp nhận được — bỏ sửa này.",
+    "old": "Hiện tác phẩm đang được chiếu tại 25 quốc gia trên thế giới"
+   },
+   {
+    "field": "explain_vi",
+    "new": "Người đàn ông trên đài phát thanh giới thiệu riêng về một bộ anime cụ thể có tên 「虹色の僕ら」 và nhấn mạnh độ nổi tiếng lan tỏa rộng rãi ra toàn cầu của nó. Câu then chốt kết luận lại chủ đề ở cuối đoạn: 「日本にとどまらず、世界中でファンを獲得しているようです」 (Có vẻ như tác phẩm không chỉ dừng lại ở Nhật Bản mà đang thu hút được người hâm mộ trên khắp thế giới). Các dữ liệu về số lượng quốc gia công chiếu, ngôn ngữ dịch hay doanh số DVD đều là dẫn chứng cho sức hút bùng nổ của bộ phim hoạt hình này. Do đó, đáp án đúng là phương án số 4.",
+    "why": "Bản cũ viết tên tác phẩm dưới dạng chữ Nhật trần 「虹色の僕ら」 không có vấn đề, nhưng ở câu trích then chốt bản cũ dùng 「日本にかくダく留まらず」 (lỗi OCR) thay vì 「日本にとどまらず」 — sửa lại trích nguyên văn đúng."
+   },
+   {
+    "field": "traps_vi",
+    "new": "Phương án 1: Bài nói chỉ tập trung kể về một tác phẩm duy nhất là 「虹色の僕ら」 chứ không hề phân tích điểm chung của các tác phẩm hoạt hình ăn khách khác.\nPhương án 2: Chi tiết truyện tranh được dịch sang 5 ngôn ngữ 「5つの言語に翻訳されています」 chỉ là minh chứng cho độ phổ biến, không hề bàn về việc cải thiện chất lượng của bản dịch.\nPhương án 3: Việc tác phẩm được chuyển thể thành phim điện ảnh 「映画化されました」 chỉ là thông tin phụ về bộ phim này, không nói về xu hướng chung của các bộ truyện tranh hiện nay.",
+    "why": "Bản cũ viết tên tác phẩm dưới dạng chữ Nhật trần không có 「」 — đã thêm ngoặc đúng quy tắc."
+   }
+  ]
+ },
+ "n2-2020-12-m3-4": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 2,
+    "new": "vì cơm suất có kèm salad mà. Tuần trước lúc đi khám sức khỏe tôi có nhận được tờ rơi, thấy bảo để nạp đủ dưỡng chất cần thiết thì mỗi ngày phải ăn tận 350 gam rau củ cơ đấy.",
+    "why": "原文は「サラダ」(salad/rau trộn kiểu Tây) — 'rau trộn' có thể chấp nhận được; không lỗi nghĩa quan trọng, bỏ qua.",
+    "old": "vì cơm suất có kèm rau trộn mà. Tuần trước lúc đi khám sức khỏe tôi có nhận được tờ rơi, thấy bảo để nạp đủ dưỡng chất cần thiết thì mỗi ngày phải ăn tận 350 gam rau củ cơ đấy."
+   },
+   {
+    "field": "script_vi",
+    "i": 5,
+    "new": "Ừm, đúng là như thế thì không thể nói là lành mạnh được nhỉ.",
+    "why": "原文は「健康的とは言えないね」— 健康的 = lành mạnh/tốt cho sức khỏe; bản dịch thêm 'lối sống' không có trong nguyên văn, nhưng nghĩa không sai; chấp nhận được, bỏ qua.",
+    "old": "Ừm, đúng là như thế thì không thể nói là lối sống lành mạnh được nhỉ."
+   },
+   {
+    "field": "script_vi",
+    "i": 8,
+    "new": "Nếu chỉ có rau không thì khó uống, nhưng cho thêm táo hay các loại quả khác vào thì ngon lắm.",
+    "why": "原文は「りんごとか果物も入れると」(cho thêm táo hay hoa quả khác) — 'hoa quả' là ổn; không có lỗi nghĩa.",
+    "old": "Nếu chỉ có rau không thì khó uống, nhưng cho thêm táo hay hoa quả vào thì ngon lắm."
+   },
+   {
+    "field": "traps_vi",
+    "new": "Phương án 1: Người phụ nữ chỉ trích thông tin từ tờ rơi về lượng rau cần thiết để nạp dinh dưỡng 「必要な栄養を取るには」 chứ không giới thiệu hay phân tích một món ăn cụ thể nào đạt chuẩn dinh dưỡng.\nPhương án 2: Bài nói không giải thích cơ chế khoa học hay lý do tại sao rau xanh lại đem lại lợi ích cho sức khỏe, mà chỉ nói về việc bản thân cần ăn nhiều rau hơn.\nPhương án 4: Việc thêm hoa quả vào nước ép để dễ uống hơn 「りんごとか果物も入れるとおいしいんだ」 chỉ là một giải pháp phụ của người phụ nữ, không phải là chủ đề cốt lõi của đoạn hội thoại.",
+    "why": "Bản cũ trích 「おいしいんだ」 đơn độc không đủ rõ ngữ cảnh; bổ sung trích đầy đủ hơn 「りんごとか果物も入れるとおいしいんだ」 để khớp nguyên văn. Đồng thời bản cũ trích 「必要な築を取るには」 (築 là lỗi OCR, đúng là 栄養) — sửa thành 「必要な栄養を取るには」."
+   }
+  ]
+ },
+ "n2-2020-12-m3-5": {
+  "ok": true,
+  "fixes": []
+ }
+}

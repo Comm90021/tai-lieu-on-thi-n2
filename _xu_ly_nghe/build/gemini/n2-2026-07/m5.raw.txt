@@ -1,0 +1,176 @@
+```json
+[
+  {
+    "id": "n2-2026-07-m5-1",
+    "script_vi": [
+      "Người mẹ, con trai và con gái đang nói chuyện về việc chăm sóc chú chó trong thời gian vắng nhà.",
+      "Tháng sau nhà mình đi du lịch nhỉ. Trong lúc đó con nghĩ nên làm thế nào để chăm sóc Pochi đây? Để nó trông nhà suốt ba ngày thì không ổn chút nào.",
+      "Hằng ngày vừa phải dắt đi dạo vừa phải lo chuyện ăn uống nữa.",
+      "Lần trước mình cũng gửi ở nhà bà rồi mà. Bà lại sống ở gần đây nữa, hay lần này cũng nhờ bà tiếp nhé? Bà bảo trông giúp tiếp cũng được mà.",
+      "Nhưng mà đợt sau đó trông nó lạ lắm. Chó mà bị đổi chỗ ở là căng thẳng dữ lắm đấy. Pochi lại còn nhỏ nữa.",
+      "Pochi thì quý bà lắm đấy chứ.",
+      "Thế nên con nghĩ lần này cứ để nó ở nhà mình là tốt nhất. Nghe nói có dịch vụ người của tiệm thú cưng sẽ đến tận nhà dắt chó đi dạo và cho ăn thay mình trong lúc chủ vắng nhà đấy.",
+      "Ồ, thế à!",
+      "Hình như tiệm thú cưng trước ga cũng có làm dịch vụ đó, hay mình thử nhờ xem sao mẹ?",
+      "Ừm...",
+      "Này, nhưng cả ngày có ai đó ở bên cạnh thì chẳng phải sẽ yên tâm hơn sao? Nếu nhà bà không được thì bệnh viện thú y cũng có dịch vụ nhận giữ thú cưng qua đêm đấy.",
+      "À, bệnh viện mình hay đến khám cũng nhận trông hộ nhỉ.",
+      "Ừm, nhưng con nghĩ Pochi ở chỗ quen thuộc vẫn là an tâm nhất.",
+      "Mẹ cũng thấy thế. Ừm, có điều dù có nhờ ai đến nhà đi nữa thì nếu nhờ người mà Pochi quen thân vẫn an tâm hơn. Lúc trước bà cũng bảo trông tiếp cũng được nên mình nhờ bà nhé. Khoảng hai lần sáng tối thì chắc là được thôi.",
+      "Ba người đã quyết định sẽ chăm sóc chú chó như thế nào trong thời gian vắng nhà?",
+      "1. Gửi ở nhà bà",
+      "2. Nhờ bà đến nhà",
+      "3. Nhờ nhân viên tiệm thú cưng đến nhà",
+      "4. Gửi ở bệnh viện thú y"
+    ],
+    "options_vi": [
+      "Gửi ở nhà bà",
+      "Nhờ bà đến nhà",
+      "Nhờ nhân viên tiệm thú cưng đến nhà",
+      "Gửi ở bệnh viện thú y"
+    ],
+    "explain_vi": "Cả ba mẹ con đều đồng thuận không muốn đưa Pochi đi nơi khác vì thay đổi môi trường sẽ làm chú chó bị căng thẳng, như người con trai nhấn mạnh: 「やっぱり住み慣れた所にいる方がポチは安心できると思うんだよね」. Sau khi cân nhắc giữa các phương án, người mẹ đã chốt quyết định cuối cùng: 「ただ誰かに来てもらうとしてもポチがよく慣れてる人にお願いした方が心強いよね。また見てもいいって言ってくれてたからお願いしよう」. Như vậy, họ chọn phương án để chú chó ở lại nhà mình và nhờ người bà qua chăm sóc mỗi ngày hai lần. Vì vậy, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Dễ nhầm vì người con gái gợi ý gửi sang nhà bà như lần trước qua câu 「前もおばあちゃんの家で預かってもらったよね」, nhưng người con trai phản đối vì lần trước xong chú chó có biểu hiện bất thường do căng thẳng khi đổi chỗ ở.\nPhương án 3: Dễ nhầm vì người con trai có đề xuất dịch vụ nhân viên tiệm thú cưng đến tận nhà chăm sóc, nhưng người mẹ thấy rằng nhờ người quen thân với chú chó như bà thì sẽ yên tâm hơn.\nPhương án 4: Dễ nhầm vì người con gái đề xuất gửi ở bệnh viện thú y khi thấy gửi nhà bà không ổn, nhưng cả nhà không chọn vì muốn Pochi được ở lại nơi ở quen thuộc.",
+    "vocab": [
+      {
+        "w": "留守番",
+        "r": "るすばん",
+        "vi": "sự trông nhà"
+      },
+      {
+        "w": "預かる",
+        "r": "あずかる",
+        "vi": "trông nom, giữ hộ"
+      },
+      {
+        "w": "ストレス",
+        "r": "ストレス",
+        "vi": "sự căng thẳng, áp lực"
+      },
+      {
+        "w": "飼い主",
+        "r": "かいぬし",
+        "vi": "chủ nuôi thú cưng"
+      },
+      {
+        "w": "住み慣れる",
+        "r": "すみなれる",
+        "vi": "sống quen, quen chỗ ở"
+      },
+      {
+        "w": "心強い",
+        "r": "こころづよい",
+        "vi": "yên tâm, vững lòng"
+      }
+    ]
+  },
+  {
+    "id": "n2-2026-07-m5-2-1",
+    "script_vi": [
+      "Phát thanh viên truyền hình đang nói về các món ăn trong dịp Tết.",
+      "Phát thanh viên: Chỉ còn một chút nữa là đến Tết rồi nhỉ. Nhắc đến món ăn ngày Tết thì đó chính là canh Ozoni, nhưng hương vị nước dùng và nguyên liệu lại khác nhau tùy theo từng vùng trong khu vực này. Chẳng hạn, miền Đông có vị xì dầu và cho thêm rau củ cùng thịt gà. Cùng là vị xì dầu nhưng ở miền Tây lại cho thêm cá như cá hồi. Trái lại, món canh không có cả rau lẫn cá là Ozoni của miền Bắc, một món rất thanh đạm chỉ cho rong biển. Về nêm nếm gia vị cho Ozoni thì không chỉ có xì dầu. Miền Nam nêm bằng tương miso. Nguyên liệu thì chỉ có rau củ. Vậy thì tại gia đình quý vị, mọi người đang thưởng thức món Ozoni như thế nào?",
+      "Ồ, có nhiều loại phong phú ghê. Em muốn ăn thử loại nào?",
+      "Ừm, nhà mình ăn vị xì dầu rồi nên em muốn ăn thử loại có vị tương miso.",
+      "Anh thì thích vị thanh đạm cơ. Thế nên chắc là xì dầu hơn là tương miso. Thêm nữa là anh thích cá nên muốn ăn thử loại có cá ghê.",
+      "Ra là vậy. Thế thì nếu chuộng vị thanh đạm thì loại có rong biển chẳng phải cũng hay sao?",
+      "Ừm, món đó lạ thì anh cũng tò mò đấy, nhưng chỉ có mỗi rong biển thôi thì chán quá nhỉ.",
+      "Vậy à.",
+      "Người phụ nữ muốn ăn món canh Ozoni của nơi nào?"
+    ],
+    "options_vi": [
+      "Miền Đông",
+      "Miền Tây",
+      "Miền Bắc",
+      "Miền Nam"
+    ],
+    "explain_vi": "Trong đoạn hội thoại, người phụ nữ nói rõ rằng nhà mình vốn ăn vị xì dầu nên cô muốn nếm thử vị tương miso: 「うーん、うちは醤油味だから、味噌味のが食べてみたいな」. Theo thông tin người phát thanh viên cung cấp ở phần đầu, vùng duy nhất nấu bằng tương miso là miền Nam: 「南部は味噌で味付けをします」. Do đó, người phụ nữ muốn thưởng thức món Ozoni đặc trưng của miền Nam. Vì vậy, đáp án đúng là phương án số 4.",
+    "traps_vi": "Phương án 1: Dễ nhầm vì phát thanh viên có nhắc miền Đông nấu bằng xì dầu, nhưng người phụ nữ nói nhà mình ăn vị xì dầu rồi nên không muốn thử lại vị này.\nPhương án 2: Dễ nhầm vì miền Tây có món canh nấu với cá mà người đàn ông muốn ăn, đây là lựa chọn của người đàn ông chứ không phải người phụ nữ.\nPhương án 3: Dễ nhầm vì người phụ nữ có gợi ý cho người nam loại có rong biển của miền Bắc qua câu 「じゃ、あっさりした味付けなら、のりが入っているのもいいんじゃない?」, nhưng đó là gợi ý cho đối phương chứ không phải món cô muốn ăn.",
+    "vocab": [
+      {
+        "w": "お正月",
+        "r": "おしょうがつ",
+        "vi": "Tết năm mới"
+      },
+      {
+        "w": "お雑煮",
+        "r": "おぞうに",
+        "vi": "canh bánh giầy ngày Tết"
+      },
+      {
+        "w": "味付け",
+        "r": "あじつけ",
+        "vi": "nêm nếm gia vị"
+      },
+      {
+        "w": "シンプル",
+        "r": "シンプル",
+        "vi": "đơn giản, mộc mạc"
+      },
+      {
+        "w": "あっさり",
+        "r": "あっさり",
+        "vi": "thanh đạm, nhẹ nhàng"
+      },
+      {
+        "w": "珍しい",
+        "r": "めずらしい",
+        "vi": "hiếm, mới lạ"
+      }
+    ]
+  },
+  {
+    "id": "n2-2026-07-m5-2-2",
+    "script_vi": [
+      "Phát thanh viên truyền hình đang nói về các món ăn trong dịp Tết.",
+      "Phát thanh viên: Chỉ còn một chút nữa là đến Tết rồi nhỉ. Nhắc đến món ăn ngày Tết thì đó chính là canh Ozoni, nhưng hương vị nước dùng và nguyên liệu lại khác nhau tùy theo từng vùng trong khu vực này. Chẳng hạn, miền Đông có vị xì dầu và cho thêm rau củ cùng thịt gà. Cùng là vị xì dầu nhưng ở miền Tây lại cho thêm cá như cá hồi. Trái lại, món canh không có cả rau lẫn cá là Ozoni của miền Bắc, một món rất thanh đạm chỉ cho rong biển. Về nêm nếm gia vị cho Ozoni thì không chỉ có xì dầu. Miền Nam nêm bằng tương miso. Nguyên liệu thì chỉ có rau củ. Vậy thì tại gia đình quý vị, mọi người đang thưởng thức món Ozoni như thế nào?",
+      "Ồ, có nhiều loại phong phú ghê. Em muốn ăn thử loại nào?",
+      "Ừm, nhà mình ăn vị xì dầu rồi nên em muốn ăn thử loại có vị tương miso.",
+      "Anh thì thích vị thanh đạm cơ. Thế nên chắc là xì dầu hơn là tương miso. Thêm nữa là anh thích cá nên muốn ăn thử loại có cá ghê.",
+      "Ra là vậy. Thế thì nếu chuộng vị thanh đạm thì loại có rong biển chẳng phải cũng hay sao?",
+      "Ừm, món đó lạ thì anh cũng tò mò đấy, nhưng chỉ có mỗi rong biển thôi thì chán quá nhỉ.",
+      "Vậy à.",
+      "Người đàn ông muốn ăn món canh Ozoni của nơi nào?"
+    ],
+    "options_vi": [
+      "Miền Đông",
+      "Miền Tây",
+      "Miền Bắc",
+      "Miền Nam"
+    ],
+    "explain_vi": "Người đàn ông nêu rõ sở thích của mình là chuộng vị xì dầu thanh đạm và thích ăn cá nên muốn thử loại có cá: 「僕はあっさりしてるのが好きなんだよね。だから味噌より醤油かな。それから魚が好きだから魚が入っているのが食べてみたいなあ」. Theo lời phát thanh viên, món Ozoni nấu bằng xì dầu có thêm cá hồi chính là của miền Tây: 「西部では鮭などの魚を入れます」. Dù sau đó người phụ nữ có gợi ý loại canh rong biển của miền Bắc, anh đã từ chối vì món đó chỉ có độc mỗi rong biển. Do đó, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Dễ nhầm vì miền Đông cũng dùng vị xì dầu thanh đạm, nhưng nguyên liệu lại là rau củ và thịt gà chứ không có cá như sở thích của người đàn ông.\nPhương án 3: Dễ nhầm vì người đàn ông có tỏ vẻ tò mò với món canh rong biển của miền Bắc (「珍しいから気になる」), nhưng ngay sau đó anh đã từ chối vì món này chỉ có mỗi rong biển (「のりしか入ってないんじゃねえ」).\nPhương án 4: Dễ nhầm vì đây là loại Ozoni nấu bằng tương miso mà người phụ nữ muốn thử, trong khi người đàn ông đã nói rõ là mình thích vị xì dầu hơn vị tương miso.",
+    "vocab": [
+      {
+        "w": "お正月",
+        "r": "おしょうがつ",
+        "vi": "Tết năm mới"
+      },
+      {
+        "w": "お雑煮",
+        "r": "おぞうに",
+        "vi": "canh bánh giầy ngày Tết"
+      },
+      {
+        "w": "味付け",
+        "r": "あじつけ",
+        "vi": "nêm nếm gia vị"
+      },
+      {
+        "w": "シンプル",
+        "r": "シンプル",
+        "vi": "đơn giản, mộc mạc"
+      },
+      {
+        "w": "あっさり",
+        "r": "あっさり",
+        "vi": "thanh đạm, nhẹ nhàng"
+      },
+      {
+        "w": "珍しい",
+        "r": "めずらしい",
+        "vi": "hiếm, mới lạ"
+      }
+    ]
+  }
+]
+```

@@ -1,0 +1,25 @@
+```json
+{
+  "n2-2026-07-m1-1": {"ok": true, "fixes": []},
+  "n2-2026-07-m1-2": {"ok": true, "fixes": []},
+  "n2-2026-07-m1-3": {
+    "ok": false,
+    "fixes": [
+      {
+        "field": "script_vi",
+        "i": 1,
+        "old": "Cô xin thông báo về buổi giao lưu sẽ tổ chức tại trường trung học cơ sở vào tháng tới. Tuần trước cô đã nhờ các em đưa ra một vài phương án hoạt động, và chúng ta hãy cùng giới thiệu các nhạc cụ truyền thống của đất nước mình nhé. Việc dạy lời chào hỏi hay những câu hội thoại đơn giản của nước mình, hay giới thiệu sự khác biệt văn hóa giữa Nhật Bản và nước mình, cô nghĩ những điều này cũng rất thú vị. Tuy nhiên, vì trước đây chúng ta đã từng làm rồi nên lần này hãy làm điều gì đó khác đi nhé. Từ giờ đến tuần sau, các em hãy suy nghĩ trước nội dung mình sẽ giới thiệu. Về các phương án hoạt động thì cô cũng đã trao đổi với phía trường trung học cơ sở, nhưng họ có yêu cầu là muốn hoãn lại buổi thảo luận về đồng phục.",
+        "new": "Cô xin thông báo về buổi giao lưu sẽ tổ chức tại trường trung học cơ sở vào tháng tới. Tuần trước cô đã nhờ các em đưa ra một vài phương án hoạt động. Chúng ta hãy cùng giới thiệu các nhạc cụ truyền thống của đất nước mình nhé. Việc dạy lời chào hỏi hay những câu hội thoại đơn giản của nước mình, hay giới thiệu sự khác biệt văn hóa giữa Nhật Bản và nước mình, cô nghĩ những điều này cũng rất thú vị. Tuy nhiên, vì trước đây chúng ta đã từng làm những điều đó rồi nên lần này hãy làm điều gì đó khác đi nhé. Đến tuần sau, các em hãy suy nghĩ trước nội dung mình sẽ giới thiệu. Về các phương án hoạt động thì cô cũng đã trao đổi với phía trường trung học cơ sở, nhưng họ có yêu cầu là muốn gác lại buổi thảo luận về đồng phục.",
+        "why": "「自分の国の伝統的な楽器の紹介をしましょう」là câu riêng biệt quyết định hoạt động, không phải vế tiếp theo của câu trước (không dùng 'và'); 「見送りにしたい」nghĩa là 'gác lại / bỏ qua lần này', dịch 'hoãn lại' hơi mờ nhưng quan trọng hơn là cấu trúc gốc của đoạn văn cần phản ánh đúng logic:楽器紹介 được chọn, còn hai hoạt động kia bị loại vì đã từng làm. Sửa 'Từ giờ đến tuần sau' thành 'Đến tuần sau' cho sát 「来週までに」."
+      },
+      {
+        "field": "explain_vi",
+        "new": "Cô giáo thông báo hoạt động chính thức được chọn qua câu: 「自分の国の伝統的な楽器の紹介をしましょう」 (Chúng ta hãy cùng giới thiệu nhạc cụ truyền thống của đất nước mình nhé), và yêu cầu các em chuẩn bị nội dung này trước tuần sau. Hai hoạt động còn lại — dạy chào hỏi và giới thiệu sự khác biệt văn hóa — bị loại vì trước đây đã từng làm rồi (「以前やったことがあるので今回は違ったことをやりましょう」). Việc thảo luận về đồng phục thì phía trường trung học cơ sở đề nghị gác lại (「見送りにしたい」). Do đó, đáp án đúng là phương án số 1.",
+        "why": "Bản cũ trích thiếu vế 「今回は違ったことをやりましょう」trong 「」; bổ sung trích dẫn đầy đủ câu then chốt về lý do loại hai hoạt động kia để lập luận chặt hơn."
+      }
+    ]
+  },
+  "n2-2026-07-m1-4": {"ok": true, "fixes": []},
+  "n2-2026-07-m1-5": {"ok": true, "fixes": []}
+}
+```

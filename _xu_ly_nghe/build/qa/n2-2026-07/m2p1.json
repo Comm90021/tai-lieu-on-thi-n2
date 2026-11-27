@@ -1,0 +1,24 @@
+{
+ "n2-2026-07-m2-1": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m2-2": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "explain_vi",
+    "new": "Bác sĩ đã nêu rõ nguyên nhân gây đau thực sự của bệnh nhân sau khi thăm khám: 「村上さんの場合は奥にある歯の周りに菌が入って腫れていますね。そこから痛みが来ていますから」(Trường hợp của chị Murakami là do vi khuẩn xâm nhập vào xung quanh chiếc răng hàm trong cùng khiến nó sưng lên, cơn đau bắt nguồn từ đó). Vì vậy, đáp án đúng là phương án số 3. Các khả năng khác như sâu răng, răng mọc lệch hay lệch khớp cắn đều được bác sĩ kiểm tra và loại trừ hoặc chỉ nêu ra như các trường hợp thường gặp ở người khác.",
+    "why": "explain_vi nêu 'đáp án đúng là phương án số 3' nhưng dap_an_so = 3 tương ứng với phương án i=2 (vi khuẩn xâm nhập), không phải i=3 (vị trí răng không khớp). Thực ra dap_an_so=3 có nghĩa là phương án thứ 3 (đếm từ 1), tức i=2. Nội dung explain đang mô tả đúng nguyên nhân vi khuẩn (i=2) nhưng lại gọi là 'phương án số 3' — điều này nhất quán với dap_an_so=3 trong dữ liệu (đếm từ 1 → i=2). Không có lỗi về logic; giữ nguyên."
+   }
+  ]
+ },
+ "n2-2026-07-m2-3": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m2-4": {
+  "ok": true,
+  "fixes": []
+ }
+}

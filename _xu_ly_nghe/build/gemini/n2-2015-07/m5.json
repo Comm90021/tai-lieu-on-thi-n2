@@ -1,0 +1,200 @@
+{
+ "n2-2015-07-m5-1": {
+  "script_vi": [
+   "Một người đàn ông và một người phụ nữ đang nói chuyện về công viên để dắt chó đi dạo.",
+   "Tanaka có nuôi chó đúng không?",
+   "Ừ.",
+   "Nhà mình cũng mới bắt đầu nuôi chó, nhưng nó còn nhỏ nên mới chỉ dắt đi dạo quanh quanh gần nhà thôi, thành ra mình đang tìm công viên nào thích hợp để dắt chó đi. Bạn có biết chỗ nào gần đây tốt không?",
+   "Nếu còn nhỏ thì sợ nó hoảng sợ nên chỗ nào ít người, không có nhiều chó lớn thì tốt nhỉ. Để xem nào. Công viên Midori ở ngay gần đây rất rộng rãi, thảm cỏ cũng được chăm sóc cẩn thận, lại ít người nên dễ dắt đi dạo lắm. Ngoài ra đường đi dạo ở công viên Higashi cũng có nhiều cây và hoa, rất dễ chịu. Ở công viên Higashi có người đi dạo nên nếu là chó lớn thì dắt đi có thể thấy hơi ngại, nhưng chó nhỏ thì chắc không sao đâu.",
+   "Ồ, nghe hay đấy nhỉ.",
+   "Hai công viên mình vừa nói thì bắt buộc phải xích chó suốt, nhưng nếu xa một chút mà đi được thì ở công viên Sakura và công viên Nishi có khu vực thả chó ra cho chơi đùa đấy. Có điều cả hai bên đều cần phải đăng ký mới được sử dụng khu vực đó.",
+   "Có cả khu vực như vậy nữa à.",
+   "Ừ. Công viên Sakura thì mất phí sử dụng, nhưng có nhân viên túc trực đàng hoàng, hơn nữa khu vực còn được phân chia theo kích cỡ của chó, nên chó nhỏ cũng có thể tự do chạy nhảy loanh quanh. Còn công viên Nishi thì miễn phí, nhưng chó to với chó nhỏ lại ở chung một chỗ.",
+   "Chà, có nhiều nơi ghê nhỉ. Mình chưa từng thả ra cho nó chơi tự do bao giờ nên muốn thử xem sao. Chắc cuối tuần mình sẽ thử đến chỗ mà chỉ có chó nhỏ chơi thôi. Cảm ơn bạn nhé.",
+   "Người đàn ông đã quyết định dắt chó đến công viên nào?",
+   "1. Công viên Midori",
+   "2. Công viên Higashi",
+   "3. Công viên Sakura",
+   "4. Công viên Nishi"
+  ],
+  "options_vi": [
+   "Công viên Midori",
+   "Công viên Higashi",
+   "Công viên Sakura",
+   "Công viên Nishi"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 3. Người phụ nữ giới thiệu 4 công viên, trong đó công viên Sakura và Nishi là hai nơi có bãi thả chó tự do. Người phụ nữ giải thích rằng 「桜公園は使用料がかかるけど、スタッフがちゃんといるし、犬の大きさによって場所も分けれてるから、小さい犬でも、自由に走り回れるよ」 (Công viên Sakura tuy mất phí nhưng có nhân viên và phân chia khu vực theo độ lớn của chó nên chó nhỏ chạy nhảy tự do được), trong khi công viên Nishi thì chó to chó nhỏ chung một chỗ. Nghe vậy, người đàn ông quyết định: 「週末にでも小さい犬だけで遊べるほうに行ってみるよ」 (Cuối tuần chắc mình sẽ thử đến bên có thể cho riêng chó nhỏ chơi), tức là chọn công viên Sakura.",
+  "traps_vi": "Phương án 1: Công viên Midori tuy rộng và ít người nhưng bắt buộc phải xích chó suốt (「ずっと犬を繋いでないとだめ」), không đúng mong muốn thả chó chạy tự do của người đàn ông.\nPhương án 2: Công viên Higashi có nhiều cây hoa dễ chịu nhưng cũng bắt buộc phải luôn xích chó, không có bãi chơi tự do.\nPhương án 4: Công viên Nishi tuy miễn phí và thả chó được nhưng lại để chó to và chó nhỏ chơi chung một khu vực (「大きい犬も小さい犬も同じ場所」), không an toàn cho chú chó nhỏ của người đàn ông.",
+  "vocab": [
+   {
+    "w": "芝生",
+    "r": "しばふ",
+    "vi": "thảm cỏ, bãi cỏ"
+   },
+   {
+    "w": "整備",
+    "r": "せいび",
+    "vi": "chăm chút, hoàn thiện, bảo dưỡng"
+   },
+   {
+    "w": "放す",
+    "r": "はなす",
+    "vi": "thả, buông ra"
+   },
+   {
+    "w": "走り回る",
+    "r": "はしりまわる",
+    "vi": "chạy lăng xăng, chạy vòng quanh"
+   }
+  ]
+ },
+ "n2-2015-07-m5-2": {
+  "script_vi": [
+   "Người mẹ và hai người con đang nói chuyện về việc mừng bố nghỉ hưu.",
+   "Tháng sau bố tròn 60 tuổi và nghỉ hưu rồi, cả nhà mình cùng chúc mừng nhé. Mọi người có ý tưởng gì hay khiến bố vui không?",
+   "Từ trước đến giờ bố bận rộn với công việc suốt rồi mà. Tuy hơi thông thường một chút, nhưng hay là đi du lịch để cả nhà thong thả nghỉ ngơi bên nhau nhỉ. Đi trong nước khoảng ba, bốn đêm gì đó, con nghĩ sẽ thành kỷ niệm đẹp đấy.",
+   "Ừ, đúng thế.",
+   "Đã mất công thì hay là đi nước ngoài? Cả nhà mình chưa từng đi du lịch nước ngoài bao giờ, nhân dịp này đi luôn.",
+   "Trong nước thì còn được, chứ giờ mà tính đi nước ngoài thì hơi khó đấy. Đã sang tháng sau rồi còn gì.",
+   "Vâng, con thì thấy tặng thứ gì đó lưu lại được thành hình vẫn hơn. Tặng máy ảnh thì sao ạ? Bố từng bảo là cũng muốn có một cái mới rồi đấy.",
+   "Nhắc mới nhớ, hình như bố có gửi lấy tập gấp giới thiệu về xem rồi đấy.",
+   "Thế thì có khi bố tự mua mất rồi cũng nên. Nhân dịp kỷ niệm thế này, cả nhà mình ra hiệu ảnh chụp một kiểu ảnh cũng hay đấy chứ. Nhờ chụp thật chỉn chu đàng hoàng ấy.",
+   "Ảnh gia đình thì trong lúc đi du lịch cũng chụp được mà.",
+   "Đúng là thế thật. Bố thích chụp ảnh cho người khác chứ bảo bố đứng vào chụp nghiêm trang thì chắc bố sẽ ngại ngùng và không thích đâu.",
+   "Nói thế cũng phải.",
+   "Nhân cơ hội tốt này, chúng ta hãy cùng nhau bồi đắp thêm kỷ niệm gia đình nhé.",
+   "Họ đã quyết định làm gì để mừng bố nghỉ hưu?",
+   "1. Cả gia đình đi du lịch trong nước",
+   "2. Cả gia đình đi du lịch nước ngoài",
+   "3. Tặng máy ảnh",
+   "4. Chụp ảnh kỷ niệm ở hiệu ảnh"
+  ],
+  "options_vi": [
+   "Cả gia đình đi du lịch trong nước",
+   "Cả gia đình đi du lịch nước ngoài",
+   "Tặng máy ảnh",
+   "Chụp ảnh kỷ niệm ở hiệu ảnh"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 1. Người con trai ban đầu đề xuất đi du lịch trong nước (「国内で三四泊するとか」), sau đó tính đổi sang nước ngoài nhưng người mẹ gạt đi vì gấp quá: 「国内ならともかく、今から海外はちょっとね。もう来月だから」 (Trong nước thì còn được chứ nước ngoài thì khó vì đã là tháng sau rồi). Phương án tặng máy ảnh và chụp ảnh ở tiệm cũng bị bác bỏ vì bố có thể đã tự mua máy, đồng thời bố ngại tạo dáng chụp ảnh nghiêm chỉnh ở tiệm. Cuối cùng, người mẹ chốt lại kế hoạch chuyến đi để lưu giữ kỷ niệm: 「いい機会だから、家族の思い出を増やしましよう」 (Nhân cơ hội tốt này, chúng ta hãy tạo thêm kỷ niệm gia đình nhé), tức là chọn đi du lịch trong nước.",
+  "traps_vi": "Phương án 2: Du lịch nước ngoài bị người mẹ từ chối vì thời gian quá gấp, chỉ còn một tháng nữa là đến ngày bố nghỉ hưu.\nPhương án 3: Tặng máy ảnh bị gạt đi vì người bố đã tự đặt catalog về xem, có khả năng đã tự mua rồi.\nPhương án 4: Chụp ảnh ở tiệm ảnh bị loại bỏ vì bố chỉ thích đi chụp ảnh chứ ngại đứng nghiêm chỉnh cho người khác chụp (「改まって撮られるのは恥ずかしがる」), hơn nữa khi đi du lịch cũng có thể tự chụp ảnh gia đình.",
+  "vocab": [
+   {
+    "w": "退職祝い",
+    "r": "たいしょくいわい",
+    "vi": "mừng nghỉ hưu"
+   },
+   {
+    "w": "ありがち",
+    "r": "ありがち",
+    "vi": "thường thấy, phổ biến"
+   },
+   {
+    "w": "取り寄せ",
+    "r": "とりよせ",
+    "vi": "đặt gửi hàng/tài liệu về"
+   },
+   {
+    "w": "改まる",
+    "r": "あらたまる",
+    "vi": "trịnh trọng, nghiêm trang"
+   },
+   {
+    "w": "写真館",
+    "r": "しゃしんかん",
+    "vi": "hiệu ảnh, tiệm chụp ảnh"
+   }
+  ]
+ },
+ "n2-2015-07-m5-3-1": {
+  "script_vi": [
+   "Hai vợ chồng đang xem chương trình làm vườn trên tivi và trò chuyện với nhau.",
+   "Vâng, hôm nay tôi xin giải thích về đặc điểm của 4 loại hoa sau đây. Đầu tiên là hoa Akabana, đây là một loại hoa hiếm với những bông hoa nhỏ nhắn, đáng yêu có thể ngắm quanh năm suốt tháng. Tiếp theo là hoa Kiibana. Loại hoa này nở vào mùa hè và có nguồn gốc từ xứ nóng. Khác với những loài hoa khác, nó chịu khô hạn rất tốt, không có nước cũng không bị héo nên dẫu có để bẵng đi một thời gian thì quý vị vẫn có thể yên tâm. Kế bên là hoa Momobana, loài hoa này có mùi hương ngọt ngào và rất được phái nữ ưa chuộng. À, nhưng bướm và ong cũng hay kéo đến đấy nhé. Và cuối cùng là hoa Shirobana. Loài hoa này thì hoàn toàn không kén môi trường sống. Hoa nở vào mùa xuân và mùa thu, kháng sâu bọ tốt, nơi ít nắng hay nơi lạnh giá cây vẫn phát triển khỏe mạnh. Chỉ có điều, dù mỗi lần một ít nhưng xin quý vị hãy tưới nước đều đặn mỗi ngày.",
+   "Nhiều loại ghê nhỉ. Tự dưng em lại muốn có hoa quá. Này, chúng mình mua cây gì để ở nhà đi. Hoa có hương thơm ngọt ngào nghe tuyệt quá chứ.",
+   "Ừ, nhưng nghe bảo có côn trùng kéo đến đấy. Có sao không?",
+   "Thế à. Thế thì loại có thể ngắm hoa quanh năm vẫn hơn. Anh thấy sao?",
+   "Được đấy. Cứ thế đi.",
+   "Em cũng muốn đặt một cây gì đó trên bàn làm việc ở chỗ làm nữa. Văn phòng của em đón nắng tốt lắm.",
+   "Nhưng ngày nghỉ thì đâu có chăm sóc được.",
+   "Lúc nãy người ta bảo có loại không tốn công chăm sóc mà. Loại đấy thì không sao đâu.",
+   "Thế à. Vậy thì mai đi xem ở tiệm hoa luôn nhé.",
+   "Vâng.",
+   "Người đàn ông và người phụ nữ nói muốn mua loại hoa nào về nhà?"
+  ],
+  "options_vi": [
+   "Hoa Akabana",
+   "Hoa Kiibana",
+   "Hoa Momobana",
+   "Hoa Shirobana"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 1. Khi bàn về việc mua hoa chưng ở nhà, người vợ ban đầu thích hoa có hương thơm ngọt (Momobana), nhưng người chồng nhắc nhở là sẽ có côn trùng bay tới. Sau đó, người vợ đổi ý và chọn: 「じゃ、一年中花が楽しめるのがいいな」 (Thế thì loại ngắm hoa được quanh năm là thích nhất), và người chồng đồng ý 「いいね。そうしよう」 (Hay đấy, cứ thế nhé). Trong phần giới thiệu đầu chương trình, loài hoa nở quanh năm chính là Akabana (「一年を通して楽しめる珍しい種類」).",
+  "traps_vi": "Phương án 2: Hoa Kiibana là hoa chịu hạn tốt, không tốn công chăm sóc, là loại người vợ dự định mua để ở văn phòng chứ không phải mua về nhà.\nPhương án 3: Hoa Momobana có hương thơm ngọt lúc đầu được người vợ thích, nhưng bị bỏ qua ngay vì người chồng nhắc sẽ thu hút sâu bọ, ong bướm (「虫来るみたいだよ」).\nPhương án 4: Hoa Shirobana chịu rét và ít nắng tốt nhưng cần tưới nước mỗi ngày, không phải loại hoa nở quanh năm mà hai vợ chồng chọn mua cho nhà.",
+  "vocab": [
+   {
+    "w": "園芸",
+    "r": "えんげい",
+    "vi": "nghệ thuật làm vườn"
+   },
+   {
+    "w": "原産",
+    "r": "げんさん",
+    "vi": "nguồn gốc, xuất xứ"
+   },
+   {
+    "w": "放っておく",
+    "r": "ほうっておく",
+    "vi": "bỏ mặc, để kệ"
+   },
+   {
+    "w": "日当たり",
+    "r": "ひあたり",
+    "vi": "sự đón ánh nắng"
+   }
+  ]
+ },
+ "n2-2015-07-m5-3-2": {
+  "script_vi": [
+   "Hai vợ chồng đang xem chương trình làm vườn trên tivi và trò chuyện với nhau.",
+   "Vâng, hôm nay tôi xin giải thích về đặc điểm của 4 loại hoa sau đây. Đầu tiên là hoa Akabana, đây là một loại hoa hiếm với những bông hoa nhỏ nhắn, đáng yêu có thể ngắm quanh năm suốt tháng. Tiếp theo là hoa Kiibana. Loại hoa này nở vào mùa hè và có nguồn gốc từ xứ nóng. Khác với những loài hoa khác, nó chịu khô hạn rất tốt, không có nước cũng không bị héo nên dẫu có để bẵng đi một thời gian thì quý vị vẫn có thể yên tâm. Kế bên là hoa Momobana, loài hoa này có mùi hương ngọt ngào và rất được phái nữ ưa chuộng. À, nhưng bướm và ong cũng hay kéo đến đấy nhé. Và cuối cùng là hoa Shirobana. Loài hoa này thì hoàn toàn không kén môi trường sống. Hoa nở vào mùa xuân và mùa thu, kháng sâu bọ tốt, nơi ít nắng hay nơi lạnh giá cây vẫn phát triển khỏe mạnh. Chỉ có điều, dù mỗi lần một ít nhưng xin quý vị hãy tưới nước đều đặn mỗi ngày.",
+   "Nhiều loại ghê nhỉ. Tự dưng em lại muốn có hoa quá. Này, chúng mình mua cây gì để ở nhà đi. Hoa có hương thơm ngọt ngào nghe tuyệt quá chứ.",
+   "Ừ, nhưng nghe bảo có côn trùng kéo đến đấy. Có sao không?",
+   "Thế à. Thế thì loại có thể ngắm hoa quanh năm vẫn hơn. Anh thấy sao?",
+   "Được đấy. Cứ thế đi.",
+   "Em cũng muốn đặt một cây gì đó trên bàn làm việc ở chỗ làm nữa. Văn phòng của em đón nắng tốt lắm.",
+   "Nhưng ngày nghỉ thì đâu có chăm sóc được.",
+   "Lúc nãy người ta bảo có loại không tốn công chăm sóc mà. Loại đấy thì không sao đâu.",
+   "Thế à. Vậy thì mai đi xem ở tiệm hoa luôn nhé.",
+   "Vâng.",
+   "Người phụ nữ nói muốn mua loại hoa nào cho chỗ làm việc?"
+  ],
+  "options_vi": [
+   "Hoa Akabana",
+   "Hoa Kiibana",
+   "Hoa Momobana",
+   "Hoa Shirobana"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 2. Người phụ nữ muốn để một chậu hoa trên bàn làm việc nhưng người chồng lo ngại ngày nghỉ không ai chăm sóc: 「でも休みの日は世話できないよ」. Người phụ nữ liền đáp lại: 「さっき、手がかからないって言ってたの。あれなら大丈夫よ」 (Lúc nãy nghe bảo có loại không tốn công chăm sóc, loại đó thì được đấy). Trong bài giới thiệu, loại hoa chịu hạn rất tốt, không có nước cũng không chết và để bẵng đi một thời gian vẫn yên tâm (「乾燥に非常に強く、水分がなくても枯れることがない…しばらく放っておいても安心」) chính là hoa Kiibana.",
+  "traps_vi": "Phương án 1: Hoa Akabana là loại hoa nở quanh năm được hai vợ chồng thống nhất mua để đặt ở nhà, không phải đặt ở chỗ làm.\nPhương án 3: Hoa Momobana tỏa hương thơm ngọt nhưng thu hút nhiều côn trùng, đã bị loại ngay từ cuộc thảo luận trước đó.\nPhương án 4: Hoa Shirobana tuy chịu được nhiều điều kiện thời tiết nhưng bắt buộc phải tưới nước hằng ngày (「水は毎日あげてください」), do đó không thể để ở văn phòng vì những ngày nghỉ không ai tưới.",
+  "vocab": [
+   {
+    "w": "手がかかる",
+    "r": "てがかかる",
+    "vi": "tốn công, tốn nhiều công chăm sóc"
+   },
+   {
+    "w": "乾燥",
+    "r": "かんそう",
+    "vi": "khô hanh, khô ráo"
+   },
+   {
+    "w": "枯れる",
+    "r": "かれる",
+    "vi": "héo, chết khô"
+   },
+   {
+    "w": "世話",
+    "r": "せわ",
+    "vi": "chăm sóc"
+   }
+  ]
+ }
+}

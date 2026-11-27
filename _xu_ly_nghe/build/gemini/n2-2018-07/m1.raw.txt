@@ -1,0 +1,234 @@
+[
+  {
+    "id": "n2-2018-07-m1-1",
+    "script_vi": [
+      "Tại trường đại học, một nam sinh và một nữ sinh đang nói chuyện với nhau. Nữ sinh sau đây sẽ làm gì?",
+      "Suzuki này, về bài báo cáo hôm trước em nhờ anh xem giúp ấy.",
+      "A, đàn anh (senpai), anh đã xem giúp em rồi ạ?",
+      "Ừ, làm khảo sát lại nên số lượng đối tượng khảo sát cũng tăng lên, bài viết tốt hơn hẳn đấy. Phần thảo luận đánh giá cũng tăng tính thuyết phục, đọc thấy rất thú vị.",
+      "Thật vậy ạ, em cảm ơn anh rất nhiều. Khảo sát lại mất nhiều thời gian hơn em nghĩ. Nhưng mà, thật may là em đã làm.",
+      "Em đã cố gắng lắm đấy. Nhân tiện đây thì em thử tìm tòi thay đổi cách trình bày kết quả xem sao, đừng chỉ toàn bảng biểu mà chèn thêm một chút biểu đồ vào nữa chẳng hạn. Sao cho nhìn lướt qua một cái là hiểu được ngay hơn một chút.",
+      "A, vâng ạ.",
+      "Dù vậy thì phương pháp phân tích này thú vị thật đấy. Lần tới chắc anh cũng phải dùng thử mới được.",
+      "Nữ sinh sau đây sẽ làm gì?"
+    ],
+    "options_vi": [
+      "Tăng số lượng đối tượng khảo sát",
+      "Viết phần thảo luận đánh giá chi tiết hơn",
+      "Thay đổi cách trình bày kết quả",
+      "Thay đổi phương pháp phân tích"
+    ],
+    "explain_vi": "Trong cuộc đối thoại, đàn anh (senpai) nhận xét rằng số lượng đối tượng khảo sát đã được tăng lên và phần thảo luận đánh giá cũng đã rất thuyết phục rồi. Sau đó, anh ấy đưa ra lời khuyên cho việc cần làm tiếp theo qua câu: 「結果の示し方をもう少し工夫してみたら。表ばっかりじゃなくて、少しグラフも入れるとか」 (Em thử tìm tòi thay đổi cách trình bày kết quả xem sao, đừng chỉ toàn bảng biểu mà chèn thêm một chút biểu đồ vào nữa chẳng hạn). Nữ sinh đã đồng ý với gợi ý này. Do đó, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Nữ sinh đã khảo sát lại và tăng số lượng đối tượng khảo sát xong trước đó rồi (「再調査して対象者の数も増えてよくなった」).\nPhương án 2: Phần thảo luận đánh giá đã được đàn anh khen là có tính thuyết phục và đọc thú vị rồi, không yêu cầu viết chi tiết thêm.\nPhương án 4: Phương pháp phân tích được đàn anh khen là thú vị và anh ấy muốn thử dùng, chứ không bảo nữ sinh đổi.",
+    "vocab": [
+      {
+        "w": "考察",
+        "r": "こうさつ",
+        "vi": "khảo sát, suy xét, thảo luận đánh giá"
+      },
+      {
+        "w": "説得力",
+        "r": "せっとくりょく",
+        "vi": "sức thuyết phục"
+      },
+      {
+        "w": "工夫する",
+        "r": "くふうする",
+        "vi": "bỏ công sức tìm tòi, cải tiến"
+      },
+      {
+        "w": "パッと",
+        "r": "パッと",
+        "vi": "thoáng qua, ngay tức thì"
+      }
+    ]
+  },
+  {
+    "id": "n2-2018-07-m1-2",
+    "script_vi": [
+      "Tại công ty, một người đàn ông và một người phụ nữ đang nói chuyện với nhau. Người phụ nữ sau đây trước tiên phải làm gì?",
+      "Cô Sato, sắp đến lúc phải gửi giấy mời đợt giảm giá dành cho hội viên rồi đấy.",
+      "Vâng.",
+      "Bưu thiếp mời từ chỗ xưởng in đã in xong rồi, cô làm giúp tôi nhãn dán ghi tên người nhận nhé. Cô biết file tổng hợp thông tin hội viên rồi đúng không, hãy dùng file đó để làm. À, những khách hàng không có nguyện vọng nhận thư gửi qua bưu điện thì tôi sẽ gửi qua email, nên không cần nhãn dán đâu.",
+      "Vâng. File thông tin hội viên đã được cập nhật chưa ạ?",
+      "Ừ, được cập nhật rồi đấy. Vì là thông tin cá nhân nên cô chú ý cẩn thận khi làm nhé.",
+      "Vâng. Phía email thì tôi cũng gửi luôn chứ ạ?",
+      "Vẫn chưa chuẩn bị văn bản nên hôm nay chưa cần đâu.",
+      "Tôi hiểu rồi ạ.",
+      "Người phụ nữ sau đây trước tiên phải làm gì?"
+    ],
+    "options_vi": [
+      "In bưu thiếp hướng dẫn",
+      "Làm nhãn dán địa chỉ tên người nhận",
+      "Cập nhật file thông tin hội viên",
+      "Soạn văn bản email"
+    ],
+    "explain_vi": "Người đàn ông yêu cầu người phụ nữ làm ngay nhãn dán địa chỉ bằng câu: 「印刷屋さんから案内のはがきが出来上がってきたから、あて名のシールを作ってくれるかな」 (Bưu thiếp mời từ chỗ xưởng in đã in xong rồi, cô làm giúp tôi nhãn dán ghi tên người nhận nhé). Khi người phụ nữ hỏi về việc cập nhật file thông tin hội viên và gửi email, người đàn ông xác nhận file đã được cập nhật sẵn rồi và phần email thì hôm nay chưa cần làm. Do đó, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Bưu thiếp đã được xưởng in làm xong rồi (「出来上がってきた」), không cần phải in.\nPhương án 3: File thông tin hội viên đã được người khác cập nhật từ trước rồi (「うん、されてるよ」), cô gái không cần cập nhật.\nPhương án 4: Văn bản email vẫn chưa chuẩn bị xong nên người đàn ông bảo hôm nay chưa cần làm (「今日はいいよ」).",
+    "vocab": [
+      {
+        "w": "宛名",
+        "r": "あてな",
+        "vi": "tên và địa chỉ người nhận"
+      },
+      {
+        "w": "シール",
+        "r": "シール",
+        "vi": "nhãn dán, miếng dán"
+      },
+      {
+        "w": "更新する",
+        "r": "こうしんする",
+        "vi": "cập nhật, đổi mới"
+      },
+      {
+        "w": "個人情報",
+        "r": "こじんじょうほう",
+        "vi": "thông tin cá nhân"
+      }
+    ]
+  },
+  {
+    "id": "n2-2018-07-m1-3",
+    "script_vi": [
+      "Tại trường đại học, một nữ sinh và một nam sinh đang nói chuyện với nhau. Nữ sinh sau đây sẽ làm gì?",
+      "Đàn anh (senpai), kỳ nghỉ hè năm ngoái anh đã đi thực tập trải nghiệm nông nghiệp do trường đại học tổ chức đúng không ạ? Em cũng sẽ",
+      "đi một tháng kể từ tuần sau. Có đồ gì nên mang theo không ạ?",
+      "Bảo hiểm y tế đấy, năm ngoái có bạn quên mang nên rất khổ sở. Thậm chí bản photo cũng không mang theo. Những người nghiệp dư như chúng mình mà làm nông nghiệp thì hay xảy ra chấn thương bất ngờ lắm, nên nhớ cẩn thận đừng quên nhé.",
+      "Vâng, thẻ đó thì em luôn mang theo bên người rồi ạ.",
+      "Vậy à. Thêm nữa là nên mang nhiều áo thun một chút. Mặc lót bên trong quần áo lao động, nhưng khi làm việc thì ra mồ hôi nhiều hơn tưởng tượng đấy. Quần áo lao động hay ủng thì được cho mượn, chắc vì thường có thực tập sinh đến nên có đủ mọi kích cỡ đấy.",
+      "May quá, em cứ nghĩ là phải mua ủng cơ, còn áo thun thì nghĩ là có vài chiếc chắc được rồi nên em mới chỉ chuẩn bị đồ mặc ở nhà thôi.",
+      "Đúng rồi, thực ra năm ngoái anh quên cả đi khám sức khỏe, suýt chút nữa là không được tham gia đấy.",
+      "Hả, thế anh đã làm thế nào ạ?",
+      "Anh tìm bệnh viện cấp giấy khám ngay nên cũng kịp xoay xở.",
+      "A, thảo nào năm nay hạn nộp là đến tận tuần trước rồi.",
+      "Nữ sinh sau đây sẽ làm gì?"
+    ],
+    "options_vi": [
+      "Nộp bản sao thẻ bảo hiểm y tế",
+      "Chuẩn bị đồ mặc bên trong quần áo lao động",
+      "Mua ủng",
+      "Nộp giấy khám sức khỏe"
+    ],
+    "explain_vi": "Khi được khuyên nên mang nhiều áo thun mặc trong đồ bảo hộ (「Tシャツは多めに持ってったほうがいいよ。作業着の中に着るんだけど」), nữ sinh cho biết mình mới chỉ chuẩn bị đồ mặc trong phòng vì nghĩ có vài cái là đủ (「Tシャツは... 部屋着ぐらいしか用意してませんでした」), do đó cô ấy cần chuẩn bị thêm áo để mặc bên trong đồ lao động. Các việc khác như thẻ bảo hiểm thì cô luôn mang theo người, ủng thì được mượn, còn giấy khám sức khỏe thì hạn nộp đã kết thúc từ tuần trước. Do đó, đáp án đúng là phương án số 2.",
+    "traps_vi": "Phương án 1: Thẻ bảo hiểm y tế cô gái nói mình luôn mang theo bên người rồi (「いつも持ち歩いています」) và không có yêu cầu nộp bản sao.\nPhương án 3: Ủng và quần áo lao động sẽ được nơi thực tập cho mượn (「貸してもらえるよ」) nên không cần phải mua.\nPhương án 4: Giấy khám sức khỏe đã có hạn nộp vào tuần trước rồi (「今年は提出が先週までだったんですね」), việc này đã xong trước đó.",
+    "vocab": [
+      {
+        "w": "農業体験",
+        "r": "のうぎょうたいけん",
+        "vi": "trải nghiệm làm nông"
+      },
+      {
+        "w": "素人",
+        "r": "しろうと",
+        "vi": "người nghiệp dư, người mới"
+      },
+      {
+        "w": "思わぬ",
+        "r": "おもわぬ",
+        "vi": "bất ngờ, ngoài dự tính"
+      },
+      {
+        "w": "長靴",
+        "r": "ながぐつ",
+        "vi": "ủng, giày ống"
+      },
+      {
+        "w": "健康診断",
+        "r": "けんこうしんだん",
+        "vi": "khám sức khỏe định kỳ"
+      }
+    ]
+  },
+  {
+    "id": "n2-2018-07-m1-4",
+    "script_vi": [
+      "Tại ban giao lưu quốc tế của ủy ban nhân dân thành phố, một người đàn ông và một người phụ nữ đang nói chuyện với nhau. Người đàn ông từ bây giờ trước tiên phải làm gì?",
+      "Thưa trưởng phòng, về lớp học nấu ăn tháng tới ạ.",
+      "À, chuyện lớp học nấu món châu Á đúng không? Với tiêu chí là món ăn ai cũng có thể nấu tại nhà, chúng ta đã chốt thực đơn rồi nhỉ.",
+      "Vâng, tôi đã họp bàn với giảng viên và nhận được danh sách nguyên liệu rồi. Tôi phụ trách chuẩn bị gom đủ nguyên liệu cho số lượng người tham gia, nhưng có những nguyên liệu tôi chưa từng nghe thấy bao giờ, hình như phải đặt hàng từ xa mới có.",
+      "Cậu hãy trao đổi với giáo viên giảng dạy xem liệu có thể thay thế bằng những thứ mua được quanh đây không. Nếu thấy khó thì đành đổi thực đơn vậy.",
+      "Tôi hiểu rồi ạ.",
+      "Dù cách làm có đơn giản đi chăng nữa thì nguyên liệu cũng phải là thứ mua được ở quanh nhà chứ nhỉ.",
+      "Đúng vậy ạ. Nếu đổi thực đơn thì tôi cũng sẽ thông báo cho cả người tham gia nữa.",
+      "Người đàn ông từ bây giờ trước tiên phải làm gì?"
+    ],
+    "options_vi": [
+      "Trao đổi với giảng viên về nguyên liệu",
+      "Lập danh sách nguyên liệu",
+      "Tìm hiểu các nguyên liệu thay thế",
+      "Thông báo việc thay đổi thực đơn cho người tham gia"
+    ],
+    "explain_vi": "Khi nam nhân viên báo cáo có một số nguyên liệu lạ phải đặt mua từ xa, nữ trưởng phòng đã chỉ thị việc cần làm ngay bằng câu: 「その辺で買えるもので代わりにできないか、講師の先生に相談してください」 (Cậu hãy trao đổi với giáo viên giảng dạy xem liệu có thể thay thế bằng những thứ mua được quanh đây không). Việc đổi thực đơn hay thông báo cho người tham gia chỉ được tính đến sau khi đã trao đổi với giảng viên. Do đó, đáp án đúng là phương án số 1.",
+    "traps_vi": "Phương án 2: Danh sách nguyên liệu thì người đàn ông đã nhận từ giảng viên rồi (「材料のリストもらったんです」).\nPhương án 3: Trưởng phòng bảo đi hỏi giảng viên xem có thay thế được không chứ không bảo tự mình đi tra cứu tìm nguyên liệu.\nPhương án 4: Việc thông báo đổi thực đơn cho người tham gia chỉ thực hiện sau này nếu việc thương lượng không thành và thực đơn buộc phải thay đổi (「メニューが変更になったら、参加者にも知らせます」).",
+    "vocab": [
+      {
+        "w": "打ち合わせ",
+        "r": "うちあわせ",
+        "vi": "cuộc họp bàn, trao đổi trước"
+      },
+      {
+        "w": "揃える",
+        "r": "そろえる",
+        "vi": "gom lại, chuẩn bị sẵn sàng đầy đủ"
+      },
+      {
+        "w": "取り寄せる",
+        "r": "とりよせる",
+        "vi": "đặt hàng từ xa gửi về"
+      },
+      {
+        "w": "近所",
+        "r": "きんじょ",
+        "vi": "hàng xóm, vùng lân cận, quanh nhà"
+      }
+    ]
+  },
+  {
+    "id": "n2-2018-07-m1-5",
+    "script_vi": [
+      "Tại một buổi học nhóm của sinh viên, người dẫn chương trình đang phát biểu. Những người tham gia sau đây trước tiên sẽ làm gì? Cảm ơn các bạn hôm nay đã tham gia buổi học tập chung giữa các trường đại học. Sau đây chúng ta sẽ tiến hành thảo luận nhóm về các vấn đề mà thế giới đang phải đối mặt hiện nay để hiểu sâu hơn. Mọi người đều đã được chia vào các nhóm rồi nhỉ. Người có dấu tròn trên danh sách đã phát cho các bạn chính là trưởng nhóm. Các bạn sẽ tiến hành thảo luận xoay quanh trưởng nhóm. Hãy thảo luận về đề tài mà các bạn đã chọn từ trước, sau đó mỗi nhóm hãy tổng hợp ý kiến xem có thể có biện pháp ứng phó như thế nào rồi thuyết trình nhé. Trước khi vào nội dung chính, kết hợp với việc tự giới thiệu, các bạn hãy nói về đề tài nghiên cứu mà mình hiện đang thực hiện nhé. Hãy cùng thả lỏng tinh thần rồi sau đó chúng ta sẽ bước vào thảo luận.",
+      "Những người tham gia sau đây trước tiên sẽ làm gì?"
+    ],
+    "options_vi": [
+      "Quyết định trưởng nhóm",
+      "Chọn đề tài để thảo luận",
+      "Tổng hợp ý kiến và thuyết trình",
+      "Giới thiệu đề tài nghiên cứu của bản thân"
+    ],
+    "explain_vi": "Người dẫn chương trình hướng dẫn trước khi vào phần thảo luận chính thì mọi người cần làm việc này trước: 「本題に入る前に自己紹介も兼ねて、皆さんが今取り組んでいる研究テーマについて話してください」 (Trước khi vào nội dung chính, kết hợp với việc tự giới thiệu, các bạn hãy nói về đề tài nghiên cứu mà mình hiện đang thực hiện nhé). Các việc như phân nhóm, chỉ định trưởng nhóm và chọn đề tài thảo luận thì đều đã được thực hiện từ trước đó. Do đó, đáp án đúng là phương án số 4.",
+    "traps_vi": "Phương án 1: Trưởng nhóm đã được chỉ định sẵn bằng dấu tròn trên danh sách phát ra (「名簿に〇のついている人がグループのリーダーです」), không cần phải bầu chọn lại.\nPhương án 2: Đề tài thảo luận đã được các bạn chọn từ trước rồi (「予め、皆さんに選んでいただいた課題」).\nPhương án 3: Việc tổng hợp ý kiến và thuyết trình là bước sau cùng của buổi thảo luận (「グループごとに意見をまとめて発表してください」), không phải việc làm trước tiên.",
+    "vocab": [
+      {
+        "w": "諸問題",
+        "r": "しょもんだい",
+        "vi": "các vấn đề khác nhau"
+      },
+      {
+        "w": "名簿",
+        "r": "めいぼ",
+        "vi": "danh sách tên"
+      },
+      {
+        "w": "予め",
+        "r": "あらかじめ",
+        "vi": "trước, sẵn"
+      },
+      {
+        "w": "本題",
+        "r": "ほんだい",
+        "vi": "chủ đề chính"
+      },
+      {
+        "w": "兼ねる",
+        "r": "かねる",
+        "vi": "kiêm, kết hợp"
+      },
+      {
+        "w": "取り組む",
+        "r": "とりくむ",
+        "vi": "chuyên tâm, bắt tay giải quyết"
+      }
+    ]
+  }
+]

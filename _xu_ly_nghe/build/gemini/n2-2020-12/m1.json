@@ -1,0 +1,238 @@
+{
+ "n2-2020-12-m1-1": {
+  "script_vi": [
+   "Tại sân ga, một người phụ nữ và nhân viên nhà ga đang nói chuyện với nhau. Người phụ nữ sau đây trước tiên sẽ làm gì?",
+   "Xin lỗi anh, không biết có ai nhặt được chiếc ô màu đỏ bị bỏ quên không ạ? Tôi nhớ là đã để quanh đây nên vừa tìm thử nhưng không thấy. Chuyện từ khoảng một tiếng trước ạ...",
+   "Ô sao ạ? Vừa nãy có người dọn vệ sinh ở đây đấy, đồ bỏ quên tìm thấy thì được để ở văn phòng nhà ga nên chị hãy qua đó hỏi thử xem nhé. Ngay bên cạnh cửa soát vé đấy ạ.",
+   "Vâng, tôi cảm ơn anh.",
+   "Nếu ở văn phòng không có thì chị thử hỏi trung tâm đồ thất lạc ở ga Yamakawa bên cạnh xem sao nhé. Hiếm khi nhưng cũng có trường hợp người nhặt được đem nộp sang bên đó đấy.",
+   "Vâng, tôi hiểu rồi ạ.",
+   "Người phụ nữ sau đây trước tiên sẽ làm gì?"
+  ],
+  "options_vi": [
+   "Tìm đồ để quên ở sân ga",
+   "Hỏi người dọn vệ sinh xem có đồ để quên không",
+   "Hỏi xem có đồ để quên không ở văn phòng nhà ga",
+   "Liên hệ hỏi trung tâm đồ thất lạc"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 3. Người phụ nữ đang tìm chiếc ô màu đỏ để quên ở sân ga, và nhân viên nhà ga hướng dẫn rằng những đồ tìm thấy đều được gom về văn phòng ga: 「見つかった忘れ物は駅の事務所に置いてあるので行って聞いてみて下さい」 (Đồ để quên tìm thấy thì được để ở văn phòng nhà ga nên chị hãy qua đó hỏi thử xem). Do đó, hành động người phụ nữ cần làm ngay sau đây là đến văn phòng nhà ga để hỏi. Nếu ở đó không có thì sau đó mới tính đến việc hỏi trung tâm đồ thất lạc ở ga kế bên.",
+  "traps_vi": "Phương án 1: Người phụ nữ đã tự tìm kiếm quanh khu vực sân ga từ trước đó rồi nhưng không thấy nên mới đến hỏi nhân viên ga.\nPhương án 2: Nhân viên ga chỉ nhắc rằng lúc nãy có người dọn vệ sinh ở đó, chứ không bảo người phụ nữ đi tìm người dọn vệ sinh để hỏi.\nPhương án 4: Nhân viên ga nói nếu văn phòng ga không có thì mới liên hệ trung tâm đồ thất lạc ở ga Yamakawa bên cạnh sau, nên đây không phải việc làm trước tiên.",
+  "vocab": [
+   {
+    "w": "忘れ物",
+    "r": "わすれもの",
+    "vi": "đồ để quên, đồ thất lạc"
+   },
+   {
+    "w": "駅員",
+    "r": "えきいん",
+    "vi": "nhân viên nhà ga"
+   },
+   {
+    "w": "事務所",
+    "r": "じむしょ",
+    "vi": "văn phòng"
+   },
+   {
+    "w": "改札",
+    "r": "かいさつ",
+    "vi": "cửa soát vé"
+   },
+   {
+    "w": "問い合わせる",
+    "r": "といあわせる",
+    "vi": "liên hệ hỏi, hỏi thăm"
+   },
+   {
+    "w": "まれに",
+    "r": "まれに",
+    "vi": "hiếm khi"
+   }
+  ]
+ },
+ "n2-2020-12-m1-2": {
+  "script_vi": [
+   "Ở công ty, một người đàn ông và một người phụ nữ đang nói chuyện với nhau. Người đàn ông trước tiên sẽ làm gì để học ngoại ngữ?",
+   "Dạo trước tôi được trưởng phòng dặn là có thể sang năm sẽ đi làm việc ở nước ngoài nên hãy chuẩn bị trước đấy.",
+   "Thế à.",
+   "Tôi đang nghĩ là phải học ngoại ngữ ngay từ bây giờ, chị có cách nào hay không?",
+   "Ừm, công ty mình cũng có khóa đào tạo ngoại ngữ đúng không, anh có tham gia không?",
+   "Vì tôi hay phải làm thêm giờ với đi công tác nên khó mà tham gia được...",
+   "Vậy thì học từ xa chẳng phải rất tốt sao? Lúc di chuyển cũng học được, vả lại tôi biết có khóa vừa tốt vừa rẻ, lát nữa tôi gửi mail cho nhé?",
+   "Vâng, nhất định rồi. Tận dụng được thời gian hiệu quả thì hay quá.",
+   "Có điều cách đó thì quen nghe được chứ nói thì khó đấy. Sau này khi tai đã quen quen một chút rồi thì tôi sẽ giới thiệu bạn người nước ngoài cho mà gặp thử. Trò chuyện thì sẽ luyện được giao tiếp, thực hành vẫn là số một mà.",
+   "Chị chu đáo quá, phiền chị nhiều rồi. Khi nào quen hơn thì nhất định nhờ chị nhé.",
+   "Ngoài ra thì đăng ký thi chứng chỉ ngoại ngữ thử xem cũng tốt đấy chứ? Có mục tiêu thì dù học một mình cũng sẽ có động lực để tiếp tục.",
+   "Đúng vậy thật. Khi nào nâng cao năng lực hơn thì tôi sẽ thử làm xem sao.",
+   "Người đàn ông trước tiên sẽ làm gì để học ngoại ngữ?"
+  ],
+  "options_vi": [
+   "Tham gia khóa đào tạo của công ty",
+   "Tham gia học từ xa",
+   "Nói chuyện với bạn người nước ngoài",
+   "Đăng ký tham gia kỳ thi"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 2. Khi người phụ nữ gợi ý phương pháp học từ xa vì có thể tranh thủ học trong lúc di chuyển: 「じゃ、通信教育がいいんじゃない？移動中も勉強できるし」, người đàn ông đã hào hứng đồng ý ngay và nhờ gửi mail thông tin: 「ええ、是非」. Về việc gặp bạn người nước ngoài hay đăng ký thi chứng chỉ thì người đàn ông đều hẹn để sau này khi nào nghe quen hơn hoặc có thêm thực lực mới tiến hành. Vì vậy, việc người đàn ông làm trước tiên là học từ xa.",
+  "traps_vi": "Phương án 1: Công ty có khóa đào tạo ngoại ngữ nhưng người đàn ông không tham gia được vì thường xuyên phải làm thêm giờ và đi công tác.\nPhương án 3: Người đàn ông hẹn đợi khi nào tai nghe quen hơn một chút thì mới nhờ người phụ nữ giới thiệu bạn người nước ngoài để luyện nói chuyện.\nPhương án 4: Việc đăng ký thi chứng chỉ ngoại ngữ được người đàn ông hẹn là sau này khi nào tích lũy thêm năng lực thì mới thử sức.",
+  "vocab": [
+   {
+    "w": "海外勤務",
+    "r": "かいがいきんむ",
+    "vi": "làm việc ở nước ngoài"
+   },
+   {
+    "w": "通信教育",
+    "r": "つうしんきょういく",
+    "vi": "đào tạo từ xa, học từ xa"
+   },
+   {
+    "w": "有効",
+    "r": "ゆうこう",
+    "vi": "hiệu quả, hữu hiệu"
+   },
+   {
+    "w": "活用",
+    "r": "かつよう",
+    "vi": "tận dụng, vận dụng"
+   },
+   {
+    "w": "実践",
+    "r": "じっせん",
+    "vi": "thực hành, thực tiễn"
+   }
+  ]
+ },
+ "n2-2020-12-m1-3": {
+  "script_vi": [
+   "Ở công ty, một người phụ nữ và một người đàn ông đang nói chuyện với nhau. Người phụ nữ khi vào nhà kho phải bấm các nút ở lối vào theo thứ tự nào?",
+   "Xin lỗi anh, tôi muốn xuống nhà kho ở tầng hầm lấy tài liệu nhưng không biết cách mở cửa vào...",
+   "À, dạo gần đây quản lý thắt chặt hơn nên phải bấm các nút ở lối vào mới được đấy. Kho thì có 3 cái, của cô là số mấy?",
+   "Dạ, là số 2 ạ.",
+   "Thế thì mã kho là 002 nhé. Cần cả mã số bảo mật nữa đấy.",
+   "Thế ạ, vậy mã số bảo mật là gì ạ?",
+   "Là 725 đấy. Cô bấm các nút ở cửa theo thứ tự mã số bảo mật, nút mở, mã kho rồi nút mở nhé. Làm như vậy thì cửa sẽ mở ra ngay.",
+   "Mã số, rồi nút mở...",
+   "Sau đó thì bấm mã kho rồi bấm mở nhé.",
+   "Vâng, tôi hiểu rồi. Cảm ơn anh nhiều ạ.",
+   "Người phụ nữ khi vào nhà kho phải bấm các nút ở lối vào theo thứ tự nào?"
+  ],
+  "options_vi": [
+   "002 → Mở → 725",
+   "002 → Mở → 725 → Mở",
+   "725 → Mở → 002",
+   "725 → Mở → 002 → Mở"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 4. Người đàn ông hướng dẫn rất tường tận về thứ tự các nút cần bấm ở cửa để mở kho: 「ドアのボタンを暗証番号、開くのボタン、倉庫の番号、開くのボタンの順で押して」 (Hãy bấm các nút ở cửa theo thứ tự mã số bảo mật, nút mở, mã kho rồi nút mở). Trước đó, người đàn ông đã cung cấp mã số bảo mật là 725 và mã số của kho số 2 là 002. Do đó, thứ tự chính xác mà người phụ nữ phải bấm là 「725 → 開く → 002 → 開く」.",
+  "traps_vi": "Phương án 1: Nhầm lẫn đưa mã kho 002 lên bấm trước mã số bảo mật 725, đồng thời thiếu mất thao tác bấm nút mở ở bước cuối cùng.\nPhương án 2: Nhầm lẫn thứ tự khi bấm mã kho 002 trước mã số bảo mật 725, dù đã có 2 lần bấm nút mở.\nPhương án 3: Đúng thứ tự bấm mã bảo mật 725 trước rồi đến mã kho 002, nhưng lại bị thiếu thao tác bấm nút mở ở bước cuối cùng sau khi nhập xong mã kho.",
+  "vocab": [
+   {
+    "w": "倉庫",
+    "r": "そうこ",
+    "vi": "nhà kho"
+   },
+   {
+    "w": "管理",
+    "r": "かんり",
+    "vi": "quản lý"
+   },
+   {
+    "w": "暗証番号",
+    "r": "あんしょうばんごう",
+    "vi": "mã số bảo mật, mật mã"
+   },
+   {
+    "w": "順番",
+    "r": "じゅんばん",
+    "vi": "thứ tự, tuần tự"
+   }
+  ]
+ },
+ "n2-2020-12-m1-4": {
+  "script_vi": [
+   "Tại quầy lễ tân khách sạn, một người phụ nữ và một người đàn ông đang nói chuyện với nhau. Người phụ nữ sẽ dùng máy tính ở đâu?",
+   "Xin lỗi anh, ở đây có dịch vụ cho mượn máy tính không ạ? Tôi muốn làm việc ở trong phòng...",
+   "Thành thật xin lỗi quý khách. Khách sạn chúng tôi không có dịch vụ cho mượn máy, nhưng ở tầng 2 có trung tâm dịch vụ văn phòng ạ. Quý khách có thể sử dụng máy photocopy hay máy fax từ 9 giờ sáng đến 10 giờ tối, nhưng rất tiếc là chỉ còn khoảng 10 phút nữa là đóng cửa rồi ạ.",
+   "Vậy à. Thế ở gần đây có nơi nào dùng được máy tính không anh?",
+   "Nếu vậy thì đi bộ từ đây khoảng 3 phút có một quán cà phê internet ạ. À nhưng thưa quý khách, ở sảnh cũng có 1 chiếc máy tính. Nếu chỉ để chỉnh sửa văn bản thì quý khách có thể dùng được đấy ạ. À nhưng hiện tại đang có khách dùng mất rồi. Quý khách có muốn đợi không ạ?",
+   "Thôi không cần đâu. Tiện thể tôi cũng muốn đi bộ một chút nên tôi sẽ qua đó. Cảm ơn anh nhiều nhé.",
+   "Người phụ nữ sẽ dùng máy tính ở đâu?"
+  ],
+  "options_vi": [
+   "Phòng của mình",
+   "Trung tâm dịch vụ văn phòng",
+   "Quán cà phê internet",
+   "Sảnh khách sạn"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 3. Khách sạn không cho mượn máy tính về phòng, trung tâm dịch vụ văn phòng thì chỉ còn 10 phút nữa là đóng cửa, còn máy tính ở sảnh lại đang có người khác sử dụng. Khi nhân viên khách sạn gợi ý: 「こちらから3分ほど歩いたところにインターネットカフェがございます」 (Đi bộ từ đây khoảng 3 phút có một quán cà phê internet), người phụ nữ đã từ chối chờ máy ở sảnh và quyết định: 「いいです。ちょっと歩きたいし、行ってきます」 (Thôi không cần đâu, tôi cũng muốn đi bộ một chút nên tôi sẽ đi). Do đó, người phụ nữ sẽ đến quán cà phê internet để sử dụng máy tính.",
+  "traps_vi": "Phương án 1: Khách sạn không có dịch vụ cho khách mượn máy tính cá nhân để đem về phòng riêng làm việc.\nPhương án 2: Trung tâm dịch vụ văn phòng ở tầng 2 sắp đóng cửa, chỉ còn khoảng 10 phút nữa nên người phụ nữ không kịp dùng.\nPhương án 4: Máy tính ở sảnh chỉ có duy nhất 1 chiếc và đang có khách khác sử dụng, người phụ nữ không muốn mất thời gian chờ đợi nên đã từ chối.",
+  "vocab": [
+   {
+    "w": "貸し出し",
+    "r": "かしだし",
+    "vi": "cho mượn, cho thuê"
+   },
+   {
+    "w": "受付",
+    "r": "うけつけ",
+    "vi": "quầy lễ tân"
+   },
+   {
+    "w": "ビジネスセンター",
+    "r": "ビジネスセンター",
+    "vi": "trung tâm dịch vụ văn phòng"
+   },
+   {
+    "w": "インターネットカフェ",
+    "r": "インターネットカフェ",
+    "vi": "quán cà phê internet"
+   },
+   {
+    "w": "ロビー",
+    "r": "ロビー",
+    "vi": "tiền sảnh, sảnh đợi"
+   }
+  ]
+ },
+ "n2-2020-12-m1-5": {
+  "script_vi": [
+   "Tại thư viện, một nhân viên đang nói chuyện với những người tình nguyện viên. Những người tình nguyện viên sau đây sẽ làm gì?",
+   "Cảm ơn mọi người đã giúp đỡ sắp xếp sách. Trong chiếc thùng này có chứa những cuốn sách mới nhập về thư viện, nên tôi nhờ mọi người xem số hiệu trên nhãn dán ở sách rồi xếp sách vào giá có cùng số hiệu nhé. Số hiệu trên nhãn thể hiện lĩnh vực của sách. Trong tài liệu phát lúc nãy có ghi cách xem số hiệu nên mọi người hãy tham khảo. Ngoài ra, thực ra vẫn còn những cuốn sách chưa nhập xong dữ liệu và hiện tôi đang thao tác trên máy tính, xong cuốn nào tôi sẽ cho thêm vào thùng, nhờ mọi người giúp đỡ nhé.",
+   "Những người tình nguyện viên sau đây sẽ làm gì?"
+  ],
+  "options_vi": [
+   "Dán nhãn cho sách",
+   "Xếp sách lên giá của thư viện",
+   "Nhập dữ liệu của sách",
+   "Bỏ sách vào trong thùng"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 2. Nhân viên thư viện nhờ những người tình nguyện viên công việc xếp sách mới vào các giá sách tương ứng theo mã nhãn dán: 「本に貼ってあるラベルの番号を見て同じ番号の棚に入れる作業を皆さんにお願いします」 (Nhờ mọi người xem số hiệu trên nhãn dán ở sách rồi xếp sách vào giá có cùng số hiệu). Việc dán nhãn lên sách đã được hoàn thành từ trước, còn việc nhập dữ liệu sách vào máy vi tính thì do chính nhân viên thư viện đang làm. Vì vậy, công việc của các tình nguyện viên là xếp sách lên giá thư viện.",
+  "traps_vi": "Phương án 1: Nhãn dán đã được dán sẵn trên các cuốn sách mới từ trước rồi, tình nguyện viên chỉ cần nhìn mã số trên nhãn để phân loại.\nPhương án 3: Việc nhập dữ liệu sách vào máy tính đang do chính nhân viên thư viện trực tiếp thực hiện chứ không nhờ tình nguyện viên.\nPhương án 4: Sách mới đã được để sẵn trong thùng từ trước, và nhân viên thư viện nhập dữ liệu xong cuốn nào cũng sẽ tự bổ sung thêm vào thùng.",
+  "vocab": [
+   {
+    "w": "整理",
+    "r": "せいり",
+    "vi": "sắp xếp, chỉnh lý"
+   },
+   {
+    "w": "ボランティア",
+    "r": "ボランティア",
+    "vi": "tình nguyện viên"
+   },
+   {
+    "w": "ラベル",
+    "r": "ラベル",
+    "vi": "nhãn dán, tem nhãn"
+   },
+   {
+    "w": "棚",
+    "r": "たな",
+    "vi": "giá, kệ"
+   },
+   {
+    "w": "入力",
+    "r": "にゅうりょく",
+    "vi": "nhập liệu, nhập dữ liệu"
+   }
+  ]
+ }
+}

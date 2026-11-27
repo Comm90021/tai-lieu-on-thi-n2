@@ -1,0 +1,1162 @@
+{
+  "id": "n2-2025-12",
+  "ky": "2025-12",
+  "label": "12/2025",
+  "status": {
+    "audio": true,
+    "script": false,
+    "answers": true,
+    "vi": false
+  },
+  "mondai": [
+    {
+      "n": 1,
+      "kind": "課題理解",
+      "kind_vi": "Hiểu vấn đề",
+      "intro_audio": "audio/2025-12/m1-intro.mp3",
+      "instr_ja": "問題1では、まず質簡を聞いてください。それから話を聞いて、問題用紙の1から4の中から、最もよいものを一つ選んでください。",
+      "items": [
+        {
+          "id": "n2-2025-12-m1-1",
+          "no": "1",
+          "audio": "audio/2025-12/m1-1.mp3",
+          "dur": 99.844,
+          "answer_gap": 12.0,
+          "question_ja": "女の人はこの後、まず何をしますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "同意書にサインする",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "エプロンを着ける",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "ガラスの色を選ぶ",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "かびんの送料を払う",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 2,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m1-2",
+          "no": "2",
+          "audio": "audio/2025-12/m1-2.mp3",
+          "dur": 88.373,
+          "answer_gap": 12.0,
+          "question_ja": "男の店員はこれからまず、何をしなければなりませんか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "(hình 1)",
+              "vi": "",
+              "img": "audio/2025-12/img/m1-2.png"
+            },
+            {
+              "so": 2,
+              "text": "(hình 2)",
+              "vi": "",
+              "img": "audio/2025-12/img/m1-2.png"
+            },
+            {
+              "so": 3,
+              "text": "(hình 3)",
+              "vi": "",
+              "img": "audio/2025-12/img/m1-2.png"
+            },
+            {
+              "so": 4,
+              "text": "(hình 4)",
+              "vi": "",
+              "img": "audio/2025-12/img/m1-2.png"
+            }
+          ],
+          "answer": 2,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m1-3",
+          "no": "3",
+          "audio": "audio/2025-12/m1-3.mp3",
+          "dur": 96.156,
+          "answer_gap": 12.0,
+          "question_ja": "女の学生はパンフレットを作るために何をしますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "練習中の写真をとる",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "曲のしょうかい文を書く",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "先輩にげんこうをたのむ",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "表紙のデザイン案を作る",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 3,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m1-4",
+          "no": "4",
+          "audio": "audio/2025-12/m1-4.mp3",
+          "dur": 79.819,
+          "answer_gap": 12.0,
+          "question_ja": "スタッフはまず何をしますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "料理の道具を運ぶ",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "ゲームで使う道具を運ぶ",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "ゴミ箱を運ぶ",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "机を運ぶ",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m1-5",
+          "no": "5",
+          "audio": "audio/2025-12/m1-5.mp3",
+          "dur": 102.102,
+          "answer_gap": 12.0,
+          "question_ja": "男の人はこの後、まず何をしますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "しりょうをていせいする",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "参加者めいぼに名前を加える",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "名札を作成する",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "交流会をする店にれんらくする",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "kind": "ポイント理解",
+      "kind_vi": "Hiểu điểm chính",
+      "intro_audio": "audio/2025-12/m2-intro.mp3",
+      "instr_ja": "問題2では、まず質問を聞いてください。そのあと、問題用紙を見てください。読む時間があります。それから話を聞いて、問題用紙の1から4の中から、最もよいものを一つ選んでください。",
+      "items": [
+        {
+          "id": "n2-2025-12-m2-1",
+          "no": "1",
+          "audio": "audio/2025-12/m2-1.mp3",
+          "dur": 125.905,
+          "answer_gap": 12.0,
+          "question_ja": "男の人が新しい先生に1番必要だと考えている条件は何ですか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "長い間働けること",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "美術大学を卒業したこと",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "先生として教えた経験があること",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "子どもと接するのが好きなこと",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 3,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m2-2",
+          "no": "2",
+          "audio": "audio/2025-12/m2-2.mp3",
+          "dur": 125.911,
+          "answer_gap": 12.0,
+          "question_ja": "社長は家の庭で野菜が作るようになってよかったことは何だと言っていますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "きせつ感を味わえるようになったこと",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "子どもと過ごす時間が増えたこと",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "すーパーで野菜を買う必要がなくなったこと",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "体力がついたこと",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 2,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m2-3",
+          "no": "3",
+          "audio": "audio/2025-12/m2-3.mp3",
+          "dur": 103.277,
+          "answer_gap": 12.0,
+          "question_ja": "この選手は引退を決めた理由は何だと言っていますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "しどう者になる機会をもらったため",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "大学院に合格したため",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "国際大会で満足できる成績を出せたため",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "体力が落ちてきたため",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m2-4",
+          "no": "4",
+          "audio": "audio/2025-12/m2-4.mp3",
+          "dur": 124.043,
+          "answer_gap": 12.0,
+          "question_ja": "女の先輩はどんな点から今の会社を選んだと言っていますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "給料がいいかどうか",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "自宅でのきんむが可能かどうか",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "海外で働くチャンスがあるかどうか",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "休みが取りやすいかどうか",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 2,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m2-5",
+          "no": "5",
+          "audio": "audio/2025-12/m2-5.mp3",
+          "dur": 135.504,
+          "answer_gap": 12.0,
+          "question_ja": "社長はどうやって、パイナップルピザの売り上げを伸ばしたと言っていますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "無料のドリンクをつけたこと",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "強い印象をあたえる広告を出したこと",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "人気アイドルを広告に使ったこと",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "商品の価格を一時的に下げたこと",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 2,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m2-6",
+          "no": "6",
+          "audio": "audio/2025-12/m2-6.mp3",
+          "dur": 105.807,
+          "answer_gap": 12.0,
+          "question_ja": "男の人は自分にとって映画の一番の魅力は何だと言っていますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "共通の話題が持てること",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "自分の気持ちを切り替えられること",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "他人の人生を体験した気持ちになれること",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "いろいろな知識が身につけられること",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 4,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "kind": "概要理解",
+      "kind_vi": "Hiểu khái quát",
+      "intro_audio": "audio/2025-12/m3-intro.mp3",
+      "instr_ja": "問題3では、問題用紙に何もいんさつされていません。この問題は、全体としてうんな内容かを聞く問題です。話の前に質問はありません。まず話を聞いてください。それから、質問とせんたくしを聞いて、1から4の中から、最もよいものを一つえらんでください。",
+      "items": [
+        {
+          "id": "n2-2025-12-m3-1",
+          "no": "1",
+          "audio": "audio/2025-12/m3-1.mp3",
+          "dur": 93.85,
+          "answer_gap": 8.02,
+          "question_ja": "男の人は何について話していますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "性格に合わせた片付け方。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "片付けを苦手に感じる理由。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "片付けの効果。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "短い時間でうまく片付ける方法。",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 3,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m3-2",
+          "no": "2",
+          "audio": "audio/2025-12/m3-2.mp3",
+          "dur": 97.66,
+          "answer_gap": 8.032,
+          "question_ja": "男の人は自分が受けた研修についてどう言っていますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "前半も後半も満足した。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "前半も後半も期待外れだった。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "前半は満足したが、後半は期待外れだった。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "前半は期待外れだったが、後半は満足した。",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 4,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m3-3",
+          "no": "3",
+          "audio": "audio/2025-12/m3-3.mp3",
+          "dur": 99.76,
+          "answer_gap": 8.033,
+          "question_ja": "専門家は何について話していますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "親と子供が共に学ぶ必要性。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "親が子供を褒めるタイミング。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "親が子供を叱ることのデメリット。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "親が子供を注意する時、気をつけること。",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 4,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m3-4",
+          "no": "4",
+          "audio": "audio/2025-12/m3-4.mp3",
+          "dur": 96.97,
+          "answer_gap": 8.035,
+          "question_ja": "女の人は何について話していますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "液体石けんが選ばれる理由",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "人気のある石けんの種類。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "固形石けんのいいところ。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "目的に合わせた石けんの選び方。",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 3,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m3-5",
+          "no": "5",
+          "audio": "audio/2025-12/m3-5.mp3",
+          "dur": 123.1,
+          "answer_gap": 8.411,
+          "question_ja": "農家の男の人は何について話していますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "農業を長く続けることの大切さ。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "農業体験会を行う目的。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "美味しい野菜を作る努力。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "田舎に住むことのメリット。",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 2,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "kind": "即時応答",
+      "kind_vi": "Phản xạ tức thời",
+      "intro_audio": "audio/2025-12/m4-intro.mp3",
+      "instr_ja": "問題4では、問題用紙に何もいんさつされていません。まず文を聞いてください。それから、それに対する返事を聞いて、1から3の中から、最もよいものを一つ選んでください。",
+      "items": [
+        {
+          "id": "n2-2025-12-m4-1",
+          "no": "1",
+          "audio": "audio/2025-12/m4-1.mp3",
+          "dur": 36.89,
+          "answer_gap": 8.023,
+          "question_ja": "ねえ、今日の帰り、本屋行くついでにご飯でも食べない?",
+          "options": [
+            {
+              "so": 1,
+              "text": "じゃ、本屋に行く日を替えるんだね。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "え、本屋は行かなくてよくなったの?",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "うん、本屋の近くでいい店知っている。",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 3,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m4-2",
+          "no": "2",
+          "audio": "audio/2025-12/m4-2.mp3",
+          "dur": 34.35,
+          "answer_gap": 8.019,
+          "question_ja": "課長。こちら、春の新商品の企画書なんですが、ご覧いただけますか?",
+          "options": [
+            {
+              "so": 1,
+              "text": "すぐ、ご覧になりますよ。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "じゃ、今持ってきますね。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "いつまでに見ればいいですか?",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 3,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m4-3",
+          "no": "3",
+          "audio": "audio/2025-12/m4-3.mp3",
+          "dur": 34.45,
+          "answer_gap": 8.027,
+          "question_ja": "昨日のテニスの試合、負けちゃったけど自分の力を出し切ったよ。",
+          "options": [
+            {
+              "so": 1,
+              "text": "そんなにがっかりしないで。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "納得できる試合だったんだね。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "思うように力が出せなかったんだね。",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 2,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m4-4",
+          "no": "4",
+          "audio": "audio/2025-12/m4-4.mp3",
+          "dur": 36.24,
+          "answer_gap": 7.985,
+          "question_ja": "木村さん、新しい企画のことで相談に乗っていただけるとありがたいんですが。",
+          "options": [
+            {
+              "so": 1,
+              "text": "ちゃんと話を聞いてもらえたんですね。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "構いませんよ。いつがいいですか?",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "喜んでもらえて私もうれしいです。",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 2,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m4-5",
+          "no": "5",
+          "audio": "audio/2025-12/m4-5.mp3",
+          "dur": 35.0,
+          "answer_gap": 8.038,
+          "question_ja": "週末の旅行、バスが遅れて帰りの飛行機に乗り遅れるところでしたよ。",
+          "options": [
+            {
+              "so": 1,
+              "text": "間に合ってよかったですね。けっきよく",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "結局乗れなかったんですね。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "それで早く帰ってきたんですね。",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m4-6",
+          "no": "6",
+          "audio": "audio/2025-12/m4-6.mp3",
+          "dur": 33.73,
+          "answer_gap": 7.99,
+          "question_ja": "林さん、担当しているゲームの開発、スケジュール通り進んでいますか?",
+          "options": [
+            {
+              "so": 1,
+              "text": "スケジュール、変えましようか。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "今のところ、遅れはありません。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "これからスケジュールを組むんですね。",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 2,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m4-7",
+          "no": "7",
+          "audio": "audio/2025-12/m4-7.mp3",
+          "dur": 35.6,
+          "answer_gap": 8.032,
+          "question_ja": "小野さん。小野さんの卒業論文の締め切り、来週って言ってたよね。何とかなりそう?",
+          "options": [
+            {
+              "so": 1,
+              "text": "とにかく間に合わせるよ。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "それは心配だね。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "ん、期限のばしてもらえたの?",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m4-8",
+          "no": "8",
+          "audio": "audio/2025-12/m4-8.mp3",
+          "dur": 39.58,
+          "answer_gap": 7.989,
+          "question_ja": "青木さん。新商品発表の件、午後、私は本社から戻り次第打ち合わせをしましょう。",
+          "options": [
+            {
+              "so": 1,
+              "text": "あ、本社に行かれる月リにやった方がいいんですね。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "あ、今日はこちらには戻られないんですね。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "あ、午後戻られてからですね。",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 3,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m4-9",
+          "no": "9",
+          "audio": "audio/2025-12/m4-9.mp3",
+          "dur": 36.38,
+          "answer_gap": 8.025,
+          "question_ja": "今度の市民マラソン大会、年齢を問わず参加できるそうですね。",
+          "options": [
+            {
+              "so": 1,
+              "text": "あー、年齢に制限があるんですね。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "ん、何歳でもいいんですか。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "じゃ、親子では出られないんですね。",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 2,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m4-10",
+          "no": "10",
+          "audio": "audio/2025-12/m4-10.mp3",
+          "dur": 36.36,
+          "answer_gap": 8.023,
+          "question_ja": "会社の前にできた定食屋、値段が安いわりになかなかの味だったよ。",
+          "options": [
+            {
+              "so": 1,
+              "text": "安くておいしいなら、毎日でも行けそうね。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "えー、それは残念だったね。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "値段と味があってたんだね。",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m4-11",
+          "no": "11",
+          "audio": "audio/2025-12/m4-11.mp3",
+          "dur": 37.26,
+          "answer_gap": 8.387,
+          "question_ja": "10代がターゲットの新発売のゲーム、予想に反して各年代に受けていますね。",
+          "options": [
+            {
+              "so": 1,
+              "text": "意外ですね。なんででしよう。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "この結果を予想していたんですね。",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "思ったより厳しかったんですね。",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "kind": "統合理解",
+      "kind_vi": "Hiểu tổng hợp",
+      "intro_audio": "audio/2025-12/m5-intro.mp3",
+      "instr_ja": "問題5では、長めの話を聞きます。この問題には練習はありません。問題用紙にメモをとたてもかまいません。",
+      "items": [
+        {
+          "id": "n2-2025-12-m5-1",
+          "no": "1",
+          "audio": "audio/2025-12/m5-1.mp3",
+          "dur": 136.65,
+          "answer_gap": 8.373,
+          "question_ja": "この店では何を変えることにしましたか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "パンの値段",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "パンの大きさ",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "店の営業時間",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "小麦粉の種類",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 2,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m5-2-1",
+          "no": "2-1",
+          "audio": "audio/2025-12/m5-2.mp3",
+          "dur": 208.389,
+          "answer_gap": 12.0,
+          "question_ja": "女の人はどの自転車を買いますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "1番の自転車",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "2番の自転車",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "3番の自転車",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "4番の自転車",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 3,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        },
+        {
+          "id": "n2-2025-12-m5-2-2",
+          "no": "2-2",
+          "audio": "audio/2025-12/m5-2.mp3",
+          "dur": 208.389,
+          "answer_gap": 12.0,
+          "question_ja": "男の人はどの自転車を買いますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "1番の自転車",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "2番の自転車",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "3番の自転車",
+              "vi": "",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "4番の自転車",
+              "vi": "",
+              "img": null
+            }
+          ],
+          "answer": 2,
+          "script": [],
+          "explain_vi": "",
+          "traps_vi": "",
+          "vocab": []
+        }
+      ]
+    }
+  ]
+}

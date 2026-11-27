@@ -1,0 +1,232 @@
+{
+ "n2-2012-07-m3-1": {
+  "script_vi": [
+   "Bạn đang nghe một thông báo ở khu phố mua sắm.",
+   "Chúng tôi xin thông báo về lễ hội mùa hè phố Sakura dự kiến tổ chức vào ngày mai. Theo dự báo thời tiết, hiện có một cơn bão lớn đang đến gần, dự kiến ngày mai trời sẽ chuyển biến xấu ngay từ sáng. Việc trang trí cửa hàng, dựng sạp hàng cũng như chuẩn bị cho đợt giảm giá đều đã hoàn tất, phố Sakura chỉ còn chờ đón ngày mai, tuy nhiên vì sự an toàn của quý khách là trên hết nên chúng tôi vô cùng tiếc nuối khi phải quyết định hoãn sang cuối tuần sau. Kính mong toàn thể quý vị sẽ cùng nhau đến tham gia vào tuần tới.",
+   "Thông báo này nói về điều gì?",
+   "1. Thời tiết ngày mai.",
+   "2. Chuẩn bị cho lễ hội mùa hè.",
+   "3. Hoãn lễ hội mùa hè.",
+   "4. Thông báo giảm giá."
+  ],
+  "options_vi": [
+   "Thời tiết ngày mai.",
+   "Chuẩn bị cho lễ hội mùa hè.",
+   "Hoãn lễ hội mùa hè.",
+   "Thông báo giảm giá."
+  ],
+  "explain_vi": "Đây là dạng bài nắm bắt ý chính của đoạn thông báo, do đó đáp án đúng là phương án số 3. Người thông báo nêu lý do thời tiết xấu và nhấn mạnh quyết định quan trọng nhất: 「たいへん残念ですが来週末に延期することに決定いたしました」 (vô cùng tiếc nuối nhưng chúng tôi đã quyết định hoãn sang cuối tuần sau). Toàn bộ nội dung đều hướng đến việc báo tin hoãn lịch tổ chức lễ hội sang tuần tới. Các chi tiết khác như thời tiết hay công tác chuẩn bị chỉ đóng vai trò làm bối cảnh dẫn dắt.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì người nói nhắc đến việc thời tiết xấu do bão, nhưng thời tiết chỉ là nguyên nhân dẫn đến quyết định chứ không phải chủ đề chính của thông báo.\nPhương án 2: Dễ nhầm vì đoạn thông báo có kể về việc dựng sạp và chuẩn bị, nhưng các khâu đó đã làm xong xuôi hết rồi, không phải mục đích thông báo.\nPhương án 4: Dễ nhầm do từ 「セール」 (giảm giá) xuất hiện thoáng qua trong phần chuẩn bị, hoàn toàn không phải nội dung cốt lõi.",
+  "vocab": [
+   {
+    "w": "商店街",
+    "r": "しょうてんがい",
+    "vi": "khu phố mua sắm"
+   },
+   {
+    "w": "延期",
+    "r": "えんき",
+    "vi": "hoãn lại"
+   },
+   {
+    "w": "荒れる",
+    "r": "あれる",
+    "vi": "thời tiết chuyển biến xấu, giông bão"
+   },
+   {
+    "w": "屋台",
+    "r": "やたい",
+    "vi": "quán hàng rong, sạp bán đồ ăn ngoài trời"
+   },
+   {
+    "w": "お揃い",
+    "r": "おそろい",
+    "vi": "đông đủ, cùng nhau"
+   }
+  ]
+ },
+ "n2-2012-07-m3-2": {
+  "script_vi": [
+   "Người đàn ông và người phụ nữ đang nói chuyện về điện thoại di động.",
+   "Ủa, em đổi điện thoại mới rồi à?",
+   "Vâng, đúng vậy ạ. Em nghĩ dù sao thì chỉ cần một chiếc điện thoại mà làm được mọi thứ vẫn tiện hơn. Trước đây em cứ nghĩ chỉ cần tính năng tối thiểu là được. Cái này dùng được internet, nghe được nhạc và làm được nhiều việc khác nữa nên tiện lắm anh.",
+   "Thế à, nhưng nhiều tính năng quá thì chẳng phải dùng sẽ rất vất vả sao? Rốt cuộc rồi cũng chỉ dùng vài chức năng quen thuộc thôi.",
+   "Trước đây em cũng từng nghĩ vậy đấy. Thao tác mà phức tạp thì đúng là cuối cùng cũng chỉ dùng một số ít chức năng giới hạn thôi nhỉ. Thế nhưng, về điểm đó thì chiếc máy này lại khác hoàn toàn cơ.",
+   "Người phụ nữ nghĩ thế nào về chiếc điện thoại này?",
+   "1. Ít tính năng và dễ sử dụng.",
+   "2. Ít tính năng nhưng khó sử dụng.",
+   "3. Nhiều tính năng nhưng dễ sử dụng.",
+   "4. Nhiều tính năng và khó sử dụng."
+  ],
+  "options_vi": [
+   "Ít tính năng và dễ sử dụng.",
+   "Ít tính năng nhưng khó sử dụng.",
+   "Nhiều tính năng nhưng dễ sử dụng.",
+   "Nhiều tính năng và khó sử dụng."
+  ],
+  "explain_vi": "Đây là dạng câu hỏi yêu cầu nắm bắt quan điểm tổng thể của người phụ nữ, do đó đáp án đúng là phương án số 3. Người phụ nữ khen máy làm được rất nhiều việc: 「インターネットが使えたり、音楽が聞けたり、ほかにもいろいろなことができて便利よ」 (nhiều tính năng tiện lợi). Khi người đàn ông lo ngại nhiều tính năng sẽ khó dùng và thao tác phức tạp, người phụ nữ đã phản bác bằng câu then chốt: 「でも、その点、これは違うんだよね」 (nhưng về điểm đó thì chiếc này lại khác, ý nói thao tác không hề phức tạp, rất dễ dùng).",
+  "traps_vi": "Phương án 1: Dễ nhầm vì người phụ nữ có nhắc đến chuyện trước đây chỉ cần tính năng tối thiểu 「最低限の機能」, nhưng chiếc điện thoại mới hiện tại có rất nhiều tính năng.\nPhương án 2: Sai cả hai vế so với chiếc máy hiện tại của cô gái.\nPhương án 4: Dễ nhầm vì người đàn ông lo ngại nhiều tính năng sẽ khó dùng 「機能が多すぎて、大変」, nhưng người phụ nữ đã khẳng định máy này không hề bị như vậy.",
+  "vocab": [
+   {
+    "w": "最低限",
+    "r": "さいていげん",
+    "vi": "mức tối thiểu"
+   },
+   {
+    "w": "複雑",
+    "r": "ふくざつ",
+    "vi": "phức tạp"
+   },
+   {
+    "w": "限られる",
+    "r": "かぎられる",
+    "vi": "bị giới hạn, hạn chế"
+   },
+   {
+    "w": "操作",
+    "r": "そうさ",
+    "vi": "thao tác, cách sử dụng"
+   }
+  ]
+ },
+ "n2-2012-07-m3-3": {
+  "script_vi": [
+   "Bạn đang nghe một tin nhắn thoại trong hộp thư thoại.",
+   "Tôi là Sato đây. Hôm trước cảm ơn anh/chị đã rủ tôi đi nghe hòa nhạc nhé. Thứ Bảy tuần sau tôi cũng không vướng lịch gì, vả lại cũng lâu lắm rồi tôi chưa đi nghe hòa nhạc cổ điển nên nếu được thì tôi rất muốn đi cùng, thế nhưng nhà tôi dường như lại không mấy hứng thú, tính ông ấy thì thích nhạc trữ tình hơn là nhạc cổ điển. Thật ngại quá, hiếm khi được anh/chị mời như vậy, tôi rất muốn đi cùng nhưng một mình tôi đi thì hơi ngại. Lát nữa tôi sẽ gọi lại cho anh/chị sau nhé.",
+   "Nội dung của tin nhắn hộp thư thoại là gì?",
+   "1. Muốn rủ đi nghe hòa nhạc.",
+   "2. Có thể đi nghe buổi hòa nhạc được mời.",
+   "3. Không thể đi nghe buổi hòa nhạc được mời.",
+   "4. Muốn đổi lịch đi nghe hòa nhạc."
+  ],
+  "options_vi": [
+   "Muốn rủ đi nghe hòa nhạc.",
+   "Có thể đi nghe buổi hòa nhạc được mời.",
+   "Không thể đi nghe buổi hòa nhạc được mời.",
+   "Muốn đổi lịch đi nghe hòa nhạc."
+  ],
+  "explain_vi": "Đây là câu hỏi nắm bắt mục đích chính của lời nhắn, đáp án đúng là phương án số 3. Người phụ nữ cảm ơn lời mời và nói bản thân rất muốn đi, tuy nhiên chồng cô lại không thích đi và cô chốt lại lý do từ chối bằng câu then chốt: 「すみません、せつかくのお誘いなので、一緒したいんですが、私一人じゃちょっと」 (xin lỗi, dù rất muốn đi vì hiếm khi được mời, nhưng một mình tôi đi thì hơi ngại/không tiện). Điều này đồng nghĩa với việc cô không thể nhận lời đi buổi hòa nhạc đó.",
+  "traps_vi": "Phương án 1: Dễ nhầm do nghe thấy từ rủ rê 「お誘い」, nhưng thực tế người nói là người được mời chứ không phải người chủ động rủ.\nPhương án 2: Dễ nhầm vì đoạn đầu cô nói rảnh lịch 「予定も入っていませんし」 và rất muốn đi, nhưng đoạn sau cô đã khéo léo từ chối vì chồng không đi cùng.\nPhương án 4: Dễ nhầm do câu cuối cô bảo lát nữa gọi lại 「後でもう一度お電話します」, nhưng không hề có ý định dời hay đổi ngày hẹn.",
+  "vocab": [
+   {
+    "w": "留守番電話",
+    "r": "るすばんでんわ",
+    "vi": "hộp thư thoại, máy ghi âm tin nhắn tự động"
+   },
+   {
+    "w": "気が進まない",
+    "r": "きがすすまない",
+    "vi": "không hào hứng, không tha thiết"
+   },
+   {
+    "w": "歌謡曲",
+    "r": "かようきょく",
+    "vi": "nhạc pop truyền thống, nhạc trữ tình Nhật Bản"
+   },
+   {
+    "w": "せっかく",
+    "r": "せっかく",
+    "vi": "cất công, hiếm khi có dịp"
+   }
+  ]
+ },
+ "n2-2012-07-m3-4": {
+  "script_vi": [
+   "Tại căng tin công ty, một người phụ nữ và một người đàn ông đang nói chuyện.",
+   "Này, hôm qua phòng mình tổ chức tiệc chào mừng đấy.",
+   "À, tiệc cho trưởng phòng mới hả?",
+   "Ừ. Thế rồi, đợt trước em có bảo với anh là trưởng phòng ít nói mà hơi đáng sợ đúng không?",
+   "Ừ, em có bảo thế. Có vẻ hơi trầm tính đúng không.",
+   "Đúng là lúc đó em thấy vậy, nhưng lần đầu tiên nói chuyện ngoài lề công việc với ông ấy làm em bất ngờ luôn.",
+   "Chà, vậy là khác hẳn lúc làm việc sao?",
+   "Vâng, đề tài nói chuyện phong phú lắm, lại còn giỏi kể chuyện hài chọc cười mọi người nữa.",
+   "Ra là vậy. Có khi từ trước tới giờ là do ông ấy bị căng thẳng thôi nhỉ.",
+   "Người phụ nữ nghĩ thế nào về trưởng phòng?",
+   "1. Khác với ấn tượng trước đây, ông ấy là người vui vẻ hòa đồng.",
+   "2. Khác với ấn tượng trước đây, ông ấy là người u ám trầm tính.",
+   "3. Đúng như ấn tượng, ông ấy là người vui vẻ hòa đồng.",
+   "4. Đúng như ấn tượng, ông ấy là người u ám trầm tính."
+  ],
+  "options_vi": [
+   "Khác với ấn tượng trước đây, ông ấy là người vui vẻ hòa đồng.",
+   "Khác với ấn tượng trước đây, ông ấy là người u ám trầm tính.",
+   "Đúng như ấn tượng, ông ấy là người vui vẻ hòa đồng.",
+   "Đúng như ấn tượng, ông ấy là người u ám trầm tính."
+  ],
+  "explain_vi": "Đây là câu hỏi tìm hiểu ấn tượng thực tế của người phụ nữ về nhân vật, do đó đáp án đúng là phương án số 1. Trước đây cô từng có ấn tượng trưởng phòng là người lầm lì và đáng sợ: 「無口でちょっと怖い」. Tuy nhiên, sau khi tiếp xúc ngoài công việc, cô bất ngờ nhận ra con người thật của sếp: 「話題も豊富だし、冗談言って笑わせるのもうまいし」 (nhiều chủ đề nói chuyện, lại còn khéo nói đùa làm người khác bật cười), tức là một người rất vui tính, cởi mở, hoàn toàn trái ngược với ấn tượng ban đầu.",
+  "traps_vi": "Phương án 2: Bị ngược nghĩa ở vế sau vì người phụ nữ nhận ra sếp rất vui tính, hài hước chứ không hề trầm tính hay u ám.\nPhương án 3: Sai vì ban đầu cô từng nghĩ sếp khó gần, đáng sợ chứ không phải nghĩ sếp vui vẻ ngay từ đầu.\nPhương án 4: Dễ nhầm vì nghe thấy từ 「暗い」 (trầm tính, u ám) lúc nhắc lại chuyện cũ, nhưng thực tế sau buổi tiệc ấn tượng đó đã hoàn toàn thay đổi.",
+  "vocab": [
+   {
+    "w": "歓迎会",
+    "r": "かんげいかい",
+    "vi": "tiệc chào mừng"
+   },
+   {
+    "w": "無口",
+    "r": "むくち",
+    "vi": "ít nói, trầm lặng"
+   },
+   {
+    "w": "話題",
+    "r": "わだい",
+    "vi": "đề tài nói chuyện, chủ đề"
+   },
+   {
+    "w": "豊富",
+    "r": "ほうふ",
+    "vi": "phong phú, dồi dào"
+   },
+   {
+    "w": "冗談",
+    "r": "じょうだん",
+    "vi": "lời nói đùa, chuyện tiếu lâm"
+   }
+  ]
+ },
+ "n2-2012-07-m3-5": {
+  "script_vi": [
+   "Nhân viên cửa hàng điện máy đang thuyết minh về chiếc máy hút bụi mới.",
+   "Chiếc máy hút bụi này tiếng ồn rất nhỏ, dù dùng trong phòng đang xem tivi cũng không gây phiền hà gì. Thêm vào đó máy rất nhẹ, dù mang lên xuống cầu thang cũng vô cùng dễ dàng. Hơn nữa, điểm tuyệt vời nhất của sản phẩm này chính là không làm bẩn không khí trong phòng. Bụi bẩn khi vào trong máy hút bụi sẽ được phân tách thành rác và không khí sạch như thế này, chỉ có khí sạch mới thoát ra ngoài. Ừm, giá cả thì có hơi cao hơn một chút so với các sản phẩm từ trước tới nay, nhưng đây là sản phẩm chúng tôi rất muốn nhiệt tình giới thiệu cho cả những gia đình có em bé.",
+   "Nhân viên cửa hàng điện máy chủ yếu nói về điều gì?",
+   "1. Tính năng của máy hút bụi.",
+   "2. Giá của máy hút bụi.",
+   "3. Cách sử dụng máy hút bụi.",
+   "4. Người mua máy hút bụi."
+  ],
+  "options_vi": [
+   "Tính năng của máy hút bụi.",
+   "Giá của máy hút bụi.",
+   "Cách sử dụng máy hút bụi.",
+   "Người mua máy hút bụi."
+  ],
+  "explain_vi": "Đây là bài nghe hiểu khái quát toàn bài, đáp án đúng là phương án số 1. Người nhân viên tập trung giới thiệu hàng loạt đặc tính ưu việt của máy hút bụi mới như chạy êm 「騒音が小さく」, trọng lượng nhẹ 「とても軽く」, và đặc biệt là cơ chế lọc sạch không khí: 「一番すばらしい点はですね、部屋の空気を汚さないことです」. Tất cả các nội dung này đều thuộc về tính năng, công năng của chiếc máy hút bụi.",
+  "traps_vi": "Phương án 2: Dễ nhầm vì người bán có nhắc 「価格は少し高め」 (giá hơi đắt), nhưng giá cả chỉ được đề cập lướt qua ở một câu ngắn cuối bài.\nPhương án 3: Dễ nhầm do có nhắc đến việc mang vác cầu thang hay phân tách bụi bẩn, nhưng bài không hề hướng dẫn các bước thao tác hay cách bấm nút sử dụng máy.\nPhương án 4: Dễ nhầm vì cuối bài có nói sản phẩm khuyên dùng cho gia đình có trẻ nhỏ 「赤ちゃんがいるご家庭」, nhưng đó chỉ là gợi ý đối tượng khách hàng chứ không phải chủ đề chính xuyên suốt bài thuyết minh.",
+  "vocab": [
+   {
+    "w": "騒音",
+    "r": "そうおん",
+    "vi": "tiếng ồn"
+   },
+   {
+    "w": "邪魔",
+    "r": "じゃま",
+    "vi": "cản trở, quấy rầy, làm phiền"
+   },
+   {
+    "w": "持ち運ぶ",
+    "r": "もちはこぶ",
+    "vi": "mang theo, xách đi, vận chuyển"
+   },
+   {
+    "w": "汚す",
+    "r": "よごす",
+    "vi": "làm bẩn, làm ô nhiễm"
+   },
+   {
+    "w": "お薦め",
+    "r": "おすすめ",
+    "vi": "gợi ý, giới thiệu, khuyên dùng"
+   }
+  ]
+ }
+}

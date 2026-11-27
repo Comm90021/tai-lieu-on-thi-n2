@@ -1,0 +1,230 @@
+{
+ "n2-2010-12-m1-1": {
+  "script_vi": [
+   "Ở trường đại học, một nữ sinh và một nam sinh đang nói chuyện với nhau. Bạn nữ sinh sau đây sẽ làm gì?",
+   "Này, cậu đã viết báo cáo môn kinh tế học chưa?",
+   "Chưa, tớ vẫn đang viết dở.",
+   "Hạn chót là thứ Tư tuần sau nhỉ. Tớ không tìm thấy tài liệu tham khảo cho báo cáo nên đang gặp rắc rối đây, dù cũng đã thử tra trên mạng một chút rồi.",
+   "Tớ đã mua cuốn sách Nhập môn kinh tế học mà thầy giáo từng nhắc tới đấy. Ban đầu tớ cũng định tra trên mạng rồi viết, nhưng thấy quả nhiên khó mà viết tốt được.",
+   "Cậu có mang cuốn đó ở đây không?",
+   "Ừ, tớ có mang theo đây này.",
+   "Này, ngại quá nhưng cho tớ mượn một ngày thôi có được không?",
+   "A, hôm nay tớ cũng định vừa nhìn cuốn này vừa viết báo cáo... Cuốn này ở thư viện cũng có đấy, cậu thử đến đó mượn xem.",
+   "Thế à, để tớ thử đến xem sao.",
+   "Ừ. Vở ghi chép trên lớp tham khảo cũng được lắm đấy.",
+   "Ừ, đúng thế nhỉ. Tớ cũng đã xem thử vở ghi rồi. Cảm ơn cậu nhé.",
+   "Bạn nữ sinh sau đây sẽ làm gì?"
+  ],
+  "options_vi": [
+   "Tra cứu trên mạng",
+   "Mượn sách từ bạn nam sinh",
+   "Đến thư viện mượn sách",
+   "Xem vở ghi chép bài giảng"
+  ],
+  "explain_vi": "Nữ sinh gặp khó khăn trong việc tìm tài liệu và ngỏ ý mượn cuốn sách giáo khoa của bạn nam, nhưng bạn nam từ chối vì hôm nay bản thân cũng cần dùng để viết báo cáo. Sau đó, nam sinh gợi ý ở thư viện có cuốn sách đó 「この本、図書館にあったから、借りたら」 (Cuốn này ở thư viện có đấy, cậu thử đến đó mượn xem), và nữ sinh đã đồng ý 「そっか、行ってみる」 (Thế à, để tớ thử đến xem sao). Như vậy, việc mà nữ sinh sẽ làm sau đây là đến thư viện để mượn sách, đáp án đúng là phương án số 3. Các việc khác như tra trên mạng hay xem vở ghi chép thì bạn nữ đều đã làm từ trước đó rồi.",
+  "traps_vi": "Phương án 1: Nữ sinh nói rằng mình đã tra thử trên mạng từ trước rồi 「インターネットでちょっと調べてみたんだけど」 nhưng không đem lại kết quả như ý.\nPhương án 2: Nữ sinh có hỏi mượn bạn nam 「一日だけ借りられない」 nhưng bạn nam từ chối vì hôm nay chính cậu ấy cũng phải dùng cuốn sách đó để viết báo cáo.\nPhương án 4: Nam sinh có khuyên nên xem vở ghi chép, nhưng nữ sinh cho biết mình cũng đã xem qua vở ghi từ trước rồi 「わたしも、ノートは見てみたんだ」.",
+  "vocab": [
+   {
+    "w": "締め切り",
+    "r": "しめきり",
+    "vi": "hạn chót, kỳ hạn"
+   },
+   {
+    "w": "参考資料",
+    "r": "さんこうしりょう",
+    "vi": "tài liệu tham khảo"
+   },
+   {
+    "w": "途中",
+    "r": "とちゅう",
+    "vi": "giữa chừng, đang dở"
+   }
+  ]
+ },
+ "n2-2010-12-m1-2": {
+  "script_vi": [
+   "Tại công ty, một người đàn ông và một người phụ nữ đang nói chuyện về chuyến công tác. Người phụ nữ sau đây phải làm gì?",
+   "Chuyến công tác đã sang tuần sau rồi nhỉ. Mẫu sản phẩm mới mang đi công tác đã gửi đến chưa?",
+   "Dạ chưa, vẫn chưa tới ạ. Dự kiến là sẽ đến trong tuần này nhưng mà...",
+   "Ừm, thế thì bất an lắm. Cô gọi điện cho nhà máy một lần nữa để xác nhận lại giúp tôi nhé.",
+   "Vâng ạ.",
+   "Còn nữa, tài liệu giới thiệu sản phẩm. Lần trước có phần bị nhận xét là khó hiểu đúng không, cô đã sửa chỗ đó chưa?",
+   "Dạ, tôi đã chỉnh sửa và đặt sẵn ở bàn làm việc rồi ạ. Tôi nghĩ lần này sẽ tạo được ấn tượng tốt với khách hàng.",
+   "A, thế à. Cảm ơn cô. Lát nữa tôi sẽ xem qua. Vé máy bay đã lấy được rồi chứ?",
+   "Dạ vâng, tôi đã đặt trước rồi ạ.",
+   "Người phụ nữ sau đây phải làm gì?"
+  ],
+  "options_vi": [
+   "Giao mẫu sản phẩm",
+   "Gọi điện thoại cho nhà máy",
+   "Sửa lại tài liệu",
+   "Đặt vé máy bay"
+  ],
+  "explain_vi": "Khi được hỏi về hàng mẫu mang đi công tác, người phụ nữ báo là chưa tới nên người đàn ông thấy lo lắng và yêu cầu 「もう一度工場に電話して確認入れといて」 (Cô gọi điện cho nhà máy một lần nữa để xác nhận lại giúp tôi). Người phụ nữ đã nhận lời 「はい」, do đó việc cô phải làm sau đây là gọi điện thoại cho nhà máy, đáp án đúng là phương án số 2. Các đầu việc khác như chỉnh sửa tài liệu hay đặt vé máy bay thì người phụ nữ đều đã hoàn thành từ trước cuộc nói chuyện.",
+  "traps_vi": "Phương án 1: Nhà máy là bên gửi mẫu đến cho công ty chứ người phụ nữ không phải người đi giao mẫu sản phẩm.\nPhương án 3: Tài liệu giới thiệu sản phẩm đã được người phụ nữ sửa xong và đặt sẵn ở bàn làm việc 「修正して机の所に置いておきました」.\nPhương án 4: Vé máy bay cũng đã được người phụ nữ hoàn thành việc đặt trước từ trước đó 「予約してあります」.",
+  "vocab": [
+   {
+    "w": "出張",
+    "r": "しゅっちょう",
+    "vi": "chuyến công tác"
+   },
+   {
+    "w": "サンプル",
+    "r": "サンプル",
+    "vi": "hàng mẫu, mẫu thử"
+   },
+   {
+    "w": "好印象",
+    "r": "こういんしょう",
+    "vi": "ấn tượng tốt"
+   },
+   {
+    "w": "修正",
+    "r": "しゅうせい",
+    "vi": "chỉnh sửa, sửa đổi"
+   }
+  ]
+ },
+ "n2-2010-12-m1-3": {
+  "script_vi": [
+   "Qua điện thoại, một người phụ nữ và một người đàn ông đang nói chuyện với nhau. Người phụ nữ sau đây sẽ làm gì?",
+   "Vâng, alo.",
+   "Xin lỗi vì tớ đến muộn. Cậu đang ở đâu thế?",
+   "Đang ở trước rạp chiếu phim, nhưng mà hôm nay hình như nghỉ chiếu rồi. - Nam: Hả?",
+   "Biết làm sao bây giờ.",
+   "Xin lỗi nhé, giá mà tớ tìm hiểu trước thì tốt. À thì, đi bộ tầm 10 phút nữa cũng có một rạp khác đấy.",
+   "Ừ.",
+   "Chỗ đó thế nào nhỉ, tớ nghĩ chỗ đó đang mở cửa đấy.",
+   "Ừ. Tớ không rõ nhưng trước mắt cứ thử đến đó xem sao nhé?",
+   "Vậy cậu đi trước đi. Cậu biết chỗ rồi đúng không? - Hả, tớ không biết đâu. Tớ đợi ở đây nhé.",
+   "Nhưng mà trời lạnh đấy. Cậu cứ vào hiệu sách quen thuộc mà đợi đi.",
+   "Tớ hiểu rồi. Chỗ ngay phía dưới quán cà phê nhỉ. Vậy lát nữa gặp nhé.",
+   "Người phụ nữ sau đây sẽ làm gì?"
+  ],
+  "options_vi": [
+   "Đợi ở trước rạp chiếu phim hiện tại",
+   "Đợi ở rạp chiếu phim còn lại",
+   "Đợi ở hiệu sách",
+   "Đợi ở quán cà phê"
+  ],
+  "explain_vi": "Rạp chiếu phim hiện tại bị đóng cửa và người phụ nữ định đứng đợi ở đó vì không biết đường đến rạp khác. Tuy nhiên, người đàn ông bảo trời lạnh nên đề nghị cô vào hiệu sách quen thuộc mà đợi 「でも、寒いから。いつもの本屋に入ってて」 (Nhưng mà trời lạnh đấy. Cậu cứ vào hiệu sách quen thuộc mà đợi đi). Người phụ nữ đã đồng ý 「分かった」, vì vậy việc cô sẽ làm sau đây là vào đợi ở hiệu sách, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Ban đầu người phụ nữ định đứng đợi ở đây nhưng người nam khuyên không nên vì trời lạnh và bảo vào hiệu sách.\nPhương án 2: Người nam bảo người nữ đến rạp chiếu phim thứ hai trước nhưng người nữ nói mình không biết đường nên không đi.\nPhương án 4: Quán cà phê chỉ được người phụ nữ nhắc tới làm mốc vị trí để xác nhận lại vị trí của hiệu sách 「喫茶店の下のところだね」 (Chỗ ngay phía dưới quán cà phê nhỉ) chứ không phải cô vào đó đợi.",
+  "vocab": [
+   {
+    "w": "とりあえず",
+    "r": "とりあえず",
+    "vi": "trước mắt, tạm thời"
+   },
+   {
+    "w": "調べる",
+    "r": "しらべる",
+    "vi": "tra cứu, tìm hiểu"
+   },
+   {
+    "w": "喫茶店",
+    "r": "きっさてん",
+    "vi": "quán cà phê"
+   }
+  ]
+ },
+ "n2-2010-12-m1-5": {
+  "script_vi": [
+   "Tại công ty, một người phụ nữ và một người đàn ông đang nói chuyện về buổi tập huấn. Người phụ nữ phải sửa danh sách người tham gia như thế nào?",
+   "Dạ, về danh sách người tham gia buổi tập huấn ngày mai ạ...",
+   "À, cái đó hả. Không có ai hủy tham gia đâu, nhưng hôm nay có người mới đăng ký tham gia nên cô thêm vào giúp tôi nhé?",
+   "Vâng ạ.",
+   "Với lại danh sách đó sẽ phát cho người tham gia đúng không nhỉ?",
+   "Dạ vâng.",
+   "Vì có vấn đề quyền riêng tư, liệu không nên đưa địa chỉ email vào có tốt hơn không?",
+   "À, việc đó thì lần này em đã nhận được sự đồng ý của tất cả mọi người rồi ạ.",
+   "À, vậy à.",
+   "Dạ. Còn về thứ tự trong danh sách thì có nên xếp theo thứ tự bảng chữ cái không ạ?",
+   "Không, việc đó thì không cần đâu.",
+   "Vâng, vậy em sẽ nhập lại rồi mang đến cho anh ạ.",
+   "Ừ, nhờ cô nhé.",
+   "Người phụ nữ phải sửa danh sách người tham gia như thế nào?"
+  ],
+  "options_vi": [
+   "Xóa tên những người đã hủy",
+   "Thêm người tham gia vào",
+   "Xóa địa chỉ email",
+   "Sắp xếp lại thứ tự tên"
+  ],
+  "explain_vi": "Người đàn ông báo rằng hôm nay có người mới đăng ký tham gia và yêu cầu người phụ nữ thêm người đó vào danh sách 「今日参加を申し込んできた人がいたから、付け加えといてくれない」 (Hôm nay có người mới đăng ký tham gia nên cô thêm vào giúp tôi nhé). Do đó, cách sửa đổi duy nhất mà người phụ nữ phải thực hiện là thêm người tham gia vào danh sách, đáp án đúng là phương án số 2. Những nội dung chỉnh sửa khác như xóa email hay sắp xếp lại tên theo thứ tự đều không cần thực hiện.",
+  "traps_vi": "Phương án 1: Người đàn ông nói rõ là không có ai hủy tham gia cả 「取り消しの人はいない」.\nPhương án 3: Người đàn ông có băn khoăn về vấn đề riêng tư của địa chỉ email, nhưng người phụ nữ giải thích là đã xin phép và được sự đồng ý của tất cả mọi người nên giữ nguyên.\nPhương án 4: Người phụ nữ chủ động hỏi có cần xếp lại tên theo thứ tự bảng chữ cái không nhưng người đàn ông bảo không cần 「いや、それはいいよ」.",
+  "vocab": [
+   {
+    "w": "研修会",
+    "r": "けんしゅうかい",
+    "vi": "buổi tập huấn, khóa đào tạo"
+   },
+   {
+    "w": "申し込む",
+    "r": "もうしこむ",
+    "vi": "đăng ký"
+   },
+   {
+    "w": "付け加える",
+    "r": "つけくわえる",
+    "vi": "thêm vào, bổ sung"
+   },
+   {
+    "w": "プライバシー",
+    "r": "プライバシー",
+    "vi": "quyền riêng tư"
+   }
+  ]
+ },
+ "n2-2010-12-m1-4": {
+  "script_vi": [
+   "Tại một cơ sở chăm sóc người cao tuổi, một người phụ nữ đang giải thích công việc cho một người đàn ông. Người đàn ông trước tiên sẽ làm gì?",
+   "Chào buổi sáng. Cảm ơn anh hôm nay đã tham gia hoạt động tình nguyện. Trước hết tôi xin giải thích đơn giản những việc cần nhờ nhé.",
+   "Vâng.",
+   "Hôm nay nhờ anh hỗ trợ chăm sóc cho cụ Kimura. Cụ Kimura có dùng xe lăn nên khi di chuyển trong phòng nhờ anh đẩy xe lăn giúp cụ.",
+   "Vâng.",
+   "Cụ rất thích đi dạo nên đến chiều anh cùng cụ ra vườn đi dạo nhé.",
+   "Vâng, tôi hiểu rồi. À, tôi chưa quen lắm với việc đẩy xe lăn...",
+   "Vậy thì trước khi đến chỗ cụ Kimura, chúng ta cùng luyện tập nhé.",
+   "Cảm ơn chị rất nhiều.",
+   "Sau đó, đến giờ ăn trưa thì anh ngồi cạnh hỗ trợ cụ dùng bữa giúp tôi.",
+   "Vâng.",
+   "Thêm nữa là trước khi về, anh hãy ghi lại nhật ký trong ngày vào tập hồ sơ này nhé. Trăm sự nhờ anh.",
+   "Người đàn ông trước tiên sẽ làm gì?"
+  ],
+  "options_vi": [
+   "Cùng đi dạo",
+   "Luyện tập đẩy xe lăn",
+   "Hỗ trợ bữa ăn",
+   "Ghi chép về bữa ăn"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 2. Sau khi người phụ nữ giao nhiệm vụ hỗ trợ cụ Kimura đẩy xe lăn, người đàn ông bày tỏ sự lo lắng rằng mình chưa quen với việc này. Ngay lập tức người phụ nữ bảo 「では、木村さんのところに行く前に練習しましよう。」 (Vậy thì trước khi đến chỗ cụ Kimura, chúng ta cùng luyện tập nhé). Như vậy, việc đầu tiên người đàn ông phải làm ngay bây giờ là tập đẩy xe lăn trước khi đi gặp cụ Kimura. Các việc khác như đi dạo, hỗ trợ ăn uống hay ghi chép đều diễn ra vào buổi trưa, buổi chiều hoặc trước khi về.",
+  "traps_vi": "Phương án 1: Đi dạo ở vườn là việc được dặn làm vào buổi chiều (「午後にでも」), không phải việc làm ngay trước tiên.\nPhương án 3: Hỗ trợ ăn uống chỉ thực hiện khi đến giờ cơm trưa (「昼食の時」), sau khi đã qua chỗ cụ Kimura.\nPhương án 4: Việc ghi chép hồ sơ là làm vào cuối ngày trước khi ra về (「帰る前に一日の記録をこのファイルに書き込んでください」), hơn nữa là ghi lại hoạt động cả ngày chứ không chỉ riêng bữa ăn.",
+  "vocab": [
+   {
+    "w": "介護施設",
+    "r": "かいごしせつ",
+    "vi": "cơ sở chăm sóc/viện dưỡng lão"
+   },
+   {
+    "w": "車椅子",
+    "r": "くるまいす",
+    "vi": "xe lăn"
+   },
+   {
+    "w": "お世話",
+    "r": "おせわ",
+    "vi": "sự chăm sóc, hỗ trợ"
+   },
+   {
+    "w": "慣れる",
+    "r": "なれる",
+    "vi": "quen với, thành thạo"
+   },
+   {
+    "w": "書き込む",
+    "r": "かきこむ",
+    "vi": "viết vào, điền vào"
+   }
+  ]
+ }
+}

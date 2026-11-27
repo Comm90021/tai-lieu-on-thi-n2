@@ -1,0 +1,241 @@
+{
+ "n2-2014-12-m1-1": {
+  "script_vi": [
+   "Tại công ty, một người đàn ông và một người phụ nữ đang nói chuyện. Người phụ nữ sẽ làm gì trước tiên?",
+   "Này Kimura, về việc giám đốc tổng công ty đến đây thị sát, lịch trình bị đẩy sớm lên tuần sau, cô đã biết chưa?",
+   "Vâng, tôi đã nghe rồi ạ. Việc đặt phòng khách sạn tôi đã đổi lại rồi. Phòng họp tôi cũng đã đổi rồi ạ.",
+   "Thế à. Việc liên lạc với nhà máy tham quan cũng xong rồi chứ nhỉ?",
+   "Vâng, xong rồi ạ. Chỉ có điều việc chuẩn bị tài liệu thì mãi mà chưa...",
+   "Hả, phải làm cho kịp đấy nhé.",
+   "Vâng, tôi sẽ làm gấp. À, số người đến là 3 người tính cả giám đốc đúng không ạ?",
+   "À, cô chưa nghe à? Thành 4 người rồi đấy, tăng thêm rồi. Á, chỗ ở có ổn không?",
+   "Ôi, chuyện đó tôi chưa được nghe ạ.",
+   "Vậy à. Thế thì hãy làm việc đó trước đi.",
+   "Vâng.",
+   "Người phụ nữ sẽ làm gì trước tiên?"
+  ],
+  "options_vi": [
+   "Thay đổi đặt phòng khách sạn",
+   "Thay đổi đặt phòng họp",
+   "Liên lạc tới nhà máy",
+   "Chuẩn bị tài liệu"
+  ],
+  "explain_vi": "Người phụ nữ ban đầu đã đổi đặt phòng khách sạn và phòng họp từ trước, việc liên lạc với nhà máy cũng đã hoàn tất. Tuy nhiên, khi biết số người đến thị sát tăng từ 3 lên 4 người, người đàn ông lo lắng về chỗ ở và chỉ thị: 「じゃ、先にそっちからやって。」 (Thế thì hãy làm việc đó trước đi). Việc đó ở đây chính là xử lý lại chỗ nghỉ khách sạn do có thêm người phát sinh. Do đó, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Dù số lượng người tăng lên nhưng người đàn ông chỉ đặc biệt hỏi và yêu cầu ưu tiên giải quyết chỗ ở 「泊まるとこ、大丈夫?」 chứ không nhắc đến việc đổi phòng họp trước.\nPhương án 3: Việc liên lạc với nhà máy tham quan đã được hoàn thành xong xuôi từ trước như người phụ nữ xác nhận 「はい、済んでいます。」.\nPhương án 4: Việc chuẩn bị tài liệu dù đang bị chậm và cần gấp rút hoàn thành, nhưng người đàn ông đã yêu cầu ưu tiên giải quyết chỗ ở trước 「先にそっちからやって。」 nên việc chuẩn bị tài liệu sẽ làm sau.",
+  "vocab": [
+   {
+    "w": "視察",
+    "r": "しさつ",
+    "vi": "thị sát, khảo sát"
+   },
+   {
+    "w": "早まる",
+    "r": "はやまる",
+    "vi": "bị đẩy sớm lên (lịch trình)"
+   },
+   {
+    "w": "伺う",
+    "r": "うかがう",
+    "vi": "nghe, hỏi (khiêm nhường ngữ)"
+   },
+   {
+    "w": "済む",
+    "r": "すむ",
+    "vi": "xong, hoàn tất"
+   },
+   {
+    "w": "間に合わせる",
+    "r": "まにあわせる",
+    "vi": "làm cho kịp thời gian"
+   }
+  ]
+ },
+ "n2-2014-12-m1-2": {
+  "script_vi": [
+   "Tại trường đại học, một cô giáo và một nam sinh viên đang nói chuyện. Sinh viên sẽ thay đổi kế hoạch khảo sát bằng bảng hỏi như thế nào?",
+   "Bản kế hoạch khảo sát bằng bảng hỏi cho khóa luận tốt nghiệp, hôm qua cô đã xem lướt qua rồi.",
+   "Vâng ạ.",
+   "Đối tượng khảo sát là người đi làm ở độ tuổi 20 thì góc nhìn chọn đề tài khá tốt, nhưng mà nam 10 người, nữ 10 người thì...",
+   "Em xin lỗi. Người quen đi làm của em chỉ có tầm chừng đó thôi ạ.",
+   "Về phần câu hỏi thì nội dung thú vị, số lượng hạng mục câu hỏi cũng khá nhiều, nếu điều tra cẩn thận theo cái này thì cô nghĩ sẽ làm rõ được nhiều điều, nhưng tiếc thật đấy. Cứ bảo vì ít người quen mà làm ngần này thì làm sao mà phân tích được chứ.",
+   "Vâng...",
+   "Em hãy nhờ các đàn anh/chị (senpai) đã tốt nghiệp trả lời giúp hoặc giới thiệu thêm người để giải quyết điểm này đi nhé.",
+   "Em hiểu rồi ạ.",
+   "Sinh viên sẽ thay đổi kế hoạch khảo sát bằng bảng hỏi như thế nào?"
+  ],
+  "options_vi": [
+   "Thay đổi độ tuổi của đối tượng khảo sát",
+   "Tăng số lượng đối tượng khảo sát",
+   "Thay đổi nội dung câu hỏi",
+   "Tăng số lượng hạng mục câu hỏi"
+  ],
+  "explain_vi": "Cô giáo nhận xét việc chọn đối tượng ở độ tuổi 20 cũng như nội dung và số lượng câu hỏi đều ổn, nhưng số lượng mẫu khảo sát quá ít (chỉ có 10 nam và 10 nữ) thì không thể phân tích số liệu được. Cô giáo yêu cầu sinh viên khắc phục điểm này bằng cách: 「卒業した先輩にこたえてもらうとか、紹介してもらうとかしてこの点を解決してください。」 (Em hãy nhờ các đàn anh/chị đã tốt nghiệp trả lời giúp hoặc giới thiệu thêm người để giải quyết điểm này nhé). Điều này đồng nghĩa với việc nam sinh viên phải tìm thêm người để tăng số lượng đối tượng khảo sát. Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Cô giáo khen việc chọn đối tượng ở độ tuổi 20 là một ý tưởng chọn đề tài tốt 「目の付け所はいい」 nên không cần đổi độ tuổi.\nPhương án 3: Nội dung câu hỏi được cô khen là thú vị 「内容も面白い」 nên không phải sửa đổi nội dung.\nPhương án 4: Số lượng các câu hỏi khảo sát đã được cô giáo nhận xét là khá nhiều và đầy đủ 「項目数も結構あって」 nên không cần tăng thêm.",
+  "vocab": [
+   {
+    "w": "ざっと",
+    "r": "ざっと",
+    "vi": "qua loa, lướt qua"
+   },
+   {
+    "w": "目の付け所",
+    "r": "めのつけどころ",
+    "vi": "điểm chú ý, góc nhìn chọn vấn đề"
+   },
+   {
+    "w": "明らか",
+    "r": "あきらか",
+    "vi": "rõ ràng, sáng tỏ"
+   },
+   {
+    "w": "先輩",
+    "r": "せんぱい",
+    "vi": "đàn anh/chị (senpai), tiền bối"
+   }
+  ]
+ },
+ "n2-2014-12-m1-3": {
+  "script_vi": [
+   "Tại một câu lạc bộ công dân, thầy giáo đang nói chuyện. Các thành viên sẽ làm gì vào ngày sinh hoạt câu lạc bộ tuần sau?",
+   "Chỉ còn 1 tháng nữa là đến buổi biểu diễn báo cáo của câu lạc bộ ảo thuật chúng ta rồi nhỉ. Vì tuần trước đó chúng ta sẽ tổng duyệt nên thời gian chuẩn bị trên thực tế chỉ còn 3 tuần nữa thôi. Trang phục thì bạn Sato phụ trách sẽ may xong trước ngày sinh hoạt tuần sau. Còn về ngày sinh hoạt tuần sau, tôi sẽ đi xem hội trường biểu diễn nên không thể đến buổi luyện tập được. Bù lại, hôm đó tôi có mời một ảo thuật gia chuyên nghiệp đến làm giảng viên, nên chúng ta hãy cùng học các bí quyết biểu diễn trước buổi công diễn nhé.",
+   "Các thành viên sẽ làm gì vào ngày sinh hoạt câu lạc bộ tuần sau?"
+  ],
+  "options_vi": [
+   "Tổng duyệt",
+   "Làm trang phục",
+   "Đi xem hội trường buổi biểu diễn",
+   "Học kỹ thuật ảo thuật từ người chuyên nghiệp"
+  ],
+  "explain_vi": "Vào ngày sinh hoạt tuần sau, thầy giáo bận đi xem hội trường nên không thể đến hướng dẫn luyện tập được. Bù lại, thầy đã sắp xếp người dạy thay: 「その日はプロとして手品をしている方を講師にお呼びしていますので、発表会の前に見せ方のコツなどを学びましよう。」 (Hôm đó tôi có mời một người làm ảo thuật chuyên nghiệp đến làm giảng viên, nên chúng ta hãy cùng học các bí quyết biểu diễn trước buổi biểu diễn nhé). Như vậy, hoạt động của các thành viên trong buổi sinh hoạt tuần tới là học kỹ thuật biểu diễn từ ảo thuật gia chuyên nghiệp. Do đó, đáp án đúng là phương án số 4.",
+  "traps_vi": "Phương án 1: Buổi tổng duyệt 「リハーサル」 sẽ được thực hiện vào tuần trước tuần biểu diễn (tức khoảng 3 tuần nữa) chứ không phải tuần sau.\nPhương án 2: Trang phục biểu diễn do một mình bạn Sato phụ trách may xong trước ngày hoạt động tuần sau 「担当の佐藤さんが来週の活動日までに製作してくれます」 chứ các thành viên không làm.\nPhương án 3: Việc đi kiểm tra địa điểm hội trường biểu diễn 「発表会の会場を見に行く」 là do thầy giáo đi một mình chứ không phải việc của các thành viên.",
+  "vocab": [
+   {
+    "w": "手品",
+    "r": "てじな",
+    "vi": "ảo thuật"
+   },
+   {
+    "w": "リハーサル",
+    "r": "リハーサル",
+    "vi": "tổng duyệt, diễn tập"
+   },
+   {
+    "w": "実質",
+    "r": "じっしつ",
+    "vi": "thực chất, trên thực tế"
+   },
+   {
+    "w": "衣装",
+    "r": "いしょう",
+    "vi": "trang phục biểu diễn"
+   },
+   {
+    "w": "コツ",
+    "r": "コツ",
+    "vi": "bí quyết, mẹo"
+   }
+  ]
+ },
+ "n2-2014-12-m1-4": {
+  "script_vi": [
+   "Tại văn phòng của trường đại học, một nam sinh viên và nhân viên văn phòng đang nói chuyện. Nam sinh viên phải làm gì trong hôm nay để thuê bãi đỗ xe?",
+   "Dạ, xin lỗi chị, em muốn nộp đơn xin cấp giấy phép sử dụng bãi đỗ xe ạ...",
+   "Là bãi đỗ xe dành cho sinh viên đúng không. Hạn chót là hôm nay đấy, nên em hãy làm thủ tục trong ngày hôm nay nhé.",
+   "Thế ạ. Việc đăng ký có thể làm tại quầy này được không ạ?",
+   "Đăng ký thì phải làm trên trang web cơ. Cứ xem trên trang chủ của trường là em sẽ hiểu ngay thôi.",
+   "Vâng.",
+   "À, em có biết là để xin bãi đỗ xe trong trường thì có nhiều điều kiện như khoảng cách giữa nhà và trường không?",
+   "Dạ, điều đó thì em biết rồi ạ... Nhưng mà, nhà em không nằm trong phạm vi được phép, dạo này em làm nghiên cứu hay về muộn nên không có xe ô tô thì bất tiện lắm ạ.",
+   "Thế à. Ừm, vậy thì trước tiên em cứ nộp đơn đăng ký trước, rồi nộp bổ sung bản giải trình lý do có được không? Cách viết thế nào cũng được, em cứ viết lý do, đóng dấu rồi mang đến trong ngày hôm nay nhé.",
+   "Hôm nay em lại không mang theo con dấu mất rồi ạ...",
+   "Vậy thì để ngày mai cũng được.",
+   "Vâng ạ.",
+   "Nam sinh viên phải làm gì trong hôm nay để thuê bãi đỗ xe?"
+  ],
+  "options_vi": [
+   "Nộp đơn đăng ký tại quầy tiếp nhận",
+   "Đăng ký qua mạng Internet",
+   "Kiểm tra các điều kiện đăng ký",
+   "Nộp bản giải trình lý do tại quầy tiếp nhận"
+  ],
+  "explain_vi": "Nhân viên văn phòng nhấn mạnh thủ tục phải làm trong hôm nay, và hướng dẫn đăng ký qua trang web: 「申し込みはウエプ上でするんですよ。」 (Đăng ký thì phải làm trên trang web cơ). Còn về việc nộp bản giải trình lý do do không đủ điều kiện, ban đầu nhân viên bảo mang đến trong ngày, nhưng vì sinh viên không mang theo con dấu nên nhân viên đã đồng ý hoãn sang ngày mai: 「じゃ、明日で。」 (Vậy thì để ngày mai cũng được). Vì vậy, việc duy nhất nam sinh viên bắt buộc phải làm trong hôm nay là nộp đơn trực tuyến trên mạng. Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Thủ tục đăng ký không thể nộp tại quầy tiếp nhận mà bắt buộc phải đăng ký trực tuyến trên web của trường 「申し込みはウエプ上でするんですよ」.\nPhương án 3: Nam sinh viên đã nắm rõ các điều kiện đăng ký từ trước 「はい、それは知ってるんですけど」 nên không cần phải xác nhận lại hôm nay.\nPhương án 4: Bản giải trình lý do ban đầu được yêu cầu nộp hôm nay, nhưng vì sinh viên quên mang con dấu nên đã được lùi hạn sang ngày mai 「じゃ、明日で」.",
+  "vocab": [
+   {
+    "w": "締め切り",
+    "r": "しめきり",
+    "vi": "hạn chót"
+   },
+   {
+    "w": "手続き",
+    "r": "てつづき",
+    "vi": "thủ tục"
+   },
+   {
+    "w": "ウェブ上",
+    "r": "ウェブじょう",
+    "vi": "trên trang web, trên mạng"
+   },
+   {
+    "w": "判を押す",
+    "r": "はんをおす",
+    "vi": "đóng dấu"
+   },
+   {
+    "w": "不便",
+    "r": "ふべん",
+    "vi": "bất tiện"
+   }
+  ]
+ },
+ "n2-2014-12-m1-5": {
+  "script_vi": [
+   "Tại công ty, một nam nhân viên và giám đốc bộ phận đang nói chuyện về sản phẩm mới. Nam nhân viên sau đây phải làm gì?",
+   "Thưa giám đốc bộ phận Oyama, đây là sản phẩm mẫu của món cơm hộp mới phát triển ạ...",
+   "Ừ. A, trông khá là đầy đặn nhiều thức ăn đấy, đối tượng mục tiêu là ai?",
+   "Là nam giới làm công sở từ 20 đến 30 tuổi ạ.",
+   "À, thảo nào cơm suất lớn và thức ăn kèm cũng nhiều món chiên rán nhỉ. Nhưng bữa ăn thường ngày của nam thanh niên hay có xu hướng thừa calo rồi, nên có khi đồ ăn lành mạnh tốt cho sức khỏe lại được đón nhận hơn đấy. Kết quả khảo sát nhu cầu thế nào?",
+   "Vâng, khi tiến hành khảo sát các nam nhân viên trong công ty, đúng là cũng có ý kiến mong muốn bữa ăn ít calo và tốt cho sức khỏe, nhưng ý kiến muốn ăn nhiều và muốn ăn thịt vẫn chiếm số đông ạ.",
+   "Thế thì, ví dụ miếng thịt này thay vì chiên rán thì nướng lên xem sao? Như vậy chẳng phải giữ nguyên lượng thức ăn tổng thể mà vẫn giảm bớt được calo sao?",
+   "A, nếu thế thì đáp ứng được cả hai nhu cầu rồi ạ.",
+   "Vậy cậu hãy xem xét lại theo hướng đó, bao gồm cả các món thức ăn kèm khác nữa nhé? Sau khi hoàn thiện thì mình mở buổi ăn thử để mọi người trong công ty ăn thử xem sao. Khâu chuẩn bị cho việc đó thì tôi sẽ xúc tiến cho.",
+   "Vâng, tôi hiểu rồi ạ.",
+   "Nam nhân viên sau đây phải làm gì?"
+  ],
+  "options_vi": [
+   "Tiến hành khảo sát nhu cầu",
+   "Xem xét lại định lượng của sản phẩm mẫu",
+   "Xem xét lại cách chế biến của sản phẩm mẫu",
+   "Chuẩn bị cho buổi ăn thử"
+  ],
+  "explain_vi": "Giám đốc bộ phận gợi ý thay vì chiên rán thịt thì chuyển sang nướng để giảm lượng calo mà vẫn giữ được độ đầy đặn của hộp cơm, sau đó giao việc cho nam nhân viên: 「じゃほかのおかずも含めてその線で再検討してみてくれる?」 (Vậy cậu hãy xem xét lại theo hướng đó, bao gồm cả các món thức ăn kèm khác nữa nhé?). Hướng đó ở đây chính là điều chỉnh cách nấu nướng chế biến thức ăn (như 「揚げるんじゃなくて焼いてみたら」 - thay vì rán thì nướng). Vì vậy, việc nam nhân viên phải làm tiếp theo là xem lại cách nấu nướng của món ăn thử nghiệm. Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Khảo sát nhu cầu đã được nam nhân viên tiến hành xong trước đó đối với các nhân viên nam trong công ty 「社内の男性社員を対象に実施したところ」.\nPhương án 2: Giám đốc bộ phận đã thống nhất giữ nguyên tổng khối lượng đồ ăn để đáp ứng nhu cầu ăn no 「全体のボリュームは変えずに」 chứ không xem xét lại định lượng.\nPhương án 4: Khâu chuẩn bị cho buổi ăn thử nội bộ sẽ do giám đốc bộ phận đứng ra thực hiện 「そっちの準備は進めておくから」 chứ không phải việc của nam nhân viên.",
+  "vocab": [
+   {
+    "w": "試作品",
+    "r": "しさくひん",
+    "vi": "sản phẩm mẫu, hàng làm thử"
+   },
+   {
+    "w": "ボリューム",
+    "r": "ボリューム",
+    "vi": "độ nhiều, định lượng thức ăn"
+   },
+   {
+    "w": "大盛り",
+    "r": "おおもり",
+    "vi": "suất lớn, phần cơm đầy"
+   },
+   {
+    "w": "揚げる",
+    "r": "あげる",
+    "vi": "chiên, rán"
+   },
+   {
+    "w": "抑える",
+    "r": "おさえる",
+    "vi": "kìm lại, hạn chế, giảm bớt"
+   }
+  ]
+ }
+}

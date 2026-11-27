@@ -1,0 +1,176 @@
+```json
+[
+  {
+    "id": "n2-2014-07-m2-1",
+    "script_vi": [
+      "Tại chỗ làm thêm, một nữ sinh và một nam sinh đang nói chuyện với nhau. Nữ sinh tại sao lại nghỉ việc làm thêm?",
+      "Thực ra thì, tớ định hết tháng này sẽ nghỉ việc làm thêm ở đây.",
+      "Hả, sao đột ngột thế?",
+      "Không, tớ đã tự suy nghĩ từ trước rồi. Không phải là tớ bất mãn với nội dung công việc đâu, nhưng tớ nghĩ là trước hết nên ưu tiên việc học...",
+      "À, vậy hả. Cậu từng nói là đang hướng tới mục tiêu làm thông dịch viên nhỉ.",
+      "Ừm.",
+      "Nhưng mà, cậu sẽ không còn thu nhập từ tiền làm thêm nữa đâu đấy.",
+      "Ừm... Tớ cũng từng nghĩ đến việc đi làm thêm thông dịch viên rồi, nhưng với thực lực hiện tại của tớ thì... Tạm thời thì dù không đi làm thêm nhưng hiện tại tớ xoay xở với khoản học bổng đang nhận cũng được rồi.",
+      "Vậy à, cố gắng lên nhé.",
+      "Nữ sinh tại sao lại nghỉ việc làm thêm?"
+    ],
+    "options_vi": [
+      "Vì bất mãn với nội dung công việc",
+      "Vì muốn tăng thêm thời gian học tập",
+      "Vì được nhận làm công việc thông dịch viên",
+      "Vì được nhận học bổng"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 2. Nữ sinh giải thích lý do chính khiến mình quyết định nghỉ việc làm thêm là muốn ưu tiên việc học thông qua câu: 「仕事の内容に不満があるわけじゃないんだけど、まずは学業優先かなと思って...」 (Không phải là tôi bất mãn với nội dung công việc đâu, nhưng tôi nghĩ trước hết nên ưu tiên việc học...). Bạn nam nhắc đến mục tiêu làm thông dịch viên của cô, và cô cũng tự nhận thấy thực lực hiện tại chưa đủ nên cần tập trung toàn bộ thời gian học tập trau dồi thêm. Do đó, việc ưu tiên học hành đồng nghĩa với việc muốn tăng thời gian dành cho việc học.",
+    "traps_vi": "Phương án 1: Nữ sinh khẳng định rõ ràng là mình không hề bất mãn với công việc qua câu 「仕事の内容に不満があるわけじゃない」.\nPhương án 3: Nữ sinh mới chỉ nghĩ đến việc làm thêm thông dịch nhưng tự thấy thực lực chưa đủ (「通訳のバイトも考えたんだけど、今の私の実力じゃ...」) chứ chưa hề được nhận làm.\nPhương án 4: Học bổng là khoản cô ấy vốn đang nhận từ trước (「今もらってる奨学金」) để trang trải sinh hoạt chứ không phải lý do vừa mới được nhận nên mới quyết định nghỉ việc.",
+    "vocab": [
+      {"w": "学業", "r": "がくぎょう", "vi": "việc học tập"},
+      {"w": "優先", "r": "ゆうせん", "vi": "ưu tiên"},
+      {"w": "通訳", "r": "つうやく", "vi": "thông dịch"},
+      {"w": "実力", "r": "じつりょく", "vi": "thực lực, năng lực thực tế"},
+      {"w": "奨学金", "r": "しょうがくきん", "vi": "học bổng"}
+    ]
+  },
+  {
+    "id": "n2-2014-07-m2-2",
+    "script_vi": [
+      "Tại công ty, một người đàn ông và một người phụ nữ đang nói chuyện về nhân viên mới. Người đàn ông nói là đã ngạc nhiên ở điểm nào của nhân viên mới?",
+      "Thật tình, tôi bị nhân viên mới Tanaka làm cho nể phục hoàn toàn đấy.",
+      "Ơ, là người thế nào vậy? Chẳng phải anh được giám đốc bộ phận giao nhiệm vụ hướng dẫn nên đã rất hào hứng cơ mà.",
+      "Ừ, cậu ấy mới chuyển việc đến vào tháng trước, kinh nghiệm kinh doanh cũng đâu có phong phú gì. Vậy mà tôi chỉ mới giải thích đơn giản về việc bán hàng bên mình thôi, cậu ấy đã liên tục đem đơn đặt hàng về rồi đấy.",
+      "Chà, giỏi thật đấy.",
+      "Đúng thế đấy. Thành tích kinh doanh còn tốt hơn cả người đi trước như tôi cơ, nên tôi được học hỏi rất nhiều điều, thực sự mở mang kiến thức đấy.",
+      "Người đàn ông nói là đã ngạc nhiên ở điểm nào của nhân viên mới?"
+    ],
+    "options_vi": [
+      "Ở điểm không có động lực",
+      "Ở điểm có kinh nghiệm kinh doanh phong phú",
+      "Ở điểm nhanh chóng tạo ra kết quả",
+      "Ở điểm học tập chăm chỉ"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 3. Người đàn ông bày tỏ sự kinh ngạc trước việc nhân viên mới Tanaka dù mới chuyển việc đến tháng trước nhưng đã nhanh chóng mang lại kết quả xuất sắc qua câu 「うちの営業のことを簡単に説明しただけで、どんどん注文を取ってくるんだよ」 (Tôi mới chỉ giải thích đơn giản về công việc bán hàng bên mình thôi mà cậu ấy đã liên tục mang đơn đặt hàng về) và 「営業成績も先輩の僕よりいいんだから」 (Thành tích bán hàng còn tốt hơn cả tiền bối như tôi). Việc liên tục chốt được đơn hàng ngay khi vừa vào làm tương đương với việc nhanh chóng tạo ra kết quả.",
+    "traps_vi": "Phương án 1: Tanaka làm việc rất hiệu quả chứ không hề thiếu nhiệt huyết; từ 「やる気」 trong hội thoại là nhắc đến việc người đàn ông hào hứng khi nhận nhiệm vụ hướng dẫn.\nPhương án 2: Người đàn ông nêu rõ kinh nghiệm bán hàng của nhân viên này không hề phong phú (「営業経験が豊富ってわけじゃないのに」).\nPhương án 4: Người đàn ông nói chính bản thân mình học hỏi được nhiều từ người mới (「本当勉強になってるよ」), chứ không phải ngạc nhiên vì nhân viên mới chăm học.",
+    "vocab": [
+      {"w": "新入社員", "r": "しんにゅうしゃいん", "vi": "nhân viên mới"},
+      {"w": "指導", "r": "しどう", "vi": "hướng dẫn, chỉ đạo"},
+      {"w": "転職", "r": "てんしょく", "vi": "chuyển việc"},
+      {"w": "豊富", "r": "ほうふ", "vi": "phong phú"},
+      {"w": "営業成績", "r": "えいぎょうせいせき", "vi": "thành tích kinh doanh"}
+    ]
+  },
+  {
+    "id": "n2-2014-07-m2-3",
+    "script_vi": [
+      "Một nữ sinh và một nam sinh đang nói chuyện với nhau. Nữ sinh nói muốn mua chiếc máy tính như thế nào?",
+      "Này, Yamada, cậu mới mua máy tính xách tay mới đúng không. Tớ cũng đang định đổi máy đây. Cậu có gợi ý nào không?",
+      "Tớ mua của hãng Star đấy. Cậu chưa thấy trên quảng cáo truyền hình bao giờ à? Giá cũng rẻ nên tốt lắm.",
+      "Ừm, hãng Star hả. Giá cả phải chăng thì đúng là hấp dẫn thật, nhưng loại đó chỉ có mỗi màu đen thôi đúng không.",
+      "Ừ, màu sắc thì đúng vậy. Nhưng mà nhẹ, mang đi lại dễ dàng mà tính năng cũng tốt nữa, tớ rất khuyên dùng đấy.",
+      "Nhưng tớ chỉ dùng ở nhà thôi mà. Tính năng thì dĩ nhiên tốt thì vẫn hơn, nhưng mà chỉ cần làm được những việc cơ bản là được rồi.",
+      "Vậy à, à, thế thì loại của hãng Diamond chẳng phải tốt hơn sao?",
+      "Vậy hả? Là loại như thế nào?",
+      "Nghe nói là dòng máy tính chú trọng vào ngoại hình, nhiều màu sắc lại có thiết kế bo tròn nữa đấy.",
+      "Ừm, nghe có vẻ hay đấy! Chắc tớ sẽ chọn loại đó.",
+      "Nữ sinh nói muốn mua chiếc máy tính như thế nào?"
+    ],
+    "options_vi": [
+      "Máy tính có giá cả phải chăng",
+      "Máy tính dễ dàng mang theo",
+      "Máy tính có tính năng tốt",
+      "Máy tính có thiết kế đẹp"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 4. Khi nghe bạn nam giới thiệu về dòng máy tính của hãng Diamond với đặc điểm 「カラフルで、丸みもあって、見た目を重視したパソコンらしいよ」 (Nghe nói là máy tính chú trọng vào ngoại hình, nhiều màu sắc lại có đường cong bo tròn nữa), bạn nữ đã rất thích thú và chốt mua qua câu 「うん~よさそう!それにしようかな」 (Ừm, nghe có vẻ hay đấy! Chắc tớ sẽ chọn loại đó). Việc chú trọng ngoại hình (「見た目を重視した」) đồng nghĩa với việc chọn máy tính có thiết kế đẹp.",
+    "traps_vi": "Phương án 1: Nữ sinh thừa nhận giá phải chăng của máy hãng Star rất thu hút (「値段が手ごろなのは魅力的だけど」), nhưng từ chối vì không thích màu sắc đơn điệu chỉ có màu đen.\nPhương án 2: Nữ sinh không cần tính năng dễ mang đi lại vì chỉ sử dụng máy tính ở nhà (「私は自宅でしか使わないから」).\nPhương án 3: Nữ sinh nói tính năng chỉ cần đáp ứng các nhu cầu cơ bản là đủ (「基本的なことができればね」), chứ không nhắm đến máy có hiệu năng cao.",
+    "vocab": [
+      {"w": "買い替える", "r": "かいがえる", "vi": "mua đổi cái mới"},
+      {"w": "手ごろ", "r": "てごろ", "vi": "vừa phải, phải chăng"},
+      {"w": "魅力的", "r": "みりょくてき", "vi": "hấp dẫn, cuốn hút"},
+      {"w": "持ち運び", "r": "もちはこび", "vi": "mang theo, di chuyển"},
+      {"w": "重視", "r": "じゅうし", "vi": "chú trọng, coi trọng"}
+    ]
+  },
+  {
+    "id": "n2-2014-07-m2-4",
+    "script_vi": [
+      "Một người phụ nữ và một người đàn ông đang nói chuyện với nhau. Người đàn ông nói công việc mới có điểm nào tốt?",
+      "Nghe nói anh chuyển việc rồi à? Công việc mới thế nào rồi?",
+      "Ừ, anh cũng đã quen dần rồi. Đó là công ty kinh doanh thiết bị liên quan đến y tế do chú anh điều hành, anh cảm nhận được rõ ràng là mình đang giúp ích cho mọi người, và thấy rất có ý nghĩa.",
+      "Chà, vậy thì tốt quá rồi.",
+      "À thì, quy mô công ty cũng không lớn lắm đâu. Nhưng vì kiến thức và kinh nghiệm trong lĩnh vực này của anh còn thiếu sót, nên ngày nào cũng là chuỗi ngày học hỏi, sau này anh cũng muốn lấy được các chứng chỉ liên quan nữa.",
+      "Giỏi quá nhỉ. Nhưng tại sao lại là công việc y tế vậy? Lĩnh vực này hoàn toàn khác so với trước đây mà nhỉ.",
+      "Không phải là anh ghét công việc trước, và anh cũng chưa từng nghĩ mình sẽ làm việc liên quan đến lĩnh vực này đâu, nhưng vì được chú nhờ giúp đỡ công ty của chú, sau nhiều trăn trở suy nghĩ thì anh mới quyết định đấy.",
+      "Ra là vậy. Chuyển được công việc tốt như thế, mừng cho anh nhé.",
+      "Người đàn ông nói công việc mới có điểm nào tốt?"
+    ],
+    "options_vi": [
+      "Ở điểm có thể cảm nhận được mình đang giúp ích cho mọi người",
+      "Ở điểm quy mô công ty lớn và ổn định",
+      "Ở điểm có thể phát huy kiến thức và kinh nghiệm của bản thân",
+      "Ở điểm được làm việc trong lĩnh vực mà mình từng quan tâm"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 1. Khi được hỏi về công việc mới, người đàn ông chia sẻ ngay điểm khiến anh tâm đắc và thấy công việc đáng làm là: 「人の役に立ってるって実感が持てて、やりがいを感じてるよ」 (Tôi cảm nhận được thực tế là mình đang giúp ích cho mọi người, và thấy công việc rất có ý nghĩa). Ý 「人の役に立ってる」 (giúp ích cho mọi người) hoàn toàn tương đồng với 「人のためになっている」.",
+    "traps_vi": "Phương án 2: Người đàn ông nói quy mô công ty không lớn đến mức như vậy (「規模はそれほどでもないんだけどね」).\nPhương án 3: Người đàn ông tự nhận mình còn thiếu sót kiến thức và kinh nghiệm trong mảng này nên ngày nào cũng phải học hỏi (「この分野の知識や経験が不足してるから、毎日が勉強の連続で」) chứ không phải là được phát huy năng lực sẵn có.\nPhương án 4: Người đàn ông chưa từng nghĩ mình sẽ làm công việc trong lĩnh vực y tế (「この分野の仕事にかかわるなんて考えてもいなかった」), việc chuyển sang làm là do người chú nhờ giúp đỡ.",
+    "vocab": [
+      {"w": "医療", "r": "いりょう", "vi": "y tế"},
+      {"w": "役に立つ", "r": "やくにたつ", "vi": "có ích, giúp ích"},
+      {"w": "実感", "r": "じっかん", "vi": "cảm nhận thực tế"},
+      {"w": "やりがい", "r": "やりがい", "vi": "ý nghĩa, động lực công việc"},
+      {"w": "取得", "r": "しゅとく", "vi": "lấy được, đạt được (chứng chỉ)"}
+    ]
+  },
+  {
+    "id": "n2-2014-07-m2-5",
+    "script_vi": [
+      "Trên truyền hình, một phát thanh viên đang nói về một nhà hàng. Nhà hàng này trở nên nổi tiếng là vì sao?",
+      "Nhà hàng đang được yêu thích hiện nay mang tên Classic. Bí quyết cho sự nổi tiếng đó nằm ở đâu? Thực ra, vào thời điểm mới mở cửa, doanh thu không tăng trưởng, nhà hàng đã thử nhiều cách như thuê đầu bếp từ nước ngoài hay đăng quảng cáo trên các tạp chí ẩm thực. Tuy nhiên, dù làm vậy vẫn không mang lại kết quả, nên nhà hàng đã chuyển đổi mạnh mẽ phương châm, triệt để thực hiện việc phục vụ khách hàng một cách chu đáo, tỉ mỉ. Ngay sau đó, tình hình lập tức thay đổi hoàn toàn và lượng khách đến quán tăng vọt. Nghe nói sắp tới nhà hàng cũng sẽ bắt đầu phục vụ cả vào giờ ăn trưa nữa. Điều này có vẻ cũng sẽ thu hút khách.",
+      "Nhà hàng này trở nên nổi tiếng là vì sao?"
+    ],
+    "options_vi": [
+      "Vì đã thuê đầu bếp người nước ngoài",
+      "Vì đã đăng quảng cáo trên tạp chí ẩm thực",
+      "Vì đã chú trọng vào việc phục vụ khách hàng chu đáo",
+      "Vì đã bắt đầu mở cửa kinh doanh cả vào giờ ăn trưa"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 3. Sau khi các nỗ lực ban đầu không đạt hiệu quả, nhà hàng đã thay đổi cách tiếp cận và thành công rực rỡ nhờ vào việc phục vụ: 「方針を大きく転換し、お客様に対する細やかな対応を徹底することに。すると、状況が一転し、来店者が急増したのです」 (Nhà hàng đã thay đổi lớn phương châm, triệt để thực hiện việc chăm sóc khách hàng chu đáo, tỉ mỉ; ngay sau đó, tình thế xoay chuyển và lượng khách tăng vọt). Cụm 「細やかな対応」 (ứng đối tỉ mỉ, chu đáo) chính là 「ていねいな対応」 trong phương án chọn.",
+    "traps_vi": "Phương án 1 và Phương án 2: Thuê đầu bếp nước ngoài (「外国から料理人を雇ったり」) và đăng quảng cáo trên tạp chí (「グルメ雑誌に広告を出したり」) là những biện pháp thực hiện lúc mới mở quán nhưng đều không đem lại kết quả (「それでも成果が上がらなかった」).\nPhương án 4: Việc mở cửa phục vụ vào bữa trưa là kế hoạch sắp sửa triển khai trong tương lai gần (「近々、ランチライムの営業も始めるとの事」), chứ không phải nguyên nhân đã giúp nhà hàng nổi tiếng.",
+    "vocab": [
+      {"w": "売り上げ", "r": "うりあげ", "vi": "doanh thu"},
+      {"w": "方針", "r": "ほうしん", "vi": "phương châm"},
+      {"w": "転換", "r": "てんかん", "vi": "chuyển đổi"},
+      {"w": "細やか", "r": "こまやか", "vi": "chu đáo, tỉ mỉ"},
+      {"w": "徹底", "r": "てってい", "vi": "triệt để"},
+      {"w": "急増", "r": "きゅうぞう", "vi": "tăng nhanh, tăng vọt"}
+    ]
+  },
+  {
+    "id": "n2-2014-07-m2-6",
+    "script_vi": [
+      "Tại công ty, một người phụ nữ và trưởng phòng đang nói chuyện với nhau. Người phụ nữ nói tại sao lại muốn tăng số lượng nhân viên làm thêm?",
+      "Thưa trưởng phòng, em muốn trao đổi một chút về việc nhân viên làm thêm nhập dữ liệu vào tuần tới ạ.",
+      "À, tôi nghe nói là định nhờ ba người rồi mà. Có vấn đề gì phát sinh à?",
+      "Dạ vâng, nếu có thể thì nhờ sếp tăng thêm hai người nữa được không ạ?",
+      "Công việc vất vả đến mức đó cơ à? Đúng là lần này lượng dữ liệu khá nhiều thật.",
+      "Không phải là do thiếu người đâu ạ. Chỉ là nếu tăng số người thì khối lượng công việc hoàn thành trong một ngày sẽ tăng lên, kết quả là có thể hoàn tất việc nhập liệu sớm hơn. Em muốn kết thúc khâu nhập dữ liệu để bên mình nhanh chóng bắt tay vào phân tích ạ.",
+      "Ừm, nhưng ngân sách liệu có dư dả không nhỉ? Nếu bây giờ mà tăng ngân sách thì...",
+      "Dạ, hiện tại dự tính là 3 người làm trong 5 ngày, nhưng nếu tăng lên 5 người thì tính ra sẽ hoàn thành trong 3 ngày ạ. Em nghĩ là không lo bị vượt quá ngân sách đâu ạ.",
+      "Vậy à. Tôi hiểu rồi.",
+      "Người phụ nữ nói tại sao lại muốn tăng số lượng nhân viên làm thêm?"
+    ],
+    "options_vi": [
+      "Vì lượng dữ liệu cần nhập tăng lên so với dự kiến",
+      "Vì muốn nhanh chóng bắt đầu công việc phân tích",
+      "Vì muốn nhờ người làm thêm làm cả công việc phân tích",
+      "Vì ngân sách dành cho người làm thêm đã tăng lên"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 2. Khi giải thích lý do xin tăng người làm thêm, nhân viên nữ nêu rõ mục đích là muốn rút ngắn thời gian nhập liệu để phía mình sớm bắt đầu phân tích: 「テータの入力を終わらせて、こちらで早急に分析に取り掛かりたいんです」 (Tôi muốn hoàn thành xong khâu nhập dữ liệu để bên mình có thể nhanh chóng bắt tay vào phân tích). Việc tăng từ 3 lên 5 người giúp giảm thời gian nhập từ 5 ngày xuống còn 3 ngày để khâu phân tích được diễn ra sớm hơn.",
+    "traps_vi": "Phương án 1: Trưởng phòng có nhận xét là dữ liệu nhiều (「データの量がかなり多いですが」), nhưng lượng dữ liệu này đã được xác định từ trước chứ không phải phát sinh thêm so với dự định.\nPhương án 3: Người phụ nữ nói 「こちらで早急に分析に取り掛かりたい」, tức là công việc phân tích do nhân viên công ty bên cô thực hiện, người làm thêm chỉ phụ trách nhập dữ liệu.\nPhương án 4: Ngân sách không hề tăng thêm; nhân viên nữ giải thích tổng ngày công không đổi (3 người x 5 ngày = 5 người x 3 ngày = 15 công) nên không lo bị vượt ngân sách (「予算をオーバーする心配はない」).",
+    "vocab": [
+      {"w": "相談", "r": "そうだん", "vi": "trao đổi, thảo luận"},
+      {"w": "済ます", "r": "すます", "vi": "làm xong, hoàn tất"},
+      {"w": "早急", "r": "さっきゅう", "vi": "khẩn trương, nhanh chóng"},
+      {"w": "分析", "r": "ぶんせき", "vi": "phân tích"},
+      {"w": "取り掛かる", "r": "とりかかる", "vi": "bắt tay vào làm"},
+      {"w": "予算", "r": "よさん", "vi": "ngân sách"}
+    ]
+  }
+]
+```

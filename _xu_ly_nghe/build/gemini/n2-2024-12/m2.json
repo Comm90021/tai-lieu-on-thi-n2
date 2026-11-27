@@ -1,0 +1,273 @@
+{
+ "n2-2024-12-m2-1": {
+  "script_vi": [
+   "Giờ nghỉ trưa ở công ty, một người phụ nữ và một người đàn ông đang nói chuyện về một sản phẩm. Người đàn ông nói nhờ cơ duyên nào mà sản phẩm này trở thành đề tài được quan tâm?",
+   "Anh Sato này. Chiếc máy chiếu mini cỡ bằng điện thoại di động do nhóm anh phụ trách đang bán chạy lắm nhỉ.",
+   "Vâng, chính tụi tôi cũng ngạc nhiên khi sản phẩm lại tạo được tiếng vang lớn đến như vậy.",
+   "Tháng tới sản phẩm còn được đưa lên cả tạp chí kinh doanh nữa cơ đấy. Dù chẳng hề dùng diễn viên nổi tiếng để quảng bá rầm rộ gì cả mà làm được vậy là quá đỉnh rồi.",
+   "Cũng nhờ may mắn cả. Có cô ca sĩ Yoshida Natsuki, chị biết rồi đấy? Cô ấy đã giới thiệu trên chương trình truyền hình rằng đây là món đồ mình yêu thích gần đây. Người xem chương trình thấy thế nên đã tìm mua, rồi tiếng vang cứ thế lan rộng ra.",
+   "Hóa ra là như vậy à.",
+   "Sắp tới nếu sản phẩm được xuất hiện cả trong phim truyền hình nữa thì vui biết mấy.",
+   "Người đàn ông nói nhờ cơ duyên nào mà sản phẩm này trở thành đề tài được quan tâm?"
+  ],
+  "options_vi": [
+   "Trở thành bài viết trên tạp chí",
+   "Sử dụng diễn viên nổi tiếng để quảng cáo",
+   "Được một ca sĩ giới thiệu trên truyền hình",
+   "Được sử dụng trong phim truyền hình"
+  ],
+  "explain_vi": "Người đàn ông đã giải thích rõ lý do sản phẩm được chú ý và lan tỏa rộng rãi là nhờ một nữ ca sĩ giới thiệu trên tivi. Anh ấy nói: 「歌手の吉田なつきっているでしょ?彼女がテレビ番組で最近のお気に入りだって紹介してくれたんです。それを見た人が購入してくれて広がっていったんです」 (Có cô ca sĩ Yoshida Natsuki, cô ấy giới thiệu trên chương trình tivi rằng đây là món đồ yêu thích gần đây, người xem thấy thế đã mua rồi lan rộng ra). Vì vậy, đáp án đúng là phương án số 3. Các chi tiết khác như tạp chí chỉ là dự định tháng tới, còn phim truyền hình là mong ước trong tương lai chứ không phải khởi đầu.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì người phụ nữ nhắc đến việc lên tạp chí kinh doanh, nhưng đây là chuyện tháng sau mới diễn ra chứ không phải cơ duyên ban đầu.\nPhương án 2: Dễ nhầm vì có cụm 「有名な俳優」, nhưng người phụ nữ nói rõ là 「特に有名な俳優さんを使って大きく宣伝をしたわけでもない」 (chẳng hề dùng diễn viên nổi tiếng quảng bá rầm rộ).\nPhương án 4: Dễ nhầm vì người đàn ông nhắc đến 「ドラマ」, nhưng đây chỉ là mong muốn trong tương lai (「そのうちドラマとかでも使ってもらえたらうれしい」).",
+  "vocab": [
+   {
+    "w": "話題",
+    "r": "わだい",
+    "vi": "đề tài bàn tán, sự chú ý"
+   },
+   {
+    "w": "きっかけ",
+    "r": "きっかけ",
+    "vi": "cơ duyên, động lực ban đầu"
+   },
+   {
+    "w": "取り上げる",
+    "r": "とりあげる",
+    "vi": "đưa tin, đề cập đến"
+   },
+   {
+    "w": "宣伝",
+    "r": "せんでん",
+    "vi": "quảng cáo, tuyên truyền"
+   },
+   {
+    "w": "お気に入り",
+    "r": "おきにいり",
+    "vi": "món đồ ưa thích"
+   }
+  ]
+ },
+ "n2-2024-12-m2-2": {
+  "script_vi": [
+   "Ở trường đại học, một nữ sinh và một nam sinh đang nói chuyện về việc đi thực tập tại doanh nghiệp. Nữ sinh nói mình đặc biệt kỳ vọng điều gì khi tham gia thực tập?",
+   "Yamashita này. Nghỉ hè này mình được đi thực tập ở công ty Thực phẩm Aoba đấy.",
+   "Thực phẩm Aoba à, vậy là cậu muốn xin việc vào các công ty ngành thực phẩm hả?",
+   "Ừm, cũng có người tìm nơi thực tập để có lợi thế khi xin việc sau này, nhưng mình thì chưa nghĩ xa đến mức đó. Chỉ là, vì lần đầu đi thực tập nên mình lo lắng nhiều chuyện như giao tiếp ở chỗ làm chẳng hạn.",
+   "Ra vậy. Mà này, nếu là lần đầu thực tập thì thay vì chuyện đó, chỉ cần nắm rõ cuộc sống của người đi làm như thế nào chẳng phải là tốt rồi sao?",
+   "Ừ thì cũng đúng, nhưng mình đang tự phân tích bản thân xem mình giỏi điểm gì để chuẩn bị đi xin việc, song lại chưa tự tin lắm... Vì thế, thông qua đợt thực tập này, mình muốn biết bản thân có thể phát huy năng lực trong công việc ra sao. Rồi từ đó suy nghĩ về công ty hay công việc phù hợp với bản thân để hướng đến hoạt động xin việc.",
+   "Vậy à, cố lên nhé.",
+   "Nữ sinh nói mình đặc biệt kỳ vọng điều gì khi tham gia thực tập?"
+  ],
+  "options_vi": [
+   "Dễ xin việc vào công ty thực phẩm hơn",
+   "Nâng cao năng lực giao tiếp",
+   "Hiểu cụ thể về cuộc sống của người đi làm",
+   "Tìm ra thế mạnh của bản thân trong công việc"
+  ],
+  "explain_vi": "Khi nam sinh gợi ý việc tìm hiểu cuộc sống công sở, nữ sinh đã giải thích rõ kỳ vọng lớn nhất của bản thân trong đợt thực tập này: 「今回の実習を通して自分が仕事でどう力を発揮できるか、そこを知りたいんだ」 (Thông qua đợt thực tập này, mình muốn biết bản thân có thể phát huy năng lực trong công việc ra sao). Cụm 「自分が仕事でどう力を発揮できるか」 đồng nghĩa với việc tìm ra điểm mạnh của bản thân trong công việc (「自分の強みを見つける」). Do đó, đáp án đúng là phương án số 4. Các yếu tố giao tiếp hay xin việc vào công ty thực phẩm không phải là điều cô kỳ vọng chính.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì cô thực tập ở Thực phẩm Aoba, nhưng cô nói rõ là chưa tính đến chuyện nơi thực tập có lợi cho xin việc (「まだそこまでは考えてないよ」).\nPhương án 2: Dễ nhầm vì cô có nhắc đến 「職場でのコミュニケーション」, nhưng đây là nỗi lo lắng của cô chứ không phải mục tiêu kỳ vọng.\nPhương án 3: Dễ nhầm vì đây là lời gợi ý của nam sinh (「会社員の生活ってどんなものか具体的にわかればいいんじゃない?」), không phải mục đích thực sự của nữ sinh.",
+  "vocab": [
+   {
+    "w": "実習",
+    "r": "じっしゅう",
+    "vi": "thực tập"
+   },
+   {
+    "w": "有利",
+    "r": "ゆうり",
+    "vi": "có lợi, lợi thế"
+   },
+   {
+    "w": "自己分析",
+    "r": "じこぶんせき",
+    "vi": "tự phân tích bản thân"
+   },
+   {
+    "w": "発揮",
+    "r": "はっき",
+    "vi": "phát huy (khả năng)"
+   },
+   {
+    "w": "強み",
+    "r": "つよみ",
+    "vi": "điểm mạnh, sở trường"
+   }
+  ]
+ },
+ "n2-2024-12-m2-3": {
+  "script_vi": [
+   "Trên đài phát thanh, một người phụ nữ đang nói chuyện. Người phụ nữ nói khi làm tài liệu thuyết trình cần chú ý điều gì?",
+   "Tôi đang làm công việc đào tạo thuyết trình cho các doanh nghiệp, đúng là việc làm tài liệu thuyết trình thật khó nhỉ. Khi làm tài liệu, người ta thường hay bảo là nên để cỡ chữ to một chút hoặc nội dung cần thể hiện bằng từ ngữ ngắn gọn, súc tích, nhưng trước hết hãy hướng sự chú ý đến lập trường của người nghe. Dù thuyết trình về cùng một sản phẩm nhưng thông tin cần thiết đối với người nghe ở nội bộ công ty và ở phía khách hàng kinh doanh chắc chắn sẽ khác nhau. Cũng có người làm sẵn bản ghi chú các ý chính để không bị quên nội dung nói, nhưng ngay cả lúc đó thì góc nhìn đứng trên lập trường đối phương cũng là điều không thể thiếu.",
+   "Người phụ nữ nói khi làm tài liệu thuyết trình cần chú ý điều gì?"
+  ],
+  "options_vi": [
+   "Làm tài liệu với cỡ chữ tương đối lớn",
+   "Thể hiện nội dung muốn truyền tải bằng cách diễn đạt ngắn gọn",
+   "Ý thức được người nghe là ai",
+   "Viết sẵn một bản ghi chú các ý chính"
+  ],
+  "explain_vi": "Người nói chỉ ra rằng điều cốt lõi nhất cần để ý khi chuẩn bị tài liệu thuyết trình chính là hướng vào đối tượng lắng nghe: 「まずは聞き手の立場に意識を向けましょう」 (Trước hết hãy hướng sự chú ý đến lập trường của người nghe), và tái khẳng định 「相手の立場に立った視点を欠かすことはできません」 (Không thể thiếu góc nhìn đứng từ lập trường của đối phương). Việc đặt mình vào vị trí đối phương tương đương với ý thức rõ người nghe là ai (「聞く人がだれかをいしきすること」). Vì vậy, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì có nhắc đến 「大きめの文字にする」, nhưng đây chỉ là lời khuyên chung mà mọi người hay nói (「よく言われますが」), sau đó người nói chuyển ý bằng 「まずは」.\nPhương án 2: Dễ nhầm vì người nói có nhắc đến 「内容は簡潔な言葉で示すべき」, nhưng đây cũng chỉ là quan niệm phổ biến, không phải trọng tâm tác giả muốn nhấn mạnh.\nPhương án 4: Dễ nhầm vì có nhắc tới việc làm bản ghi nhớ các ý chính, nhưng đó chỉ là thói quen của một số người, người nói mượn ý đó để nhấn mạnh lại tầm quan trọng của việc hiểu đối phương.",
+  "vocab": [
+   {
+    "w": "研修",
+    "r": "けんしゅう",
+    "vi": "đào tạo, tập huấn"
+   },
+   {
+    "w": "簡潔",
+    "r": "かんけつ",
+    "vi": "ngắn gọn, súc tích"
+   },
+   {
+    "w": "聞き手",
+    "r": "ききて",
+    "vi": "người nghe"
+   },
+   {
+    "w": "視点",
+    "r": "してん",
+    "vi": "góc nhìn, quan điểm"
+   },
+   {
+    "w": "欠かす",
+    "r": "かかす",
+    "vi": "thiếu, bỏ sót"
+   }
+  ]
+ },
+ "n2-2024-12-m2-4": {
+  "script_vi": [
+   "Trên đài phát thanh, một nam diễn viên đang nói chuyện. Diễn viên nói mình cảm thấy điểm lôi cuốn ở việc đóng đồ nội thất là ở chỗ nào?",
+   "Gần đây tôi có sở thích tự làm nhiều món đồ nội thất như giá kệ hay ghế ngồi. Dạo này các cửa hàng bán đồ với giá cả phải chăng rất nhiều, nhưng món đồ nội thất mà bản thân thực sự mong muốn thì khó tìm thấy lắm. Về điểm này, nếu tự mình làm thì có thể đóng theo đúng mẫu thiết kế mình đã nghĩ ra đúng không? Quá trình hiện thực hóa ý tưởng nảy ra trong đầu thành đồ nội thất hoàn chỉnh bằng chính đôi tay mình thật là tuyệt vời không gì bằng. Do bận công việc nên thật khó để tập trung làm một mạch cho xong, vả lại nếu làm không khéo đôi lúc cũng thấy căng thẳng, nhưng quả thật vẫn rất vui.",
+   "Diễn viên nói mình cảm thấy điểm lôi cuốn ở việc đóng đồ nội thất là ở chỗ nào?"
+  ],
+  "options_vi": [
+   "Làm ra rẻ hơn so với việc mua sẵn",
+   "Hiện thực hóa ý tưởng của bản thân thành hình dạng cụ thể",
+   "Có thời gian để tập trung vào công việc thao tác",
+   "Giúp giải tỏa căng thẳng"
+  ],
+  "explain_vi": "Nam diễn viên giải thích sức hấp dẫn lớn nhất khi tự tay làm đồ gỗ chính là biến ý tưởng trong đầu thành hiện thực: 「頭に浮かんだアイデアを自分の手で家具として完成させていくっていう過程がたまらないんです」 (Quá trình hiện thực hóa ý tưởng nảy ra trong đầu thành đồ nội thất hoàn chỉnh bằng chính đôi tay mình thật tuyệt vời không thể cưỡng lại). Ý này hoàn toàn trùng khớp với 「自分のアイデデアを形にすること」. Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì có cụm 「手ごろな値段」, nhưng anh ấy đang nhắc tới các cửa hàng bán đồ bên ngoài chứ không bảo tự làm rẻ hơn mua.\nPhương án 3: Dễ nhầm vì có từ 「集中」, nhưng anh nói vì bận việc nên khó mà tập trung làm một mạch được (「集中して一気に作ることは難しい」).\nPhương án 4: Dễ nhầm vì có từ 「ストレス」, nhưng thực tế anh nói nếu làm không khéo thì đôi lúc còn bị căng thẳng (「ストレスになることもある」) chứ không phải giải tỏa căng thẳng.",
+  "vocab": [
+   {
+    "w": "手ごろ",
+    "r": "てごろ",
+    "vi": "vừa phải, phải chăng (giá cả)"
+   },
+   {
+    "w": "たまらない",
+    "r": "たまらない",
+    "vi": "cực kỳ, tuyệt vời không chịu nổi"
+   },
+   {
+    "w": "一気に",
+    "r": "いっきに",
+    "vi": "một mạch, làm liền một hơi"
+   },
+   {
+    "w": "形にする",
+    "r": "かたちにする",
+    "vi": "hiện thực hóa, tạo thành hình dạng"
+   },
+   {
+    "w": "過程",
+    "r": "かてい",
+    "vi": "quá trình"
+   }
+  ]
+ },
+ "n2-2024-12-m2-5": {
+  "script_vi": [
+   "Tại một đại hội điền kinh, phát thanh viên đang phỏng vấn một vận động viên. Vận động viên nói vì sao hôm nay mình giành chiến thắng?",
+   "Đây là vận động viên Sakai, nhà vô địch nội dung 5000 mét nữ. Xin chúc mừng chị. Nhìn lại trận đấu hôm nay, bản thân chị cảm thấy thế nào?",
+   "Dạ vâng. Đoạn cuối tuy rất mệt, nhưng tôi đã quyết tâm tăng tốc, và tôi nghĩ điều đó đã đem lại hiệu quả. Giá như tôi có thể bứt lên sớm hơn và duy trì được nhịp độ của mình thì tốt hơn, nhưng trận hôm nay gió mạnh quá nên tôi không tự tin giữ được tốc độ mà không bị đuối... Vì thế đến tận giữa chặng tôi chỉ bám theo các vận động viên khác. Trận đấu tới, tôi muốn nhanh chóng vươn lên dẫn đầu sớm hơn.",
+   "Vận động viên nói vì sao hôm nay mình giành chiến thắng?"
+  ],
+  "options_vi": [
+   "Vì ở đoạn cuối đã tăng tốc đầy đủ",
+   "Vì đã chạy theo nhịp độ của bản thân từ đầu đến cuối",
+   "Vì ở giữa chặng đã giảm tốc độ một lần",
+   "Vì đã sớm vươn lên dẫn đầu"
+  ],
+  "explain_vi": "Khi được hỏi về lý do chiến thắng, vận động viên khẳng định yếu tố quyết định là cú bứt tốc ở chặng cuối: 「最後はきつかったんですけど、思い切ってスピードを上げて、それが効いたんだと思います」 (Đoạn cuối tuy rất mệt nhưng tôi đã dứt khoát tăng tốc, và tôi nghĩ điều đó đã phát huy hiệu quả). Cụm 「スピードを上げて」 (tăng tốc) chính là 「加速できた」 (đã có thể tăng tốc). Vì vậy, đáp án đúng là phương án số 1. Các phương án khác đều là những điều cô chưa làm được trong trận đấu này.",
+  "traps_vi": "Phương án 2: Dễ nhầm vì cô nhắc đến 「自分のペース」, nhưng cô tiếc vì không làm được điều đó do gió quá to (「維持できればよかったんですけど」).\nPhương án 3: Dễ nhầm vì có từ 「スピードを落とさず」, nhưng cô sợ bị giảm tốc độ chứ không phải cô chủ động giảm tốc để chiến thắng.\nPhương án 4: Dễ nhầm vì có cụm 「先頭を取りに行きたい」, nhưng đây là mục tiêu mà cô muốn làm ở trận thi đấu tiếp theo (「次の試合は」).",
+  "vocab": [
+   {
+    "w": "振り返る",
+    "r": "ふりかえる",
+    "vi": "nhìn lại, hồi tưởng"
+   },
+   {
+    "w": "思い切って",
+    "r": "おもいきって",
+    "vi": "dứt khoát, quyết tâm"
+   },
+   {
+    "w": "効く",
+    "r": "きく",
+    "vi": "phát huy hiệu quả"
+   },
+   {
+    "w": "維持",
+    "r": "いじ",
+    "vi": "duy trì"
+   },
+   {
+    "w": "先頭",
+    "r": "せんとう",
+    "vi": "dẫn đầu, vị trí đầu"
+   }
+  ]
+ },
+ "n2-2024-12-m2-6": {
+  "script_vi": [
+   "Ở trường đại học, một nữ sinh và một nam sinh đang nói chuyện về buổi học nhóm hợp tác quốc tế. Nam sinh nói điểm chưa tốt ở buổi học nhóm là điều gì?",
+   "Kato này, vất vả cho cậu ở buổi học nhóm hôm nay rồi. Vai trò người dẫn dắt thế nào rồi?",
+   "Mình thấy phản hồi từ người tham gia khá tốt đấy. Bình thường toàn tập trung vào việc đọc luận văn cùng nhau, đây là lần đầu tiên mời tiền bối đã tốt nghiệp về làm diễn giả, nhưng nghe được bao nhiêu câu chuyện tình nguyện ở nước ngoài nên diễn ra suôn sẻ đấy chứ?",
+   "Ừ nhỉ. Không biết có nên mời vài người thay vì chỉ một diễn giả không nhỉ?",
+   "Không đâu, chính nhờ là câu chuyện của riêng một tiền bối nên mọi người mới có thể lắng nghe kỹ càng được.",
+   "Mình đã lo là phòng học thuê rộng quá sẽ khiến việc trao đổi ý kiến trở nên khó khăn.",
+   "Làm gì có chuyện đó. Mọi người đặt nhiều câu hỏi lắm mà. Ừm, mình nghĩ thời gian bắt đầu nên thiết lập sao cho mọi người có thể thong thả hơn khi tham gia. Bởi vì có những bạn bị trễ do giờ học trên lớp bị kéo dài.",
+   "Đúng thật.",
+   "Bình thường thì trước buổi học đều phải xem qua luận văn, nhưng lần này người tham gia không phải chịu gánh nặng đó, thi thoảng thế này mình thấy cũng ổn.",
+   "Ừ, đúng vậy.",
+   "Nam sinh nói điểm chưa tốt ở buổi học nhóm là điều gì?"
+  ],
+  "options_vi": [
+   "Chỉ giới hạn có một giảng viên",
+   "Phòng học thuê quá rộng",
+   "Thời gian bắt đầu quá sớm",
+   "Không có tài liệu để đọc trước"
+  ],
+  "explain_vi": "Nam sinh đánh giá cao hầu hết các khía cạnh của buổi học nhóm, nhưng chỉ ra điểm bất cập duy nhất cần rút kinh nghiệm là thời gian bắt đầu bị sớm quá, khiến người khác cập rập và trễ giờ: 「始まる時間はもう少し余裕を持って参加できる設定にしたほうがよかったと思うよ。授業が延びたとかで遅れてくる人もいたから」 (Mình nghĩ giờ bắt đầu nên đặt sao cho người tham gia có thêm thời gian thong thả hơn, vì có người đến muộn do tiết học bị kéo dài). Điều này tương ứng với việc bắt đầu quá sớm (「開始時間が早かったこと」). Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì nữ sinh băn khoăn điểm này, nhưng nam sinh khẳng định chỉ mời một người mới giúp lắng nghe kỹ càng được (「一人の先輩の話だからこそ、じっくり話が聞けた」).\nPhương án 2: Dễ nhầm vì nữ sinh lo phòng rộng khó trao đổi, nhưng nam sinh gạt đi (「そんなことなかったよ」) và cho biết câu hỏi thảo luận diễn ra rất sôi nổi.\nPhương án 4: Dễ nhầm vì nam sinh có nhắc tới việc không phải đọc luận văn trước, nhưng anh ấy coi đó là điểm hay vì giảm bớt áp lực cho người tham gia (「参加者の負担もなくて、たまにはそれもいい」).",
+  "vocab": [
+   {
+    "w": "進行役",
+    "r": "しんこうやく",
+    "vi": "người điều phối, người dẫn chương trình"
+   },
+   {
+    "w": "じっくり",
+    "r": "じっくり",
+    "vi": "kỹ càng, thong thả"
+   },
+   {
+    "w": "意見交換",
+    "r": "いけんこうかん",
+    "vi": "trao đổi ý kiến"
+   },
+   {
+    "w": "目を通す",
+    "r": "めをとおす",
+    "vi": "đọc lướt qua, xem qua"
+   },
+   {
+    "w": "負担",
+    "r": "ふたん",
+    "vi": "gánh nặng, áp lực"
+   }
+  ]
+ }
+}

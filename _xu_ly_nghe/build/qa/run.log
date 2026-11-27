@@ -1,0 +1,634 @@
+00:42:45 bat dau: 8 lo can chay, workers=4, model=claude-sonnet-4-6, apply=False
+00:43:11 n2-2026-07/m3p1 lan 1: 4/4 cau dat, 26s, prompt 14448 ky tu
+00:43:11 n2-2026-07/m3p1 XONG trong 26s
+00:43:11 n2-2026-07/m2p1 lan 1: 4/4 cau dat, 26s, prompt 15305 ky tu
+00:43:11 n2-2026-07/m2p1 XONG trong 26s
+00:43:18 n2-2026-07/m3p2 lan 1: 1/1 cau dat, 7s, prompt 5946 ky tu
+00:43:18 n2-2026-07/m3p2 XONG trong 7s
+00:43:18 n2-2026-07/m1 lan 1: 5/5 cau dat, 34s, prompt 16287 ky tu
+00:43:18 n2-2026-07/m1 XONG trong 34s
+00:43:20 n2-2026-07/m2p2 lan 1: 2/2 cau dat, 35s, prompt 8510 ky tu
+00:43:20 n2-2026-07/m2p2 XONG trong 35s
+00:43:26 n2-2026-07/m4p1 lan 1: 9/9 cau dat, 15s, prompt 15859 ky tu
+00:43:26 n2-2026-07/m4p1 XONG trong 15s
+00:43:29 n2-2026-07/m4p2 lan 1: 2/2 cau dat, 11s, prompt 5994 ky tu
+00:43:29 n2-2026-07/m4p2 XONG trong 11s
+00:43:36 n2-2026-07/m5 lan 1: 3/3 cau dat, 17s, prompt 13386 ky tu
+00:43:36 n2-2026-07/m5 XONG trong 17s
+00:43:36 n2-2026-07.qa.json: 30 cau, ok 22, co loi/ghi chu 8
+00:43:36 MAU n2-2026-07 n2-2026-07-m1-3 script_vi[1]: "Cô xin thông báo về buổi giao lưu sẽ tổ chức tại trường trung học cơ sở vào thán" -> "Cô xin thông báo về buổi giao lưu sẽ tổ chức tại trường trung học cơ sở vào thán" (「自分の国の伝統的な楽器の紹介をしましょう」là câu riêng biệt quyết định hoạt động, không phải vế tiếp theo của câu trước (không dùng 'và'); 「)
+00:43:36 MAU n2-2026-07 n2-2026-07-m1-3 explain_vi: "Cô giáo thông báo hoạt động chính thức được chọn qua câu: 「自分の国の伝統的な楽器の紹介をしましょう」 (Chúng ta hãy cùng giới thiệu nhạc cụ t" (Bản cũ trích thiếu vế 「今回は違ったことをやりましょう」trong 「」; bổ sung trích dẫn đầy đủ câu then chốt về lý do loại hai hoạt động kia )
+00:43:36 MAU n2-2026-07 n2-2026-07-m2-2 explain_vi: "Bác sĩ đã nêu rõ nguyên nhân gây đau thực sự của bệnh nhân sau khi thăm khám: 「村上さんの場合は奥にある歯の周りに菌が入って腫れていますね。そこから痛みが来ていま" (explain_vi nêu 'đáp án đúng là phương án số 3' nhưng dap_an_so = 3 tương ứng với phương án i=2 (vi khuẩn xâm nhập), khôn)
+00:43:36 MAU n2-2026-07 n2-2026-07-m2-6 script_vi[0]: "Để không bị kiệt sức, chúng tôi dẫu sao cũng muốn ngăn chặn điều đó xảy ra." -> "Để khách không bị ảnh hưởng sức khỏe, dù sao chúng tôi cũng nhất quyết muốn ngăn" (「体調を崩さないよう」nghĩa là 'không để sức khỏe bị suy sụp/có vấn đề', không phải 'kiệt sức'; 「とにかく」mang nghĩa nhấn mạnh 'dù sao/)
+00:43:36 MAU n2-2026-07 n2-2026-07-m2-6 explain_vi: "Người nói tiết lộ chủ đích thực sự đằng sau việc đặt bánh kẹo qua cụm 「このお菓子、実は温泉に入る前に何か口にしてほしいという意図があるんです」(Bánh kẹo này" (Bản cũ trích thiếu câu giải thích nguyên nhân cụ thể (thiếu máu, chóng mặt) và dịch 「体調を崩さないよう」thành 'kiệt sức' không ch)
+00:43:36 xong 51s: lo OK 8/8, goi 8, goi lai 0, cau dat 30, cau hong 0
+00:43:55 bat dau: 0 lo can chay, workers=4, model=claude-sonnet-4-6, apply=True
+00:43:55 n2-2026-07.qa.json: 30 cau, ok 22, co loi/ghi chu 8
+00:43:55 n2-2026-07: ap 10 fix, bo qua 2
+00:43:55    bo qua n2-2026-07-m2-2 explain_vi: model tu ghi khong co loi
+00:43:55    bo qua n2-2026-07-m3-1 script_vi: old khong khop
+00:43:55 MAU n2-2026-07 n2-2026-07-m1-3 script_vi[1]: "Cô xin thông báo về buổi giao lưu sẽ tổ chức tại trường trung học cơ sở vào thán" -> "Cô xin thông báo về buổi giao lưu sẽ tổ chức tại trường trung học cơ sở vào thán" (「自分の国の伝統的な楽器の紹介をしましょう」là câu riêng biệt quyết định hoạt động, không phải vế tiếp theo của câu trước (không dùng 'và'); 「)
+00:43:55 MAU n2-2026-07 n2-2026-07-m1-3 explain_vi: "Cô giáo thông báo hoạt động chính thức được chọn qua câu: 「自分の国の伝統的な楽器の紹介をしましょう」 (Chúng ta hãy cùng giới thiệu nhạc cụ t" (Bản cũ trích thiếu vế 「今回は違ったことをやりましょう」trong 「」; bổ sung trích dẫn đầy đủ câu then chốt về lý do loại hai hoạt động kia )
+00:43:55 MAU n2-2026-07 n2-2026-07-m2-2 explain_vi: "Bác sĩ đã nêu rõ nguyên nhân gây đau thực sự của bệnh nhân sau khi thăm khám: 「村上さんの場合は奥にある歯の周りに菌が入って腫れていますね。そこから痛みが来ていま" (explain_vi nêu 'đáp án đúng là phương án số 3' nhưng dap_an_so = 3 tương ứng với phương án i=2 (vi khuẩn xâm nhập), khôn)
+00:43:55 MAU n2-2026-07 n2-2026-07-m2-6 script_vi[0]: "Để không bị kiệt sức, chúng tôi dẫu sao cũng muốn ngăn chặn điều đó xảy ra." -> "Để khách không bị ảnh hưởng sức khỏe, dù sao chúng tôi cũng nhất quyết muốn ngăn" (「体調を崩さないよう」nghĩa là 'không để sức khỏe bị suy sụp/có vấn đề', không phải 'kiệt sức'; 「とにかく」mang nghĩa nhấn mạnh 'dù sao/)
+00:43:55 MAU n2-2026-07 n2-2026-07-m2-6 explain_vi: "Người nói tiết lộ chủ đích thực sự đằng sau việc đặt bánh kẹo qua cụm 「このお菓子、実は温泉に入る前に何か口にしてほしいという意図があるんです」(Bánh kẹo này" (Bản cũ trích thiếu câu giải thích nguyên nhân cụ thể (thiếu máu, chóng mặt) và dịch 「体調を崩さないよう」thành 'kiệt sức' không ch)
+00:43:55 xong 0s: lo OK 0/0, goi 0, goi lai 0, cau dat 0, cau hong 0
+00:44:26 bat dau: 103 lo can chay, workers=4, model=claude-sonnet-4-6, apply=True
+00:45:06 n2-2014-12/m2p2 lan 1: 2/2 cau dat, 40s, prompt 8572 ky tu
+00:45:06 n2-2014-12/m2p2 XONG trong 40s
+00:45:20 n2-2014-12/m1p2 lan 1: 1/1 cau dat, 54s, prompt 6112 ky tu
+00:45:20 n2-2014-12/m1p2 XONG trong 54s
+00:45:24 n2-2014-12/m1p1 lan 1: 4/4 cau dat, 58s, prompt 13872 ky tu
+00:45:24 n2-2014-12/m1p1 XONG trong 58s
+00:45:34 n2-2014-12/m3p2 lan 1: 1/1 cau dat, 14s, prompt 5605 ky tu
+00:45:34 n2-2014-12/m3p2 XONG trong 14s
+00:45:38 n2-2014-12/m3p1 lan 1: 4/4 cau dat, 32s, prompt 14606 ky tu
+00:45:38 n2-2014-12/m3p1 XONG trong 32s
+00:45:43 n2-2014-12/m4p2 lan 1: 2/2 cau dat, 9s, prompt 5917 ky tu
+00:45:43 n2-2014-12/m4p2 XONG trong 9s
+00:45:44 n2-2014-12/m2p1 lan 1: 4/4 cau dat, 78s, prompt 14563 ky tu
+00:45:44 n2-2014-12/m2p1 XONG trong 78s
+00:46:10 n2-2014-12/m4p1 lan 1: 10/10 cau dat, 46s, prompt 16568 ky tu
+00:46:10 n2-2014-12/m4p1 XONG trong 46s
+00:46:18 n2-2014-12/m5p2 lan 1: 1/1 cau dat, 36s, prompt 7103 ky tu
+00:46:18 n2-2014-12/m5p2 XONG trong 36s
+00:46:19 n2-2015-07/m1p1 lan 1: 4/4 cau dat, 36s, prompt 14606 ky tu
+00:46:19 n2-2015-07/m1p1 XONG trong 36s
+00:46:26 n2-2015-07/m2p2 lan 1: 2/2 cau dat, 7s, prompt 9626 ky tu
+00:46:26 n2-2015-07/m2p2 XONG trong 7s
+00:46:34 n2-2015-07/m1p2 lan 1: 1/1 cau dat, 24s, prompt 5554 ky tu
+00:46:34 n2-2015-07/m1p2 XONG trong 24s
+00:46:35 n2-2015-07/m2p1 lan 1: 4/4 cau dat, 17s, prompt 14565 ky tu
+00:46:35 n2-2015-07/m2p1 XONG trong 17s
+00:46:41 n2-2014-12/m5p1 lan 1: 3/3 cau dat, 64s, prompt 15397 ky tu
+00:46:41 n2-2014-12/m5p1 XONG trong 64s
+00:46:42 n2-2015-07/m3p2 lan 1: 1/1 cau dat, 9s, prompt 5782 ky tu
+00:46:42 n2-2015-07/m3p2 XONG trong 9s
+00:46:50 n2-2015-07/m3p1 lan 1: 4/4 cau dat, 24s, prompt 14694 ky tu
+00:46:50 n2-2015-07/m3p1 XONG trong 24s
+00:47:08 n2-2015-07/m4p2 lan 1: 1/1 cau dat, 27s, prompt 5063 ky tu
+00:47:08 n2-2015-07/m4p2 XONG trong 27s
+00:47:28 n2-2015-07/m4p1 lan 1: 9/9 cau dat, 53s, prompt 16479 ky tu
+00:47:28 n2-2015-07/m4p1 XONG trong 53s
+00:47:43 n2-2015-07/m5p1 lan 1: 3/3 cau dat, 61s, prompt 14783 ky tu
+00:47:43 n2-2015-07/m5p1 XONG trong 61s
+00:47:44 n2-2015-07/m5p2 lan 1: 1/1 cau dat, 54s, prompt 6648 ky tu
+00:47:44 n2-2015-07/m5p2 XONG trong 54s
+00:47:54 n2-2017-12/m1p2 lan 1: 1/1 cau dat, 26s, prompt 6014 ky tu
+00:47:54 n2-2017-12/m1p2 XONG trong 26s
+00:48:07 n2-2017-12/m1p1 lan 1: 4/4 cau dat, 59s, prompt 15538 ky tu
+00:48:07 n2-2017-12/m1p1 XONG trong 59s
+00:48:20 n2-2017-12/m2p1 lan 1: 4/4 cau dat, 37s, prompt 14799 ky tu
+00:48:20 n2-2017-12/m2p1 XONG trong 37s
+00:48:22 n2-2017-12/m3p1 lan 1: 4/4 cau dat, 28s, prompt 14166 ky tu
+00:48:22 n2-2017-12/m3p1 XONG trong 28s
+00:48:29 n2-2017-12/m3p2 lan 1: 1/1 cau dat, 22s, prompt 6027 ky tu
+00:48:29 n2-2017-12/m3p2 XONG trong 22s
+00:48:31 n2-2017-12/m2p2 lan 1: 2/2 cau dat, 48s, prompt 8106 ky tu
+00:48:31 n2-2017-12/m2p2 XONG trong 48s
+00:48:46 n2-2017-12/m4p2 lan 1: 2/2 cau dat, 25s, prompt 6823 ky tu
+00:48:46 n2-2017-12/m4p2 XONG trong 25s
+00:48:58 n2-2017-12/m5p2 lan 1: 1/1 cau dat, 27s, prompt 6709 ky tu
+00:48:58 n2-2017-12/m5p2 XONG trong 27s
+00:49:11 n2-2017-12/m4p1 lan 1: 9/9 cau dat, 51s, prompt 16470 ky tu
+00:49:11 n2-2017-12/m4p1 XONG trong 51s
+00:49:21 n2-2017-12/m5p1 lan 1: 3/3 cau dat, 52s, prompt 15400 ky tu
+00:49:21 n2-2017-12/m5p1 XONG trong 52s
+00:49:26 n2-2020-12/m2p1 lan 1: 4/4 cau dat, 29s, prompt 14386 ky tu
+00:49:26 n2-2020-12/m2p1 XONG trong 29s
+00:49:41 n2-2020-12/m2p2 lan 1: 2/2 cau dat, 31s, prompt 9072 ky tu
+00:49:41 n2-2020-12/m2p2 XONG trong 31s
+00:49:42 n2-2020-12/m3p2 lan 1: 1/1 cau dat, 16s, prompt 5751 ky tu
+00:49:42 n2-2020-12/m3p2 XONG trong 16s
+00:49:45 n2-2020-12/m4p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h53m4s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:49:45 n2-2020-12/m4p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h53m3s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:49:48 n2-2020-12/m4p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h53m0s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:49:49 n2-2020-12/m4p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m59s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:49:52 n2-2020-12/m4p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m57s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:49:52 n2-2020-12/m4p1 CON HONG 10 trong 11s
+00:49:53 n2-2020-12/m4p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m56s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:49:53 n2-2020-12/m4p2 CON HONG 1 trong 11s
+00:49:56 n2-2020-12/m5 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m53s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:49:56 n2-2021-07/m1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m52s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:00 n2-2020-12/m5 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m49s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:00 n2-2021-07/m1 lan 2: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:50:04 n2-2020-12/m5 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m45s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:04 n2-2020-12/m5 CON HONG 3 trong 12s
+00:50:05 n2-2021-07/m1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m43s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:05 n2-2021-07/m1 CON HONG 5 trong 13s
+00:50:06 n2-2020-12/m1 lan 1: 5/5 cau dat, 80s, prompt 16626 ky tu
+00:50:06 n2-2020-12/m1 XONG trong 80s
+00:50:09 n2-2021-07/m2p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m40s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:09 n2-2021-07/m2p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m39s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:11 n2-2021-07/m3 lan 1: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:50:14 n2-2021-07/m2p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m34s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:15 n2-2021-07/m2p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m34s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:16 n2-2021-07/m3 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m33s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:20 n2-2021-07/m2p1 lan 3: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:50:20 n2-2021-07/m2p1 CON HONG 4 trong 16s
+00:50:20 n2-2021-07/m2p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m29s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:20 n2-2021-07/m2p2 CON HONG 2 trong 15s
+00:50:21 n2-2021-07/m3 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m28s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:21 n2-2021-07/m3 CON HONG 5 trong 15s
+00:50:24 n2-2021-07/m4p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m25s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:24 n2-2021-07/m4p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m25s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:24 n2-2021-07/m5 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m24s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:27 n2-2021-07/m4p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m22s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:28 n2-2021-07/m4p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m20s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:29 n2-2021-07/m5 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m20s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:31 n2-2021-07/m4p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m18s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:31 n2-2021-07/m4p1 CON HONG 9 trong 11s
+00:50:33 n2-2021-07/m4p2 lan 3: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:50:33 n2-2021-07/m4p2 CON HONG 2 trong 14s
+00:50:34 n2-2021-07/m5 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m16s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:34 n2-2021-07/m5 CON HONG 3 trong 13s
+00:50:35 n2-2021-12/m1p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m14s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:37 n2-2021-12/m1p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m11s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:38 n2-2021-12/m2p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m11s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:38 n2-2021-12/m1p1 lan 2: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:50:42 n2-2021-12/m1p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m7s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:50:42 n2-2021-12/m2p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m7s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:50:42 n2-2021-12/m1p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m7s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:50:42 n2-2021-12/m1p1 CON HONG 4 trong 11s
+00:50:46 n2-2021-12/m1p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m3s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:50:46 n2-2021-12/m1p2 CON HONG 1 trong 12s
+00:50:46 n2-2021-12/m2p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m2s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:50:46 n2-2021-12/m2p1 CON HONG 5 trong 13s
+00:50:47 n2-2021-12/m2p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h52m2s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:50:49 n2-2020-12/m3p1 lan 1: 4/4 cau dat, 88s, prompt 15777 ky tu
+00:50:49 n2-2020-12/m3p1 XONG trong 88s
+00:50:50 n2-2021-12/m3p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m58s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:51 n2-2021-12/m3p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m57s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:52 n2-2021-12/m2p2 lan 2: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:50:53 n2-2021-12/m4p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m56s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:54 n2-2021-12/m3p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m55s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:57 n2-2021-12/m3p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m52s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:57 n2-2021-12/m2p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m52s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:57 n2-2021-12/m2p2 CON HONG 1 trong 15s
+00:50:57 n2-2021-12/m4p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m52s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:58 n2-2021-12/m3p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m51s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:50:58 n2-2021-12/m3p1 CON HONG 4 trong 12s
+00:51:00 n2-2021-12/m3p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m48s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:00 n2-2021-12/m3p2 CON HONG 1 trong 14s
+00:51:01 n2-2021-12/m4p1 lan 3: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:51:01 n2-2021-12/m4p1 CON HONG 9 trong 13s
+00:51:01 n2-2021-12/m4p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m47s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:04 n2-2021-12/m5 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m45s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:04 n2-2022-07/m1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m44s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:05 n2-2022-07/m2p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m43s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:06 n2-2021-12/m4p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m43s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:08 n2-2021-12/m5 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m40s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:09 n2-2022-07/m1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m39s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:10 n2-2022-07/m2p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m39s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:11 n2-2021-12/m4p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m38s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:11 n2-2021-12/m4p2 CON HONG 2 trong 14s
+00:51:13 n2-2021-12/m5 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m36s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:13 n2-2021-12/m5 CON HONG 3 trong 15s
+00:51:16 n2-2022-07/m2p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m33s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:16 n2-2022-07/m2p1 CON HONG 4 trong 15s
+00:51:16 n2-2022-07/m2p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m32s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:16 n2-2022-07/m1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m32s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:16 n2-2022-07/m1 CON HONG 5 trong 16s
+00:51:18 n2-2022-07/m3p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m31s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:21 n2-2022-07/m3p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m28s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:22 n2-2022-07/m2p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m27s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:26 n2-2022-07/m3p1 lan 2: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:51:26 n2-2022-07/m4p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m23s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:27 n2-2022-07/m3p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m22s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:27 n2-2022-07/m2p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m22s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:27 n2-2022-07/m2p2 CON HONG 2 trong 16s
+00:51:30 n2-2022-07/m4p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m19s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:30 n2-2022-07/m3p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m18s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:30 n2-2022-07/m3p1 CON HONG 4 trong 17s
+00:51:30 n2-2022-07/m3p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m18s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:30 n2-2022-07/m3p2 CON HONG 1 trong 14s
+00:51:31 n2-2022-07/m4p2 lan 1: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:51:35 n2-2022-07/m5 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m14s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:36 n2-2022-07/m4p1 lan 3: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:51:36 n2-2022-07/m4p1 CON HONG 10 trong 19s
+00:51:36 n2-2022-12/m1p1 lan 1: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:51:36 n2-2022-07/m4p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m13s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:38 n2-2022-07/m5 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m10s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:40 n2-2022-07/m4p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m8s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:51:40 n2-2022-07/m4p2 CON HONG 1 trong 13s
+00:51:41 n2-2022-12/m1p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m8s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:51:41 n2-2022-12/m1p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m8s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:51:43 n2-2022-07/m5 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m6s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:51:43 n2-2022-07/m5 CON HONG 3 trong 13s
+00:51:45 n2-2022-12/m2p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m3s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:51:49 n2-2022-12/m1p1 lan 3: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:51:49 n2-2022-12/m1p1 CON HONG 4 trong 18s
+00:51:49 n2-2022-12/m1p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h51m0s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:51:50 n2-2022-12/m2p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m59s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:51 n2-2022-12/m2p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m58s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:53 n2-2022-12/m3p1 lan 1: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:51:53 n2-2022-12/m1p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m55s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:53 n2-2022-12/m1p2 CON HONG 1 trong 18s
+00:51:54 n2-2022-12/m2p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m55s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:55 n2-2022-12/m2p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m54s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:55 n2-2022-12/m2p1 CON HONG 4 trong 14s
+00:51:57 n2-2022-12/m3p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m52s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:57 n2-2022-12/m3p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m51s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:58 n2-2022-12/m2p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m51s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:51:58 n2-2022-12/m2p2 CON HONG 2 trong 15s
+00:51:59 n2-2022-12/m4p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m50s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:05 n2-2022-12/m3p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m43s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:05 n2-2022-12/m4p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m43s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:06 n2-2022-12/m4p1 lan 2: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:52:06 n2-2022-12/m3p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m43s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:06 n2-2022-12/m3p1 CON HONG 4 trong 17s
+00:52:12 n2-2022-12/m4p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m37s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:12 n2-2022-12/m3p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m37s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:12 n2-2022-12/m3p2 CON HONG 1 trong 18s
+00:52:12 n2-2022-12/m4p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m37s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:12 n2-2022-12/m4p1 CON HONG 9 trong 17s
+00:52:12 n2-2022-12/m5 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m37s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:15 n2-2022-12/m4p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m34s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:15 n2-2022-12/m4p2 CON HONG 2 trong 17s
+00:52:18 n2-2023-12/m1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m30s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:18 n2-2022-12/m5 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m30s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:18 n2-2023-12/m2p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m30s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:21 n2-2023-12/m2p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m28s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:28 n2-2022-12/m5 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m20s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:28 n2-2022-12/m5 CON HONG 3 trong 22s
+00:52:28 n2-2023-12/m2p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m20s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:28 n2-2023-12/m1 lan 2: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:52:28 n2-2023-12/m2p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m20s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:32 n2-2023-12/m3p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m17s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:32 n2-2023-12/m2p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m16s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:32 n2-2023-12/m2p1 CON HONG 4 trong 20s
+00:52:32 n2-2023-12/m2p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m16s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:32 n2-2023-12/m2p2 CON HONG 2 trong 17s
+00:52:32 n2-2023-12/m1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m16s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:32 n2-2023-12/m1 CON HONG 5 trong 21s
+00:52:35 n2-2023-12/m3p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m13s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:37 n2-2023-12/m4p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m11s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:37 n2-2023-12/m3p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m11s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:38 n2-2023-12/m4p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m11s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:52:39 n2-2023-12/m3p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m9s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:52:39 n2-2023-12/m3p1 CON HONG 4 trong 11s
+00:52:43 n2-2023-12/m4p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m6s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:52:43 n2-2023-12/m3p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m6s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:52:43 n2-2023-12/m4p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m6s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:52:45 n2-2023-12/m5 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m4s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:52:47 n2-2023-12/m3p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m2s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:52:47 n2-2023-12/m3p2 CON HONG 1 trong 15s
+00:52:47 n2-2023-12/m4p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m1s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:52:47 n2-2023-12/m4p1 CON HONG 10 trong 15s
+00:52:48 n2-2023-12/m4p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m1s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:52:48 n2-2023-12/m4p2 CON HONG 1 trong 15s
+00:52:49 n2-2023-12/m5 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h50m0s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:52:59 n2-2024-07/m1p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m50s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:00 n2-2024-07/m2p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m48s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:00 n2-2024-07/m1p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m48s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:01 n2-2023-12/m5 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m48s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:01 n2-2023-12/m5 CON HONG 3 trong 21s
+00:53:04 n2-2024-07/m1p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m45s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:07 n2-2024-07/m1p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m41s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:07 n2-2024-07/m2p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m41s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:07 n2-2024-07/m2p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m41s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:09 n2-2024-07/m1p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m40s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:09 n2-2024-07/m1p1 CON HONG 4 trong 22s
+00:53:11 n2-2024-07/m1p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m38s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:11 n2-2024-07/m1p2 CON HONG 1 trong 23s
+00:53:14 n2-2024-07/m2p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m35s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:14 n2-2024-07/m3 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m35s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:14 n2-2024-07/m2p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m35s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:14 n2-2024-07/m2p1 CON HONG 4 trong 26s
+00:53:15 n2-2024-07/m4p1 lan 1: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:53:20 n2-2024-07/m2p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m29s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:20 n2-2024-07/m2p2 CON HONG 2 trong 19s
+00:53:20 n2-2024-07/m3 lan 2: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:53:20 n2-2024-07/m4p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m29s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:20 n2-2024-07/m4p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m29s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:23 n2-2024-07/m3 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m26s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:23 n2-2024-07/m3 CON HONG 5 trong 14s
+00:53:24 n2-2024-07/m5 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m25s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:24 n2-2024-07/m4p1 lan 3: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:53:24 n2-2024-07/m4p1 CON HONG 9 trong 13s
+00:53:24 n2-2024-07/m4p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m25s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:27 n2-2024-12/m1p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m21s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:30 n2-2024-07/m5 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m18s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:30 n2-2024-07/m4p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m18s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:30 n2-2024-07/m4p2 CON HONG 2 trong 16s
+00:53:30 n2-2024-12/m1p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m18s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:32 n2-2024-12/m1p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m17s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:35 n2-2024-07/m5 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m14s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:35 n2-2024-07/m5 CON HONG 3 trong 15s
+00:53:38 n2-2024-12/m1p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m10s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:38 n2-2024-12/m2p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m10s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:38 n2-2024-12/m1p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m10s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:38 n2-2024-12/m1p1 CON HONG 4 trong 15s
+00:53:40 n2-2024-12/m2p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m9s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:53:44 n2-2024-12/m1p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m5s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:53:44 n2-2024-12/m1p2 CON HONG 1 trong 20s
+00:53:48 n2-2024-12/m2p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m1s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:53:48 n2-2024-12/m3p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m1s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:53:48 n2-2024-12/m2p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h49m1s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:53:49 n2-2024-12/m3p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m59s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:52 n2-2024-12/m2p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m57s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:52 n2-2024-12/m2p1 CON HONG 5 trong 22s
+00:53:54 n2-2024-12/m2p2 lan 3: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:53:54 n2-2024-12/m2p2 CON HONG 1 trong 19s
+00:53:57 n2-2024-12/m3p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m51s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:57 n2-2024-12/m3p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m51s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:53:59 n2-2024-12/m4p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m50s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:00 n2-2024-12/m4p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m49s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:02 n2-2024-12/m3p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m47s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:02 n2-2024-12/m3p1 CON HONG 4 trong 23s
+00:54:02 n2-2024-12/m3p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m47s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:02 n2-2024-12/m3p2 CON HONG 1 trong 18s
+00:54:08 n2-2024-12/m4p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m41s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:08 n2-2024-12/m4p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m41s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:08 n2-2024-12/m5 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m40s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:09 n2-2025-07/m1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m40s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:11 n2-2024-12/m4p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m37s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:11 n2-2024-12/m4p1 CON HONG 9 trong 19s
+00:54:11 n2-2024-12/m4p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m37s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:11 n2-2024-12/m4p2 CON HONG 2 trong 17s
+00:54:12 n2-2024-12/m5 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m37s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:12 n2-2025-07/m1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m36s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:16 n2-2025-07/m2p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m32s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:16 n2-2025-07/m2p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m32s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:16 n2-2024-12/m5 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m32s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:16 n2-2024-12/m5 CON HONG 3 trong 15s
+00:54:17 n2-2025-07/m1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m32s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:17 n2-2025-07/m1 CON HONG 5 trong 15s
+00:54:21 n2-2025-07/m3 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m28s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:21 n2-2025-07/m4p1 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m28s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:21 n2-2025-07/m2p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m28s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:21 n2-2025-07/m2p1 lan 2: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:54:25 n2-2025-07/m3 lan 2: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:54:26 n2-2025-07/m2p1 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m23s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:26 n2-2025-07/m2p1 CON HONG 4 trong 14s
+00:54:31 n2-2025-07/m4p1 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m17s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:31 n2-2025-07/m2p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m17s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:31 n2-2025-07/m2p2 CON HONG 2 trong 20s
+00:54:35 n2-2025-07/m4p2 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m14s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:35 n2-2025-07/m3 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m14s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Pleas
+00:54:35 n2-2025-07/m3 CON HONG 5 trong 19s
+00:54:39 n2-2025-07/m5 lan 1: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m9s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:54:39 n2-2025-07/m4p1 lan 3: agy loi code=0 warning: run ended with no output and no recorded error
+
+00:54:39 n2-2025-07/m4p1 CON HONG 9 trong 23s
+00:54:40 n2-2025-07/m4p2 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m8s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:54:43 n2-2025-07/m5 lan 2: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m5s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:54:44 n2-2025-07/m4p2 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m4s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:54:44 n2-2025-07/m4p2 CON HONG 2 trong 19s
+00:54:48 n2-2025-07/m5 lan 3: agy loi code=3 error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h48m1s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please
+00:54:48 n2-2025-07/m5 CON HONG 3 trong 16s
+00:54:48 n2-2014-12.qa.json: 32 cau, ok 11, co loi/ghi chu 21
+00:54:48 n2-2015-07.qa.json: 30 cau, ok 15, co loi/ghi chu 15
+00:54:48 n2-2017-12.qa.json: 31 cau, ok 8, co loi/ghi chu 23
+00:54:48 n2-2020-12.qa.json: 16 cau, ok 3, co loi/ghi chu 13
+00:54:48 n2-2021-07.qa.json: 0 cau, ok 0, co loi/ghi chu 0
+00:54:48 n2-2021-12.qa.json: 0 cau, ok 0, co loi/ghi chu 0
+00:54:48 n2-2022-07.qa.json: 0 cau, ok 0, co loi/ghi chu 0
+00:54:48 n2-2022-12.qa.json: 0 cau, ok 0, co loi/ghi chu 0
+00:54:48 n2-2023-12.qa.json: 0 cau, ok 0, co loi/ghi chu 0
+00:54:48 n2-2024-07.qa.json: 0 cau, ok 0, co loi/ghi chu 0
+00:54:48 n2-2024-12.qa.json: 0 cau, ok 0, co loi/ghi chu 0
+00:54:48 n2-2025-07.qa.json: 0 cau, ok 0, co loi/ghi chu 0
+00:54:48 n2-2026-07.qa.json: 30 cau, ok 22, co loi/ghi chu 8
+00:54:48 n2-2014-12: ap 46 fix, bo qua 8
+00:54:48    bo qua n2-2014-12-m1-1 script_vi: old khong khop
+00:54:48    bo qua n2-2014-12-m1-1 script_vi: old khong khop
+00:54:48    bo qua n2-2014-12-m1-5 script_vi: chu Nhat ngoai 「」
+00:54:48    bo qua n2-2014-12-m2-3 script_vi: khong doi
+00:54:48    bo qua n2-2014-12-m3-2 explain_vi: khong doi
+00:54:48    bo qua n2-2014-12-m4-2 options_vi: khong doi
+00:54:48    bo qua n2-2014-12-m4-2 script_vi: khong doi
+00:54:48    bo qua n2-2014-12-m4-10 options_vi: khong doi
+00:54:48 n2-2015-07: ap 20 fix, bo qua 1
+00:54:48    bo qua n2-2015-07-m5-1 script_vi: khong doi
+00:54:48 n2-2017-12: ap 40 fix, bo qua 5
+00:54:48    bo qua n2-2017-12-m1-1 script_vi: model tu ghi khong co loi
+00:54:48    bo qua n2-2017-12-m1-1 script_vi: model tu ghi khong co loi
+00:54:48    bo qua n2-2017-12-m1-4 script_vi: model tu ghi khong co loi
+00:54:48    bo qua n2-2017-12-m1-5 script_vi: khong doi
+00:54:48    bo qua n2-2017-12-m1-5 script_vi: chu Nhat ngoai 「」
+00:54:48 n2-2020-12: ap 29 fix, bo qua 4
+00:54:48    bo qua n2-2020-12-m2-2 script_vi: old khong khop
+00:54:48    bo qua n2-2020-12-m2-6 script_vi: old khong khop
+00:54:48    bo qua n2-2020-12-m3-2 script_vi: model tu ghi khong co loi
+00:54:48    bo qua n2-2020-12-m3-4 script_vi: model tu ghi khong co loi
+00:54:48 n2-2021-07: ap 0 fix, bo qua 0
+00:54:49 n2-2021-12: ap 0 fix, bo qua 0
+00:54:49 n2-2022-07: ap 0 fix, bo qua 0
+00:54:49 n2-2022-12: ap 0 fix, bo qua 0
+00:54:49 n2-2023-12: ap 0 fix, bo qua 0
+00:54:49 n2-2024-07: ap 0 fix, bo qua 0
+00:54:49 n2-2024-12: ap 0 fix, bo qua 0
+00:54:49 n2-2025-07: ap 0 fix, bo qua 0
+00:54:49 n2-2026-07: ap 10 fix, bo qua 2
+00:54:49    bo qua n2-2026-07-m2-2 explain_vi: model tu ghi khong co loi
+00:54:49    bo qua n2-2026-07-m3-1 script_vi: old khong khop
+00:54:49 MAU n2-2014-12 n2-2014-12-m1-1 script_vi[8]: "Vâng, đã xong rồi ạ. Chỉ có điều việc chuẩn bị tài liệu thì mãi mà..." -> "Vâng, đã xong rồi ạ. Chỉ có điều việc chuẩn bị tài liệu thì mãi chưa xong..." (「なかなか」ở cuối câu bị cắt ngữ nghĩa; ý của câu là 'mãi chưa xong / tiến triển chậm', không chỉ là 'mãi mà...' lửng lơ thiế)
+00:54:49 MAU n2-2014-12 n2-2014-12-m1-1 script_vi[9]: "Hả, phải làm cho kịp đấy nhé." -> "Ủa, phải làm cho kịp đấy nhé." (「えっ」là thán từ bày tỏ sự ngạc nhiên nhẹ, dịch 'Hả' hơi thô; 'Ủa' sát hơn với sắc thái ngạc nhiên/thúc giục lịch sự của n)
+00:54:49 MAU n2-2014-12 n2-2014-12-m1-2 script_vi[5]: "Về câu hỏi thì nội dung thú vị, số lượng câu cũng khá nhiều, cô nghĩ nếu khảo sá" -> "Về câu hỏi thì nội dung thú vị, số lượng hạng mục cũng khá nhiều, cô nghĩ nếu kh" (「項目数」là 'số lượng hạng mục', không phải 'số lượng câu'. Ngoài ra 「知っている人が少ないからといって」nghĩa là 'nói rằng vì ít người quen' )
+00:54:49 MAU n2-2014-12 n2-2014-12-m1-3 script_vi[1]: "Chỉ còn 1 tháng nữa là đến buổi biểu diễn của câu lạc bộ ảo thuật chúng ta rồi n" -> "Chỉ còn 1 tháng nữa là đến buổi biểu diễn của câu lạc bộ ảo thuật chúng ta rồi n" (「練習には来られません」là 'không thể đến buổi luyện tập' (không phải 'buổi tập' chung chung). 「プロとして手品をしている方」nghĩa là 'người đang l)
+00:54:49 MAU n2-2014-12 n2-2014-12-m1-4 script_vi[1]: "Dạ xin lỗi, em muốn xin cấp giấy phép sử dụng bãi đỗ xe ạ..." -> "Dạ xin lỗi, em muốn xin thủ tục cấp giấy phép sử dụng bãi đỗ xe ạ..." (「使用許可書の請」(đầy đủ là 申請/請求) nghĩa là 'làm thủ tục xin/đăng ký', không chỉ đơn thuần là 'xin cấp'.)
+00:54:49 xong 623s: lo OK 35/103, goi 239, goi lai 136, cau dat 109, cau hong 254

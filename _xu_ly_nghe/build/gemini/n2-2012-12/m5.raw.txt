@@ -1,0 +1,139 @@
+[
+  {
+    "id": "n2-2012-12-m5-1",
+    "script_vi": [
+      "Một người đàn ông và một người phụ nữ đang nói chuyện về nhà hàng.",
+      "Về quán để tổ chức tiệc mừng đám cưới cho anh Yamamoto, không biết chỗ nào thì được nhỉ?",
+      "Để xem nào. Người tham gia tổng cộng là 30 người, ngân sách thì khoảng tầm 5.000 yên một người thôi nhỉ. Chỗ nào có thể nói chuyện một cách yên tĩnh thì tốt quá.",
+      "Ừ nhỉ. Nếu là quán Milano, với ngân sách đó thì ăn được món Ý ngon đấy. Á, nhưng mà không gian có vẻ hơi chật chội. Không chứa hết ngần đấy người được đâu.",
+      "Vậy à. Thế thì chịu rồi.",
+      "Ừm. Với lại, quán món Nhật tên là Kanazawa cũng hay đấy. Đó là ngôi nhà cổ được sửa thành quán, có cả vườn rộng nữa, cảm giác rất tĩnh lặng, thanh bình.",
+      "Nghe có vẻ hay đấy. Nhưng mà ngân sách có ổn không?",
+      "À, 5.000 yên thì không đủ đâu. Nếu vậy thì nhà hàng ở khách sạn Sakura thế nào? Nằm ở sân trong của khách sạn, bầu không khí rất tuyệt. Chỗ đó thì chắc là vừa đủ chỗ đấy.",
+      "Khách sạn thì mọi người cũng dễ tụ họp nữa nhỉ.",
+      "Ừ đúng rồi. À cũng có chỗ tổ chức tiệc trên tàu thủy đấy, tàu tên là Miraimaru. Đồ ăn theo kiểu buffet, từ món Pháp đến món Nhật cái gì cũng có, nhưng mà là kiểu tiệc đứng nên không thể ngồi nói chuyện được.",
+      "Dù sao cũng là mừng đám cưới nên chỗ nào có thể thong thả ngồi trò chuyện thì tốt hơn nhỉ.",
+      "Câu hỏi: Hai người sẽ chọn quán nào?",
+      "1. Nhà hàng Milano.",
+      "2. Kanazawa.",
+      "3. Khách sạn Sakura.",
+      "4. Miraimaru."
+    ],
+    "options_vi": [
+      "Nhà hàng Milano.",
+      "Kanazawa.",
+      "Khách sạn Sakura.",
+      "Miraimaru."
+    ],
+    "explain_vi": "Hai người cùng tìm một địa điểm tổ chức tiệc cưới đáp ứng đủ các tiêu chí: chứa được 30 người, ngân sách trong khoảng 5.000 yên/người và không gian yên tĩnh để ngồi thong thả trò chuyện. Khi nhắc tới nhà hàng ở khách sạn Sakura, người nam gợi ý 「それだったら、桜ホテルのレストランはどうかな。ホテルの中庭にあって、雰囲気がいいよ。あそこなら、入れそうだし」 (Nếu vậy thì nhà hàng khách sạn Sakura thế nào? Nằm ở sân trong khách sạn, không khí tốt, ở đó thì chắc đủ chỗ) và người nữ đồng tình 「ホテルなら、集まりやすいしねえ」 (Khách sạn thì dễ tập hợp nữa). Do đó, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Nhà hàng Milano bị loại vì người nam nói không gian quá hẹp, không đủ chỗ cho 30 người (「スペースが厳しいかも。そんなに入らないなあ」).\nPhương án 2: Quán Kanazawa có không gian yên tĩnh và sân vườn đẹp nhưng giá trên 5.000 yên, vượt quá ngân sách đã định (「5000円じゃきかないねえ」).\nPhương án 4: Du thuyền Miraimaru có buffet đa dạng nhưng lại là tiệc đứng (「立食スタイルだから、座って話せないねえ」), không đáp ứng được mong muốn ngồi thong thả trò chuyện của hai người.",
+    "vocab": [
+      {"w": "お祝い", "r": "おいわい", "vi": "chúc mừng, tiệc mừng"},
+      {"w": "予算", "r": "よさん", "vi": "ngân sách, dự toán chi phí"},
+      {"w": "落ち着く", "r": "おちつく", "vi": "yên tĩnh, trầm lắng, thanh bình"},
+      {"w": "中庭", "r": "なかにわ", "vi": "sân trong"},
+      {"w": "雰囲気", "r": "ふんいき", "vi": "bầu không khí"},
+      {"w": "バイキング", "r": "バイキング", "vi": "tiệc tự chọn, buffet"},
+      {"w": "立食", "r": "りっしょく", "vi": "tiệc đứng"}
+    ]
+  },
+  {
+    "id": "n2-2012-12-m5-2",
+    "script_vi": [
+      "Người mẹ, chị gái và em trai đang nói chuyện về việc du học ngôn ngữ.",
+      "Mẹ ơi, về chuyện đi du học tiếng trong kỳ nghỉ hè ấy ạ, con vừa lấy tờ rơi ở trường đại học về này.",
+      "Thế à con.",
+      "Vâng. Trường này là nơi năm ngoái chị đã đi đúng không? Chị thấy thế nào?",
+      "Ừ, tốt lắm em. Lớp thực hành hội thoại rất phong phú, chất lượng đấy.",
+      "Vâng, em cũng thấy thích điểm đó.",
+      "Mẹ: Thế thì tốt quá rồi còn gì. Thời gian kéo dài bao lâu hả con?",
+      "Có nhiều khóa lắm ạ, khóa 2 tuần, 3 tuần và 4 tuần. Còn khóa dài nhất là 6 tuần. Nhưng mà kỳ nghỉ hè con còn câu lạc bộ, làm thêm với nhiều việc khác nữa nên con định chọn khóa 2 tuần hoặc 3 tuần.",
+      "Mẹ: Như thế chẳng phải hơi ngắn sao con? Đã mất công đi thì con nên chọn khóa dài hơn chứ.",
+      "Vâng, đúng là 2 tuần thì có khi hơi thiếu thật, nên chắc con chọn khóa 3 tuần vậy.",
+      "Chị gái: Năm ngoái chị cũng học 3 tuần đấy, nhưng mà trôi qua vèo một cái luôn. Đúng lúc cảm thấy vừa mới quen quen thì đã phải về nước rồi. Lúc đó chị đã ước gì mình chọn khóa dài hơn. Hay là em đăng ký khóa 4 tuần đi?",
+      "Hả, thế cơ ạ?",
+      "Mẹ: Nếu con muốn học hành đàng hoàng thì 6 tuần khéo vẫn còn ngắn đấy chứ. Hay chọn khóa dài nhất đi con?",
+      "Con cũng có tinh thần học đấy nhưng mà bận nhiều việc lắm ạ. Ở tận 6 tuần thì vào cả kỳ học sau mất. Thôi, con sẽ nghe theo lời khuyên của người đi trước vậy.",
+      "Câu hỏi: Cậu em trai sẽ đăng ký khóa học mấy tuần?",
+      "1. Khóa 2 tuần.",
+      "2. Khóa 3 tuần.",
+      "3. Khóa 4 tuần.",
+      "4. Khóa 6 tuần."
+    ],
+    "options_vi": [
+      "Khóa 2 tuần.",
+      "Khóa 3 tuần.",
+      "Khóa 4 tuần.",
+      "Khóa 6 tuần."
+    ],
+    "explain_vi": "Cậu em trai ban đầu phân vân giữa khóa 2 tuần và 3 tuần, sau đó định chọn 3 tuần. Tuy nhiên, người chị (người từng có kinh nghiệm đi học năm ngoái) khuyên rằng 3 tuần trôi qua rất nhanh, chưa kịp làm quen đã phải về và gợi ý 「4週間にしたら？」 (Hay là em chọn 4 tuần đi?). Dù mẹ gợi ý khóa 6 tuần nhưng cậu em từ chối vì trùng lịch học kỳ sau, và chốt lại bằng câu 「じゃあ、経験者のお勧めに従うとしよう」 (Vậy con sẽ làm theo lời khuyên của người có kinh nghiệm ạ). Lời khuyên của người có kinh nghiệm chính là gợi ý 4 tuần của người chị, do đó đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Khóa 2 tuần bị cậu em tự loại bỏ ngay từ đầu vì cảm thấy thời gian quá ngắn, không đủ để học tập (「2週間じゃちょっと足りないかもしれない」).\nPhương án 2: Khóa 3 tuần là ý định ban đầu của cậu em, nhưng sau khi nghe chị kể lại trải nghiệm thực tế rằng 3 tuần trôi qua quá nhanh thì cậu đã đổi ý.\nPhương án 4: Khóa 6 tuần do người mẹ đề xuất, nhưng cậu em từ chối vì bận rộn và sẽ bị trùng vào lịch học kỳ sau ở đại học (「6週間もいたら、後期の授業も始まっちゃうし」).",
+    "vocab": [
+      {"w": "語学留学", "r": "ごがくりゅうがく", "vi": "du học ngôn ngữ"},
+      {"w": "パンフレット", "r": "パンフレット", "vi": "tờ rơi, tài liệu quảng cáo"},
+      {"w": "実践", "r": "じっせん", "vi": "thực hành, thực tiễn"},
+      {"w": "充実", "r": "じゅうじつ", "vi": "đầy đủ, phong phú, chất lượng"},
+      {"w": "あっという間", "r": "あっというま", "vi": "thoáng một cái, trong chớp mắt"},
+      {"w": "経験者", "r": "けいけんしゃ", "vi": "người có kinh nghiệm, người từng trải"}
+    ]
+  },
+  {
+    "id": "n2-2012-12-m5-3-1",
+    "script_vi": [
+      "Tại tòa soạn báo, giám đốc bộ phận đang nói chuyện.",
+      "Về triển lãm ô tô tuần tới, ban biên tập muốn làm một bài viết phóng sự đặc biệt nên hai người đi giúp tôi nhé. Sự kiện diễn ra trong 4 ngày. Xem nào, thứ Năm chỉ mở cửa cho khách mời và người liên quan, ngày này nghe nói có thể phỏng vấn được cả người phụ trách phát triển sản phẩm thực tế đấy. Còn lễ khai mạc là thứ Sáu, nghe nói có bộ trưởng đến cắt băng khánh thành, bắt đầu mở cửa cho công chúng từ ngày này. Thứ Bảy thì có diễn viên nổi tiếng Yamada Ichiro đến thuyết trình, người này nổi tiếng là mê xe hơi nhỉ. Cuối cùng, Chủ nhật là ngày bốc thăm trúng thưởng, có giải trúng xe điện đang rất được quan tâm lúc này nên chắc sẽ đông người đến lắm. Ngoài ra còn nhiều nội dung cần lấy tin nữa, chắc sẽ vất vả đấy, hai người hãy chia nhau phụ trách nhé.",
+      "Từ năm ngoái tôi đã phụ trách bài viết chuyên đề về vấn đề xe hơi và môi trường rồi, nên tôi sẽ đi thu thập tin tức về những chuyển động mới nhất.",
+      "Phóng viên nữ: À thế à? Vậy thì những bài viết mang tính chuyên môn xin nhường lại cho anh, còn tôi sẽ đi quan sát phản ứng của người dân bình thường.",
+      "Vào ngày bốc thăm trúng thưởng chắc chắn sẽ có rất đông người đến, tha hồ mà phỏng vấn còn gì.",
+      "Ừ nhỉ, tôi sẽ làm như vậy.",
+      "Tôi muốn lấy tin một cách thong thả nên sẽ đi vào ngày không có người dân thường.",
+      "Phóng viên nữ: Ừ, quyết định như vậy nhé.",
+      "Câu hỏi: Phóng viên nam sẽ đi đến hội trường vào thứ mấy?"
+    ],
+    "options_vi": [
+      "Thứ Năm",
+      "Thứ Sáu",
+      "Thứ Bảy",
+      "Chủ nhật"
+    ],
+    "explain_vi": "Phóng viên nam phụ trách mảng chuyên môn kỹ thuật và môi trường, và anh đã nói rõ mong muốn của mình: 「ぼくはゆっくり取材したいから一般の人がいない日に行ってくるよ」 (Tôi muốn thong thả lấy tin nên sẽ đi vào ngày không có người dân thường). Theo lời giới thiệu lịch trình của giám đốc bộ phận lúc đầu, ngày duy nhất chỉ dành riêng cho khách mời và người trong ngành, chưa mở cửa tự do cho công chúng là thứ Năm (「木曜日は招待者と関係者のみに公開」). Do đó, đáp án đúng là phương án số 1.",
+    "traps_vi": "Phương án 2: Thứ Sáu là ngày khai mạc và bắt đầu mở cửa cho công chúng tham quan (「一般公開が始まるのはこの日から」), không phải ngày vắng bóng người dân thường.\nPhương án 3: Thứ Bảy có diễn viên Yamada Ichiro đến nói chuyện, cũng là ngày mở cửa cho công chúng nên sẽ rất đông khách.\nPhương án 4: Chủ nhật là ngày bốc thăm trúng thưởng đông người nhất, phóng viên nam đã khuyên phóng viên nữ đi vào ngày này để phỏng vấn người dân chứ bản thân anh không đi.",
+    "vocab": [
+      {"w": "記事を組む", "r": "きじをくむ", "vi": "lên bài, biên tập bài viết"},
+      {"w": "関係者", "r": "かんけいしゃ", "vi": "người có liên quan, người trong ban tổ chức"},
+      {"w": "開会式", "r": "かいかいしき", "vi": "lễ khai mạc"},
+      {"w": "一般公開", "r": "いっぱんこうかい", "vi": "mở cửa cho công chúng tham quan"},
+      {"w": "抽選会", "r": "ちゅうせんかい", "vi": "buổi bốc thăm trúng thưởng"},
+      {"w": "分担", "r": "ぶんたん", "vi": "phân chia, chia sẻ nhiệm vụ"}
+    ]
+  },
+  {
+    "id": "n2-2012-12-m5-3-2",
+    "script_vi": [
+      "Tại tòa soạn báo, giám đốc bộ phận đang nói chuyện.",
+      "Về triển lãm ô tô tuần tới, ban biên tập muốn làm một bài viết phóng sự đặc biệt nên hai người đi giúp tôi nhé. Sự kiện diễn ra trong 4 ngày. Xem nào, thứ Năm chỉ mở cửa cho khách mời và người liên quan, ngày này nghe nói có thể phỏng vấn được cả người phụ trách phát triển sản phẩm thực tế đấy. Còn lễ khai mạc là thứ Sáu, nghe nói có bộ trưởng đến cắt băng khánh thành, bắt đầu mở cửa cho công chúng từ ngày này. Thứ Bảy thì có diễn viên nổi tiếng Yamada Ichiro đến thuyết trình, người này nổi tiếng là mê xe hơi nhỉ. Cuối cùng, Chủ nhật là ngày bốc thăm trúng thưởng, có giải trúng xe điện đang rất được quan tâm lúc này nên chắc sẽ đông người đến lắm. Ngoài ra còn nhiều nội dung cần lấy tin nữa, chắc sẽ vất vả đấy, hai người hãy chia nhau phụ trách nhé.",
+      "Từ năm ngoái tôi đã phụ trách bài viết chuyên đề về vấn đề xe hơi và môi trường rồi, nên tôi sẽ đi thu thập tin tức về những chuyển động mới nhất.",
+      "Phóng viên nữ: À thế à? Vậy thì những bài viết mang tính chuyên môn xin nhường lại cho anh, còn tôi sẽ đi quan sát phản ứng của người dân bình thường.",
+      "Vào ngày bốc thăm trúng thưởng chắc chắn sẽ có rất đông người đến, tha hồ mà phỏng vấn còn gì.",
+      "Ừ nhỉ, tôi sẽ làm như vậy.",
+      "Tôi muốn lấy tin một cách thong thả nên sẽ đi vào ngày không có người dân thường.",
+      "Phóng viên nữ: Ừ, quyết định như vậy nhé.",
+      "Câu hỏi: Phóng viên nữ sẽ đi đến hội trường vào thứ mấy?"
+    ],
+    "options_vi": [
+      "Thứ Năm",
+      "Thứ Sáu",
+      "Thứ Bảy",
+      "Chủ nhật"
+    ],
+    "explain_vi": "Phóng viên nữ đảm nhận phần ghi nhận phản ứng của khách tham quan đại chúng (「私は一般の人の反応を見てくる」). Khi phóng viên nam gợi ý đi vào ngày bốc thăm trúng thưởng vì ngày đó rất đông khách sẽ phỏng vấn được nhiều: 「抽選会の日は人がいっぱい来るだろうから、インタビューたくさん取れるんじゃない？」, cô đã lập tức đồng ý: 「そうね。そうする」 (Ừ nhỉ, tôi sẽ làm vậy). Ngày diễn ra buổi bốc thăm trúng thưởng được nêu trong bài là Chủ nhật (「最終日の日曜日は抽選会」), do đó đáp án đúng là phương án số 4.",
+    "traps_vi": "Phương án 1: Thứ Năm chỉ dành cho khách mời và người trong ngành, phóng viên nam phụ trách mảng chuyên môn đã chọn đi vào ngày này.\nPhương án 2: Thứ Sáu là ngày khai mạc có bộ trưởng đến cắt băng khánh thành nhưng phóng viên nữ không chọn ngày này để lấy tin.\nPhương án 3: Thứ Bảy có buổi diễn thuyết của diễn viên Yamada Ichiro nổi tiếng, chỉ được giám đốc bộ phận điểm qua chứ phóng viên nữ không lựa chọn.",
+    "vocab": [
+      {"w": "特集", "r": "とくしゅう", "vi": "chuyên đề, phóng sự đặc biệt"},
+      {"w": "反応", "r": "はんのう", "vi": "phản ứng"},
+      {"w": "取材", "r": "しゅざい", "vi": "lấy tin, thu thập tài liệu làm báo"},
+      {"w": "講演", "r": "こうえん", "vi": "thuyết trình, bài nói chuyện"},
+      {"w": "電気自動車", "r": "でんきじどうしゃ", "vi": "xe ô tô điện"}
+    ]
+  }
+]

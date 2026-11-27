@@ -1,0 +1,101 @@
+[
+  {
+    "id": "n2-2020-12-m5-1",
+    "script_vi": [
+      "Tại một nhà hàng, cửa hàng trưởng và hai nhân viên đang nói chuyện với nhau.",
+      "Này anh Kimura, chị Yamada, đợt trước nhà mình cũng gửi món tham gia cuộc thi nấu ăn dùng rau củ địa phương đúng không, bất ngờ chưa, ý tưởng của quán mình gửi đi đã đạt giải xuất sắc đấy!",
+      "Hả? Thật thế ạ?",
+      "Tuyệt quá. Mấy đứa tụi em đã rất cố gắng mà.",
+      "Thế nên mùng 1 tháng sau sẽ có lễ trao giải ở hội trường thành phố, tôi rất muốn hai người đã nghĩ ra ý tưởng nhất định hãy đi tham dự, vừa hay cũng để quảng bá cho quán nữa.",
+      "Được thật ạ?",
+      "Tôi sẽ ở lại trông quán cho.",
+      "Ơ? Cửa hàng trưởng mà không đi thì sao được ạ. Hay khung giờ đó mình cứ tạm đóng cửa quán rồi cả ba người cùng đi nhé?",
+      "Ừm, vậy thì hiếm khi có dịp tốt thế này, ta cứ làm thế đi.",
+      "Vâng ạ. À, nhưng mà chị Yamada này, ngày hôm đó chị có lịch hẹn trao đổi với bên đối tác rồi mà nhỉ?",
+      "A, đúng rồi. Đã thế bên đó còn bảo chỉ đúng khung giờ đó mới gặp được nữa chứ.",
+      "Thế à. Vậy thì Yamada này, ngại quá nhưng tôi nhờ cô phụ trách buổi trao đổi với đối tác nhé.",
+      "Vâng, tôi hiểu rồi ạ.",
+      "Vậy thì cửa hàng trưởng ơi, hôm lễ trao giải nhờ cả vào cửa hàng trưởng nhé.",
+      "Ai đã quyết định sẽ tham dự lễ trao giải?",
+      "1. Chỉ cửa hàng trưởng",
+      "2. Chỉ 2 nhân viên",
+      "3. Cửa hàng trưởng và 1 nhân viên nam",
+      "4. Cửa hàng trưởng và 2 nhân viên"
+    ],
+    "options_vi": [
+      "Chỉ cửa hàng trưởng",
+      "Chỉ 2 nhân viên",
+      "Cửa hàng trưởng và 1 nhân viên nam",
+      "Cửa hàng trưởng và 2 nhân viên"
+    ],
+    "explain_vi": "Ban đầu cửa hàng trưởng đề xuất để hai nhân viên đi dự và mình ở lại quán, nhưng nhân viên nam đã gợi ý đóng cửa quán để cả ba người cùng tham gia: 「その時間はお店閉めて3人で行きませんか」. Cửa hàng trưởng đồng ý với đề xuất này qua câu 「せつかくの機会だし、そうしようか」. Tuy nhiên ngay sau đó, nhân viên nam nhắc việc nhân viên nữ (Yamada) có hẹn với đối tác: 「山田さんはその日、業者との打ち合わせが入ってませんでしたか」, và cô xác nhận chỉ khung giờ đó mới gặp được đối tác. Cuối cùng cửa hàng trưởng giao lại buổi gặp đối tác cho Yamada 「じゃ、山田さん悪いけど打ち合わせはお任せしますね」, đồng nghĩa chỉ có cửa hàng trưởng và nhân viên nam đến dự lễ trao giải. Vì vậy, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Cửa hàng trưởng ban đầu bảo mình ở lại quán và sau đó quyết định cùng nhân viên nam đi dự, chứ không có chuyện chỉ mình cửa hàng trưởng đi.\nPhương án 2: Đây là dự định lúc đầu của cửa hàng trưởng khi muốn hai nhân viên đi thay mình, nhưng nhân viên nam đã gạt đi vì muốn cửa hàng trưởng cùng có mặt.\nPhương án 4: Cả ba người từng thống nhất đóng cửa quán để cùng đi, nhưng sau đó phát hiện nhân viên nữ bị trùng lịch hẹn đối tác quan trọng nên cô ấy phải ở lại làm việc.",
+    "vocab": [
+      {"w": "授賞式", "r": "じゅしょうしき", "vi": "lễ trao giải"},
+      {"w": "応募", "r": "おうぼ", "vi": "đăng ký tham gia, dự thi"},
+      {"w": "優秀賞", "r": "ゆうしゅうしょう", "vi": "giải xuất sắc"},
+      {"w": "宣伝", "r": "せんでん", "vi": "tuyên truyền, quảng bá"},
+      {"w": "打ち合わせ", "r": "うちあわせ", "vi": "cuộc họp bàn, trao đổi công việc"},
+      {"w": "せっかく", "r": "せっかく", "vi": "cất công, hiếm khi có dịp"}
+    ]
+  },
+  {
+    "id": "n2-2020-12-m5-2-1",
+    "script_vi": [
+      "Tại buổi hướng dẫn tình nguyện viên giải chạy marathon, sau khi nghe giải thích xong, hai sinh viên đang nói chuyện với nhau.",
+      "Lần này xin cảm ơn các bạn đã đăng ký làm tình nguyện viên cho giải marathon Midoriyama. Công việc có 4 loại. Bây giờ tôi sẽ phát giấy nên các bạn hãy khoanh tròn vào 1 số tương ứng với công việc mình mong muốn rồi nộp nhé. Công việc số 1 là đứng bên lề đường, phụ trách xử lý để khán giả không tràn vào đường chạy. Công việc số 2 là trao tận tay khăn cho các vận động viên sau khi họ về đích. Công việc số 3 là làm phiên dịch trong ngày thi đấu. Sẽ có rất nhiều vận động viên từ nước ngoài tham gia nên các bạn sẽ hỗ trợ hướng dẫn họ. Công việc số 4 là vận chuyển trước các chai nước uống dành cho vận động viên tới hội trường. Công việc này cần phải vận chuyển vào xong trước khi giải đấu bắt đầu.",
+      "Lần đầu tiên nên tớ đang phân vân không biết cái nào thì tốt. Công việc tớ có thể làm được chắc là phát khăn nhỉ? Morita này, năm ngoái cậu tham gia rồi đúng không? Cậu đã làm gì thế?",
+      "Tớ làm phụ trách đứng bên lề đường chạy để khán giả không đi vào. Được ngắm các vận động viên chạy ở cự ly gần nên thích lắm, nhưng lần này tớ muốn thử làm công việc khác xem sao. Cậu từng nói sau này muốn làm việc ở nước ngoài đúng không? Làm phiên dịch chẳng phải sẽ là trải nghiệm tốt sao?",
+      "Ừm, dĩ nhiên là tớ có hứng thú rồi, nhưng mà không tự tin lắm.",
+      "Không sao đâu. Đã cất công học hành mà, phải dùng thử xem sao chứ.",
+      "Cậu nói cũng đúng. Được, tớ sẽ quyết tâm thử sức xem sao. Morita cũng làm cùng tớ không?",
+      "Thôi, tớ không có khiếu ngoại ngữ đâu nên lần này tớ sẽ chọn việc chuẩn bị trước. Xong việc trước thì sau khi giải đấu bắt đầu có thể thoải mái cổ vũ cho các vận động viên hơn.",
+      "Người phụ nữ sẽ nộp nguyện vọng cho công việc số mấy?"
+    ],
+    "options_vi": [
+      "Số 1",
+      "Số 2",
+      "Số 3",
+      "Số 4"
+    ],
+    "explain_vi": "Ban đầu bạn nữ phân vân và nghĩ mình hợp với việc phát khăn (công việc số 2), nhưng bạn nam gợi ý cô nên chọn làm phiên dịch vì có dự định làm việc ở nước ngoài. Dù ban đầu còn e ngại thiếu tự tin, sau khi được bạn nam khích lệ 「せつかく勉強してるんだから使ってみないと」, bạn nữ đã quyết định dứt khoát đăng ký thử sức qua câu 「うん思い切ってチャレンジしてみる」. Theo phần phổ biến ban đầu, phiên dịch cho các vận động viên nước ngoài chính là công việc số 3. Vì vậy, đáp án đúng là phương án số 3.",
+    "traps_vi": "Phương án 1: Đây là công việc đứng ven đường ngăn khán giả mà bạn nam đã làm năm ngoái, bạn nữ không hề có ý định chọn việc này.\nPhương án 2: Ban đầu bạn nữ nghĩ mình chỉ làm được việc phát khăn, nhưng sau khi được bạn nam thuyết phục thì cô đã đổi ý sang làm phiên dịch.\nPhương án 4: Đây là công việc chuẩn bị nước uống trước giờ thi đấu mà bạn nam chọn chứ không phải bạn nữ.",
+    "vocab": [
+      {"w": "応募", "r": "おうぼ", "vi": "đăng ký, ứng tuyển"},
+      {"w": "ボランティア", "r": "ボランティア", "vi": "tình nguyện viên"},
+      {"w": "観客", "r": "かんきゃく", "vi": "khán giả"},
+      {"w": "通訳", "r": "つうやく", "vi": "thông dịch, phiên dịch"},
+      {"w": "思い切って", "r": "おもいきって", "vi": "dứt khoát, quyết tâm"},
+      {"w": "事前", "r": "じぜん", "vi": "trước, từ trước"}
+    ]
+  },
+  {
+    "id": "n2-2020-12-m5-2-2",
+    "script_vi": [
+      "Tại buổi hướng dẫn tình nguyện viên giải chạy marathon, sau khi nghe giải thích xong, hai sinh viên đang nói chuyện với nhau.",
+      "Lần này xin cảm ơn các bạn đã đăng ký làm tình nguyện viên cho giải marathon Midoriyama. Công việc có 4 loại. Bây giờ tôi sẽ phát giấy nên các bạn hãy khoanh tròn vào 1 số tương ứng với công việc mình mong muốn rồi nộp nhé. Công việc số 1 là đứng bên lề đường, phụ trách xử lý để khán giả không tràn vào đường chạy. Công việc số 2 là trao tận tay khăn cho các vận động viên sau khi họ về đích. Công việc số 3 là làm phiên dịch trong ngày thi đấu. Sẽ có rất nhiều vận động viên từ nước ngoài tham gia nên các bạn sẽ hỗ trợ hướng dẫn họ. Công việc số 4 là vận chuyển trước các chai nước uống dành cho vận động viên tới hội trường. Công việc này cần phải vận chuyển vào xong trước khi giải đấu bắt đầu.",
+      "Lần đầu tiên nên tớ đang phân vân không biết cái nào thì tốt. Công việc tớ có thể làm được chắc là phát khăn nhỉ? Morita này, năm ngoái cậu tham gia rồi đúng không? Cậu đã làm gì thế?",
+      "Tớ làm phụ trách đứng bên lề đường chạy để khán giả không đi vào. Được ngắm các vận động viên chạy ở cự ly gần nên thích lắm, nhưng lần này tớ muốn thử làm công việc khác xem sao. Cậu từng nói sau này muốn làm việc ở nước ngoài đúng không? Làm phiên dịch chẳng phải sẽ là trải nghiệm tốt sao?",
+      "Ừm, dĩ nhiên là tớ có hứng thú rồi, nhưng mà không tự tin lắm.",
+      "Không sao đâu. Đã cất công học hành mà, phải dùng thử xem sao chứ.",
+      "Cậu nói cũng đúng. Được, tớ sẽ quyết tâm thử sức xem sao. Morita cũng làm cùng tớ không?",
+      "Thôi, tớ không có khiếu ngoại ngữ đâu nên lần này tớ sẽ chọn việc chuẩn bị trước. Xong việc trước thì sau khi giải đấu bắt đầu có thể thoải mái cổ vũ cho các vận động viên hơn.",
+      "Người đàn ông sẽ nộp nguyện vọng cho công việc số mấy?"
+    ],
+    "options_vi": [
+      "Số 1",
+      "Số 2",
+      "Số 3",
+      "Số 4"
+    ],
+    "explain_vi": "Bạn nam chia sẻ rằng năm ngoái đã làm công việc số 1 nên năm nay muốn thử việc khác. Khi được bạn nữ rủ làm phiên dịch chung, bạn nam từ chối vì không giỏi ngoại ngữ và nêu rõ lựa chọn của mình: 「今回は事前準の仕事にするよ先に仕事が終わ。てる方が始ま。てから自由に選手を応覆できそうだし」. Theo lời người phụ trách giới thiệu ở đầu bài, công việc vận chuyển nước uống trước khi giải đấu diễn ra chính là công việc số 4. Vì vậy, đáp án đúng là phương án số 4.",
+    "traps_vi": "Phương án 1: Đây là công việc đứng lề đường ngăn khán giả mà bạn nam đã làm năm ngoái, năm nay anh muốn trải nghiệm việc khác nên không chọn lại.\nPhương án 2: Đây là công việc phát khăn cho vận động viên về đích, chỉ được bạn nữ nhắc tới lúc đầu chứ bạn nam không hề có ý định chọn.\nPhương án 3: Bạn nữ có rủ bạn nam cùng làm phiên dịch nhưng anh từ chối vì tự nhận mình không có năng khiếu ngôn ngữ.",
+    "vocab": [
+      {"w": "間近", "r": "まぢか", "vi": "cận cảnh, ở cự ly gần"},
+      {"w": "才能", "r": "さいのう", "vi": "tài năng, năng khiếu"},
+      {"w": "事前", "r": "じぜん", "vi": "trước, từ trước"},
+      {"w": "応援", "r": "おうえん", "vi": "cổ vũ, hỗ trợ"},
+      {"w": "運び入れる", "r": "はこびいれる", "vi": "vận chuyển vào bên trong"}
+    ]
+  }
+]

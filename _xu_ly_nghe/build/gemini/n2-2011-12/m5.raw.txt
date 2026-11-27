@@ -1,0 +1,213 @@
+[
+  {
+    "id": "n2-2011-12-m5-1",
+    "script_vi": [
+      "Ở công ty, một người đàn ông và một người phụ nữ đang nói chuyện với nhau.",
+      "Chị senpai ơi, chị có biết phòng khám nha khoa nào tốt ở gần công ty không ạ?",
+      "Em bị sâu răng hay sao thế?",
+      "Dạ từ tuần trước tới giờ cứ đau suốt. Chỗ nào đi được trên đường đi làm về, thời gian chờ ít, với lại điều trị trong thời gian ngắn ấy, có chỗ nào như thế không chị nhỉ?",
+      "Ừm, gần đây thì có nha khoa Yamada đấy. Một lần điều trị thì khá lâu nhưng bù lại số lần phải đi khám thì ít. Cơ mà nghe nói dù có đặt lịch trước thì đôi khi vẫn bị bắt chờ đấy.",
+      "Ừm, thế ạ. Chỗ... nha khoa trước ga thì sao ạ?",
+      "Chỗ chị từng đi là nha khoa Ekimae, hầu như không phải chờ đợi và bác sĩ tận tình, dành thời gian điều trị kỹ càng thì tốt thật đấy, nhưng lại phải đi lại khám lâu dài cơ.",
+      "Vậy ạ. Tận tình thì tốt thật đấy nhưng mà...",
+      "Bác sĩ ở cả hai nơi đều có tiếng tốt cả. Còn lại thì hơi xa công ty một chút có nha khoa Sakura. Nhưng bác sĩ nổi tiếng nên nghe nói phải đặt trước khoảng một tháng mới có lịch cơ. - Ơ thế á?",
+      "Chị nghĩ muốn được khám ngay thì khó lắm. À đúng rồi, em có biết ở tòa nhà đối diện công ty mới mở nha khoa Green không? À, nhưng mà thấy ghi giờ khám bệnh chỉ đến 5 giờ thôi thì phải.",
+      "Vậy ạ. Em muốn đi khám trên đường đi làm về nên thế thì không kịp rồi. Ừm, đành phải chịu khó chờ một chút vậy. Em thích chỗ nào đỡ phải đi lại nhiều lần hơn.",
+      "Người đàn ông sẽ đi đến phòng khám nha khoa nào?",
+      "1. Nha khoa Yamada",
+      "2. Nha khoa Ekimae",
+      "3. Nha khoa Sakura",
+      "4. Nha khoa Green."
+    ],
+    "options_vi": [
+      "Nha khoa Yamada",
+      "Nha khoa Ekimae",
+      "Nha khoa Sakura",
+      "Nha khoa Green."
+    ],
+    "explain_vi": "Người đàn ông cần tìm phòng khám nha khoa gần công ty, đi được sau giờ làm và điều trị nhanh khỏi mà không phải đi lại khám nhiều lần. Trong các lựa chọn, nha khoa Sakura phải đặt trước một tháng, nha khoa Green đóng cửa lúc 5 giờ nên không kịp sau giờ làm, còn nha khoa Ekimae thì phải đi lại nhiều lần. Cuối cùng, người đàn ông quyết định chọn nha khoa Yamada và nói: 「うーん、待ち時間が多少かかっても我慢するしかないか。あまり通わなくてすむとこがいいんで。」 (Đành phải chịu khó chờ một chút vậy, vì em thích chỗ nào đỡ phải đi lại nhiều lần hơn). Do đó, đáp án đúng là phương án số 1.",
+    "traps_vi": "Phương án 2: Nha khoa Ekimae hầu như không phải chờ nhưng thời gian điều trị kéo dài, phải đi lại nhiều lần (「長く通うことになる」), không đúng tiêu chí ít phải đi lại của người đàn ông.\nPhương án 3: Nha khoa Sakura có bác sĩ nổi tiếng nhưng phải đặt trước cả tháng (「一ヶ月ぐらい前じゃないと、予約が取れない」), không thể khám ngay khi đang bị đau răng.\nPhương án 4: Nha khoa Green ở ngay đối diện công ty nhưng đóng cửa lúc 5 giờ chiều (「診察時間が5時まで」), người đàn ông tan làm về sẽ không kịp giờ khám.",
+    "vocab": [
+      {
+        "w": "虫歯",
+        "r": "むしば",
+        "vi": "sâu răng"
+      },
+      {
+        "w": "治療",
+        "r": "ちりょう",
+        "vi": "điều trị, chữa trị"
+      },
+      {
+        "w": "評判",
+        "r": "ひょうばん",
+        "vi": "danh tiếng, đánh giá"
+      },
+      {
+        "w": "診察",
+        "r": "しんさつ",
+        "vi": "khám bệnh"
+      },
+      {
+        "w": "我慢",
+        "r": "がまん",
+        "vi": "chịu đựng, nhẫn nại"
+      }
+    ]
+  },
+  {
+    "id": "n2-2011-12-m5-2",
+    "script_vi": [
+      "Hai bạn sinh viên đang thảo luận với thầy giáo về phương pháp khảo sát.",
+      "Thưa thầy, chúng em muốn xin ý kiến thầy một chút, bây giờ thầy có tiện không ạ?",
+      "Ừ, được chứ.",
+      "Dạ, hai đứa em được giao đề tài khảo sát về việc trẻ em nhìn nhận xã hội như thế nào ạ.",
+      "À, đúng rồi nhỉ. Thế sao rồi?",
+      "Tụi em dự định phỏng vấn học sinh lớp 3 tiểu học để thu thập dữ liệu ạ.",
+      "Ừ.",
+      "Về cách thức phỏng vấn, nếu chỉ một em học sinh tiểu học nói chuyện với hai người lớn là tụi em thì sợ các em sẽ căng thẳng và khó cởi mở nói chuyện được. Vì vậy, tụi em định nhờ bố hoặc mẹ ở cùng thì thầy thấy thế nào ạ?",
+      "Nhưng em lại nghĩ nếu có bố mẹ ở đó thì các em sẽ tỏ vẻ ngoan ngoãn và cố tình chỉ nói những điều tốt đẹp thôi. Dù có thể căng thẳng nhưng phỏng vấn từng em một thì dữ liệu thu được sẽ chính xác hơn, vì thế ý kiến của hai đứa em đang bất đồng nên khá lúng túng ạ.",
+      "Ngoài ra, tụi em cũng tính đến phương án nhờ giáo viên tiểu học - người luôn ở bên cạnh các em - đặt câu hỏi giúp ạ.",
+      "Ừm... Thử đổi hướng suy nghĩ xem sao nhé. Cứ bắt buộc phải phỏng vấn từng em một à?",
+      "Dạ không, không nhất thiết phải thế ạ.",
+      "A, đúng rồi nhỉ. Để mấy em học sinh là bạn bè nói chuyện theo nhóm với nhau cũng là một cách nhỉ. Như thế thì có thể lắng nghe được những ý kiến thẳng thắn hơn đúng không ạ?",
+      "À, không cần câu nệ chuyện phỏng vấn từng em một nhỉ. Thế thì ta thử suy nghĩ theo hướng đó xem sao?",
+      "Vâng ạ.",
+      "Hai bạn sinh viên sẽ lắng nghe học sinh tiểu học nói chuyện bằng cách nào?",
+      "1. Nghe từng em một nói chuyện.",
+      "2. Nhờ bố mẹ ở cùng.",
+      "3. Nhờ giáo viên đặt câu hỏi.",
+      "4. Cho các em chia thành nhóm để nói chuyện."
+    ],
+    "options_vi": [
+      "Nghe từng em một nói chuyện.",
+      "Nhờ bố mẹ ở cùng.",
+      "Nhờ giáo viên đặt câu hỏi.",
+      "Cho các em chia thành nhóm để nói chuyện."
+    ],
+    "explain_vi": "Hai bạn sinh viên ban đầu bất đồng ý kiến về việc phỏng vấn riêng từng học sinh, nhờ phụ huynh hay nhờ giáo viên vì sợ các em bị căng thẳng hoặc trả lời không thật. Sau khi nghe thầy giáo gợi ý đổi hướng tư duy (「発想変えてみたらどうかなあ。一人すつインタビューしなくちゃいけないの?」), bạn nữ đã đề xuất cho các em nói chuyện theo nhóm bạn bè (「友達同士何人かで話してもらうってのもありか。そのほうが率直な意見が聞けるんじゃない?」) và bạn nam đã đồng ý ngay. Vì vậy, quyết định cuối cùng của hai bạn là chia học sinh thành nhóm để trao đổi, đáp án đúng là phương án số 4.",
+    "traps_vi": "Phương án 1: Phỏng vấn từng em một (「一人ずつ」) là đề xuất ban đầu của bạn nam nhưng bạn nữ lo các em bị căng thẳng, sau đó thầy giáo đã gợi ý không nhất thiết phải làm từng người một.\nPhương án 2: Nhờ phụ huynh ở cùng (「親に一緒にいてもらう」) là ý tưởng của bạn nữ nhưng bạn nam phản đối vì sợ các em sẽ tỏ ra ngoan ngoãn giả tạo trước mặt bố mẹ.\nPhương án 3: Nhờ giáo viên tiểu học hỏi hộ (「小学校の先生から質問してもらう」) chỉ là phương án dự phòng được nhắc đến nhưng cả nhóm không lựa chọn phương án này.",
+    "vocab": [
+      {
+        "w": "調査",
+        "r": "ちょうさ",
+        "vi": "điều tra, khảo sát"
+      },
+      {
+        "w": "緊張",
+        "r": "きんちょう",
+        "vi": "căng thẳng, hồi hộp"
+      },
+      {
+        "w": "格好つける",
+        "r": "かっこうつける",
+        "vi": "làm màu, tỏ vẻ, làm dáng"
+      },
+      {
+        "w": "発想",
+        "r": "はっそう",
+        "vi": "ý tưởng, cách nghĩ"
+      },
+      {
+        "w": "率直",
+        "r": "そっちょく",
+        "vi": "thẳng thắn, bộc trực"
+      },
+      {
+        "w": "拘る",
+        "r": "こだわる",
+        "vi": "câu nệ, bận tâm, gò bó"
+      }
+    ]
+  },
+  {
+    "id": "n2-2011-12-m5-3-1",
+    "script_vi": [
+      "Vừa xem ti vi, một người phụ nữ và một người đàn ông vừa nói chuyện.",
+      "Sau đây tôi xin giới thiệu các bộ phim đáng xem trong mùa hè này. Đáng xem nhất là tác phẩm mới nhất có Kawada Hiroshi đóng mang tên \"Bầu trời mùa hè\". Đây là một câu chuyện cảm động kể về một thầy giáo trẻ tham gia vào câu lạc bộ bóng đá trường cấp ba và đã dẫn dắt đội bóng yếu giành chiến thắng tại giải đấu cấp tỉnh. Về thể loại phim tình cảm lãng mạn thì tác phẩm \"Juice\" rất đáng xem, là câu chuyện kể về hai người gặp nhau tại một bờ hồ, sau nhiều hiểu lầm và lỡ duyên thì cuối cùng cũng cùng bước đi trên một con đường. Đối với những ai yêu thích phim kinh dị thì bộ phim gợi ý là \"Hai chiếc chìa khóa\", kể về hàng loạt nỗi kinh hoàng diễn ra trong ngôi nhà cổ giữa rừng, sau khi xem xong có lẽ bạn sẽ sợ hãi khi phải ở một mình vào ban đêm. Với những ai muốn xem phim hài hước vui nhộn thì tác phẩm \"Taro\" là một lựa chọn đáng xem, kể về chàng thanh niên đã nghỉ việc tình cờ gặp chú chó Taro rồi cùng nhau hợp sức làm đủ thứ việc để kiếm tiền, nói chung là một bộ phim cực kỳ hài hước.",
+      "Ngày mai chúng mình xem phim gì đây? Anh thích phim kinh dị đúng không?",
+      "Hả? Xem mấy phim đó xong tối sợ lắm. Hay là xem phim vui nhộn đi? Em thích chó mà đúng không?",
+      "Ừm, thích thì có thích, nhưng em vẫn bị thu hút bởi bộ phim đình đám có Kawada Hiroshi đóng hơn. Phim của anh ấy thì không trượt đi đâu được mà.",
+      "Ừ nhỉ. Thể loại thể thao cũng hay đấy. Xem phim đó nhé? Để anh tra giờ chiếu ngay xem nào. Ừm... a, vẫn chưa chiếu đâu. Phải từ tuần sau cơ.",
+      "Ơ, thế à? Vậy thì phim đó để tuần sau xem nhé.",
+      "Ngày mai mình vẫn chọn phim vui vẻ nhé?",
+      "Ừ, chốt thế đi.",
+      "Bộ phim mà người phụ nữ muốn xem nhất là bộ phim nào?"
+    ],
+    "options_vi": [
+      "\"Bầu trời mùa hè\"",
+      "\"Juice\"",
+      "\"Hai chiếc chìa khóa\"",
+      "\"Taro\""
+    ],
+    "explain_vi": "Khi người nam gợi ý xem phim hài hước về chú chó, người phụ nữ đã nêu rõ sở thích số một của mình: 「うーん、好きだけど、やつばり川田弘が出てる話題作に引かれるわね。彼の作品に外れはないからね。」 (Ừm, thích thì có thích, nhưng em vẫn bị thu hút bởi bộ phim đình đám có Kawada Hiroshi đóng hơn. Phim của anh ấy thì không trượt đi đâu được mà). Bộ phim có nam diễn viên này đóng chính là 『夏の空』 (Bầu trời mùa hè). Dù phim tuần sau mới chiếu nên ngày mai chưa xem được, nhưng tác phẩm mà cô khao khát xem nhất vẫn là phim này. Do đó, đáp án đúng là phương án số 1.",
+    "traps_vi": "Phương án 2: Phim tình cảm lãng mạn này chỉ xuất hiện trong đoạn giới thiệu trên ti vi, cả hai nhân vật đều không hề bàn luận hay có ý định đi xem.\nPhương án 3: Phim kinh dị do người phụ nữ hỏi người nam xem có thích không, nhưng người nam từ chối ngay vì sợ buổi tối không dám ở một mình (「夜恐くなっちゃうよ」).\nPhương án 4: Phim hài hước về chú chó Taro là bộ phim hai người chốt sẽ đi xem vào ngày mai do bộ phim người phụ nữ thích nhất chưa công chiếu, chứ không phải phim cô muốn xem nhất.",
+    "vocab": [
+      {
+        "w": "話題作",
+        "r": "わだいさく",
+        "vi": "tác phẩm gây sốt, tác phẩm được chú ý"
+      },
+      {
+        "w": "外れ",
+        "r": "はずれ",
+        "vi": "trượt, thất vọng, không như mong đợi"
+      },
+      {
+        "w": "擦れ違い",
+        "r": "すれちがい",
+        "vi": "sự lướt qua nhau, lỡ duyên, bất đồng"
+      },
+      {
+        "w": "稼ぐ",
+        "r": "かせぐ",
+        "vi": "kiếm tiền"
+      }
+    ]
+  },
+  {
+    "id": "n2-2011-12-m5-3-2",
+    "script_vi": [
+      "Vừa xem ti vi, một người phụ nữ và một người đàn ông vừa nói chuyện.",
+      "Sau đây tôi xin giới thiệu các bộ phim đáng xem trong mùa hè này. Đáng xem nhất là tác phẩm mới nhất có Kawada Hiroshi đóng mang tên \"Bầu trời mùa hè\". Đây là một câu chuyện cảm động kể về một thầy giáo trẻ tham gia vào câu lạc bộ bóng đá trường cấp ba và đã dẫn dắt đội bóng yếu giành chiến thắng tại giải đấu cấp tỉnh. Về thể loại phim tình cảm lãng mạn thì tác phẩm \"Juice\" rất đáng xem, là câu chuyện kể về hai người gặp nhau tại một bờ hồ, sau nhiều hiểu lầm và lỡ duyên thì cuối cùng cũng cùng bước đi trên một con đường. Đối với những ai yêu thích phim kinh dị thì bộ phim gợi ý là \"Hai chiếc chìa khóa\", kể về hàng loạt nỗi kinh hoàng diễn ra trong ngôi nhà cổ giữa rừng, sau khi xem xong có lẽ bạn sẽ sợ hãi khi phải ở một mình vào ban đêm. Với những ai muốn xem phim hài hước vui nhộn thì tác phẩm \"Taro\" là một lựa chọn đáng xem, kể về chàng thanh niên đã nghỉ việc tình cờ gặp chú chó Taro rồi cùng nhau hợp sức làm đủ thứ việc để kiếm tiền, nói chung là một bộ phim cực kỳ hài hước.",
+      "Ngày mai chúng mình xem phim gì đây? Anh thích phim kinh dị đúng không?",
+      "Hả? Xem mấy phim đó xong tối sợ lắm. Hay là xem phim vui nhộn đi? Em thích chó mà đúng không?",
+      "Ừm, thích thì có thích, nhưng em vẫn bị thu hút bởi bộ phim đình đám có Kawada Hiroshi đóng hơn. Phim của anh ấy thì không trượt đi đâu được mà.",
+      "Ừ nhỉ. Thể loại thể thao cũng hay đấy. Xem phim đó nhé? Để anh tra giờ chiếu ngay xem nào. Ừm... a, vẫn chưa chiếu đâu. Phải từ tuần sau cơ.",
+      "Ơ, thế à? Vậy thì phim đó để tuần sau xem nhé.",
+      "Ngày mai mình vẫn chọn phim vui vẻ nhé?",
+      "Ừ, chốt thế đi.",
+      "Ngày mai hai người sẽ xem bộ phim nào?"
+    ],
+    "options_vi": [
+      "\"Bầu trời mùa hè\"",
+      "\"Juice\"",
+      "\"Hai chiếc chìa khóa\"",
+      "\"Taro\""
+    ],
+    "explain_vi": "Người phụ nữ thích nhất phim 『夏の空』 nhưng khi người nam tra cứu thì thấy phim tuần sau mới chiếu (「まだ始まってないよ。来週からだ」) nên hai người hẹn để tuần sau xem. Kế đó, người đàn ông đề nghị: 「明日はやつばり楽しいのにしない?」 (Ngày mai mình vẫn chọn phim vui vẻ nhé?) và người phụ nữ đồng ý ngay: 「うん、そうしよう。」 (Ừ, chốt thế đi). Bộ phim hài hước vui nhộn được người dẫn chương trình nhắc đến chính là phim 『太郎』 (Taro). Do đó, đáp án đúng là phương án số 4.",
+    "traps_vi": "Phương án 1: Bộ phim này người phụ nữ thích nhất nhưng tuần sau mới công chiếu (「来週からだ」) nên hai người hẹn để tuần sau mới đi xem, không xem vào ngày mai.\nPhương án 2: Phim tình cảm lãng mạn chỉ được người dẫn chương trình giới thiệu, hai nhân vật không bàn luận hay lựa chọn xem phim này.\nPhương án 3: Phim kinh dị bị người nam từ chối ngay từ đầu vì sợ buổi tối không dám ở một mình.",
+    "vocab": [
+      {
+        "w": "出演",
+        "r": "しゅつえん",
+        "vi": "diễn xuất, đóng phim"
+      },
+      {
+        "w": "導く",
+        "r": "みちびく",
+        "vi": "dẫn dắt, chỉ dẫn"
+      },
+      {
+        "w": "誤解",
+        "r": "ごかい",
+        "vi": "hiểu lầm, hiểu sai"
+      },
+      {
+        "w": "偶然",
+        "r": "ぐうぜん",
+        "vi": "tình cờ, ngẫu nhiên"
+      }
+    ]
+  }
+]

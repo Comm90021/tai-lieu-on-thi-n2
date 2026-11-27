@@ -1,0 +1,69 @@
+{
+  "errors": [],
+  "warnings": [],
+  "answer_differences": [],
+  "correlation": 0.965,
+  "worst10": [
+    {
+      "id": "n2-2023-12-m5-1",
+      "chars": 642,
+      "speech_window": 140.4,
+      "residual_sec": -25.5
+    },
+    {
+      "id": "n2-2023-12-m5-2-1",
+      "chars": 579,
+      "speech_window": 172.6,
+      "residual_sec": 23.0
+    },
+    {
+      "id": "n2-2023-12-m2-6",
+      "chars": 317,
+      "speech_window": 100.0,
+      "residual_sec": 13.4
+    },
+    {
+      "id": "n2-2023-12-m2-5",
+      "chars": 508,
+      "speech_window": 125.6,
+      "residual_sec": -13.2
+    },
+    {
+      "id": "n2-2023-12-m1-3",
+      "chars": 338,
+      "speech_window": 79.6,
+      "residual_sec": 8.7
+    },
+    {
+      "id": "n2-2023-12-m1-2",
+      "chars": 344,
+      "speech_window": 80.7,
+      "residual_sec": 8.5
+    },
+    {
+      "id": "n2-2023-12-m3-1",
+      "chars": 281,
+      "speech_window": 86.3,
+      "residual_sec": 7.5
+    },
+    {
+      "id": "n2-2023-12-m3-2",
+      "chars": 372,
+      "speech_window": 98.9,
+      "residual_sec": -5.4
+    },
+    {
+      "id": "n2-2023-12-m2-3",
+      "chars": 304,
+      "speech_window": 87.6,
+      "residual_sec": 4.6
+    },
+    {
+      "id": "n2-2023-12-m2-1",
+      "chars": 409,
+      "speech_window": 107.2,
+      "residual_sec": -4.5
+    }
+  ],
+  "minimum_confidence": 0.938
+}

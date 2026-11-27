@@ -1,0 +1,258 @@
+{
+ "n2-2021-07-m1-1": {
+  "script_vi": [
+   "Tại một trường đại học, một nam sinh và một nữ sinh thuộc câu lạc bộ khiêu vũ đang nói chuyện với nhau. Nam sinh hôm nay sẽ làm gì?",
+   "Chào buổi sáng chị ạ.",
+   "Chào em. Đúng lúc quá, chị có việc muốn nhờ em một chút.",
+   "A, tấm áp phích đó là thông báo về buổi nhảy giới thiệu câu lạc bộ vào tuần sau đúng không ạ? Dùng để chiêu mộ tân sinh viên, chị định dán lên bảng tin ạ?",
+   "Ừ. Nhưng trước đó chị phải xin phép dán thông báo ở phòng công tác sinh viên đã, nên chị đang định đi bây giờ đây.",
+   "Thế ạ. Lát nữa để em giúp chị dán nhé?",
+   "Cái này một mình chị làm được rồi. Ngoài ra chị cũng đã làm sẵn tờ rơi rồi, dự định hôm nay sẽ phát trong trường. Lúc đó cần mấy người lận, nên em giúp chị nhé?",
+   "Vâng, em hiểu rồi ạ. Mong là các bạn tân sinh viên xem chúng mình nhảy xong sẽ vào câu lạc bộ thật nhiều.",
+   "Ừ, mong là thế.",
+   "Nam sinh hôm nay sẽ làm gì?"
+  ],
+  "options_vi": [
+   "Dán áp phích lên bảng tin",
+   "Xin phép dán áp phích",
+   "Làm tờ rơi",
+   "Phát tờ rơi"
+  ],
+  "explain_vi": "Nữ sinh nhờ nam sinh giúp mình phát tờ rơi tuyển thành viên trong khuôn viên trường đại học vào ngày hôm nay, và nam sinh đã vui vẻ nhận lời. Cụ thể, nữ sinh nói 「別にチラシも作ってあるんだけどそれを今日大学の中で配る予定なんだ。その時何人が必要だから、手伝ってくれる」 và nam sinh đáp lại 「はい、分かりました」. Việc xin phép và dán áp phích thì nữ sinh tự mình làm được, còn tờ rơi thì đã được chuẩn bị sẵn từ trước. Do đó, đáp án đúng là phương án số 4.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì nam sinh có chủ động đề nghị giúp dán áp phích, nhưng nữ sinh đã từ chối với câu 「これは一人で大丈夫」 để tự mình làm.\nPhương án 2: Dễ nhầm vì trong đoạn hội thoại có nhắc đến việc xin phép dán áp phích, nhưng đây là việc nữ sinh tự đi làm một mình tại phòng công tác sinh viên.\nPhương án 3: Dễ nhầm vì có nhắc tới tờ rơi, nhưng nữ sinh đã nói 「別にチラシも作ってある」, nghĩa là tờ rơi đã được làm xong từ trước chứ không phải làm hôm nay.",
+  "vocab": [
+   {
+    "w": "勧誘",
+    "r": "かんゆう",
+    "vi": "chiêu mộ, rủ rê"
+   },
+   {
+    "w": "掲示板",
+    "r": "けいじばん",
+    "vi": "bảng thông báo, bảng tin"
+   },
+   {
+    "w": "許可",
+    "r": "きょか",
+    "vi": "sự cho phép, giấy phép"
+   },
+   {
+    "w": "配る",
+    "r": "くばる",
+    "vi": "phân phát"
+   },
+   {
+    "w": "学生課",
+    "r": "がくせいか",
+    "vi": "phòng công tác sinh viên"
+   }
+  ]
+ },
+ "n2-2021-07-m1-2": {
+  "script_vi": [
+   "Tại quầy bán vé ở nhà ga, một người phụ nữ đang định mua vé tàu điện. Người phụ nữ sẽ mua loại vé nào?",
+   "Xin lỗi, ngày mai tôi muốn đi đến Nishikawa và muốn đến nơi trước 3 giờ rưỡi. Không biết đi chuyến tàu nào thì tốt nhỉ, đi shinkansen có được không...",
+   "À, nếu đi shinkansen để đến Nishikawa thì chị sẽ phải chuyển sang tàu thường ở ga Kitayama. Nếu không thì đi tàu tốc hành tokkyu, từ đây đến Nishikawa sẽ đi thẳng một mạch luôn.",
+   "Thế ạ. Tôi thì lúc nào cũng lo lắng không biết mình có bị đổi nhầm tàu không nữa.",
+   "Vậy thì chọn chuyến không cần đổi tàu nhé. Như thế thì để đến ga Nishikawa lúc 15 giờ 30, sẽ là chuyến tàu tốc hành tokkyu lúc 13 giờ 40. Về ghế chỉ định thì... ôi toa không hút thuốc đã hết chỗ mất rồi, toa hút thuốc có được không ạ?",
+   "Không, tôi không chịu được khói thuốc đâu.",
+   "Tôi hiểu rồi, vậy thì sẽ là ghế tự do nhé. Xin lỗi chị, chị vui lòng điền vào phiếu đăng ký rồi mang lại quầy giúp tôi.",
+   "Vâng, vậy tôi sẽ làm thế.",
+   "Người phụ nữ sẽ mua loại vé nào?"
+  ],
+  "options_vi": [
+   "(Hình 1)",
+   "(Hình 2)",
+   "(Hình 3)",
+   "(Hình 4)"
+  ],
+  "explain_vi": "Người phụ nữ cần đến nơi trước 15:30 và sợ nhầm lẫn khi phải chuyển tàu nên đã quyết định chọn đi tàu tốc hành chạy thẳng. Tuy nhiên, chuyến tàu tốc hành lúc 13:40 đã hết ghế chỉ định ở toa không hút thuốc; khi nhân viên hỏi có ngồi toa hút thuốc được không thì người phụ nữ từ chối: 「いや、タバコは困ります、私」. Nhân viên nhà ga chốt phương án mua ghế tự do: 「わかりましたじゃあ自由席になりますね」 và người phụ nữ đồng ý. Do đó, đáp án đúng là phương án số 4 (vé tàu tốc hành ghế tự do).",
+  "traps_vi": "Phương án 1: Dễ nhầm nếu chọn tàu shinkansen theo câu hỏi ban đầu của người phụ nữ, nhưng tàu này phải chuyển ga nên đã bị loại bỏ vì cô sợ đi nhầm tàu.\nPhương án 2: Dễ nhầm nếu nghe thấy thông tin tàu tốc hành nhưng không chú ý việc người phụ nữ từ chối ngồi toa hút thuốc.\nPhương án 3: Dễ nhầm với vé ghế chỉ định của tàu tốc hành, nhưng do toa không hút thuốc đã hết chỗ nên người phụ nữ không mua loại vé này.",
+  "vocab": [
+   {
+    "w": "窓口",
+    "r": "まどぐち",
+    "vi": "quầy bán vé, quầy giao dịch"
+   },
+   {
+    "w": "乗り換える",
+    "r": "のりかえる",
+    "vi": "chuyển tàu, đổi xe"
+   },
+   {
+    "w": "特急",
+    "r": "とっきゅう",
+    "vi": "tàu tốc hành đặc biệt"
+   },
+   {
+    "w": "指定席",
+    "r": "していせき",
+    "vi": "ghế chỉ định, ghế đặt trước"
+   },
+   {
+    "w": "自由席",
+    "r": "じゆうせき",
+    "vi": "ghế tự do"
+   },
+   {
+    "w": "喫煙車",
+    "r": "きつえんしゃ",
+    "vi": "toa hút thuốc"
+   }
+  ]
+ },
+ "n2-2021-07-m1-3": {
+  "script_vi": [
+   "Tại công ty, một người đàn ông và một người phụ nữ đang nói chuyện với nhau. Người phụ nữ sau đây trước tiên sẽ làm gì?",
+   "Hết tháng này anh Tanaka sẽ nghỉ việc, nên tôi đang tính mọi người cùng tặng anh ấy món quà gì đó.",
+   "A, hay quá nhỉ. Tặng gì thì được đây ạ?",
+   "Tôi đang định hỏi xem anh ấy có nguyện vọng gì không.",
+   "Tính anh Tanaka thì dù mình có hỏi thẳng xem anh ấy thích gì, khéo anh ấy lại bảo thôi không cần đâu.",
+   "À đúng rồi. Dạo trước hình như anh ấy có nói là muốn có một cái nồi xịn thì phải? Bảo là vì mới bắt đầu đi học lớp nấu ăn.",
+   "Đúng là thế thật anh nhỉ.",
+   "À, nhưng cũng có thể là anh ấy đã mua mất rồi, nên cô thử dò hỏi khéo xem sao nhé. Nếu mà anh ấy vẫn chưa mua thì chúng mình chốt mua nồi.",
+   "Vâng, thế để tiện lúc ăn trưa hôm nay em hỏi xem sao.",
+   "Ừ, nhờ cô nhé. Tiền mua quà thì sau đó sẽ thu từ mọi người, còn nếu mà thừa tiền thì hôm đó sẽ mua hoa nữa.",
+   "Vâng. Việc đặt hoa em cũng sẽ đảm nhận luôn ạ.",
+   "Người phụ nữ sau đây trước tiên sẽ làm gì?"
+  ],
+  "options_vi": [
+   "Mua nồi",
+   "Nói chuyện với Tanaka",
+   "Gom tiền",
+   "Mua hoa"
+  ],
+  "explain_vi": "Hai người bàn bạc về việc mua quà chia tay cho đồng nghiệp Tanaka và nhớ ra anh ấy từng muốn có một chiếc nồi tốt. Tuy nhiên, người đàn ông sợ Tanaka đã tự mua rồi nên dặn người phụ nữ đi dò hỏi trước: 「それとなく本人に探ってみてよ。それでまだだったら、鍋にしようよ」, và người phụ nữ đồng ý làm điều đó vào bữa trưa hôm nay: 「そうですね。今日のランチの時にでも」. Các bước gom tiền mua quà hay đặt hoa chỉ được tiến hành sau khi đã có thông tin từ Tanaka. Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì hai người có nhắc đến việc mua nồi, nhưng chỉ mua sau khi đã hỏi khéo xem Tanaka đã mua hay chưa.\nPhương án 3: Dễ nhầm vì người đàn ông nói 「プレゼント代はその後でみんなから集めて」, nghĩa là việc thu tiền sẽ thực hiện sau khi đã xác nhận được món quà.\nPhương án 4: Dễ nhầm vì người phụ nữ có nhận đặt hoa, nhưng chỉ mua hoa vào ngày chia tay nếu số tiền đóng góp còn dư.",
+  "vocab": [
+   {
+    "w": "退職",
+    "r": "たいしょく",
+    "vi": "nghỉ việc"
+   },
+   {
+    "w": "リクエスト",
+    "r": "リクエスト",
+    "vi": "yêu cầu, nguyện vọng"
+   },
+   {
+    "w": "通う",
+    "r": "かよう",
+    "vi": "đi lại đều đặn, theo học"
+   },
+   {
+    "w": "それとなく",
+    "r": "それとなく",
+    "vi": "khéo léo, gián tiếp"
+   },
+   {
+    "w": "探る",
+    "r": "さぐる",
+    "vi": "thăm dò, tìm hiểu"
+   },
+   {
+    "w": "余る",
+    "r": "あまる",
+    "vi": "dư thừa, còn lại"
+   }
+  ]
+ },
+ "n2-2021-07-m1-4": {
+  "script_vi": [
+   "Một người phụ nữ đang giới thiệu sản phẩm mới. Người hay bị đau đầu sẽ chọn sản phẩm nào?",
+   "Sau đây tôi xin giới thiệu các loại trà Trung Quốc mới ra mắt. Lần này, sản phẩm chúng tôi muốn giới thiệu đến quý vị gồm có 4 loại trà: Trăng, Sao, Cầu vồng và Bầu trời. Xin mời quý vị cùng thưởng thức ạ. Trà Mặt Trăng giúp làm ấm cơ thể, rất thích hợp cho những ai hay bị lạnh. Trà Ngôi Sao dành cho những người bị mỏi mắt do nhìn màn hình máy tính quá nhiều. Trà Cầu Vồng là lựa chọn tối ưu nhất cho những ai đang đau đầu. Còn với những ai trằn trọc khó ngủ thì Trà Bầu Trời là lựa chọn rất đáng thử.",
+   "Người hay bị đau đầu sẽ chọn sản phẩm nào?"
+  ],
+  "options_vi": [
+   "(Hình 1)",
+   "(Hình 2)",
+   "(Hình 3)",
+   "(Hình 4)"
+  ],
+  "explain_vi": "Người nói lần lượt giới thiệu công dụng riêng biệt của 4 loại trà mới ra mắt ứng với từng nhu cầu sức khỏe khác nhau. Trong đó, câu then chốt chỉ rõ loại trà dành cho người bị đau đầu là: 「虹のお茶は頭でお悩みの方に最適です」 (Trà Cầu Vồng là lựa chọn tối ưu nhất cho những ai đau đầu). Ba loại trà còn lại lần lượt phục vụ người dễ bị lạnh, mỏi mắt vì máy tính và khó ngủ. Do đó, đáp án đúng là phương án số 3 (tương ứng với Trà Cầu Vồng).",
+  "traps_vi": "Phương án 1: Dễ nhầm nếu nghe nhầm công dụng, vì Trà Mặt Trăng dành cho người cơ thể dễ bị lạnh (「体が冷えやすい方」).\nPhương án 2: Dễ nhầm với Trà Ngôi Sao, nhưng loại này dành cho người xem máy tính nhiều bị mỏi mắt (「目が疲れている方」).\nPhương án 4: Dễ nhầm với Trà Bầu Trời, nhưng sản phẩm này được gợi ý cho người trằn trọc khó ngủ (「なかなか眠れない方」).",
+  "vocab": [
+   {
+    "w": "新発売",
+    "r": "しんはつばい",
+    "vi": "mới ra mắt, mới bán"
+   },
+   {
+    "w": "中国茶",
+    "r": "ちゅうごくちゃ",
+    "vi": "trà Trung Quốc"
+   },
+   {
+    "w": "冷える",
+    "r": "ひえる",
+    "vi": "bị lạnh, nhiễm lạnh"
+   },
+   {
+    "w": "頭痛",
+    "r": "ずつう",
+    "vi": "đau đầu"
+   },
+   {
+    "w": "最適",
+    "r": "さいてき",
+    "vi": "thích hợp nhất, tối ưu"
+   }
+  ]
+ },
+ "n2-2021-07-m1-5": {
+  "script_vi": [
+   "Tại văn phòng trường đại học, một nam sinh và một nhân viên đang nói chuyện với nhau. Nam sinh sau đây trước tiên phải làm gì?",
+   "Xin lỗi, em bị mất thẻ sinh viên, em có thể xin cấp lại được không ạ?",
+   "Cấp lại thì mất lệ phí 1000 yên, ngoài ra cần một tấm ảnh thẻ nữa. Với lại sau khi cấp lại thì thẻ cũ dù có tìm thấy cũng không dùng được nữa đâu nhé.",
+   "Vâng, em xin nộp lệ phí luôn bây giờ ạ, ảnh thẻ em cũng mang theo rồi.",
+   "Vậy trước tiên tôi nhận ảnh nhé. Sau đó em viết giúp tôi vào đơn xin cấp lại này được không?",
+   "Vâng ạ.",
+   "À, địa chỉ với số điện thoại có thay đổi gì không, vì nếu có thay đổi thì phải nộp giấy thông báo thay đổi trước đấy.",
+   "Dạ không thay đổi gì từ lúc nhập học ạ.",
+   "Tôi hiểu rồi. Lệ phí thì không nộp ở đây mà nộp ở phòng kế toán nhé. Sau khi điền xong đơn xin cấp lại, tôi sẽ đưa cho em một bản sao, em mang bản đó sang phòng kế toán rồi nộp lệ phí.",
+   "Vâng ạ.",
+   "Từ ngày mai trở đi, em mang biên lai đến đây đổi lấy thẻ sinh viên mới nhé.",
+   "Nam sinh sau đây trước tiên phải làm gì?"
+  ],
+  "options_vi": [
+   "Trả lệ phí",
+   "Mang ảnh đến",
+   "Viết đơn xin cấp lại",
+   "Thay đổi thông tin liên lạc"
+  ],
+  "explain_vi": "Nam sinh đến xin cấp lại thẻ và đã nộp ảnh ngay tại chỗ cho nhân viên. Tiếp theo, nhân viên yêu cầu: 「それからこちらの再発行の申込書を書いてもらえますか」 (Sau đó em viết giúp tôi vào đơn xin cấp lại này được không?). Nhân viên cũng giải thích rõ rằng sau khi viết xong đơn thì mới cầm bản sao sang phòng kế toán nộp lệ phí: 「申込書の記入が済んだらコピーをお渡しするので、それを会計課に持っていって手数料を払ってください」. Do đó, việc nam sinh cần làm ngay sau đây là viết đơn xin cấp lại, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì nam sinh có cần nộp lệ phí, nhưng phải điền xong đơn rồi mới cầm bản sao sang phòng kế toán nộp sau.\nPhương án 2: Dễ nhầm vì có nhắc đến ảnh thẻ, nhưng nam sinh đã mang sẵn và nhân viên đã thu ngay lúc đầu (「先に写真いただきます」).\nPhương án 4: Dễ nhầm vì nhân viên có hỏi đến việc đổi thông tin liên lạc, nhưng nam sinh đã xác nhận là không có thay đổi gì kể từ khi nhập học.",
+  "vocab": [
+   {
+    "w": "学生証",
+    "r": "がくせいしょう",
+    "vi": "thẻ sinh viên"
+   },
+   {
+    "w": "再発行",
+    "r": "さいはっこう",
+    "vi": "cấp lại"
+   },
+   {
+    "w": "手数料",
+    "r": "てすうりょう",
+    "vi": "lệ phí thủ tục"
+   },
+   {
+    "w": "申込書",
+    "r": "もうしこみしょ",
+    "vi": "đơn đăng ký"
+   },
+   {
+    "w": "会計課",
+    "r": "かいけいか",
+    "vi": "phòng kế toán"
+   },
+   {
+    "w": "引き換え",
+    "r": "ひきかえ",
+    "vi": "đổi lấy, trao đổi"
+   }
+  ]
+ }
+}

@@ -1,0 +1,226 @@
+{
+ "n2-2013-12-m5-1": {
+  "script_vi": [
+   "Tại một trung tâm thương mại, nhân viên bán hàng và khách đang nói chuyện với nhau.",
+   "Kính chào quý khách.",
+   "À, tôi đang tìm một chiếc cặp để đi làm. Loại có thể đựng được máy tính, đeo trên lưng được, và vì bình thường nhiều đồ đạc nên tôi muốn loại nào nhẹ một chút. Thêm nữa là có ít nhất hai ngăn để đựng các đồ dùng nhỏ như điện thoại hay ví tiền thì tốt.",
+   "Vâng, để xem nào. Nếu là loại đựng vừa máy tính thì cả bốn mẫu của dòng sản phẩm này đều có kích cỡ đựng vừa máy tính, đeo trên lưng được và rất tiện cho việc đi làm. Mẫu 1 này có phần đựng máy tính được làm rất chắc chắn. Phía bên ngoài có nhiều ngăn để sắp xếp đồ nên có thể phân loại được nhiều thứ và cũng không nặng lắm đâu ạ.",
+   "Ừm. Về chất liệu và việc phân loại...",
+   "Mẫu sử dụng chất liệu nhẹ là mẫu 2 này ạ. Phía ngoài có hai ngăn để sắp xếp các đồ nhỏ.",
+   "Tiếp theo, mẫu 3 này cũng nhẹ và dễ đeo. Vì được dùng chất liệu giảm chấn nên đựng máy tính vào cũng rất yên tâm. Bên trong có thiết kế đơn giản không có ngăn nào, còn bên ngoài có một ngăn túi khá to giúp dễ lấy điện thoại hoặc ví ra. Còn mẫu 4 này, nếu gắn dây đeo vào thì cũng có thể dùng làm túi đeo vai được. Vì chất liệu bằng da nên hơi nặng một chút, nhưng bên trong có ngăn riêng chuyên đựng điện thoại và ví tiền.",
+   "Ừm. Một ngăn túi thì không đủ, mà nhiều quá thì lại chẳng biết để cái gì vào đâu mất. Vả lại nhẹ hơn thì quả nhiên vẫn tiện đi làm hơn. Vậy tôi lấy chiếc này.",
+   "Vị khách sẽ mua chiếc cặp nào?",
+   "1. Mẫu 1.",
+   "2. Mẫu 2.",
+   "3. Mẫu 3.",
+   "4. Mẫu 4."
+  ],
+  "options_vi": [
+   "Mẫu 1.",
+   "Mẫu 2.",
+   "Mẫu 3.",
+   "Mẫu 4."
+  ],
+  "explain_vi": "Vị khách đưa ra các tiêu chí là cặp phải nhẹ và có ngăn đựng đồ nhỏ phù hợp. Cuối cùng khách chốt chọn cặp với lý do: 「ポケットは一つじや足りないし、多すぎても、どこに何を入れたか分からなくなるからなあ。それに、やつばり軽いほうが通勤には便利かな。じゃあ、これにします。」(Một ngăn túi thì không đủ, nhiều ngăn quá lại rối không biết để đâu, vả lại nhẹ vẫn tiện đi làm hơn, vậy tôi lấy chiếc này). Mẫu số 2 đáp ứng chuẩn xác cả hai điều kiện: dùng chất liệu nhẹ 「軽い素材が使われている」 và có đúng 2 ngăn túi bên ngoài 「外側に小物を整理するポケットが二つついています」. Vì vậy, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Mẫu 1 có quá nhiều ngăn túi (「せいりポケットがたくさんついてる」), khách sợ nhiều ngăn quá sẽ bị loạn không nhớ để đồ ở đâu nên đã từ chối.\nPhương án 3: Mẫu 3 tuy nhẹ nhưng bên ngoài chỉ có đúng một ngăn to (「外側に大きめのポケットが一つ」), trong khi khách khẳng định một ngăn thì không đủ dùng.\nPhương án 4: Mẫu 4 được làm bằng chất liệu da nên bị nặng (「素材が皮なので、ちょっと重い」), không đáp ứng yêu cầu ưu tiên cặp nhẹ để đi làm.",
+  "vocab": [
+   {
+    "w": "通勤",
+    "r": "つうきん",
+    "vi": "đi làm"
+   },
+   {
+    "w": "背負う",
+    "r": "せおう",
+    "vi": "đeo trên lưng, cõng"
+   },
+   {
+    "w": "収納",
+    "r": "しゅうのう",
+    "vi": "chứa, cất giữ"
+   },
+   {
+    "w": "頑丈",
+    "r": "がんじょう",
+    "vi": "chắc chắn, bền bỉ"
+   },
+   {
+    "w": "吸収",
+    "r": "きゅうしゅう",
+    "vi": "hấp thụ, giảm chấn"
+   },
+   {
+    "w": "素材",
+    "r": "そざい",
+    "vi": "chất liệu"
+   }
+  ]
+ },
+ "n2-2013-12-m5-2": {
+  "script_vi": [
+   "Tại công ty, nữ trưởng phòng và hai nhân viên trẻ đang nói chuyện về việc đi ăn uống.",
+   "Đã 9 giờ rồi nhỉ. Muộn mất rồi nên trên đường về cùng ghé ăn gì đó không?",
+   "Hay quá ạ, bụng em đang đói meo rồi đây. Dạo trước em vừa tìm thấy một quán món Trung Hoa rất ngon, mọi người thấy sao ạ?",
+   "Chỗ tuần trước chúng ta đi cùng nhau đấy à? Đúng là ngon thật nhưng tầm giờ này ở đó khá đông đấy. Em nghĩ quán mỳ Ý bên cạnh công ty thì vào ăn được ngay. Giá cả lại phải chăng nữa.",
+   "A, xin lỗi nhé, mỳ Ý thì trưa nay chị lỡ ăn mất rồi.",
+   "Thế ạ, vậy thì quán món Nhật đối diện công ty thì sao ạ? Không gian cũng đẹp mà món ăn lại phong phú nữa.",
+   "Chỗ đó hơi cao cấp đấy nhỉ. Sắp đến ngày nhận lương rồi nên hơi kẹt, hay quán thịt nướng gần ga thì sao ạ? Ăn thịt thả ga trong hai tiếng đấy.",
+   "Tầm giờ muộn thế này em chẳng muốn ăn đồ dầu mỡ nặng bụng đâu. Em nghĩ ăn rau với cá thì nhẹ bụng hơn.",
+   "Ừ nhỉ, giờ cũng muộn rồi. Ừm, chỗ nào nhiều món đa dạng thì ai cũng chọn được món mình thích đúng không? Hai em đều đã rất cố gắng rồi, hôm nay chị sẽ bao.",
+   "Dạ, em cảm ơn chị nhiều ạ.",
+   "Ba người đã quyết định đến quán nào?",
+   "1. Quán món Trung Hoa.",
+   "2. Quán mỳ Ý.",
+   "3. Quán món Nhật.",
+   "4. Quán thịt nướng."
+  ],
+  "options_vi": [
+   "Quán món Trung Hoa.",
+   "Quán mỳ Ý.",
+   "Quán món Nhật.",
+   "Quán thịt nướng."
+  ],
+  "explain_vi": "Quán món Trung Hoa bị loại vì đông, quán mỳ Ý bị loại vì trưởng phòng đã ăn ban trưa, còn quán thịt nướng bị loại vì muộn rồi không muốn ăn đồ nặng bụng. Đối với quán món Nhật, ban đầu nam nhân viên ngần ngại vì giá hơi cao, nhưng trưởng phòng đã chốt chọn quán này khi nói: 「メニューがいろいろあるところなら、好きなものを選べるんじゃない?2人とも頑張ってくれたし、今日は私がおごるから。」(Chỗ nhiều món thì ai cũng tự do chọn được món mình thích đúng không? Hai em đã vất vả rồi nên hôm nay chị bao). Lời bao đãi của trưởng phòng đã giải quyết được vấn đề giá cả và phù hợp ý muốn ăn thanh đạm của cả nhóm. Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Quán đồ Trung ngon nhưng bị bạn nữ phản bác ngay vì khung giờ 9 giờ tối này rất đông khách (「この時間は結構込む」).\nPhương án 2: Quán mỳ Ý giá rẻ và vào được ngay nhưng bị trưởng phòng từ chối vì bữa trưa đã trót ăn mỳ Ý rồi (「今日お昼に食べちゃったの」).\nPhương án 4: Quán thịt nướng ăn thả ga được bạn nam gợi ý nhưng bị bạn nữ gạt đi vì đêm muộn ăn thịt sẽ rất nặng bụng khó tiêu (「こんな時間に重いものは食べたくない」).",
+  "vocab": [
+   {
+    "w": "ペコペコ",
+    "r": "ペコペコ",
+    "vi": "đói meo, đói cồn cào"
+   },
+   {
+    "w": "手頃",
+    "r": "てごろ",
+    "vi": "phải chăng, vừa túi tiền"
+   },
+   {
+    "w": "高級",
+    "r": "こうきゅう",
+    "vi": "cao cấp, đắt tiền"
+   },
+   {
+    "w": "食べ放題",
+    "r": "たべほうだい",
+    "vi": "ăn thả ga, buffet"
+   },
+   {
+    "w": "胃にやさしい",
+    "r": "いにやさしい",
+    "vi": "nhẹ bụng, dễ tiêu"
+   },
+   {
+    "w": "おごる",
+    "r": "おごる",
+    "vi": "bao, chiêu đãi"
+   }
+  ]
+ },
+ "n2-2013-12-m5-3-1": {
+  "script_vi": [
+   "Tại khu vực tổ chức sự kiện nông nghiệp, sau khi nghe thông báo, một người đàn ông và một người phụ nữ đang nói chuyện với nhau.",
+   "Cảm ơn quý khách đã đến tham quan ngày hôm nay. Chúng tôi xin giới thiệu về các khu vực hội trường. Tại hội trường 1, chúng tôi tổ chức nếm thử và bán rau tươi được thu hoạch tại địa phương. Hoa quả theo mùa cũng được chuẩn bị rất phong phú. Tại hội trường 2, quý khách có thể ngồi tại chỗ để thưởng thức các món ăn chế biến từ rau củ và thịt của địa phương. Tuy nhiên, món tempura rau củ vốn được yêu thích hàng năm hiện chỉ còn lại rất ít, quý khách vui lòng đến sớm. Tại hội trường 3, quý khách có thể tham gia nhiều trò chơi đố vui để tìm hiểu sâu hơn về kiến thức nông nghiệp. Hôm nay, chúng tôi cũng có chuẩn bị câu đố đoán trọng lượng quả bí ngô khổng lồ để nhận phần thưởng là một năm ăn gạo miễn phí. Tại hội trường 4, những con vật đáng yêu đang chờ đón quý khách. Quý khách có thể thưởng thức hoạt động trải nghiệm với động vật như cưỡi ngựa, cho dê và thỏ ăn. Ngoài ra, sự kiện hôm nay dự kiến sẽ kết thúc vào lúc 4 giờ. Kính chúc quý khách có khoảng thời gian vui vẻ cho đến khi kết thúc.",
+   "Đến lúc kết thúc chỉ còn một tiếng thôi à. Ừm, khá đông đúc mà thời gian lại không còn nhiều nên chỉ có thể xem được một hội trường thôi nhỉ. Em thấy đi đâu thì được?",
+   "Để xem nào, em muốn ăn thử nhiều loại rau củ xem sao.",
+   "Hả? Em vừa mới ăn cơm trưa xong mà, vả lại nghe nói rất được yêu thích nên chắc chắn đang xếp hàng dài lắm đấy.",
+   "Không, không phải thế đâu. Em muốn xem nguyên liệu cho bữa tối hôm nay cơ, chứ đồ vừa mới thu hoạch thì hiếm khi mua được lắm.",
+   "À, hóa ra là chuyện đó à. Vậy thì chúng ta tách nhau ra đi xem nhé, anh thì nhân dịp này muốn học hỏi thêm chút kiến thức, với lại biết đâu lại trúng được món gì đó hay ho.",
+   "Vâng, vậy cứ làm thế đi. Anh không đi xem động vật à? Anh thích lắm mà đúng không?",
+   "Động vật thì anh cũng muốn xem nhưng không có thời gian nên để lần sau vậy.",
+   "Người phụ nữ sau đây sẽ đi đến hội trường nào?"
+  ],
+  "options_vi": [
+   "Hội trường 1",
+   "Hội trường 2",
+   "Hội trường 3",
+   "Hội trường 4"
+  ],
+  "explain_vi": "Ban đầu người phụ nữ nói muốn nếm thử rau khiến người đàn ông tưởng cô muốn vào ăn ở khu ẩm thực số 2, nhưng cô đã giải thích rõ mục đích thật của mình: 「ううん。そうじゃなくて、今日の夕食の材料が見たいの、とれたばかりのって、なかなか買えないじゃない。」(Không, không phải vậy, em muốn xem nguyên liệu cho bữa tối nay cơ, đồ vừa thu hoạch thì hiếm khi mua được ở ngoài lắm). Theo loa thông báo, địa điểm nếm thử và bán rau củ tươi là hội trường 1: 「第1会場では、地元でとれた新鮮な野菜の試食と販売を行っております。」. Vì thế, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Hội trường 2 là nơi phục vụ món ăn chế biến sẵn từ rau và thịt tại chỗ; người nam tưởng người nữ muốn đến đây ăn tempura nhưng cô đính chính là muốn mua đồ tươi về nấu bữa tối.\nPhương án 3: Hội trường 3 là nơi thi đố kiến thức nông nghiệp và bốc thăm trúng thưởng; đây là địa điểm người đàn ông lựa chọn chứ không phải người phụ nữ.\nPhương án 4: Hội trường 4 là khu vui chơi và cho động vật ăn; người phụ nữ chỉ hỏi người đàn ông có muốn đi không chứ bản thân cô không có ý định đến đó.",
+  "vocab": [
+   {
+    "w": "地元",
+    "r": "じもと",
+    "vi": "địa phương"
+   },
+   {
+    "w": "試食",
+    "r": "ししょく",
+    "vi": "nếm thử, ăn thử"
+   },
+   {
+    "w": "豊富",
+    "r": "ほうふ",
+    "vi": "phong phú, dồi dào"
+   },
+   {
+    "w": "残りわずか",
+    "r": "のこりわずか",
+    "vi": "chỉ còn lại rất ít"
+   },
+   {
+    "w": "行列",
+    "r": "ぎょうれつ",
+    "vi": "hàng người xếp hàng"
+   },
+   {
+    "w": "夕食",
+    "r": "ゆうしょく",
+    "vi": "bữa tối"
+   }
+  ]
+ },
+ "n2-2013-12-m5-3-2": {
+  "script_vi": [
+   "Tại khu vực tổ chức sự kiện nông nghiệp, sau khi nghe thông báo, một người đàn ông và một người phụ nữ đang nói chuyện với nhau.",
+   "Cảm ơn quý khách đã đến tham quan ngày hôm nay. Chúng tôi xin giới thiệu về các khu vực hội trường. Tại hội trường 1, chúng tôi tổ chức nếm thử và bán rau tươi được thu hoạch tại địa phương. Hoa quả theo mùa cũng được chuẩn bị rất phong phú. Tại hội trường 2, quý khách có thể ngồi tại chỗ để thưởng thức các món ăn chế biến từ rau củ và thịt của địa phương. Tuy nhiên, món tempura rau củ vốn được yêu thích hàng năm hiện chỉ còn lại rất ít, quý khách vui lòng đến sớm. Tại hội trường 3, quý khách có thể tham gia nhiều trò chơi đố vui để tìm hiểu sâu hơn về kiến thức nông nghiệp. Hôm nay, chúng tôi cũng có chuẩn bị câu đố đoán trọng lượng quả bí ngô khổng lồ để nhận phần thưởng là một năm ăn gạo miễn phí. Tại hội trường 4, những con vật đáng yêu đang chờ đón quý khách. Quý khách có thể thưởng thức hoạt động trải nghiệm với động vật như cưỡi ngựa, cho dê và thỏ ăn. Ngoài ra, sự kiện hôm nay dự kiến sẽ kết thúc vào lúc 4 giờ. Kính chúc quý khách có khoảng thời gian vui vẻ cho đến khi kết thúc.",
+   "Đến lúc kết thúc chỉ còn một tiếng thôi à. Ừm, khá đông đúc mà thời gian lại không còn nhiều nên chỉ có thể xem được một hội trường thôi nhỉ. Em thấy đi đâu thì được?",
+   "Để xem nào, em muốn ăn thử nhiều loại rau củ xem sao.",
+   "Hả? Em vừa mới ăn cơm trưa xong mà, vả lại nghe nói rất được yêu thích nên chắc chắn đang xếp hàng dài lắm đấy.",
+   "Không, không phải thế đâu. Em muốn xem nguyên liệu cho bữa tối hôm nay cơ, chứ đồ vừa mới thu hoạch thì hiếm khi mua được lắm.",
+   "À, hóa ra là chuyện đó à. Vậy thì chúng ta tách nhau ra đi xem nhé, anh thì nhân dịp này muốn học hỏi thêm chút kiến thức, với lại biết đâu lại trúng được món gì đó hay ho.",
+   "Vâng, vậy cứ làm thế đi. Anh không đi xem động vật à? Anh thích lắm mà đúng không?",
+   "Động vật thì anh cũng muốn xem nhưng không có thời gian nên để lần sau vậy.",
+   "Người đàn ông sau đây sẽ đi đến hội trường nào?"
+  ],
+  "options_vi": [
+   "Hội trường 1",
+   "Hội trường 2",
+   "Hội trường 3",
+   "Hội trường 4"
+  ],
+  "explain_vi": "Người đàn ông nêu rõ nguyện vọng khi quyết định tách riêng: 「僕はせつかくだから、勉強していきたいし、何かいいものをあたるかもしれないから。」(Anh thì nhân dịp này muốn học hỏi thêm, với lại biết đâu trúng được món gì đó hay ho). Lời giới thiệu từ loa phát thanh cho biết hội trường 3 là nơi nâng cao kiến thức nông nghiệp qua câu đố và có trò đoán trọng lượng bí ngô trúng 1 năm ăn gạo: 「第3会場では、農業について知識を深める、様々なクイズやゲームをお楽しみいただけます。本日は、お米1年分などがあたる巨大なカボチャの重さを当てるクイズも用意されている。」. Dù thích động vật ở hội trường 4 nhưng anh đã bảo để dịp khác vì hết giờ. Vậy đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Hội trường 1 là nơi bán nông sản tươi sống; đây là nơi người phụ nữ ghé qua để mua thức ăn chuẩn bị cho bữa tối sau khi hai người tách nhau ra.\nPhương án 2: Hội trường 2 là nơi ăn uống món nấu sẵn tại chỗ; cả hai người đều không đi vì vừa ăn trưa xong và ngại xếp hàng đông đúc.\nPhương án 4: Hội trường 4 có hoạt động trải nghiệm động vật; dù người đàn ông rất thích nhưng anh chủ động từ chối vì không còn đủ thời gian (「時間ないから、次の時でいいよ」).",
+  "vocab": [
+   {
+    "w": "巨大",
+    "r": "きょだい",
+    "vi": "khổng lồ"
+   },
+   {
+    "w": "深める",
+    "r": "ふかめる",
+    "vi": "làm sâu sắc thêm, trau dồi"
+   },
+   {
+    "w": "当たる",
+    "r": "あたる",
+    "vi": "trúng giải, đoán trúng"
+   },
+   {
+    "w": "触れ合い",
+    "r": "ふれあい",
+    "vi": "giao lưu, tiếp xúc thân thiện"
+   },
+   {
+    "w": "せっかく",
+    "r": "せっかく",
+    "vi": "cất công, nhân dịp quý báu"
+   },
+   {
+    "w": "別々",
+    "r": "べつべつ",
+    "vi": "riêng biệt, tách rời"
+   }
+  ]
+ }
+}

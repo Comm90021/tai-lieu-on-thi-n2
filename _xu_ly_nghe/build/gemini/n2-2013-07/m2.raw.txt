@@ -1,0 +1,245 @@
+```json
+[
+  {
+    "id": "n2-2013-07-m2-1",
+    "script_vi": [
+      "Trên đài phát thanh, một nữ phát thanh viên đang trò chuyện cùng giám đốc. Giám đốc hiện đang giải tỏa căng thẳng bằng cách nào?",
+      "Thưa giám đốc Tanaka, tôi nghe nói ở cương vị người quản lý thì có rất nhiều áp lực, vậy ngài thường giải tỏa căng thẳng bằng cách nào ạ?",
+      "À thì, hồi còn trẻ tôi thường đá bóng cùng bạn bè, sáng hôm sau là thấy sảng khoái và giải tỏa hết căng thẳng rồi.",
+      "A, bóng đá sao ạ.",
+      "Gần đây có người bạn bắt đầu chạy bộ, rồi khuyên tôi là vừa tốt cho sức khỏe, toát mồ hôi lại giải tỏa căng thẳng nữa, nhưng tôi khó theo được nên đã thử chuyển sang đi bộ mỗi ngày khoảng một tiếng.",
+      "Vậy ạ.",
+      "Vợ tôi cũng bắt đầu cùng đấy. Vừa vận động vừa trò chuyện đủ thứ chuyện, việc đó vui bất ngờ và hầu như chuyện bực mình gì cũng quên hết. Bây giờ ngay cả khi đi du lịch cùng gia đình, tôi cũng duy trì đi bộ tại điểm du lịch.",
+      "Giám đốc hiện đang giải tỏa căng thẳng bằng cách nào?"
+    ],
+    "options_vi": [
+      "Đá bóng cùng bạn bè",
+      "Chạy bộ để toát mồ hôi",
+      "Đi bộ cùng vợ",
+      "Đi du lịch cùng gia đình"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 3. Giám đốc cho biết gần đây ông không theo nổi môn chạy bộ nên đã chuyển sang đi bộ mỗi ngày khoảng một tiếng và có vợ tham gia cùng. Ông chia sẻ về thói quen hiện tại: 「家内も一緒に始めたんですよ。体を動かしながら、いろいろ話をするようになって、それが結朝楽しくてね大抵の嫌なことは忘れられるんです」 (Vợ tôi cũng bắt đầu cùng... việc đó vui bất ngờ và hầu như mọi chuyện bực mình đều quên hết). Vì vậy, phương pháp giải tỏa áp lực hiện tại của ông chính là đi bộ cùng vợ.",
+    "traps_vi": "Phương án 1: Đá bóng cùng bạn bè chỉ là thói quen thời còn trẻ (「若いころは仲間と一緒にサッカーをして」) chứ không phải hiện tại.\nPhương án 2: Chạy bộ toát mồ hôi là môn được người bạn rủ và gợi ý (「勧められたんですけど」) nhưng ông thấy khó theo nổi nên không chọn.\nPhương án 4: Đi du lịch cùng gia đình được nhắc tới ở cuối bài, nhưng việc giúp ông giải tỏa vẫn là tranh thủ đi bộ tại nơi du lịch chứ bản thân chuyến du lịch không phải biện pháp chính.",
+    "vocab": [
+      {
+        "w": "ストレス解消",
+        "r": "ストレスかいしょう",
+        "vi": "giải tỏa căng thẳng"
+      },
+      {
+        "w": "経営者",
+        "r": "けいえいしゃ",
+        "vi": "nhà kinh doanh, người điều hành"
+      },
+      {
+        "w": "汗を流す",
+        "r": "あせをながす",
+        "vi": "đổ mồ hôi, toát mồ hôi"
+      },
+      {
+        "w": "家内",
+        "r": "かない",
+        "vi": "vợ (của mình)"
+      },
+      {
+        "w": "大抵",
+        "r": "たいてい",
+        "vi": "đại đa số, hầu hết"
+      }
+    ]
+  },
+  {
+    "id": "n2-2013-07-m2-2",
+    "script_vi": [
+      "Tại trường đại học, một nam sinh đang nói chuyện với cô giáo. Cô giáo đã đưa ra lời khuyên gì về phần lý do ứng tuyển trong sơ yếu lý lịch?",
+      "Thưa cô, em đã viết thử sơ yếu lý lịch để đi xin việc. Em muốn nhờ cô xem giúp phần lý do ứng tuyển, bây giờ cô có thời gian không ạ?",
+      "Được chứ, không sao đâu. Để xem nào... Điều em muốn làm được viết ngay ở đầu nên rất dễ hiểu đấy.",
+      "Vâng, em đã dành thời gian phân tích bản thân thật kỹ lưỡng và viết đi viết lại nhiều lần ạ.",
+      "Cô thấy em phân tích bản thân rất tốt đấy. Có điều hơi mang tính trừu tượng một chút.",
+      "Em nghĩ để cho nhiều người có thể hiểu được thì nên dùng cách diễn đạt trừu tượng để tóm lược lại ạ.",
+      "Ừm, nếu em lồng ghép những kinh nghiệm từ trước đến nay vào và viết cụ thể hơn thì sẽ có sức thuyết phục hơn đấy.",
+      "Vâng, em sẽ thử làm như vậy ạ. Em cảm ơn cô nhiều.",
+      "Cô giáo đã đưa ra lời khuyên gì về phần lý do ứng tuyển trong sơ yếu lý lịch?"
+    ],
+    "options_vi": [
+      "Nên viết điều muốn làm sao cho dễ hiểu",
+      "Nên cẩn thận phân tích bản thân",
+      "Nên dùng cách diễn đạt trừu tượng để tóm lược",
+      "Nên trình bày kinh nghiệm một cách cụ thể"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 4. Khi nhận xét về phần lý do ứng tuyển, giáo viên chỉ ra rằng bài viết còn hơi trừu tượng và đưa ra lời khuyên cốt lõi: 「これまでの経験を入れ込んだりして、具体的にしたほうが説得力がありますよ。」 (Nếu đưa thêm các kinh nghiệm từ trước tới nay vào và làm cho cụ thể hơn thì sẽ có sức thuyết phục hơn đấy). Do đó, lời khuyên của cô giáo là cần trình bày kinh nghiệm cụ thể.",
+    "traps_vi": "Phương án 1: Viết điều muốn làm rõ ràng là phần nam sinh đã làm tốt ở đầu bài và được cô khen (「わかりやすいですね」), không phải lời khuyên sửa đổi.\nPhương án 2: Phân tích bản thân cẩn thận là việc nam sinh đã làm trước đó rồi (「丁寧に分嶄し」) và cô khen đã làm tốt, không phải điểm cần bổ sung.\nPhương án 3: Dùng diễn đạt trừu tượng là suy nghĩ chủ quan ban đầu của nam sinh (「抽象的な表現をつかってまとめたほうがいいと思った」), nhưng cô giáo lại khuyên ngược lại là cần phải cụ thể hóa.",
+    "vocab": [
+      {
+        "w": "履歴書",
+        "r": "りれきしょ",
+        "vi": "sơ yếu lý lịch"
+      },
+      {
+        "w": "志望動機",
+        "r": "しぼうどうき",
+        "vi": "lý do ứng tuyển"
+      },
+      {
+        "w": "自己分析",
+        "r": "じこぶんせき",
+        "vi": "tự phân tích bản thân"
+      },
+      {
+        "w": "抽象的",
+        "r": "ちゅうしょうてき",
+        "vi": "mang tính trừu tượng"
+      },
+      {
+        "w": "説得力",
+        "r": "せっとくりょく",
+        "vi": "sức thuyết phục"
+      }
+    ]
+  },
+  {
+    "id": "n2-2013-07-m2-3",
+    "script_vi": [
+      "Trên truyền hình, một người phụ nữ đang phỏng vấn một người đàn ông. Vì sao người đàn ông lại trở thành diễn viên?",
+      "Khách mời hôm nay của chúng ta là anh Yamada Hiroshi. Xin phép vào chuyện luôn, thưa anh Yamada, bố anh cũng là diễn viên nổi tiếng, vậy việc anh trở thành diễn viên có phải là do chịu ảnh hưởng từ bố không ạ?",
+      "Ừm, chuyện đó thì... Bố tôi bận rộn nên ít khi ở nhà, với tôi thì ông có vẻ là một hình bóng xa cách. Dù rằng bố tôi dường như nghĩ tôi ngưỡng mộ ông mà bước vào giới này.",
+      "Vậy sao ạ.",
+      "Thời sinh viên, tôi có người bạn thích xem phim nên hay được cậu ấy rủ đi cùng. Mỗi tuần chúng tôi xem khoảng hai đến ba bộ. Trong một bộ phim xem hồi đó, có một diễn viên đầy sức hút xuất hiện và tôi đã nghĩ rằng mình cũng muốn trở thành một người như vậy.",
+      "Ra là vậy sao. Nhân tiện thì diễn viên đó là ai vậy ạ?",
+      "Là bác Suzuki ạ.",
+      "A, bác Suzuki nghe nói là do tình cờ được người ta bắt chuyện trên phố mà bước chân vào giới này nhỉ.",
+      "Vâng, đúng vậy. Bác ấy đi trên phố vừa cao ráo lại rất nổi bật mà.",
+      "Vì sao người đàn ông lại trở thành diễn viên?"
+    ],
+    "options_vi": [
+      "Vì bố là diễn viên nổi tiếng",
+      "Vì thích phim ảnh từ thời sinh viên",
+      "Vì ngưỡng mộ một diễn viên từng xem trong một bộ phim",
+      "Vì tình cờ được bắt chuyện trên phố"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 3. Khi giải thích về động lực theo nghề, người đàn ông kể lại trải nghiệm thời sinh viên khi đi xem phim cùng bạn và nhìn thấy một diễn viên ấn tượng: 「そのころ見た映画の一つに存在感のある俳優がでていてああぼくもこんなふうになりたいって思ったんです。」 (Trong một bộ phim xem dạo đó có diễn viên đầy khí chất xuất hiện, và tôi đã nghĩ mình cũng muốn trở thành như vậy). Chính sự ngưỡng mộ đó đã thôi thúc anh trở thành diễn viên.",
+    "traps_vi": "Phương án 1: Bố anh ấy đúng là diễn viên nổi tiếng, nhưng anh chia sẻ bố hay vắng nhà và là hình bóng xa cách (「遠い存在」), việc anh ngưỡng mộ bố chỉ là do bố tự phỏng đoán.\nPhương án 2: Người mê xem phim từ thời sinh viên là bạn của anh (「映画が好きな友人がいて」), bản thân anh chỉ đi xem cùng vì được rủ.\nPhương án 4: Tình cờ được bắt chuyện trên phố là xuất phát điểm vào nghề của bác diễn viên 「鈴木」 (Suzuki), không phải của người đàn ông được phỏng vấn.",
+    "vocab": [
+      {
+        "w": "存在感",
+        "r": "そんざいかん",
+        "vi": "sức hút, cảm giác hiện diện rõ rệt"
+      },
+      {
+        "w": "憧れる",
+        "r": "あこがれる",
+        "vi": "ngưỡng mộ, mơ ước"
+      },
+      {
+        "w": "たまたま",
+        "r": "たまたま",
+        "vi": "tình cờ, ngẫu nhiên"
+      },
+      {
+        "w": "目立つ",
+        "r": "めだつ",
+        "vi": "nổi bật, bắt mắt"
+      },
+      {
+        "w": "影響",
+        "r": "えいきょう",
+        "vi": "ảnh hưởng"
+      }
+    ]
+  },
+  {
+    "id": "n2-2013-07-m2-4",
+    "script_vi": [
+      "Trên đài phát thanh, một phụ nữ đang truyền tải thông tin giao thông. Vì sao người này nói đường cao tốc ngày mai sẽ bị ùn tắc? Là ngày mai nhé.",
+      "Hôm nay ngày 3 tháng 7, Chủ Nhật - ngày cuối cùng của kỳ nghỉ dài, tôi xin gửi tới quý vị thông tin giao thông đường cao tốc lúc 7 giờ tối. Việc xử lý vụ tai nạn xảy ra lúc 5 giờ chiều vừa mới kết thúc cách đây ít phút. Do ảnh hưởng của gió mạnh, một số đoạn đang xảy ra ùn tắc, nhưng dự kiến sẽ được giải tỏa ngay trong đêm nay. Ngày mai, dự báo sẽ có ùn tắc do tái khởi động việc thi công đường vốn bị tạm dừng trong kỳ nghỉ, xin hãy chú ý khi lái xe.",
+      "Vì sao người này nói đường cao tốc ngày mai sẽ bị ùn tắc?"
+    ],
+    "options_vi": [
+      "Vì việc xử lý tai nạn chưa kết thúc",
+      "Vì dự báo có gió mạnh",
+      "Vì kỳ nghỉ dài bắt đầu",
+      "Vì việc thi công đường được tiến hành"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 4. Người dẫn thông báo rõ nguyên nhân gây ùn tắc giao thông vào ngày mai: 「明日は、連休で中断されていました道路工事の再開による混が予想されますので運転にはこ注意ください」 (Ngày mai dự báo sẽ xảy ra ùn tắc do tái khởi động công trình làm đường vốn bị tạm dừng trong kỳ nghỉ, nên xin hãy chú ý lái xe). Do đó, việc thi công đường được làm tiếp chính là nguyên nhân gây tắc đường ngày mai.",
+    "traps_vi": "Phương án 1: Vụ tai nạn giao thông lúc 5 giờ chiều đã được xử lý xong từ trước khi phát bản tin (「事故の理はさきほど終了しております」).\nPhương án 2: Gió mạnh chỉ gây ùn tắc cục bộ trong ngày hôm nay và sẽ hết ngay trong đêm nay (「今夜中には解消されるでしよう」), không kéo dài sang ngày mai.\nPhương án 3: Hôm nay là ngày cuối cùng của kỳ nghỉ (「連休最終日」), tức là kỳ nghỉ sắp kết thúc chứ không phải mới bắt đầu.",
+    "vocab": [
+      {
+        "w": "連休",
+        "r": "れんきゅう",
+        "vi": "kỳ nghỉ dài ngày"
+      },
+      {
+        "w": "渋滞",
+        "r": "じゅうたい",
+        "vi": "ùn tắc, tắc đường"
+      },
+      {
+        "w": "解消",
+        "r": "かいしょう",
+        "vi": "giải tỏa, xóa bỏ"
+      },
+      {
+        "w": "中断",
+        "r": "ちゅうだん",
+        "vi": "gián đoạn, tạm dừng"
+      },
+      {
+        "w": "再開",
+        "r": "さいかい",
+        "vi": "tái khởi động, bắt đầu lại"
+      }
+    ]
+  },
+  {
+    "id": "n2-2013-07-m2-5",
+    "script_vi": [
+      "Trên truyền hình, phát thanh viên và một người đàn ông đang thảo luận về trận đấu bóng đá. Người đàn ông nói lý do đội Green thắng...",
+      "...là vì sao?",
+      "Thưa chuyên gia bình luận Yamada, theo dõi trận đấu hôm nay thì ông có ấn tượng gì ạ?",
+      "À vâng, trước trận đấu thì đội Blue có nhiều cầu thủ kỹ thuật vượt trội nên người ta cứ nghĩ sẽ là một trận dễ thở, nhưng kết quả thật bất ngờ. Chênh lệch về thể lực của từng cầu thủ đã lộ rõ.",
+      "Vậy ạ? Đội Green thì huấn luyện viên liên tục ra chỉ thị từ băng ghế chỉ đạo, điều đó thì thế nào ạ?",
+      "Một khi trận đấu đã bắt đầu thì sự phán đoán của cầu thủ mới là điều cốt lõi. Giọng của huấn luyện viên hầu như chẳng thể nghe thấy đâu.",
+      "Vậy sao ạ.",
+      "Điều này ở đội nào cũng đúng cả thôi. Hôm nay trời oi bức, đội Blue giữa chừng đã khựng lại không chạy nổi nữa, trong khi đội Green thì cho đến phút cuối cùng cường độ vận động vẫn không hề giảm sút.",
+      "Ra là vậy, chính điều đó đã phân định thắng bại nhỉ.",
+      "Vâng, đúng là như thế đấy.",
+      "Người đàn ông nói lý do đội Green thắng là gì?"
+    ],
+    "options_vi": [
+      "Vì có nhiều cầu thủ vượt trội về mặt kỹ thuật",
+      "Vì thể lực của các cầu thủ vượt trội hơn",
+      "Vì các cầu thủ đã lắng nghe kỹ chỉ thị của huấn luyện viên",
+      "Vì phán đoán của huấn luyện viên rất chuẩn xác"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 2. Bình luận viên giải thích rằng trong điều kiện thời tiết oi bức, yếu tố tạo nên bất ngờ chính là sự dẻo dai: 「選手一人一人の体力の差が出ましたね。」 (Chênh lệch về thể lực của từng cầu thủ đã lộ rõ). Ông phân tích thêm rằng trong khi đối thủ đuối sức thì: 「チームグリーンは最後まで運動量が落ちませんでした。」 (Đội Green cho đến cuối trận cường độ vận động vẫn không suy giảm). Do đó, thể lực vượt trội chính là lý do đội Green giành chiến thắng.",
+    "traps_vi": "Phương án 1: Có nhiều cầu thủ kỹ thuật tốt là đặc điểm của đội thua cuộc - đội Blue (「チームプルーに技術的にすぐれた選手が多くて」) trước trận đấu.\nPhương án 3: Chuyên gia cho biết khi vào sân thì hầu như không thể nghe thấy giọng của huấn luyện viên (「監督の声はほとんど聞こえないんですよ」), nên việc nghe chỉ thị không phải nguyên nhân thắng.\nPhương án 4: Chuyên gia nhấn mạnh rằng trên sân thì phán đoán của chính các cầu thủ mới là quan trọng (「選早占の莉嶄が夫事なんです」 - phán đoán của cầu thủ là quan trọng), chứ không nhắc tới phán đoán của huấn luyện viên.",
+    "vocab": [
+      {
+        "w": "解説",
+        "r": "かいせつ",
+        "vi": "bình luận, giải thích"
+      },
+      {
+        "w": "蒸し暑い",
+        "r": "むしあつい",
+        "vi": "oi bức, nóng nực"
+      },
+      {
+        "w": "運動量",
+        "r": "うんどうりょう",
+        "vi": "lượng vận động, cường độ hoạt động"
+      },
+      {
+        "w": "勝負を分ける",
+        "r": "しょうぶをわける",
+        "vi": "phân định thắng bại"
+      },
+      {
+        "w": "上回る",
+        "r": "うわまわる",
+        "vi": "vượt trội hơn, vượt quá"
+      }
+    ]
+  }
+]
+```

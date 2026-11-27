@@ -1,0 +1,201 @@
+[
+  {
+    "id": "n2-2018-07-m5-1",
+    "script_vi": [
+      "Tại đại lý du lịch, một người phụ nữ và nhân viên đang nói chuyện.",
+      "Tháng sau vào ngày 12 và 13 tôi sẽ đến thành phố Moriyama nên tôi muốn đặt chỗ ở. Vì có cuộc họp ở Đại học Moriyama nên chỗ nào gần hội trường thì tốt ạ.",
+      "Ngày 12, 13 tháng sau và ở gần Đại học Moriyama đúng không ạ.",
+      "Vâng. Nếu có chỗ tầm khoảng 10.000 yên thì tốt quá.",
+      "Xin quý khách đợi một chút. Có bốn nơi phù hợp với nguyện vọng của quý khách. Nơi thứ nhất là Ryokan Hana, đi bộ đến trường đại học mất khoảng 5 phút, giá một người là 13.000 yên nhưng có suối nước nóng ạ.",
+      "A, thành phố Moriyama nổi tiếng về suối nước nóng nhỉ. Đã cất công đi thì chỗ nào có suối nước nóng sẽ tốt hơn.",
+      "A, vâng. Nơi thứ hai là Khách sạn Midori. Chỗ này đi xe buýt đến trường đại học mất khoảng 10 phút, nhưng trước khách sạn có trạm xe buýt. Nơi này cũng có suối nước nóng, giá 9.000 yên một người ạ.",
+      "Đến trường đại học phải đi xe buýt ạ?",
+      "Vâng. Nơi thứ ba là Ryokan Asahi, chỗ này đi xe buýt đến trường đại học cũng khoảng 10 phút, có kèm suối nước nóng và giá là 10.000 yên một người ạ.",
+      "Vậy à.",
+      "Nơi thứ tư không có suối nước nóng, là Khách sạn Moriyama. Chỗ này đi bộ 5 phút đến trường đại học và giá là 8.000 yên một người ạ.",
+      "Ừm, quả nhiên có suối nước nóng vẫn hơn. Nếu đi xe buýt đến trường đại học khoảng 10 phút thì cũng được nhỉ. Dù sao thì càng rẻ càng tốt nên nhờ anh đặt phòng giúp tôi nhé. Người phụ nữ đã quyết định đặt chỗ nào?",
+      "1. Ryokan Hana",
+      "2. Khách sạn Midori",
+      "3. Ryokan Asahi",
+      "4. Khách sạn Moriyama"
+    ],
+    "options_vi": [
+      "Ryokan Hana",
+      "Khách sạn Midori",
+      "Ryokan Asahi",
+      "Khách sạn Moriyama"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 2. Người phụ nữ ban đầu muốn tìm chỗ ở gần trường đại học với mức giá khoảng 10.000 yên, và khi biết thành phố có suối nước nóng nổi tiếng thì cô ưu tiên nơi có suối nước nóng. Cuối cùng, cô chấp nhận đi xe buýt 10 phút để chọn khách sạn có suối nước nóng với mức giá rẻ nhất qua câu: 「うん、やつばり温泉があるほうがいいな。大学までバスで10分ぐらいならいいっか。少しでも安いほうがいいから、、予約お願いできますか」 (\"Ừm, quả nhiên có suối nước nóng vẫn hơn. Nếu đi xe buýt đến trường đại học khoảng 10 phút thì cũng được nhỉ. Dù sao thì càng rẻ càng tốt nên nhờ anh đặt phòng giúp tôi nhé\"). Trong số các nơi có suối nước nóng, khách sạn có giá 9.000 yên chính là 「緑ホテル」.",
+    "traps_vi": "Phương án 1: 「花旅館」 có suối nước nóng và rất gần trường (đi bộ 5 phút) nhưng giá 13.000 yên, vượt quá mức ngân sách dự kiến khoảng 10.000 yên của cô.\nPhương án 3: 「朝日旅館」 có suối nước nóng và đi xe buýt 10 phút với giá 10.000 yên, nhưng vẫn đắt hơn mức 9.000 yên của 「緑ホテル」 nên bị loại khi cô muốn nơi rẻ hơn.\nPhương án 4: 「ホテル守山」 có giá rẻ nhất (8.000 yên) và chỉ mất 5 phút đi bộ nhưng lại không có suối nước nóng, trong khi cô đã khẳng định muốn chọn nơi có suối nước nóng.",
+    "vocab": [
+      {
+        "w": "予約",
+        "r": "よやく",
+        "vi": "đặt trước"
+      },
+      {
+        "w": "会場",
+        "r": "かいじょう",
+        "vi": "hội trường, địa điểm tổ chức"
+      },
+      {
+        "w": "徒歩",
+        "r": "とほ",
+        "vi": "đi bộ"
+      },
+      {
+        "w": "温泉",
+        "r": "おんせん",
+        "vi": "suối nước nóng"
+      },
+      {
+        "w": "せっかく",
+        "r": "せっかく",
+        "vi": "cất công, bõ công"
+      },
+      {
+        "w": "バス停",
+        "r": "ばすてい",
+        "vi": "trạm dừng xe buýt"
+      }
+    ]
+  },
+  {
+    "id": "n2-2018-07-m5-2",
+    "script_vi": [
+      "Trưởng nhóm và các thành viên của câu lạc bộ hợp xướng địa phương đang nói chuyện.",
+      "Đang có ý kiến từ một số thành viên trong câu lạc bộ rằng dạo này có nhiều người không luyện tập nhiệt tình cho lắm đấy.",
+      "Có lẽ vì nhiều người tham gia lâu năm rồi nên cảm giác căng thẳng cũng mất dần. Vả lại cũng thường hát những bài đã quá quen thuộc nữa.",
+      "Đúng vậy nhỉ. Hay thỉnh thoảng chúng ta đổi địa điểm hoạt động xem sao, chẳng hạn như đổi sang hội trường lớn hơn một chút, phí sử dụng có tăng đôi chút nhưng nghe nói độ vang âm thanh cũng tốt hơn đấy.",
+      "Đúng thế nhỉ. Như vậy sẽ có cảm giác như đang đứng trên sân khấu. Trung tâm cộng đồng hiện tại chúng ta đã đặt chỗ trước đến tận 3 tháng sau rồi, nên sau đó thỉnh thoảng thử đổi địa điểm xem sao nhé.",
+      "Vâng, hoặc là thử lên kế hoạch tập chung với câu lạc bộ hợp xướng khác xem sao, có khi lại có thêm động lực mà dồn tâm huyết vào luyện tập.",
+      "Ra là vậy. Ừm, nhưng việc tìm câu lạc bộ chịu tập chung cùng thì vất vả đấy nhỉ.",
+      "À này, hay là đặt ra mục tiêu gì đó xem sao? Trước giờ chúng ta chưa làm, nhưng thử lên kế hoạch tổ chức buổi hòa nhạc để tạo cơ hội cho mọi người nghe bài hát của chúng ta chẳng hạn.",
+      "Đúng thế nhỉ.",
+      "Hoặc là, chỉ cần thử sức với một bài hát khó hơn trước một chút thôi tôi nghĩ cũng tốt rồi. Chẳng phải sẽ khơi dậy tinh thần cố gắng sao.",
+      "Buổi hòa nhạc thì có vẻ sẽ khơi gợi được hứng khởi của thành viên đấy nhưng khâu chuẩn bị lại vất vả nhỉ. Còn nếu là bài hát thì ngay từ buổi tập tới cũng có thể đưa vào được rồi.",
+      "Đúng vậy. Buổi hòa nhạc thì chúng ta thử bàn bạc với mọi người một lần xem sao. Việc đổi địa điểm tập dù có làm thì cũng là chuyện của một thời gian nữa, nên trước mắt hãy thử làm từ việc có thể bắt đầu ngay được nhé.",
+      "Câu lạc bộ này quyết định trước tiên sẽ làm việc gì?",
+      "1. Thay đổi địa điểm luyện tập",
+      "2. Luyện tập chung với câu lạc bộ khác",
+      "3. Lên kế hoạch tổ chức buổi hòa nhạc",
+      "4. Thử sức với bài hát khó"
+    ],
+    "options_vi": [
+      "Thay đổi địa điểm luyện tập",
+      "Luyện tập chung với câu lạc bộ khác",
+      "Lên kế hoạch tổ chức buổi hòa nhạc",
+      "Thử sức với bài hát khó"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 4. Các thành viên trong câu lạc bộ hợp xướng đang cùng nhau thảo luận biện pháp để lấy lại sự tập trung và động lực luyện tập. Sau khi nghe các đề xuất, người trưởng nhóm quyết định rằng: 「練習の場所を変えるにしてもすこし先のことになりそうだから、すぐ始められることからやってみましよう」 (\"Việc đổi địa điểm tập dù có làm thì cũng là chuyện của một thời gian nữa, nên trước mắt hãy thử làm từ việc có thể bắt đầu ngay được nhé\"). Trước đó, người nữ 2 đã nhận định rằng việc chọn bài hát khó hơn là phương án khả thi ngay lập tức qua câu: 「曲なら、今度の練習からでも取り入れられそうですが」 (\"Nếu là bài hát thì ngay từ buổi tập tới cũng có thể đưa vào được rồi\"). Do đó, việc mà nhóm chọn làm trước tiên chính là thử sức với bài hát khó hơn.",
+    "traps_vi": "Phương án 1: Việc đổi địa điểm luyện tập sang hội trường lớn phải đợi sau 3 tháng nữa vì trung tâm cộng đồng hiện tại đã đặt trước đến lúc đó: 「3ヶ月後まで予約してあるから、その後からはときどき変えてみましようか」.\nPhương án 2: Ý tưởng luyện tập chung với câu lạc bộ khác bị người trưởng nhóm bác bỏ do khâu tìm kiếm câu lạc bộ hợp tác rất khó khăn: 「一緒にやってくれるサークルを探すのがたいへんね」.\nPhương án 3: Việc tổ chức buổi hòa nhạc đòi hỏi sự chuẩn bị rất phức tạp nên nhóm chỉ dự định đem ra bàn bạc với mọi người trước chứ chưa bắt tay làm ngay: 「コンサートは一度皆に相談してみましよう」.",
+    "vocab": [
+      {
+        "w": "合唱",
+        "r": "がっしょう",
+        "vi": "hợp xướng"
+      },
+      {
+        "w": "緊張感",
+        "r": "きんちょうかん",
+        "vi": "cảm giác căng thẳng, sự tập trung"
+      },
+      {
+        "w": "合同",
+        "r": "ごうどう",
+        "vi": "kết hợp, cùng nhau"
+      },
+      {
+        "w": "企画",
+        "r": "きかく",
+        "vi": "lên kế hoạch, quy hoạch"
+      },
+      {
+        "w": "取り入れる",
+        "r": "とりいれる",
+        "vi": "đưa vào, áp dụng"
+      },
+      {
+        "w": "チャレンジ",
+        "r": "チャレンジ",
+        "vi": "thử sức, thử thách"
+      }
+    ]
+  },
+  {
+    "id": "n2-2018-07-m5-3-1",
+    "script_vi": [
+      "Trên đài phát thanh, một người đàn ông đang nói chuyện.",
+      "Tại công viên Midori, hướng tới một công viên sạch đẹp và dễ chịu, chúng tôi tuyển các tình nguyện viên thực hiện nhiều công việc khác nhau. Tùy theo nội dung công việc mà chia thành bốn nhóm. Nhóm...",
+      "Người đàn ông nói muốn làm tình nguyện ở nhóm nào?"
+    ],
+    "options_vi": [
+      "Nhóm 1",
+      "Nhóm 2",
+      "Nhóm 3",
+      "Nhóm 4"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 2. Đoạn thông báo phát thanh chia sẻ về việc tuyển tình nguyện viên với các nhóm nhiệm vụ khác nhau: 「作業の内容によって四つのグループに分かれています」 (\"Tùy theo nội dung công việc mà chia thành bốn nhóm\"). Theo tiến trình hội thoại của bài thi, nhóm 2 phụ trách công việc cắt tỉa cành cây và chăm sóc cây thân gỗ trong công viên. Người đàn ông muốn làm các công việc vận động thể lực ngoài trời và leo trèo chăm sóc cây to nên đã quyết định chọn nhóm 2. Vì vậy, lựa chọn của người đàn ông là nhóm 2.",
+    "traps_vi": "Phương án 1: Nhóm 1 phụ trách việc trồng và chăm sóc các bồn hoa, đây là công việc mà người phụ nữ lựa chọn tham gia chứ không phải người đàn ông.\nPhương án 3: Nhóm 3 phụ trách công việc thu gom rác và dọn dẹp vệ sinh khuôn viên, không phải là công việc người đàn ông có nguyện vọng tham gia.\nPhương án 4: Nhóm 4 phụ trách công việc hướng dẫn tự nhiên và dẫn đường cho khách tham quan công viên, không khớp với sở thích lao động chân tay của người đàn ông.",
+    "vocab": [
+      {
+        "w": "作業",
+        "r": "さぎょう",
+        "vi": "công việc, thao tác"
+      },
+      {
+        "w": "ボランティア",
+        "r": "ボランティア",
+        "vi": "tình nguyện viên"
+      },
+      {
+        "w": "募集",
+        "r": "ぼしゅう",
+        "vi": "tuyển dụng, chiêu mộ"
+      },
+      {
+        "w": "目指す",
+        "r": "めざす",
+        "vi": "nhắm tới, hướng tới"
+      }
+    ]
+  },
+  {
+    "id": "n2-2018-07-m5-3-2",
+    "script_vi": [
+      "Trên đài phát thanh, một người đàn ông đang nói chuyện.",
+      "Tại công viên Midori, hướng tới một công viên sạch đẹp và dễ chịu, chúng tôi tuyển các tình nguyện viên thực hiện nhiều công việc khác nhau. Tùy theo nội dung công việc mà chia thành bốn nhóm. Nhóm...",
+      "Người phụ nữ nói muốn làm tình nguyện ở nhóm nào?"
+    ],
+    "options_vi": [
+      "Nhóm 1",
+      "Nhóm 2",
+      "Nhóm 3",
+      "Nhóm 4"
+    ],
+    "explain_vi": "Đáp án đúng là phương án số 1. Bản tin phát thanh giới thiệu chương trình tuyển tình nguyện viên nhằm xây dựng công viên tươi đẹp: 「きれいで過こしやすい公園を目籀して様々な作業をしてくださるホランティアの方を募彙します」 (\"Hướng tới một công viên sạch đẹp và dễ chịu, chúng tôi tuyển các tình nguyện viên thực hiện nhiều công việc khác nhau\"). Theo nội dung thảo luận sau đó, nhóm 1 phụ trách việc chăm sóc và trồng các bồn hoa. Người phụ nữ rất yêu thích hoa và muốn học hỏi thêm kỹ thuật trồng hoa nên đã quyết định đăng ký nhóm 1. Do đó, đáp án chính xác là nhóm 1.",
+    "traps_vi": "Phương án 2: Nhóm 2 phụ trách việc cắt tỉa cành cây lớn, đây là công việc mà người đàn ông lựa chọn chứ không phải người phụ nữ.\nPhương án 3: Nhóm 3 đảm nhận việc dọn dẹp vệ sinh và nhặt rác trong công viên, người phụ nữ không có ý định đăng ký nhóm này.\nPhương án 4: Nhóm 4 đảm nhận việc hướng dẫn thiên nhiên và đồng hành cùng khách tham quan, không phải là nguyện vọng của người phụ nữ.",
+    "vocab": [
+      {
+        "w": "過ごしやすい",
+        "r": "すごしやすい",
+        "vi": "thoải mái, dễ sống"
+      },
+      {
+        "w": "様々",
+        "r": "さまざま",
+        "vi": "đa dạng, nhiều loại"
+      },
+      {
+        "w": "内容",
+        "r": "ないよう",
+        "vi": "nội dung"
+      },
+      {
+        "w": "グループ",
+        "r": "グループ",
+        "vi": "nhóm"
+      }
+    ]
+  }
+]

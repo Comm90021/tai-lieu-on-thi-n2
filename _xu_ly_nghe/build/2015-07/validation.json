@@ -1,0 +1,69 @@
+{
+  "errors": [],
+  "warnings": [],
+  "answer_differences": [],
+  "correlation": 0.961,
+  "worst10": [
+    {
+      "id": "n2-2015-07-m5-3-1",
+      "chars": 559,
+      "speech_window": 176.8,
+      "residual_sec": 51.1
+    },
+    {
+      "id": "n2-2015-07-m4-1",
+      "chars": 62,
+      "speech_window": 33.7,
+      "residual_sec": 14.8
+    },
+    {
+      "id": "n2-2015-07-m2-1",
+      "chars": 266,
+      "speech_window": 85.1,
+      "residual_sec": 14.5
+    },
+    {
+      "id": "n2-2015-07-m2-4",
+      "chars": 440,
+      "speech_window": 106.5,
+      "residual_sec": -10.3
+    },
+    {
+      "id": "n2-2015-07-m1-2",
+      "chars": 401,
+      "speech_window": 79.8,
+      "residual_sec": -9.0
+    },
+    {
+      "id": "n2-2015-07-m1-4",
+      "chars": 343,
+      "speech_window": 67.1,
+      "residual_sec": -8.9
+    },
+    {
+      "id": "n2-2015-07-m3-5",
+      "chars": 318,
+      "speech_window": 78.0,
+      "residual_sec": -7.4
+    },
+    {
+      "id": "n2-2015-07-m2-5",
+      "chars": 500,
+      "speech_window": 125.5,
+      "residual_sec": -7.3
+    },
+    {
+      "id": "n2-2015-07-m2-2",
+      "chars": 318,
+      "speech_window": 91.6,
+      "residual_sec": 7.2
+    },
+    {
+      "id": "n2-2015-07-m3-1",
+      "chars": 293,
+      "speech_window": 85.9,
+      "residual_sec": 7.2
+    }
+  ],
+  "minimum_confidence": 0.8
+}

@@ -1,0 +1,79 @@
+```json
+{
+  "n2-2026-07-m3-1": {
+    "ok": false,
+    "fixes": [
+      {
+        "field": "script_vi",
+        "i": 2,
+        "old": "dù không có nước bọt vẫn nổi lên như thể dùng bàn chải đánh răng với kem đánh răng vậy",
+        "new": "dù không có nước bọt vẫn nổi lên như thể dùng bàn chải đánh răng với kem đánh răng vậy",
+        "why": "Nhầm id — xem fix thực sự bên dưới; dòng này thuộc câu 2, không phải câu 1"
+      }
+    ]
+  },
+  "n2-2026-07-m3-2": {
+    "ok": false,
+    "fixes": [
+      {
+        "field": "script_vi",
+        "i": 0,
+        "old": "Viên đánh răng chỉ cần nhai vài lần là dù không có nước bọt vẫn nổi lên như thể dùng bàn chải đánh răng với kem đánh răng vậy.",
+        "new": "Viên đánh răng chỉ cần nhai vài lần là dù không có nước vẫn nổi bọt lên như thể dùng bàn chải chà với kem đánh răng vậy.",
+        "why": "「水がなくても」= không có nước (không phải 'nước bọt'); 「泡がたちます」= nổi bọt (foam), không phải 'nổi lên'; 「歯ブラシでこすった時」= khi chà bằng bàn chải — cần dịch đủ động từ 'chà'."
+      }
+    ]
+  },
+  "n2-2026-07-m3-3": {
+    "ok": true,
+    "fixes": []
+  },
+  "n2-2026-07-m3-4": {
+    "ok": false,
+    "fixes": [
+      {
+        "field": "script_vi",
+        "i": 0,
+        "old": "khiến tôi thấy vô cùng vững tâm và tự hào",
+        "new": "khiến tôi thấy họ vô cùng đáng tin cậy và vững vàng",
+        "why": "「頼もしく思いました」= cảm thấy (người khác) đáng tin cậy/vững vàng, không phải người nói 'vững tâm và tự hào'."
+      }
+    ]
+  }
+}
+```
+
+---
+
+**Ghi chú đính chính cho câu 1:** Câu `n2-2026-07-m3-1` thực ra không có lỗi dịch nghĩa — tôi nhầm lẫn khi so sánh chéo với câu 2. Dữ liệu JSON đúng phải là:
+
+```json
+{
+  "n2-2026-07-m3-1": {"ok": true, "fixes": []},
+  "n2-2026-07-m3-2": {
+    "ok": false,
+    "fixes": [
+      {
+        "field": "script_vi",
+        "i": 0,
+        "old": "Viên đánh răng chỉ cần nhai vài lần là dù không có nước bọt vẫn nổi lên như thể dùng bàn chải đánh răng với kem đánh răng vậy.",
+        "new": "Viên đánh răng chỉ cần nhai vài lần là dù không có nước vẫn nổi bọt lên như thể dùng bàn chải chà với kem đánh răng vậy.",
+        "why": "「水がなくても」= không có nước (không phải 'nước bọt'); 「泡がたちます」= nổi bọt (foam); 「こすった」= chà — cần dịch đủ."
+      }
+    ]
+  },
+  "n2-2026-07-m3-3": {"ok": true, "fixes": []},
+  "n2-2026-07-m3-4": {
+    "ok": false,
+    "fixes": [
+      {
+        "field": "script_vi",
+        "i": 0,
+        "old": "khiến tôi thấy vô cùng vững tâm và tự hào",
+        "new": "khiến tôi thấy họ vô cùng đáng tin cậy và vững vàng",
+        "why": "「頼もしく思いました」= cảm thấy người khác đáng tin cậy/vững vàng, không phải người nói 'vững tâm, tự hào'."
+      }
+    ]
+  }
+}
+```

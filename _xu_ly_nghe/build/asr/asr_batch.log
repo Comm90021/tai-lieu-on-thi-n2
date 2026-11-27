@@ -1,0 +1,1048 @@
+﻿2026-07 PDF=69
+2025-12 PDF=0 audio=ok
+2025-07 PDF=0 audio=ok
+2024-12 PDF=84
+2024-07 PDF=88
+2023-12 PDF=59
+2023-07 PDF=0 audio=ok
+2022-12 PDF=0 audio=ok
+2022-07 PDF=0 audio=ok
+2021-12 PDF=0 audio=ok
+2021-07 PDF=4 audio=ok
+2020-12 PDF=10 audio=ok
+2019-12 PDF=0 audio=ok
+2019-07 PDF=11 audio=ok
+2018-12 PDF=0 audio=ok
+2018-07 PDF=11 audio=ok
+2017-12 PDF=12 audio=ok
+2017-07 PDF=12 audio=ok
+2016-12 PDF=0 audio=ok
+2016-07 PDF=2 audio=ok
+2015-12 PDF=0 audio=ok
+2015-07 PDF=0 audio=ok
+2014-12 PDF=10 audio=ok
+2014-07 PDF=0 audio=ok
+2013-12 PDF=0 audio=ok
+2013-07 PDF=0 audio=ok
+2012-12 PDF=0 audio=ok
+2012-07 PDF=0 audio=ok
+2011-12 PDF=0 audio=ok
+2011-07 PDF=0 audio=ok
+2010-12 PDF=0 audio=ok
+2010-07 PDF=0 audio=ok
+CLI D:\N2\_cong_cu\whisper\bin\Release\whisper-cli.exe
+py : load_backend: loaded CPU backend from D:\N2\_cong_cu\whisper\bin\Release\ggml-cpu-haswell.dll
+At line:1 char:332
++ ... he\scripts; py -I -X utf8 asr_ky.py --all-missing --resume --cleanup  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (load_backend: l...cpu-haswell.dll:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+whisper_init_from_file_with_params_no_state: loading model from 
+'D:\N2\_cong_cu\whisper\models\ggml-large-v3-turbo-q5_0.bin'
+whisper_init_with_params_no_state: use gpu    = 0
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 1
+whisper_init_with_params_no_state: backends   = 1
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51866
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 1280
+whisper_model_load: n_audio_head  = 20
+whisper_model_load: n_audio_layer = 32
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 1280
+whisper_model_load: n_text_head   = 20
+whisper_model_load: n_text_layer  = 4
+whisper_model_load: n_mels        = 128
+whisper_model_load: ftype         = 8
+whisper_model_load: qntvr         = 2
+whisper_model_load: type          = 5 (large v3)
+whisper_model_load: adding 1609 extra tokens
+whisper_model_load: n_langs       = 100
+whisper_model_load:          CPU total size =   573.40 MB
+whisper_model_load: model size    =  573.40 MB
+whisper_backend_init_gpu: no GPU found
+whisper_init_state: kv self size  =   10.49 MB
+whisper_init_state: kv cross size =   31.46 MB
+whisper_init_state: kv pad  size  =    7.86 MB
+whisper_init_state: compute buffer (conv)   =   36.15 MB
+whisper_init_state: compute buffer (encode) =   55.35 MB
+whisper_init_state: compute buffer (cross)  =    9.27 MB
+whisper_init_state: compute buffer (decode) =   99.12 MB
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\asr\2025-12\full.wav' ...
+read_audio_data: trying to decode with miniaudio
+
+system_info: n_threads = 4 / 8 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX 
+= 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | 
+
+main: processing 'D:\N2\_xu_ly_nghe\build\asr\2025-12\full.wav' (49325440 samples, 3082.8 sec), 4 threads, 1 
+processors, 5 beams + best of 5, lang = ja, task = transcribe, timestamps = 1 ...
+
+
+whisper_print_timings:     load time =  1495.49 ms
+whisper_print_timings:     fallbacks =   0 p /   0 h
+whisper_print_timings:      mel time =  9054.99 ms
+whisper_print_timings:   sample time =  1909.31 ms /   821 runs (     2.33 ms per run)
+whisper_print_timings:   encode time = 212818.12 ms /     3 runs ( 70939.38 ms per run)
+whisper_print_timings:   decode time =     0.00 ms /     1 runs (     0.00 ms per run)
+whisper_print_timings:   batchd time = 19659.21 ms /   809 runs (    24.30 ms per run)
+whisper_print_timings:   prompt time =  1729.33 ms /   116 runs (    14.91 ms per run)
+whisper_print_timings:    total time = 247257.86 ms
+BENCH 2025-12 model=ggml-large-v3-turbo-q5_0.bin seconds=247.69 rtf=4.1282
+START 2025-12 ggml-small.bin audio_s=3082.84
+load_backend: loaded CPU backend from D:\N2\_cong_cu\whisper\bin\Release\ggml-cpu-haswell.dll
+whisper_init_from_file_with_params_no_state: loading model from 'D:\N2\_cong_cu\whisper\models\ggml-small.bin'
+whisper_init_with_params_no_state: use gpu    = 0
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 1
+whisper_init_with_params_no_state: backends   = 1
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51865
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 768
+whisper_model_load: n_audio_head  = 12
+whisper_model_load: n_audio_layer = 12
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 768
+whisper_model_load: n_text_head   = 12
+whisper_model_load: n_text_layer  = 12
+whisper_model_load: n_mels        = 80
+whisper_model_load: ftype         = 1
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 3 (small)
+whisper_model_load: adding 1608 extra tokens
+whisper_model_load: n_langs       = 99
+whisper_model_load:          CPU total size =   487.01 MB
+whisper_model_load: model size    =  487.01 MB
+whisper_backend_init_gpu: no GPU found
+whisper_init_state: kv self size  =   18.87 MB
+whisper_init_state: kv cross size =   56.62 MB
+whisper_init_state: kv pad  size  =    4.72 MB
+whisper_init_state: compute buffer (conv)   =   22.42 MB
+whisper_init_state: compute buffer (encode) =   33.85 MB
+whisper_init_state: compute buffer (cross)  =    6.20 MB
+whisper_init_state: compute buffer (decode) =   97.28 MB
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\asr\2025-12\full.wav' ...
+read_audio_data: trying to decode with miniaudio
+
+system_info: n_threads = 4 / 8 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX 
+= 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | 
+
+main: processing 'D:\N2\_xu_ly_nghe\build\asr\2025-12\full.wav' (49325440 samples, 3082.8 sec), 4 threads, 1 
+processors, 5 beams + best of 5, lang = ja, task = transcribe, timestamps = 1 ...
+
+whisper_print_progress_callback: progress =   5%
+whisper_print_progress_callback: progress =  10%
+whisper_print_progress_callback: progress =  15%
+whisper_print_progress_callback: progress =  20%
+whisper_print_progress_callback: progress =  25%
+whisper_print_progress_callback: progress =  30%
+whisper_print_progress_callback: progress =  35%
+whisper_print_progress_callback: progress =  40%
+whisper_print_progress_callback: progress =  45%
+whisper_print_progress_callback: progress =  50%
+whisper_print_progress_callback: progress =  55%
+whisper_print_progress_callback: progress =  60%
+whisper_print_progress_callback: progress =  65%
+whisper_print_progress_callback: progress =  70%
+whisper_print_progress_callback: progress =  75%
+whisper_print_progress_callback: progress =  80%
+whisper_print_progress_callback: progress =  85%
+whisper_print_progress_callback: progress =  90%
+whisper_print_progress_callback: progress =  95%
+whisper_print_progress_callback: progress = 100%
+output_srt: saving output to 'D:\N2\_xu_ly_nghe\build\asr\2025-12\pending.srt'
+output_json: saving output to 'D:\N2\_xu_ly_nghe\build\asr\2025-12\pending.json'
+
+whisper_print_timings:     load time =  1722.73 ms
+whisper_print_timings:     fallbacks =   0 p /  10 h
+whisper_print_timings:      mel time =  8678.00 ms
+whisper_print_timings:   sample time = 125492.69 ms / 54223 runs (     2.31 ms per run)
+whisper_print_timings:   encode time = 1390772.50 ms /   120 runs ( 11589.77 ms per run)
+whisper_print_timings:   decode time = 27567.04 ms /   411 runs (    67.07 ms per run)
+whisper_print_timings:   batchd time = 1807544.50 ms / 53221 runs (    33.96 ms per run)
+whisper_print_timings:   prompt time = 306864.19 ms / 26657 runs (    11.51 ms per run)
+whisper_print_timings:    total time = 3672617.50 ms
+D:\N2\_xu_ly_nghe\build\asr\2025-12\lines.json (581 lines)
+01:17.000  問題1
+03:16.000  問題1 1番
+04:48.000  問題1 2番
+06:21.000  問題1 3番
+07:56.000  問題1 4番
+09:10.000  問題1 5番
+10:59.000  問題2
+11:01.000  問題2
+13:28.000  問題2 1番
+15:30.000  問題2 2番
+17:36.000  問題2 3番
+21:23.000  問題2 5番
+21:53.000  問題2 2番
+23:34.000  問題2 6番
+24:04.000  問題2 2番
+26:02.000  問題3
+26:06.000  問題3
+28:23.000  問題3 1番
+36:53.000  問題4
+36:55.000  問題4
+38:16.000  問題4 1番
+38:49.000  問題4 2番
+39:13.000  問題4 3番
+40:02.000  問題4 4番
+40:35.000  問題4 5番
+41:05.000  問題4 6番
+41:47.000  問題4 7番
+42:22.000  問題4 8番
+42:55.000  問題4 9番
+43:25.000  問題4 10番
+44:00.000  問題4 11番
+44:54.000  問題5
+44:55.000  問題5
+45:10.000  問題5 1番
+45:15.000  問題5 1番
+45:19.000  問題5 2番
+45:23.000  問題5 1番
+45:27.000  問題5 2番
+45:31.000  問題5 1番
+45:35.000  問題5 2番
+45:38.000  問題5 1番
+45:41.000  問題5 2番
+45:45.000  問題5 1番
+45:48.000  問題5 1番
+45:51.000  問題5 1番
+45:54.000  問題5 1番
+45:57.000  問題5 1番
+46:00.000  問題5 1番
+46:03.000  問題5 1番
+46:06.000  問題5 1番
+46:09.000  問題5 1番
+46:12.000  問題5 1番
+46:15.000  問題5 1番
+46:18.000  問題5 1番
+46:21.000  問題5 1番
+46:24.000  問題5 1番
+46:27.000  問題5 1番
+46:30.000  問題5 1番
+46:33.000  問題5 1番
+46:36.000  問題5 1番
+46:40.000  問題5 1番
+46:43.000  問題5 1番
+46:46.000  問題5 1番
+46:49.000  問題5 1番
+46:52.000  問題5 1番
+46:55.000  問題5 1番
+46:58.000  問題5 1番
+47:01.000  問題5 1番
+47:04.000  問題5 1番
+47:09.000  問題5 1番
+47:12.000  問題5 1番
+47:15.000  問題5 1番
+47:18.000  問題5 1番
+47:21.000  問題5 1番
+47:24.000  問題5 1番
+47:27.000  問題5 1番
+47:30.000  問題5 1番
+47:33.000  問題5 1番
+47:36.000  問題5 1番
+47:39.000  問題5 1番
+47:42.000  問題5 1番
+47:45.000  問題5 1番
+47:48.000  問題5 1番
+47:51.000  問題5 1番
+47:54.000  問題5 1番
+47:57.000  問題5 1番
+48:00.000  問題5 1番
+48:05.000  問題5 1番
+48:08.000  問題5 1番
+48:11.000  問題5 1番
+48:14.000  問題5 1番
+48:17.000  問題5 1番
+48:20.000  問題5 1番
+48:23.000  問題5 1番
+48:26.000  問題5 1番
+48:29.000  問題5 1番
+48:32.000  問題5 1番
+48:35.000  問題5 1番
+48:38.000  問題5 1番
+48:41.000  問題5 1番
+48:44.000  問題5 1番
+48:47.000  問題5 1番
+48:50.000  問題5 1番
+48:53.000  問題5 1番
+48:56.000  問題5 1番
+49:01.000  問題5 1番
+49:04.000  問題5 1番
+49:07.000  問題5 1番
+49:10.000  問題5 1番
+49:13.000  問題5 1番
+49:16.000  問題5 1番
+49:19.000  問題5 1番
+49:22.000  問題5 1番
+49:25.000  問題5 1番
+49:28.000  問題5 1番
+49:31.000  問題5 1番
+49:34.000  問題5 1番
+49:37.000  問題5 1番
+49:40.000  問題5 1番
+49:43.000  問題5 1番
+49:46.000  問題5 1番
+49:49.000  問題5 1番
+49:52.000  問題5 1番
+49:55.000  問題5 1番
+49:58.000  問題5 1番
+50:01.000  問題5 1番
+50:04.000  問題5 1番
+50:07.000  問題5 1番
+50:10.000  問題5 1番
+50:13.000  問題5 1番
+50:16.000  問題5 1番
+50:19.000  問題5 1番
+50:23.000  問題5 1番
+50:26.000  問題5 1番
+50:29.000  問題5 1番
+50:32.000  問題5 1番
+50:35.000  問題5 1番
+50:38.000  問題5 1番
+50:41.000  問題5 1番
+50:44.000  問題5 1番
+50:47.000  問題5 1番
+50:52.000  問題5 1番
+50:55.000  問題5 1番
+50:58.000  問題5 1番
+51:01.000  問題5 1番
+51:04.000  問題5 1番
+51:07.000  問題5 1番
+51:10.000  問題5 1番
+51:13.000  問題5 1番
+51:17.000  問題5 1番
+51:20.000  問題5 1番
+DONE 2025-12 audio_s=3082.84 asr_s=3672.93 rtf=1.1914
+VERIFIED 2025-12 lines=581 cues=151
+START 2010-07 ggml-small.bin audio_s=3009.52
+load_backend: loaded CPU backend from D:\N2\_cong_cu\whisper\bin\Release\ggml-cpu-haswell.dll
+whisper_init_from_file_with_params_no_state: loading model from 'D:\N2\_cong_cu\whisper\models\ggml-small.bin'
+whisper_init_with_params_no_state: use gpu    = 0
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 1
+whisper_init_with_params_no_state: backends   = 1
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51865
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 768
+whisper_model_load: n_audio_head  = 12
+whisper_model_load: n_audio_layer = 12
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 768
+whisper_model_load: n_text_head   = 12
+whisper_model_load: n_text_layer  = 12
+whisper_model_load: n_mels        = 80
+whisper_model_load: ftype         = 1
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 3 (small)
+whisper_model_load: adding 1608 extra tokens
+whisper_model_load: n_langs       = 99
+whisper_model_load:          CPU total size =   487.01 MB
+whisper_model_load: model size    =  487.01 MB
+whisper_backend_init_gpu: no GPU found
+whisper_init_state: kv self size  =   18.87 MB
+whisper_init_state: kv cross size =   56.62 MB
+whisper_init_state: kv pad  size  =    4.72 MB
+whisper_init_state: compute buffer (conv)   =   22.42 MB
+whisper_init_state: compute buffer (encode) =   33.85 MB
+whisper_init_state: compute buffer (cross)  =    6.20 MB
+whisper_init_state: compute buffer (decode) =   97.28 MB
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\asr\2010-07\full.wav' ...
+read_audio_data: trying to decode with miniaudio
+
+system_info: n_threads = 4 / 8 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX 
+= 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | 
+
+main: processing 'D:\N2\_xu_ly_nghe\build\asr\2010-07\full.wav' (48152331 samples, 3009.5 sec), 4 threads, 1 
+processors, 5 beams + best of 5, lang = ja, task = transcribe, timestamps = 1 ...
+
+whisper_print_progress_callback: progress =   5%
+whisper_print_progress_callback: progress =  10%
+whisper_print_progress_callback: progress =  15%
+whisper_print_progress_callback: progress =  20%
+whisper_print_progress_callback: progress =  25%
+whisper_print_progress_callback: progress =  30%
+whisper_print_progress_callback: progress =  35%
+whisper_print_progress_callback: progress =  40%
+whisper_print_progress_callback: progress =  45%
+whisper_print_progress_callback: progress =  50%
+whisper_print_progress_callback: progress =  55%
+whisper_print_progress_callback: progress =  60%
+whisper_print_progress_callback: progress =  65%
+whisper_print_progress_callback: progress =  70%
+whisper_print_progress_callback: progress =  75%
+whisper_print_progress_callback: progress =  80%
+whisper_print_progress_callback: progress =  85%
+whisper_print_progress_callback: progress =  90%
+whisper_print_progress_callback: progress =  95%
+whisper_print_progress_callback: progress = 100%
+output_srt: saving output to 'D:\N2\_xu_ly_nghe\build\asr\2010-07\pending.srt'
+output_json: saving output to 'D:\N2\_xu_ly_nghe\build\asr\2010-07\pending.json'
+
+whisper_print_timings:     load time =  1183.29 ms
+whisper_print_timings:     fallbacks =   1 p /   0 h
+whisper_print_timings:      mel time =  6644.75 ms
+whisper_print_timings:   sample time = 78276.85 ms / 41070 runs (     1.91 ms per run)
+whisper_print_timings:   encode time = 1204468.88 ms /   112 runs ( 10754.19 ms per run)
+whisper_print_timings:   decode time =  9829.67 ms /   232 runs (    42.37 ms per run)
+whisper_print_timings:   batchd time = 883693.62 ms / 40276 runs (    21.94 ms per run)
+whisper_print_timings:   prompt time = 255191.09 ms / 25030 runs (    10.20 ms per run)
+whisper_print_timings:    total time = 2442826.25 ms
+D:\N2\_xu_ly_nghe\build\asr\2010-07\lines.json (444 lines)
+01:33.000  問題1
+03:39.000  問題1 1番
+06:45.000  問題1 3番
+07:55.000  問題1 4番
+08:05.000  問題1 4番
+09:20.000  問題1 5番
+10:47.000  問題2
+10:54.000  問題2
+11:43.000  問題3
+13:41.000  問題3 1番
+15:23.000  問題3 2番
+15:52.000  問題3 2番
+17:07.000  問題3 3番
+18:42.000  問題3 4番
+19:11.000  問題3 3番
+20:26.000  問題3 5番
+20:37.000  問題3 6番
+21:07.000  問題3 7番
+21:37.000  問題3 8番
+21:57.000  問題3 6番
+24:28.000  問題3
+24:31.000  問題3
+31:18.000  問題3 4番
+34:23.000  問題4
+34:25.000  問題4
+36:56.000  問題4 3番
+37:30.000  問題4 4番
+38:01.000  問題4 5番
+38:32.000  問題4 6番
+39:02.000  問題4 7番
+39:27.000  問題4 4番
+39:42.000  問題4 8番
+40:13.000  問題4 9番
+40:46.000  問題4 10番
+41:19.000  問題4 11番
+41:52.000  問題4 12番
+42:22.000  問題5
+42:24.000  問題5
+42:39.000  問題5 1番
+42:41.000  問題5 2番
+43:15.000  問題5 1番
+45:20.000  問題5 2番
+DONE 2010-07 audio_s=3009.52 asr_s=2443.05 rtf=0.8118
+VERIFIED 2010-07 lines=444 cues=42
+START 2010-12 ggml-small.bin audio_s=2816.45
+load_backend: loaded CPU backend from D:\N2\_cong_cu\whisper\bin\Release\ggml-cpu-haswell.dll
+whisper_init_from_file_with_params_no_state: loading model from 'D:\N2\_cong_cu\whisper\models\ggml-small.bin'
+whisper_init_with_params_no_state: use gpu    = 0
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 1
+whisper_init_with_params_no_state: backends   = 1
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51865
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 768
+whisper_model_load: n_audio_head  = 12
+whisper_model_load: n_audio_layer = 12
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 768
+whisper_model_load: n_text_head   = 12
+whisper_model_load: n_text_layer  = 12
+whisper_model_load: n_mels        = 80
+whisper_model_load: ftype         = 1
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 3 (small)
+whisper_model_load: adding 1608 extra tokens
+whisper_model_load: n_langs       = 99
+whisper_model_load:          CPU total size =   487.01 MB
+whisper_model_load: model size    =  487.01 MB
+whisper_backend_init_gpu: no GPU found
+whisper_init_state: kv self size  =   18.87 MB
+whisper_init_state: kv cross size =   56.62 MB
+whisper_init_state: kv pad  size  =    4.72 MB
+whisper_init_state: compute buffer (conv)   =   22.42 MB
+whisper_init_state: compute buffer (encode) =   33.85 MB
+whisper_init_state: compute buffer (cross)  =    6.20 MB
+whisper_init_state: compute buffer (decode) =   97.28 MB
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\asr\2010-12\full.wav' ...
+read_audio_data: trying to decode with miniaudio
+
+system_info: n_threads = 4 / 8 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX 
+= 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | 
+
+main: processing 'D:\N2\_xu_ly_nghe\build\asr\2010-12\full.wav' (45063278 samples, 2816.5 sec), 4 threads, 1 
+processors, 5 beams + best of 5, lang = ja, task = transcribe, timestamps = 1 ...
+
+whisper_print_progress_callback: progress =   6%
+whisper_print_progress_callback: progress =  10%
+whisper_print_progress_callback: progress =  15%
+whisper_print_progress_callback: progress =  20%
+whisper_print_progress_callback: progress =  25%
+whisper_print_progress_callback: progress =  30%
+whisper_print_progress_callback: progress =  35%
+whisper_print_progress_callback: progress =  40%
+whisper_print_progress_callback: progress =  45%
+whisper_print_progress_callback: progress =  50%
+whisper_print_progress_callback: progress =  55%
+whisper_print_progress_callback: progress =  60%
+whisper_print_progress_callback: progress =  65%
+whisper_print_progress_callback: progress =  70%
+whisper_print_progress_callback: progress =  75%
+whisper_print_progress_callback: progress =  80%
+whisper_print_progress_callback: progress =  85%
+whisper_print_progress_callback: progress =  90%
+whisper_print_progress_callback: progress =  95%
+whisper_print_progress_callback: progress = 100%
+output_srt: saving output to 'D:\N2\_xu_ly_nghe\build\asr\2010-12\pending.srt'
+output_json: saving output to 'D:\N2\_xu_ly_nghe\build\asr\2010-12\pending.json'
+
+whisper_print_timings:     load time =  1092.64 ms
+whisper_print_timings:     fallbacks =   1 p /   5 h
+whisper_print_timings:      mel time =  6200.31 ms
+whisper_print_timings:   sample time = 120642.03 ms / 63255 runs (     1.91 ms per run)
+whisper_print_timings:   encode time = 1084671.75 ms /   103 runs ( 10530.79 ms per run)
+whisper_print_timings:   decode time = 13004.54 ms /   324 runs (    40.14 ms per run)
+whisper_print_timings:   batchd time = 1334172.62 ms / 62423 runs (    21.37 ms per run)
+whisper_print_timings:   prompt time = 231453.38 ms / 23254 runs (     9.95 ms per run)
+whisper_print_timings:    total time = 2794531.75 ms
+D:\N2\_xu_ly_nghe\build\asr\2010-12\lines.json (494 lines)
+09:37.000  問題2
+22:40.000  問題3
+30:46.000  問題4
+42:48.000  問題4 3番
+DONE 2010-12 audio_s=2816.45 asr_s=2794.86 rtf=0.9923
+VERIFIED 2010-12 lines=494 cues=4
+START 2011-07 ggml-small.bin audio_s=2456.74
+load_backend: loaded CPU backend from D:\N2\_cong_cu\whisper\bin\Release\ggml-cpu-haswell.dll
+whisper_init_from_file_with_params_no_state: loading model from 'D:\N2\_cong_cu\whisper\models\ggml-small.bin'
+whisper_init_with_params_no_state: use gpu    = 0
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 1
+whisper_init_with_params_no_state: backends   = 1
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51865
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 768
+whisper_model_load: n_audio_head  = 12
+whisper_model_load: n_audio_layer = 12
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 768
+whisper_model_load: n_text_head   = 12
+whisper_model_load: n_text_layer  = 12
+whisper_model_load: n_mels        = 80
+whisper_model_load: ftype         = 1
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 3 (small)
+whisper_model_load: adding 1608 extra tokens
+whisper_model_load: n_langs       = 99
+whisper_model_load:          CPU total size =   487.01 MB
+whisper_model_load: model size    =  487.01 MB
+whisper_backend_init_gpu: no GPU found
+whisper_init_state: kv self size  =   18.87 MB
+whisper_init_state: kv cross size =   56.62 MB
+whisper_init_state: kv pad  size  =    4.72 MB
+whisper_init_state: compute buffer (conv)   =   22.42 MB
+whisper_init_state: compute buffer (encode) =   33.85 MB
+whisper_init_state: compute buffer (cross)  =    6.20 MB
+whisper_init_state: compute buffer (decode) =   97.28 MB
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\asr\2011-07\full.wav' ...
+read_audio_data: trying to decode with miniaudio
+
+system_info: n_threads = 4 / 8 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX 
+= 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | 
+
+main: processing 'D:\N2\_xu_ly_nghe\build\asr\2011-07\full.wav' (39307808 samples, 2456.7 sec), 4 threads, 1 
+processors, 5 beams + best of 5, lang = ja, task = transcribe, timestamps = 1 ...
+
+whisper_print_progress_callback: progress =   5%
+whisper_print_progress_callback: progress =  10%
+whisper_print_progress_callback: progress =  15%
+whisper_print_progress_callback: progress =  20%
+whisper_print_progress_callback: progress =  25%
+whisper_print_progress_callback: progress =  30%
+whisper_print_progress_callback: progress =  35%
+whisper_print_progress_callback: progress =  40%
+whisper_print_progress_callback: progress =  45%
+whisper_print_progress_callback: progress =  50%
+whisper_print_progress_callback: progress =  55%
+whisper_print_progress_callback: progress =  60%
+whisper_print_progress_callback: progress =  65%
+whisper_print_progress_callback: progress =  70%
+whisper_print_progress_callback: progress =  75%
+whisper_print_progress_callback: progress =  80%
+whisper_print_progress_callback: progress =  85%
+whisper_print_progress_callback: progress =  90%
+whisper_print_progress_callback: progress =  95%
+whisper_print_progress_callback: progress = 100%
+output_srt: saving output to 'D:\N2\_xu_ly_nghe\build\asr\2011-07\pending.srt'
+output_json: saving output to 'D:\N2\_xu_ly_nghe\build\asr\2011-07\pending.json'
+
+whisper_print_timings:     load time =  1121.09 ms
+whisper_print_timings:     fallbacks =   3 p /   0 h
+whisper_print_timings:      mel time =  5052.05 ms
+whisper_print_timings:   sample time = 128877.66 ms / 65282 runs (     1.97 ms per run)
+whisper_print_timings:   encode time = 1007617.00 ms /    96 runs ( 10496.01 ms per run)
+whisper_print_timings:   decode time = 60643.14 ms /  1428 runs (    42.47 ms per run)
+whisper_print_timings:   batchd time = 1338113.38 ms / 63469 runs (    21.08 ms per run)
+whisper_print_timings:   prompt time = 213657.41 ms / 21453 runs (     9.96 ms per run)
+whisper_print_timings:    total time = 2758007.25 ms
+D:\N2\_xu_ly_nghe\build\asr\2011-07\lines.json (734 lines)
+00:00.000  1番
+01:24.000  2番
+02:59.000  3番
+04:19.000  4番
+05:58.000  5番
+07:30.000  1番
+38:00.600  3番
+38:28.640  3番
+DONE 2011-07 audio_s=2456.74 asr_s=2758.21 rtf=1.1227
+FAILED 2011-07: 2011-07: no 問題 cue found
+START 2011-12 ggml-small.bin audio_s=2891.10
+load_backend: loaded CPU backend from D:\N2\_cong_cu\whisper\bin\Release\ggml-cpu-haswell.dll
+whisper_init_from_file_with_params_no_state: loading model from 'D:\N2\_cong_cu\whisper\models\ggml-small.bin'
+whisper_init_with_params_no_state: use gpu    = 0
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 1
+whisper_init_with_params_no_state: backends   = 1
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51865
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 768
+whisper_model_load: n_audio_head  = 12
+whisper_model_load: n_audio_layer = 12
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 768
+whisper_model_load: n_text_head   = 12
+whisper_model_load: n_text_layer  = 12
+whisper_model_load: n_mels        = 80
+whisper_model_load: ftype         = 1
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 3 (small)
+whisper_model_load: adding 1608 extra tokens
+whisper_model_load: n_langs       = 99
+whisper_model_load:          CPU total size =   487.01 MB
+whisper_model_load: model size    =  487.01 MB
+whisper_backend_init_gpu: no GPU found
+whisper_init_state: kv self size  =   18.87 MB
+whisper_init_state: kv cross size =   56.62 MB
+whisper_init_state: kv pad  size  =    4.72 MB
+whisper_init_state: compute buffer (conv)   =   22.42 MB
+whisper_init_state: compute buffer (encode) =   33.85 MB
+whisper_init_state: compute buffer (cross)  =    6.20 MB
+whisper_init_state: compute buffer (decode) =   97.28 MB
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\asr\2011-12\full.wav' ...
+read_audio_data: trying to decode with miniaudio
+
+system_info: n_threads = 4 / 8 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX 
+= 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | 
+
+main: processing 'D:\N2\_xu_ly_nghe\build\asr\2011-12\full.wav' (46257600 samples, 2891.1 sec), 4 threads, 1 
+processors, 5 beams + best of 5, lang = ja, task = transcribe, timestamps = 1 ...
+
+whisper_print_progress_callback: progress =   5%
+whisper_print_progress_callback: progress =  10%
+whisper_print_progress_callback: progress =  15%
+whisper_print_progress_callback: progress =  20%
+whisper_print_progress_callback: progress =  25%
+whisper_print_progress_callback: progress =  30%
+whisper_print_progress_callback: progress =  35%
+whisper_print_progress_callback: progress =  40%
+whisper_print_progress_callback: progress =  45%
+whisper_print_progress_callback: progress =  50%
+whisper_print_progress_callback: progress =  55%
+whisper_print_progress_callback: progress =  60%
+whisper_print_progress_callback: progress =  65%
+whisper_print_progress_callback: progress =  70%
+whisper_print_progress_callback: progress =  75%
+whisper_print_progress_callback: progress =  80%
+whisper_print_progress_callback: progress =  85%
+whisper_print_progress_callback: progress =  90%
+whisper_print_progress_callback: progress =  95%
+whisper_print_progress_callback: progress = 100%
+output_srt: saving output to 'D:\N2\_xu_ly_nghe\build\asr\2011-12\pending.srt'
+output_json: saving output to 'D:\N2\_xu_ly_nghe\build\asr\2011-12\pending.json'
+
+whisper_print_timings:     load time =  1102.12 ms
+whisper_print_timings:     fallbacks =   0 p /   0 h
+whisper_print_timings:      mel time =  6119.02 ms
+whisper_print_timings:   sample time = 72370.29 ms / 39206 runs (     1.85 ms per run)
+whisper_print_timings:   encode time = 1094905.12 ms /   105 runs ( 10427.67 ms per run)
+whisper_print_timings:   decode time =  9850.52 ms /   272 runs (    36.22 ms per run)
+whisper_print_timings:   batchd time = 775069.56 ms / 38412 runs (    20.18 ms per run)
+whisper_print_timings:   prompt time = 227751.62 ms / 23403 runs (     9.73 ms per run)
+whisper_print_timings:    total time = 2190473.00 ms
+D:\N2\_xu_ly_nghe\build\asr\2011-12\lines.json (445 lines)
+00:09.000  1番
+01:39.000  2番
+03:12.000  3番
+07:40.000  問題2
+10:13.000  問題2 1番
+13:55.000  問題2 3番
+15:58.000  問題2 4番
+17:38.000  問題2 5番
+19:07.000  問題2 6番
+21:27.000  問題3
+21:29.000  問題3
+23:51.000  問題3 1番
+27:00.000  問題3 3番
+28:35.000  問題3 4番
+31:48.000  問題4
+31:52.000  問題4
+32:19.000  問題5
+33:45.000  問題5 2番
+34:17.000  問題3
+34:20.000  問題3 3番
+34:55.000  問題3 4番
+35:29.000  問題3 5番
+36:02.000  問題3 6番
+36:35.000  問題3 7番
+37:05.000  問題3 8番
+37:10.000  問題3 8番
+37:33.000  問題3 7番
+38:17.000  問題3 10番
+38:51.000  問題3 11番
+39:23.000  問題5
+39:25.000  問題5
+39:38.000  問題5 1番
+39:40.000  問題5 2番
+40:12.000  問題5 1番
+42:41.000  問題5 2番
+45:06.000  問題5 3番
+45:36.000  問題5 3番
+DONE 2011-12 audio_s=2891.10 asr_s=2190.81 rtf=0.7578
+VERIFIED 2011-12 lines=445 cues=37
+START 2012-07 ggml-small.bin audio_s=2216.25
+load_backend: loaded CPU backend from D:\N2\_cong_cu\whisper\bin\Release\ggml-cpu-haswell.dll
+whisper_init_from_file_with_params_no_state: loading model from 'D:\N2\_cong_cu\whisper\models\ggml-small.bin'
+whisper_init_with_params_no_state: use gpu    = 0
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 1
+whisper_init_with_params_no_state: backends   = 1
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51865
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 768
+whisper_model_load: n_audio_head  = 12
+whisper_model_load: n_audio_layer = 12
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 768
+whisper_model_load: n_text_head   = 12
+whisper_model_load: n_text_layer  = 12
+whisper_model_load: n_mels        = 80
+whisper_model_load: ftype         = 1
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 3 (small)
+whisper_model_load: adding 1608 extra tokens
+whisper_model_load: n_langs       = 99
+whisper_model_load:          CPU total size =   487.01 MB
+whisper_model_load: model size    =  487.01 MB
+whisper_backend_init_gpu: no GPU found
+whisper_init_state: kv self size  =   18.87 MB
+whisper_init_state: kv cross size =   56.62 MB
+whisper_init_state: kv pad  size  =    4.72 MB
+whisper_init_state: compute buffer (conv)   =   22.42 MB
+whisper_init_state: compute buffer (encode) =   33.85 MB
+whisper_init_state: compute buffer (cross)  =    6.20 MB
+whisper_init_state: compute buffer (decode) =   97.28 MB
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\asr\2012-07\full.wav' ...
+read_audio_data: trying to decode with miniaudio
+
+system_info: n_threads = 4 / 8 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX 
+= 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | 
+
+main: processing 'D:\N2\_xu_ly_nghe\build\asr\2012-07\full.wav' (35460075 samples, 2216.3 sec), 4 threads, 1 
+processors, 5 beams + best of 5, lang = ja, task = transcribe, timestamps = 1 ...
+
+whisper_print_progress_callback: progress =   5%
+whisper_print_progress_callback: progress =  10%
+whisper_print_progress_callback: progress =  15%
+whisper_print_progress_callback: progress =  20%
+whisper_print_progress_callback: progress =  25%
+whisper_print_progress_callback: progress =  31%
+whisper_print_progress_callback: progress =  35%
+whisper_print_progress_callback: progress =  40%
+whisper_print_progress_callback: progress =  45%
+whisper_print_progress_callback: progress =  51%
+whisper_print_progress_callback: progress =  55%
+whisper_print_progress_callback: progress =  60%
+whisper_print_progress_callback: progress =  65%
+whisper_print_progress_callback: progress =  70%
+whisper_print_progress_callback: progress =  75%
+whisper_print_progress_callback: progress =  80%
+whisper_print_progress_callback: progress =  85%
+whisper_print_progress_callback: progress =  90%
+whisper_print_progress_callback: progress =  95%
+whisper_print_progress_callback: progress = 100%
+output_srt: saving output to 'D:\N2\_xu_ly_nghe\build\asr\2012-07\pending.srt'
+output_json: saving output to 'D:\N2\_xu_ly_nghe\build\asr\2012-07\pending.json'
+
+whisper_print_timings:     load time =  1148.42 ms
+whisper_print_timings:     fallbacks =   0 p /   0 h
+whisper_print_timings:      mel time =  4726.71 ms
+whisper_print_timings:   sample time = 93517.19 ms / 49112 runs (     1.90 ms per run)
+whisper_print_timings:   encode time = 887456.25 ms /    85 runs ( 10440.66 ms per run)
+whisper_print_timings:   decode time = 37810.20 ms /   894 runs (    42.29 ms per run)
+whisper_print_timings:   batchd time = 1013627.44 ms / 47877 runs (    21.17 ms per run)
+whisper_print_timings:   prompt time = 184280.33 ms / 18845 runs (     9.78 ms per run)
+whisper_print_timings:    total time = 2225100.00 ms
+D:\N2\_xu_ly_nghe\build\asr\2012-07\lines.json (462 lines)
+00:00.000  1番
+01:34.000  2番
+03:07.000  3番
+04:26.000  4番
+05:42.000  5番
+07:12.000  1番
+08:57.000  2番
+10:31.000  3番
+11:01.000  4番
+12:01.000  4番
+12:31.000  2番
+13:58.000  5番
+15:24.000  6番
+17:51.000  1番
+19:17.000  2番
+DONE 2012-07 audio_s=2216.25 asr_s=2225.29 rtf=1.0041
+FAILED 2012-07: 2012-07: no 問題 cue found
+START 2012-12 ggml-small.bin audio_s=2198.65
+load_backend: loaded CPU backend from D:\N2\_cong_cu\whisper\bin\Release\ggml-cpu-haswell.dll
+whisper_init_from_file_with_params_no_state: loading model from 'D:\N2\_cong_cu\whisper\models\ggml-small.bin'
+whisper_init_with_params_no_state: use gpu    = 0
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 1
+whisper_init_with_params_no_state: backends   = 1
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51865
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 768
+whisper_model_load: n_audio_head  = 12
+whisper_model_load: n_audio_layer = 12
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 768
+whisper_model_load: n_text_head   = 12
+whisper_model_load: n_text_layer  = 12
+whisper_model_load: n_mels        = 80
+whisper_model_load: ftype         = 1
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 3 (small)
+whisper_model_load: adding 1608 extra tokens
+whisper_model_load: n_langs       = 99
+whisper_model_load:          CPU total size =   487.01 MB
+whisper_model_load: model size    =  487.01 MB
+whisper_backend_init_gpu: no GPU found
+whisper_init_state: kv self size  =   18.87 MB
+whisper_init_state: kv cross size =   56.62 MB
+whisper_init_state: kv pad  size  =    4.72 MB
+whisper_init_state: compute buffer (conv)   =   22.42 MB
+whisper_init_state: compute buffer (encode) =   33.85 MB
+whisper_init_state: compute buffer (cross)  =    6.20 MB
+whisper_init_state: compute buffer (decode) =   97.28 MB
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\asr\2012-12\full.wav' ...
+read_audio_data: trying to decode with miniaudio
+
+system_info: n_threads = 4 / 8 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX 
+= 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | 
+
+main: processing 'D:\N2\_xu_ly_nghe\build\asr\2012-12\full.wav' (35178371 samples, 2198.6 sec), 4 threads, 1 
+processors, 5 beams + best of 5, lang = ja, task = transcribe, timestamps = 1 ...
+
+whisper_print_progress_callback: progress =   6%
+whisper_print_progress_callback: progress =  11%
+whisper_print_progress_callback: progress =  16%
+whisper_print_progress_callback: progress =  20%
+whisper_print_progress_callback: progress =  26%
+whisper_print_progress_callback: progress =  30%
+whisper_print_progress_callback: progress =  35%
+whisper_print_progress_callback: progress =  40%
+whisper_print_progress_callback: progress =  45%
+whisper_print_progress_callback: progress =  50%
+whisper_print_progress_callback: progress =  55%
+whisper_print_progress_callback: progress =  60%
+whisper_print_progress_callback: progress =  65%
+whisper_print_progress_callback: progress =  71%
+whisper_print_progress_callback: progress =  75%
+whisper_print_progress_callback: progress =  80%
+whisper_print_progress_callback: progress =  85%
+whisper_print_progress_callback: progress =  90%
+whisper_print_progress_callback: progress =  95%
+whisper_print_progress_callback: progress = 100%
+output_srt: saving output to 'D:\N2\_xu_ly_nghe\build\asr\2012-12\pending.srt'
+output_json: saving output to 'D:\N2\_xu_ly_nghe\build\asr\2012-12\pending.json'
+
+whisper_print_timings:     load time =  1004.27 ms
+whisper_print_timings:     fallbacks =   1 p /   0 h
+whisper_print_timings:      mel time =  4814.87 ms
+whisper_print_timings:   sample time = 77182.12 ms / 27403 runs (     2.82 ms per run)
+whisper_print_timings:   encode time = 1110098.00 ms /    96 runs ( 11563.52 ms per run)
+whisper_print_timings:   decode time = 58563.52 ms /   375 runs (   156.17 ms per run)
+whisper_print_timings:   batchd time = 1442006.75 ms / 26552 runs (    54.31 ms per run)
+whisper_print_timings:   prompt time = 266509.00 ms / 21179 runs (    12.58 ms per run)
+whisper_print_timings:    total time = 2963337.00 ms
+D:\N2\_xu_ly_nghe\build\asr\2012-12\lines.json (292 lines)
+00:14.000  1番
+01:19.000  2番
+02:54.000  3番
+04:25.000  4番
+05:30.000  5番
+07:10.000  1番
+07:42.000  1番
+10:36.000  3番
+11:06.000  3番
+12:02.000  4番
+12:33.000  2番
+13:49.000  5番
+15:44.000  6番
+16:15.000  8番
+17:10.000  1番
+21:42.000  4番
+DONE 2012-12 audio_s=2198.65 asr_s=2963.53 rtf=1.3479
+FAILED 2012-12: 2012-12: no 問題 cue found
+START 2013-07 ggml-small.bin audio_s=2228.43
+load_backend: loaded CPU backend from D:\N2\_cong_cu\whisper\bin\Release\ggml-cpu-haswell.dll
+whisper_init_from_file_with_params_no_state: loading model from 'D:\N2\_cong_cu\whisper\models\ggml-small.bin'
+whisper_init_with_params_no_state: use gpu    = 0
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 1
+whisper_init_with_params_no_state: backends   = 1
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51865
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 768
+whisper_model_load: n_audio_head  = 12
+whisper_model_load: n_audio_layer = 12
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 768
+whisper_model_load: n_text_head   = 12
+whisper_model_load: n_text_layer  = 12
+whisper_model_load: n_mels        = 80
+whisper_model_load: ftype         = 1
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 3 (small)
+whisper_model_load: adding 1608 extra tokens
+whisper_model_load: n_langs       = 99
+whisper_model_load:          CPU total size =   487.01 MB
+whisper_model_load: model size    =  487.01 MB
+whisper_backend_init_gpu: no GPU found
+whisper_init_state: kv self size  =   18.87 MB
+whisper_init_state: kv cross size =   56.62 MB
+whisper_init_state: kv pad  size  =    4.72 MB
+whisper_init_state: compute buffer (conv)   =   22.42 MB
+whisper_init_state: compute buffer (encode) =   33.85 MB
+whisper_init_state: compute buffer (cross)  =    6.20 MB
+whisper_init_state: compute buffer (decode) =   97.28 MB
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\asr\2013-07\full.wav' ...
+read_audio_data: trying to decode with miniaudio
+
+system_info: n_threads = 4 / 8 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX 
+= 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | 
+
+main: processing 'D:\N2\_xu_ly_nghe\build\asr\2013-07\full.wav' (35654844 samples, 2228.4 sec), 4 threads, 1 
+processors, 5 beams + best of 5, lang = ja, task = transcribe, timestamps = 1 ...
+
+whisper_print_progress_callback: progress =   5%
+whisper_print_progress_callback: progress =  10%
+whisper_print_progress_callback: progress =  16%
+whisper_print_progress_callback: progress =  21%
+whisper_print_progress_callback: progress =  25%
+whisper_print_progress_callback: progress =  30%
+whisper_print_progress_callback: progress =  35%
+whisper_print_progress_callback: progress =  40%
+whisper_print_progress_callback: progress =  45%
+whisper_print_progress_callback: progress =  51%
+whisper_print_progress_callback: progress =  55%
+whisper_print_progress_callback: progress =  60%
+whisper_print_progress_callback: progress =  65%
+whisper_print_progress_callback: progress =  70%
+whisper_print_progress_callback: progress =  75%
+whisper_print_progress_callback: progress =  80%
+whisper_print_progress_callback: progress =  86%
+whisper_print_progress_callback: progress =  90%
+whisper_print_progress_callback: progress =  95%
+whisper_print_progress_callback: progress = 100%
+output_srt: saving output to 'D:\N2\_xu_ly_nghe\build\asr\2013-07\pending.srt'
+output_json: saving output to 'D:\N2\_xu_ly_nghe\build\asr\2013-07\pending.json'
+
+whisper_print_timings:     load time =  1489.17 ms
+whisper_print_timings:     fallbacks =   0 p /   2 h
+whisper_print_timings:      mel time =  4910.26 ms
+whisper_print_timings:   sample time = 125698.20 ms / 51172 runs (     2.46 ms per run)
+whisper_print_timings:   encode time = 937832.94 ms /    82 runs ( 11436.99 ms per run)
+whisper_print_timings:   decode time = 57141.14 ms /   427 runs (   133.82 ms per run)
+whisper_print_timings:   batchd time = 2046596.75 ms / 50368 runs (    40.63 ms per run)
+whisper_print_timings:   prompt time = 204535.39 ms / 18221 runs (    11.23 ms per run)
+whisper_print_timings:    total time = 3380913.00 ms
+D:\N2\_xu_ly_nghe\build\asr\2013-07\lines.json (419 lines)
+14:25.000  5番
+DONE 2013-07 audio_s=2228.43 asr_s=3381.24 rtf=1.5173
+FAILED 2013-07: 2013-07: no 問題 cue found
+START 2013-12 ggml-small.bin audio_s=2375.33
+load_backend: loaded CPU backend from D:\N2\_cong_cu\whisper\bin\Release\ggml-cpu-haswell.dll
+whisper_init_from_file_with_params_no_state: loading model from 'D:\N2\_cong_cu\whisper\models\ggml-small.bin'
+whisper_init_with_params_no_state: use gpu    = 0
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 1
+whisper_init_with_params_no_state: backends   = 1
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51865
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 768
+whisper_model_load: n_audio_head  = 12
+whisper_model_load: n_audio_layer = 12
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 768
+whisper_model_load: n_text_head   = 12
+whisper_model_load: n_text_layer  = 12
+whisper_model_load: n_mels        = 80
+whisper_model_load: ftype         = 1
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 3 (small)
+whisper_model_load: adding 1608 extra tokens
+whisper_model_load: n_langs       = 99
+whisper_model_load:          CPU total size =   487.01 MB
+whisper_model_load: model size    =  487.01 MB
+whisper_backend_init_gpu: no GPU found
+whisper_init_state: kv self size  =   18.87 MB
+whisper_init_state: kv cross size =   56.62 MB
+whisper_init_state: kv pad  size  =    4.72 MB
+whisper_init_state: compute buffer (conv)   =   22.42 MB
+whisper_init_state: compute buffer (encode) =   33.85 MB
+whisper_init_state: compute buffer (cross)  =    6.20 MB
+whisper_init_state: compute buffer (decode) =   97.28 MB
+read_audio_data: reading audio data from 'D:\N2\_xu_ly_nghe\build\asr\2013-12\full.wav' ...
+read_audio_data: trying to decode with miniaudio
+
+system_info: n_threads = 4 / 8 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX 
+= 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | 
+
+main: processing 'D:\N2\_xu_ly_nghe\build\asr\2013-12\full.wav' (38005257 samples, 2375.3 sec), 4 threads, 1 
+processors, 5 beams + best of 5, lang = ja, task = transcribe, timestamps = 1 ...
+
+whisper_print_progress_callback: progress =   5%
+whisper_print_progress_callback: progress =  10%
+whisper_print_progress_callback: progress =  15%
+whisper_print_progress_callback: progress =  20%

@@ -1,0 +1,272 @@
+{
+ "n2-2017-12-m1-2": {
+  "script_vi": [
+   "Một người phụ nữ và trưởng phòng đang nói chuyện qua điện thoại. Người phụ nữ phải làm gì đầu tiên sau đây?",
+   "Vâng, công ty Yamakawa xin nghe ạ.",
+   "Alo, Tanaka đây. Tôi đang đi công tác. Vừa nãy anh Endo ở công ty Aozora có gọi vào điện thoại di động của tôi.",
+   "Vâng ạ.",
+   "Về sản phẩm mà công ty Aozora đã đặt hàng vào chiều tối hôm qua, anh ấy bảo vừa chuyển tiền vào tài khoản của bên mình rồi, nên ngay sau khi xác nhận tiền vào tài khoản thì cô gửi hàng đi ngay giúp tôi nhé. Có vẻ họ đang khá gấp và muốn gửi càng sớm càng tốt.",
+   "Tôi hiểu rồi ạ. Tôi sẽ gửi kèm cả hàng mẫu của sản phẩm mới nữa nhé.",
+   "Cái đó đã gửi từ trước rồi. À, cô nhớ liên lạc báo đã gửi hàng xong cho anh Endo bên công ty Aozora nữa nhé. Nhờ cô đấy.",
+   "Vâng ạ. Người phụ nữ phải làm gì đầu tiên sau đây?"
+  ],
+  "options_vi": [
+   "Xác nhận tiền vào tài khoản",
+   "Gửi hàng đi",
+   "Chuẩn bị hàng mẫu sản phẩm mới",
+   "Liên lạc cho công ty Aozora"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 1. Trưởng phòng yêu cầu gửi hàng ngay sau khi kiểm tra tiền vào tài khoản qua câu: 「入金が確認でき次第、すぐ発送してくれるかな」 (Ngay sau khi xác nhận tiền đã vào tài khoản thì gửi hàng ngay giúp tôi nhé). Do đó, hành động mà người phụ nữ phải làm trước tiên sau cuộc gọi là kiểm tra tài khoản công ty xem tiền đã chuyển vào chưa. Việc gửi hàng và liên lạc cho phía đối tác chỉ được thực hiện sau khi tiền đã vào tài khoản.",
+  "traps_vi": "Phương án 2: Dễ nhầm vì trưởng phòng giục gửi hàng gấp, nhưng điều kiện tiên quyết là phải xác nhận tiền vào tài khoản trước (「入金が確認でき次第」).\nPhương án 3: Người phụ nữ chủ động gợi ý gửi hàng mẫu sản phẩm mới, nhưng trưởng phòng đã nói là đã gửi từ trước đó rồi (「それは以前送ってあるよ」) nên không cần làm.\nPhương án 4: Việc gọi điện thông báo cho công ty Aozora là thông báo sau khi đã hoàn tất gửi hàng (「発送完了の連絡」), nên sẽ làm ở bước sau cùng.",
+  "vocab": [
+   {
+    "w": "出張先",
+    "r": "しゅっちょうさき",
+    "vi": "nơi công tác"
+   },
+   {
+    "w": "振り込む",
+    "r": "ふりこむ",
+    "vi": "chuyển khoản"
+   },
+   {
+    "w": "入金",
+    "r": "にゅうきん",
+    "vi": "tiền vào tài khoản, nộp tiền"
+   },
+   {
+    "w": "次第",
+    "r": "しだい",
+    "vi": "ngay sau khi"
+   },
+   {
+    "w": "発送",
+    "r": "はっそう",
+    "vi": "gửi hàng, phát chuyển hàng"
+   },
+   {
+    "w": "サンプル",
+    "r": "サンプル",
+    "vi": "hàng mẫu"
+   }
+  ]
+ },
+ "n2-2017-12-m1-3": {
+  "script_vi": [
+   "Tại câu lạc bộ truyện tranh, một nữ sinh và một nam sinh đang nói chuyện với nhau. Bạn nữ sinh sau đây sẽ làm gì?",
+   "Yamada này, cậu đã đọc bản phác thảo truyện tranh tớ nộp cho cuộc thi vào tháng sau nữa chưa?",
+   "Ừ, mạch truyện được xây dựng công phu lắm, tớ thấy đúng là cậu có khác. Đặc biệt là đoạn kết, có cú chuyển biến phản bội lại kỳ vọng của độc giả theo hướng rất tích cực.",
+   "Chỗ đó tớ đã tốn khá nhiều công sức đấy. À này, lần này nhìn chung tớ vẽ nét hơi dày một chút, cậu thấy thế nào?",
+   "Ừ, nét vẽ mạnh mẽ và tớ thấy rất hợp với thế giới quan của câu chuyện. Độ đậm nhạt của nét vẽ cũng được dùng rất hiệu quả, chắc sẽ được đánh giá cao ở cuộc thi đấy.",
+   "Ừ.",
+   "Thế nhưng, trước khi đọc, lúc vừa nhìn lướt qua tranh thì tớ cảm thấy ấn tượng về nhân vật chính còn hơi mờ nhạt. Kiểu tóc hay những thứ khoác trên người, cậu có thể làm cho độc đáo hơn một chút được không?",
+   "Ừ, tớ sẽ thử xem sao.",
+   "À, nhắc mới nhớ, cậu đã kiểm tra số trang bản thảo chưa? Hình như có giới hạn đấy. Nếu vượt quá thì sẽ bị trừ điểm, nên nếu nhiều quá thì nên giảm bớt đi nhé.",
+   "Số trang vẫn nằm trong mức quy định rồi cậu ạ.",
+   "Thế à? Vậy từ giờ tới cuộc thi hãy cố gắng thêm chút nữa nhé.",
+   "Bạn nữ sinh sau đây sẽ làm gì?"
+  ],
+  "options_vi": [
+   "Thay đổi mạch triển khai câu chuyện",
+   "Thay đổi độ dày nét vẽ tranh minh họa",
+   "Vẽ lại ngoại hình của nhân vật chính",
+   "Giảm bớt số trang bản thảo"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 3. Khi nam sinh nhận xét nhân vật chính chưa tạo được ấn tượng mạnh: 「主役の子のインパクトが弱いなあって感じたんだ。髪型とか身につけてるものとか、もうちょっとユニークにできないかな」 (Tớ thấy ấn tượng về nhân vật chính còn hơi yếu, kiểu tóc hay đồ mặc trên người có thể làm độc đáo hơn chút không?), nữ sinh đã đồng ý chỉnh sửa: 「うん、やってみる」 (Ừ, tớ sẽ thử làm xem sao). Điều này đồng nghĩa với việc bạn nữ sẽ vẽ lại ngoại hình của nhân vật chính. Các phần khác như cốt truyện hay nét vẽ đều được khen tốt, còn số trang thì đã đảm bảo nằm trong quy định.",
+  "traps_vi": "Phương án 1: Cốt truyện được nam sinh khen là triển khai công phu và có cái kết bất ngờ thú vị (「ストーリーの展開がよく工夫されてて」), không hề yêu cầu thay đổi.\nPhương án 2: Nam sinh khen nét vẽ đậm tạo cảm giác mạnh mẽ và rất hợp với thế giới quan của truyện (「力強くて、話の世界観に合ってる」), nên bạn nữ không cần sửa độ dày nét vẽ.\nPhương án 4: Nam sinh có nhắc nhở giảm số trang nếu vượt quá giới hạn, nhưng bạn nữ khẳng định số trang đã nằm trong phạm vi quy định rồi (「枚数は指定内に納まってるよ」).",
+  "vocab": [
+   {
+    "w": "下書き",
+    "r": "したがき",
+    "vi": "bản thảo sơ bộ, phác thảo"
+   },
+   {
+    "w": "展開",
+    "r": "てんかい",
+    "vi": "sự triển khai, diễn biến"
+   },
+   {
+    "w": "裏切る",
+    "r": "うらぎる",
+    "vi": "phản bội, đi ngược lại"
+   },
+   {
+    "w": "世界観",
+    "r": "せかいかん",
+    "vi": "thế giới quan, bối cảnh thế giới"
+   },
+   {
+    "w": "主役",
+    "r": "しゅやく",
+    "vi": "nhân vật chính"
+   },
+   {
+    "w": "納まる",
+    "r": "おさまる",
+    "vi": "vừa vặn, nằm trong (giới hạn)"
+   }
+  ]
+ },
+ "n2-2017-12-m1-4": {
+  "script_vi": [
+   "Một người phụ nữ và một người đàn ông đang nói chuyện qua điện thoại. Người đàn ông sau đây trước tiên phải làm gì?",
+   "Alo, anh Sato, chào buổi sáng. Tôi là Nakano đây. Hôm nay trong người tôi không được khỏe, chắc không đi làm được rồi. Thật ngại quá nhưng tôi có thể nhờ anh một chút việc được không?",
+   "Chị có sao không? Có việc gì chị cứ giao hết cho tôi.",
+   "Cảm ơn anh. Hôm nay có tài liệu bắt buộc phải nộp cho trưởng phòng trong ngày. Bên phải bàn làm việc của tôi có một bìa kẹp màu đỏ, anh có thể lấy bản báo giá ở trên cùng đưa cho trưởng phòng giúp tôi được không?",
+   "Tôi hiểu rồi. Để tôi kiểm tra ngay. À, là cái này đây rồi. Trước khi đưa, tôi có cần photo lại một bản không?",
+   "À không, không cần đâu. Trưởng phòng chắc chắn hôm nay bận họp ở ngân hàng Sakura từ sáng đến quá trưa, nên phải đến chiều mới đến văn phòng, anh đưa trực tiếp tận tay giúp tôi nhé. Vì đó là tài liệu quan trọng.",
+   "Vâng.",
+   "À đúng rồi, cuộc họp lúc 10 giờ sáng nay tôi có nhiệm vụ báo cáo chuyến công tác đúng không nhỉ. Chuyến công tác tuần trước đi cùng anh Sato đấy. Ngại quá nhưng anh làm giúp tôi việc đó luôn được không?",
+   "Được chứ. Bản báo cáo công tác chị đã hoàn thành chưa? Hôm qua chị bảo là có chỗ muốn viết lại mà.",
+   "Ừ, hôm qua tôi đã sửa rồi và lưu dữ liệu trong thư mục chia sẻ trên máy tính rồi, anh in ra rồi phát ở cuộc họp nhé.",
+   "Tôi hiểu rồi. Hôm nay chị cứ nghỉ ngơi cho lại sức nhé.",
+   "Người đàn ông sau đây trước tiên phải làm gì?"
+  ],
+  "options_vi": [
+   "Đưa bản báo giá cho trưởng phòng",
+   "Photo bản báo giá",
+   "Viết lại bản báo cáo chuyến công tác",
+   "In bản báo cáo chuyến công tác"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 4. Người phụ nữ nhờ người nam hai việc: nộp bản báo giá cho trưởng phòng và thay mình báo cáo chuyến công tác trong cuộc họp lúc 10 giờ sáng. Vì trưởng phòng bận họp ở ngân hàng đến chiều mới tới văn phòng nên việc nộp bản báo giá sẽ làm vào buổi chiều. Đối với cuộc họp 10 giờ sáng, người phụ nữ nhờ: 「パソコンの共有フォルダーにテータを保存してあるので、印刷して会議で配ってください」 (Tôi đã lưu dữ liệu trong thư mục chia sẻ trên máy tính rồi, anh in ra rồi phát ở cuộc họp nhé). Do đó, việc người đàn ông phải làm trước tiên là in bản báo cáo chuyến công tác để chuẩn bị cho cuộc họp.",
+  "traps_vi": "Phương án 1: Trưởng phòng đi họp ở ngân hàng đến chiều mới về công ty, người phụ nữ dặn đưa trực tiếp tận tay vào buổi chiều (「午後にならないと、オフィスに来ないと思うんだけど、直接手渡してもらえますか」) nên không làm ngay bây giờ.\nPhương án 2: Khi người nam đề nghị photo bản báo giá trước khi đưa thì người phụ nữ đã bảo không cần (「ううん、いいわ」).\nPhương án 3: Bản báo cáo chuyến công tác đã được người phụ nữ chỉnh sửa xong từ hôm qua (「昨日直して」), người nam chỉ cần in ra chứ không phải viết lại.",
+  "vocab": [
+   {
+    "w": "体調",
+    "r": "たいちょう",
+    "vi": "tình trạng sức khỏe"
+   },
+   {
+    "w": "見積書",
+    "r": "みつもりしょ",
+    "vi": "bản báo giá"
+   },
+   {
+    "w": "手渡す",
+    "r": "てわたす",
+    "vi": "trao tận tay, đưa trực tiếp"
+   },
+   {
+    "w": "出張報告書",
+    "r": "しゅっちょうほうこくしょ",
+    "vi": "bản báo cáo chuyến công tác"
+   },
+   {
+    "w": "共有フォルダー",
+    "r": "きょうゆうフォルダー",
+    "vi": "thư mục chia sẻ chung"
+   },
+   {
+    "w": "印刷",
+    "r": "いんさつ",
+    "vi": "in ấn"
+   }
+  ]
+ },
+ "n2-2017-12-m1-5": {
+  "script_vi": [
+   "Tại trường đại học, một nữ giảng viên và một nam sinh viên đang nói chuyện với nhau. Nam sinh viên sau đây sẽ chỉnh sửa tài liệu như thế nào?",
+   "Tài liệu em gửi cô đã xem rồi nhé.",
+   "A, em cảm ơn cô ạ.",
+   "Cái này là để phát trong buổi giao lưu ở trường tiểu học đúng không?",
+   "Vâng ạ. Là tài liệu phát khi em nói về nghiên cứu của mình cho các em nhỏ nghe ạ.",
+   "Ừm, làm khá tốt đấy chứ. Em cũng không dùng từ ngữ khó hiểu.",
+   "Vâng, em đã cố gắng dùng từ ngữ dễ hiểu ạ.",
+   "Ừ, nhưng mà nội dung còn trừu tượng quá, chắc các em sẽ không hiểu em đang nói gì đâu. Nếu em giải thích kiểu như nghiên cứu này đang được ứng dụng ở chỗ gần gũi này với chúng ta, hay có ích trong việc như thế này chẳng hạn thì chẳng phải tốt hơn sao?",
+   "A, ra là vậy. Vâng, em hiểu rồi ạ.",
+   "Còn lại thì hình vẽ minh họa này cũng rất dễ hiểu rồi, không có vấn đề gì đâu. Mong là các em nhỏ sẽ đặt thật nhiều câu hỏi nhé.",
+   "Em cảm ơn cô. Em sẽ chỉnh sửa lại ngay ạ.",
+   "Nam sinh viên sau đây sẽ chỉnh sửa tài liệu như thế nào?"
+  ],
+  "options_vi": [
+   "Sửa thành từ ngữ dễ hiểu",
+   "Đưa ra các ví dụ đã được đưa vào thực tế",
+   "Làm cho hình vẽ minh họa dễ hiểu hơn",
+   "Thêm vào các câu hỏi dành cho các em nhỏ"
+  ],
+  "explain_vi": "Đáp án đúng là phương án số 2. Cô giáo nhận xét bài nói còn trừu tượng và gợi ý cách sửa: 「この研究が私たちの身近なこんなところに使われていますとか、こんなことにも役に立っていますとかって説明してあげたらいいんじゃない?」 (Giải thích nghiên cứu này được ứng dụng ở nơi gần gũi như thế này, hay có ích thế này thì chẳng phải tốt hơn sao?). Gợi ý này tương ứng với việc đưa thêm các ví dụ thực tế đã được ứng dụng trong đời sống vào tài liệu. Nam sinh viên đã đồng ý và khẳng định sẽ sửa lại ngay: 「すぐ直します」.",
+  "traps_vi": "Phương án 1: Nam sinh viên đã cố ý dùng từ ngữ đơn giản ngay từ đầu và được cô giáo khen là không hề dùng từ khó (「難しい言葉も使っていないし」), nên không cần sửa lại từ ngữ.\nPhương án 3: Phần hình vẽ minh họa đã được cô giáo khen là rất dễ hiểu và không có vấn đề gì cần chỉnh sửa (「この図もとてもわかりやすいし、問題ないんじゃない」).\nPhương án 4: Việc nhiều câu hỏi được đưa ra chỉ là mong muốn của cô giáo dành cho các em nhỏ trong buổi giao lưu (「子供たちから質問がたくさん出るといいわね」), không phải việc cần thêm câu hỏi vào tài liệu.",
+  "vocab": [
+   {
+    "w": "交流会",
+    "r": "こうりゅうかい",
+    "vi": "buổi giao lưu"
+   },
+   {
+    "w": "易しい",
+    "r": "やさしい",
+    "vi": "dễ, dễ hiểu"
+   },
+   {
+    "w": "抽象的",
+    "r": "ちゅうしょうてき",
+    "vi": "mang tính trừu tượng"
+   },
+   {
+    "w": "身近",
+    "r": "みぢか",
+    "vi": "gần gũi, quen thuộc"
+   },
+   {
+    "w": "役に立つ",
+    "r": "やくにたつ",
+    "vi": "có ích, giúp ích"
+   },
+   {
+    "w": "実用化",
+    "r": "じつようか",
+    "vi": "ứng dụng thực tế, đưa vào thực tiễn"
+   }
+  ]
+ },
+ "n2-2017-12-m1-1": {
+  "script_vi": [
+   "Tại công ty, một người phụ nữ và một người đàn ông đang nói chuyện với nhau. Người phụ nữ khi vào kho phải bấm các nút ở lối vào theo thứ tự nào?",
+   "Xin lỗi, tôi muốn xuống nhà kho ở tầng hầm để lấy tài liệu, nhưng tôi không biết cách mở cửa vào...",
+   "À, dạo gần đây việc quản lý trở nên nghiêm ngặt hơn nên phải bấm các nút bên cạnh lối vào mới được đấy. Kho có ba cái, là số mấy vậy?",
+   "Dạ, là số 2 ạ.",
+   "Vậy thì mã số kho là 002 nhé, với lại cũng cần cả mã số bảo mật nữa đấy.",
+   "Vậy ạ? Mã số bảo mật là số mấy thế anh?",
+   "Là 725 đấy. Em hãy bấm các nút cạnh cửa theo thứ tự: mã số bảo mật, nút 「開く」, mã số kho, rồi nút 「開く」. Làm vậy thì cửa sẽ mở ngay.",
+   "Mã số bảo mật, 「開く」, mã số kho...",
+   "Sau đó thêm nút 「開く」 nữa nhé.",
+   "Vâng, em hiểu rồi. Em cảm ơn anh nhiều ạ.",
+   "Người phụ nữ khi vào kho phải bấm các nút ở lối vào theo thứ tự nào?"
+  ],
+  "options_vi": [
+   "002 → nút 「開く」 (mở) → 725",
+   "002 → nút 「開く」 (mở) → 725 → nút 「開く」 (mở)",
+   "725 → nút 「開く」 (mở) → 002",
+   "725 → nút 「開く」 (mở) → 002 → nút 「開く」 (mở)"
+  ],
+  "explain_vi": "Người phụ nữ cần vào kho số 2 để lấy tài liệu và được người đàn ông hướng dẫn cách mở cửa. Người đàn ông cho biết mã kho là 002 qua câu 「倉庫の番号は002だね」 và mã bảo mật là 725 qua câu 「725だよ」. Về thứ tự bấm, người đàn ông hướng dẫn phải nhập mã bảo mật trước, sau đó đến nút 「開く」, tiếp theo là mã kho và cuối cùng bấm thêm nút 「開く」 qua câu nhắc 「そのあとに開くだよ」. Như vậy, trình tự đúng mà người phụ nữ phải thực hiện là 725, tiếp đến nút 「開く」, rồi 002 và kết thúc bằng nút 「開く」. Vì vậy, đáp án đúng là phương án số 4.",
+  "traps_vi": "Phương án 1: Sai vì đây là thứ tự ngược lại (nhập mã kho trước mã bảo mật) và bị thiếu thao tác bấm nút 「開く」 ở cuối cùng.\nPhương án 2: Sai vì đã đổi ngược thứ tự mã kho 002 lên trước mã bảo mật 725.\nPhương án 3: Sai vì dù đã bấm mã bảo mật trước mã kho nhưng lại thiếu nút 「開く」 ở bước cuối cùng.",
+  "vocab": [
+   {
+    "w": "倉庫",
+    "r": "そうこ",
+    "vi": "nhà kho"
+   },
+   {
+    "w": "管理",
+    "r": "かんり",
+    "vi": "quản lý"
+   },
+   {
+    "w": "厳しい",
+    "r": "きびしい",
+    "vi": "nghiêm ngặt, chặt chẽ"
+   },
+   {
+    "w": "暗証番号",
+    "r": "あんしょうばんごう",
+    "vi": "mã số bảo mật, mật mã"
+   },
+   {
+    "w": "順番",
+    "r": "じゅんばん",
+    "vi": "thứ tự, tuần tự"
+   }
+  ]
+ }
+}

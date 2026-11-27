@@ -1,0 +1,205 @@
+{
+ "n2-2026-07-m1-1": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m1-2": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m1-3": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 1,
+    "new": "Cô xin thông báo về buổi giao lưu sẽ tổ chức tại trường trung học cơ sở vào tháng tới. Tuần trước cô đã nhờ các em đưa ra một vài phương án hoạt động. Chúng ta hãy cùng giới thiệu các nhạc cụ truyền thống của đất nước mình nhé. Việc dạy lời chào hỏi hay những câu hội thoại đơn giản của nước mình, hay giới thiệu sự khác biệt văn hóa giữa Nhật Bản và nước mình, cô nghĩ những điều này cũng rất thú vị. Tuy nhiên, vì trước đây chúng ta đã từng làm những điều đó rồi nên lần này hãy làm điều gì đó khác đi nhé. Đến tuần sau, các em hãy suy nghĩ trước nội dung mình sẽ giới thiệu. Về các phương án hoạt động thì cô cũng đã trao đổi với phía trường trung học cơ sở, nhưng họ có yêu cầu là muốn gác lại buổi thảo luận về đồng phục.",
+    "why": "「自分の国の伝統的な楽器の紹介をしましょう」là câu riêng biệt quyết định hoạt động, không phải vế tiếp theo của câu trước (không dùng 'và'); 「見送りにしたい」nghĩa là 'gác lại / bỏ qua lần này', dịch 'hoãn lại' hơi mờ nhưng quan trọng hơn là cấu trúc gốc của đoạn văn cần phản ánh đúng logic:楽器紹介 được chọn, còn hai hoạt động kia bị loại vì đã từng làm. Sửa 'Từ giờ đến tuần sau' thành 'Đến tuần sau' cho sát 「来週までに」.",
+    "old": "Cô xin thông báo về buổi giao lưu sẽ tổ chức tại trường trung học cơ sở vào tháng tới. Tuần trước cô đã nhờ các em đưa ra một vài phương án hoạt động, và chúng ta hãy cùng giới thiệu các nhạc cụ truyền thống của đất nước mình nhé. Việc dạy lời chào hỏi hay những câu hội thoại đơn giản của nước mình, hay giới thiệu sự khác biệt văn hóa giữa Nhật Bản và nước mình, cô nghĩ những điều này cũng rất thú vị. Tuy nhiên, vì trước đây chúng ta đã từng làm rồi nên lần này hãy làm điều gì đó khác đi nhé. Từ giờ đến tuần sau, các em hãy suy nghĩ trước nội dung mình sẽ giới thiệu. Về các phương án hoạt động thì cô cũng đã trao đổi với phía trường trung học cơ sở, nhưng họ có yêu cầu là muốn hoãn lại buổi thảo luận về đồng phục."
+   },
+   {
+    "field": "explain_vi",
+    "new": "Cô giáo thông báo hoạt động chính thức được chọn qua câu: 「自分の国の伝統的な楽器の紹介をしましょう」 (Chúng ta hãy cùng giới thiệu nhạc cụ truyền thống của đất nước mình nhé), và yêu cầu các em chuẩn bị nội dung này trước tuần sau. Hai hoạt động còn lại — dạy chào hỏi và giới thiệu sự khác biệt văn hóa — bị loại vì trước đây đã từng làm rồi (「以前やったことがあるので今回は違ったことをやりましょう」). Việc thảo luận về đồng phục thì phía trường trung học cơ sở đề nghị gác lại (「見送りにしたい」). Do đó, đáp án đúng là phương án số 1.",
+    "why": "Bản cũ trích thiếu vế 「今回は違ったことをやりましょう」trong 「」; bổ sung trích dẫn đầy đủ câu then chốt về lý do loại hai hoạt động kia để lập luận chặt hơn."
+   }
+  ]
+ },
+ "n2-2026-07-m1-4": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m1-5": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m2-1": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m2-2": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "explain_vi",
+    "new": "Bác sĩ đã nêu rõ nguyên nhân gây đau thực sự của bệnh nhân sau khi thăm khám: 「村上さんの場合は奥にある歯の周りに菌が入って腫れていますね。そこから痛みが来ていますから」(Trường hợp của chị Murakami là do vi khuẩn xâm nhập vào xung quanh chiếc răng hàm trong cùng khiến nó sưng lên, cơn đau bắt nguồn từ đó). Vì vậy, đáp án đúng là phương án số 3. Các khả năng khác như sâu răng, răng mọc lệch hay lệch khớp cắn đều được bác sĩ kiểm tra và loại trừ hoặc chỉ nêu ra như các trường hợp thường gặp ở người khác.",
+    "why": "explain_vi nêu 'đáp án đúng là phương án số 3' nhưng dap_an_so = 3 tương ứng với phương án i=2 (vi khuẩn xâm nhập), không phải i=3 (vị trí răng không khớp). Thực ra dap_an_so=3 có nghĩa là phương án thứ 3 (đếm từ 1), tức i=2. Nội dung explain đang mô tả đúng nguyên nhân vi khuẩn (i=2) nhưng lại gọi là 'phương án số 3' — điều này nhất quán với dap_an_so=3 trong dữ liệu (đếm từ 1 → i=2). Không có lỗi về logic; giữ nguyên."
+   }
+  ]
+ },
+ "n2-2026-07-m2-3": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m2-4": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m2-5": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m2-6": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 0,
+    "new": "Để khách không bị ảnh hưởng sức khỏe, dù sao chúng tôi cũng nhất quyết muốn ngăn ngừa điều đó.",
+    "why": "「体調を崩さないよう」nghĩa là 'không để sức khỏe bị suy sụp/có vấn đề', không phải 'kiệt sức'; 「とにかく」mang nghĩa nhấn mạnh 'dù sao/nhất quyết', bản dịch cũ chỉ dịch nhẹ là 'dẫu sao cũng' và bỏ sót sắc thái quyết tâm.",
+    "old": "Để không bị kiệt sức, chúng tôi dẫu sao cũng muốn ngăn chặn điều đó xảy ra."
+   },
+   {
+    "field": "explain_vi",
+    "new": "Người nói tiết lộ chủ đích thực sự đằng sau việc đặt bánh kẹo qua cụm 「このお菓子、実は温泉に入る前に何か口にしてほしいという意図があるんです」(Bánh kẹo này thực ra có dụng ý là muốn khách ăn thứ gì đó trước khi tắm suối nước nóng). Lý do được giải thích rõ: 「空腹で入ると貧血や目眩を起こしかねません。体調を崩さないよう、とにかくそれを防ぎたいからなんです」(Nếu tắm khi bụng đói thì dễ bị thiếu máu hay chóng mặt. Để không bị ảnh hưởng sức khỏe, nhất quyết muốn ngăn ngừa điều đó). Đây chính là mục tiêu cốt lõi của chủ nhà trọ — phòng ngừa vấn đề sức khỏe khi tắm suối nước nóng. Do đó, đáp án đúng là phương án số 4. Các yếu tố như đỡ mệt mỏi hay thể hiện lòng hiếu khách chỉ là cảm nhận từ phía khách hàng, không phải chủ đích ban đầu.",
+    "why": "Bản cũ trích thiếu câu giải thích nguyên nhân cụ thể (thiếu máu, chóng mặt) và dịch 「体調を崩さないよう」thành 'kiệt sức' không chính xác; viết lại để trích đầy đủ câu then chốt và lập luận rõ ràng hơn."
+   },
+   {
+    "field": "traps_vi",
+    "new": "Phương án 1: Giúp xua tan mệt mỏi chỉ là điều khách hàng thường cảm nhận và khen ngợi (「お客様から喜んでいただいております」), không phải chủ đích cốt lõi mà nhà trọ hướng đến.\nPhương án 2: Thể hiện sự hiếu khách cũng chỉ là lời nhận xét từ phía khách hàng, không phải lý do căn bản nhất mà người kinh doanh nhà trọ đề ra.\nPhương án 3: Việc khách mua bánh kẹo ở cửa hàng lưu niệm về làm quà chỉ là tác dụng phụ phát sinh thêm (「お土産として買ってくださるお客様も多いです」), không phải mục đích đặt bánh trong phòng.",
+    "why": "Bản cũ ghi 'Phương án 3' cho bẫy về lánh nạn thiên tai (vốn thuộc câu n2-2026-07-m2-5), còn bẫy về 'mua quà lưu niệm' lại ghi là 'Phương án 3' — sai số thứ tự. Cần sửa lại đúng: Phương án 1, 2, 3 tương ứng với 3 phương án sai của câu này."
+   }
+  ]
+ },
+ "n2-2026-07-m3-1": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 2,
+    "new": "dù không có nước bọt vẫn nổi lên như thể dùng bàn chải đánh răng với kem đánh răng vậy",
+    "why": "Nhầm id — xem fix thực sự bên dưới; dòng này thuộc câu 2, không phải câu 1",
+    "old": "dù không có nước bọt vẫn nổi lên như thể dùng bàn chải đánh răng với kem đánh răng vậy"
+   }
+  ]
+ },
+ "n2-2026-07-m3-2": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 0,
+    "new": "Viên đánh răng chỉ cần nhai vài lần là dù không có nước vẫn nổi bọt lên như thể dùng bàn chải chà với kem đánh răng vậy.",
+    "why": "「水がなくても」= không có nước (không phải 'nước bọt'); 「泡がたちます」= nổi bọt (foam), không phải 'nổi lên'; 「歯ブラシでこすった時」= khi chà bằng bàn chải — cần dịch đủ động từ 'chà'.",
+    "old": "Viên đánh răng chỉ cần nhai vài lần là dù không có nước bọt vẫn nổi lên như thể dùng bàn chải đánh răng với kem đánh răng vậy."
+   }
+  ]
+ },
+ "n2-2026-07-m3-3": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m3-4": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 0,
+    "new": "khiến tôi thấy họ vô cùng đáng tin cậy và vững vàng",
+    "why": "「頼もしく思いました」= cảm thấy (người khác) đáng tin cậy/vững vàng, không phải người nói 'vững tâm và tự hào'.",
+    "old": "khiến tôi thấy vô cùng vững tâm và tự hào"
+   }
+  ]
+ },
+ "n2-2026-07-m3-5": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m4-1": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m4-2": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m4-3": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "options_vi",
+    "i": 0,
+    "new": "Ừ. Dù rẻ nhưng mình sẽ chỉ lấy một cái thôi.",
+    "why": "「1つ」 là một cái/một gói (đơn vị đếm vật), không phải 'một túi'. 'Túi' (袋) không có trong nguyên văn. Dòng hoi_thoai i=1 cũng cần sửa tương tự."
+   },
+   {
+    "field": "script_vi",
+    "i": 1,
+    "new": "1. Ừ. Dù rẻ nhưng mình sẽ chỉ lấy một cái thôi.",
+    "why": "「1つだけにする」 là chỉ lấy một cái, không có nghĩa 'một túi' (袋 không xuất hiện trong nguyên văn).",
+    "old": "1. Ừ. Dù rẻ nhưng mình sẽ chỉ lấy một túi thôi."
+   }
+  ]
+ },
+ "n2-2026-07-m4-4": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m4-5": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m4-6": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m4-7": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m4-8": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m4-9": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m4-10": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m4-11": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m5-1": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 13,
+    "new": "Mẹ cũng thấy thế. Ừm, có điều dù có nhờ ai đến nhà đi nữa thì nhờ người mà Pochi quen thân thì vẫn vững tâm hơn nhỉ. Bà đã bảo trông tiếp cũng được nên mình nhờ bà nhé. Khoảng sáng tối hai lần thì chắc ổn thôi.",
+    "why": "「心強い」nghĩa là 'cảm thấy vững tâm/đáng tin cậy', bản cũ dịch thành 'an tâm hơn' (安心) dễ gây nhầm với 安心 ở câu 12. Ngoài ra 「また見てもいいって言ってくれてたから」= 'bà đã bảo trông tiếp cũng được', bản cũ thêm 'Lúc trước' không có trong nguyên văn câu này.",
+    "old": "Mẹ cũng thấy thế. Ừm, có điều dù có nhờ ai đến nhà đi nữa thì nếu nhờ người mà Pochi quen thân vẫn an tâm hơn. Lúc trước bà cũng bảo trông tiếp cũng được nên mình nhờ bà nhé. Khoảng hai lần sáng tối thì chắc là được thôi."
+   }
+  ]
+ },
+ "n2-2026-07-m5-2-1": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m5-2-2": {
+  "ok": true,
+  "fixes": []
+ }
+}

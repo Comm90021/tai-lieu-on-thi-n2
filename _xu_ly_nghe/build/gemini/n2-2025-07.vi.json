@@ -1,0 +1,1288 @@
+{
+ "n2-2025-07-m1-1": {
+  "script_vi": [
+   "Tại thư viện, một nam nhân viên và một nữ nhân viên đang nói chuyện với nhau. Nữ nhân viên sau đây sẽ làm gì trước tiên?",
+   "Nakamura này, sách để xếp vào góc sách mới chuyển đến rồi đấy.",
+   "Thế ạ.",
+   "Sách mới có bị thiếu trang nào không thì Kato đang kiểm tra rồi, xong việc đó thì em nhập dữ liệu sách vào máy tính giúp anh nhé?",
+   "Vâng ạ.",
+   "Còn việc bọc bìa sách thì anh sẽ phụ trách. Sáng thứ Bảy anh sẽ xếp lên góc sách nhé.",
+   "Em hiểu rồi ạ.",
+   "Với lại, về sự kiện dành cho thiếu nhi vào tuần sau nữa, em chọn giúp anh 2 cuốn sách dùng cho sự kiện nhé? Hãy xem tình trạng sách đang cho mượn và đặt trước sắp tới rồi làm trước cuộc họp thứ Sáu tuần sau nhé.",
+   "Vâng ạ.",
+   "Nữ nhân viên sau đây sẽ làm gì trước tiên?"
+  ],
+  "options_vi": [
+   "Kiểm tra xem sách có bị thiếu trang không",
+   "Đăng ký dữ liệu sách vào hệ thống",
+   "Bọc bìa cho sách",
+   "Chọn sách dùng cho sự kiện"
+  ],
+  "explain_vi": "Nữ nhân viên được người nam nhờ nhập dữ liệu sách vào máy tính ngay sau khi anh Kato kiểm tra xong các trang sách. Điều này được thể hiện rõ qua câu nói: 「新しい本に抜けてるべージがないかどうか、今加藤さんが確認してるとこで、それが終わったらパソコンに本のデータを登録してくれる?」 (Kato đang kiểm tra xem sách mới có bị thiếu trang không, xong việc đó thì em nhập dữ liệu sách vào máy tính giúp anh nhé?). Nữ nhân viên đã nhận lời thực hiện việc này trước tiên. Việc bọc bìa sách do chính nhân viên nam phụ trách, còn việc chọn sách cho sự kiện chỉ cần xong trước cuộc họp thứ Sáu tuần sau. Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì nghe thấy hành động kiểm tra trang sách bị thiếu, nhưng việc này đang do anh Kato thực hiện chứ không phải nhân vật nữ.\nPhương án 3: Bọc bìa sách là phần việc do nam nhân viên tự mình đảm nhiệm (「私が担当する」) chứ không nhờ nhân vật nữ làm.\nPhương án 4: Việc chọn sách dùng cho sự kiện thiếu nhi có hạn hoàn thành trước cuộc họp thứ Sáu tuần sau (「来週の金曜日の会議までに」), không phải việc làm ngay lúc này.",
+  "vocab": [
+   {
+    "w": "抜ける",
+    "r": "ぬける",
+    "vi": "thiếu, sót, rơi rụng"
+   },
+   {
+    "w": "登録",
+    "r": "とうろく",
+    "vi": "đăng ký, nhập dữ liệu"
+   },
+   {
+    "w": "担当",
+    "r": "たんとう",
+    "vi": "đảm nhiệm, phụ trách"
+   },
+   {
+    "w": "ピックアップ",
+    "r": "ピックアップ",
+    "vi": "chọn ra, nhặt ra"
+   },
+   {
+    "w": "貸し出し",
+    "r": "かしだし",
+    "vi": "cho mượn"
+   }
+  ]
+ },
+ "n2-2025-07-m1-2": {
+  "script_vi": [
+   "Tại bảo tàng khoa học, một nam nhân viên và một nữ nhân viên đang nói chuyện về buổi diễn thuyết. Nữ nhân viên sau đây sẽ làm gì?",
+   "Buổi diễn thuyết tuần sau, do trùng lịch với sự kiện khác nên phải đột xuất đổi phòng, may mà vẫn còn phòng trống nhỉ.",
+   "Vâng ạ.",
+   "Gom các câu hỏi đã nhận trước từ người đăng ký tham gia rồi gửi cho thầy giảng viên thì hơn nhỉ. Việc đó để tôi làm cho. Tiện thể tôi cũng đang trao đổi việc khác với thầy.",
+   "Thế ạ. Em cảm ơn anh.",
+   "Việc in tài liệu phát hôm đó liệu có ổn không nhỉ? Với lại cũng cần đăng việc đổi phòng lên trang chủ nữa.",
+   "Việc in tài liệu em đã lùi lại sau mất rồi. Em sẽ bắt tay vào làm ngay ạ. Còn việc cập nhật trang chủ thì chị Yamashita đã nhận làm giúp rồi ạ.",
+   "Thế à, tôi hiểu rồi. Vậy tiếp tục nhờ em nhé.",
+   "Vâng, em rõ rồi ạ.",
+   "Nữ nhân viên sau đây sẽ làm gì?"
+  ],
+  "options_vi": [
+   "Tìm phòng",
+   "Tổng hợp câu hỏi và gửi cho giảng viên",
+   "In tài liệu cho ngày diễn ra",
+   "Cập nhật thông tin trên trang chủ"
+  ],
+  "explain_vi": "Khi nam nhân viên hỏi thăm về việc in tài liệu phát trong buổi diễn thuyết, nữ nhân viên đã trả lời dứt khoát: 「資料の印刷、後回しになってました。すぐ取り掛かります」 (Việc in tài liệu em đã để lại sau mất rồi. Em sẽ bắt tay vào làm ngay ạ). Câu nói này khẳng định ngay sau cuộc trò chuyện, cô sẽ tiến hành in tài liệu. Các công việc khác như đổi phòng đã hoàn thành xong trước đó, gửi câu hỏi do nam nhân viên nhận làm, còn cập nhật trang chủ do chị Yamashita thực hiện. Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Việc đổi phòng đã được giải quyết từ trước và đã có phòng trống phù hợp (「空いててよかったね」) nên không cần tìm phòng nữa.\nPhương án 2: Gom câu hỏi gửi cho giảng viên là việc nam nhân viên tự nhận làm vì đang tiện trao đổi việc khác với giảng viên (「私がやっておこう」).\nPhương án 4: Việc cập nhật thông tin đổi phòng lên trang chủ đã được chị Yamashita nhận làm giúp (「山下さんが引き受けてくれました」).",
+  "vocab": [
+   {
+    "w": "講演会",
+    "r": "こうえんかい",
+    "vi": "buổi diễn thuyết, thuyết trình"
+   },
+   {
+    "w": "講師",
+    "r": "こうし",
+    "vi": "giảng viên"
+   },
+   {
+    "w": "後回し",
+    "r": "あとまわし",
+    "vi": "hoãn lại, để sau"
+   },
+   {
+    "w": "取り掛かる",
+    "r": "とりかかる",
+    "vi": "bắt tay vào làm"
+   },
+   {
+    "w": "引き受ける",
+    "r": "ひきうける",
+    "vi": "nhận làm, đảm đương"
+   }
+  ]
+ },
+ "n2-2025-07-m1-3": {
+  "script_vi": [
+   "Tại một công ty văn phòng phẩm, trưởng phòng và một nhân viên nam đang nói chuyện với nhau. Người nam sau đây sẽ làm gì trước tiên?",
+   "Ito này. Về đội phát triển sản phẩm mới sắp khởi động mà cậu làm trưởng nhóm ấy.",
+   "Vâng, thưa trưởng phòng, là vụ phát triển sản phẩm kéo dành cho trẻ em đúng không ạ?",
+   "Ừ, tôi đã thử chọn các thành viên phát triển rồi, cậu thấy thế nào?",
+   "Vâng. Dạ, có anh Okada và chị Takahashi. Toàn người có kinh nghiệm phát triển sản phẩm cho trẻ em tham gia nên em thấy rất yên tâm ạ. Nếu thiếu người thì có được bổ sung thêm không ạ?",
+   "Ừ, tất nhiên rồi. Khi đó cậu cứ trao đổi với tôi nhé. Tuần sau tôi sẽ giới thiệu về đội phát triển ở cuộc họp, nên hơi gấp một chút nhưng cậu xem các thành viên rồi quyết định phân công ai làm việc gì giúp tôi được không?",
+   "Vâng, em hiểu rồi ạ. Em sẽ làm thử xem sao.",
+   "Lịch trình sơ bộ về phát triển sản phẩm có ở cuối tài liệu cuộc họp rồi, cậu hãy xem qua nhé.",
+   "Vâng, em rõ rồi ạ.",
+   "Người nam sau đây sẽ làm gì trước tiên?"
+  ],
+  "options_vi": [
+   "Chọn thành viên cho đội",
+   "Giới thiệu đội trong cuộc họp",
+   "Quyết định nội dung công việc của các thành viên",
+   "Lập lịch trình phát triển"
+  ],
+  "explain_vi": "Trưởng phòng yêu cầu nhân viên nam quyết định phân công công việc cụ thể cho từng thành viên: 「早速で悪いけど、メンバーを見て誰にどの仕事を任せるか決めておいてもらえますか?」 (Hơi gấp một chút nhưng cậu xem các thành viên rồi quyết định phân công ai làm việc gì giúp tôi được không?). Người nam đã nhận lời làm ngay việc này: 「わかりました。やってみます」. Các việc khác như chọn thành viên thì trưởng phòng đã chọn từ trước, giới thiệu đội là việc của trưởng phòng tại cuộc họp tuần sau, còn lịch trình thì đã có sẵn trong tài liệu chứ không phải lập mới. Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Thành viên của đội phát triển đã được chính trưởng phòng lựa chọn xong trước đó (「開発メンバーを私が選んでみたんですけど」).\nPhương án 2: Giới thiệu đội phát triển trong cuộc họp tuần sau là nhiệm vụ của trưởng phòng (「来週の会議で私が紹介するから」).\nPhương án 4: Lịch trình phát triển sản phẩm đã được in sẵn ở phần cuối tài liệu cuộc họp (「資料の最後に載っています」) chứ nhân viên nam không phải tự lập.",
+  "vocab": [
+   {
+    "w": "始動",
+    "r": "しどう",
+    "vi": "khởi động, bắt đầu vận hành"
+   },
+   {
+    "w": "心強い",
+    "r": "こころづよい",
+    "vi": "yên tâm, vững dạ"
+   },
+   {
+    "w": "早速",
+    "r": "さっそく",
+    "vi": "ngay lập tức, gấp gáp"
+   },
+   {
+    "w": "任せる",
+    "r": "まかせる",
+    "vi": "giao phó, phân công"
+   },
+   {
+    "w": "大まか",
+    "r": "おおまか",
+    "vi": "sơ bộ, đại khái"
+   }
+  ]
+ },
+ "n2-2025-07-m1-4": {
+  "script_vi": [
+   "Tại sân bóng chày, một nhân viên ủy ban thành phố đang nói chuyện với các nhân viên làm thêm. Những người làm thêm sau đây sẽ làm gì trước tiên?",
+   "Chào các bạn làm thêm, mọi người vất vả rồi. Giải thi đấu bóng chày của công dân hôm nay đã kết thúc tốt đẹp. Xin cảm ơn các bạn đã thực hiện và thu thập phiếu khảo sát từ người tham gia. Bây giờ chúng ta sẽ dọn dẹp lều. Xét từ góc độ an toàn, các bạn đừng quên đeo găng tay lao động trước khi làm việc nhé. Bàn và ghế ở quầy lễ tân thì hãy chất lên xe tải cùng với lều đã gập lại nhé. Nhờ các bạn giúp đỡ.",
+   "Những người làm thêm sau đây sẽ làm gì trước tiên?"
+  ],
+  "options_vi": [
+   "Thu hồi phiếu khảo sát",
+   "Dọn dẹp lều",
+   "Đeo găng tay lao động",
+   "Chất bàn và ghế lên xe tải"
+  ],
+  "explain_vi": "Người hướng dẫn nhắc nhở các nhân viên làm thêm phải chuẩn bị bảo hộ trước khi tiến hành thu dọn: 「安全の観点から作業の前に作業用手袋をするのを忘れないでくたさい」 (Xét từ góc độ an toàn, các bạn đừng quên đeo găng tay lao động trước khi làm việc nhé). Cụm từ then chốt 「作業の前に」 (trước khi làm việc) chỉ rõ hành động đeo găng tay phải được làm trước tiên rồi mới chuyển sang dọn lều hay mang vác đồ. Khảo sát thì đã kết thúc từ trước, còn bàn ghế được chuyển lên xe tải sau khi đã gập xong lều. Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Việc thực hiện và thu hồi phiếu khảo sát đã hoàn tất xong xuôi nên người nói mới nói lời cảm ơn (「アンケートの実施ならびに回収もありがとうこざいました」).\nPhương án 2: Dọn dẹp lều là công việc sắp tới, nhưng trước khi bắt đầu dọn dẹp thì bắt buộc phải đeo găng tay lao động trước.\nPhương án 4: Bàn ghế ở quầy lễ tân sẽ được bốc lên xe tải cùng với phần lều đã gập xong (「畳んだテントと一緒に」), tức là thực hiện sau.",
+  "vocab": [
+   {
+    "w": "市役所",
+    "r": "しやくしょ",
+    "vi": "ủy ban thành phố"
+   },
+   {
+    "w": "実施",
+    "r": "じっし",
+    "vi": "thực hiện, tiến hành"
+   },
+   {
+    "w": "回収",
+    "r": "かいしゅう",
+    "vi": "thu hồi, thu thập"
+   },
+   {
+    "w": "観点",
+    "r": "かんてん",
+    "vi": "quan điểm, góc độ"
+   },
+   {
+    "w": "積み込む",
+    "r": "つみこむ",
+    "vi": "chất lên, xếp lên (xe)"
+   }
+  ]
+ },
+ "n2-2025-07-m1-5": {
+  "script_vi": [
+   "Tại trường đại học, trưởng câu lạc bộ mỹ thuật và một nữ sinh viên đang nói chuyện với nhau. Nữ sinh viên sau đây sẽ làm gì trước tiên?",
+   "Cuối cùng thì từ ngày mai triển lãm cũng bắt đầu rồi, nhờ em nhé. Nào, chúng ta cùng kiểm tra lần cuối phòng học dùng cho triển lãm nhé.",
+   "Vâng, nhờ anh giúp đỡ ạ.",
+   "Ừm, bức tranh ở chỗ lối vào ấy, trong cuộc họp lần trước chúng ta đã quyết định đổi với bức tranh ở chỗ lối ra, đổi xong thấy ổn hẳn nhỉ.",
+   "Vâng, đẹp anh nhỉ.",
+   "Nhưng mà ánh sáng của toàn bộ phòng học sáng quá, không giống như anh nghĩ. Tối hơn một chút thì tốt hơn. Dù trong cuộc họp trước anh có nói là muốn cắm hoa để tạo không khí tươi sáng.",
+   "À, đúng thế thật ạ.",
+   "Ngoài ra thì anh cũng có cảm giác muốn nới rộng khoảng cách giữa các bức tranh hơn, nhưng xét diện tích phòng học thì chắc là đành chịu thôi nhỉ.",
+   "Vâng.",
+   "Vậy em điều chỉnh giúp anh chỗ lúc nãy thôi nhé?",
+   "Vâng, em hiểu rồi ạ.",
+   "Nữ sinh viên sau đây sẽ làm gì trước tiên?"
+  ],
+  "options_vi": [
+   "Đổi bức tranh ở lối vào sang bức tranh khác",
+   "Chỉnh ánh sáng tối bớt đi",
+   "Trang trí hoa trong phòng học",
+   "Nới rộng khoảng cách giữa các bức tranh"
+  ],
+  "explain_vi": "Nam sinh viên chê phòng học quá sáng và muốn tối hơn một chút: 「教室全体の照明が明るくて考えていたのとは違うな。もう少し暗めの方がいいな」 (Ánh sáng của toàn bộ phòng học sáng quá, không giống như anh nghĩ. Tối hơn một chút thì tốt hơn). Sau khi bỏ qua ý định chỉnh khoảng cách tranh vì phòng hẹp, anh đã chốt lại yêu cầu: 「じゃ、さっきのところだけ調整してくれる?」 (Vậy em điều chỉnh giúp anh chỗ lúc nãy thôi nhé?). Cụm từ 「さっきのところ」 chính là phần ánh sáng vừa được nhắc tới trước đó. Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Việc hoán đổi tranh ở lối vào với lối ra đã được thống nhất và hoàn thành từ cuộc trao đổi trước (「変えてよかったね」).\nPhương án 3: Việc cắm hoa chỉ là ý định được nhắc lại từ cuộc họp trước (「前の打ち合わせで花を飾って...と言ったけど」) để giải thích lý do phòng bị quá sáng, chứ không phải việc cần làm ngay lúc này.\nPhương án 4: Ý định mở rộng khoảng cách giữa các bức tranh đã bị hủy bỏ vì diện tích phòng không đủ rộng (「これは教室の広さを考えると仕方ないか」).",
+  "vocab": [
+   {
+    "w": "サークル",
+    "r": "サークル",
+    "vi": "câu lạc bộ"
+   },
+   {
+    "w": "打ち合わせ",
+    "r": "うちあわせ",
+    "vi": "cuộc họp bàn, trao đổi"
+   },
+   {
+    "w": "照明",
+    "r": "しょうめい",
+    "vi": "ánh sáng, thiết bị chiếu sáng"
+   },
+   {
+    "w": "間隔",
+    "r": "かんかく",
+    "vi": "khoảng cách, cự ly"
+   },
+   {
+    "w": "調整",
+    "r": "ちょうせい",
+    "vi": "điều chỉnh"
+   }
+  ]
+ },
+ "n2-2025-07-m2-1": {
+  "script_vi": [
+   "Tại trường đại học, một nữ sinh và một nam sinh đang nói chuyện với nhau. Nữ sinh nói muốn làm gì sau khi tốt nghiệp? Hãy chú ý nữ sinh.",
+   "Murakami này, hôm nay cậu mặc vest đi tìm việc đấy à?",
+   "À, Ishikawa. Hôm nay mình đi dự buổi giới thiệu doanh nghiệp của một công ty sản xuất thực phẩm.",
+   "Ồ, Murakami muốn vào các doanh nghiệp liên quan đến thực phẩm à?",
+   "Ừ. Còn Ishikawa sau khi tốt nghiệp sẽ học tiếp lên cao học để nghiên cứu thực vật chứ nhỉ?",
+   "Mình từng nghĩ vậy, nhưng giờ mình đang tính đi làm.",
+   "Thế à. Công việc nghiên cứu hay gì đó hả?",
+   "Không, có một nhà xuất bản chuyên làm sách bách khoa thực vật và sách chuyên về thực vật, mình muốn vào đó làm.",
+   "Chà, nếu muốn phát huy chuyên ngành thì đó cũng là một hướng đi hay đấy.",
+   "Nữ sinh nói muốn làm gì sau khi tốt nghiệp?"
+  ],
+  "options_vi": [
+   "Làm công việc liên quan đến thực phẩm",
+   "Học lên cao học",
+   "Làm công việc nghiên cứu",
+   "Làm việc tại nhà xuất bản"
+  ],
+  "explain_vi": "Trọng điểm cần nắm là dự định sau khi tốt nghiệp của nữ sinh, do đó đáp án đúng là phương án số 4. Khi nam sinh hỏi có phải cô sẽ học tiếp lên cao học hay làm công việc nghiên cứu không, nữ sinh đều phủ nhận và nói rõ nguyện vọng của mình: 「植物の図鑑とか植物専門の本を作ってる出版社があって、そこに入りたい」 (Có một nhà xuất bản chuyên làm sách tranh bách khoa thực vật và sách chuyên về thực vật, mình muốn vào đó làm). Nam sinh cũng tán thành rằng đây là lựa chọn rất tốt để phát huy chuyên ngành thực vật. Vì vậy, mục tiêu của cô sau khi tốt nghiệp là làm việc tại nhà xuất bản.",
+  "traps_vi": "Phương án 1: Nguyện vọng vào công ty liên quan đến thực phẩm 「食品関連」 là mục tiêu tìm việc của nam sinh Murakami chứ không phải của nữ sinh.\nPhương án 2: Nữ sinh từng có ý định học lên cao học 「大学院」 nhưng hiện tại đã từ bỏ và quyết định đi làm ngay sau khi tốt nghiệp.\nPhương án 3: Làm công việc nghiên cứu 「研究の仕事」 chỉ là phỏng đoán của nam sinh và đã bị nữ sinh phủ nhận ngay sau đó bằng từ 「ううん」.",
+  "vocab": [
+   {
+    "w": "就職活動",
+    "r": "しゅうしょくかつどう",
+    "vi": "hoạt động tìm việc"
+   },
+   {
+    "w": "企業説明会",
+    "r": "きぎょうせつめいかい",
+    "vi": "buổi giới thiệu doanh nghiệp"
+   },
+   {
+    "w": "大学院",
+    "r": "だいがくいん",
+    "vi": "trường cao học"
+   },
+   {
+    "w": "図鑑",
+    "r": "ずかん",
+    "vi": "sách tranh bách khoa"
+   },
+   {
+    "w": "出版社",
+    "r": "しゅっぱんしゃ",
+    "vi": "nhà xuất bản"
+   },
+   {
+    "w": "生かす",
+    "r": "いかす",
+    "vi": "phát huy, tận dụng"
+   }
+  ]
+ },
+ "n2-2025-07-m2-2": {
+  "script_vi": [
+   "Tại bệnh viện, một người phụ nữ và một bác sĩ đang nói chuyện với nhau. Bác sĩ nói không được làm điều gì? Hãy chú ý điều không được làm.",
+   "Thưa bác sĩ, so với tuần trước thì tình trạng cổ chân phải của tôi đã tốt hơn nhiều rồi ạ. Khi đi bộ tôi cũng không còn thấy đau mấy nữa.",
+   "Vậy à. Thế để tôi xem tình trạng chấn thương nhé. Ừm, không còn sưng mấy nữa rồi. Chị không cần dùng gậy chống nữa cũng được. Thuốc uống thì cũng dừng lại thôi nhé.",
+   "May quá. Tôi đi lại mà không cần gậy cũng được ạ?",
+   "Vâng. Nếu trong phạm vi sinh hoạt thường ngày thì không sao. Nhưng tuyệt đối nghiêm cấm đi trong thời gian dài đấy nhé. Chị hãy tránh điều đó.",
+   "À. Tôi đi làm bằng xe đạp có được không ạ? Đến công ty mất khoảng 15 phút.",
+   "Vì không tạo áp lực nhiều lên cổ chân nên không sao đâu. Tôi sẽ giới thiệu bài tập phù hợp với tình trạng cổ chân hiện tại của chị, chị hãy thử tập xem sao nhé.",
+   "Bác sĩ nói không được làm điều gì?"
+  ],
+  "options_vi": [
+   "Đi bộ thời gian dài mà không dùng gậy",
+   "Ngừng uống thuốc",
+   "Đi làm bằng xe đạp",
+   "Tập luyện cho cổ chân"
+  ],
+  "explain_vi": "Trọng điểm cần nắm là điều bác sĩ nghiêm cấm bệnh nhân thực hiện, do đó đáp án đúng là phương án số 1. Khi người phụ nữ hỏi về việc đi bộ mà không cần gậy chống, bác sĩ dặn trong sinh hoạt thường ngày thì được nhưng cảnh báo nghiêm khắc: 「あまり長い時間は厳禁ですよ。やめてくださいね」 (Tuyệt đối nghiêm cấm đi trong thời gian quá dài, xin đừng làm thế). Điều này đồng nghĩa với việc không được đi bộ thời gian dài mà không có gậy hỗ trợ. Các phương án khác như dừng thuốc, đạp xe hay tập luyện đều là những việc được bác sĩ cho phép hoặc khuyến khích.",
+  "traps_vi": "Phương án 2: Bác sĩ chủ động chỉ định người phụ nữ dừng uống thuốc 「飲み薬ももうやめましょう」 vì cổ chân đã đỡ sưng nhiều.\nPhương án 3: Bác sĩ cho phép đi làm bằng xe đạp vì hoạt động này không gây nhiều gánh nặng lên cổ chân 「あまり負担がかからないので構いませんよ」.\nPhương án 4: Bác sĩ khuyến khích bệnh nhân thực hiện bài tập phục hồi chức năng phù hợp 「今の足首の状態に合うトレーニングを紹介しますから、やってみてくださいね」 chứ không hề cấm đoán.",
+  "vocab": [
+   {
+    "w": "足首",
+    "r": "あしくび",
+    "vi": "cổ chân"
+   },
+   {
+    "w": "腫れる",
+    "r": "はれる",
+    "vi": "sưng lên"
+   },
+   {
+    "w": "杖",
+    "r": "つえ",
+    "vi": "gậy chống"
+   },
+   {
+    "w": "厳禁",
+    "r": "げんきん",
+    "vi": "nghiêm cấm"
+   },
+   {
+    "w": "通勤",
+    "r": "つうきん",
+    "vi": "đi làm"
+   },
+   {
+    "w": "負担",
+    "r": "ふたん",
+    "vi": "gánh nặng, áp lực"
+   },
+   {
+    "w": "トレーニング",
+    "r": "トレーニング",
+    "vi": "luyện tập, rèn luyện"
+   }
+  ]
+ },
+ "n2-2025-07-m2-3": {
+  "script_vi": [
+   "Một nữ sinh trung học phổ thông và một nam sinh trung học phổ thông đang nói chuyện với nhau. Điều để lại ấn tượng sâu sắc nhất đối với nam sinh qua chuyến trải nghiệm làm nông là gì?",
+   "Matsumoto này, nghe bảo trường cậu vừa đi trải nghiệm làm nông về đúng không? Chuyến đi thế nào?",
+   "Khá là tuyệt đấy. Đó là một nơi thiên nhiên rất trù phú.",
+   "Cậu có thu hoạch rau củ gì không?",
+   "Có chứ. Tụi mình đã thu hoạch hành tây rồi cà chua. Lần đầu tiên mình được nhìn tận mắt nơi người ta trồng hành tây đấy. Toàn những điều mình chưa từng biết, như là cách nhận biết củ hành tây ngon chẳng hạn.",
+   "Chà, có vẻ cậu đã tận hưởng được nhiều điều thú vị nhỉ.",
+   "Ừ. Có hoạt động giải trí thu thập con dấu và bài tập nhóm trả lời câu đố về nông nghiệp, qua đó mình nhận ra bạn này đọc bản đồ rất giỏi và đáng tin cậy, còn bạn kia trong giờ học tuy trầm tính nhưng lại giải đố rất cừ, tóm lại là biết thêm được những mặt bất ngờ của các bạn cùng lớp.",
+   "À, cậu đã phát hiện ra những điều không thể biết được khi ở trong lớp học nhỉ.",
+   "Ừ, dĩ nhiên mình cũng cảm nhận được sự thú vị của việc làm nông, nhưng so với bất kỳ điều gì thì điều đó để lại ấn tượng sâu đậm hơn cả.",
+   "Điều để lại ấn tượng sâu sắc nhất đối với nam sinh qua chuyến trải nghiệm làm nông là gì?"
+  ],
+  "options_vi": [
+   "Được đến một nơi thiên nhiên trù phú",
+   "Có trải nghiệm thu hoạch rau củ",
+   "Biết được những mặt chưa từng biết của bạn cùng lớp",
+   "Cảm nhận được sự thú vị của việc làm nông"
+  ],
+  "explain_vi": "Trọng điểm câu hỏi yêu cầu tìm điều để lại ấn tượng sâu sắc nhất đối với nam sinh, do đó đáp án đúng là phương án số 3. Sau khi kể về việc nhận ra những khía cạnh bất ngờ của bạn học: 「クラスメイトの意外な一面を知ることができたんだよね」, nam sinh chốt lại bằng câu then chốt so sánh: 「もちろん農業の面白さも実感できたけど、どんなことよりそっちの方が印象に残ってる」 (Dĩ nhiên mình cũng cảm nhận được sự thú vị của nông nghiệp, nhưng hơn bất cứ điều gì khác, chính điều đó mới để lại ấn tượng sâu sắc nhất). Cụm từ 「そっち」 ở đây chính là việc phát hiện ra những mặt mới mẻ của các bạn cùng lớp.",
+  "traps_vi": "Phương án 1: Việc được đến nơi thiên nhiên trù phú 「自然の豊かなところ」 chỉ là lời nhận xét ban đầu của nam sinh về địa điểm tổ chức, không phải điều ấn tượng nhất.\nPhương án 2: Trải nghiệm thu hoạch hành tây và cà chua 「野菜とか収穫した」 chỉ là một hoạt động thực tế diễn ra trong chuyến đi.\nPhương án 4: Nam sinh có công nhận bản thân cảm nhận được sự thú vị của nông nghiệp 「農業の面白さも実感できた」, nhưng cậu khẳng định điều ấn tượng hơn cả 「どんなことより」 lại là việc hiểu thêm về bạn bè.",
+  "vocab": [
+   {
+    "w": "農業体験",
+    "r": "のうぎょうたいけん",
+    "vi": "trải nghiệm làm nông"
+   },
+   {
+    "w": "印象に残る",
+    "r": "いんしょうにのこる",
+    "vi": "để lại ấn tượng"
+   },
+   {
+    "w": "収穫",
+    "r": "しゅうかく",
+    "vi": "thu hoạch"
+   },
+   {
+    "w": "見分け方",
+    "r": "みわけかた",
+    "vi": "cách phân biệt, nhận biết"
+   },
+   {
+    "w": "意外",
+    "r": "いがい",
+    "vi": "bất ngờ, ngoài dự tính"
+   },
+   {
+    "w": "一面",
+    "r": "いちめん",
+    "vi": "một khía cạnh, một mặt"
+   }
+  ]
+ },
+ "n2-2025-07-m2-4": {
+  "script_vi": [
+   "Lý do người đàn ông bắt đầu làm tình nguyện viên ở công viên là gì?",
+   "Dạo này em đang muốn bắt đầu làm một điều gì đó mới vào cuối tuần, anh Yamada có đang làm gì đặc biệt không ạ?",
+   "Có đấy. Thật ra từ 3 tháng trước anh đã tham gia làm tình nguyện viên ở công viên rồi.",
+   "Hay quá ạ. Anh làm những công việc như thế nào vậy?",
+   "Trồng hoa, nhổ cỏ dại, dọn vệ sinh. Nhà anh là căn hộ chung cư nên không có vườn, mà anh thì cứ luôn muốn thử trồng hoa. Khi kể chuyện đó với bạn bè thì được giới thiệu cho chỗ này. Công viên sạch đẹp được người dân trong thị trấn vui mừng đón nhận nên cũng thấy rất ý nghĩa.",
+   "Ra là vậy ạ. Tình nguyện viên ở đó chủ yếu ở độ tuổi nào vậy anh?",
+   "Nhiều lứa tuổi khác nhau hơn anh nghĩ đấy. Được trò chuyện với những thế hệ mà bình thường hiếm có cơ hội tiếp xúc cũng là niềm vui của anh.",
+   "Chỗ đó ở gần nhà anh ạ?",
+   "Không, đi tàu điện thì phải chuyển tuyến phiền phức, nhưng đi bằng xe buýt thì gần hơn anh tưởng.",
+   "Lý do người đàn ông bắt đầu làm tình nguyện viên ở công viên là gì?"
+  ],
+  "options_vi": [
+   "Vì có hứng thú với việc trồng hoa",
+   "Vì được người dân trong thị trấn vui mừng đón nhận",
+   "Vì muốn giao lưu với nhiều người",
+   "Vì đi lại bằng xe buýt thuận tiện"
+  ],
+  "explain_vi": "Trọng điểm cần nắm là nguyên nhân khởi đầu khiến người đàn ông tham gia làm tình nguyện viên, do đó đáp án đúng là phương án số 1. Người đàn ông giải thích lý do bắt nguồn từ mong muốn từ lâu của bản thân: 「うちはアパートなんで、庭がないんですが、花を育ててみたいとずっとすっと思ってたんですよ。それを友達に話したら、紹介してくれたんです」 (Nhà tôi là chung cư nên không có vườn, nhưng tôi cứ luôn muốn thử trồng hoa; khi kể chuyện đó với bạn bè thì được giới thiệu). Động lực ban đầu chính là việc muốn thử sức trồng hoa. Các niềm vui khác chỉ xuất hiện sau khi anh đã bắt đầu tham gia hoạt động.",
+  "traps_vi": "Phương án 2: Việc được người dân vui mừng 「町の人にも喜んでもらえて」 là cảm nhận về ý nghĩa công việc sau khi làm sạch đẹp công viên chứ không phải lý do bắt đầu.\nPhương án 3: Việc được trò chuyện với nhiều thế hệ khác nhau 「それも楽しみなんです」 là niềm vui nảy sinh trong quá trình tham gia thực tế, không phải động cơ lúc đầu.\nPhương án 4: Việc đi lại bằng xe buýt gần hơn tưởng tượng 「バスなら思ったより近い」 chỉ là câu trả lời khi người phụ nữ hỏi thăm về khoảng cách địa lý.",
+  "vocab": [
+   {
+    "w": "雑草",
+    "r": "ざっそう",
+    "vi": "cỏ dại"
+   },
+   {
+    "w": "抜く",
+    "r": "ぬく",
+    "vi": "nhổ, kéo ra"
+   },
+   {
+    "w": "やりがい",
+    "r": "やりがい",
+    "vi": "động lực, ý nghĩa công việc"
+   },
+   {
+    "w": "世代",
+    "r": "せだい",
+    "vi": "thế hệ"
+   },
+   {
+    "w": "乗り換え",
+    "r": "のりかえ",
+    "vi": "chuyển tàu, đổi chuyến"
+   }
+  ]
+ },
+ "n2-2025-07-m2-5": {
+  "script_vi": [
+   "Tại bộ phận phát triển của một cửa hàng cơm hộp, một người phụ nữ và một người đàn ông đang nói chuyện với nhau. Hai người quyết định sẽ thay đổi cơm hộp mẫu thử như thế nào để bán?",
+   "Anh Yamada, tôi đã ăn thử hộp cơm làm mẫu rồi nhé. Tháng sau sẽ mở bán nhỉ. Tôi thấy nêm nếm gia vị nhìn chung hơi nhạt, nhưng đối tượng nhắm đến là nhân viên công ty độ tuổi trung niên và lớn tuổi đúng không. Vì nhiều người chú ý đến lượng muối để bảo vệ sức khỏe, nên độ đậm đà như thế này có lẽ là vừa vặn rồi. Hộp cơm rất ngon.",
+   "Vậy ạ. Cảm ơn chị. Lượng cơm thì thế nào ạ? Tôi nghĩ nhiều cơm thì tốt hơn nên đã làm thế.",
+   "Để tốt cho sức khỏe thì chúng ta thử giảm bớt đi một chút xem sao nhé.",
+   "Đúng thế thật. Chúng ta làm vậy đi. Lượng sa-lát thì tôi đã tăng lên so với loại đang bán hiện tại, phần đó thế nào ạ?",
+   "À, phần đó vừa vặn rồi. Tôi từng nghĩ nếu có thêm nhiều loại món ăn kèm hơn thì tốt, nhưng còn vấn đề giá cả nữa nên chủng loại món ăn kèm cứ giữ nguyên thế này đi.",
+   "Vâng.",
+   "Hai người quyết định sẽ thay đổi cơm hộp mẫu thử như thế nào để bán?"
+  ],
+  "options_vi": [
+   "Làm vị của món ăn kèm đậm đà hơn",
+   "Giảm bớt lượng cơm",
+   "Tăng thêm lượng sa-lát",
+   "Tăng nhiều loại món ăn kèm hơn"
+  ],
+  "explain_vi": "Trọng điểm câu hỏi là điểm điều chỉnh đối với hộp cơm mẫu thử trước khi bán ra thị trường, do đó đáp án đúng là phương án số 2. Sau khi thảo luận về lượng cơm đang hơi nhiều, người phụ nữ đã đưa ra đề xuất thay đổi: 「健康のためには少し減らしてみましょうか」 (Để tốt cho sức khỏe thì chúng ta thử giảm bớt lượng cơm đi một chút nhé), và người đàn ông hoàn toàn đồng ý: 「そうですね。そうしましょう」 (Đúng vậy, chúng ta làm thế đi). Các yếu tố khác như độ đậm của gia vị, lượng sa-lát hay số lượng món ăn kèm đều được hai người thống nhất giữ nguyên như bản mẫu thử.",
+  "traps_vi": "Phương án 1: Người phụ nữ thấy gia vị hơi nhạt nhưng kết luận độ đậm nhạt như hiện tại là vừa 「味の濃さはこれぐらいがちょうどいい」 vì khách hàng mục tiêu cần giảm lượng muối.\nPhương án 3: Lượng sa-lát đã được tăng từ trước khi làm mẫu thử so với sản phẩm cũ 「現在販売中のよりサラダの量は増やしてみましたが」 và được khen là đã vừa vặn rồi, không tăng thêm nữa.\nPhương án 4: Người phụ nữ từng nghĩ đến việc tăng số loại món ăn kèm nhưng vì lo ngại giá thành nên chốt giữ nguyên như hiện tại 「おかずの種類はこれでいきましょう」.",
+  "vocab": [
+   {
+    "w": "試作",
+    "r": "しさく",
+    "vi": "chế tạo thử, làm mẫu"
+   },
+   {
+    "w": "売り出し",
+    "r": "うりだし",
+    "vi": "mở bán, đưa ra thị trường"
+   },
+   {
+    "w": "中高年",
+    "r": "ちゅうこうねん",
+    "vi": "trung niên và cao niên"
+   },
+   {
+    "w": "塩分",
+    "r": "えんぶん",
+    "vi": "lượng muối"
+   },
+   {
+    "w": "気を遣う",
+    "r": "きをつかう",
+    "vi": "chú ý, để tâm, bận tâm"
+   },
+   {
+    "w": "おかず",
+    "r": "おかず",
+    "vi": "món ăn kèm, thức ăn"
+   }
+  ]
+ },
+ "n2-2025-07-m2-6": {
+  "script_vi": [
+   "Trên đài phát thanh, một người phụ nữ đang kể về chú mèo nuôi ở nhà mình. Lý do lớn nhất khiến người phụ nữ chọn chú mèo này tại sự kiện là gì?",
+   "Tại sự kiện tìm chủ cho mèo, bé mèo này là đứa đầu tiên lọt vào mắt tôi. Những bé khác thì nhảy nhót chạy quanh rất hoạt bát để thể hiện bản thân, còn bé này thì cứ suốt buổi hết ngủ rồi lại ngáp. Tôi thầm nghĩ đây quả là một chú mèo sống theo nhịp độ riêng của mình. Đuôi của bé có phần đầu uốn cong, nhìn như hình dấu hỏi chấm khiến tôi hoàn toàn bị hớp hồn. Trong đầu tôi lập tức nảy ra cái tên Hatena và quyết định nhận nuôi bé ngay. Phần lông quanh mũi màu đen khiến lỗ mũi trông to ra cũng rất độc đáo và đáng yêu.",
+   "Lý do lớn nhất khiến người phụ nữ chọn chú mèo này tại sự kiện là gì?"
+  ],
+  "options_vi": [
+   "Vì chú mèo nhảy nhót chạy quanh rất hoạt bát",
+   "Vì dáng vẻ lúc ngủ rất đáng yêu",
+   "Vì thích hình dáng của chiếc đuôi",
+   "Vì màu lông trên mặt rất độc đáo"
+  ],
+  "explain_vi": "Trọng điểm cần nắm là lý do khiến người phụ nữ quyết định chọn chú mèo này, do đó đáp án đúng là phương án số 4. Người phụ nữ chia sẻ về nét ngoại hình độc đáo trên khuôn mặt của chú mèo: 「顔は鼻の周りの毛が黒くて、鼻の穴が大きく見えたのもユニークで可愛かったです」 (Khuôn mặt có phần lông quanh mũi màu đen khiến lỗ mũi trông to ra, vừa độc đáo lại vừa đáng yêu). Điểm đặc biệt về màu lông ở khuôn mặt cùng nét dễ thương riêng biệt đã tạo nên ấn tượng sâu sắc đối với người phụ nữ khi chọn nuôi.",
+  "traps_vi": "Phương án 1: Việc chạy nhảy năng động để thể hiện bản thân 「元気に飛び回って、自分をアピール」 là hành động của những chú mèo khác tại sự kiện chứ không phải chú mèo này.\nPhương án 2: Dáng vẻ chú mèo lúc đó chỉ ngủ hoặc ngáp 「ずっと寝ているか、あくびをしているか」 chỉ là ấn tượng ban đầu cho thấy tính cách sống theo nhịp độ riêng chứ không phải lý do quyết định chọn nuôi.\nPhương án 3: Chiếc đuôi cong hình dấu hỏi 「しっぽの形が先が曲がっていて、はてなマーク、クエスチョンマークみたいだった」 là chi tiết khiến người phụ nữ nghĩ ra cái tên để đặt cho chú mèo.",
+  "vocab": [
+   {
+    "w": "飼い主",
+    "r": "かいぬし",
+    "vi": "chủ nuôi"
+   },
+   {
+    "w": "目に付く",
+    "r": "めにつく",
+    "vi": "lọt vào mắt, gây chú ý"
+   },
+   {
+    "w": "アピール",
+    "r": "アピール",
+    "vi": "thể hiện bản thân, thu hút chú ý"
+   },
+   {
+    "w": "心を奪われる",
+    "r": "こころをうばわれる",
+    "vi": "bị hớp hồn, bị mê hoặc"
+   },
+   {
+    "w": "ユニーク",
+    "r": "ユニーク",
+    "vi": "độc đáo, đặc sắc"
+   }
+  ]
+ },
+ "n2-2025-07-m3-1": {
+  "script_vi": [
+   "Một người phụ nữ đang nói chuyện trên đài phát thanh.",
+   "Sở thích của tôi là đi du lịch, và dạo gần đây tôi thường đi một mình. Du lịch một mình khác với khi đi theo nhóm cùng gia đình hay bạn bè thân thiết, tôi cảm thấy mình có thể thưởng thức sâu sắc hơn từng trải nghiệm tại nơi đến. Dù đôi lúc có người bảo rằng: \"Không có ai ăn cơm cùng hay trò chuyện cùng thì buồn lắm nhỉ?\", nhưng việc được dạo quanh thành phố mình ghé thăm theo nhịp độ riêng của bản thân và lặng lẽ ngắm nhìn phong cảnh tuyệt đẹp giúp tôi có thể tận hưởng khoảng thời gian với tâm trạng thật bình yên.",
+   "Người phụ nữ đang nói về điều gì?",
+   "1. Sự cô đơn khi đi du lịch một mình",
+   "2. Điểm chung giữa du lịch một mình và du lịch theo nhóm",
+   "3. Điểm cần lưu ý khi đi du lịch một mình",
+   "4. Điểm hay của việc đi du lịch một mình"
+  ],
+  "options_vi": [
+   "Sự cô đơn khi đi du lịch một mình",
+   "Điểm chung giữa du lịch một mình và du lịch theo nhóm",
+   "Điểm cần lưu ý khi đi du lịch một mình",
+   "Điểm hay của việc đi du lịch một mình"
+  ],
+  "explain_vi": "Người phụ nữ chia sẻ những trải nghiệm tích cực và cảm xúc thoải mái khi đi du lịch độc hành. Điểm mấu chốt được cô nhấn mạnh là 「1人での旅は家族や親しい友人とグループで行く時と違って旅先の一つ一つの経験をより深く味わえるように思います」 (du lịch một mình giúp cảm nhận sâu sắc hơn từng trải nghiệm so với đi cùng nhóm) và 「訪れる街を自分のペースで巡り、美しい景色を静かに眺めていると穏やかな気分で過ごすことができるんです」 (được dạo quanh theo nhịp độ riêng và ngắm cảnh trong yên bình). Toàn bộ bài nói đều làm nổi bật những giá trị và mặt tích cực của việc đi du lịch một mình. Do đó, đáp án đúng là phương án số 4.",
+  "traps_vi": "Phương án 1: Dễ nhầm do người nói có nhắc tới từ 「寂しい」, nhưng đó chỉ là câu hỏi dò của người khác chứ không phải cảm xúc thực sự của cô ấy.\nPhương án 2: Dễ nhầm vì có nhắc tới cụm 「グループで行く時」, tuy nhiên người nói đang đối chiếu để nêu bật sự khác biệt chứ không nói về điểm tương đồng.\nPhương án 3: Xuyên suốt đoạn nói chuyện không hề có lời khuyên hay điểm cảnh báo cần chú ý nào khi đi du lịch.",
+  "vocab": [
+   {
+    "w": "旅先",
+    "r": "たびさき",
+    "vi": "nơi đến du lịch"
+   },
+   {
+    "w": "味わう",
+    "r": "あじわう",
+    "vi": "thưởng thức, nếm trải"
+   },
+   {
+    "w": "巡る",
+    "r": "めぐる",
+    "vi": "dạo quanh, đi vòng quanh"
+   },
+   {
+    "w": "眺める",
+    "r": "ながめる",
+    "vi": "ngắm nhìn"
+   },
+   {
+    "w": "穏やか",
+    "r": "おだやか",
+    "vi": "bình yên, điềm đạm"
+   }
+  ]
+ },
+ "n2-2025-07-m3-2": {
+  "script_vi": [
+   "Người thợ làm đồ gỗ đang phát biểu tại một buổi diễn thuyết. Tôi là một thợ mộc chuyên đóng bàn ghế bằng gỗ. Đồ nội thất làm từ gỗ có nét thú vị là theo năm tháng, vân gỗ sẽ càng trở nên đẹp hơn và màu sắc cũng dần biến đổi. Đồ gỗ trong quá trình sử dụng có thể bị trầy xước, nhưng những vết xước ấy có thể coi là lịch sử của những người sống tại đó. Sau nhiều năm, người ta còn có thể nảy sinh tình cảm gắn bó với cả những vết xước đó nữa. Chẳng phải việc vừa hình dung ra cảnh tượng 10 năm, 20 năm sau vừa lựa chọn đồ nội thất cũng rất thú vị hay sao? Người thợ làm đồ gỗ đang nói về điều gì?",
+   "1. Cách chọn đồ nội thất khó bị trầy xước",
+   "2. Lý do màu gỗ biến đổi",
+   "3. Sức hút của đồ nội thất bằng gỗ",
+   "4. Cách sử dụng đồ nội thất được lâu dài"
+  ],
+  "options_vi": [
+   "Cách chọn đồ nội thất khó bị trầy xước",
+   "Lý do màu gỗ biến đổi",
+   "Sức hút của đồ nội thất bằng gỗ",
+   "Cách sử dụng đồ nội thất được lâu dài"
+  ],
+  "explain_vi": "Người thợ mộc bày tỏ sự say mê với đồ gỗ qua việc miêu tả sự biến đổi đẹp mắt của chất gỗ và giá trị hoài niệm của những vết xước theo thời gian. Ý chính được thể hiện rõ qua câu 「木で作られた家具はサイエンスとともに木の模様が美しくなり、色が変化していく面白さがあります」 (đồ gỗ có điểm thú vị là vân gỗ đẹp lên và màu sắc biến đổi theo thời gian) cùng cảm xúc gắn bó 「その傷に愛着が湧くこともあるんです」. Toàn bộ bài nói nhằm tôn vinh nét hấp dẫn và ý nghĩa đặc biệt của đồ nội thất làm từ gỗ. Do đó, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì có nhắc tới vết xước 「傷」, nhưng người thợ trân trọng vết xước như dấu ấn kỷ niệm chứ không hướng dẫn chọn đồ chống xước.\nPhương án 2: Người nói chỉ nhắc thoáng qua rằng màu sắc thay đổi theo thời gian là điểm thú vị chứ không đi sâu giải thích nguyên nhân khoa học của hiện tượng này.\nPhương án 4: Bài nói gợi ý việc tưởng tượng sử dụng đồ trong 10 đến 20 năm tới nhưng không đưa ra các mẹo hay phương pháp bảo quản để dùng lâu bền.",
+  "vocab": [
+   {
+    "w": "職人",
+    "r": "しょくにん",
+    "vi": "người thợ thủ công"
+   },
+   {
+    "w": "模様",
+    "r": "もよう",
+    "vi": "vân, hoa văn"
+   },
+   {
+    "w": "愛着",
+    "r": "あいちゃく",
+    "vi": "sự gắn bó, tình cảm yêu quý"
+   },
+   {
+    "w": "湧く",
+    "r": "わく",
+    "vi": "trào dâng, nảy sinh"
+   },
+   {
+    "w": "思い描く",
+    "r": "おもいえがく",
+    "vi": "hình dung, tưởng tượng"
+   }
+  ]
+ },
+ "n2-2025-07-m3-3": {
+  "script_vi": [
+   "Một nam phát thanh viên đang phỏng vấn người bán bánh kẹo trên truyền hình.",
+   "Chúng tôi đang có mặt tại một tiệm bánh kẹo lâu đời ở thị trấn Nishiyama. Trong cửa hàng nhỏ, có rất nhiều loại bánh kẹo gợi nhớ kỷ niệm xưa cũ như kẹo cứng và kẹo cao su được bày bán. Còn đây là bà Hashimoto, người đã kinh doanh cửa tiệm từ 50 năm trước. Vừa rồi cũng có mấy em học sinh tan học ghé vào mua bánh kẹo đúng không ạ?",
+   "Đứa nào cũng cầm tiền tiêu vặt đến mua. Các cháu tươi cười chạy ùa tới nên chính tôi lại được tiếp thêm năng lượng, thật biết ơn biết bao.",
+   "Vậy sao ạ.",
+   "Những đứa trẻ từng hay lui tới tiệm hồi nhỏ, khi lớn lên đi làm đã quay lại báo tin mừng, hay bế theo cả em bé đến thăm tôi nữa. Điều đó thực sự làm tôi hạnh phúc lắm. Người bán bánh kẹo đang nói về điều gì?",
+   "1. Niềm vui khi mở cửa hàng kinh doanh",
+   "2. Bánh kẹo được trẻ em yêu thích",
+   "3. Sự khác nhau giữa bánh kẹo ngày xưa và bây giờ",
+   "4. Bí quyết duy trì cửa hàng lâu năm"
+  ],
+  "options_vi": [
+   "Niềm vui khi mở cửa hàng kinh doanh",
+   "Bánh kẹo được trẻ em yêu thích",
+   "Sự khác nhau giữa bánh kẹo ngày xưa và bây giờ",
+   "Bí quyết duy trì cửa hàng lâu năm"
+  ],
+  "explain_vi": "Người bán bánh kẹo chia sẻ về những kỷ niệm ấm lòng khi tiếp xúc với các khách hàng từ thuở ấu thơ cho đến lúc trưởng thành. Điểm cốt lõi được bà bày tỏ là 「私の方が元気をもらえてありがたいです」 (chính tôi nhận được năng lượng từ bọn trẻ nên thấy rất biết ơn) và 「それは本当にうれしいですよ」 (điều đó thật sự khiến tôi rất vui sướng). Bài nói là những trải lòng đầy hạnh phúc về ý nghĩa tinh thần khi duy trì tiệm bánh kẹo suốt 50 năm. Do đó, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Dễ nhầm do đoạn đầu có nhắc tới việc trẻ nhỏ đến mua bánh kẹo 「お菓子を買いに来ていました」, nhưng không bàn về loại kẹo nào đang được ưa chuộng.\nPhương án 3: Có chi tiết về bánh kẹo mang phong vị xưa 「昔懐かしいお菓子」, nhưng nội dung không hề so sánh sự khác biệt giữa hai thời kỳ.\nPhương án 4: Cửa hàng đã hoạt động 50 năm 「50年前から」, nhưng người bán không chia sẻ bí quyết hay chiến lược kinh doanh để duy trì cửa tiệm.",
+  "vocab": [
+   {
+    "w": "懐かしい",
+    "r": "なつかしい",
+    "vi": "hoài niệm, nhớ nhung"
+   },
+   {
+    "w": "放課後",
+    "r": "ほうかご",
+    "vi": "sau giờ học, lúc tan trường"
+   },
+   {
+    "w": "お小遣い",
+    "r": "おこづかい",
+    "vi": "tiền tiêu vặt"
+   },
+   {
+    "w": "駆け寄る",
+    "r": "かけよる",
+    "vi": "chạy ùa tới gần"
+   },
+   {
+    "w": "就職",
+    "r": "しゅうしょく",
+    "vi": "tìm việc, đi làm"
+   }
+  ]
+ },
+ "n2-2025-07-m3-4": {
+  "script_vi": [
+   "Một chuyên gia đang phát biểu tại khóa học dành cho người dân.",
+   "Có ai ở đây dù thời gian ngủ dài nhưng ban ngày vẫn buồn ngủ không chịu nổi không ạ? Thời gian ngủ không phải cứ dài là tốt đâu. Điều quan trọng là phải cảm nhận được mình đã nghỉ ngơi đầy đủ nhờ giấc ngủ. Để đạt được điều đó thì cần liên quan đến việc phòng ngủ phải yên tĩnh, tối, có nhiệt độ và độ ẩm dễ chịu, cũng như trang phục khi ngủ có phù hợp để điều hòa thân nhiệt hay không. Chuyên gia đang nói về điều gì?",
+   "1. Điều kiện để có được giấc ngủ ngon",
+   "2. Thời gian ngủ cần thiết cho sức khỏe",
+   "3. Đặc điểm của những người không ngủ sâu giấc",
+   "4. Bệnh tật mà người thiếu ngủ dễ mắc phải"
+  ],
+  "options_vi": [
+   "Điều kiện để có được giấc ngủ ngon",
+   "Thời gian ngủ cần thiết cho sức khỏe",
+   "Đặc điểm của những người không ngủ sâu giấc",
+   "Bệnh tật mà người thiếu ngủ dễ mắc phải"
+  ],
+  "explain_vi": "Chuyên gia làm rõ rằng thời gian ngủ dài chưa hẳn đã tốt mà điều quan trọng là chất lượng giấc ngủ mang lại sự hồi phục cho cơ thể. Ý chính được đúc kết qua câu: 「睡眠によって十分な休養が取れたと感じられることが大切です。それには寝室が静かで暗く、快適な温度や湿度であることや寝る時の服装が体温調整に向いているかなどが関係します」 (quan trọng là cảm nhận được nghỉ ngơi đầy đủ, điều này liên quan đến không gian yên tĩnh, tối, nhiệt độ độ ẩm thích hợp và trang phục điều hòa thân nhiệt). Tất cả các chi tiết nêu trên chính là những yếu tố cấu thành nên một giấc ngủ chất lượng. Do đó, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: Dễ nhầm vì có nhắc tới cụm từ 「睡眠時間」, nhưng chuyên gia đã phủ nhận quan niệm ngủ càng lâu càng tốt 「長ければいいというものではありません」 và không đưa ra mốc giờ ngủ cụ thể.\nPhương án 3: Chi tiết ban ngày buồn ngủ 「昼間眠くてしようがない」 chỉ là câu hỏi dẫn dắt vào bài nói chứ không phải nội dung phân tích đặc điểm.\nPhương án 4: Bài giảng hoàn toàn không đề cập hay cảnh báo về bất kỳ loại bệnh tật nào xuất phát từ việc thiếu ngủ.",
+  "vocab": [
+   {
+    "w": "睡眠",
+    "r": "すいみん",
+    "vi": "giấc ngủ"
+   },
+   {
+    "w": "休養",
+    "r": "きゅうよう",
+    "vi": "sự nghỉ dưỡng, hồi phục"
+   },
+   {
+    "w": "快適",
+    "r": "かいてき",
+    "vi": "dễ chịu, thoải mái"
+   },
+   {
+    "w": "湿度",
+    "r": "しつど",
+    "vi": "độ ẩm"
+   },
+   {
+    "w": "体温調整",
+    "r": "たいおんちょうせい",
+    "vi": "điều hòa thân nhiệt"
+   }
+  ]
+ },
+ "n2-2025-07-m3-5": {
+  "script_vi": [
+   "Một phát thanh viên đang nói chuyện trên truyền hình.",
+   "Hiện tôi đang có mặt tại ruộng lúa ở thị trấn Yamakawa. Tại đây, chủ yếu là các nông dân trẻ đang nỗ lực trồng lúa không sử dụng thuốc trừ sâu. Nếu không dùng thuốc trừ sâu, cỏ dại sẽ mọc lên, hút hết chất dinh dưỡng khiến sản lượng thu hoạch giảm sút. Và thứ đang phát huy hiệu quả ở đây chính là một robot loại nhỏ nổi trên mặt nước của ruộng lúa. Nó tự động di chuyển và khuấy đều nước cùng bùn đất trong ruộng. Bằng cách làm đục nước để ngăn ánh sáng lọt qua, cỏ dại sẽ khó mọc lên hơn. Công việc nhổ cỏ bằng tay vốn vô cùng vất vả, nhưng nhờ áp dụng công nghệ mới này mà công sức bỏ ra có thể được giảm bớt.",
+   "Phát thanh viên đang nói về điều gì?",
+   "1. Vấn đề của kỹ thuật diệt cỏ dại",
+   "2. Hương vị của gạo không dùng thuốc trừ sâu",
+   "3. Sự khó khăn khi chế tạo robot dùng trong nông nghiệp",
+   "4. Việc ứng dụng robot vào trồng lúa"
+  ],
+  "options_vi": [
+   "Vấn đề của kỹ thuật diệt cỏ dại",
+   "Hương vị của gạo không dùng thuốc trừ sâu",
+   "Sự khó khăn khi chế tạo robot dùng trong nông nghiệp",
+   "Việc ứng dụng robot vào trồng lúa"
+  ],
+  "explain_vi": "Phát thanh viên tường thuật về một giải pháp công nghệ mới nhằm hỗ trợ canh tác lúa không dùng thuốc bảo vệ thực vật. Câu then chốt nêu rõ đối tượng chính là 「そこで活躍しているのが田んぼの水に浮かぶ小型のロポットです」 (thứ đang hoạt động hiệu quả ở đây là robot cỡ nhỏ nổi trên mặt ruộng) cùng lợi ích 「この新しい技術を取り入れることによってその手間を減らすことができる」 (nhờ đưa công nghệ mới này vào mà giảm bớt được gánh nặng nhổ cỏ bằng tay). Như vậy, nội dung bao trùm là việc đưa robot vào hỗ trợ quá trình sản xuất lúa gạo. Do đó, đáp án đúng là phương án số 4.",
+  "traps_vi": "Phương án 1: Dễ nhầm vì bài có đề cập việc nhổ cỏ bằng tay rất vất vả 「手で取り除いていく作業は非常に大変」, nhưng đây là trở ngại của cách làm truyền thống chứ không phải khuyết điểm của công nghệ mới.\nPhương án 2: Đoạn tin có nhắc tới mô hình trồng lúa không dùng thuốc trừ sâu 「農薬を使用しない米作り」, nhưng hoàn toàn không nói đến hương vị của hạt gạo sau khi thu hoạch.\nPhương án 3: Nội dung tập trung vào cách thức vận hành và công dụng của robot chứ không đề cập đến quá trình sản xuất hay sự khó khăn khi chế tạo nó.",
+  "vocab": [
+   {
+    "w": "農薬",
+    "r": "のうやく",
+    "vi": "thuốc trừ sâu, thuốc nông nghiệp"
+   },
+   {
+    "w": "雑草",
+    "r": "ざっそう",
+    "vi": "cỏ dại"
+   },
+   {
+    "w": "かき混ぜる",
+    "r": "かきまぜる",
+    "vi": "khuấy đều, trộn lẫn"
+   },
+   {
+    "w": "濁る",
+    "r": "にごる",
+    "vi": "đục, vẩn đục"
+   },
+   {
+    "w": "手間",
+    "r": "てま",
+    "vi": "công sức, thời gian bỏ ra"
+   }
+  ]
+ },
+ "n2-2025-07-m4-1": {
+  "script_vi": [
+   "Hôm qua tôi bị đau bụng, đến cháo cũng chẳng ăn nổi.",
+   "1. May mà vẫn ăn được mỗi cháo nhỉ.",
+   "2. Thế là chẳng ăn được gì luôn à?",
+   "3. Dù người mệt nhưng nếu là cháo thì vẫn ăn được mà nhỉ."
+  ],
+  "options_vi": [
+   "May mà vẫn ăn được mỗi cháo nhỉ.",
+   "Thế là chẳng ăn được gì luôn à?",
+   "Dù người mệt nhưng nếu là cháo thì vẫn ăn được mà nhỉ."
+  ],
+  "explain_vi": "Người nói sử dụng mẫu câu 「おかゆすら食べられなかった」 mang ý nghĩa than thở rằng hôm qua bị đau bụng đến mức ngay cả món dễ nuốt nhất là cháo cũng không thể ăn nổi. Khi đến món cơ bản và dễ tiêu như cháo mà cũng không ăn được thì đồng nghĩa với việc người đó phải nhịn đói hoàn toàn. Do đó, người nghe phản xạ bằng câu hỏi bày tỏ sự ngạc nhiên và lo lắng liệu có phải đối phương không ăn được chút gì không. Vì vậy, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: Nghe nhầm thành ăn được cháo, hiểu sai ý nghĩa nhấn mạnh phủ định của trợ từ 「すら」 thành 「だけ」.\nPhương án 3: Đưa ra nhận định chủ quan rằng mệt thì vẫn ăn được cháo, đi ngược lại sự thật là người nói đã không ăn nổi.",
+  "vocab": [
+   {
+    "w": "腹痛",
+    "r": "ふくつう",
+    "vi": "đau bụng"
+   },
+   {
+    "w": "おかゆ",
+    "r": "おかゆ",
+    "vi": "cháo"
+   },
+   {
+    "w": "すら",
+    "r": "すら",
+    "vi": "đến cả, thậm chí"
+   }
+  ]
+ },
+ "n2-2025-07-m4-2": {
+  "script_vi": [
+   "Chuyến du lịch tuần trước trời mưa, nhưng ngược lại lại thấy rất tuyệt vời nhỉ.",
+   "1. Vì mưa nên bạn không tận hưởng được à?",
+   "2. Trời nắng có phải tốt hơn không cơ chứ.",
+   "3. Cảnh sắc ngày mưa cũng đẹp thật đấy nhỉ."
+  ],
+  "options_vi": [
+   "Vì mưa nên bạn không tận hưởng được à?",
+   "Trời nắng có phải tốt hơn không cơ chứ.",
+   "Cảnh sắc ngày mưa cũng đẹp thật đấy nhỉ."
+  ],
+  "explain_vi": "Người nói dùng phó từ 「かえって」 trong câu 「雨だったけど、かえって素敵だったよね」 để diễn tả rằng tuy trời mưa ngoài dự tính nhưng trái lại chuyến đi lại mang nét đẹp thi vị và tuyệt vời bất ngờ. Để phản hồi phù hợp với cảm xúc tích cực này, người đáp cần đồng tình với nhận định của người nói về vẻ đẹp của chuyến đi. Vì vậy, đáp án đúng là phương án số 3 khi tán thành rằng khung cảnh dưới trời mưa cũng rất đẹp.",
+  "traps_vi": "Phương án 1: Bỏ sót ý nghĩa của 「かえって」, hiểu nhầm rằng vì trời mưa nên chuyến đi bị hỏng và không vui.\nPhương án 2: Tỏ vẻ tiếc nuối và ước trời nắng, đi ngược lại cảm xúc hài lòng, thích thú của người nói về chuyến đi mưa.",
+  "vocab": [
+   {
+    "w": "かえって",
+    "r": "かえって",
+    "vi": "ngược lại, trái lại"
+   },
+   {
+    "w": "素敵",
+    "r": "すてき",
+    "vi": "tuyệt vời, đáng yêu"
+   },
+   {
+    "w": "景色",
+    "r": "けしき",
+    "vi": "phong cảnh, cảnh sắc"
+   }
+  ]
+ },
+ "n2-2025-07-m4-3": {
+  "script_vi": [
+   "Watanabe này, giám đốc đang gọi anh đấy.",
+   "1. Giám đốc gọi tôi ạ? Tôi sang ngay đây.",
+   "2. Cần gọi điện thoại cho giám đốc đúng không nhỉ.",
+   "3. Giám đốc sẽ đến tận phòng này sao ạ?"
+  ],
+  "options_vi": [
+   "Giám đốc gọi tôi ạ? Tôi sang ngay đây.",
+   "Cần gọi điện thoại cho giám đốc đúng không nhỉ.",
+   "Giám đốc sẽ đến tận phòng này sao ạ?"
+  ],
+  "explain_vi": "Người nói dùng cách diễn đạt tôn kính 「社長がお呼びですよ」 để báo tin cho Watanabe biết giám đốc đang triệu tập và muốn gặp. Trong văn hóa công sở Nhật Bản, khi cấp trên gọi thì cấp dưới phải lập tức chủ động đi đến phòng làm việc của cấp trên. Do đó, câu đáp cần xác nhận thông tin và lập tức đi gặp. Vì vậy, đáp án đúng là phương án số 1 với câu trả lời sẵn sàng sang gặp ngay 「社長がですか?すぐ行きます」.",
+  "traps_vi": "Phương án 2: Hiểu nhầm động từ 「呼ぶ」 (gọi gặp mặt) thành việc gọi điện thoại, đồng thời nhầm lẫn đối tượng chủ động liên lạc.\nPhương án 3: Phản xạ sai lệch quy tắc ứng xử công sở khi nghĩ rằng giám đốc sẽ cất công đến tận phòng của cấp dưới.",
+  "vocab": [
+   {
+    "w": "お呼び",
+    "r": "および",
+    "vi": "sự gọi, triệu tập (kính ngữ)"
+   },
+   {
+    "w": "社長",
+    "r": "しゃちょう",
+    "vi": "giám đốc công ty"
+   },
+   {
+    "w": "いらっしゃる",
+    "r": "いらっしゃる",
+    "vi": "đến, đi (kính ngữ)"
+   }
+  ]
+ },
+ "n2-2025-07-m4-4": {
+  "script_vi": [
+   "Cậu nhìn suất cơm này xem. Nhiều thế này thì làm sao ăn hết nổi chứ.",
+   "1. Để mình ăn phụ cậu một chút nhé?",
+   "2. Cậu muốn gọi thêm món khác nữa không?",
+   "3. Lượng thức ăn vừa vặn đấy chứ."
+  ],
+  "options_vi": [
+   "Để mình ăn phụ cậu một chút nhé?",
+   "Cậu muốn gọi thêm món khác nữa không?",
+   "Lượng thức ăn vừa vặn đấy chứ."
+  ],
+  "explain_vi": "Người nói chỉ vào phần ăn và than thở về lượng thức ăn quá nhiều bằng cấu trúc 「食べきれない」 nghĩa là không thể nào ăn hết được. Trong ngữ cảnh bạn bè đi ăn cùng nhau, lời đáp hợp lý nhất là người đi cùng chủ động đề nghị chia sẻ, ăn bớt giúp một phần để đỡ lãng phí. Vì vậy, đáp án đúng là phương án số 1 với câu hỏi ngỏ ý giúp đỡ 「私、ちょっと食べてあげようか?」.",
+  "traps_vi": "Phương án 2: Hỏi có gọi thêm món khác không trong khi người nói đang than phiền phần ăn hiện tại quá nhiều không ăn hết.\nPhương án 3: Nhận xét khẩu phần ăn là vừa vặn, đối nghịch hoàn toàn với lời than thở của người nói.",
+  "vocab": [
+   {
+    "w": "定食",
+    "r": "ていしょく",
+    "vi": "suất ăn, cơm phần"
+   },
+   {
+    "w": "食べきる",
+    "r": "たべきる",
+    "vi": "ăn hết sạch"
+   },
+   {
+    "w": "注文",
+    "r": "ちゅうもん",
+    "vi": "đặt món, gọi món"
+   }
+  ]
+ },
+ "n2-2025-07-m4-5": {
+  "script_vi": [
+   "Ono này, em hãy trao đổi với bố mẹ rồi hẵng quyết định thi vào trường nào nhé.",
+   "1. Em tự mình quyết định là được đúng không ạ.",
+   "2. Vâng, em sẽ nói chuyện đàng hoàng với bố mẹ ạ.",
+   "3. Ý thầy là em không cần bàn với bố mẹ cũng không sao ạ?"
+  ],
+  "options_vi": [
+   "Em tự mình quyết định là được đúng không ạ.",
+   "Vâng, em sẽ nói chuyện đàng hoàng với bố mẹ ạ.",
+   "Ý thầy là em không cần bàn với bố mẹ cũng không sao ạ?"
+  ],
+  "explain_vi": "Người nói sử dụng mẫu ngữ pháp N2 「〜たうえで」 trong câu 「相談したうえで...決めてください」 để yêu cầu Ono bắt buộc phải trao đổi kỹ lưỡng với bố mẹ trước, sau đó mới được đưa ra quyết định chọn trường thi. Khi nhận được lời dặn dò mang tính chỉ dẫn này, Ono cần thể hiện sự tiếp thu và cam kết thực hiện đúng theo yêu cầu. Vì vậy, đáp án đúng là phương án số 2 với lời hứa sẽ nói chuyện cẩn thận với bố mẹ 「ちゃんと親と話します」.",
+  "traps_vi": "Phương án 1: Hiểu sai hoàn toàn lời dặn, tự ý cho rằng bản thân có thể tự quyết định một mình mà không cần hỏi ai.\nPhương án 3: Hiểu ngược nghĩa lời khuyên, hỏi lại xem có phải không cần trao đổi với phụ huynh hay không.",
+  "vocab": [
+   {
+    "w": "相談",
+    "r": "そうだん",
+    "vi": "bàn bạc, thảo luận"
+   },
+   {
+    "w": "たうえで",
+    "r": "たうえで",
+    "vi": "sau khi làm gì thì mới"
+   },
+   {
+    "w": "受験",
+    "r": "じゅけん",
+    "vi": "dự thi, thi cử"
+   }
+  ]
+ },
+ "n2-2025-07-m4-6": {
+  "script_vi": [
+   "Hồ sơ xin học bổng, nếu không chuẩn bị nhanh là sắp tới hạn chót rồi đấy.",
+   "1. Lại còn thời gian nên mình yên tâm rồi.",
+   "2. Ôi, cảm ơn cậu nhé. Mình phải khẩn trương lên mới được.",
+   "3. Vậy thì cứ thong thả chuẩn bị cũng được nhỉ."
+  ],
+  "options_vi": [
+   "Lại còn thời gian nên mình yên tâm rồi.",
+   "Ôi, cảm ơn cậu nhé. Mình phải khẩn trương lên mới được.",
+   "Vậy thì cứ thong thả chuẩn bị cũng được nhỉ."
+  ],
+  "explain_vi": "Câu nói đóng vai trò như một lời cảnh báo và nhắc nhở đối phương rằng hạn nộp hồ sơ xin học bổng đã cận kề 「期限が近いよ」 và nếu không làm ngay thì sẽ muộn 「早く準備しないと」. Trước sự nhắc nhở kịp thời và có lòng tốt đó, người nghe cần cảm ơn và ý thức được tính cấp bách để hành động ngay. Vì vậy, đáp án đúng là phương án số 2 khi vừa nói lời cảm ơn vừa tự thúc giục bản thân phải nhanh chóng chuẩn bị 「急がなきゃ」.",
+  "traps_vi": "Phương án 1: Nghe nhầm hoặc hiểu sai ý cảnh báo thành việc vẫn còn nhiều thời gian nên yên tâm.\nPhương án 3: Rút ra kết luận sai trái là có thể thong thả chuẩn bị, đi ngược lại yêu cầu phải làm gấp.",
+  "vocab": [
+   {
+    "w": "奨学金",
+    "r": "しょうがくきん",
+    "vi": "học bổng"
+   },
+   {
+    "w": "申請",
+    "r": "しんせい",
+    "vi": "nộp đơn xin, đăng ký"
+   },
+   {
+    "w": "期限",
+    "r": "きげん",
+    "vi": "thời hạn, hạn chót"
+   }
+  ]
+ },
+ "n2-2025-07-m4-7": {
+  "script_vi": [
+   "Chiếc tai nghe mới ra, chính vì đang rất được ưa chuộng nên chẳng cửa hàng nào còn lại cái nào cả.",
+   "1. Vậy là chẳng liên quan gì đến độ hot nhỉ.",
+   "2. Rõ ràng là đâu có được ưa chuộng mấy đâu nhỉ.",
+   "3. Thì bởi vì nó cực kỳ hot mà lị."
+  ],
+  "options_vi": [
+   "Vậy là chẳng liên quan gì đến độ hot nhỉ.",
+   "Rõ ràng là đâu có được ưa chuộng mấy đâu nhỉ.",
+   "Thì bởi vì nó cực kỳ hot mà lị."
+  ],
+  "explain_vi": "Người nói sử dụng mẫu ngữ pháp N2 「〜だけに」 để nhấn mạnh mối quan hệ nhân quả tất yếu: chính vì chiếc tai nghe quá được ưa chuộng nên việc cháy hàng ở mọi cửa hàng là điều hoàn toàn hiển nhiên 「人気があるだけにどの店にも残ってなかったよ」. Câu đáp phù hợp cần bày tỏ sự tán thành với lý do sản phẩm có sức hút quá lớn. Vì vậy, đáp án đúng là phương án số 3 khi giải thích ngắn gọn và khẳng định lại độ nổi tiếng vượt trội của sản phẩm 「すごい人気だからね」.",
+  "traps_vi": "Phương án 1: Phủ nhận mối quan hệ nhân quả, cho rằng việc hết hàng không liên quan đến độ nổi tiếng, trái ngược ý nghĩa của 「だけに」.\nPhương án 2: Nhận định sản phẩm không được ưa chuộng, mâu thuẫn hoàn toàn với thực tế 「人気がある」 được đưa ra trong câu đầu.",
+  "vocab": [
+   {
+    "w": "イヤホン",
+    "r": "イヤホン",
+    "vi": "tai nghe"
+   },
+   {
+    "w": "だけに",
+    "r": "だけに",
+    "vi": "chính vì... nên càng/quả đúng là"
+   },
+   {
+    "w": "残る",
+    "r": "のこる",
+    "vi": "còn lại, sót lại"
+   }
+  ]
+ },
+ "n2-2025-07-m4-8": {
+  "script_vi": [
+   "Hai năm trước tôi lỡ cãi nhau với anh trai, rồi từ dạo đó đến giờ chưa gặp lại lần nào.",
+   "1. Thật vậy á? Đã lâu đến thế mà hai người không gặp nhau sao?",
+   "2. Làm lành được với nhau rồi thì tốt quá còn gì.",
+   "3. Cậu hay gặp anh trai ghê nhỉ."
+  ],
+  "options_vi": [
+   "Thật vậy á? Đã lâu đến thế mà hai người không gặp nhau sao?",
+   "Làm lành được với nhau rồi thì tốt quá còn gì.",
+   "Cậu hay gặp anh trai ghê nhỉ."
+  ],
+  "explain_vi": "Người nói kể lại sự cố từng cãi cọ với anh trai 「言い合いしちゃって」 và dùng cấu trúc N2 「〜たきり」 trong câu 「その時会ったきりなんだ」 để bộc bạch rằng suốt 2 năm qua kể từ lần gặp đó thì hai người hoàn toàn không gặp lại nhau nữa. Trước khoảng thời gian xa cách rất dài giữa anh em ruột chỉ vì một trận cãi vã, người nghe phản xạ tự nhiên bằng sự bất ngờ. Vì vậy, đáp án đúng là phương án số 1 với câu hỏi ngạc nhiên 「そうなの?そんなに会ってないの?」.",
+  "traps_vi": "Phương án 2: Hiểu nhầm rằng hai anh em đã làm hòa với nhau, trong khi thực tế hai người vẫn chiến tranh lạnh và chưa gặp lại.\nPhương án 3: Hiểu ngược nghĩa hoàn toàn của ngữ pháp 「〜たきり」, lầm tưởng rằng người nói thường xuyên gặp gỡ anh trai.",
+  "vocab": [
+   {
+    "w": "言い合い",
+    "r": "いいあい",
+    "vi": "tranh cãi, cãi cọ qua lại"
+   },
+   {
+    "w": "たきり",
+    "r": "たきり",
+    "vi": "kể từ khi... suốt từ đó không làm lại"
+   },
+   {
+    "w": "仲直り",
+    "r": "なかなおり",
+    "vi": "làm lành, hòa giải"
+   }
+  ]
+ },
+ "n2-2025-07-m4-9": {
+  "script_vi": [
+   "Hôm nay xin chân thành cảm ơn quý khách đã đến tham dự buổi giới thiệu sản phẩm.",
+   "1. Chính tôi mới là người thất lễ ạ.",
+   "2. Chúng tôi xin chân thành cảm ơn lời mời của quý công ty.",
+   "3. Cảm ơn vì đã đến đây ạ."
+  ],
+  "options_vi": [
+   "Chính tôi mới là người thất lễ ạ.",
+   "Chúng tôi xin chân thành cảm ơn lời mời của quý công ty.",
+   "Cảm ơn vì đã đến đây ạ."
+  ],
+  "explain_vi": "Câu nói ban đầu là lời phát biểu trang trọng của bên tổ chức nhằm chào đón và cảm ơn khách mời đã đến dự sự kiện 「本日は商品説明会へお越しいただきありがとうございます」. Với tư cách là khách tham dự, lời đáp lễ đúng mực và lịch thiệp nhất trong giao tiếp thương mại là cảm ơn bên tổ chức đã gửi lời mời cho mình. Vì vậy, đáp án đúng là phương án số 2 khi sử dụng khiêm nhường ngữ một cách trang trọng 「ご招待、感謝申し上げます」.",
+  "traps_vi": "Phương án 1: Dùng cụm từ xin lỗi 「失礼いたしました」 vốn không thích hợp để đối đáp lại lời chào mừng nồng nhiệt đầu buổi lễ.\nPhương án 3: Dùng tôn kính ngữ 「おいでいただき」 vốn chỉ dành cho chủ nhà cảm ơn khách đến, gây nhầm lẫn vị thế giao tiếp.",
+  "vocab": [
+   {
+    "w": "お越しいただく",
+    "r": "おこしいただく",
+    "vi": "đến tham dự (kính ngữ)"
+   },
+   {
+    "w": "招待",
+    "r": "しょうたい",
+    "vi": "lời mời, chiêu đãi"
+   },
+   {
+    "w": "感謝申し上げる",
+    "r": "かんしゃもうしあげる",
+    "vi": "xin chân thành cảm ơn (khiêm nhường ngữ)"
+   }
+  ]
+ },
+ "n2-2025-07-m4-10": {
+  "script_vi": [
+   "Giải chạy marathon hôm qua vận động viên Tamura có khí thế bám đuổi sát nút vị trí dẫn đầu nhỉ.",
+   "1. Cuối cùng anh ấy cũng giành vị trí thứ nhất rồi nhỉ.",
+   "2. Cách biệt với người về nhất lớn thật đấy nhỉ.",
+   "3. Chỉ một chút nữa thôi là suýt giành được hạng nhất rồi nhỉ."
+  ],
+  "options_vi": [
+   "Cuối cùng anh ấy cũng giành vị trí thứ nhất rồi nhỉ.",
+   "Cách biệt với người về nhất lớn thật đấy nhỉ.",
+   "Chỉ một chút nữa thôi là suýt giành được hạng nhất rồi nhỉ."
+  ],
+  "explain_vi": "Người nói dùng cụm từ 「1位に迫る勢いだったね」 để ca ngợi nỗ lực của Tamura khi đã thi đấu bùng nổ và bám đuổi rất sát người đứng đầu (nhưng thực tế vẫn chưa thể vượt lên để về nhất). Câu đáp cần diễn tả chính xác trạng thái suýt chút nữa là có thể chạm tới ngôi vị quán quân. Vì vậy, đáp án đúng là phương án số 3 với nhận định đầy nuối tiếc và thán phục 「あと少しで1位になれそうだったね」.",
+  "traps_vi": "Phương án 1: Hiểu sai khí thế bám đuổi áp sát 「迫る勢い」 thành kết quả thực tế là đã giành giải nhất 「1位になった」.\nPhương án 2: Hiểu sai động từ 「迫る」 (áp sát, thu hẹp khoảng cách) thành việc có khoảng cách lớn 「差が大きかった」.",
+  "vocab": [
+   {
+    "w": "迫る",
+    "r": "せまる",
+    "vi": "áp sát, tiến gần, đuổi sát"
+   },
+   {
+    "w": "勢い",
+    "r": "いきおい",
+    "vi": "khí thế, đà"
+   },
+   {
+    "w": "選手",
+    "r": "せんしゅ",
+    "vi": "vận động viên, tuyển thủ"
+   }
+  ]
+ },
+ "n2-2025-07-m4-11": {
+  "script_vi": [
+   "Hara này. Việc dọn phòng câu lạc bộ, giá mà Sato cũng phụ giúp một tay thì tốt biết mấy nhỉ.",
+   "1. May mà Sato cũng đã đến giúp.",
+   "2. Thấy bảo hình như Sato bận việc thì phải.",
+   "3. Ồ, hóa ra Sato cũng đã giúp à."
+  ],
+  "options_vi": [
+   "May mà Sato cũng đã đến giúp.",
+   "Thấy bảo hình như Sato bận việc thì phải.",
+   "Ồ, hóa ra Sato cũng đã giúp à."
+  ],
+  "explain_vi": "Người nói sử dụng cấu trúc ngữ pháp bày tỏ sự tiếc nuối 「〜とよかったのに」 trong câu 「佐藤さんも手伝ってくれるとよかったのにね」 để thể hiện mong muốn trái ngược với thực tế đã xảy ra, ngụ ý rằng Sato đã không đến giúp mọi người dọn dẹp. Trước lời than thở tiếc nuối đó, câu đáp cần đưa ra lý do giải thích cho sự vắng mặt của Sato. Vì vậy, đáp án đúng là phương án số 2 khi giải thích rằng dường như Sato bận việc bận 「佐藤さん忙しかったみたい」.",
+  "traps_vi": "Phương án 1: Hiểu sai cấu trúc tiếc nuối 「〜とよかったのに」, lầm tưởng rằng Sato đã thực sự đến giúp đỡ mọi người.\nPhương án 3: Bất ngờ vì tưởng rằng Sato có tham gia phụ giúp, đi ngược lại hàm ý Sato không có mặt trong câu nói đầu.",
+  "vocab": [
+   {
+    "w": "サークル",
+    "r": "サークル",
+    "vi": "câu lạc bộ (trong trường học)"
+   },
+   {
+    "w": "手伝う",
+    "r": "てつだう",
+    "vi": "giúp đỡ, phụ giúp"
+   },
+   {
+    "w": "とよかったのに",
+    "r": "とよかったのに",
+    "vi": "giá mà... thì tốt biết mấy (thể hiện tiếc nuối)"
+   }
+  ]
+ },
+ "n2-2025-07-m5-1": {
+  "script_vi": [
+   "Tại trung tâm thể thao thành phố, các nhân viên đang thảo luận về một sự kiện.",
+   "Lớp học bóng đá cho phụ huynh và con vào tuần sau nữa, hạn chót đăng ký tham gia là hôm nay, nhưng hình như lại bị trùng ngày với sự kiện khác mất rồi. Chỉ tiêu tuyển là 50 cặp mà mới có 20 cặp đăng ký thôi.",
+   "Đã mất công mời hẳn 3 cầu thủ chuyên nghiệp đến làm người hướng dẫn rồi nên càng đông người tham gia thì càng tốt chứ ạ. Hay là nhân dịp này, chúng ta mạnh dạn đổi lịch tổ chức xem sao ạ?",
+   "Làm được thế thì tốt quá, nhưng những người đã đăng ký rồi và cả các cầu thủ cũng có lịch trình riêng của họ nữa.",
+   "Đúng là như vậy nhỉ.",
+   "Nếu thế thì chúng ta lùi hạn chót lại một chút được không ạ? Tôi sẽ cố gắng hết mình. Chúng ta có thể nhờ các siêu thị hay cửa hàng tiện lợi dán áp phích nữa.",
+   "Cách đó cũng hay, nhưng lần này chúng ta cứ tổ chức như một sự kiện quy mô nhỏ thì sao ạ?",
+   "Ý cô là sao?",
+   "Ví dụ như về địa điểm, ban đầu dự tính 50 cặp tham gia nên chúng ta đã giữ sân bóng lớn nhất dùng cho thi đấu, nhưng sân tập thể thao nhỏ hơn ở bên cạnh vẫn còn trống. Với số lượng người hiện tại thì sân nhỏ hơn sẽ giúp các cầu thủ và người tham gia dễ giao lưu tương tác hơn. Số lượng nhân viên hỗ trợ cũng có thể giảm bớt nữa.",
+   "Ra là vậy. Thế thì nên nhanh chóng giữ sân đó đi thôi.",
+   "Ngoài ra, đây là một đề xuất khác nữa, nếu ít người thì hay là mình mạnh dạn thay đổi nội dung hoạt động, làm những thứ như đấu một trận đấu chẳng hạn?",
+   "Nhưng lần này mình chiêu mộ với thông báo là người mới bắt đầu cũng có thể tham gia được mà anh.",
+   "Ừ. Thi đấu thì khó đấy. Mình cũng đâu có nhờ các cầu thủ làm việc đó đâu. Dù sao thì hãy cứ ứng phó theo đúng số lượng người hiện tại đi. Còn về nơi dán áp phích, lần này gấp quá khó làm kịp, nhưng từ lần sau thì cần mở rộng phạm vi ra nhé. Để giải quyết vấn đề, họ đã quyết định làm gì?",
+   "1. Đổi ngày tổ chức",
+   "2. Tăng thêm địa điểm dán áp phích",
+   "3. Đổi địa điểm tổ chức",
+   "4. Giảm số lượng cầu thủ"
+  ],
+  "options_vi": [
+   "Đổi ngày tổ chức",
+   "Tăng thêm địa điểm dán áp phích",
+   "Đổi địa điểm tổ chức",
+   "Giảm số lượng cầu thủ"
+  ],
+  "explain_vi": "Người phụ nữ đề xuất giải pháp thay vì dùng sân lớn dự kiến cho 50 cặp thì chuyển sang sân tập nhỏ bên cạnh để phù hợp với 20 cặp hiện tại: 「隣の練習用の小さめの運動場も空いています。今の人数なら小さいグラウンドの方が選手と参加者がコミュニケーションしやすいと思うんですよ」 (sân tập nhỏ bên cạnh cũng còn trống, với số lượng người hiện tại thì sân nhỏ sẽ giúp cầu thủ và người tham gia dễ tương tác hơn). Người đàn ông 1 lập tức tán thành và quyết định thực hiện qua câu: 「なるほど。それなら早く押さえたほうがいいね」 (Ra là vậy. Thế thì nên nhanh chóng giữ sân đó đi thôi). Vì vậy, đáp án đúng là phương án số 3.",
+  "traps_vi": "Phương án 1: Người đàn ông 2 từng đề xuất đổi lịch trình (「日程を変える」), nhưng đã bị người phụ nữ và người đàn ông 1 bác bỏ vì ảnh hưởng đến lịch của người đã đăng ký và các cầu thủ.\nPhương án 2: Ý tưởng dán áp phích ở siêu thị và cửa hàng tiện lợi bị người đàn ông 1 từ chối áp dụng cho lần này vì không kịp thời gian (「今回は時間的に厳しい」) mà sẽ để dành cho lần sau.\nPhương án 4: Số lượng cầu thủ vẫn giữ nguyên 3 người chuyên nghiệp như đã mời, không hề có việc giảm bớt cầu thủ.",
+  "vocab": [
+   {
+    "w": "締め切り",
+    "r": "しめきり",
+    "vi": "hạn chót, hạn nộp"
+   },
+   {
+    "w": "重なる",
+    "r": "かさなる",
+    "vi": "trùng nhau, chồng chéo"
+   },
+   {
+    "w": "思い切って",
+    "r": "おもいきって",
+    "vi": "dứt khoát, mạnh dạn"
+   },
+   {
+    "w": "押さえる",
+    "r": "おさえる",
+    "vi": "giữ chỗ, đặt trước"
+   },
+   {
+    "w": "コミュニケーション",
+    "r": "コミュニケーション",
+    "vi": "giao tiếp, tương tác"
+   },
+   {
+    "w": "応じる",
+    "r": "おうじる",
+    "vi": "ứng với, thích ứng"
+   }
+  ]
+ },
+ "n2-2025-07-m5-2-1": {
+  "script_vi": [
+   "Hai người nam nữ đang nghe radio và trò chuyện cùng nhau.",
+   "Hôm nay, tôi xin giới thiệu 4 địa điểm ngắm hoàng hôn tuyệt đẹp tại thành phố Midori. Địa điểm thứ nhất là đường Yuuhi. Từ con đường chạy dọc theo bãi cát này, bạn có thể chiêm ngưỡng cảnh tượng hoàng hôn nhuộm biển dần sang màu cam. Địa điểm thứ hai là Nishigaoka. Dù là một ngọn núi nhỏ, nhưng từ trên cao bạn có thể nhìn xuống ngôi chùa dưới chân núi đang chìm trong ánh hoàng hôn. Ở địa điểm thứ ba là công viên Sakura, bạn có thể thưởng thức cảnh hoàng hôn phản chiếu trên mặt hồ. Hình ảnh những chú chim bên hồ được ánh hoàng hôn chiếu rọi sẽ làm lay động lòng người. Cuối cùng là Higashiyama, từ nơi đi ô tô lên khoảng 20 phút, bạn có thể ngắm hoàng hôn lặn xuống biển.",
+   "Cuối tuần này chúng mình đi du lịch thành phố Midori rồi, đúng lúc quá nhỉ. Trên đường đi tham quan về mình cũng đi ngắm hoàng hôn đi.",
+   "Thời tiết có vẻ đẹp, vả lại mình ở 2 đêm nên sẽ ngắm được 2 lần nhỉ. Ánh hoàng hôn phản chiếu xuống mặt nước lấp lánh đẹp lắm đó.",
+   "Ở đâu cơ? Nơi ngắm được chim ấy hả?",
+   "Ừ. Phía ven biển ấy. Lại gần khách sạn nữa, chiều tối ngày đầu tiên đi dạo ra đó là vừa đẹp luôn đúng không?",
+   "À, hay đấy. Đi thử xem sao. Ngày thứ hai vào buổi chiều mình sẽ đi bảo tàng mỹ thuật. Chỗ gần ngôi chùa hình như gần bảo tàng mỹ thuật đúng không? Mình đi chụp ảnh hoàng hôn có ngôi chùa đi.",
+   "Hay đấy. Em thấy ngắm hoàng hôn lặn xuống biển từ trên cao cũng tuyệt, nhưng chỗ đó hơi xa một chút nhỉ.",
+   "Hai người sẽ đi ngắm hoàng hôn ở đâu vào ngày thứ nhất?"
+  ],
+  "options_vi": [
+   "Đường Yuuhi",
+   "Nishigaoka",
+   "Công viên Sakura",
+   "Higashiyama"
+  ],
+  "explain_vi": "Vào ngày thứ nhất, khi người nam hỏi về địa điểm có chim, người nữ đính chính rằng cô muốn chọn nơi ở ven biển và gần khách sạn để tiện đi dạo: 「海沿いのほう。ホテルからも近いし、1日目の夕方に散歩にいくのにちょうどいいんじゃない」 (Phía ven biển ấy. Lại gần khách sạn nữa, chiều tối ngày đầu tiên đi dạo ra đó là vừa đẹp luôn đúng không). Người nam đồng ý ngay qua câu 「ああ、いいね。行ってみよう」 (À, hay đấy. Đi thử xem sao). Đối chiếu với bản tin radio, nơi chạy dọc bãi cát ven biển chính là 「夕日通り」. Do đó, đáp án đúng là phương án số 1.",
+  "traps_vi": "Phương án 2: 「にしがおか」 là nơi nhìn xuống ngôi chùa, hai người đã thống nhất để dành đi vào buổi chiều ngày thứ hai sau khi đi bảo tàng mỹ thuật.\nPhương án 3: 「さくら公園」 là nơi có hồ và chim, người nam có nhắc đến nhưng người nữ đã xác nhận lại là muốn ra chỗ ven biển chứ không chọn công viên này.\nPhương án 4: 「東山」 là ngọn núi ngắm biển từ trên cao, nhưng bị người nữ từ chối vì khoảng cách quá xa (「場所が離れている」).",
+  "vocab": [
+   {
+    "w": "染まる",
+    "r": "そまる",
+    "vi": "nhuộm màu, nhuốm màu"
+   },
+   {
+    "w": "見下ろす",
+    "r": "みおろす",
+    "vi": "nhìn xuống từ trên cao"
+   },
+   {
+    "w": "鑑賞",
+    "r": "かんしょう",
+    "vi": "thưởng ngoạn, thưởng thức"
+   },
+   {
+    "w": "心を打たれる",
+    "r": "こころをうたれる",
+    "vi": "bị lay động, xúc động"
+   },
+   {
+    "w": "沿う",
+    "r": "そう",
+    "vi": "chạy dọc theo, men theo"
+   }
+  ]
+ },
+ "n2-2025-07-m5-2-2": {
+  "script_vi": [
+   "Hai người nam nữ đang nghe radio và trò chuyện cùng nhau.",
+   "Hôm nay, tôi xin giới thiệu 4 địa điểm ngắm hoàng hôn tuyệt đẹp tại thành phố Midori. Địa điểm thứ nhất là đường Yuuhi. Từ con đường chạy dọc theo bãi cát này, bạn có thể chiêm ngưỡng cảnh tượng hoàng hôn nhuộm biển dần sang màu cam. Địa điểm thứ hai là Nishigaoka. Dù là một ngọn núi nhỏ, nhưng từ trên cao bạn có thể nhìn xuống ngôi chùa dưới chân núi đang chìm trong ánh hoàng hôn. Ở địa điểm thứ ba là công viên Sakura, bạn có thể thưởng thức cảnh hoàng hôn phản chiếu trên mặt hồ. Hình ảnh những chú chim bên hồ được ánh hoàng hôn chiếu rọi sẽ làm lay động lòng người. Cuối cùng là Higashiyama, từ nơi đi ô tô lên khoảng 20 phút, bạn có thể ngắm hoàng hôn lặn xuống biển.",
+   "Cuối tuần này chúng mình đi du lịch thành phố Midori rồi, đúng lúc quá nhỉ. Trên đường đi tham quan về mình cũng đi ngắm hoàng hôn đi.",
+   "Thời tiết có vẻ đẹp, vả lại mình ở 2 đêm nên sẽ ngắm được 2 lần nhỉ. Ánh hoàng hôn phản chiếu xuống mặt nước lấp lánh đẹp lắm đó.",
+   "Ở đâu cơ? Nơi ngắm được chim ấy hả?",
+   "Ừ. Phía ven biển ấy. Lại gần khách sạn nữa, chiều tối ngày đầu tiên đi dạo ra đó là vừa đẹp luôn đúng không?",
+   "À, hay đấy. Đi thử xem sao. Ngày thứ hai vào buổi chiều mình sẽ đi bảo tàng mỹ thuật. Chỗ gần ngôi chùa hình như gần bảo tàng mỹ thuật đúng không? Mình đi chụp ảnh hoàng hôn có ngôi chùa đi.",
+   "Hay đấy. Em thấy ngắm hoàng hôn lặn xuống biển từ trên cao cũng tuyệt, nhưng chỗ đó hơi xa một chút nhỉ.",
+   "Hai người sẽ đi ngắm hoàng hôn ở đâu vào ngày thứ hai?"
+  ],
+  "options_vi": [
+   "Đường Yuuhi",
+   "Nishigaoka",
+   "Công viên Sakura",
+   "Higashiyama"
+  ],
+  "explain_vi": "Vào ngày thứ hai, người nam đề xuất sau khi đi bảo tàng mỹ thuật sẽ đến địa điểm gần ngôi chùa để chụp ảnh hoàng hôn: 「お寺の近くっていう所、美術館から近いんじゃない~お寺を入れたタ焼けの写真を撮りに行こうよ」 (Chỗ gần ngôi chùa hình như gần bảo tàng mỹ thuật đúng không? Mình đi chụp ảnh hoàng hôn có ngôi chùa đi). Người nữ đồng ý và từ bỏ lựa chọn ngọn núi cao vì ở xa: 「いいね。高い所から海に沈む夕日を見るのもいいと思うんだけど、そっちはちょっと場所が離れているしね」. Nơi có ngôi chùa trong phần giới thiệu của radio chính là ngọn núi nhỏ 「にしがおか」. Do đó, đáp án đúng là phương án số 2.",
+  "traps_vi": "Phương án 1: 「夕日通り」 là con đường dọc bãi biển mà hai người đã quyết định đi dạo vào ngày thứ nhất.\nPhương án 3: 「さくら公園」 có cảnh hoàng hôn trên mặt hồ, chỉ được người nam nhắc đến lúc đầu nhưng cả hai không chọn đi vào ngày thứ hai.\nPhương án 4: 「東山」 là nơi đi ô tô lên cao ngắm biển, người nữ thấy ý tưởng cũng hay nhưng đã gạt đi vì khoảng cách quá xa (「場所が離れている」).",
+  "vocab": [
+   {
+    "w": "麓",
+    "r": "ふもと",
+    "vi": "chân núi"
+   },
+   {
+    "w": "沈む",
+    "r": "しずむ",
+    "vi": "lặn, chìm xuống"
+   },
+   {
+    "w": "眺める",
+    "r": "ながめる",
+    "vi": "ngắm nhìn, nhìn ra xa"
+   },
+   {
+    "w": "夕焼け",
+    "r": "ゆうやけ",
+    "vi": "hoàng hôn, ráng chiều"
+   },
+   {
+    "w": "離れる",
+    "r": "はなれる",
+    "vi": "cách xa, rời xa"
+   }
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "n2-2026-07-m3-1": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 2,
+    "new": "dù không có nước bọt vẫn nổi lên như thể dùng bàn chải đánh răng với kem đánh răng vậy",
+    "why": "Nhầm id — xem fix thực sự bên dưới; dòng này thuộc câu 2, không phải câu 1",
+    "old": "dù không có nước bọt vẫn nổi lên như thể dùng bàn chải đánh răng với kem đánh răng vậy"
+   }
+  ]
+ },
+ "n2-2026-07-m3-2": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 0,
+    "new": "Viên đánh răng chỉ cần nhai vài lần là dù không có nước vẫn nổi bọt lên như thể dùng bàn chải chà với kem đánh răng vậy.",
+    "why": "「水がなくても」= không có nước (không phải 'nước bọt'); 「泡がたちます」= nổi bọt (foam), không phải 'nổi lên'; 「歯ブラシでこすった時」= khi chà bằng bàn chải — cần dịch đủ động từ 'chà'.",
+    "old": "Viên đánh răng chỉ cần nhai vài lần là dù không có nước bọt vẫn nổi lên như thể dùng bàn chải đánh răng với kem đánh răng vậy."
+   }
+  ]
+ },
+ "n2-2026-07-m3-3": {
+  "ok": true,
+  "fixes": []
+ },
+ "n2-2026-07-m3-4": {
+  "ok": false,
+  "fixes": [
+   {
+    "field": "script_vi",
+    "i": 0,
+    "new": "khiến tôi thấy họ vô cùng đáng tin cậy và vững vàng",
+    "why": "「頼もしく思いました」= cảm thấy (người khác) đáng tin cậy/vững vàng, không phải người nói 'vững tâm và tự hào'.",
+    "old": "khiến tôi thấy vô cùng vững tâm và tự hào"
+   }
+  ]
+ }
+}

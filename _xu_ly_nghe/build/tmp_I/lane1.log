@@ -1,0 +1,33 @@
+﻿[2026-11-25T07:13:17] BAT DAU 2018-12,2016-07,2015-07,2014-12,2011-07,2019-12,2010-12
+usage: cat_theo_moc.py [-h] [--dry-run]
+                       {2010-07,2010-12,2011-07,2011-12,2012-07,2012-12,2013-07,2013-12,2014-07,2014-12,2015-07,2015-12,2016-07,2016-12,2017-07,2017-12,2018-07,2018-12,2019-07,2019-12,2020-12,2021-07,2021-12,2022-07,2022-12,2023-07,2023-12,2024-07,2024-12,2025-07,2025-12,2026-07}
+cat_theo_moc.py: error: argument ky: invalid choice: '2018-12,2016-07,2015-07,2014-12,2011-07,2019-12,2010-12' (choose from 2010-07, 2010-12, 2011-07, 2011-12, 2012-07, 2012-12, 2013-07, 2013-12, 2014-07, 2014-12, 2015-07, 2015-12, 2016-07, 2016-12, 2017-07, 2017-12, 2018-07, 2018-12, 2019-07, 2019-12, 2020-12, 2021-07, 2021-12, 2022-07, 2022-12, 2023-07, 2023-12, 2024-07, 2024-12, 2025-07, 2025-12, 2026-07)
+[2026-11-25T07:13:17] XONG 2018-12,2016-07,2015-07,2014-12,2011-07,2019-12,2010-12 exit=2
+[2026-11-25T07:13:17] HET LUONG
+[2026-11-25T07:13:32] BAT DAU 2018-12
+pass1: Whisper 4 × 4s
+2018-12 {"status": "đã cắt, còn lỗi kiểm", "files": 34, "check": {"DUNG": 28, "SAI": 0, "KHONG_RO": 6}, "validator": ["m1-intro.mp3 timeline"], "unclear": [], "ratios": [], "notes": ["m1-intro: tạo 1 s lặng vì chuông bắt đầu ngay ở giây 0", "m2-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m3-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m4-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m5-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn"]}
+[2026-11-25T07:22:20] XONG 2018-12 exit=1
+[2026-11-25T07:22:20] BAT DAU 2016-07
+pass1: Whisper 58 × 4s
+pass2: Whisper 17 × 4s
+2016-07 {"status": "đạt", "files": 36, "check": {"DUNG": 30, "SAI": 0, "KHONG_RO": 6}, "validator": [], "unclear": [], "ratios": [], "notes": ["m1-intro: phần trước câu 1, không thấy lời xướng 問題1", "m2-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m3-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m4-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m5-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn"]}
+[2026-11-25T07:50:41] XONG 2016-07 exit=0
+[2026-11-25T07:50:41] BAT DAU 2015-07
+pass1: Whisper 64 × 4s
+pass2: Whisper 35 × 4s
+2015-07 {"status": "đạt", "files": 36, "check": {"DUNG": 28, "SAI": 0, "KHONG_RO": 8}, "validator": [], "unclear": [], "ratios": [], "notes": ["m1-intro: phần trước câu 1, không thấy lời xướng 問題1", "m2-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m3-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m4-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m5-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn"]}
+[2026-11-25T08:24:58] XONG 2015-07 exit=0
+[2026-11-25T08:24:58] BAT DAU 2014-12
+2014-12 {"status": "đạt", "files": 36, "check": {"DUNG": 29, "SAI": 0, "KHONG_RO": 7}, "validator": [], "unclear": [], "ratios": [], "notes": ["m1-intro: phần trước câu 1, không thấy lời xướng 問題1", "m2-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m3-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m4-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m5-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn"]}
+[2026-11-25T08:24:59] XONG 2014-12 exit=0
+[2026-11-25T08:24:59] BAT DAU 2011-07
+2011-07 {"status": "luồng khác đang chạy", "pid": 27912}
+[2026-11-25T08:25:00] XONG 2011-07 exit=0
+[2026-11-25T08:25:00] BAT DAU 2019-12
+2019-12 {"status": "đạt", "files": 34, "check": {"DUNG": 25, "SAI": 0, "KHONG_RO": 9}, "validator": [], "unclear": [], "ratios": [], "notes": ["m1-intro: xác định bằng lời hướng dẫn/ví dụ", "m2-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m3-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m4-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m5-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn"]}
+[2026-11-25T08:25:00] XONG 2019-12 exit=0
+[2026-11-25T08:25:00] BAT DAU 2010-12
+2010-12 {"status": "đã cắt, còn lỗi kiểm", "files": 36, "check": {"DUNG": 28, "SAI": 0, "KHONG_RO": 8}, "validator": [], "unclear": [], "ratios": [{"id": "n2-2010-12-m2-6", "ratio": 1.199, "reason": null}, {"id": "n2-2010-12-m4-12", "ratio": 1.036, "reason": null}], "notes": ["m1-intro: phần trước câu 1, không thấy lời xướng 問題1", "m3-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m4-intro: 1 s lặng trong khoảng trước số câu, không thấy lời hướng dẫn", "m5-intro: xác định bằng lời hướng dẫn/ví dụ"]}
+[2026-11-25T08:25:01] XONG 2010-12 exit=1
+[2026-11-25T08:25:01] HET LUONG
