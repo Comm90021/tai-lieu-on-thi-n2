@@ -1,0 +1,376 @@
+{
+ "q": [
+  {
+   "no": 31,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "Đối với / ở",
+     "dung": false,
+     "ly_do": "Mẫu `には` dùng để chỉ đối tượng hoặc mục đích, không kết hợp với đuôi câu `〜のことだ` để nêu định nghĩa khái niệm."
+    },
+    {
+     "so": 2,
+     "nghia": "Định nghĩa: Cái gọi là... / Nghĩa là...",
+     "dung": true,
+     "ly_do": "Mẫu câu `AとはBのことだ` dùng để định nghĩa hoặc giải thích ý nghĩa của một từ ngữ hay khái niệm (ở đây định nghĩa về thiệp chúc mừng năm mới)."
+    },
+    {
+     "so": 3,
+     "nghia": "Với tư cách là / xét về mặt",
+     "dung": false,
+     "ly_do": "Mẫu `としては` dùng để chỉ tư cách, vai trò hoặc lập trường đánh giá, không dùng cho việc định nghĩa từ vựng."
+    },
+    {
+     "so": 4,
+     "nghia": "Tùy vào...",
+     "dung": false,
+     "ly_do": "Mẫu `によっては` biểu thị sự thay đổi hoặc trường hợp cá biệt tùy theo đối tượng, không hợp ngữ cảnh giải thích khái niệm."
+    }
+   ],
+   "cau_dung": "年賀状とは、新年を祝う言葉を書いて送るはがきや手紙のことだ。",
+   "ghi_nho": "〜とは〜のことだ：Nghĩa là... (dùng để định nghĩa, giải thích khái niệm)."
+  },
+  {
+   "no": 32,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "Lỡ / vô tình",
+     "dung": false,
+     "ly_do": "Phó từ `つい` diễn tả hành động lỡ làm do không kìm chế được, không dùng để bổ nghĩa mức độ cho động từ chỉ trạng thái giống nhau như `似ている（にている）`."
+    },
+    {
+     "so": 2,
+     "nghia": "Một chút cũng không",
+     "dung": false,
+     "ly_do": "Phó từ `ちっとも` bắt buộc phải đi kèm với dạng phủ định `〜ない` mang nghĩa hoàn toàn không, không thể đi với câu khẳng định."
+    },
+    {
+     "so": 3,
+     "nghia": "Đến mức như thế",
+     "dung": false,
+     "ly_do": "Từ `それほど` thường đi với vị ngữ phủ định `〜ない` để diễn tả không đến mức độ đó, không phù hợp ở câu khẳng định này."
+    },
+    {
+     "so": 4,
+     "nghia": "Quá đỗi / hết sức",
+     "dung": true,
+     "ly_do": "Phó từ `あまりにも` diễn tả mức độ quá mức bình thường, nhấn mạnh việc người bố trong ảnh giống tôi đến mức ngỡ ngàng."
+    }
+   ],
+   "cau_dung": "父の若いころのアルバムを見た。写真に写る父があまりにも私に似ていて、自分の写真かと思ってしまった。",
+   "ghi_nho": "あまりにも：Quá mức, quá đỗi (vượt xa mức bình thường)."
+  },
+  {
+   "no": 33,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "Chỉ (bằng trạng thái ăn sống)",
+     "dung": true,
+     "ly_do": "Trợ từ `で` chỉ cách thức hoặc trạng thái `生で（なまで）` (ăn sống) kết hợp với `しか〜ない` mang nghĩa trước nay chỉ toàn ăn theo cách ăn sống chứ chưa từng ăn cách khác."
+    },
+    {
+     "so": 2,
+     "nghia": "Chỉ (đi với trợ từ に)",
+     "dung": false,
+     "ly_do": "Trợ từ `に` không kết hợp với `生（なま）` để chỉ trạng thái chế biến hoặc cách ăn uống (`生に（なまに）` là cách dùng sai)."
+    },
+    {
+     "so": 3,
+     "nghia": "Toàn là / chỉ toàn (với で)",
+     "dung": false,
+     "ly_do": "Phó từ `ばかり` thường diễn tả tần suất hoặc hành vi lặp đi lặp lại nhiều lần, không kết hợp với thể phủ định kinh nghiệm `食べたことがない（たべたことがない）`."
+    },
+    {
+     "so": 4,
+     "nghia": "Toàn là / chỉ toàn (với に)",
+     "dung": false,
+     "ly_do": "Sai cả về cách dùng trợ từ `に` trước `生（なま）` lẫn sự kết hợp không tự nhiên của `ばかり` với cấu trúc kinh nghiệm phủ định."
+    }
+   ],
+   "cau_dung": "昨日、きゅうりを炒めて食べてみた。今まできゅうりは生ででしか食べたことがなかったが、炒めてもおいしかった。",
+   "ghi_nho": "Nでしか〜ない：Chỉ bằng N / chỉ trong trạng thái N (生で（なまで）しか：chỉ ăn sống)."
+  },
+  {
+   "no": 34,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "Cho đến mức / đến tận",
+     "dung": false,
+     "ly_do": "Mẫu `までは` chỉ giới hạn phạm vi hoặc mức độ tới hạn, không dùng để tạo mệnh đề giả định mong muốn."
+    },
+    {
+     "so": 2,
+     "nghia": "Chỉ với / chỉ bằng",
+     "dung": false,
+     "ly_do": "Mẫu `だけで` mang nghĩa chỉ cần hoặc chỉ với, không tạo nên cấu trúc giả định điều ước muốn khó thành."
+    },
+    {
+     "so": 3,
+     "nghia": "Nếu có thể... thì",
+     "dung": true,
+     "ly_do": "Cấu trúc động từ thể khả năng kết hợp với `ものなら` dùng để giả định một điều gần như không thể thực hiện được (`代われるものなら（かわれるものなら）`: nếu có thể thay thế được) để bày tỏ mong ước tha thiết."
+    },
+    {
+     "so": 4,
+     "nghia": "Một khi đã... thì",
+     "dung": false,
+     "ly_do": "Mẫu `からには` diễn tả ý nghĩa một khi sự thật đã xảy ra thì phải có trách nhiệm hoặc quyết tâm làm gì đó, không phù hợp với giả định ước muốn."
+    }
+   ],
+   "cau_dung": "熱を出してつらそうにしている息子を見て、代われるものなら代わってやりたいと思った。",
+   "ghi_nho": "V可能形（かのうけい）＋ものなら：Nếu có thể... thì muốn (giả định điều khó thành hiện thực)."
+  },
+  {
+   "no": 35,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "So với...",
+     "dung": false,
+     "ly_do": "Mẫu `に比べて（にくらべて）` dùng để so sánh sự khác nhau giữa hai đối tượng, không hợp nghĩa thu thập tài liệu theo đề tài."
+    },
+    {
+     "so": 2,
+     "nghia": "Nhân dịp / khi làm việc trọng đại",
+     "dung": false,
+     "ly_do": "Mẫu `に際して（にさいして）` dùng khi chuẩn bị bắt đầu một sự kiện đặc biệt, trang trọng, không dùng chỉ căn cứ thu thập tài liệu."
+    },
+    {
+     "so": 3,
+     "nghia": "Cùng với / kéo theo",
+     "dung": false,
+     "ly_do": "Mẫu `に伴って（にともなって）` diễn tả sự việc biến đổi đồng thời kéo theo sự thay đổi khác, không mang nghĩa dựa theo định hướng."
+    },
+    {
+     "so": 4,
+     "nghia": "Dựa theo / bám sát theo",
+     "dung": true,
+     "ly_do": "Mẫu `に沿って（にそって）` mang nghĩa bám sát theo một đề tài, kế hoạch hoặc phương châm đã định (ở đây là bám sát chủ đề tự chọn để thu thập tài liệu)."
+    }
+   ],
+   "cau_dung": "この授業では、各自が自分で選んだテーマに沿って資料を集めてレポートにまとめます。",
+   "ghi_nho": "Nに沿って（にそって）：Dựa theo / bám sát theo (tiêu chuẩn, đề tài, phương châm)."
+  },
+  {
+   "no": 36,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "Liệu có đọc đến hay không",
+     "dung": false,
+     "ly_do": "Đuôi câu kết hợp `〜か` với `言われた（いわれた）` biểu thị việc bị người khác hỏi một câu nghi vấn, không đúng ngữ cảnh giáo viên dặn dò nhiệm vụ học tập."
+    },
+    {
+     "so": 2,
+     "nghia": "Hãy đọc đến đây mau (mệnh lệnh suồng sã)",
+     "dung": false,
+     "ly_do": "Thể mệnh lệnh trực tiếp `読んでこい（よんでこい）` khi dẫn lại lời nói phải có trợ từ trích dẫn `と` (`読んでこいと言われた（よんでこいといわれた）`), không thể ghép trực tiếp."
+    },
+    {
+     "so": 3,
+     "nghia": "Được dặn là hãy đọc sẵn",
+     "dung": true,
+     "ly_do": "Mẫu `V-る／V-ない＋ように言われる（いわれる）` dùng để truyền đạt lại một mệnh lệnh hoặc lời nhắc nhở gián tiếp; kết hợp với `読んでおく（よんでおく）` chỉ việc đọc chuẩn bị trước."
+    },
+    {
+     "so": 4,
+     "nghia": "Hãy đọc sẵn đi (mệnh lệnh nhẹ)",
+     "dung": false,
+     "ly_do": "Dạng mệnh lệnh trực tiếp `読んでおきなさい（よんでおきなさい）` muốn nối với `言われた（いわれた）` thì bắt buộc phải có trợ từ trích dẫn `と` đứng trước."
+    }
+   ],
+   "cau_dung": "先生に、次の授業までに教科書の30ページまで読んでおくように言われた。",
+   "ghi_nho": "Vる／Vない＋ように言われる（いわれる）：Được dặn / được yêu cầu làm gì (truyền đạt chỉ thị gián tiếp)."
+  },
+  {
+   "no": 37,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "Nếu giả sử chỉ trở nên...",
+     "dung": false,
+     "ly_do": "Đuôi câu `〜とすると` diễn tả điều kiện giả định (nếu giả sử...), không thể đi cùng với vế sau có `〜も` để tạo mẫu câu bổ sung tích lũy."
+    },
+    {
+     "so": 2,
+     "nghia": "Không chỉ trở nên... mà còn",
+     "dung": true,
+     "ly_do": "Mẫu câu `〜だけでなく〜も` mang nghĩa không những... mà còn; đi với sự thay đổi thể trạng tự nhiên của cơ thể là `丈夫になる（じょうぶになる）` rất chuẩn xác."
+    },
+    {
+     "so": 3,
+     "nghia": "Nếu giả sử chỉ làm cho...",
+     "dung": false,
+     "ly_do": "Vừa sai cách diễn đạt tự nhiên về sức khỏe (cơ thể tự khỏe lên phải dùng `なる`, không dùng `体が丈夫にする（からだがじょうぶにする）`), vừa sai ý nghĩa giả định của `とすると`."
+    },
+    {
+     "so": 4,
+     "nghia": "Không chỉ làm cho...",
+     "dung": false,
+     "ly_do": "Dùng sai động từ `する`, vì chủ ngữ là `体（からだ）` tự biến đổi tích cực thì phải dùng `体が丈夫になる（からだがじょうぶになる）` thay vì tha động từ `する`."
+    }
+   ],
+   "cau_dung": "娘は一年前から水泳を習っている。水泳を始めてから体が丈夫になっただけでなく、精神的にも強くなったと思う。",
+   "ghi_nho": "〜だけでなく〜も：Không chỉ... mà còn...; 丈夫になる（じょうぶになる）：Trở nên khỏe mạnh."
+  },
+  {
+   "no": 38,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "Không thể tấn công hết",
+     "dung": false,
+     "ly_do": "Mẫu `しきれない` diễn tả việc không thể hoàn tất hoặc quá nhiều không xuể, không phù hợp để nói về điều luật thi đấu."
+    },
+    {
+     "so": 2,
+     "nghia": "Có nguy cơ / e rằng sẽ tấn công",
+     "dung": false,
+     "ly_do": "Mẫu `しかねない` diễn tả khả năng có thể xảy ra một kết quả xấu ngoài ý muốn, không dùng để quy định điều cấm kỵ."
+    },
+    {
+     "so": 3,
+     "nghia": "Hết cách / không còn cách nào để tấn công",
+     "dung": false,
+     "ly_do": "Mẫu `しようがない` biểu thị sự bất lực không có phương pháp giải quyết, không thể hiện quy tắc hay luật lệ thể thao."
+    },
+    {
+     "so": 4,
+     "nghia": "Không được phép tấn công",
+     "dung": true,
+     "ly_do": "Mẫu `V-てはならない` mang sắc thái cấm đoán tuyệt đối, mang tính quy định, chuyên dùng trong văn bản nội quy và luật lệ thi đấu."
+    }
+   ],
+   "cau_dung": "ボクシングには、背中を攻撃してはならないというルールがある。",
+   "ghi_nho": "Vてはならない：Không được phép làm gì (dùng trong luật lệ, quy định)."
+  },
+  {
+   "no": 39,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "Quý khách làm (tôn kính ngữ)",
+     "dung": false,
+     "ly_do": "Động từ `なさいます` là tôn kính ngữ dùng cho hành động của đối phương, không được dùng để nói về hành động tiếp nhận của nhân viên khách sạn."
+    },
+    {
+     "so": 2,
+     "nghia": "Làm giúp / tặng cho",
+     "dung": false,
+     "ly_do": "Động từ `差し上げます（さしあげます）` là khiêm nhường ngữ mang nghĩa làm điều gì đó cho đối phương hoặc trao tặng, không dùng cho ngữ cảnh tiếp nhận yêu cầu đặt chỗ."
+    },
+    {
+     "so": 3,
+     "nghia": "Chúng tôi xin tiếp nhận ạ",
+     "dung": true,
+     "ly_do": "Động từ `承ります（うけたまわります）` là khiêm nhường ngữ của `受ける（うける）` hoặc `聞く（きく）`, dùng khi nhân viên khách sạn lịch sự tiếp nhận việc đặt phòng của khách."
+    },
+    {
+     "so": 4,
+     "nghia": "Quý khách đến (tôn kính ngữ)",
+     "dung": false,
+     "ly_do": "Cụm `お越しになります（おこしになります）` là tôn kính ngữ của `来る（くる）`, không phù hợp để trả lời cho câu hỏi có thể nhận đặt phòng hay không."
+    }
+   ],
+   "cau_dung": "はい、承ります。",
+   "ghi_nho": "承る（うけたまわる）：Khiêm nhường ngữ của 受ける（うける） / 聞く（きく） (xin tiếp nhận / xin nghe)."
+  },
+  {
+   "no": 40,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "Đang làm sẵn cũng được",
+     "dung": false,
+     "ly_do": "Cụm `作っていてもいい（つくっていてもいい）` biểu thị trạng thái đang làm hoặc sự cho phép tiếp tục hành động, không đưa ra hướng giải quyết khi không tìm mua được bàn."
+    },
+    {
+     "so": 2,
+     "nghia": "Tự làm luôn là xong chứ sao",
+     "dung": true,
+     "ly_do": "Mẫu câu `V-てしまえばいい` diễn tả giải pháp đơn giản, dứt khoát ('cứ làm luôn đi là xong'), rất phù hợp với phát hiện bất chợt của người nói."
+    },
+    {
+     "so": 3,
+     "nghia": "Giá mà được làm sẵn thì tốt",
+     "dung": false,
+     "ly_do": "Mẫu `作ってあるといい（つくってあるといい）` biểu thị mong muốn có ai đó chuẩn bị sẵn từ trước, không thể hiện được quyết định tự tay làm đồ của bản thân."
+    },
+    {
+     "so": 4,
+     "nghia": "Nếu thử làm thì được",
+     "dung": false,
+     "ly_do": "Cụm `作ってみるならいい（つくってみるならいい）` mang tính điều kiện đối đáp với đề xuất của người khác, không tự nhiên trong câu tự nói với chính mình để giải quyết vấn đề."
+    }
+   ],
+   "cau_dung": "イメージに合うテーブルがどこにも売っていなくてあきらめかけていたが、あるとき、「ないんだったら自分で作ってしまえばいいんじゃないか」と気づいて、作ることにした。",
+   "ghi_nho": "Vてしまえばいい：Cứ làm luôn là xong / chỉ cần làm luôn là được (giải pháp dứt khoát, đơn giản)."
+  },
+  {
+   "no": 41,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "Không thể không tra cứu",
+     "dung": true,
+     "ly_do": "Mẫu `V-ずにはいられない` diễn tả cảm xúc hoặc thói quen thôi thúc khiến bản thân không kìm nén được mà buộc phải làm việc đó (ở đây là hễ thắc mắc là phải tra cứu ngay)."
+    },
+    {
+     "so": 2,
+     "nghia": "Chắc chắn là không tra cứu",
+     "dung": false,
+     "ly_do": "Mẫu `に違いない（にちがいない）` dùng để đưa ra phán đoán chắc chắn mang tính khách quan về người khác hoặc sự việc bên ngoài, không dùng cho hành vi chủ động của bản thân `私（わたし）`."
+    },
+    {
+     "so": 3,
+     "nghia": "Có vẻ không tra cứu",
+     "dung": false,
+     "ly_do": "Mẫu `そうにない` diễn tả suy đoán từ vẻ bề ngoài về khả năng xảy ra của một sự việc, không dùng để nói về thói quen của chính bản thân người nói."
+    },
+    {
+     "so": 4,
+     "nghia": "Dù có tra cứu cũng vô ích",
+     "dung": false,
+     "ly_do": "Mẫu `V-ても始まらない（てもはじまらない）` mang nghĩa dù có làm thì cũng chẳng giải quyết được gì, mâu thuẫn với vế sau nói về việc mất nhiều thời gian đọc sách."
+    }
+   ],
+   "cau_dung": "私は、本を読んでいて気になることがあると調べずにはいられない。だから、一冊読み終わるのにどうしても時間がかかる。",
+   "ghi_nho": "Vない形（ないけい）＋ずにはいられない：Không thể không... / Không kìm nén được việc... (lưu ý する -> せずにはいられない)."
+  },
+  {
+   "no": 42,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "Không đời nào họ chịu nói cho đâu",
+     "dung": true,
+     "ly_do": "Chủ thể cung cấp thông tin là ngân hàng đối với người hỏi nên dùng `教えてくれる（おしえてくれる）`, kết hợp với `はずがない` mang nghĩa chắc chắn không đời nào có chuyện ngân hàng tiết lộ mã bí mật qua điện thoại."
+    },
+    {
+     "so": 2,
+     "nghia": "Không đời nào được nói cho",
+     "dung": false,
+     "ly_do": "Cụm `教えてもらう（おしえてもらう）` lấy người nghe làm chủ thể nhận hành động, khi gắn với phán đoán phủ định mạnh mẽ `絶対〜はずがない（ぜったい〜はずがない）` về quy định bảo mật thì không tự nhiên bằng góc nhìn của ngân hàng."
+    },
+    {
+     "so": 3,
+     "nghia": "Họ chưa bao giờ nói cho",
+     "dung": false,
+     "ly_do": "Mẫu `〜たことがない` chỉ trải nghiệm trong quá khứ, không ăn khớp với mệnh đề giả định về hành động chưa xảy ra `聞いても（きいても）` (dù có hỏi)."
+    },
+    {
+     "so": 4,
+     "nghia": "Mình chưa từng được nói cho",
+     "dung": false,
+     "ly_do": "Mẫu `〜たことがない` chỉ kinh nghiệm cá nhân trong quá khứ, không thể đi sau mệnh đề giả định tương lai `聞いても（きいても）`."
+    }
+   ],
+   "cau_dung": "え、そんな大事な情報、忘れちゃったの? 電話で聞いても絶対教えてくれるはずがないよ。",
+   "ghi_nho": "〜はずがない：Không đời nào / Chắc chắn không thể...; Vてくれる：Ai đó làm việc gì cho mình."
+  }
+ ]
+}

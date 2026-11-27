@@ -1,0 +1,128 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2017 (n2-2017-07)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+昔話というのは、最初はほんの少数の人が聞き、そのなかの一人か二人がおぼえて、次の世代の人に話
+し、そして次へと語られてきました。同じ話でも変わってくるのが当たり前です。聞き手の反応によって、面白いところがくわしく語られ、退屈な部分は省かれ、物語としての形がととのってきます。だから面白いはずです。でも、教訓やお説教をつけ加え、つまらなくしてしまう場合もあるようです。
+(中川李枝子『絵本と私』による)
+(注)教訓:道徳的な教え
+--- Bản dịch tiếng Việt của web ---
+(1) Truyện cổ tích ban đầu chỉ một số ít người nghe, một hai người trong đó nhớ lại, kể cho thế hệ sau, rồi kể tiếp. Cùng một câu chuyện nhưng thay đổi là điều đương nhiên. Tùy phản ứng của người nghe, chỗ thú vị được kể chi tiết, chỗ chán thì lược bỏ, và hình thức câu chuyện dần chỉnh tề. Vì vậy nó hẳn là thú vị. Nhưng đôi khi người ta thêm bài học, lời giáo huấn nên làm nó nhạt nhẽo. (Nakagawa Rieko, "Sách tranh và tôi") (Chú thích) 教訓: lời dạy đạo đức.
+--- Câu 55 ---
+Câu đề: 筆者によると、昔話が面白いのはなぜか。
+  1. 話し手が面白いと思う部分だけが伝えられてきたから
+  2. 話し手がつまらないと思う部分も面白く語られてきたから
+  3. 聞き手にとって面白い部分が残され伝えられてきたから
+  4. 聞き手にとってためになる内容がうまく加えてあるから
+ĐÁP ÁN CHÍNH THỨC: 3 (聞き手にとって面白い部分が残され伝えられてきたから)
+Web dịch câu hỏi: Truyện cổ tích thú vị vì phần thú vị đối với người nghe được giữ lại và truyền tiếp.
+Web lời giải ngắn: Đáp án đúng là ③: 聞き手にとって面白い部分が残され伝えられてきたから. Chọn 3: 聞き手にとって面白い部分が残され伝えられてきたから.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)以下は、ある図書館に届いたメールである。
+村中市立南図書館ご担当者様
+自習室をいつも利用している者ですが、お願いがあってメールしました。
+最近、大声で話しながら作業をしているグループが増えており、自分の調べものに集中できず困っています。図書館の資料を利用して調べものをしているようなので、注意することもできません。グループ用の自習室を別に作るなどの対処をしていただくことはできないでしょうか。
+ご検討どうぞよろしくお願いいたします。
+鈴木正子
+--- Bản dịch tiếng Việt của web ---
+(2) Dưới đây là thư gửi đến một thư viện. Kính gửi người phụ trách Thư viện Nam thành phố Muranaka. Tôi là người thường dùng phòng tự học, xin gửi thư vì có một đề nghị.
+Gần đây nhóm vừa nói chuyện lớn tiếng vừa làm việc tăng lên, tôi không tập trung tra cứu được nên rất phiền. Có vẻ họ đang dùng tài liệu thư viện để tra cứu nên tôi cũng không thể nhắc nhở. Xin hỏi thư viện có thể xử lý, chẳng hạn làm phòng tự học riêng cho nhóm không? Xin cân nhắc. Suzuki Masako.
+--- Câu 56 ---
+Câu đề: このメールを書いた人は、自習室のどのような問題を指摘しているか。
+  1. 利用者がグループで調べものをしていること
+  2. 話しながら作業しているグループが多いこと
+  3. グループ用の自習室を適切に使用していないこと
+  4. 図書館の資料を使わずに作業しているグループがあること
+ĐÁP ÁN CHÍNH THỨC: 2 (話しながら作業しているグループが多いこと)
+Web dịch câu hỏi: Người viết chỉ ra vấn đề: có nhiều nhóm vừa nói chuyện vừa làm việc.
+Web lời giải ngắn: Đáp án đúng là ②: 話しながら作業しているグループが多いこと. Chọn 2: 話しながら作業しているグループが多いこと.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)以下は、ある会社で回覧された文書である。2017年6月12日社員各位会計課長三村株式会社製「はさみSB-A」の回収・交換について
+三村株式会社より、「はさみSB-A」に欠陥が発見されたため全製品を回収し、交換を行うとの発表がありました。
+会計課で調べたところ購入記録がありましたので、三村株式会社に交換を依頼します。つきましては、各課で「はさみSB-A」をまとめて会計課までお持ちください。6月22日(木)に発送を予定しているため、必ず6月21日(水)までにお持ちください。ご協力よろしくお願いいたします。以上
+--- Bản dịch tiếng Việt của web ---
+(3) Dưới đây là văn bản lưu hành trong một công ty. Ngày 12/6/2017. Gửi toàn thể nhân viên. Trưởng phòng Kế toán. Về việc thu hồi, đổi "kéo SB-A" của Công ty cổ phần Mimura.
+Công ty Mimura thông báo đã phát hiện khuyết tật ở "kéo SB-A" nên sẽ thu hồi toàn bộ sản phẩm và đổi. Phòng Kế toán kiểm tra thì có hồ sơ mua nên sẽ nhờ Mimura đổi. Vì vậy mỗi bộ phận xin tập trung "kéo SB-A" mang đến Phòng Kế toán. Dự kiến gửi đi thứ Năm 22/6, nên nhất định mang đến trước thứ Tư 21/6. Mong hợp tác.
+--- Câu 57 ---
+Câu đề: 「はさみSB-A」について、各課はどうするように言われているか。
+  1. 欠陥があるものを、6月21日までに会計課に渡す。
+  2. 欠陥があるものを、6月22日までに三村株式会社に発送する。
+  3. すべてを、6月21日までに会計課に渡す。
+  4. すべてを、6月22日までに三村株式会社に発送する。
+ĐÁP ÁN CHÍNH THỨC: 3 (すべてを、6月21日までに会計課に渡す。)
+Web dịch câu hỏi: Các bộ phận được yêu cầu mang tất cả (kéo SB-A) đến Phòng Kế toán trước 21/6.
+Web lời giải ngắn: Đáp án đúng là ③: すべてを、6月21日までに会計課に渡す。. Chọn 3: すべてを、6月21日までに会計課に渡す.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)
+笑顔がこころと体の健康に大事な役割を果たしていることが、多くの研究からわかってきている。笑顔はこころの健康指標になる。笑顔が出るのは、それだけ幸せだと感じているからだ。
+一方、笑顔になると幸せだという気持ちがわいてくるということもわかっている。同じ漫画を、意図的に笑顔を作って読んだときと、厳しい顔をして読んだときとでは、笑顔で読んだときの方が面白いという評価が高くなる。つまり笑顔になると、入ってくる情報がプラスの方面に偏るのだ。
+(大野裕日本経済新聞2015年4月3日付夕刊による)
+(注)健康指標:健康の程度を示すもの
+--- Bản dịch tiếng Việt của web ---
+(4) Nhiều nghiên cứu cho thấy nụ cười đóng vai trò quan trọng với sức khỏe tinh thần và cơ thể. Nụ cười là chỉ số (chú thích) sức khỏe tinh thần. Cười được là vì cảm thấy hạnh phúc ngần ấy.
+Mặt khác, cũng biết rằng khi cười thì tâm trạng hạnh phúc dâng lên. Khi đọc cùng một truyện tranh, lúc cố ý tạo nụ cười và lúc nghiêm mặt, thì lúc cười đánh giá là thú vị hơn. Tức là khi cười, thông tin đến lệch về phía tích cực. (Ono Yutaka, báo Nikkei 3/4/2015)
+--- Câu 58 ---
+Câu đề: 笑顔について、筆者はどのように述べているか。
+  1. 作った笑顔であっても、幸せな気持ちになれる。
+  2. 幸せだと感じていなければ、笑顔にはなれない。
+  3. 笑顔でいれば、周りの人にプラスの印象を与える。
+  4. 自然な笑顔は、作った笑顔よりも幸せな感情を伝える。
+ĐÁP ÁN CHÍNH THỨC: 1 (作った笑顔であっても、幸せな気持ちになれる。)
+Web dịch câu hỏi: Tác giả: dù là nụ cười gượng cũng có thể có cảm giác hạnh phúc.
+Web lời giải ngắn: Đáp án đúng là ①: 作った笑顔であっても、幸せな気持ちになれる。. Chọn 1: 作った笑顔であっても、幸せな気持ちになれる.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)
+そもそも働くとは「得る」ことなのでしょうか。
+私たちは働くとき、何らかの社会的役割を担っていて、その役割に応じた結果が求められます。そして、期待に応えたときに得られるものが報酬や自身の成長です。要するに、私たちは働くとき「得る」前に求められているものを「与える」ことになります。仕事の本質は得ることではなく、自分に求められているものを人に与える、すなわち「人の役に立つ」ことなのです。
+(山藤賢『社会人になるということ』による)
+(注1)担う:持つ (注2)報酬:ここでは、給料 (注3)本質:本来の性質
+--- Bản dịch tiếng Việt của web ---
+(5) Vốn dĩ làm việc có phải là "nhận" không? Khi làm việc, chúng ta đảm nhận (chú thích 1) vai trò xã hội nào đó, và được yêu cầu kết quả tương ứng vai trò. Và khi đáp ứng kỳ vọng thì nhận được thù lao (chú thích 2) và sự trưởng thành của bản thân. Tóm lại, khi làm việc ta "cho" điều được yêu cầu trước khi "nhận". Bản chất (chú thích 3) của công việc không phải nhận mà là cho người khác điều mình được yêu cầu, tức là "giúp ích cho người". (Yamafuji Ken)
+--- Câu 59 ---
+Câu đề: 筆者によると、働くとはどういうことか。
+  1. 社会から期待された役割を果たすこと
+  2. 仕事で得たものを人に与えること
+  3. 自身の社会的役割を探すこと
+  4. 自身の成長を求めること
+ĐÁP ÁN CHÍNH THỨC: 1 (社会から期待された役割を果たすこと)
+Web dịch câu hỏi: Làm việc là hoàn thành vai trò xã hội được kỳ vọng.
+Web lời giải ngắn: Đáp án đúng là ①: 社会から期待された役割を果たすこと. Chọn 1: 社会から期待された役割を果たすこと.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

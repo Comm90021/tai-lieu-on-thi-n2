@@ -1,0 +1,133 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2022 (n2-2022-12)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 43 ---
+Câu đề: 私はとにかく勉強が嫌いで、学校があまりすきではない子供だった。
+そんな ＿ ★ ＿ ＿ きっかけだった。
+  1. ある先生との
+  2. 教師になりたいと思ったのは
+  3. 私が
+  4. 出会いが
+ĐÁP ÁN CHÍNH THỨC: 2 (教師になりたいと思ったのは)
+Web dịch câu hỏi: Tôi ghét học, là đứa trẻ không thích trường. Chính cuộc gặp gỡ với một giáo viên nào đó là lý do tôi muốn làm giáo viên.
+Web lời giải ngắn: Đáp án đúng là ②: 教師になりたいと思ったのは. Thứ tự đúng: 私が → 教師になりたいと思ったのは → ある先生との → 出会いが. Câu có dạng "そんな私が...のは、ある先生との出会いがきっかけだった". Ô ★ ở đề gốc là chỗ thứ hai (教師になりたいと思ったのは).
+--- Câu 44 ---
+Câu đề: 若いときに努力して ＿ ＿ ★ ＿ なって必ず将来役に立つと思う。
+  1. 経験は
+  2. 目標を
+  3. 自信と
+  4. 達成した
+ĐÁP ÁN CHÍNH THỨC: 1 (経験は)
+Web dịch câu hỏi: Tôi nghĩ kinh nghiệm đạt được mục tiêu nhờ nỗ lực lúc còn trẻ sẽ trở thành sự tự tin và chắc chắn có ích trong tương lai.
+Web lời giải ngắn: Đáp án đúng là ①: 経験は. Thứ tự đúng: 目標を → 達成した → 経験は → 自信と. Ô ★ là 経験は.
+--- Câu 45 ---
+Câu đề: この町では、都心で家を借りる ＿ ＿ ★ ＿ 家が借りられる。
+  1. 場合
+  2. 半分程度の
+  3. 家賃で
+  4. と比べて
+ĐÁP ÁN CHÍNH THỨC: 2 (半分程度の)
+Web dịch câu hỏi: Ở thị trấn này, so với trường hợp thuê nhà ở trung tâm thành phố, có thể thuê nhà với tiền thuê khoảng một nửa.
+Web lời giải ngắn: Đáp án đúng là ②: 半分程度の. Thứ tự đúng: 場合 → と比べて → 半分程度の → 家賃で. Ô ★ là 半分程度の.
+--- Câu 46 ---
+Câu đề: ＿ ＿ ★ ＿ 酸素や栄養が十分に細胞に届かなくなってしまう。
+  1. 運ばれる
+  2. 悪くなると
+  3. 血液の流れが
+  4. 血液によって
+ĐÁP ÁN CHÍNH THỨC: 4 (血液によって)
+Web dịch câu hỏi: Khi dòng máu lưu thông kém đi, oxy và dưỡng chất được vận chuyển bởi máu sẽ không đến đủ tế bào.
+Web lời giải ngắn: Đáp án đúng là ④: 血液によって. Thứ tự đúng: 血液の流れが → 悪くなると → 血液によって → 運ばれる. Ô ★ là 血液によって.
+--- Câu 47 ---
+Câu đề: さくら駅周辺の再開発事業を行う ＿ ＿ ★ ＿ 予定だ。
+  1. さくら市は
+  2. に先立って
+  3. 関係者に対する
+  4. 説明会を開催する
+ĐÁP ÁN CHÍNH THỨC: 3 (関係者に対する)
+Web dịch câu hỏi: Trước khi tiến hành dự án tái phát triển khu vực quanh ga Sakura, thành phố Sakura dự định tổ chức buổi giải thích cho những người liên quan.
+Web lời giải ngắn: Đáp án đúng là ③: 関係者に対する. Thứ tự đúng: に先立って → さくら市は → 関係者に対する → 説明会を開催する. Ô ★ là 関係者に対する.
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、「（48）」から「（51）」の中に入る最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+現代人は座りすぎだとよく言われます。皆がずっと席に座ってパソコンで作業をしているという職場も珍しくないのではないでしょうか。座りすぎが様々な体の不調の原因になるという研究報告も（48）。座りすぎは、日本人の4人に1人が抱えているという腰の痛みの原因にもなると考えられています。
+座っている姿勢は体にあまり負担がかかっていないと思うかもしれません。（49）、座り方によっては、実は立っているときの2倍もの負担が腰にかかるのだそうです。座っている時間が長くなるほど、腰への負担も大きくなり、それが腰痛につながります。かといって、ずっと立ったまま仕事をするというのも現実的ではありません。長時間立っていると、足に疲れがたまってしまうという問題もあります。大切なのは、（50）姿勢を長く続けないことです。理想は30分に1回、少なくとも1時間に一回立って、少し動くのがいいとされています。
+実際に、仕事中に時々立って動くようにしてみた人の多くが、腰痛の改善や疲れを感じにくいといった効果を感じているようです。座りっぱなしを避け、時々立って体を動かすことは、気軽にできる腰痛対策であり、仕事中の集中力維持にもつながります。職場で座っている時間が長い人は、（51）。
+--- Bản dịch tiếng Việt của web ---
+Người ta thường nói người hiện đại ngồi quá nhiều. Những nơi làm việc mà mọi người ngồi cả ngày làm việc trên máy tính chắc không hiếm. Cũng có báo cáo nghiên cứu cho rằng ngồi quá nhiều là nguyên nhân của nhiều chứng khó chịu trong cơ thể (48). Ngồi quá nhiều còn được cho là nguyên nhân gây đau lưng, thứ mà 1 trong 4 người Nhật mắc phải.
+Có thể bạn nghĩ tư thế ngồi không tạo nhiều gánh nặng cho cơ thể. (49), tùy cách ngồi mà thực ra lưng chịu gánh nặng gấp 2 lần khi đứng. Ngồi càng lâu gánh nặng lên lưng càng lớn và dẫn đến đau lưng. Nhưng đứng làm việc suốt cũng không thực tế. Đứng lâu thì chân tích mỏi. Điều quan trọng là không duy trì lâu một (50) tư thế. Lý tưởng là cứ 30 phút, ít nhất 1 giờ một lần đứng dậy cử động một chút.
+Thực tế nhiều người thử thỉnh thoảng đứng dậy cử động khi làm việc cảm thấy hiệu quả như đỡ đau lưng, ít mệt. Tránh ngồi suốt, thỉnh thoảng đứng dậy vận động là biện pháp chống đau lưng dễ làm, cũng giúp giữ sự tập trung khi làm việc. Người ngồi lâu ở nơi làm việc, hãy (51).
+--- Câu 48 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 増えそうでした
+  2. 増えてきました
+  3. 増えていきました
+  4. 増えたところでした
+ĐÁP ÁN CHÍNH THỨC: 2 (増えてきました)
+Web dịch câu hỏi: Ngay sau là "có báo cáo nghiên cứu cho rằng ngồi quá nhiều gây ra nhiều bất ổn thể chất". Dạng hoàn thành hiện tại "ngày càng có nhiều".
+Web lời giải ngắn: Đáp án đúng là ②: 増えてきました. 増えてきました: đã tăng dần lên (xu hướng đến hiện tại). Chọn 2.
+--- Câu 49 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. つまり
+  2. しかも
+  3. ところが
+  4. というのは
+ĐÁP ÁN CHÍNH THỨC: 3 (ところが)
+Web dịch câu hỏi: Câu trước: "có thể nghĩ ngồi không gây gánh nặng", câu sau lại nói ngược: "tùy cách ngồi, thực ra gánh nặng lên eo gấp đôi khi đứng".
+Web lời giải ngắn: Đáp án đúng là ③: ところが. ところが: thế nhưng (đối lập bất ngờ). Chọn 3.
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 同じ
+  2. 違う
+  3. この
+  4. 以下の
+ĐÁP ÁN CHÍNH THỨC: 1 (同じ)
+Web dịch câu hỏi: "Điều quan trọng là không duy trì lâu một tư thế (cùng một)." Nói đến việc đứng/ngồi quá lâu đều không tốt.
+Web lời giải ngắn: Đáp án đúng là ①: 同じ. 同じ姿勢: cùng một tư thế. Chọn 1.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 試してもいいですか
+  2. 試したらいいのでしょうか
+  3. 試してみればよかったですか
+  4. 試してみてはいかがでしょうか。
+ĐÁP ÁN CHÍNH THỨC: 4 (試してみてはいかがでしょうか。)
+Web dịch câu hỏi: Cuối bài khuyên người ngồi lâu ở nơi làm việc: "xin hãy thử xem sao".
+Web lời giải ngắn: Đáp án đúng là ④: 試してみてはいかがでしょうか。. 試してみてはいかがでしょうか: thử xem sao nhé (đề nghị lịch sự). Chọn 4.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

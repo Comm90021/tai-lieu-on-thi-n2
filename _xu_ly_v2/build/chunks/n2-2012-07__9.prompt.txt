@@ -1,0 +1,150 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2012 (n2-2012-07)
+
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 右のベージは、観光客のための案内である。1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+京都楽遊パス
+京都楽遊パスで、京都を楽しもう!
+このパスがあると、こんなことができます。
+1 乗る 京都楽遊パス、地下鉄、JR 、私鉄に1日または2日間自由に乗車できます。
+(なお、市内でも長距離の場合は追加料金を払っていただくことがあります。
+パスについている楽遊オリジナルガイドブックでご確認ください。)
+2 見る 楽遊の表示がある博物館、美術館、寺院、庭園などで、このパスをお見せ
+ください。入場料が100円安くなります。
+3 買う 楽遊の表示がある店で2,000以上の買い物をすると、代金から5%割引きします。
+会計の前に、お店の人にパスをお見せてください。4 食べる 楽遊の表示があるレストランや食堂で、飲み物のサービスが受けられます。※2〜4でのご利用は、交通機関の利用日と同じ日に限ります。※楽遊オリジナルガイドブックには、京都の観光や交通、飲食、ショッピングなどに役に
+立つ情報をたくさん紹介しています。購入 このパスは、京都市内の観光案内所や、JR、私鉄、地下鉄の各駅やホテル、デパート
+の受付や案内、コンビニエンスストアなどで購入できます。
+「大人」以外のパスを購入する場合は、学生証など、年齢がわかるものをご提示ください。価格1日パス: 大人:1,500円、学生:1,000円、小学生以下:500円、
+シルバー(60歳以上) : 1, 000円2日パス: 大人:2,500円、学生:1,800円、小学生以下:800円、
+シルバー(60歳以上) : 1,800円
+(注) JR:日本の大きな鉄道会社
+<u>聴解</u>
+問題1 では、まず質問を聞いてください。それから話を聞いて、問題用紙の(1)から(4)の中
+から、最もよいものを一つ選んでください。
+1 番
+1 申し込み用紙 2 参加費
+3 りょうしゅう書 4 じこしょうかいの文2 番
+1 りれき書を完成させる 2 志望理由書を書き直す3 けんこうしんだん書を用意する 4 せいせきしょうめい書をもらう
+3 番
+1 1 2 2 3 3 4 4
+4 番
+1 学生カードを受け取る 2 図書館カードを作る3 教科書を買う 4 とうろくシートを出す
+5 番
+1 グラフを見やすくする 2 最新のデータを使う
+3 ひかくする国を増やす 4 タイトルを変える問題2 では、まず質問を聞いてください。そのあと、問題用紙のせんたくしを読んでください。読む時間があります。それから話を聞いて、問題用紙の(1)から(4)の中から、最もよいものを一つ選んでください。1 番
+1 午後から雨が降りそうだから 2 もうやせる必要はないから3 お酒をたくさん飲みたいから 4 タクシーで帰る予定だから
+2 番
+1 健康に良い材料を使ったところ 2 ターゲットを女性にしたところ3 新しいかおりにしたところ 4 ボトルの形を変えたところ
+3 番
+1 人をまとめるのが好きだから 2 しゅうしょく活動に役に立つから3 みんなにすいせんされたから 4 いい経験になるから
+4 番
+1 えいようをやりすぎたこと 2 のうやくを使わなかったこと3 車を使って土がかたくなったこと 4 歩いて草をつぶしたこと
+5 番
+1 父が画家だったこと 2 旅先であるちょうこくを見たこと3 作品を作るよろこびを知ったこと 4 母に強くすすめられたこと
+6 番
+1 林電気の社長に会いに行く 2 会議でプレゼンテーションをする3 しりょうのじゅんびを手伝う 4 どうりょうと打ち合わせをする
+問題3 では、問題用紙に何も印されていません。この問題は、全体としてどんな内容かを聞く問題です。話の前に質問はありません。まず話を聞いてください。それから、質問とせんたくしを聞いて、
+(1)から(4)の中から、最もよいものを一つ選んでください。
+―メモ―
+____
+1 2 3 4 5
+________
+問題4 では、問題用紙に何も印刷されていません。まず文を聞いてください。それから、それに対する返事を聞いて、(1)から(3)の中から、最もよいものを一つ選んでください。
+―メモ―
+_____
+1 2 3 4 5 6
+__________
+7 8 9 10 11
+__________
+問題5 では長めの話を聞きます。メモをとってもかまいません。1 番、2 番問題用紙に何も印刷されていません。まず話を聞いてください。それから、質問とせんたくしを聞いて、(1)から(4)の中から、最もよいものを一つ選んでください。
+―メモ―
+1 2
+3 番まず話を聞いてください。それから、二つの質問を聞いて、それぞれ問題用紙の(1)から(4)の中から、最もよいものを一つ選んでください。質問1
+1 青 2 赤3 ピンク 4 オレンジ
+質問2
+1 青 2 赤3 ピンク 4 オレンジ
+--- Bản dịch tiếng Việt của web ---
+Rakuyu Pass Rakuyu Kyoto
+Chúng ta hãy thưởng thức Kyoto bằng phiếu Rakuyu Pass Kyoto.
+Lên xe:
+Có thể tự do lên xe buýt trong thành phố Kyoto, tàu điện ngầm, tàu hỏa chuyên JR trong 1 ngày hoặc 2 ngày. (ngoài ra, trường hợp đi với cự ly dài thì dù trong thành phố quý khách cũng sẽ phải trả thêm tiền. Quý khách hãy xác nhận chuyến xe buýt ở quyển hướng dẫn bản chính Rakuyu.
+Thăm quan
+Bạn hãy xuất trình phiếu Rakuyu Pass này những nơi như viện bảo tàng, viện bảo tàng mỹ thuật, chùa chiền, công viên ,..Phí vào cửa sẽ rẻ hơn được 100 yên.
+Mua sắm
+Ở những cửa hàng có hiển thị Rakuyu nếu bạn mua đồ trên 2000 yên bạn sẽ được giảm giá 5% .
+Trước khi thanh toán bạn hãy cho nhân viên xem tấm vé này.
+Tại các nhà hàng hay quán ăn có nhãn Rakuyu thì có thể nhận đồ uống miễn phí.
+Việc sử dụng từ ②～④ chỉ giới hạn trong ngày mà quý khách sử dụng phương tiện giao thông ghi trên.
+Trong cuốn sách hướng dẫn Rakuyu có giới thiệu rất nhiều thông tin có ích như du lịch, giao thông, ăn uống, mua săm ở Tokyo.
+Đặt mua  phiếu này được đặt mua ở các của hàng tiện lợi, quầy tiếp tân hay tại phòng hướng dẫn của các cửa hàng tạp hóa, khách sạn, nhà ga, tàu điện ngầm, đường sắt tư doanh JR hoặc những điểm hướng dẫn du lịch trong thành phố Kyoto.
+Trường hợp khách hàng không phải là “người lớn” khi mua phiếu này cần phải xuất trình những thứ chứng minh được tuổi tác chẳng hạn như thẻ học sinh.
+Giá mua
+1 vé trong 1 ngày: người lớn: 1,500 yên   học sinh: 1000 yên    học sinh dưới tiểu học : 500 yên   người già (trên 60 tuổi): 1000 yên
+1 vé trong hai ngày: người lớn: 2,500 yên   học sinh: 1,800 yên    học sinh dưới tiểu học : 800 yên   người già (trên 60 tuổi): 1,800 yên
+Văn phòng Rakuyu Pass Kyoto (điện thoại: 0120 – 34 – 567   Không có ngày nghỉ trong năm: mở cửa từ 9:00 – 18:00)
+Để mua được tấm phiếu này phải làm như thế nào thì được.
+Nếu đến văn phòng Rakuyu pass Kyoto thì có thể nhận miễn phí.
+Có thể mua được ở điểm hướng dẫn du lịch, ga, khách sạn trong thành phố Kyoto.
+Có thể mua tại các cơ sở thăm quan chính trong thành phố.
+Nếu đi xe buýt, tàu điên ngầm trong thành phố Kyoto sẽ được nhận phiếu này.
+Nếu có được phiếu này thì có thể làm được những việc gì?
+Mua hàng ở những cửa hàng chỉ định tất cả sẽ được giảm 5%.
+Không liên quan đến cự lý, việc đi xe trong thành phố là miễn phí.
+Phí vào cửa của viện bảo tàng mỹ thuật chỉ định sẽ giảm 100 yên.
+Thức ăn ở các nhà hàng trong thành phố sẽ được giảm 10%.
+--- Câu 74 ---
+Câu đề: このパスを手に入れるには、どうしたらいいか。
+  1. 京都楽遊パスオフィスへ行けば無料でもらえる。
+  2. 京都市内の観光案内所、駅、ホテルなどで買える。
+  3. 京都市内の主な観光施設で買うことができる。
+  4. 京都市内のパスや地下鉄などに乗るともらえる。
+ĐÁP ÁN CHÍNH THỨC: 2 (京都市内の観光案内所、駅、ホテルなどで買える。)
+Web dịch câu hỏi: Để có pass: có thể mua ở quầy hướng dẫn du lịch, nhà ga, khách sạn trong thành phố Kyoto.
+Web lời giải ngắn: Đáp án đúng là ②: 京都市内の観光案内所、駅、 ホテルなどで買える。. Chọn 2: 京都市内の観光案内所、駅、ホテルなどで買える.
+--- Câu 75 ---
+Câu đề: このパスを持っているとどんなことが可能になるか。
+  1. 指定の店での買い物はすべて5%引きになる。
+  2. 距離に関係なく、市内の乗り物が無料になる。
+  3. 指定の美術館では入場料が100円引きになる。
+  4. 市内のレストランでの食事が10%引きになる。
+ĐÁP ÁN CHÍNH THỨC: 3 (指定の美術館では入場料が100円引きになる。)
+Web dịch câu hỏi: Có pass này, tại bảo tàng mỹ thuật chỉ định được giảm 100 yên phí vào cửa.
+Web lời giải ngắn: Đáp án đúng là ③: 指定の美術館では入場料が100円引きになる。. Chọn 3: 指定の美術館では入場料が100円引きになる.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

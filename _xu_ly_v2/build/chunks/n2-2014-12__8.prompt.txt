@@ -1,0 +1,161 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2014 (n2-2014-12)
+
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から1つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A
+「新入社員をしかったら会社に来なくなってしまった。」「若い社員のしかり方がわからない。」こんなベテラン社員の悩みを聞くことが多くなった。今の若者は親から大事に扱われ、しかられた経験がほとんどないまま大人になってしまった。上司からしかられると、ショックに耐えられない、なぜしかられたのかわからないと言う若者が多い。
+しかし、共に会社の一員であり、上司には部下を育てる義務がある。時にはしかることも必要だ。人間はミスをするものなのだから、いつも褒められてばかりなんてことはない。誰にでも、しかられて初めて誤りに気づいたという経験があるはずだ。人間はそれをきっかけに成長するものだ。B
+部下のミスを指摘するのは上司の務めだ。しかし、それは必ずしも部下をしかることではない。確かに、しかれば部下は自身の失敗に気づく。だが一方で、部下は上司を恐れるだけで、なぜ失敗したのか、どうすれば同じミスをせずに済むかを落ち着いて分析することができない。最近の若い社員はしかられた経験が乏しいため、しかられると自分が否定されたと感じてやる気を失ってしまう者もいる。
+そういう場合には、上司はしかる代わりに「どうしたんだ。君らしくもない。」と穏やかに言うのはどうだろうか。こう言えば相手を認めつつ、失敗した事実をわからせることができる。これなら部下も現実を受け入れることができ、その原因を考えるはずだ。なく、部下を信頼して任せるべきだと述べている。
+--- Bản dịch tiếng Việt của web ---
+A
+Tôi đã nhiều lần nghe những phiền não của những nhân viên kỳ cựu như này. “Sau khi mắng nhân viên mới thì tôi đã không đến công ty.” “Không biết cách mắng những nhân viên trẻ”, Lớp trẻ hiện nay được cha mẹ đối xử vô cùng chu đáo nên chúng lớn lên mà hầu như không có trải nghiệm bị mắng. Hễ bị sếp mắng, nhiều bạn trẻ nói là không hiểu tại sao lại bị mắng và không thể chịu đựng được cú sốc.
+Tuy nhiên, cùng là nhân viên trong công ty, cấp trên sẽ có nghĩa vụ đào tạo cấp dưới. Đôi khi việc mắng là cần thiết. Con người vì ai chẳng mắc lỗi nên không thể nào có chuyện lúc nào cũng toàn được khen. Với ai cũng vậy, kể từ sau khi bị mắng rồi nhất định sẽ có kinh nghiệm nhận ra lỗi. Con người sẽ trưởng thành nhờ những lần đó.
+B
+Việc chỉ ra lỗi của cấp dưới là nhiệm vụ của cấp trên. Tuy nhiên, điều đó không nhất thiết là mắng mỏ cấp dưới của mình. Quả thật là nếu bị mắng thì cấp dưới sẽ nhìn nhận ra thất bại của bản thân. Tuy nhiên mặt khác, cấp dưới sẽ chỉ lo sợ cấp trên mà không thể nào bình tĩnh phân tích được lí do tại sao mình lại thất bại, nên làm như thế nào để hoàn thành mà không mắc lỗi tương tự. Những nhân viên trẻ gần đây vì có ít kinh nghiệm bị nghe mắng nên khi bị mắng cũng có những người cảm thấy bản thân bị phủ nhận và rồi mất đi động lực.
+Trong những trường hợp như thế thay vì sếp mắng thì nói một cách ôn tồn rằng “Có chuyện gì vậy, không giống với em mọi khi”, thì thế nào. Nếu nói như vậy thì bạn vừa có thể nhìn nhận đối phương vừa giúp cho họ hiểu được sự thật là đã thất bại. Nếu như vậy thì cấp dưới cũng có thế chấp nhận được thực tế và nhất định sẽ suy nghĩ về nguyên nhân của việc đó.
+69. Những người trẻ mà A và B nêu ra điểm chung là những người như nào?
+1: Những người trẻ dù bị mắng cũng không quan tâm
+2: Những người trẻ không quen với việc bị mắng
+3: Những người trẻ né tránh việc bị mắng
+4: Những người trẻ không chấp nhận việc bị mắng
+70. Về cách đối ứng của sếp khi cấp dưới thất bại, A và B nêu ra như thế nào?
+1: A cũng như B bày tỏ không nên bị mắng nhiều để cấp dưới không đánh mất đi động lực
+2: A cũng như B, bày tỏ việc mắng là cần thiết nhưng việc khiến họ phải suy nghĩ về nguyên nhân thất bại quan trọng hơn
+3: A bày tỏ việc khiến cho họ nhận ra thất bại nhờ việc bị mắng là quan trọng, B bày tỏ việc khiến cho cấp dưới suy nghĩ về nguyên nhân thất bại chứ không phải mắng mới là quan trọng
+4: A bày tỏ việc thôi thúc sự trưởng thành bằng việc mắng là quan trọng, B bày tỏ không cần thiết cố ý chỉ ra thất bại mà nên tin tưởng và giao phó cho cấp dưới.
+--- Câu 69 ---
+Câu đề: AとBが共通して取り上げているのはどのような若者か。
+  1. しかられても気にしない若者
+  2. しかられることに慣れていない若者
+  3. しかられることを避けようとする若者
+  4. しかられたことを認めようとしない若者
+ĐÁP ÁN CHÍNH THỨC: 2 (しかられることに慣れていない若者)
+Web dịch câu hỏi: A và B cùng nói đến thanh niên chưa quen bị mắng.
+Web lời giải ngắn: Đáp án đúng là ②: しかられることに慣れていない若者. Chọn 2: しかられることに慣れていない若者.
+--- Câu 70 ---
+Câu đề: 部下が失敗したときの上司の対応について、AとBはどのように述べているか。
+  1. AもBも、部下がやる気を失わないように、あまりしからないほうがいいと述べている。
+  2. AもBも、しかることも必要だが、失敗の原因を考えされることがより重要だと述べている。
+  3. Aはしかることで失敗に気づかせることが大切だと述べ、Bはしからずに部下に失敗の原因を考えされるのがいいと述べている。
+  4. Aはしかることで成長を促すことが重要だと述べ、Bはあえて失敗を指摘する必要は
+ĐÁP ÁN CHÍNH THỨC: 3 (Aはしかることで失敗に気づかせることが大切だと述べ、Bはしからずに部下に失敗の原因を考えされるのがいいと述べている。)
+Web dịch câu hỏi: A: mắng để cấp dưới nhận ra thất bại là quan trọng; B: không mắng mà để cấp dưới tự nghĩ nguyên nhân thất bại.
+Web lời giải ngắn: Đáp án đúng là ③: Aはしかることで失敗に気づかせることが大切だと述べ、Bはしからずに部下に 失敗の原因を考えされるのがいいと述べている。. Chọn 3: Aはしかることで失敗に気づかせることが大切だと述べ、Bはしからずに部下に失敗の原因を考えさせるのがいいと述べている.
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+以下は、ある農作物の販売者が書いた文章である。自分の手で作物を育ててみると、それが食べられるようになるまでどれだけ手間がかかるの
+かがわかる。また天候不順などに見舞われたら作物ができないこともある。米や野菜は、工場で生産される製品のように、自動的・安定的に生産できるものではなく、自然の恵みの中で、人の手がかけられて自分たちの手元にまで届いているのだと実感する。
+そうすると、たとえばお店で売られている野菜の値段を見ても、これまでとは違った見
+方になってくる。ただ単に安ければいいというものではないと思えてくる。
+価格というのは、現代社会では物に対する一つの評価基準である。安いということは、
+それを価値の低いものとみなしているといえる。一所懸命作ったものに安価な値段がつけられてしまうと、作り手としては非常にがっかりしてしまうことは想像に難くない。
+食料という、われわれが生きていくうえで欠かせないものまでも、ほかの品物と同じよ
+うに商業主義の中に組み込み、商品の一つとして同じ土俵の上で競わせることが、はたしてほんとうにいいのだろうか。われわれの命をつなぎ、命を守るものを、安値競争に巻き込んでしまっていいものだろうか。
+食べ物の作り手が、いいものを作りたいというモチベーションを失ってしまった
+ら、最終的に困るのはわれわれ消費者なのだ。生きるための対価を支払っていると思えば、とにかく安ければいいという安易な選択はできないはずだ。
+だから、僕がやっている「青空市場808」では、他店と安値競争をするつもりはまったく
+ない。もちろん、相場というものがあるので、それを参考にしているが、基本的には生産者に価格を決めてもらい、そのうえで販売価格を決める。
+一方、お客さんに対しては、なぜそのような価格になるのか、説明できなければならない。どのようにしてこの作物は作られているのか。味にはどんな特徴があるのか。農薬は使ってい
+るのかどうか。
+(中略)今、小売りが果たすべき役割は大きいと思う。小売りは生産者との信頼関
+係を築き、その信頼を消費者に伝えていく。一方で、安全や安心を求める消費者の声や、商品の評価を生産者に伝えていく。こうすることで、消費者の農薬への理解が深まり、ひいては消費者の健康な暮らしと命が守られていくのである。
+(永島敏行『青空市場で会いましょう一日本の農と食はすばらしい』による)
+(注1) 天候不順に見舞われる:ここでは、悪い天気が続く(注2) 同じ土俵の上でここでは、同じ条件で
+(注3) モチベーション:意欲
+(注4)〜ための対価:ここでは、〜ために必要なお金
+(注5)相場:一般的に適当だとされる値段
+(注6)小売り:ここでは、農作物を生産者から買って、消費者に販売する職業
+(注7)ひいては:その結果
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là đoạn văn mà người bán nông sản nọ viết.
+Nếu thử tự tay trồng cây, bạn sẽ biết mất bao nhiêu công sức để đến lúc có thể ăn được nó. Ngoài ra, cũng có những lúc nếu gặp phải thời tiết không thuận lợi thì hoa màu cũng không thể phát triển. Lúa gạo hay rau quả không phải là thứ có thể sản xuất mang tính ổn định và tự động giống như sản phẩm được sản xuất trong các nhà máy, mà thực tế phải hiểu đó là những thứ có được trong sự ưu đãi của thiên nhiên được bỏ thêm công sức của con người, rồi được giao đến tận tay chúng ta.
+Khi đó thì ví dụ dù có nhìn thấy giá của rau được bày bán trong các cửa tiệm, chúng ta sẽ có một góc nhìn khác so với trước đây. Mọi người sẽ cho rằng đâu phải cứ đơn giản rẻ là tốt.
+Giá cả là một trong những tiêu chuẩn đánh giá đối với mọi thứ trong xã hội hiện đại. Giá rẻ có thể nói là là nó được xem là thứ có giá trị thấp. Với thứ đã rất đổ tâm huyết để làm ra khi mà lại bị định giá rẻ, không khó để tưởng tượng việc bạn sẽ vô cùng thất vọng với tư cách của một người làm ra.
+Ngay cả thứ không thể thiếu trong cuộc sống của chúng ta là thực phẩm, thì việc đưa nó vào trong chủ nghĩa thương mại giống như những sản phẩm khác rồi cho chúng cạnh tranh ở cùng một điều kiện giống nhau với tư cách một sản phẩm thì thực ra có thực sự tốt không. Liệu có phải là tốt không khi lôi kéo những thứ có mối quan hệ với sinh mệnh và bảo vệ sinh mệnh của chúng ta vào cuộc cạnh tranh về giá rẻ?
+Nếu những người sản xuất thực phẩm đánh mất đi động lực muốn làm thực phẩm tốt, thì cuối cùng chính chúng ta là những người tiêu dùng, mới là những người gặp rắc rối cuối cùng. Nếu bạn nghĩ rằng mình phải trả những khoản tiền cần thiết để sống thì chắc chắn việc lựa chọn dễ dàng theo kiểu là thôi cứ càng rẻ càng tốt là điều không thể.
+Vì vậy, ở “Aozora Ichiba 808” nơi mà tôi đang làm việc hoàn toàn không có dự định cạnh trạnh giá rẻ với các cửa hàng khác. Tất nhiên, vì còn có cái gọi là giá cả thị trường, cũng đang tham khảo nó nhưng về cơ bản thì sẽ được quyết định giá sản phẩm bởi nhà sản xuất, sau đó mới quyết định giá bán ra thị trường.
+Mặt khác, đối với khách hàng, chúng tôi phải có khả năng giải thích tại sao lại có giá như thế.
+Cây trồng này được trồng bằng cách nào? Trong vị có đặc trưng gì? Có sử dụng thuốc trừ sâu hay không?
+(Bỏ qua) Hiện nay, tôi nghĩ bán lẻ đóng một vai rất lớn. Bán lẻ xây dựng nên mối quan hệ tin tưởng với những nhà sản xuất, sau đó lại lan tỏa niềm tin đó với người tiêu dùng. Mặt khác, họ sẽ gửi lại cho nhà sản xuất sự đánh giá về sản phẩm, sự lên tiếng của người tiêu dùng yêu cầu sự an toàn và yên tâm. Bằng cách đó, sự hiểu biết của người tiêu dùng đối với thuốc sâu sẽ sâu sắc hơn, kết quả đó là sinh mệnh và cách sống một cách khỏe mạnh của người tiêu dùng sẽ được bảo vệ.
+71. Việc nuôi trồng nông sản, tại sao lại trở nên có cái nhìn khác so với trước đây?
+1: vì hiểu được tình yêu đối vưới sản phẩm nông nghiệp của người sản xuất
+2: vì hiểu được sự vất vả hay những ảnh hưởng to lớn của tự nhiên
+3: để tạo ra được nông sản cần hiểu được việc tốn cả chi phí lẫn thời gian
+4: vì hiểu được việc mất nhiều công sức, thời gian giống với các sản phẩm được tạo ra ở nhà máy.
+72. Khi áp giá cho sản phẩm nông sản, việc mà tác giả chú trọng nhất là việc gì?
+1: việc không so sách với giá cả của các tiệm khác
+2: việc áp giá cao theo mong muốn của nhà sản xuất
+3: việc tôn trọng mong muốn của nhà sản xuất rồi mới áp giá
+4: việc áp giá dựa trên chất lượng của chính cây trồng
+73. Việc mà tác giả nghĩ là quan trọng, được xem như vai trò của bán lẻ, là việc gì?
+1: việc sau khi nỗ lực với nhà sản xuất sẽ truyền đến người tiêu dùng sự vất vả của nông nghiệp
+2: việc gửi đến người tiêu dùng những sản phẩm nông sản mà nhà sản xuất làm với giá thích hợp
+3: việc tạo ra cơ hội đối thoại giữa người tiêu dùng với nhà sản xuất, xây dựng mối quan hệ tin tưởng
+4: Gửi đến nhà sản xuất sự lên tiếng của từng người tiêu dùng, làm sâu sắc sự hiểu biết lẫn nhau.
+--- Câu 71 ---
+Câu đề: 作物を育てると、これまでとは違った見方になってくるとあるが、なぜか。
+  1. 生産者の農作物に対する愛情がわかるから。
+  2. 自然の影響の大きさや手間がかかることがわかるから。
+  3. 農作物を作るには費用も時間もかかることがわかるから。
+  4. 工場で作られる製品と同様に手間の多いことがわかるから。
+ĐÁP ÁN CHÍNH THỨC: 2 (自然の影響の大きさや手間がかかることがわかるから。)
+Web dịch câu hỏi: Khi trồng nông sản, cách nhìn thay đổi vì biết ảnh hưởng lớn của thiên nhiên và tốn nhiều công sức.
+Web lời giải ngắn: Đáp án đúng là ②: 自然の影響の大きさや手間がかかることがわかるから。. Chọn 2: 自然の影響の大きさや手間がかかることがわかるから.
+--- Câu 72 ---
+Câu đề: 農作物の値段をつけるときに、筆者が最も重視しているのはどのようなことか。
+  1. 他店の価格と比較せずにつけること。
+  2. 作り手の希望どおりに高くつけること。
+  3. 作り手の希望を尊重してつけること。
+  4. 農作物自体の品質に基づいてつけること
+ĐÁP ÁN CHÍNH THỨC: 3 (作り手の希望を尊重してつけること。)
+Web dịch câu hỏi: Khi định giá nông sản, tác giả coi trọng tôn trọng nguyện vọng của người làm.
+Web lời giải ngắn: Đáp án đúng là ③: 作り手の希望を尊重してつけること。. Chọn 3: 作り手の希望を尊重してつけること.
+--- Câu 73 ---
+Câu đề: 小売りが果たすべき役割として、筆者が重要だと考えていることは何か。
+  1. 生産者と協力して、消費者に農業の大変さを伝えること。
+  2. 生産者が作った農作物を、適切な価格で消費者に届けること。
+  3. 生産者と消費者の対話の機会を作り、信頼関係を築くこと。
+  4. 生産者と消費者の声をそれぞれに伝え、相互理解を深めること。
+ĐÁP ÁN CHÍNH THỨC: 4 (生産者と消費者の声をそれぞれに伝え、相互理解を深めること。)
+Web dịch câu hỏi: Vai trò quan trọng của bán lẻ: truyền đạt tiếng nói của nhà sản xuất và người tiêu dùng cho nhau để hiểu nhau hơn.
+Web lời giải ngắn: Đáp án đúng là ④: 生産者と消費者の声をそれぞれに伝え、相互理解を深めること。. Chọn 4: 生産者と消費者の声をそれぞれに伝え、相互理解を深めること.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

@@ -1,0 +1,163 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2014 (n2-2014-07)
+
+##### Mondai 3: 語形成 / Tạo từ ghép
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4・から一つ選びなさい。
+--- Câu 11 ---
+Câu đề: 歴史小説家西村氏の代表的な作品を収めた作品 ( ) が発行された。
+  1. 集
+  2. 族
+  3. 部
+  4. 団
+ĐÁP ÁN CHÍNH THỨC: 1 (集)
+Web dịch câu hỏi: Tuyển tập các tác phẩm hợp các tác phẩm tiêu biểu của Nishimura, một tiểu thuyết gia sử được công bố.
+Web lời giải ngắn: Đáp án đúng là ①: TẬP.
+Web dịch phương án: 1. TẬP | 2. TỘC | 3. BỘ | 4. ĐOÀN
+--- Câu 12 ---
+Câu đề: ここから駅まで行くなら、線路 ( ) の道を行くのが一番早いですよ。
+  1. 付き
+  2. 並び
+  3. 沿い
+  4. 従い
+ĐÁP ÁN CHÍNH THỨC: 3 (沿い)
+Web dịch câu hỏi: Nếu đi đến nhà ga từ chỗ này, đi con đường dọc theo tuyến đường sắt là nhanh nhất đó.
+Web lời giải ngắn: Đáp án đúng là ③: men theo.
+Web dịch phương án: 1. đính kèm | 2. sự sắp xếp | 3. men theo | 4. tuân theo, tuân thủ
+--- Câu 13 ---
+Câu đề: 田中先生は、子どもの英語教育に関する ( ) 問題について研究している。
+  1. 総
+  2. 複
+  3. 数
+  4. 諸
+ĐÁP ÁN CHÍNH THỨC: 4 (諸)
+Web dịch câu hỏi: Thầy Tanaka đang nghiên cứu về những vấn đề liên quan đến giáo dục tiếng Anh cho trẻ nhỏ.
+Web lời giải ngắn: Đáp án đúng là ④: CHƯ.
+Web dịch phương án: 1. TỔNG | 2. PHỨC | 3. SỐ | 4. CHƯ
+--- Câu 14 ---
+Câu đề: 大きな図書館に行きたいが、遠いのでけっこう電車 ( ) がかかる。
+  1. 金
+  2. 賃
+  3. 料
+  4. 財
+ĐÁP ÁN CHÍNH THỨC: 2 (賃)
+Web dịch câu hỏi: Tôi muốn đi đến một thư viện lớn nhưng vì xa nên tiền tàu cũng tốn kha khá.
+Web lời giải ngắn: Đáp án đúng là ②: NHẪM.
+Web dịch phương án: 1. KIM | 2. NHẪM | 3. LIỆU | 4. TÀI
+--- Câu 15 ---
+Câu đề: 町は朝からお祭りムード ( ) だった。
+  1. 一例
+  2. 一面
+  3. 一種
+  4. 一色
+ĐÁP ÁN CHÍNH THỨC: 4 (一色)
+Web dịch câu hỏi: Thành phố từ buổi sáng đã ngập tràn không khí lễ hội.
+Web lời giải ngắn: Đáp án đúng là ④: bầu không khí.
+Web dịch phương án: 1. một ví dụ | 2. một mặ | 3. một loại | 4. bầu không khí
+##### Mondai 4: 文脈規定 / Điền từ theo ngữ cảnh
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 16 ---
+Câu đề: 子どものいたずらにいちいち ( ) を立てても仕方がない。
+  1. 気
+  2. 頭
+  3. 腹
+  4. 心
+ĐÁP ÁN CHÍNH THỨC: 3 (腹)
+Web dịch câu hỏi: Dù phát cáu với từng trò từng trò nghịch ngợm của con nít nhưng cũng không có cách nào.
+Web lời giải ngắn: Đáp án đúng là ③: PHỤC.
+Web dịch phương án: 1. KHÍ | 2. ĐẦU | 3. PHỤC | 4. TÂM
+--- Câu 17 ---
+Câu đề: A社が開発した商品管理システムは評価が高く、多くの会社に ( ) されている。
+  1. 導入
+  2. 引用
+  3. 吸収
+  4. 移行
+ĐÁP ÁN CHÍNH THỨC: 1 (導入)
+Web dịch câu hỏi: Hệ thống quản lý thực phẩm mà công ty A đã triển khai được đánh giá cao và đang được áp dụng vào nhiều công ty.
+Web lời giải ngắn: Đáp án đúng là ①: đưa vào, áp dụng (ĐẠO – NHẬP) 導入.
+Web dịch phương án: 1. đưa vào, áp dụng (ĐẠO – NHẬP) 導入 | 2. trích dẫn (DẪN – DỤNG) 引用 | 3. hấp thụ (HẤP – THỤ) 吸収 | 4. di chuyển, chuyển đổi
+--- Câu 18 ---
+Câu đề: 工事の音が ( )、全然眠れない。
+  1. しつこくて
+  2. ずうずうしくて
+  3. やかましくて
+  4. けわしくて
+ĐÁP ÁN CHÍNH THỨC: 3 (やかましくて)
+Web dịch câu hỏi: Âm thanh công trình ồn ào, tôi hoàn toàn không thể ngủ được.
+Web lời giải ngắn: Đáp án đúng là ③: ồn ào, ầm ĩ / lằng nhằng, phiền phức / nghiêm khắc (HUYÊN) 喧しい.
+Web dịch phương án: 1. lằng nhằng, dài dòng | 2. trơ trẽn, mặt dày, vô liêm sỉ | 3. ồn ào, ầm ĩ / lằng nhằng, phiền phức / nghiêm khắc (HUYÊN) 喧しい | 4. hiểm trở, cộc cằn
+--- Câu 19 ---
+Câu đề: 自転車のタイヤが ( ) して、空気が抜けていた。
+  1. ストライキ
+  2. パンク
+  3. ダウン
+  4. ミス
+ĐÁP ÁN CHÍNH THỨC: 2 (パンク)
+Web dịch câu hỏi: Lốp xe đạp bị xịt thủng xăm nên thoát hết không khí.
+Web lời giải ngắn: Đáp án đúng là ②: xịt thủng lốp.
+Web dịch phương án: 1. cuộc đình công | 2. xịt thủng lốp | 3. xuống | 4. lỗi
+--- Câu 20 ---
+Câu đề: セミナーの日の朝は準備の時間がないので、資料は ( ) コピーしておいてください。
+  1. 遅くとも
+  2. あらかじめ
+  3. とっくに
+  4. 先々
+ĐÁP ÁN CHÍNH THỨC: 2 (あらかじめ)
+Web dịch câu hỏi: Buổi sáng của ngày hội thảo vì không có thời gian chuẩn bị, nên hãy phô tô trước sẵn tài liệu.
+Web lời giải ngắn: Đáp án đúng là ②: trước sẵn.
+Web dịch phương án: 1. muộn nhất thì, trễ nhất thì | 2. trước sẵn | 3. từ xưa, lâu rồi | 4. khắp mọi nơi
+--- Câu 21 ---
+Câu đề: 山口さんは柔道をしているので、がっしりした ( ) をしている。
+  1. 体格
+  2. 姿勢
+  3. 格好
+  4. 容姿
+ĐÁP ÁN CHÍNH THỨC: 1 (体格)
+Web dịch câu hỏi: Anh Yamaguchi vì đang tập Judo nên có một vóc dáng rất rắn chắc
+Web lời giải ngắn: Đáp án đúng là ①: vóc dáng, thể trạng.
+Web dịch phương án: 1. vóc dáng, thể trạng | 2. tư thế, lập trường, dáng (TƯ – THẾ) 姿勢 | 3. diện mạo (CÁCH – HẢO) 格好 | 4. nhan sắc, tướng mạo, phong thái 容姿
+--- Câu 22 ---
+Câu đề: こんなに夜遅くまでおきていると、明日の仕事に ( ) よ。
+  1. かかわり合う
+  2. 割り込む
+  3. 引っかかる
+  4. 差し支える
+ĐÁP ÁN CHÍNH THỨC: 4 (差し支える)
+Web dịch câu hỏi: Buổi tối thức muộn đến vậy thì sẽ
+Web lời giải ngắn: Đáp án đúng là ④: ảnh hưởng đến, làm phiền, gây cản trở (SAI - CHI) しえる.
+Web dịch phương án: 1. có liên quan | 2. chen vào hàng | 3. vướng vào, bận tâm, băn khoăn | 4. ảnh hưởng đến, làm phiền, gây cản trở (SAI - CHI) しえる
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

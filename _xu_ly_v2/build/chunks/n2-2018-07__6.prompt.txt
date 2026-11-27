@@ -1,0 +1,135 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2018 (n2-2018-07)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+以下は、ある旅行会社に届いたメールである。あて先:<u>t_kigawa@btbtravel.co.jp</u>件名:ゼミ旅行の見積書について(北山大学)日時:2018年6月25日 11:30BTB 旅行社団体ツアー担当木川友子様お世話になっております。北山大学の大村光一です。せっかく見積書を作成していただいたのですが、変更をお願いしたい点がございます。諸事情により、8 月 6 日(月)に出発することができなくなってしまったので、出発日を 8 月 20 日(月)に変更して、再度見積書を作成していただけないでしょうか。料金は今回の見積書の金額を超えないようにお願いいたします。ホテルは変更になってもかまいませんが、同じ1泊2日の日程でお願いいたします。どうぞよろしくお願いいたします。北山大学大村光一
+--- Bản dịch tiếng Việt của web ---
+(1) Dưới đây là thư gửi đến một công ty du lịch. Người nhận: t_kigawa@btbtravel.co.jp. Tiêu đề: Về bản báo giá chuyến du lịch của nhóm hội thảo (Đại học Kitayama). Ngày giờ: 25/6/2018 11:30. Gửi cô Kigawa Tomoko, phụ trách tour đoàn, Công ty du lịch BTB.
+Cảm ơn cô luôn giúp đỡ. Tôi là Omura Koichi của Đại học Kitayama. Cô đã mất công lập báo giá nhưng tôi có điểm muốn nhờ thay đổi. Vì lý do cá nhân, chúng tôi không thể khởi hành ngày thứ Hai 6/8, nên xin đổi ngày khởi hành sang thứ Hai 20/8 và lập lại báo giá. Mong giá không vượt quá số tiền ở báo giá lần này. Khách sạn có thể đổi cũng được nhưng xin giữ lịch trình 2 ngày 1 đêm. Rất mong được giúp đỡ.
+--- Câu 55 ---
+Câu đề: 見積書について、このメールで依頼していることは何か。
+  1. 料金が上がってもいいので、出発日を変更してほしい。
+  2. 料金を上げずに、出発日を変更してほしい。
+  3. 宿泊先は変わってもいいので、出発日と人数を変更してほしい。
+  4. 宿泊先は変えずに、出発日と人数を変更してほしい。
+ĐÁP ÁN CHÍNH THỨC: 2 (料金を上げずに、出発日を変更してほしい。)
+Web dịch câu hỏi: Mail nhờ báo giá: giữ nguyên giá (không tăng), đổi ngày khởi hành.
+Web lời giải ngắn: Đáp án đúng là ②: 料金を上げずに、出発日を変更してほしい。. Chọn 2: 料金を上げずに、出発日を変更してほしい.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)
+他者に意志を伝えるとき、「高さ」は相当に大事な要素となる。学生や聴衆より一段高い
+ところに立って話す。するとビックリするほど場の隅々まで見通せるのだが、聞き手からの反応は鈍くなる。意見を「申し上げる」体になるためか。一方で、平坦なところから、則ち同一の目線で話しかけると、活発な意見交換が期待できる。ところが今度は全体に目が配れない。
+(注1)聴衆:話を聞く人たち (注2)~体:~ような形
+(注3)平坦な:ここでは、同じ高さの (注4)目を配る:注意を向ける
+--- Bản dịch tiếng Việt của web ---
+(2) Khi truyền ý chí đến người khác, "độ cao" là yếu tố khá quan trọng. Đứng nói ở chỗ cao hơn sinh viên hay thính giả một bậc thì nhìn thấy khắp mọi góc một cách ngạc nhiên, nhưng phản ứng của người nghe thì chậm. Có lẽ vì có dáng vẻ "xin trình bày ý kiến". Mặt khác, nói từ nơi bằng phẳng, tức ngang tầm mắt, thì có thể mong đợi trao đổi ý kiến sôi nổi. Nhưng lúc đó lại không bao quát được toàn thể.
+(Chú thích) 1 Thính giả: người nghe. 2 ～体: dáng vẻ như. 3 平坦な: ở đây là cùng độ cao. 4 目を配る: chú ý tới.
+--- Câu 56 ---
+Câu đề: 話すときの高さについて、筆者の考えに合うのはどれか。
+  1. 高い場所から話すと、聞き手の反応が見にくい。
+  2. 高い場所から話すと、聞き手が反対意見を言いやすくなる。
+  3. 同じ高さで話すと、聞き手が反応しにくい。
+  4. 同じ高さで話すと、聞き手が発言しやすくなる。
+ĐÁP ÁN CHÍNH THỨC: 4 (同じ高さで話すと、聞き手が発言しやすくなる。)
+Web dịch câu hỏi: Nói ở nơi bằng phẳng (ngang tầm) thì người nghe dễ phát biểu hơn.
+Web lời giải ngắn: Đáp án đúng là ④: 同じ高さで話すと、聞き手が発言しやすくなる。. Chọn 4: 同じ高さで話すと、聞き手が発言しやすくなる.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)
+言うまでもなく、深く思考した者は競争相手より有利な立場に立てる。しかし行動を止めてまでして考えるのは避けよう。行動があなたの思考を止めることはない。むしろ思考を加速させ、改善させる効果があることを知ってほしい。
+行動し、変化する状況の中で考えつづけることを実践するのはかなり勇気が要るだろう。予期
+しないことが起こるかもしれない。リスクもある。しかし、そうすることで最速の思考が生み出されるのだ。
+(注1)言うまでもなく:わざわざ言う必要もないが (注2)リスク:危険
+--- Bản dịch tiếng Việt của web ---
+(3) Không cần nói cũng biết, người suy nghĩ sâu có vị thế có lợi hơn đối thủ. Nhưng hãy tránh dừng hành động để suy nghĩ. Hành động không ngăn cản suy nghĩ của bạn. Trái lại hãy biết rằng nó có tác dụng làm suy nghĩ nhanh hơn và tốt hơn.
+Hành động và tiếp tục suy nghĩ trong hoàn cảnh thay đổi cần khá nhiều dũng khí. Có thể xảy ra điều bất ngờ. Có rủi ro. Nhưng nhờ vậy sinh ra tư duy nhanh nhất.
+--- Câu 57 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 行動を止めずに考えつづけることで、思考はより加速する。
+  2. 行動を止めて、深く思考することも必要だ。
+  3. 変化する状況の中で、行動を加速することが大切だ。
+  4. 考えつづけていれば、さらに勇気が持てるようになる
+ĐÁP ÁN CHÍNH THỨC: 1 (行動を止めずに考えつづけることで、思考はより加速する。)
+Web dịch câu hỏi: Tiếp tục suy nghĩ mà không dừng hành động làm tư duy nhanh hơn.
+Web lời giải ngắn: Đáp án đúng là ①: 行動を止めずに考えつづけることで、思考はより加速する。. Chọn 1: 行動を止めずに考えつづけることで、思考はより加速する.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)以下は、ある会社の社内文書である。
+2018年4月2日
+社員各位
+総務課長
+定期健康診断について
+これまで定期健康診断は毎年 9 月にアラキ医療センターで実施してきましたが、今年度より各
+自で指定の医療機関の中から選んで受診していただくことになりました。4 月から翌年 3 月までの間で受診日を決め、直接医療機関に予約を入れて受診するようにしてください。なお、検査項目につきましては、これまで通りです。
+指定機関と予約方法の詳細は、後日お配りする資料でご確認ください。どうぞよろしくお願いいたします。
+以上
+--- Bản dịch tiếng Việt của web ---
+(4) Dưới đây là văn bản nội bộ của một công ty. Ngày 2/4/2018. Gửi toàn thể nhân viên. Trưởng phòng Tổng vụ. Về khám sức khỏe định kỳ.
+Từ trước đến nay khám sức khỏe định kỳ thực hiện hằng năm vào tháng 9 tại Trung tâm Y tế Araki, nhưng từ năm nay mỗi người tự chọn trong các cơ sở y tế chỉ định để khám. Hãy quyết định ngày khám trong khoảng từ tháng 4 đến tháng 3 năm sau, đặt lịch trực tiếp với cơ sở y tế rồi khám. Các hạng mục khám vẫn như trước.
+Chi tiết về cơ sở chỉ định và cách đặt lịch xin xem tài liệu sẽ phát sau. Trân trọng.
+--- Câu 58 ---
+Câu đề: このお知らせによると、定期健康診断の受け方はどのように変わったか。
+  1. アラキ医療センターに各自で予約を入れ、受診するようになった。
+  2. アラキ医療センターで4月から翌年3月までの指定日に受診するようになった。
+  3. 各自で医療機関と日を決めて予約し、受診するようになった。
+  4. 各自で医療機関と日と検査項目を決めて予約し、受診するようになった。
+ĐÁP ÁN CHÍNH THỨC: 3 (各自で医療機関と日を決めて予約し、受診するようになった。)
+Web dịch câu hỏi: Khám sức khỏe định kỳ: từ nay mỗi người tự chọn cơ sở y tế và ngày rồi đặt lịch.
+Web lời giải ngắn: Đáp án đúng là ③: 各自で医療機関と日を決めて予約し、受診するようになった。. Chọn 3: 各自で医療機関と日を決めて予約し、受診するようになった.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)
+成功例にできるだけ忠実に従って努力すれば、やみくもに努力するよりも、成功す
+る確率はかなり高い。もちろん、人の成功を見て、それを全面的に「真似る」のは、アイデアを盗んだとか、猿真似をしたとかいわれて、非難されても仕方がない。
+しかしながら、人のいいところを参考にして、自分なりの方法を工夫して努力していくのは、
+まともな人のすることである。そこには、単に真似るのではなく、先達から「学ぶ」という姿勢がある。
+(注1)忠実に:ここでは、正確に (注2)やみくもに:ここでは、何も考えずに、ただ
+(注3)まともな:ここでは、常識のある (注4)先達:先輩
+--- Bản dịch tiếng Việt của web ---
+(5) Nếu nỗ lực làm theo ví dụ thành công một cách trung thực nhất có thể thì xác suất thành công cao hơn khá nhiều so với nỗ lực mù quáng. Tất nhiên nhìn thấy thành công của người khác mà bắt chước toàn bộ thì bị chê là ăn cắp ý tưởng hay bắt chước mù quáng cũng đành chịu.
+Tuy nhiên, tham khảo điểm hay của người khác rồi khéo léo tìm cách của riêng mình để nỗ lực là việc của người đúng đắn. Ở đó có thái độ không chỉ bắt chước mà "học" từ người đi trước.
+--- Câu 59 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 成功を目指して何も考えずに努力することが大切だ。
+  2. 人の成功例は参考にしないほうがいい。
+  3. 人の真似を続けていけば、必ず成功できる。
+  4. 人のいいところを見て工夫すれば、成功につながる。
+ĐÁP ÁN CHÍNH THỨC: 4 (人のいいところを見て工夫すれば、成功につながる。)
+Web dịch câu hỏi: Tham khảo điểm hay của người khác rồi khéo tìm cách riêng sẽ dẫn đến thành công.
+Web lời giải ngắn: Đáp án đúng là ④: 人のいいところを見て工夫すれば、成功につながる。. Chọn 4: 人のいいところを見て工夫すれば、成功につながる.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

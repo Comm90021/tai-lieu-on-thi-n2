@@ -1,0 +1,174 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2022 (n2-2022-07)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+恐い、恥ずかしい、寂しい、腹が立つ(注1)、などなどは、不快な感情であります
+が、単に取り除かれればよいもの、存在しなければよいものではありません。それらが一切(注2) 存在しない理想の人生があると考えるのは間違いで、それらには存在する理由があるのです。どんなに恵まれた人生でも、恐いことはありますし、恥ずかしいこと、寂しいこと、腹が立つことはあります。むしろそういう感情があることが豊かな人生だとさえ言えます。
+(注1) 腹が立つ: 怒りを感じる
+(注2) 一切:全く
+--- Bản dịch tiếng Việt của web ---
+Sợ hãi, xấu hổ, cô đơn, tức giận, v.v... đều là những cảm xúc khó chịu, nhưng chúng không phải là thứ chỉ cần loại bỏ đi là tốt, hay không tồn tại thì sẽ tốt hơn. Việc nghĩ rằng có một cuộc sống lý tưởng mà những cảm xúc này hoàn toàn không tồn tại là sai lầm, bởi chúng có lý do để tồn tại. Dù cuộc đời có tồi tệ đến đâu, vẫn sẽ có những điều đáng sợ, những điều khiến ta xấu hổ, cô đơn hay tức giận. Thậm chí có thể nói rằng chính những cảm xúc này mới làm nên một cuộc sống phong phú.
+52. Ý nào phù hợp với quan điểm của tác giả?
+Càng có nhiều cảm xúc khó chịu, cuộc sống càng trở nên phong phú hơn.
+Nếu loại bỏ được cảm xúc khó chịu, ta sẽ có được cuộc sống lý tưởng.
+Bằng cách suy nghĩ về lý do tồn tại của cảm xúc khó chịu, cuộc sống sẽ trở nên phong phú.
+Chính vì có cảm xúc khó chịu mà cuộc sống mới phong phú.
+--- Câu 52 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 不快な感情を持てば持つほど、人生はより豊かになる。
+  2. 不快な感情を取り除ければ、理想の人生が送れる。
+  3. 不快な感情が存在する理由を考えることで、人生は豊かになる。
+  4. 不快な感情があるからこそ、人生は豊かになる。
+ĐÁP ÁN CHÍNH THỨC: 4 (不快な感情があるからこそ、人生は豊かになる。)
+Web dịch câu hỏi: Tác giả: chính vì có cảm xúc khó chịu mà cuộc đời phong phú.
+Web lời giải ngắn: Đáp án đúng là ④: 不快な感情があるからこそ、人生は豊かになる。. Chọn 4: 不快な感情があるからこそ、人生は豊かになる.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)以下は、ある店でもらったちらしである。
+オリジナル帽子店「マリー」
+期間限定・特別ショップのお知らせ
+このたび、4月1日から 15 日までの期間限定で、南野デパートに特別ショップを開店いた
+します。
+特別ショップでは、通常の商品に加え、春の新商品を販売いたします。春の新商品のう
+ち、「花」シリーズは、特別ショップのみでの販売となりますので、ぜひこの機会にご来店ください。なお、そのほかの春の新商品は、4月16日から「マリー」各店でも販売を開始いたします。
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là tờ rơi nhận được từ một cửa hàng.
+Cửa hàng mũ độc đáo "Marie"
+Thông báo về cửa hàng đặc biệt trong thời gian giới hạn
+Từ ngày 1/4 đến 15/4, chúng tôi sẽ mở cửa hàng đặc biệt tại Trung tâm thương mại Minamino.
+Tại cửa hàng đặc biệt, ngoài các sản phẩm thông thường, chúng tôi còn bán các sản phẩm mới mùa xuân.
+Trong các sản phẩm mới mùa xuân, dòng sản phẩm "Hoa" chỉ được bán tại cửa hàng đặc biệt này, vì vậy hãy đến cửa hàng trong dịp này.
+Các sản phẩm mới mùa xuân khác sẽ được bán tại tất cả các cửa hàng "Marie" từ ngày 16/4.
+53 Nếu muốn mua dòng sản phẩm "Hoa", cần làm thế nào?
+Đến cửa hàng đặc biệt từ ngày 1/4 đến 15/4.
+Đến cửa hàng đặc biệt hoặc cửa hàng Marie từ ngày 1/4 đến 15/4.
+Từ ngày 1/4 đến 15/4 đến cửa hàng đặc biệt, từ ngày 16/4 trở đi đến các cửa hàng "Marie".
+Đến cửa hàng đặc biệt hoặc cửa hàng "Marie" từ ngày 16/4 trở đi.
+--- Câu 53 ---
+Câu đề: 「花」シリーズを買いたい場合、どうすればいいか。
+  1. 4月1日から 15 日までの間に特別ショップに行く。
+  2. 4月1日から 15 日までの間に特別ショップか「マリー」各店に行く。
+  3. 4月1日から15日までの間は特別ショップに行き、16 日以降は「マリー」各店に行く。
+  4. 4月16日以降に特別ショップか「マリー」各店に行く。
+ĐÁP ÁN CHÍNH THỨC: 1 (4月1日から 15 日までの間に特別ショップに行く。)
+Web dịch câu hỏi: Muốn mua loạt "Hoa" thì từ 1/4 đến 15/4 đến cửa hàng đặc biệt (chỉ bán ở đó trong giai đoạn đầu).
+Web lời giải ngắn: Đáp án đúng là ①: 4月1日から 15 日までの間に特別ショップに行く。. Chọn 1: 4月1日から15日までの間に特別ショップに行く.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)
+「適度に暖かく、発芽(注1)に使える水があり、呼吸もできるという条件がそろえば、多くの植物のタネは発芽する」と思われがちです。しかし、実際にはそうではありません。多くの植物のタネは、発芽の三条件がそろったからといって、うかつに(注2) 発芽しないのです。
+なぜなら、発芽の三条件の中には、「光が当たること」という条件が入っていないから
+です。もし、光の当たらない場所でタネが発芽すれば、発芽した芽生え (注3) がどんな運命をたどるか(注4) は、容易に想像がつきます。
+(注1) 発芽:芽を出すこと
+(注2) うかつに:ここでは、簡単に
+(注3) 芽生え: ここでは、芽
+(注4) どんな運命をたどるか: ここでは、どうなっていくか
+--- Bản dịch tiếng Việt của web ---
+Người ta thường nghĩ rằng: "Nếu hội tụ đủ ba điều kiện gồm nhiệt độ ấm vừa phải, có nước để nảy mầm và có thể hô hấp, thì hạt giống của hầu hết cây cối sẽ nảy mầm." Tuy nhiên, thực tế không phải vậy. Dù ba điều kiện nảy mầm có đầy đủ, nhiều hạt giống cây cũng không dễ dàng đâm chồi.
+Lý do là vì trong ba điều kiện nảy mầm, không bao gồm yếu tố "ánh sáng chiếu vào". Nếu hạt giống nảy mầm ở nơi không có ánh sáng, số phận của mầm cây sau đó sẽ ra sao, chúng ta dễ dàng hình dung được.
+Dù đủ ba điều kiện nảy mầm và có ánh sáng, cây vẫn có thể không phát triển.
+Dù nảy mầm khi đủ ba điều kiện, nhưng thiếu ánh sáng thì khó lớn.
+--- Câu 54 ---
+Câu đề: 本文の内容に合うのはどれか。
+  1. 発芽の三条件がそろった状態で光が当たっても、育たないことがある。
+  2. 発芽の三条件がそろって発芽しても、光が当たらなければ成長しにくい。
+  3. 発芽の三条件は、光が当たることよりも重要だ。
+  4. 発芽の三条件は、光の当たらない場所ではそろいにくい。
+ĐÁP ÁN CHÍNH THỨC: 2 (発芽の三条件がそろって発芽しても、光が当たらなければ成長しにくい。)
+Web dịch câu hỏi: Dù đủ ba điều kiện nảy mầm, nếu không có ánh sáng thì khó phát triển tiếp.
+Web lời giải ngắn: Đáp án đúng là ②: 発芽の三条件がそろって発芽しても、光が当たらなければ成長しにくい。. Chọn 2: 発芽の三条件がそろって発芽しても、光が当たらなければ成長しにくい.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)
+以下は、ある会社の社員が、別の課の社員に送ったメールである。
+宛て先:shinji_yasumura@dungmori.co.jp件名: 「何でもハサミ」のミラ商会への納品について日時:4 月 30 日 11: 55商品管理課安村様お疲れさまです。6月15日発売の「何でもハサミ」の件ですが、ミラ商会の担当者から連絡がありました。
+価格についての間題は解決しましたが、納品数については、最初の予定の50本ではなく、80本に変更してほしいとのことです。
+今週中に返答しなければならないのですが、今から 30 本増やすことは可能でしょうか。納品日は 5 月 20 日で、変更ありません。ご検討よろしくお願いします。
+営業課大森
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là email của một nhân viên gửi cho nhân viên phòng khác trong cùng công ty.
+Người nhận: shinji_yasumura@yuukibuitynntamei.co.jp
+Tiêu đề: Về việc giao hàng sản phẩm "Kéo đa năng" cho công ty Mira
+Thời gian: 11:55, ngày 30/4
+Kính gửi: Anh Yasumura - Phòng Quản lý Sản phẩm
+Chào anh,
+Về sản phẩm "Kéo đa năng" dự kiến phát hành vào ngày 15/6, tôi vừa nhận được liên hệ từ người phụ trách của công ty Mira. Vấn đề về giá đã được giải quyết, nhưng họ yêu cầu thay đổi số lượng giao hàng từ 50 chiếc (dự kiến ban đầu) lên 80 chiếc.
+Họ cần câu trả lời trong tuần này. Liệu chúng ta có thể tăng thêm 30 chiếc ngay từ bây giờ không?
+Ngày giao hàng vẫn giữ nguyên là 20/5.
+Mong anh xem xét và phản hồi sớm.
+Trân trọng,
+Omori - Phòng Kinh doanh
+Câu hỏi 55: Nội dung email này đang thắc mắc điều gì?
+Có thể giao hàng cho công ty Mira sớm hơn dự kiến không?
+Có thể giao hàng với mức giá công ty Mira mong muốn không?
+Có thể giao 80 chiếc cho công ty Mira vào ngày 20/5 không?
+Có thể giao 30 chiếc cho công ty Mira trong tuần này không?
+--- Câu 55 ---
+Câu đề: このメールで問い合わせていることは何か。
+  1. ミラ商会に、最初の予定より早く納品できるか。
+  2. ミラ商会の希望する価格で、納品できるか。
+  3. 5 月 20 日に、ミラ商会に 80本を納品できるか。
+  4. 今週中に、ミラ商会に 30本を納品できるか。
+ĐÁP ÁN CHÍNH THỨC: 3 (5 月 20 日に、ミラ商会に 80本を納品できるか。)
+Web dịch câu hỏi: Mail hỏi: vào ngày 20/5 có thể giao 80 chiếc cho Mira Shokai được không.
+Web lời giải ngắn: Đáp án đúng là ③: 5 月 20 日に、ミラ商会に 80本を納品できるか。. Chọn 3: 5月20日に、ミラ商会に80本を納品できるか.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)
+仕事でも、人生でも、ようは(注1) 降り掛かる(注2) 間題をいかに(注3)解決していくか、という作業の繰り返した。ある人は問題から逃げる。これも、その人にとっての解決である。しかし、そういう人は逃げ続けなければならない。一度きちんと解決をした人は、同じ問題に遭遇したときに対処できる。このようにして、スキル(注4)が上がっていき、その後得をするだろう。
+(注1) ようは: 大切なことは (注2) 降り掛かる:ここでは、自分に起きる
+(注3) いかに:どうやって (注4) スキル:能力や技術
+--- Bản dịch tiếng Việt của web ---
+Dù trong công việc hay cuộc sống, điều quan trọng là lặp lại quá trình giải quyết những vấn đề xảy đến với mình như thế nào. Có người chọn chạy trốn khỏi vấn đề — đó cũng là một cách "giải quyết" của họ. Tuy nhiên, người như vậy sẽ phải tiếp tục chạy trốn mãi. Người đã từng giải quyết vấn đề đến nơi đến chốn, khi gặp lại tình huống tương tự, sẽ biết cách xử lý. Cứ thế, kỹ năng của họ được nâng cao, và sau này sẽ gặt hái được lợi ích.
+(Chú thích):
+ようは: Bản chất là / Điều quan trọng là.
+いかに: Bằng cách nào / Như thế nào.
+Câu hỏi 56: Ý nào phù hợp với quan điểm của tác giả?
+Càng tích lũy kinh nghiệm giải quyết vấn đề, càng dễ đối phó với chúng.
+Chạy trốn khỏi vấn đề cũng là điều cần thiết để giải quyết nó.
+Để thành công trong cuộc sống, nên chủ động đối mặt với vấn đề khó.
+Thái độ khi giải quyết vấn đề quan trọng hơn kết quả.
+--- Câu 56 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 問題に取り組む経験を積むほど、問題に対処できるようになる。
+  2. 間題から逃げることも、問題の解決には必要である。
+  3. 人生で得をするために、難しい問題に積極的に取り組むべきだ。
+  4. 解決できたかどうかより、問題解決に取り組む態度が大切だ。
+ĐÁP ÁN CHÍNH THỨC: 1 (問題に取り組む経験を積むほど、問題に対処できるようになる。)
+Web dịch câu hỏi: Tác giả: càng tích lũy kinh nghiệm đối mặt vấn đề thì càng xử lý được vấn đề.
+Web lời giải ngắn: Đáp án đúng là ①: 問題に取り組む経験を積むほど、問題に対処できるようになる。. Chọn 1: 問題に取り組む経験を積むほど、問題に対処できるようになる.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

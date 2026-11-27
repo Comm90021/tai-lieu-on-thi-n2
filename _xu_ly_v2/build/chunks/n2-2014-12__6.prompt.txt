@@ -1,0 +1,137 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2014 (n2-2014-12)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+人生には重大な決断をしなければならない時がある。そんな時に一番やってはならないのは、周りの意見に流されてしまうことだ。もちろん信頼できる人たちにアドバイスを求めるのは、悪いことではない。
+しかし何よりも大切にしなければいけないのは、まずはしっかりと自分の気持ちと向き合うことだ。自分が何をしたいのか、どうなりたいのか。新しいアクションを起こすには、まずしっかりと自分の気持ちを確認しなければならない。
+(北島康介『前に進むチカラー折れない心を作る7つの約束』による)
+--- Bản dịch tiếng Việt của web ---
+Trong cuộc đời có những lúc phải đưa ra những quyết định quan trọng. Điều không được làm nhất trong những lúc như vậy là việc bị cuốn theo ý kiến xung quanh. Tất nhiên để tìm những lời khuyên từ những người mình có thể tin tưởng được cũng không phải là việc xấu.
+Tuy nhiên, việc phải làm, cái mà quan trọng hơn tất cả đầu tiên là việc phải đối mặt nghiêm túc với cảm xúc của mình. Bản thân muốn làm gì và muốn trở thành gì? Để có một hành động mới, đầu tiên bạn phải xác nhận chắc chắn cảm xúc của bản thân mình.
+--- Câu 55 ---
+Câu đề: 重大な決断をする時に、重要なことは何か。
+  1. 信頼できる人に意見を求める。
+  2. 周りの人の意見をしっかり聞く。
+  3. 自分の気持ちを正直に人に話す。
+  4. 自分の気持ちをしっかり見つめる。
+ĐÁP ÁN CHÍNH THỨC: 4 (自分の気持ちをしっかり見つめる。)
+Web dịch câu hỏi: Khi đưa ra quyết định quan trọng, việc cần thiết là gì?
+Web lời giải ngắn: Đáp án đúng là ④: nhìn thấu cảm xúc của bản thân.
+Web dịch phương án: 1. tìm những ý kiến từ những người có thể tin tưởng | 2. lắng nghe cẩn thận ý kiến từ những người xung quanh | 3. nói một cách thành thực cảm xúc của bản thân với mọi người | 4. nhìn thấu cảm xúc của bản thân
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)
+以下は、あるレストランがホームページに掲載したお知らせである。
+洋食レオナールお知らせ2014.11.10移転についての重要なお知らせ10月1日のお知らせのとおり、「洋食レオナール」は、移転準備のため11月末日で一
+時休業いたします。再開の期日につきまして、これまで12月6日(土)とお伝えしておりましたが、店内工事の遅れのため、大変勝手ながら12月9日(火)に延期させていただきます。
+お客様にはご迷惑をおかけし、申し訳ございませんが、どうぞよろしくお願いいたします。【移転先】木下区寺町西3-21-2 TMビル3階(河上駅西口徒歩2分)電話012-432-5432
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là thông báo mà một nhà hàng nọ đã đăng lên trang chủ.
+Món Tây Leonard      Thông báo
+Thông báo quan trọng về việc chuyển địa điểm ngày 10/11/2014
+Theo như thông báo ngày 1/10, “Món Tây Leonard” sẽ tạm thời nghỉ vào ngày cuối cùng của tháng 11 để chuẩn bị cho việc di chuyển. Về ngày mở cửa lại, trước đó chúng tôi đã đưa tin là ngày 6/12 (Thứ bảy), nhưng do sự chậm trễ ở xây dựng bên trong cửa hàng nên xin phép cho chúng tôi được lùi sang ngày 9/12 (Thứ ba).
+Chúng tôi thực sự xin lỗi vì sự bất tiện này với tất cả khách hàng, mong nhận được sự giúp đỡ của mọi người.
+“Địa điểm chuyển đến”
+….
+--- Câu 56 ---
+Câu đề: このお知らせで一番知らせたいことは何か。
+  1. 「洋食レオナール」が一時休業し移転すること。
+  2. 「洋食レオナール」の移転先が決まったこと。
+  3. 「洋食レオナール」の営業再開日が遅れること。
+  4. 「洋食レオナール」の店内工事の日程が決まったこと。
+ĐÁP ÁN CHÍNH THỨC: 3 (「洋食レオナール」の営業再開日が遅れること。)
+Web dịch câu hỏi: Việc muốn thông báo nhất trong thông báo này là gì?
+Web lời giải ngắn: Đáp án đúng là ③: ngày mở cửa lại kinh doanh của “Món Tây Leonard” bị chậm trễ..
+Web dịch phương án: 1. việc “Món Tây Leonard” tạm thời nghỉ và chuyển địa điểm | 2. địa điểm chuyển đến của “Món Tây Leonard” đã được quyết định | 3. ngày mở cửa lại kinh doanh của “Món Tây Leonard” bị chậm trễ. | 4. Lịch xây dựng bên trong cửa hàng “Món Tây Leonard” đã được quyết định.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)以下は、ある調査に関する記事である。最近、格安航空会社に高い関心が寄せられているようだ。ある調査で、この 1 年に国内
+の旅行や帰省で飛行機を利用した20〜60代の男女に「今後格安航空会社を利用したいか」を聞いた。その結果、「利用したい」または「やや利用したい」と答えた人の割合は、20代男性が91%でもっとも多く、以下、40代男性、30代男性、20代女性、30代女性と続くが、いずれも約70%と高い。50代、60代は男女ともにやや割合が下がるが、最も低い40代女性でも半数を超えていた。
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là bài viết liên quan đến đến điều tra nọ:
+Gần đây, dường như mối quan tâm lớn đang được dồn vào các hãng hàng không giá rẻ. Theo một điều tra nọ, người ta đã hỏi những người đàn ông và phụ nữ ở độ từ tuổi 20 đến khoảng 60 tuổi đã đi máy bay để về quê hoặc du lịch trong nước trong 1 năm qua rằng “Bạn có muốn sử dụng các hãng hàng không giá rẻ không?”. Kết quả là tỉ lệ những người trả lời “Muốn sử dụng” hay “Cũng hơi muốn sử dụng” là, nam độ tuổi 20 chiếm cao nhất với 91%, tiếp theo đó là nam độ tuổi 40, nam độ tuổi 30, nữ độ tuổi 20 và nữ độ tuổi 30, cái nào cũng đều chiếm tỉ lệ cao khoảng 70%. Độ tuổi 50, 60 tỉ lệ có chút giảm nhẹ ở cả nam và nữ, nhưng cho dù nữ độ tuổi 40 là thấp nhất thì cũng chiếm hơn một nửa.
+--- Câu 57 ---
+Câu đề: 今後格安航空会社を「利用したい」または「やや利用したい」と答えた人の割合について、この記事からわかることはどれか。
+  1. すべての性別・年代で50%以上である。
+  2. 20代と30代では、男女とも70%前後である。
+  3. 男女とも、30代より40代のほうが割合が高い。
+  4. 男女とも、年齢が低いほど割合が高い。
+ĐÁP ÁN CHÍNH THỨC: 1 (すべての性別・年代で50%以上である。)
+Web dịch câu hỏi: Từ giờ, tỉ lệ những người trả lời “muốn sử dụng” hoặc “đang phần nào muốn sử dụng” các hãng hàng không giá rẻ, được biết từ bài viết là cái nào?
+Web lời giải ngắn: Đáp án đúng là ①: Hơn 50% là ở mọi độ tuổi, giới tính.
+Web dịch phương án: 1. Hơn 50% là ở mọi độ tuổi, giới tính | 2. Độ tuổi 20 và 30 chiếm trên dưới 70% ở cả nam và nữ | 3. Tỉ lệ độ tuổi 40 cao hơn độ tuổi 30 ở cả nam và nữ | 4. Cả nam và nữ, càng trẻ thì tỉ lệ càng cao
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)チンパンジーと同じ程度の知能を持つゴリラに、挨拶行動の種類が少ないのは、ゴリ
+ラは一頭のオスと数頭のメスよりなるまとまった小集団を作り、集団のメンバーが離れ離れになって生活することがないからであろう。それに反して、チンパンジー社会では、集団から受ける束縛が小さく、個体の行動の自由度が大きいので、相互の個体関係を友好的につなぐために、挨拶行動が発達したのであろう。
+(河合雅雄『サルの目ヒトの目』による)
+(注1) まとまる:一つになる
+(注2)束縛:ここでは、制限
+--- Bản dịch tiếng Việt của web ---
+Khỉ đột, con vật có cùng mức độ thông minh như tinh tinh thì việc ít có kiểu hành vi chào hỏi có lẽ là bởi vì chúng tạo thành các nhóm nhỏ tập hợp thành từ một con đực và một số con cái, và các thành viên trong nhóm không sống riêng rẽ tách biệt. Trái ngược vậy thì trong xã hội của tinh tinh, vì hạn chế từ các nhóm sẽ ít, và mức độ tự do trong hành vi cá nhân lớn nên hành vi chào hỏi đã được phát triển để kết nối mối quan hệ giữa các mối cá thể với nhau.
+--- Câu 58 ---
+Câu đề: この文章によると、挨拶行動がよく見られるのはどのような集団か。
+  1. メンバーの数が少ない集団。
+  2. メンバーが集まって行動する集団。
+  3. メンバー間の関係が友好的な集団。
+  4. メンバーの行動の制限が少ない集団。
+ĐÁP ÁN CHÍNH THỨC: 4 (メンバーの行動の制限が少ない集団。)
+Web dịch câu hỏi: Theo như đoạn văn trên, nhóm mà hành vi chào hỏi có thể nhìn rõ là nhóm như nào?
+Web lời giải ngắn: Đáp án đúng là ④: nhóm mà ít hạn chế về hành vi của các thành viên.
+Web dịch phương án: 1. nhóm có số lượng thành viên ít | 2. nhóm mà sau khi tập hợp các thành viên rồi hành động | 3. nhóm mà mối quan hệ giữa các thành viên mang tính hữu hảo | 4. nhóm mà ít hạn chế về hành vi của các thành viên
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)
+事柄にもよるが、一般に、飽きる人間の方が下等で、飽きない人間の方が上等と
+思われている。特に、相手が書物であるような場合は、飽きることは悪いこと、と最初から相場(注1)が決まっている。しかし、人間の精神の成長は、しばしば、飽き
+るという形で現れることがある。飽きるというのは、今まで面白かったものが面白くなくなるということである。自分の心の歯車と噛み合わなくなる(注2)ということである。
+(清水幾太郎『本はどう読むか』による)
+(注1) 相場:ここでは、評価
+(注2) 噛み合う:うまく合う
+--- Bản dịch tiếng Việt của web ---
+Tùy vào bản chất sự việc nhưng thông thường người ta cho rằng những người cảm thấy buồn chán là hèn kém, còn những người mà không cảm thấy buồn chán là giỏi hơn, xuất sắc hơn. Đặc biệt, có một quan điểm chung đã được quyết định ngay từ đầu đó là trường hợp giống như kiểu đối tượng là sách vở thì việc cảm thấy buồn chán là việc không tốt. Tuy nhiên, sự trưởng thành trong tinh thần con người thường thể hiện dưới dạng buồn chán. Cái mà gọi là buồn chán có nghĩa là những gì thú vị trước đây đến giờ đã không còn thú vị nữa. Nó là việc không ăn khớp với bánh răng tâm hồn của bản thân.
+--- Câu 59 ---
+Câu đề: 飽きることについて、筆者はどのように考えているか。
+  1. 飽きることが精神の成長を示すこともある。
+  2. 飽きやすいということは幼さの現れである。
+  3. 人間が成長するうえでは飽きることが必要だ。
+  4. 精神が成長を続けている間は飽きることはない。
+ĐÁP ÁN CHÍNH THỨC: 1 (飽きることが精神の成長を示すこともある。)
+Web dịch câu hỏi: Về việc buồn chán, tác giả suy nghĩ như thế nào?
+Web lời giải ngắn: Đáp án đúng là ①: Việc buồn chán cũng có khi chỉ sự trưởng thành trong tinh thần.
+Web dịch phương án: 1. Việc buồn chán cũng có khi chỉ sự trưởng thành trong tinh thần | 2. Việc dễ chán là biểu hiện của sự non nớt, bé bỏng | 3. Trong quá trình con người trưởng thành cần thiết việc buồn chán | 4. Trong khi đang trưởng thành về mặt tinh thần thì không cần phải buồn chán
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

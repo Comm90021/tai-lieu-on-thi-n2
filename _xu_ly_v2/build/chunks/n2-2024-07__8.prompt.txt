@@ -1,0 +1,190 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2024 (n2-2024-07)
+
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+A
+新しい商品を企画するとき、いいアイディアがなかなか思いつかないことがある。
+そんなとき、自分には才能がないからだと思い込み、自信をなくしてしまうのはよくない。アイディアは生まれつきの能力に関係なく、努力次第で誰でも生み出すことができる。
+アイディアは、情報の組み合わせによって生まれることがほとんどだ。そのため、
+日ごろから情報を集めておくことが有効だ。担当する商品に関連する情報だけを集めていると、似たようなアイディアばかりになってしまう。発想の幅を広げるには、関連する分野以外の情報も頭に入れておくほうがいい。ふだんから視野を広げてさまざまな情報を蓄積しておけば、必ずアイディアの役に立つはずだ。B
+新しい商品を企画するには、これまでとは異なるアイディアが必要だ。現在流行
+している商品の情報を集めるだけでは、他社に勝つことはできないだろう。私はアイディアを生み出すために、一般的に考えられていることとは逆の発想をするようにしている。現在流行している商品が若者向けの物なら高齢者向けにできないかと考えたり、多機能の物なら機能を一つに絞れないかと考えたりするのである。
+アイディアは一部の才能がある人しか生み出せないものだという印象がある
+せいか、生み出し方を知ろうとしない人が多いと思う。才能がないからといってあきらめるのではなく、思い切って発想を転換してみれば、いいアイディアにつながっていく。
+普通とは反対のことを考えるといいと述べている。
+--- Bản dịch tiếng Việt của web ---
+A
+Khi lập kế hoạch sản phẩm mới, có lúc mãi không nghĩ ra ý tưởng hay. Khi đó, tin chắc rằng vì mình không có tài năng rồi mất tự tin là không tốt. Ý tưởng không liên quan đến năng lực bẩm sinh, ai cũng có thể tạo ra tùy theo nỗ lực.
+Ý tưởng hầu hết được sinh ra từ sự kết hợp thông tin. Vì vậy thu thập thông tin hằng ngày là hữu ích. Nếu chỉ thu thập thông tin liên quan đến sản phẩm mình phụ trách thì sẽ chỉ ra những ý tưởng na ná nhau. Để mở rộng biên độ tư duy, nên đưa vào đầu cả thông tin ngoài lĩnh vực liên quan. Nếu thường ngày mở rộng tầm nhìn và tích lũy nhiều thông tin thì chắc chắn sẽ giúp ích cho ý tưởng.
+B
+Để lập kế hoạch sản phẩm mới, cần ý tưởng khác với từ trước. Chỉ thu thập thông tin về sản phẩm đang thịnh hành thì không thể thắng đối thủ. Để tạo ý tưởng, tôi cố gắng nghĩ theo hướng ngược với cách nghĩ thông thường. Nếu sản phẩm đang thịnh hành dành cho giới trẻ thì nghĩ xem có thể làm cho người cao tuổi không, nếu nhiều chức năng thì nghĩ xem có thể thu về một chức năng không.
+Có lẽ vì có ấn tượng ý tưởng chỉ ai có tài năng mới tạo ra được nên nhiều người không tìm hiểu cách tạo ra. Thay vì từ bỏ vì không có tài năng, nếu mạnh dạn chuyển đổi cách nghĩ thì sẽ dẫn đến ý tưởng hay.
+--- Câu 65 ---
+Câu đề: アイディアを生み出すことについて、AとBが共通して述べていることは何か。
+  1. アイディアの生み出し方は、簡単に身につけることができる。
+  2. 多くの情報を得ることで、アイディアを生み出しやすくなる。
+  3. 特別な能力がなくても、アイディアを生み出すことができる。
+  4. 発想のしかたを大きく変えなければ、アイディアは生み出せない。
+ĐÁP ÁN CHÍNH THỨC: 3 (特別な能力がなくても、アイディアを生み出すことができる。)
+Web dịch câu hỏi: Cả A và B đều nói ai cũng có thể tạo ra ý tưởng bằng nỗ lực hoặc cách nghĩ, không phụ thuộc tài năng.
+Web lời giải ngắn: Đáp án đúng là ③: 特別な能力がなくても、アイディアを生み出すことができる。. Chọn 3: 特別な能力がなくても、アイディアを生み出すことができる.
+--- Câu 66 ---
+Câu đề: 新しい商品を企画することについて、AとBはどのようなアドバイスをしているか。
+  1. AもBも、いろいろな分野の情報をできるだけ多く集めるといいと述べてい。
+  2. AもBも、流行している商品について詳しく調べるといいと述べている。
+  3. Aは関連する分野の他社の商品の情報を集めるといいと述べ、Bは流行に逆らった考え方をするといいと述べている。
+  4. A は関連する分野だけでなく、ほかの分野の情報も得るといいと述べ、B は
+ĐÁP ÁN CHÍNH THỨC: 4 (A は関連する分野だけでなく、ほかの分野の情報も得るといいと述べ、B は)
+Web dịch câu hỏi: A: thu thập cả thông tin ngoài lĩnh vực liên quan; B: nghĩ theo hướng ngược với thông thường.
+Web lời giải ngắn: Đáp án đúng là ④: A は関連する分野だけでなく、ほかの分野の情報も得るといいと述べ、B は. Chọn 4: Aは関連する分野だけでなく、ほかの分野の情報も得るといいと述べ、Bは普通とは反対のことを考えるといいと述べている.
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・ 3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+読むことは、受動的な(注1)作業だと思っている人は意外に多い。(中略)読
+んでインプットして、書いてアウトプットする。そうではなくて、両方アウトプットなのだというのが、私の持論(注2)である。
+そこにある言葉を読む。すると心には、文字以上のものが広がる。たとえば、子
+どものころ読んだ海外作品に、聞いたこともない料理名が出てくるということが、よくあった。クロスグリのパイだとか、ジンジャークッキーだとか。食べたことのないものを、懸命に想像して味わう。それを食べる主人公の舌を、獲得するわけである。1<u>この行為</u>は、受動ではなく能動(注3)である。「創る」作業である。本でしか読んだことのない食べものを、大人になってから実際に食べ、「違う」と思った経験を持つ人は、意外に多いのではないだろうか。もちろん違うのは私たちの想像なのだが、しかし自分の頭のなかで創った料理のほうが、断然(注4)おいしかった、ということは、よくある。
+本を読まない、というのは、だから、私にとって創造の放棄(注5)である。2
+<u>つまらない本</u>、相性が悪い本というのはもちろんある。しかしそこで、どこがどんなふうにつまらないのか、どう展開したらおもしろかったのか、自分のどの部分と相性が悪いのか、そんなことを考えていると、つまらない本はおもしろくなるし、相性が悪い本はいつか相性がよくなる日を待とうと思うことができる。私は、おもしろかった本よりつまらなかった本のあらすじを人に話すほうが、ずっと好きだ。どこがどんなふうにつまらなく感じたかを話すのは、それだけ創造の余地(注6)があるからだろう。
+料理でも、絵画でも、あるいは家事の手順でも、創ることの喜びを知ってしまう
+と、なかなかそれから離れることができない。読むことの楽しみは、と訊かれれば(注7)、創ることの自由さだと私は答える。
+(注1)受動的な:ここでは、受け取るだけの
+(注2)持論:いつも持っている考え
+(注3)能動:自ら進んで行うこと
+(注4)断然:ずっと
+(注5)〜の放棄:〜を捨てること
+(注6)余地:ここでは、可能性
+(注7)訊く:「聞く」と同じ
+--- Bản dịch tiếng Việt của web ---
+Khá nhiều người nghĩ rằng đọc là công việc thụ động (chú thích 1). (Lược bỏ) Đọc để tiếp nhận (input), viết để xuất ra (output). Tôi có quan điểm riêng (chú thích 2) rằng không phải thế, mà cả hai đều là output.
+Đọc những từ ở đó. Rồi trong lòng mở ra nhiều hơn cả chữ viết. Ví dụ, trong các tác phẩm nước ngoài đọc hồi nhỏ, thường có những tên món ăn chưa từng nghe, như bánh pie quả lý chua đen, bánh quy gừng. Tôi cố gắng tưởng tượng và nếm thử thứ chưa từng ăn. Đó là việc có được cái lưỡi của nhân vật chính khi ăn món ấy. Hành vi này không phải thụ động mà là chủ động (chú thích 3). Là công việc "sáng tạo". Chẳng phải khá nhiều người, khi lớn lên thật sự ăn món chỉ đọc trong sách rồi nghĩ "khác" sao? Tất nhiên cái khác là sự tưởng tượng của chúng ta, nhưng món ăn do mình sáng tạo trong đầu thường ngon hơn hẳn (chú thích 4).
+Vì vậy, không đọc sách là từ bỏ (chú thích 5) sáng tạo đối với tôi. Tất nhiên có những cuốn sách chán, những cuốn không hợp. Nhưng khi đó, nếu nghĩ chỗ nào chán và chán như thế nào, nếu phát triển thế nào thì thú vị, phần nào của mình không hợp với nó, thì cuốn sách chán sẽ trở nên thú vị, và với cuốn không hợp thì có thể nghĩ chờ đến ngày nó hợp với mình. Tôi thích kể cốt truyện của cuốn sách chán cho người khác hơn là cuốn thú vị. Kể chỗ nào chán và chán thế nào chắc là vì ở đó có nhiều chỗ trống (chú thích 6) cho sáng tạo.
+Dù là nấu ăn, hội họa hay trình tự việc nhà, một khi đã biết niềm vui sáng tạo thì khó lòng rời xa. Nếu được hỏi (chú thích 7) niềm vui của việc đọc là gì, tôi sẽ trả lời là sự tự do của việc sáng tạo.
+--- Câu 67 ---
+Câu đề: 1<u>この行為</u>とはどういうことか。
+  1. 実際に、主人公が食べていた食べものを味わってみること。
+  2. 食べたことのないものを主人公と一緒に食べているところを想像すること。
+  3. 主人公がどんな食べものが好きかを想像してみること。
+  4. 主人公になりきって、食べたことのないものを想像して味わうこと。
+ĐÁP ÁN CHÍNH THỨC: 4 (主人公になりきって、食べたことのないものを想像して味わうこと。)
+Web dịch câu hỏi: この行為: hành vi cố gắng tưởng tượng và nếm thử món ăn chưa từng ăn, như có được cái lưỡi của nhân vật chính.
+Web lời giải ngắn: Đáp án đúng là ④: 主人公になりきって、食べたことのないものを想像して味わうこと。. Chọn 4: 主人公になりきって、食べたことのないものを想像して味わうこと.
+--- Câu 68 ---
+Câu đề: 2<u>つまらない本</u>について、筆者はどのように述べているか。
+  1. つまらなく感じた点についていろいろ考えていると、おもしろくなる。
+  2. つまらなく感じた理由を考えていると、自分の好みがよく分かってくる。
+  3. つまらないと思っても、いつか必ず相性がよくなる日がくる。
+  4. つまらないと思っても、人にあらすじを話すと面白いところが見つけられる。
+ĐÁP ÁN CHÍNH THỨC: 1 (つまらなく感じた点についていろいろ考えていると、おもしろくなる。)
+Web dịch câu hỏi: Tác giả nói nếu suy nghĩ về chỗ chán, cuốn sách chán trở nên thú vị.
+Web lời giải ngắn: Đáp án đúng là ①: つまらなく感じた点についていろいろ考えていると、おもしろくなる。. Chọn 1: つまらなく感じた点についていろいろ考えていると、おもしろくなる.
+--- Câu 69 ---
+Câu đề: 本を読むことについて、筆者はどのように考えているか。
+  1. 本を読むことは、料理や絵画より創ることの喜びが大きい。
+  2. 本を読むことは、自由に想像を膨らませる楽しい創造の作業だ。
+  3. 本を読んでたくさん知ることができれば、創ることの喜びも増す。
+  4. 本を読んで想像力を身につければ、生活のなかでも自由に創造が楽しめる。
+ĐÁP ÁN CHÍNH THỨC: 2 (本を読むことは、自由に想像を膨らませる楽しい創造の作業だ。)
+Web dịch câu hỏi: Tác giả nói đọc sách là công việc sáng tạo tự do, niềm vui của việc đọc là sự tự do của sáng tạo.
+Web lời giải ngắn: Đáp án đúng là ②: 本を読むことは、自由に想像を膨らませる楽しい創造の作業だ。. Chọn 2: 本を読むことは、自由に想像を膨らませる楽しい創造の作業だ.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 右のページは、ある動画コンテストの募集案内である。下の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 13) tiếng Nhật ===
+春口市「動画コンテスト」
+動画作品募集のご案内
+春口市の魅力をアピールする動画を募集します。受賞した作品は、春口市の
+ホームページで公開し、市の魅力を伝える活動に使用させていただきます。1.募集する作品
+以下の1か2のどちらかの部門に応募してください。応募できるのは、一人1作品で、
+未発表の作品に限ります。
+1緑茶部門 春口市の緑茶をアピールする、20秒から30秒の作品
+2観光部門 春口市の歴史、文化、自然に関する、2分から5分の作品2.応募資格 高校生以上の方であれば、どなたでも応募可能です。3.選考方法と賞品
+選考は、春口市出身の映像作家である花山洋子氏を委員長とする選考委員会が行います。
+賞品として、最優秀賞受賞者(12各1名)に商品券3万円分を、優秀賞受賞者
+(12各2名)に商品券1万円分を、応募者全員に記念品を差し上げます。4.応募方法
+4月15日(月)から5月10日(金)までの間に、春口市広報課ホームページの
+応募用ページから必要な情報を送信してください。その後、動画を以下の(1)か
+(2)のどちらかの方法で送ってください。
+(1)DVDに記録して郵送する場合
+作品をDVDに記録して、5月17日(金)必着で郵送してください。なお、提出さ
+れたDVDは返却いたしません。
+(2)インターネットで送信する場合
+応募の受付後1週間以内に動画送信用ページの情報をお知らせするので、5月24日
+(金)までに送信してください。5.応募および問い合わせ先
+春口市役所広報課(市役所3階)
+〒 129-9988 春口市東町1丁目1番 電話・FAX 032-451-6879
+ホームページ http://haruguchi-jp.com/video-contest
+--- Bản dịch tiếng Việt của web ---
+Cuộc thi video thành phố Haruguchi. Thông báo tuyển tác phẩm video. Chúng tôi tuyển video quảng bá sức hấp dẫn của thành phố Haruguchi. Tác phẩm đoạt giải sẽ được công bố trên trang chủ của thành phố và dùng cho hoạt động truyền tải sức hấp dẫn của thành phố.
+1. Tác phẩm tuyển chọn: Xin dự thi một trong hai hạng mục 1 hoặc 2 dưới đây. Mỗi người chỉ được dự thi 1 tác phẩm và chỉ gồm tác phẩm chưa từng công bố. 1 Hạng mục trà xanh: tác phẩm quảng bá trà xanh của thành phố Haruguchi, từ 20 đến 30 giây. 2 Hạng mục du lịch: tác phẩm về lịch sử, văn hóa, thiên nhiên của thành phố Haruguchi, từ 2 đến 5 phút.
+2. Tư cách dự thi: Bất kỳ ai từ học sinh cấp 3 trở lên đều có thể dự thi. 3. Cách chọn và giải thưởng: Việc chọn do ủy ban chọn lọc do ông Hanayama Yoko, nhà làm phim người thành phố Haruguchi, làm chủ tịch. Giải thưởng gồm phiếu mua hàng 30.000 yên cho người đoạt giải nhất (mỗi hạng mục 1 người), phiếu mua hàng 10.000 yên cho người đoạt giải nhì (mỗi hạng mục 2 người), và quà lưu niệm cho tất cả người dự thi.
+4. Cách dự thi: Từ thứ Hai 15/4 đến thứ Sáu 10/5, hãy gửi thông tin cần thiết từ trang dự thi trên trang chủ Phòng Quảng bá thành phố Haruguchi. Sau đó gửi video theo một trong hai cách (1) hoặc (2) dưới đây. (1) Trường hợp ghi vào DVD rồi gửi bưu điện: Hãy ghi tác phẩm vào DVD và gửi sao cho đến nơi trước thứ Sáu 17/5. DVD đã nộp sẽ không được trả lại. (2) Trường hợp gửi qua Internet: Trong vòng 1 tuần sau khi tiếp nhận dự thi chúng tôi sẽ báo thông tin trang gửi video, xin hãy gửi trước thứ Sáu 24/5.
+5. Nơi dự thi và liên hệ: Phòng Quảng bá, tòa thị chính thành phố Haruguchi (tầng 3). 1-1 Higashimachi, thành phố Haruguchi. Điện thoại/Fax 032-451-6879. Trang chủ http://haruguchi-jp.com/video-contest
+--- Câu 70 ---
+Câu đề: 次の4人は、動画コンテストに応募しようと考えている。現段階で応援条件を満たしてい
+るのは誰か。
+____
+名前 職業 作品の内容 応募動画の長さ 応募動画の発表歴
+____
+ヤンさん 高校生 春口市の自然の魅力 25秒 なし
+____
+村木さん 塾講師 春口市の緑茶の魅力 28秒 なし
+____
+長島さん 会社員 春口市の歴史的な建物 3分45秒 あり
+____
+原田さん 中学生 春口市の祭りの文化 2分15秒 なし
+____
+  1. ヤンさん
+  2. 村木さん
+  3. 長島さん
+  4. 原田さん
+ĐÁP ÁN CHÍNH THỨC: 2 (村木さん)
+Web dịch câu hỏi: Điều kiện: học sinh cấp 3 trở lên, 1 trong 2 hạng mục (trà xanh 20–30 giây, du lịch 2–5 phút), chưa từng công bố.
+Web lời giải ngắn: Đáp án đúng là ②: 村木さん. Muraki: nhân viên lớp luyện thi, trà xanh 28 giây, chưa công bố nên đạt. Yang: nội dung thiên nhiên 25 giây (không đúng thời lượng); Nagashima: đã công bố; Harada: cấp 2.
+--- Câu 71 ---
+Câu đề: ローズさんは、動画コンテストに応募しようと考えている。動画は、インターネットで
+送りたい。ローズさんは、どうしなければならないか。
+  1. 5月10日までに応募情報を送信し、17日までに動画を送信する。
+  2. 5月10日までに応募情報を送信し、24日までに動画を送信する。
+  3. 5月10日までに応募情報と動画を送信する。
+  4. 5月24日までに応募情報と動画を送信する。
+ĐÁP ÁN CHÍNH THỨC: 2 (5月10日までに応募情報を送信し、24日までに動画を送信する。)
+Web dịch câu hỏi: Gửi qua Internet: gửi thông tin dự thi đến 10/5, sau đó gửi video trước 24/5.
+Web lời giải ngắn: Đáp án đúng là ②: 5月10日までに応募情報を送信し、24日までに動画を送信する。. Chọn 2: 5月10日までに応募情報を送信し、24日までに動画を送信する.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

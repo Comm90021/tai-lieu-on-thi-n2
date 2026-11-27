@@ -1,0 +1,157 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2021 (n2-2021-12)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・ 2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+森はいつも独特な香りに包まれ、さわやかに感じられるが、それは<u>ある物質</u>の効果によるものだ。その物質は、木々が動けない体を守るために自ら作り出すもので、木につく虫や細菌の増加を防いだり、落ち葉や枯れ木が腐ったときなどに生じる嫌なにおいを消したりする働きを持っている。さらにその物質には、人間の神経を安定させる効果もあるという。私たちが森林に入るとリラックスした気分になるのは、このためだ。
+(注) 細菌: 非常に小さくて目に見えない生物(注1)入手する:手に入れる
+--- Bản dịch tiếng Việt của web ---
+Rừng luôn được bao bọc bởi mùi hương đặc trưng và mang lại cảm giác tươi mát, đó là nhờ tác dụng của một loại chất đặc biệt. Chất này được cây cối tự sản xuất để bảo vệ cơ thể không thể di chuyển của chúng, có các tác dụng: ngăn chặn sự gia tăng của côn trùng và vi khuẩn bám trên cây, đồng thời khử mùi khó chịu phát sinh khi lá rụng hoặc cây khô mục. Hơn nữa, nghiên cứu cho thấy chất này còn có khả năng ổn định thần kinh ở con người. Đây chính là lý do vì sao khi bước vào rừng, chúng ta luôn cảm thấy tinh thần thư thái.
+Ngăn mùi khó chịu mà con người tạo ra
+Làm dịu tâm trạng con người
+Làm cho lá rụng và cây khô khó thối rữa
+Khử mùi vốn có của cây cối
+--- Câu 52 ---
+Câu đề: <u>ある物質</u>の働きについて、この文章からわかることは何か。
+  1. 人間の持つ嫌なにおいを防ぐ。
+  2. 人々の気持ちを落ち着かせる。
+  3. 落ち葉や枯れ木を腐りにくくする。
+  4. 木々がもともと持っているにおいを消す。
+ĐÁP ÁN CHÍNH THỨC: 2 (人々の気持ちを落ち着かせる。)
+Web dịch câu hỏi: Chất liệu (phytoncide) làm dịu tâm trạng con người.
+Web lời giải ngắn: Đáp án đúng là ②: 人々の気持ちを落ち着かせる。. Chọn 2: 人々の気持ちを落ち着かせる.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)以下は、池林市の市民文化センターに届いたメールである。池林市民文化センターご担当者様
+3 月に文化センターで行われる市民文化祭用のポスターについてお願いがあります。ホームページには、サークルの代表者が直接センターの受付に持参するようにと書いてありますが、仕事の都合で、受付が開いている平日の開館時間には伺うことができません。そのため郵送での提出を認めていただくことはできませんでしょうか。
+ポスターは、ホームページの指示にしたがって問題なく作成できていると思います。
+お忙しいところすみませんが、ご回答いただけますようよろしくお願いいたします。市民絵画サークルぽぶら代表
+--- Bản dịch tiếng Việt của web ---
+Kính gửi Trung tâm Văn hóa Thành phố Ikebayashi, Người phụ trách,
+Tôi viết thư này để hỏi về việc nộp áp phích cho Lễ hội Văn hóa Thành phố được tổ chức tại trung tâm văn hóa vào tháng Ba. Trên trang chủ có ghi rằng đại diện các câu lạc bộ phải trực tiếp mang đến quầy lễ tân của trung tâm, nhưng do công việc, tôi không thể đến vào các ngày làm việc trong giờ mở cửa. Vì vậy, liệu tôi có thể được phép nộp bằng đường bưu điện không?
+Tôi nghĩ rằng áp phích được tạo một cách chính xác theo hướng dẫn trên trang chủ.
+Xin lỗi vì đã làm phiền quý vị trong lúc bận rộn, nhưng xin vui lòng trả lời thư này.
+Trân trọng, Yamashita Tatsuji Đại diện Câu lạc bộ Họa sĩ Poplar
+--- Câu 53 ---
+Câu đề: このメールの用件は何か。
+  1. ポスターの作り方に間違いがないか確認してほしい。
+  2. ポスターの提出が遅れることを許可してほしい。
+  3. ポスターを休日に提出させてほしい。
+  4. ポスターを郵送で提出させてほしい。
+ĐÁP ÁN CHÍNH THỨC: 4 (ポスターを郵送で提出させてほしい。)
+Web dịch câu hỏi: Nội dung mail: xin được gửi poster qua đường bưu điện.
+Web lời giải ngắn: Đáp án đúng là ④: ポスターを郵送で提出させてほしい。. Chọn 4: ポスターを郵送で提出させてほしい.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)下の文章は、新聞のコラムである。
+最近は、環境のためによい商品が市場に多く出ているが、それらを求める際にとても便利なインターネットのサイトが、ある環境団体によって運営されている。そのサイトには、環境のことを考えた家電製品からホテルまで10分類、1万点もの商品・サービスの情報がある。
+例えば、パソコンの場合、メーカー名や「ノート」か「デスクトップ」かなどを指定して検索すると、やく74点の商品のリサイクルの状況、修理のしやすさ、長寿命商品であるかなどを比較することができる。メーカー側が年4回、情報を書き換える仕組みとなっており、最近のモデルを検討する際に便利だ。
+--- Bản dịch tiếng Việt của web ---
+Đoạn văn dưới đây là một bài xã luận trên báo.
+Gần đây, có rất nhiều sản phẩm tốt cho môi trường được bán trên thị trường, và có một trang web internet rất tiện lợi khi tìm kiếm chúng. Trang web này được điều hành bởi một tổ chức môi trường. Trên trang web đó có thông tin về 10 loại và 10.000 sản phẩm, dịch vụ, từ đồ điện gia dụng thân thiện với môi trường đến khách sạn.
+Ví dụ, trong trường hợp máy tính cá nhân, nếu bạn chỉ định và tìm kiếm theo tên nhà sản xuất hoặc loại "notebook" hay "desktop", bạn có thể so sánh khoảng 74 sản phẩm về tình hình tái chế, mức độ dễ sửa chữa và liệu chúng có phải là sản phẩm có tuổi thọ cao hay không. Các nhà sản xuất cập nhật thông tin bốn lần một năm, điều này cũng rất tiện lợi khi xem xét các mẫu máy mới nhất.
+54) Điểm tiện lợi nào được đề cập về trang web internet này?
+Bạn có thể mua trực tiếp từ nhà sản xuất thông qua trang web này đối với sản phẩm bạn muốn mua.
+Bạn có thể kiểm tra trên trang web này liệu sản phẩm bạn muốn mua có thân thiện với môi trường hay không.
+Trang web này chứa thông tin về nhiều loại đồ điện gia dụng và khách sạn dễ sử dụng cho người cao tuổi.
+Vì tổ chức môi trường luôn cập nhật thông tin về từng sản phẩm, bạn có thể chọn được mẫu mới nhất.
+--- Câu 54 ---
+Câu đề: このインターネットのサイトの便利な点につて述べているのはどれか。
+  1. 買いたいと思う商品についてこのサイトを通してメーカーから直接買うことができる。
+  2. 買いたいと思っている商品が環境に良いか悪いかを、このサイトで調べることができる。
+  3. このサイトには高齢者が使いやすいさまざまな家電製品やホテルの情報が載っている。
+  4. 環境団体が各商品の情報を常に書き換えているので、最新のモデルを選ぶこと
+ĐÁP ÁN CHÍNH THỨC: 2 (買いたいと思っている商品が環境に良いか悪いかを、このサイトで調べることができる。)
+Web dịch câu hỏi: Điểm tiện của trang web: có thể tra sản phẩm muốn mua có tốt hay xấu cho môi trường.
+Web lời giải ngắn: Đáp án đúng là ②: 買いたいと思っている商品が環境に良いか悪いかを、このサイトで調べること ができる。. Chọn 2: 買いたいと思っている商品が環境に良いか悪いかを、このサイトで調べることができる.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+ができる。
+(4)以下は、ある会社の社内文書である。
+6月24日
+担当者各位
+事務用品の注文について
+これまで事務用品は、総務課で事務用品配達サービス会社に一括して注文。管理し、各課
+に支給してきました。しかし、事務作業を簡略化するため、8 月より各課で直接注文していただくことになりました。管理も各課でお願いいたします。
+なお、注文方法の詳細については、改めて説明会を行う予定です。よろしくお願いいたします。
+以上
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là một văn bản nội bộ của một công ty.
+Ngày 24 tháng 6
+------------------------------------
+Kính gửi các nhân viên phụ trách
+Trưởng phòng Tổng vụ
+Về việc đặt hàng văn phòng phẩm
+Cho đến nay, văn phòng phẩm đã được phòng Tổng vụ đặt hàng và quản lý tập trung từ công ty dịch vụ giao hàng văn phòng phẩm, sau đó cấp phát cho các phòng ban. Tuy nhiên, để đơn giản hóa công việc văn phòng, kể từ tháng 8, mỗi phòng ban sẽ trực tiếp đặt hàng. Việc quản lý cũng sẽ do mỗi phòng ban thực hiện. Về chi tiết phương pháp đặt hàng, chúng tôi dự kiến sẽ tổ chức một buổi hướng dẫn khác. Trân trọng.
+53) Mục đích chính của việc viết văn bản này là gì?
+Thông báo về việc thay đổi công ty nhận đặt hàng văn phòng phẩm.
+Thông báo về ngày giờ của buổi hướng dẫn về phương pháp đặt hàng văn phòng phẩm.
+Truyền đạt những vấn đề trong phương pháp đặt hàng và quản lý văn phòng phẩm.
+Thông báo về việc thay đổi phương pháp đặt hàng và quản lý văn phòng phẩm.
+--- Câu 55 ---
+Câu đề: この文書を書いた一番の目的は何か。
+  1. 事務用品の注文先の会社の変更を伝える。
+  2. 事務用品の注文方法の説明会の日時を知らせる。
+  3. 事務用品の注文、管理方法の問題点を伝える。
+  4. 事務用品の注文、管理方法の変更を知らせる。
+ĐÁP ÁN CHÍNH THỨC: 4 (事務用品の注文、管理方法の変更を知らせる。)
+Web dịch câu hỏi: Mục đích chính của văn bản: thông báo thay đổi cách đặt hàng và quản lý văn phòng phẩm.
+Web lời giải ngắn: Đáp án đúng là ④: 事務用品の注文、管理方法の変更を知らせる。. Chọn 4: 事務用品の注文、管理方法の変更を知らせる.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)人材の評価や選択の方式は、社会の根本的な活力を規定する最も重要なファクター
+である。しかもその人材の育成には時間がかかる。競争のない社会、公正な評価が通らない組織は、長い日で見れば必ず衰退する。だからこそ、いつの時代でも、どの組織でも、優秀な人材の獲得に躍起になり、人材の育成に多大の努力を注ぐとともに、いかに公正な評価のシステムを組み込むのかという点に強い関心を払ってきたのである。
+(注1)ファクター:要素 (注2)衰退する:衰える、弱くなる
+(注3)躍起になる:必死になる
+--- Bản dịch tiếng Việt của web ---
+Phương thức đánh giá và tuyển chọn nhân sự là một yếu tố quan trọng nhất quy định sức sống căn bản của xã hội. Hơn nữa, việc bồi dưỡng nhân sự đó tốn rất nhiều thời gian. Một xã hội không có cạnh tranh, một tổ chức mà sự đánh giá công bằng không được chấp nhận, về lâu dài chắc chắn sẽ suy thoái. Chính vì vậy, dù ở thời đại nào, tổ chức nào, người ta cũng dốc sức vào việc giành được nhân tài ưu tú, đồng thời dồn nhiều nỗ lực vào việc bồi dưỡng nhân sự, và luôn dành sự quan tâm sâu sắc đến việc xây dựng một hệ thống đánh giá công bằng như thế nào.
+(Chú thích 2) 衰退する (suitai suru): Suy thoái, suy yếu
+(Chú thích 3) 躍起になる (yakki ni naru): Dốc sức, hăng hái
+56) Tác giả đã nói rằng điều gì sẽ xảy ra với một tổ chức nếu nhân sự không được đánh giá công bằng?
+Không thể đào tạo nhân sự trong thời gian ngắn.
+Không thể giành được nhân tài ưu tú.
+Không thể duy trì sức sống của tổ chức.
+Sự quan tâm đến tổ chức sẽ trở nên nhạt nhòa.
+--- Câu 56 ---
+Câu đề: 筆者は、人材が公正に評価されないと組織はどうなると述べているか。
+  1. 短期間で人材を育てられなくなる。
+  2. 優秀な人材を獲得できなくなる。
+  3. 組織の活力を維持できなくなる。
+  4. 組織への関心が薄くなる。
+ĐÁP ÁN CHÍNH THỨC: 3 (組織の活力を維持できなくなる。)
+Web dịch câu hỏi: Nếu nhân tài không được đánh giá công bằng, tổ chức không duy trì được sức sống.
+Web lời giải ngắn: Đáp án đúng là ③: 組織の活力を維持できなくなる。. Chọn 3: 組織の活力を維持できなくなる.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

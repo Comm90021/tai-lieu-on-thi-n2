@@ -1,0 +1,132 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2010 (n2-2010-07)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)人間の心理にはハロー(後光)効果といって、最初に受けた印象を強めていく傾向が
+あります。例えばお会いした時に清潔な印象をうけると、その人の部屋が本当は汚かったとしても「部屋はいつもきれいに片づいているに違いない。人間関係もきっとさわやかでしょう」などと、こちらが勝手にその人のよいイメージを重ねていきます。
+反対にだらしない印象を受けると、部屋の中をピカピカにしていても「家の中も汚いだ
+ろう」と悪い印象を重ねてしまうようです。
+(岩下宣子「実践マナー塾」2009年4月18日付日本経済新聞による)
+--- Bản dịch tiếng Việt của web ---
+(1) Tâm lý con người có "hiệu ứng hào quang", khuynh hướng củng cố ấn tượng đầu tiên. Ví dụ, khi gặp mà có ấn tượng sạch sẽ, dù phòng người đó thực ra bẩn, ta vẫn tự cho là "phòng chắc lúc nào cũng gọn gàng, quan hệ chắc cũng trong sáng" và chồng hình ảnh tốt của mình lên.
+Ngược lại, nếu có ấn tượng luộm thuộm thì dù phòng bóng loáng ta cũng chồng ấn tượng xấu như "trong nhà chắc cũng bẩn". (Iwashita Noriko)
+--- Câu 55 ---
+Câu đề: 筆者はハロー結果をどのように説明しているか。
+  1. 新しいイメージを次々に重ねてることで、最初の印象は次第に変化していく。
+  2. 初対面のときに受けた印象は、その後に持つイメージに影響を与えていく。
+  3. だれとでもよい関係を築いておけば、初対面の人にもよいイメージを与えられる。
+  4. 最初に悪い印象を与えてしまっても、その後の付き合いでイメージは変えられる。
+ĐÁP ÁN CHÍNH THỨC: 2 (初対面のときに受けた印象は、その後に持つイメージに影響を与えていく。)
+Web dịch câu hỏi: Hiệu ứng hào quang: ấn tượng lần gặp đầu ảnh hưởng đến hình ảnh về sau.
+Web lời giải ngắn: Đáp án đúng là ②: 初対面のときに受けた印象は、その後に持つイメージに影響を与えていく。. Chọn 2: 初対面のときに受けた印象は、その後に持つイメージに影響を与えていく.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)
+木を植えることはいいことだ。われわれは無条件にそう考えがちだ。でも、乾燥地帯に木を植えれば、少ししかない水が木に吸い取られる。悪くすると地下
+水が枯れ、川の流量も減る。よく考えてみれば当たり前のことだろう。しかし、森林の役割を重視するあまり、自然の循環を忘れた「<u>植林神話</u>」が世界に広がっているそうだ。
+(伊藤智章「窓」2008年2月20日付朝日新聞夕刊による)
+--- Bản dịch tiếng Việt của web ---
+(2) Trồng cây là việc tốt. Chúng ta dễ nghĩ như vô điều kiện. Nhưng trồng cây ở vùng khô hạn thì ít nước ít ỏi bị cây hút hết, xấu thì nước ngầm cạn, lưu lượng sông giảm. Nghĩ kỹ thì là điều hiển nhiên. Thế nhưng vì quá coi trọng vai trò rừng, "thần thoại trồng rừng" quên chu trình tự nhiên đang lan khắp thế giới. (Ito Tomoaki)
+--- Câu 56 ---
+Câu đề: 「<u>植林神話</u>」とはどのようなものか。
+  1. 乾燥地帯の地下水を増やすには、環境に適した木を植える必要があると考えること
+  2. 自然界の水の循環を考慮して、場所を選んで木を植えたほうがいいと考えること
+  3. 自然界におけるの森林の役割に注目し、木を植えるのはいいことだと考えること
+  4. 乾燥地帯での森林の役割を見直して、木をどんどん植えるようと考えること
+ĐÁP ÁN CHÍNH THỨC: 3 (自然界におけるの森林の役割に注目し、木を植えるのはいいことだと考えること)
+Web dịch câu hỏi: "Thần thoại trồng rừng" là nghĩ rằng chú ý vai trò rừng thì trồng cây luôn là tốt.
+Web lời giải ngắn: Đáp án đúng là ③: 自然界におけるの森林の役割に注目し、木を植えるのはいいことだと考えること. Chọn 3: 自然界における森林の役割に注目し、木を植えるのはいいことだと考えること.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)
+2010年6月28日
+販売店各位
+西東薬品株式会社
+販売部長南五郎
+アンケート実施についてのお願い
+拝啓
+いつもお世話になっております。昨年夏に販売を開始いたしました商品「エネルギーZ」は、おかげさまで順調に売り上げを伸ばしてまいりました。来月、本製品販売1周年を迎えるにあたり、製品の使用効果、値段などについてお客様のご感想やご希望をうかがいたくアンケートを実施することにいたしました。
+つきましては、本製品をお買い上げのお客様へのアンケート用紙の配布および<u>ご協力</u>の
+呼びかけをお願いいたします。
+販売店のみなさまにはご面倒をおかけいたしますが、よろしくお願い申し上げます。
+敬具
+--- Bản dịch tiếng Việt của web ---
+(3) Ngày 28/6/2010. Kính gửi các đại lý. Công ty Dược Seito, Trưởng phòng bán hàng Minami Goro. Về việc nhờ thực hiện khảo sát. Kính thưa quý vị, sản phẩm "Energy Z" bắt đầu bán từ mùa hè năm ngoái nhờ ơn quý vị đã tăng doanh số đều đặn. Tháng tới nhân dịp 1 năm bán sản phẩm, chúng tôi quyết định khảo sát để nghe cảm nhận, mong muốn của khách về hiệu quả, giá cả.
+Vì vậy xin quý vị phát phiếu khảo sát cho khách mua sản phẩm và kêu gọi họ hợp tác. Xin lỗi vì làm phiền quý vị, kính nhờ giúp đỡ.
+--- Câu 57 ---
+Câu đề: ご協力とあるが、だれが何に協力するのか。
+  1. 販売店が、この製品の売り上げをさらに伸ばすことに協力する。
+  2. 販売店が、お客様にアンケート用紙を渡すことに協力する。
+  3. この製品を買った人が、それを他の人にすすめることに協力する。
+  4. この製品を買った人が、アンケートに答えることに協力する。
+ĐÁP ÁN CHÍNH THỨC: 4 (この製品を買った人が、アンケートに答えることに協力する。)
+Web dịch câu hỏi: Ai hợp tác việc gì: người mua sản phẩm trả lời khảo sát.
+Web lời giải ngắn: Đáp án đúng là ④: この製品を買った人が、アンケートに答えることに協力する。. Chọn 4: この製品を買った人が、アンケートに答えることに協力する.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)
+国際宇宙ステーションは、地球から約400km 離れたところを回る巨大な有人実験施設である。宇宙では、地球から運ばれる水はコップ1杯30~40万円に相当するほど高価なものとなるが、2008 年に、ステーションで使用した水をリサイクルする装置が設置された。再生された水は飲料水や実験のほか、酸素を作り出すのにも使われる。いずれ装置が完全に機能すれば、地球から新たに水を運ぶことも不要になる。
+--- Bản dịch tiếng Việt của web ---
+(4) Trạm vũ trụ quốc tế là cơ sở thí nghiệm có người khổng lồ quay quanh Trái Đất cách khoảng 400 km. Ở vũ trụ, nước vận chuyển từ Trái Đất đắt đến mức một cốc tương đương 300–400 nghìn yên, nhưng năm 2008 đã lắp thiết bị tái chế nước dùng ở trạm. Nước tái sinh dùng để uống, thí nghiệm và cả tạo oxy. Khi thiết bị hoạt động hoàn toàn thì không cần chở thêm nước từ Trái Đất.
+--- Câu 58 ---
+Câu đề: 再生装置が完全に機能すると、国際宇宙ステーションで使われる水はどうなると述べているか。
+  1. 実験や酸素を作るときには地球から運ばれた水が使用される。
+  2. 使用後の水はリサイクルされ、再生装置からすべて供給される。
+  3. 飲料水は地球からの水を使用し、ほかは再生装置から供給される。
+  4. 地球から運ばれる水と再生装置で作られた水の両方が使用される。
+ĐÁP ÁN CHÍNH THỨC: 2 (使用後の水はリサイクルされ、再生装置からすべて供給される。)
+Web dịch câu hỏi: Khi thiết bị tái chế hoạt động hoàn toàn: nước dùng xong được tái chế, toàn bộ do thiết bị cấp.
+Web lời giải ngắn: Đáp án đúng là ②: 使用後の水はリサイクルされ、再生装置からすべて供給される。. Chọn 2: 使用後の水はリサイクルされ、再生装置からすべて供給される.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)
+ほめるという行為は、本来、自然な気持ちのあらわれです。「ほめる教育」におけるほめるという行為は、この点において異なります。自然な気持ちのあらわれなどではなく、ほかの狙いをもったきわめて意図的な行為です。
+(中略)「ほめる教育」の場合には、ほめることそのものは本来の目的ではないので
+す。本来の目的は、ほめることを通して相手に影響をあたえることです。相手の心と行動に影響をあたえ、やる気を出させたり、自信をもたせたり、伸びていくようにする。つまり、こちらが望んでいるような方向へ向かわせることがねらいなのです。
+(伊藤進『ほめるな』による)
+(注)きわめて:非常に
+--- Bản dịch tiếng Việt của web ---
+(5) Hành vi khen vốn là biểu hiện của cảm xúc tự nhiên. Hành vi khen trong "giáo dục bằng khen" khác ở điểm này: nó không phải biểu hiện tự nhiên mà là hành vi rất cố ý (chú thích) với mục đích khác. (Lược bỏ) Trong "giáo dục bằng khen", bản thân việc khen không phải mục đích gốc. Mục đích gốc là tác động đến đối phương thông qua lời khen: tác động đến tâm và hành động, khiến họ có động lực, có tự tin, tiến bộ, tức là hướng họ theo chiều mình mong muốn. (Ito Susumu)
+--- Câu 59 ---
+Câu đề: 「ほめる教育」におけるほめる行為とはどのようなものか。
+  1. 相手を伸ばしたいという目的を持った行為である。
+  2. 相手自身が望む方向へ向かうようにする行為である。
+  3. 相手に自分が感じたことをそのまま伝える行為である。
+  4. 相手に自然な気持ちを表現させようとする行為である。
+ĐÁP ÁN CHÍNH THỨC: 1 (相手を伸ばしたいという目的を持った行為である。)
+Web dịch câu hỏi: Hành vi khen trong "giáo dục bằng khen" là hành vi có mục đích làm đối phương tiến bộ.
+Web lời giải ngắn: Đáp án đúng là ①: 相手を伸ばしたいという目的を持った行為である。. Chọn 1: 相手を伸ばしたいという目的を持った行為である.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

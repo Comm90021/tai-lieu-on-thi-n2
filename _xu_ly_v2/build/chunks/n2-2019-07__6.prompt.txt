@@ -1,0 +1,166 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2019 (n2-2019-07)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・ 3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+一般的に、表とグラフでは、グラフのほうがすぐに特徴をみつけやすいといえます。だから
+といって、そうしてみつけた特徴が本当に意味がある特徴かどうか。単なる錯覚ではないのか、グラフをみたことで先入観をもってしまったあとでは、検証がむずかしいでしょう。
+だからこそ、まずは、特徴を見つけにくい表をながめてデータ分析をすることが、データ
+読解力を高めるうえでは大切です。そうして表のデータを読む力を磨くことで、やがてグラフでの錯覚を避ける能力も高まります。
+(注1)錯覚:ここでは、勘違い
+(注2)先入観:思い込み
+(注3)検証:調べて、証明すること
+--- Bản dịch tiếng Việt của web ---
+Thông thường, so với bảng biểu thì biểu đồ giúp chúng ta dễ dàng nhận ra các đặc điểm hơn. Tuy nhiên, liệu những đặc điểm được phát hiện theo cách đó có thực sự mang ý nghĩa hay không? Nếu không phải là ảo giác, thì sau khi nhìn vào biểu đồ và hình thành định kiến, việc kiểm chứng sẽ trở nên khó khăn.
+Chính vì vậy, việc đầu tiên là nên quan sát bảng biểu – nơi khó tìm ra đặc điểm hơn – để phân tích dữ liệu. Điều này rất quan trọng để nâng cao khả năng đọc hiểu dữ liệu. Bằng cách rèn luyện kỹ năng đọc dữ liệu từ bảng biểu, dần dần chúng ta cũng sẽ nâng cao khả năng tránh ảo giác khi xem biểu đồ.
+⟦định kiến⟧
+Câu 53: Theo tác giả, làm thế nào để nâng cao năng lực phân tích dữ liệu?
+Nên xem bảng trước vì dễ tìm ra đặc điểm.
+Nên xem bảng trước để tránh định kiến.
+Nên xem biểu đồ trước vì dễ nhận ra định kiến.
+Nên xem biểu đồ trước vì có thể tìm ra đặc điểm có ý nghĩa.
+--- Câu 53 ---
+Câu đề: 筆者によると、データ分析の力をつけるにはどうすればいいか。
+  1. 特徴がみつけやすいので、先に表をみるようにしたほうがいい。
+  2. 思い込みが避けられるので、先に表をみるようにしたほうがいい。
+  3. 思い込みに気づきやすいので、先にグラフをみるようにしたほうがいい。
+  4. 意味のある特徴がみつけられるので、先にグラフをみるようにしたほうがいい。
+ĐÁP ÁN CHÍNH THỨC: 2 (思い込みが避けられるので、先に表をみるようにしたほうがいい。)
+Web dịch câu hỏi: Để có năng lực phân tích dữ liệu, nên xem bảng trước để tránh định kiến.
+Web lời giải ngắn: Đáp án đúng là ②: 思い込みが避けられるので、先に表をみるようにしたほうがいい。. Chọn 2: 思い込みが避けられるので、先に表をみるようにしたほうがいい.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)以下は、ある市のホームページに掲載されたお知らせである。今村市>文化芸術施設>お知らせ
+2019年5月29日
+文化施設共通利用券および「特別展セット」販売のお知らせ
+文化施設共通利用券を販売いたします。この券は、市内五つの博物館や美術館などの文化施設にそれぞれ1回ご入場できるチケットです。
+また、文化施設共通利用券に特別展割引チケットを付けた「特別展セット」も販売いたします。特別展のご入場には通常1回1,000円かかりますが、「特別展セット」では各施設の特別展の中から一つに限り割引価格で1回ご入場できます。
+販売場所:各施設のチケット売り場販売価格:文化施設共通利用券2,000円、「特別展セット」2,800円販売期間:2019年7月1日~2019年10月31日有効期間:2019年7月1日~2019年12月27日どちらも大変お得になっております。この機会にぜひご利用ください。
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là thông báo được đăng tải trên trang chủ của một thành phố
+Thành phố Imamura > Cơ sở vă hóa nghệ thuật > Thông báo
+Ngày 29/5/2019
+Thông báo về việc bán vé sử dụng chung cho cơ sở văn hóa và “Set triển lãm đặc biệt”
+Chúng tôi sẽ bán vé sử dụng chung các cơ sở văn hóa. Vé này là vé có thể vào 1 lần từng cơ sở văn hóa của 5 thành phố chẳng hạn như viện bảo tàng hay bảo tàng mỹ thuật.
+Ngoài ra, chúng tôi sẽ bán “Set triển lãm đặc biệt” đã kèm theo vé giảm giá buổi triễn lãm đặc biệt vào vé sử dụng chung các cơ sở văn hóa. Thông thường sẽ mất 1000 yên cho 1 lần vào cửa của buổi triển lãm đặc biệt nhưng ở “Set triển lãm đặc biệt”, bạn có thể vào một lần cho một buổi triển lãm đặc biệt từ các cơ sở với mức giá ưu đãi.
+Địa điểm bán hàng: Phòng bán vé các cơ sở
+Giá bán: 2000 yên vé sử dụng chung cho các cơ sở văn hóa, 2800 yên “Bộ triển lãm đặc biệt”
+Thời gian bán: 1/7/2019 ~ 31/10/2019
+Thời hạn: 1/7/2019 ~ 27/12/2019
+Cả hai đều đều có ưu đãi rất lớn. Hãy sử dụng cơ hội này.
+--- Câu 54 ---
+Câu đề: 「特別展セット」を買うと何ができるか。
+  1. 各施設に1回ずつ入場でき、さらに割引価格で特別展に1回ずつ入場できる。
+  2. 各施設に1回ずつ入場でき、さらに割引価格で特別展のうち一つに1回入場できる。
+  3. 各施設に何回でも入場でき、さらに割引価格で特別展に1回ずつ入場できる。
+  4. 各施設に何回でも入場でき、さらに割引価格で特別展のうち一つに1回入場できる。
+ĐÁP ÁN CHÍNH THỨC: 2 (各施設に1回ずつ入場でき、さらに割引価格で特別展のうち一つに1回入場できる。)
+Web dịch câu hỏi: "Bộ vé triển lãm đặc biệt": vào mỗi cơ sở 1 lần, và vào một trong các triển lãm đặc biệt 1 lần với giá giảm.
+Web lời giải ngắn: Đáp án đúng là ②: 各施設に1回ずつ入場でき、さらに割引価格で特別展のうち一つに1回入場できる。. Chọn 2.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)
+論文というものは言葉で書くものである。あたりまえのことだが、これは肝心なことである。ということは、よい論文を書くためには言葉に敏感でなければならないということである。しかし、それはかならずしも、なにか特別なもっともらしい言葉をうまく操れなければいけないということではない。むしろ、自分の身についた、ふだんはなにげなく使っているにすぎないような言葉を、いちいち、しっかりととらえなおし、その意味を自分にとってたしかな手応えのあるものにしてゆくということである。
+(注1)肝心な:とても大切な (注2)もっともらしい:いかにも本物らしい
+(注3)なにげなく:意識しないで
+(注4)たしかな手応えのある:ここでは、確信の持てる
+--- Bản dịch tiếng Việt của web ---
+Luận văn là thứ được viết bằng ngôn từ. Điều này nghe có vẻ hiển nhiên, nhưng lại cực kỳ quan trọng. Nói cách khác, để viết một luận văn tốt, bạn phải nhạy cảm với ngôn ngữ. Tuy nhiên, điều này không có nghĩa là bạn phải sử dụng những từ ngữ đặc biệt, nghe có vẻ hoa mỹ một cách điêu luyện. Thay vào đó, điều quan trọng là bạn phải kiểm tra lại từng từ ngữ quen thuộc mà mình thường dùng một cách vô thức, và biến chúng thành những từ có ý nghĩa rõ ràng, mang lại cho bạn cảm giác chắc chắn.
+Chú thích:
+--- Câu 55 ---
+Câu đề: 筆者は、論文を書くのに大切なことは何だと考えているか。
+  1. 多くの言葉を正確に使えるようにすること
+  2. 特別な言葉を日常的に使えるようにすること
+  3. 新しい言葉の意味をしっかりととらえること
+  4. 日常使っている言葉の意味をたしかめながら使うこと
+ĐÁP ÁN CHÍNH THỨC: 4 (日常使っている言葉の意味をたしかめながら使うこと)
+Web dịch câu hỏi: Điều quan trọng khi viết luận văn: dùng từ thường ngày trong khi xác nhận ý nghĩa.
+Web lời giải ngắn: Đáp án đúng là ④: 日常使っている言葉の意味をたしかめながら使うこと. Chọn 4: 日常使っている言葉の意味をたしかめながら使うこと.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)以下は、ある会社の社内文書である。
+以下は、ある会社が製品を注文してきた相手に出したメールである。あて先:seiji_omura@matsufuku-shokai.co.jp件名:スピーカー「8QPSI」のご注文につきまして日時:2019年6月5日 10:30マルフク商会営業部大村成次様お世話になっております。
+このたびは、スピーカー「8QPSI」20台をご注文いただきありがとうございました。同機は4月の発売以来、予想以上の売れ行きが続き、製造が追いついておりません。現在、海外の工場でも対応しておりますが、ご指定の期日(6 月 28 日)での納品は難しい状況です。納品可能時期は今月中旬に改めてお知らせいたします。たいへん申し訳ございませんが、ご理解くださいますようお願いいたします。オーシーサウインド販売部川勝直広
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là Mail của một công ty đã gửi đến đối tác đã đặt sản phẩm
+Địa chỉ:
+Tiêu đề: Liên quan đến việc đặt loa “8QPSI”
+Ngày giờ: 5/6/2019	10:30
+Công ty Mafufuku
+Phòng kinh doanh: Ông Seiji Omura
+Cảm ơn sự giúp đỡ của bạn
+Lần này, cảm ơn bạn đã đặt hàng 20 loa “8QPSI”. Kể từ khi ra mắt vào tháng 4, sản phân này tiếp tục có doanh thu ngoài tưởng tượng, nên việc sản xuất đã không thể theo kịp. Hiện tại, chúng tôi đang xử lý ngay cả nhà máy ở nước ngoài, nhưng việc giao hàng đúng kế hoạch (28/6) là tình huống khó. Chúng tôi sẽ thông báo lại sau vào giữa tháng này thời điểm có thể giao hàng. Chúng tôi rất xin lỗi bạn nhưng phiền bạn hiểu giúp.
+Ocy Sound
+Phòng kinh doanh	Naohiro Kawato
+--- Câu 56 ---
+Câu đề: このメールで最も伝えたいことは何か。
+  1. 「8QPSI」の納品日が今月中旬になること
+  2. 「8QPSI」の納品が可能かどうかを今月中旬に知らせること
+  3. 「8QPSI」を指定の納品日に納品できないこと
+  4. 「8QPSI」が予想以上に売れていて、注文を受けられないこと
+ĐÁP ÁN CHÍNH THỨC: 3 (「8QPSI」を指定の納品日に納品できないこと)
+Web dịch câu hỏi: Mail muốn nói nhất: không thể giao "8QPSI" đúng ngày chỉ định.
+Web lời giải ngắn: Đáp án đúng là ③: 「8QPSI」を指定の納品日に納品できないこと. Chọn 3: 「8QPSI」を指定の納品日に納品できないこと.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)試合に出してももらえない。監督やコーチと相性が悪い、他の選手のほうが贔屓されて
+いる......。自分がうまくできない、試合で活躍できないのは環境が悪いからだ。監督のせいだ。他の選手とプレーがかみ合わない ......。
+自分がある程度頑張っているつもりの選手は、つい、こう考えてしまうものです。うまくなるためには自分自身と向き合っているとすれば、そこに周リは一切関係ありま
+せん。人のせい、物のせいにするのはラク、私から言わせれば、人のせい、物のせいにするのは、逃げていることと同じです。
+(注1)贔屓する:ここでは、気に入って特別に扱う (注2)かみ合う:うまく合う
+(注3)一切:全く (注4)ラク:「楽」とも書く
+--- Bản dịch tiếng Việt của web ---
+Không được ra sân thi đấu. Hòa hợp kém với huấn luyện viên và trợ lý, các cầu thủ khác được thiên vị. Bản thân không thể thi đấu tốt, không thể tỏa sáng trong trận đấu là do môi trường không tốt. Là lỗi của huấn luyện viên. Không ăn ý với các cầu thủ khác.
+Những vận động viên tự cho rằng mình đã cố gắng ở mức độ nào đó thường vô thức nghĩ như vậy.
+Nếu muốn trở nên giỏi hơn, bạn phải đối diện với chính mình, khi đó những yếu tố xung quanh hoàn toàn không liên quan. Đổ lỗi cho người khác, cho hoàn cảnh thì dễ dàng, theo tôi, đổ lỗi cho người khác, cho hoàn cảnh cũng giống như bạn đang chạy trốn vậy.
+Chú thích:
+贔屓 (ひいき): Ở đây có nghĩa là được yêu thích và đối xử đặc biệt.
+ラク: Dễ dàng, thoải mái (cũng có thể viết là "楽").
+Câu 57: Ý nào phù hợp với quan điểm của tác giả?
+Nếu muốn giỏi hơn, không được đổ lỗi cho người khác.
+Nếu muốn giỏi hơn, không được làm theo người khác.
+Nếu nhận được đánh giá xấu từ người khác, phải chấp nhận.
+Dù có cố gắng, đôi khi cũng không được người khác công nhận.
+--- Câu 57 ---
+Câu đề: 筆者の考えに合うものはどれか。
+  1. うまくなるためには、周りのせいにしてはいけない。
+  2. うまくなりたいなら、周りに合わせてはいけない。
+  3. 周りから悪い評価を受けたら、認めなければならない。
+  4. 頑張っていても、周りから認められないことがある。
+ĐÁP ÁN CHÍNH THỨC: 1 (うまくなるためには、周りのせいにしてはいけない。)
+Web dịch câu hỏi: Tác giả: muốn giỏi lên thì không được đổ lỗi cho xung quanh.
+Web lời giải ngắn: Đáp án đúng là ①: うまくなるためには、周りのせいにしてはいけない。. Chọn 1: うまくなるためには、周りのせいにしてはいけない.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

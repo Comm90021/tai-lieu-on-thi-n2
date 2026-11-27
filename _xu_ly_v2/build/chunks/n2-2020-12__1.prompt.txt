@@ -1,0 +1,175 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2020 (n2-2020-12)
+
+##### Mondai 1: 漢字読み / Cách đọc Kanji
+Lời dẫn: ____の読み方として最もよいものを1・2・3・4から一つ選びなさい。
+--- Câu 1 ---
+Câu đề: <u>倒さない</u>ように気をつけてください。
+  1. くずさない
+  2. たおさない
+  3. こわさない
+  4. つぶさない
+ĐÁP ÁN CHÍNH THỨC: 2 (たおさない)
+Web dịch câu hỏi: Hãy chú ý để không bị hạ gục
+Web lời giải ngắn: Đáp án đúng là ②: hạ gục kẻ thù, đối thủ.
+Web dịch phương án: 1. kiệt (sức), sụp, vỡ, đổi tiền | 2. hạ gục kẻ thù, đối thủ | 3. làm yếu kém, tàn phá | 4. giết (thời gian), hạ gục, nặn mụn
+--- Câu 2 ---
+Câu đề: 今回の件での<u>損害</u>は数百万円にのぼった。
+  1. ひかい
+  2. そんかい
+  3. そんがい
+  4. ひがい
+ĐÁP ÁN CHÍNH THỨC: 3 (そんがい)
+Web dịch câu hỏi: Thiệt hại vì vụ việc lần này lên đến hàng ngàn yên
+Web lời giải ngắn: Đáp án đúng là ③: (bồi thường) thiệt hại.
+Web dịch phương án: 1. — | 2. — | 3. (bồi thường) thiệt hại | 4. chịu thiệt hại (do thiên tai, do chiến tranh), người khuyết tật một phần cơ thể do chiến tranh
+--- Câu 3 ---
+Câu đề: 思ったより<u>険しい</u>山道だった。
+  1. うるしい
+  2. さびしい
+  3. はげしい
+  4. けわしい
+ĐÁP ÁN CHÍNH THỨC: 4 (けわしい)
+Web dịch câu hỏi: Đường núi hiểm trở hơn đã nghĩ
+Web lời giải ngắn: Đáp án đúng là ④: hiểm trở, cộc cằn.
+Web dịch phương án: 1. khó (thở), đau khổ | 2. hẻo lánh, buồn, cô đơn | 3. (tiêu tiền) hoang phí, dữ dội, mãnh liệt | 4. hiểm trở, cộc cằn
+--- Câu 4 ---
+Câu đề: この辺りは<u>比較的</u>人通りが少ない。
+  1. ひこうてい
+  2. ひこてき
+  3. ひかくてき
+  4. ひかてき
+ĐÁP ÁN CHÍNH THỨC: 3 (ひかくてき)
+Web dịch câu hỏi: Khu vực này tương đối ít người qua lại
+Web lời giải ngắn: Đáp án đúng là ③: tương đối, khá là.
+Web dịch phương án: 1. — | 2. — | 3. tương đối, khá là | 4. —
+--- Câu 5 ---
+Câu đề: 飛行機は下降を始めた。
+  1. かこう
+  2. かくう
+  3. げこう
+  4. げくう
+ĐÁP ÁN CHÍNH THỨC: 1 (かこう)
+Web dịch câu hỏi: Máy bay đã bắt đầu hạ cánh
+Web lời giải ngắn: Đáp án đúng là ①: hạ cánh, đi xuống, tụt (mood).
+Web dịch phương án: 1. hạ cánh, đi xuống, tụt (mood) | 2. ảo, hư cấu, không có thật | 3. tan trường, tan học | 4. —
+##### Mondai 2: 表記 / Viết Kanji / Biểu ký
+Lời dẫn: ____の言葉で漢字を書くとき、最もよいものを1・2・3・4から一つ選びなさい。
+--- Câu 6 ---
+Câu đề: 鈴木さんは<u>あざやか</u>な色のシャツを着ていた。
+  1. 鮮やか
+  2. 美やか
+  3. 清やか
+  4. 純やか
+ĐÁP ÁN CHÍNH THỨC: 1 (鮮やか)
+Web dịch câu hỏi: Suzuki mặc chiếc áo sơ mi màu sắc rực rỡ
+Web lời giải ngắn: Đáp án đúng là ①: (màu sắc) rực rỡ, nổi bật.
+Web dịch phương án: 1. (màu sắc) rực rỡ, nổi bật | 2. — | 3. — | 4. —
+--- Câu 7 ---
+Câu đề: 今年の夏休みは<u>きせい</u>の予定はありません。
+  1. 帰勢
+  2. 帰斉
+  3. 帰省
+  4. 帰成
+ĐÁP ÁN CHÍNH THỨC: 3 (帰省)
+Web dịch câu hỏi: Kỳ nghỉ hè năm nay không có dự định về quê
+Web lời giải ngắn: Đáp án đúng là ③: về quê.
+Web dịch phương án: 1. — | 2. — | 3. về quê | 4. —
+--- Câu 8 ---
+Câu đề: もう少し<u>ちぢめて</u>ください。
+  1. 薄めて
+  2. 納めて
+  3. 貯めて
+  4. 縮めて
+ĐÁP ÁN CHÍNH THỨC: 4 (縮めて)
+Web dịch câu hỏi: Hãy rút ngăn lại thêm chút nữa
+Web lời giải ngắn: Đáp án đúng là ④: rút ngắn (khoảng cách, cự ly, sinh mệnh).
+Web dịch phương án: 1. làm loãng, làm nhạt | 2. đóng, nộp (thuế) | 3. tiết kiệm | 4. rút ngắn (khoảng cách, cự ly, sinh mệnh)
+--- Câu 9 ---
+Câu đề: これからさまざまことを<u>じっせん</u>していきたい。
+  1. 実施
+  2. 実践
+  3. 実桟
+  4. 実旋
+ĐÁP ÁN CHÍNH THỨC: 2 (実践)
+Web dịch câu hỏi: Bây giờ tôi muốn ứng dụng nhiều việc
+Web lời giải ngắn: Đáp án đúng là ②: thực hành, thực tiễn.
+Web dịch phương án: 1. thực thi | 2. thực hành, thực tiễn | 3. — | 4. —
+--- Câu 10 ---
+Câu đề: 西村氏の作品の中ではこの小説は、かなり<u>いしょく</u>だ。
+  1. 異色
+  2. 違色
+  3. 異食
+  4. 違食
+ĐÁP ÁN CHÍNH THỨC: 1 (異色)
+Web dịch câu hỏi: Trong những tác phẩm của Nishimura, cuốn tiểu thuyết này có màu sắc riêng
+Web lời giải ngắn: Đáp án đúng là ①: màu sắc riêng.
+Web dịch phương án: 1. màu sắc riêng | 2. — | 3. — | 4. —
+##### Mondai 3: 語形成 / Tạo từ ghép
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4・から一つ選びなさい。
+--- Câu 11 ---
+Câu đề: 宿題を( )提出するよう、先生に言われた。
+  1. 復
+  2. 改
+  3. 再
+  4. 補
+ĐÁP ÁN CHÍNH THỨC: 3 (再)
+Web dịch câu hỏi: Được thầy giáo nhắc nộp lại bài tập
+Web lời giải ngắn: Đáp án đúng là ③: nộp lại, gửi lại.
+Web dịch phương án: 1. — | 2. — | 3. nộp lại, gửi lại | 4. —
+--- Câu 12 ---
+Câu đề: あの人は都会( )だ。
+  1. 育ち
+  2. 過ごし
+  3. 始まり
+  4. 生き
+ĐÁP ÁN CHÍNH THỨC: 1 (育ち)
+Web dịch câu hỏi: Người đó lớn lên ở thành phố
+Web lời giải ngắn: Đáp án đúng là ①: sinh ra và lớn lên tại.
+Web dịch phương án: 1. sinh ra và lớn lên tại | 2. trải qua, dành thời gian, trải nghiệm | 3. bắt đầu, khởi đầu | 4. —
+--- Câu 13 ---
+Câu đề: ( )仕事終わったので、休憩しよう。
+  1. 半
+  2. 短
+  3. 小
+  4. 一
+ĐÁP ÁN CHÍNH THỨC: 4 (一)
+Web dịch câu hỏi: Đã xong một phần công việc, hãy nghỉ ngơi nhé
+Web lời giải ngắn: Đáp án đúng là ④: một phần công việc.
+Web dịch phương án: 1. — | 2. — | 3. — | 4. một phần công việc
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

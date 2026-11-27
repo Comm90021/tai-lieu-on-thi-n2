@@ -1,0 +1,146 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2023 (n2-2023-12)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 43 ---
+Câu đề: この本の内容をきちんと ＿ ★ ＿ ＿ 多いだろう。
+  1. それなりの
+  2. 理解するには
+  3. 難しいと感じる人も
+  4. 知識が求められるので
+ĐÁP ÁN CHÍNH THỨC: 1 (それなりの)
+Web dịch câu hỏi: Để hiểu đúng nội dung cuốn sách này, cần có kiến thức tương ứng nên có lẽ nhiều người sẽ thấy khó.
+Web lời giải ngắn: Đáp án đúng là ①: それなりの. Thứ tự hợp lý: 理解するには → それなりの → 知識が求められるので → 難しいと感じる人も. Theo thứ tự này ô ★ là 知識が求められるので; đáp án trong dữ liệu hiện ghi ① nên cần đối chiếu với đáp án chính thức.
+--- Câu 44 ---
+Câu đề: 石油は、自動車や航空機などの ＿ ★ ＿ ＿ 原料としても利用されている。
+  1. 使われる
+  2. だけでなく
+  3. プラスチック製品を作る
+  4. 燃料として
+ĐÁP ÁN CHÍNH THỨC: 1 (使われる)
+Web dịch câu hỏi: Dầu mỏ không chỉ được dùng làm nhiên liệu cho ô tô, máy bay mà còn được dùng làm nguyên liệu sản xuất đồ nhựa.
+Web lời giải ngắn: Đáp án đúng là ①: 使われる. Thứ tự hợp lý: 燃料として → 使われる → だけでなく → プラスチック製品を作る. Theo thứ tự này ô ★ là だけでなく; đáp án trong dữ liệu hiện ghi ① nên cần đối chiếu với đáp án chính thức.
+--- Câu 45 ---
+Câu đề: 東鉄道竹山線内にある二つの信号機が故障しており、大事故が、
+＿ ＿ ★ ＿ 明らかになった。
+  1. 起きかねない
+  2. 続いていたことが
+  3. 状態が
+  4. 危険な
+ĐÁP ÁN CHÍNH THỨC: 3 (状態が)
+Web dịch câu hỏi: Hai đèn tín hiệu trên tuyến Takeyama của đường sắt Higashi bị hỏng và đã rõ rằng trạng thái nguy hiểm có thể gây tai nạn lớn đã kéo dài.
+Web lời giải ngắn: Đáp án đúng là ③: 状態が. Thứ tự đúng: 起きかねない → 危険な → 状態が → 続いていたことが. Ô ★ là 状態が.
+--- Câu 46 ---
+Câu đề: (インタビューで)
+「店長になって最初の1年間は大変でした。店長になった ＿ ＿ ★ ＿ 、と悩むこともありました。」
+  1. といっても
+  2. ばかりで
+  3. わからないこと
+  4. 自分でいいのか
+ĐÁP ÁN CHÍNH THỨC: 2 (ばかりで)
+Web dịch câu hỏi: (Phỏng vấn) "Năm đầu tiên sau khi làm cửa hàng trưởng thật vất vả. Tuy nói là cửa hàng trưởng nhưng mới nhậm chức nên có nhiều điều chưa biết, tôi cũng có lúc băn khoăn không biết mình có xứng đáng không."
+Web lời giải ngắn: Đáp án đúng là ②: ばかりで. Thứ tự đúng: といっても → ばかりで → わからないこと... Cách đọc đúng của câu: 店長になったといっても、(店長になった)ばかりでわからないことだらけで、自分でいいのか. Với các lựa chọn đã cho, thứ tự là といっても → わからないこと → ばかりで → 自分でいいのか. Ô ★ là ばかりで.
+--- Câu 47 ---
+Câu đề: 家を買うことについて ＿ ＿ ★ ＿ 簡単に引っ越せないのが嫌だと言っている。
+  1. 夫は
+  2. 買ってしまうと
+  3. 否定的な
+  4. 一度
+ĐÁP ÁN CHÍNH THỨC: 4 (一度)
+Web dịch câu hỏi: Về việc mua nhà, chồng tôi phản đối, nói rằng một khi đã mua thì không thể chuyển nhà dễ dàng nên không thích.
+Web lời giải ngắn: Đáp án đúng là ④: 一度. Thứ tự đúng: 否定的な → 夫は → 一度 → 買ってしまうと. Ô ★ là 一度.
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、（48）から（51）の中に入る最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+以下は、雑誌のコラムである。
+温泉の正しい入り方
+疲れを感じたとき、温泉に行きたくなるという人も多いのではないでしょうか。た
+だ、温泉に入って、元気になるどころか逆に疲れてしまったという声を聞くことも少なくありません。a（48）、温泉は入り方を間違えると体に負担をかけてしまうのです。
+体に負担をかけないためにまずしてほしいのは、お湯に入る前に丁寧に「かけ湯」
+をすることです。心臓から遠い足先などから温泉のお湯をゆっくり、たっぷりかけていきましょう。「かけ湯」には、お湯の温度や温泉の成分に体を慣れさせるといった重要な役割があります。お湯に入る前には必ず「かけ湯」をa（49）。
+そして、お湯に入っている時間にも注意が必要です。お湯に入っている時間は、ぬ
+るく感じるお湯でも20分程度、熱いお湯なら3〜5分程度にするのが良いと言われています。また、1日に何度も温泉に入るのもあまり良くありません。1日に1、2回、多くても3回程度にしておきましょう。
+温泉の成分が肌に負担を a（50）。ですから、刺激の強い酸性の温泉に入ったときや、
+肌への刺激が強いと感じたときは、最後に温泉ではないお湯や水を体にかけ、肌に残った温泉の成分を流しましょう。なお、肌への刺激が強くなければ、流さないほうが温泉の成分が肌に残るのでおすすめです。
+せっかく疲れをとりに温泉に行ったのに、a（51）もったいないですよね。正しい入り方
+で日ごろの疲れがとれますように。
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là chuyên mục của một tạp chí. Cách tắm suối nước nóng đúng cách
+Khi cảm thấy mệt, chắc cũng nhiều người muốn đi suối nước nóng. Tuy nhiên, không ít người nói rằng ngâm suối nước nóng xong thì không những không khỏe lên mà ngược lại còn mệt hơn. Thực ra, suối nước nóng nếu tắm sai cách sẽ gây gánh nặng cho cơ thể.
+Điều trước tiên bạn nên làm để không gây gánh nặng cho cơ thể là dội nước ("kakeyu") cẩn thận trước khi vào bồn. Hãy dội nước suối nóng từ từ, thật nhiều, bắt đầu từ các chi xa tim như đầu ngón chân. "Kakeyu" có vai trò quan trọng như làm cơ thể quen với nhiệt độ nước và thành phần của suối nước nóng. Trước khi vào bồn, hãy nhất định dội nước.
+Và thời gian ngâm cũng cần chú ý. Người ta nói thời gian ngâm nên khoảng 20 phút với nước cảm thấy âm ấm, và khoảng 3–5 phút với nước nóng. Ngoài ra, ngâm nhiều lần trong ngày cũng không tốt lắm. Hãy giữ ở mức 1, 2 lần một ngày, nhiều nhất khoảng 3 lần.
+Thành phần của suối nước nóng có thể gây gánh nặng cho da. Vì vậy, khi ngâm suối nước nóng có tính axit mạnh hoặc cảm thấy da bị kích ứng mạnh, hãy dội nước thường hoặc nước lạnh lên người ở bước cuối để rửa trôi thành phần suối còn lại trên da. Còn nếu không bị kích ứng mạnh thì không rửa sẽ tốt hơn vì thành phần suối còn lưu lại trên da.
+Mất công đi suối nước nóng để giải tỏa mệt mỏi mà lại mệt thêm thì thật uổng phải không. Mong bạn nhờ cách tắm đúng mà xua tan mệt mỏi thường ngày.
+--- Câu 48 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 実は
+  2. 一方で
+  3. しかも
+  4. ちなみに
+ĐÁP ÁN CHÍNH THỨC: 1 (実は)
+Web dịch câu hỏi: Cả câu trước (nhiều người nói ngâm xong còn mệt hơn) và câu sau (thực ra, tắm sai cách thì gây gánh nặng) đều nói về sự thật ít ai biết, nên chọn 実は.
+Web lời giải ngắn: Đáp án đúng là ①: 実は. 実は: thực ra là (nêu sự thật bất ngờ để giải thích).
+--- Câu 49 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. するからです
+  2. するのでしょう
+  3. するつもりです
+  4. するようにしてください
+ĐÁP ÁN CHÍNH THỨC: 4 (するようにしてください)
+Web dịch câu hỏi: Đoạn nói về cách làm đúng, nhắc nhở người đọc: "Trước khi vào bồn hãy nhất định dội nước".
+Web lời giải ngắn: Đáp án đúng là ④: するようにしてください. 〜するようにしてください: hãy cố gắng làm (lời khuyên, chỉ dẫn).
+--- Câu 50 ---
+Câu đề: 。
+  1. かけたとします
+  2. かけることもあります
+  3. かけたと思います
+  4. かけることにあります
+ĐÁP ÁN CHÍNH THỨC: 2 (かけることもあります)
+Web dịch câu hỏi: Câu này nói thành phần suối có khi gây gánh nặng cho da (khả năng xảy ra), câu sau mới có "Vì vậy khi ngâm suối axit...".
+Web lời giải ngắn: Đáp án đúng là ②: かけることもあります. かけることもあります: cũng có khi gây (gánh nặng). 〜ことがある: có lúc.
+--- Câu 51 ---
+Câu đề: 。
+  1. 疲れてしまい
+  2. 疲れてしまったのが
+  3. 疲れてしまっては
+  4. 疲れてしまうばかりで
+ĐÁP ÁN CHÍNH THỨC: 3 (疲れてしまっては)
+Web dịch câu hỏi: "Mất công đi giải tỏa mệt mỏi mà lại ... thì uổng": chỗ trống là điều kiện dẫn đến câu "もったいない".
+Web lời giải ngắn: Đáp án đúng là ③: 疲れてしまっては. 疲れてしまっては: nếu lại mệt thêm thì (thì thật uổng). Dạng 〜ては diễn đạt điều kiện xấu.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

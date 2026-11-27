@@ -1,0 +1,162 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2016 (n2-2016-12)
+
+##### Mondai 1: 漢字読み / Cách đọc Kanji
+Lời dẫn: ____の言葉の読み方として最もよいものを1・2・3・4から一つ選びなさい。
+--- Câu 1 ---
+Câu đề: 先生に<u>貴重</u>な資料を見せていただいた。
+  1. きじゅう
+  2. きちょう
+  3. きっじゅう
+  4. きっちょう
+ĐÁP ÁN CHÍNH THỨC: 2 (きちょう)
+Web dịch câu hỏi: Tôi đã được thầy cho xem tài liệu quý giá.
+Web lời giải ngắn: QUÝ TRỌNG
+貴重な経験 (trải nghiệm quý báu)、貴重な時間 (thời gian vàng bạc)
+--- Câu 2 ---
+Câu đề: その話を聞いて、とても<u>怪しい</u>と思った。
+  1. むなしい
+  2. くやしい
+  3. おかしい
+  4. あやしい
+ĐÁP ÁN CHÍNH THỨC: 4 (あやしい)
+Web dịch câu hỏi: Khi nghe câu chuyện đó thì tôi đã thấy rất khả nghi.
+Web lời giải ngắn: QUÁI
+天気が怪しい (thời tiết không ổn chút nào) 彼女から言った情報は怪しい (thông tin từ miệng cô ấy nói ra rất khó tin) あの男が怪しい (người đàn ông đó rất khả nghi) あの二人はどうも怪しい。(mối quan hệ của 2 người đó không ổn chút nào)
+--- Câu 3 ---
+Câu đề: 佐藤さんは<u>容姿</u>も性格もいい。
+  1. よし
+  2. ようし
+  3. ようす
+  4. よす
+ĐÁP ÁN CHÍNH THỨC: 2 (ようし)
+Web dịch câu hỏi: Chị Satou thì cả diện mạo và tính cách đều rất được.
+Web lời giải ngắn: DUNG TƯ
+容姿(ようし): diện mạo, ngoại hình = 見た目
+姿勢(しせい): dáng đi, tư thế、彼女は姿勢がいい: cô ấy có dáng đi đẹp
+--- Câu 4 ---
+Câu đề: これは危険を<u>伴う</u>実験だ。
+  1. はらう
+  2. あつかう
+  3. ともなう
+  4. すくう
+ĐÁP ÁN CHÍNH THỨC: 3 (ともなう)
+Web dịch câu hỏi: Đây là một sự thử nghiệm kèm theo sự nguy hiểm.
+Web lời giải ngắn: BẠN
+伴う: kèm theo, đi cùng nhau
+彼女は家族を伴って旅行に出かけた。Cô ấy đã đi du lịch cùng gia đình.
+類語:伴う＝引き連れる(ひきつれる)＝率いる(ひきいる)
+--- Câu 5 ---
+Câu đề: 以前は、海外で暮らしたいという<u>願望</u>が強かった。
+  1. がんぼう
+  2. げんぼう
+  3. がんぼ
+  4. げんぼ
+ĐÁP ÁN CHÍNH THỨC: 1 (がんぼう)
+Web dịch câu hỏi: Trước đây tôi đã khát khao cháy bỏng là được sống ở nước ngoài.
+Web lời giải ngắn: NGUYỆN VỌNG
+願望(がんぼう):mong ước, khát khao
+激しい願望 (mong ước mãnh liệt) 、大きな願望 (ước vọng lớn lao)
+類語:お願い
+##### Mondai 2: 表記 / Viết Kanji / Biểu ký
+Lời dẫn: ____の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。
+--- Câu 6 ---
+Câu đề: 友人を家に<u>まねいた</u>。
+  1. 伯いた
+  2. 招いた
+  3. 泊いた
+  4. 召いた
+ĐÁP ÁN CHÍNH THỨC: 2 (招いた)
+Web dịch câu hỏi: Tôi đã rủ bạn đến nhà.
+Web lời giải ngắn: 招く:mời, rủ, ra ký hiệu, gây ra
+パーティーに招く:mời đến dự sinh nhật
+手で招いた: ra ký hiệu bằng tay
+不注意で事故を招いた: do không chú ý gây ra tai nạn
+類語:招待、呼ぶ
+1. BÁ
+2. CHIÊU
+3. BẠC
+4. TRIỆU
+--- Câu 7 ---
+Câu đề: この商品は安全性が<u>ほしょう</u>されている。
+  1. 補証
+  2. 保正
+  3. 保証
+  4. 補正
+ĐÁP ÁN CHÍNH THỨC: 3 (保証)
+Web dịch câu hỏi: Sản phẩm này thì tính an toàn được đảm bảo.
+Web lời giải ngắn: 保証書:Phiếu bảo hành
+1. BỔ CHỨNG
+2. BẢO CHÍNH
+--- Câu 8 ---
+Câu đề: この企業では、さまざまな<u>もよおし</u>を行っている。
+  1. 携し
+  2. 催し
+  3. 推し
+  4. 権し
+ĐÁP ÁN CHÍNH THỨC: 2 (催し)
+Web dịch câu hỏi: Tại doanh nghiệp đó đang tổ chức rất nhiều các cuộc họp.
+Web lời giải ngắn: THÔI
+催しもの(もよおしもの):triển lãm, sự kiện
+類語:イベント、行事(ぎょうじ)、会合(かいごう)
+1. HUỀ
+2. THÔI
+3. SUY
+4. QUYỀN
+--- Câu 9 ---
+Câu đề: 銀行に行って、お札を<u>こうか</u>に替えた。
+  1. 硬貨
+  2. 固貨
+  3. 硬価
+  4. 固価
+ĐÁP ÁN CHÍNH THỨC: 1 (硬貨)
+Web dịch câu hỏi: Tôi đã đến ngân hàng để đổi tiền giấy sang tiền su.
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 10 ---
+Câu đề: わが社の商品はここで<u>せいぞう</u>されている。
+  1. 製増
+  2. 制増
+  3. 制造
+  4. 製造
+ĐÁP ÁN CHÍNH THỨC: 4 (製造)
+Web dịch câu hỏi: Sản phẩm của công ty chúng tôi thì được sản xuất tại đây.
+Web lời giải ngắn: 製造(せいぞう): chế tạo, sản xuất
+製造業 (công nghiệp chế tạo)、製造元 (nhà máy sản xuất)
+類語:生産、製作、作製
+1. CHẾ TĂNG
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

@@ -1,0 +1,146 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2021 (n2-2021-07)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 43 ---
+Câu đề: もうすぐ高校卒業だ。この学校で先生や友達と過ごす ＿ ＿ ★ ＿ 。
+  1. あと数週間だ
+  2. と思うと
+  3. のも
+  4. 寂しさが増してくる
+ĐÁP ÁN CHÍNH THỨC: 2 (と思うと)
+Web dịch câu hỏi: Sắp tốt nghiệp cấp 3 rồi. Nghĩ đến khoảng thời gian còn lại ở bên thầy cô và đám bạn ở ngôi trường này còn vài tuần nữa thôi làm tôi thấy thật khó khăn.
+Web lời giải ngắn: Đáp án đúng là ②.
+--- Câu 44 ---
+Câu đề: A:サラリーマンから農家 ＿ ＿ ★ ＿ があるんだね。
+B: 自分の夢をどうしてもあきらめきれなくてね。
+  1. 勇気
+  2. とは
+  3. ずいぶん
+  4. になる
+ĐÁP ÁN CHÍNH THỨC: 3 (ずいぶん)
+Web dịch câu hỏi: B          “Dù thế nào thì tôi cũng không thể từ bỏ ước mơ của mình được”
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 45 ---
+Câu đề: 遠足の日の朝、娘は、「いってきます」と ＿ ＿ ★ ＿ 飛び出していった。
+  1. 終わらないか
+  2. 言い終わるか
+  3. 玄関を
+  4. のうちに
+ĐÁP ÁN CHÍNH THỨC: 4 (のうちに)
+Web dịch câu hỏi: Sáng hôm đi dã ngoại , con gái tôi vừa mới nói dứt câu “Con đi đây” đã chạy bay ngay ra khỏi cửa.
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 46 ---
+Câu đề: 参考書を読んで完壁に ＿ ＿ ★ ＿ ということがよくある。
+  1. 理解した
+  2. 問題を解いてみると
+  3. できない
+  4. つもりでも
+ĐÁP ÁN CHÍNH THỨC: 2 (問題を解いてみると)
+Web dịch câu hỏi: Có nhiều trường hợp ngay cả khi bạn đọc một cuốn sách tham khảo và cho rằng mình đã hiểu nó một cách tường tận thì khi thử giải quyết vấn đề thực tế bạn vẫn không làm được.
+Web lời giải ngắn: Đáp án đúng là ②.
+--- Câu 47 ---
+Câu đề: この池に ＿ ＿ ★ ＿ そうだ。
+  1. ものもいる
+  2. すむ
+  3. 魚の中には
+  4. 100年以上生きる
+ĐÁP ÁN CHÍNH THỨC: 4 (100年以上生きる)
+Web dịch câu hỏi: Có vẻ như có một số loài cá sống trong ao này đã sống hơn 100 năm.
+Web lời giải ngắn: Đáp án đúng là ④.
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、「（48）」から「（51）」の中に入る最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+以下は、新聞のコラムである。毎日の生活の中で、天気予報は欠かせない情報の一つだ。着る服を選ぶときも、休日の
+予定を立てる時も、天気は _（48）。毎朝天気情報をチェックしている人も多いだろう。
+そんな天気予報を活用した新たな取り組みが始まっている。気象情報から食品の高度な
+需要予測を行い、「食品ロス」、つまり、まだ食べられるのに捨てられてしまう食品を減らすというものだ。
+食品の中には、天候や気温に需要が大きく左右されるものも多い。需要予測を誤り、過
+剰に生産してしまうと、それだけ多くの食品ロスが生じてしまう。
+--- Bản dịch tiếng Việt của web ---
+Dự báo thời tiết là một trong những thông tin không thể thiếu trong cuộc sống hàng ngày. Cho dù bạn đang chọn quần áo để mặc hay lên kế hoạch cho một kỳ nghỉ, thì thời tiết cũng là một thông tin đáng để quan tâm. Nhiều người có thói quen kiểm tra tình hình thời tiết mỗi sáng.
+Một nỗ lực ​​mới nhằm tận dụng dự báo thời tiết như thế đang bắt đầu. Nó thực hiện dự đoán nhu cầu nâng cao đối với thực phẩm từ thông tin thời tiết và tránh gây「Lãng phí đồ ăn」,hay nói cách khác là giảm lượng đồ ăn bị lãng phí vứt bỏ mặc dù vẫn có thể ăn được.
+Trong đó, nhiều loại thực phẩm có nhu cầu lớn do ảnh hưởng bởi thời tiết và nhiệt độ. Nếu dự đoán nhu cầu sai và sản xuất quá dư thừa, chừng đó gây ra lãng phí đồ ăn.
+Do đó, chính phủ đã bắt đầu nỗ lực thực hiện các dự báo nhu cầu nâng cao từ dữ liệu khí tượng và dữ liệu POS (thông tin bán hàng cho biết đã bán được cái gì, bán bao giờ, bao nhiêu cái và với bao nhiêu tiền) và cung cấp cho các công ty sản xuất và phân phối. Tác dụng của việc này không chỉ dừng lại ở việc tránh gây lãng phí đồ ăn mà còn có thể giảm bớt lượng khí CO2  gây ra trong quá trình sơ chế để giảm thiểu lượng thực phẩm bị vứt đi một cách bừa bãi.
+Nỗ lực ​​này đã được tiến hành thực nghiệm chọn lọc trước tiên ở「Đậu phụ」là loại thực phẩm không bảo quản được lâu cũng như điều kiện thời tiết ảnh hưởng lớn đến doanh số bán hàng và nước tương「 Mentsuyu」bằng cách tập trung vào nhu cầu theo mùa cụ thể. Kết quả cho thấy lượng đồ ăn lãng phí có thể giảm từ 20% đến 30%. Hiện tại, trong khi mở rộng các đối tượng sản phẩm, người ta cho rằng có thể dự đoán nhu cầu tiên tiến hơn nữa bằng cách áp dụng trí tuệ nhân tạo. Như vậy, thông tin thời tiết không thể thiếu đối với cuộc sống của chúng ta cũng rất hữu ích để giải quyết vấn đề lãng phí đồ ăn thức uống.
+Liệu chúng ta có thể hy vọng vào một thành quả tuyệt vời trong tương lai ?
+48
+49
+50
+51
+--- Câu 48 ---
+Câu đề: 政府は、気象データとPOSデータ(何が、いつ、いくつ、いくらで売れたのかを示す販売情報)から高度な需要予測を行い、製造や販売の各社に提供する取り組みを始めた。その結果は、食品ロスを減らせるばかりではない。食品が無駄に捨てられることが少なくなるため、その処理の過程で発生する二酸化酸素を減らすこともできる。
+50 、まず、長期保存が出来ず気象状況が売り上げに大きく影響する「豆腐」と、特定の季節に需要が集中する「麺つゆ」に絞って実験が行われた。その結果、食品ロスを
+20~30%減らせることがわかった。現在は、対象商品を拡大しながら、人工知能も取り入れ、さらに高度な需要予測が可能になってきているという。このように、私たちの生活に欠かせない気象情報は、食品ロス問題の解決にも役立っているのである。今後、より大きな成果が 51 。
+48 1 気になるもの 2 気になるだけ
+  1. 
+  2. 
+  3. 気になるかどうか
+  4. 気になるかのよう
+ĐÁP ÁN CHÍNH THỨC: 1 ()
+Web dịch câu hỏi: Chỗ trống 48 nằm ở câu "Dù chọn quần áo hay lập kế hoạch ngày nghỉ, thời tiết đều ...". Dữ liệu số hóa của đề này bị mất một phần chữ của lựa chọn nên chưa hiển thị đủ.
+Web lời giải ngắn: Theo đáp án chính thức là ①. Lưu ý: bản đề số hóa thiếu chữ của lựa chọn ① và ②; hãy đối chiếu đề gốc.
+--- Câu 49 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. なお
+  2. たとえば
+  3. そこで
+  4. ところが
+ĐÁP ÁN CHÍNH THỨC: 3 (そこで)
+Web dịch câu hỏi: Sau câu nêu kết quả chung ở đoạn trước, câu mới mở ra việc thử nghiệm cụ thể nên dùng từ nối chuyển ý.
+Web lời giải ngắn: Đáp án đúng là ③: そこで. そこで: do đó, vì vậy (chuyển sang hành động cụ thể). Chọn 3.
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. この取り組みは
+  2. そういった取り組みも
+  3. あのような取り組み
+  4. どちらの取り組みも
+ĐÁP ÁN CHÍNH THỨC: 1 (この取り組みは)
+Web dịch câu hỏi: Ngay sau là "...nỗ lực này không chỉ ..." – nói lại nỗ lực vừa nêu.
+Web lời giải ngắn: Đáp án đúng là ①: この取り組みは. この取り組みは: nỗ lực này. Chọn 1.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 期待できるからだ
+  2. 期待できそうだ
+  3. 期待できるはずだった
+  4. 期待できればよかった
+ĐÁP ÁN CHÍNH THỨC: 2 (期待できそうだ)
+Web dịch câu hỏi: Cuối bài: có thể mong đợi hiệu quả hơn nữa; dùng dạng suy đoán.
+Web lời giải ngắn: Đáp án đúng là ②: 期待できそうだ. 期待できそうだ: có vẻ có thể kỳ vọng. Chọn 2.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

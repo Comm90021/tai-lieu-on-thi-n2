@@ -1,0 +1,143 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2013 (n2-2013-12)
+
+##### Mondai 5: 言い換え類義 / Từ đồng nghĩa
+Lời dẫn: ____の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。
+--- Câu 23 ---
+Câu đề: 荷物の重さは<u>およそ</u>5キロでした。
+  1. ぜんぶで
+  2. ぴったり
+  3. だいたい
+  4. それぞれ
+ĐÁP ÁN CHÍNH THỨC: 3 (だいたい)
+Web dịch câu hỏi: Trọng lượng của hành lý này khoảng chừng 5kg.
+Web lời giải ngắn: Đáp án đúng là ③: đại khái, thường là.
+Web dịch phương án: 1. tổng cộng | 2. vừa vặn, phù hợp | 3. đại khái, thường là | 4. tùy, mỗi
+--- Câu 24 ---
+Câu đề: もう少し具体的な<u>プラン</u>を教えてほしい。
+  1. 理由
+  2. 情報
+  3. 特徴
+  4. 計画
+ĐÁP ÁN CHÍNH THỨC: 4 (計画)
+Web dịch câu hỏi: Tôi muốn bạn chỉ cụ thể hơn chút nữa kế hoạch.
+Web lời giải ngắn: Đáp án đúng là ④: kế hoạch.
+Web dịch phương án: 1. lí do | 2. thông tin | 3. đặc trưng, đặc tính | 4. kế hoạch
+--- Câu 25 ---
+Câu đề: 市の経済状況は<u>依然として</u>厳しいらしい。
+  1. 相変わらず
+  2. 思ったとおり
+  3. 実際には
+  4. これまでより
+ĐÁP ÁN CHÍNH THỨC: 1 (相変わらず)
+Web dịch câu hỏi: Tình hình kinh tế của thành phố có vẻ như vẫn nghiêm trọng.
+Web lời giải ngắn: Đáp án đúng là ①: không đổi như trước đây, như mọi người.
+Web dịch phương án: 1. không đổi như trước đây, như mọi người | 2. đúng như mọi người nghĩ | 3. thực tế là | 4. —
+--- Câu 26 ---
+Câu đề: あのときは本当に<u>必死だった</u>。
+  1. 危なかった
+  2. 一生懸命だった
+  3. 緊張した
+  4. 恐ろしかった
+ĐÁP ÁN CHÍNH THỨC: 2 (一生懸命だった)
+Web dịch câu hỏi: Khi đó tôi đã thực sự quyết tâm.
+Web lời giải ngắn: Đáp án đúng là ②: chăm chỉ, cố gắng hết sức mình.
+Web dịch phương án: 1. nguy hiểm | 2. chăm chỉ, cố gắng hết sức mình | 3. — | 4. —
+--- Câu 27 ---
+Câu đề: 山の<u>ふもと</u>にきれいな湖があります。
+  1. 山の向こう
+  2. 山の上のほう
+  3. 山の中間あたり
+  4. 山の下のほう
+ĐÁP ÁN CHÍNH THỨC: 4 (山の下のほう)
+Web dịch câu hỏi: Có một cái hồ đẹp ở dưới chân núi.
+Web lời giải ngắn: Đáp án đúng là ④: phía dưới núi.
+Web dịch phương án: 1. phía đối diện núi | 2. phía trên núi | 3. ở lưng chừng núi | 4. phía dưới núi
+##### Mondai 6: 用法 / Cách dùng từ
+Lời dẫn: 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 28 ---
+Câu đề: 補足
+  1. スープの味が薄かったので、塩を<u>補足</u>しました。
+  2. 資料には概要しか書かれていないので、少し説明を<u>補足</u>します。
+  3. 新入社員の仕事を<u>補足</u>するのが私の役割です。
+  4. 暗い部屋だったので、明るい色の家具を<u>補足</u>しました。
+ĐÁP ÁN CHÍNH THỨC: 2 (資料には概要しか書かれていないので、少し説明を<u>補足</u>します。)
+Web dịch câu hỏi: Bổ sung thêm (BỔ - TÚC)
+Web lời giải ngắn: Đáp án đúng là ②: Vì ờ tài liệu chỉ được viết khái quát, nên bổ sung thêm một chút giải thích..
+Web dịch phương án: 1. Vì vị của món súp này nhạt nên tôi đã bổ sung thêm chút muối | 2. Vì ờ tài liệu chỉ được viết khái quát, nên bổ sung thêm một chút giải thích. | 3. Việc bổ sung thêm công việc cho nhân viên mới vào công ty là nhiệm vụ của tôi. | 4. Vì căn phòng tối nên đã bổ sung thêm đồ nội thất màu sáng.
+--- Câu 29 ---
+Câu đề: あわただしい
+  1. 最近、寒かったり暑かったり気温の変化が<u>あわただしい</u>ので、風邪をひく人が多い。
+  2. 森さんは<u>あわただしい</u>人で、よく忘れ物をしたり、乗る電車を間違えたりする。
+  3. この町の発展は<u>あわただし</u>く、数年前とは様子がずいぶん変わりました。
+  4. 山下さんは午前の会議が終わると、昼ご飯も食べずに<u>あわただし</u>く出かけていった。
+ĐÁP ÁN CHÍNH THỨC: 4 (山下さんは午前の会議が終わると、昼ご飯も食べずに<u>あわただし</u>く出かけていった。)
+Web dịch câu hỏi: Bận tối mặt tối mũi, vội vàng, hấp tấp (HOẢNG)
+Web lời giải ngắn: Đáp án đúng là ④: Anh Yamashita khi kết thúc hội nghị vào buổi sáng đã vội vàng đi ra người mà không ăn cơm trưa..
+Web dịch phương án: 1. Gần đây, vì sự thay đổi nhiệt độ lúc nóng lúc lạnh nên có nhiều người bị cảm. | 2. Anh mori vì là người bận rộn nên khi thì thường hay quên đồ, khi thì nhầm tàu điện. | 3. Sự phát triển của thành phố này thì bận rộn, tình hình đã thay đổi tương đối so với cách đây vài năm | 4. Anh Yamashita khi kết thúc hội nghị vào buổi sáng đã vội vàng đi ra người mà không ăn cơm trưa.
+--- Câu 30 ---
+Câu đề: かすか
+  1. 財布の中に<u>かすか</u>なお金があったので、バスで帰った。
+  2. 船に乗って1時間たつと、遠くに島が<u>かすか</u>に見えてきた。
+  3. 今日は天気がいいので、<u>かすか</u>な時間で洗濯物が乾きそうだ。
+  4. 私と田中さんは同じ年だが、私のほうが誕生日が<u>かすか</u>に早い。
+ĐÁP ÁN CHÍNH THỨC: 2 (船に乗って1時間たつと、遠くに島が<u>かすか</u>に見えてきた。)
+Web dịch câu hỏi: Thoang thoảng, loáng thoáng, mờ mờ, mong manh
+Web lời giải ngắn: Đáp án đúng là ②: Sau khi lên thuyền được 1 tiếng có thể nhìn thấp thoáng mờ mờ hòn đảo ở xa..
+Web dịch phương án: 1. Ở trong ví chỉ có loáng thoáng tiền nên tôi đã trở về nhà bằng xe buýt. | 2. Sau khi lên thuyền được 1 tiếng có thể nhìn thấp thoáng mờ mờ hòn đảo ở xa. | 3. Hôm nay vì thời tiết đẹp, nên trông đồ giặt có vẻ sẽ khô trong một thời gian thoang thoảng. | 4. Tôi với anh Tanaka cùng bằng tuổi nhau nhưng ngày sinh nhật của tôi sớm hơn mờ mờ.
+--- Câu 31 ---
+Câu đề: 催促
+  1. 30度を超える暑い日には、水分を十分とるように学校でも注意を<u>催促</u>している。
+  2. 異文化交流の<u>催促</u>のために、ボランティア団体が毎月イベントを開いている。
+  3. 家賃を払うのをすっかり忘れていたら、<u>催促</u>の電話がかかってきた。
+  4. どこからか、おいしそうなにおいがしてきて食欲が<u>催促</u>された。
+ĐÁP ÁN CHÍNH THỨC: 3 (家賃を払うのをすっかり忘れていたら、<u>催促</u>の電話がかかってきた。)
+Web dịch câu hỏi: Thúc giục, hối thúc (deadline) (THÔI – XÚC)
+Web lời giải ngắn: Đáp án đúng là ③: Sau khi quên béng đi mất việc trả tiền nhà, tôi đã bị gọi điện hối thúc..
+Web dịch phương án: 1. Vào những ngày nóng hơn 30 độ, ngay cả ở trường học, sẽ thúc giục chú ý cung cấp đầy đủ lượng nước. | 2. Để hối thúc sự giao thoa các nền văn hóa khác nhau thì mỗi tháng, các đoàn thể tình nguyện sẽ mở một sự kiện. | 3. Sau khi quên béng đi mất việc trả tiền nhà, tôi đã bị gọi điện hối thúc. | 4. Ngửi thấy mùi có vẻ ngon không biết từ đâu, cảm giác them ăn được hối thúc.
+--- Câu 32 ---
+Câu đề: ものたりない
+  1. 少しうまくなってきたので、初心者向けのクラスだと<u>ものたりなく</u>なってきた。
+  2. クラスメートが転校することになり、みんな<u>ものたりなく</u>思っています。
+  3. 日本に来たばかりで<u>ものたりない</u>でしょうが、すぐに慣れますよ。
+  4. 楽しみにしていたパーティーなのに、中止なんて本当に<u>ものたりない</u>。
+ĐÁP ÁN CHÍNH THỨC: 1 (少しうまくなってきたので、初心者向けのクラスだと<u>ものたりなく</u>なってきた。)
+Web dịch câu hỏi: Thiếu thiếu, không dở nhưng cũng chưa thỏa mãn, không quá hài lòng (VẬT – TÚC)
+Web lời giải ngắn: Đáp án đúng là ①: Vì đã khá hơn một chút nên tôi không hài long với lớp dành cho những người mới bắt đầu..
+Web dịch phương án: 1. Vì đã khá hơn một chút nên tôi không hài long với lớp dành cho những người mới bắt đầu. | 2. Người bạn cùng lớp mà được quyết định chuyển trường, tôi nghĩ tất cả mọi người đều không hài lòng. | 3. Vì vừa mới đến Nhật nên có lẽ còn nhiều điều thiếu sót nhưng sẽ ngay lập tức làm quen được thôi. | 4. Buổi tiệc đã rất mong đợi ấy vậy mà lại hoãn lại nên thực sự thiếu thiếu.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

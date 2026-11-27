@@ -1,0 +1,122 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2010 (n2-2010-12)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最も良いものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+森はいつも独特な香りに包まれ、さわやかに感じられるが、それは<u>ある物質</u>の効果によるもの
+だ。その物質は、木々が動けない体を守るために自ら作り出すもので、木につく虫や細菌(注)の増加を防いだり、落ち葉や枯れ木が腐ったときなどに生じる嫌なにおいを消したりする働きを持っている。さらにその物質には、人間の神経を安静させる効果もあるという。私たちが森林に入るとリラックスした気分になるのは、このためだ。
+(注)細菌:非常に小さくて目に見えない生物
+--- Bản dịch tiếng Việt của web ---
+(1) Rừng luôn được bao bọc bởi hương thơm đặc trưng và mang lại cảm giác sảng khoái; đó là nhờ hiệu quả của một chất nào đó. Chất này do cây tự tạo ra để bảo vệ cơ thể không thể di chuyển, có tác dụng ngăn côn trùng, vi khuẩn (chú thích) tăng lên và khử mùi khó chịu sinh ra khi lá rụng, cành khô mục. Hơn nữa chất đó còn có hiệu quả làm dịu thần kinh con người. Chúng ta vào rừng thấy thư giãn là vì thế.
+--- Câu 55 ---
+Câu đề: <u>ある物質</u>の働きについて、この文章からわかることは何か。
+  1. 人間の持つ嫌なにおいを防ぐ。
+  2. 人々の気持ちを落ち着かせる。
+  3. 落ち葉や枯れ木を腐りにくくする。
+  4. 木々がもともと持っているにおいを消す。
+ĐÁP ÁN CHÍNH THỨC: 2 (人々の気持ちを落ち着かせる。)
+Web dịch câu hỏi: Chất đó làm dịu tâm trạng con người.
+Web lời giải ngắn: Đáp án đúng là ②: 人々の気持ちを落ち着かせる。. Chọn 2: 人々の気持ちを落ち着かせる.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)
+「練習のための練習」が行われているというチームがたくさんあります。練習は本番の試合のために存在すべきものです。本番で最高の実力を発揮させるためにすることを、練習と呼びます。すなわち、休養することが試合にとって、今、最もするべきことだとすれば、休養こそ勝つための練習といえるときがあるのです。休養はサボることではなく、時として練習なのです。
+(辻秀一「スラムダンク勝利学」による)
+--- Bản dịch tiếng Việt của web ---
+(2) Có rất nhiều đội đang "luyện tập vì luyện tập". Luyện tập phải tồn tại vì trận đấu thật. Việc làm để phát huy thực lực tối đa ở trận thật mới gọi là luyện tập. Nghĩa là nếu nghỉ ngơi là việc cần làm nhất cho trận đấu lúc này thì có lúc nghỉ ngơi chính là luyện tập để thắng. Nghỉ ngơi không phải lười biếng mà đôi khi chính là luyện tập. (Tsuji Shuichi)
+--- Câu 56 ---
+Câu đề: 筆者は、試合で実力を出すために何が大事だと述べているか。
+  1. 「練習のための練習」をすること。
+  2. 練習でも最高の力を出すこと。
+  3. 必要であれば休養を取ること。
+  4. 試合の前に休養を取ること。
+ĐÁP ÁN CHÍNH THỨC: 3 (必要であれば休養を取ること。)
+Web dịch câu hỏi: Để phát huy thực lực trong trận, cần nghỉ ngơi khi cần thiết.
+Web lời giải ngắn: Đáp án đúng là ③: 必要であれば休養を取ること。. Chọn 3: 必要であれば休養を取ること.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)
+大手ハンバーガー店が今月16日から30日まで、新商品がまずかったら全額返金するというキャンペーン(注)を実施する。通信販売などでは、注文した商品が気に入らなければその代金を客に返金するという保証制度は一般的だが、ハンバーガー店のような外食産業では非常に珍しい試みだ。味への自信を示すことが目的で、全国で一斉に行われる。返金は当日限りで、期間中1人1回のみ、それから商品を半分以上食べていないことが条件だ。
+(注)キャンペーン:ここでは、販売方法
+--- Bản dịch tiếng Việt của web ---
+(3) Từ ngày 16 đến 30 tháng này, một chuỗi hamburger lớn thực hiện chiến dịch (chú thích) hoàn tiền toàn bộ nếu sản phẩm mới dở. Trong bán hàng qua mạng, chế độ bảo đảm hoàn tiền khi không vừa ý là phổ biến, nhưng với ngành ăn uống như tiệm hamburger thì rất hiếm. Mục đích là thể hiện sự tự tin về hương vị, thực hiện đồng loạt cả nước. Hoàn tiền chỉ trong ngày, mỗi người một lần trong thời gian đó, và điều kiện là chưa ăn quá một nửa sản phẩm.
+--- Câu 57 ---
+Câu đề: 大手ハンバーガー店が今月16日から実施するのは次のどれか。
+  1. 新商品がまずければいつでも全額返金する。
+  2. どの商品でもまずければ条件付きで全額返金する。
+  3. 新商品の味が気に入らなければ、条件付きで全額返金する。
+  4. どの商品でも味が気に入らなければ1回だけ全額返金する。
+ĐÁP ÁN CHÍNH THỨC: 3 (新商品の味が気に入らなければ、条件付きで全額返金する。)
+Web dịch câu hỏi: Từ ngày 16 tiệm hamburger lớn hoàn tiền toàn bộ nếu sản phẩm mới không vừa miệng, có điều kiện.
+Web lời giải ngắn: Đáp án đúng là ③: 新商品の味が気に入らなければ、条件付きで全額返金する。. Chọn 3: 新商品の味が気に入らなければ、条件付きで全額返金する.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)以下は、ある会社が新商品の発表会で来場者に渡した案内である。
+ご案内
+本日は東西インテリア新作ベッド発表会にご来場くださり、まことにありがとうございます。
+商品購入(注1)をご希望のお客様は、受け付でお渡ししたご来場者カードに商品番号をご記入いただき、販売スタッフにお渡しください。販売スタッフがお届け先やご希望日をお伺いし、その後、お会計となります。なお、その際に会員証を提示(注2)されますと5%割引とさせていただきます。
+何かご不明な点がございましたら、お気軽に販売スタッフにお声をおかけください。
+(注1)購入:買うこと
+(注2)提示する:見せる
+--- Bản dịch tiếng Việt của web ---
+(4) Dưới đây là thông báo một công ty phát cho khách tại buổi ra mắt sản phẩm mới. Xin cảm ơn quý khách đã đến buổi ra mắt giường mới của Tozai Interior.
+Quý khách muốn mua hàng (chú thích 1) xin ghi mã sản phẩm vào thẻ khách mời đã phát ở quầy lễ tân và đưa cho nhân viên bán hàng. Nhân viên sẽ hỏi nơi giao và ngày mong muốn, sau đó tính tiền. Khi đó nếu xuất trình (chú thích 2) thẻ hội viên sẽ được giảm 5%. Nếu có điều chưa rõ, xin cứ hỏi nhân viên.
+--- Câu 58 ---
+Câu đề: 商品を買いたい場合はどうすればいいか。
+  1. 来場者カードに商品番号とお届け先および希望日を記入して販売スタッフに渡した後、代金を支払う。
+  2. 来場者カードに商品番号と配達希望日を記入して販売スタッフに渡し、商品が自宅に届いたときに代金を支払う。
+  3. 商品番号と希望日など書いた来場者カードを販売スタッフに渡し、商品を届けてもらった後で代金を支払う。
+  4. 商品番号を書いた来場者カードを販売スタッフに渡して配達日などを確認した後、代金を支払う。
+ĐÁP ÁN CHÍNH THỨC: 4 (商品番号を書いた来場者カードを販売スタッフに渡して配達日などを確認した後、代金を支払う。)
+Web dịch câu hỏi: Muốn mua: ghi mã sản phẩm vào thẻ khách, đưa nhân viên, xác nhận ngày giao rồi thanh toán.
+Web lời giải ngắn: Đáp án đúng là ④: 商品番号を書いた来場者カードを販売スタッフに渡して配達日などを確認した後、代金 を支払う。. Chọn 4: 商品番号を書いた来場者カードを販売スタッフに渡して配達日などを確認した後、代金を払う.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)会社勤めの生活は楽だった。楽しくはないが、楽だった。ずっと一人で生きてきた後で、集団に入ってみると、その居心地のよさ、安楽さに驚くのであ
+る。一人の時は、朝目覚めて寝るまで「何をすべきか」という判断、決定を自分でしなければならない。つまり、それを「自由」というのだが、実力のないものには自由は重すぎる。一日中、選択と決断をし、その結果を自分一人で引き受けねばならない。
+(野田知佑「旅へ一新・放浪記1」による)
+--- Bản dịch tiếng Việt của web ---
+(5) Cuộc sống làm công ty thật nhàn. Không vui nhưng nhàn. Sau thời gian dài sống một mình, vào tập thể tôi ngạc nhiên vì sự dễ chịu, an nhàn của nó. Khi một mình, từ sáng thức dậy đến đi ngủ đều phải tự phán đoán, quyết định "nên làm gì". Đó là cái gọi là "tự do", nhưng với người không có thực lực thì tự do quá nặng. Cả ngày phải chọn, quyết và tự gánh kết quả. (Noda Tomosuke)
+--- Câu 59 ---
+Câu đề: 筆者によると、なぜ会社勤めが楽だったのか。
+  1. 実力があれば、自由にできる部分もあるから。
+  2. 周囲の協力が得られれば、時間を自由に使えるから。
+  3. 自分の能力に適したしごとが与えられ無理がないから。
+  4. 自分一人で決めることも責任を取ることもしなくて済むから。
+ĐÁP ÁN CHÍNH THỨC: 4 (自分一人で決めることも責任を取ることもしなくて済むから。)
+Web dịch câu hỏi: Đi làm công ty thoải mái vì không phải tự quyết và tự chịu trách nhiệm.
+Web lời giải ngắn: Đáp án đúng là ④: 自分一人で決めることも責任を取ることもしなくて済むから。. Chọn 4: 自分一人で決めることも責任を取ることもしなくて済むから.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

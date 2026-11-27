@@ -1,0 +1,152 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2018 (n2-2018-07)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 45 ---
+Câu đề: どんなスポーツでも、日々の練習が ＿ ＿ ★ ＿ 行うと時間をかけてもなかなか上達しない。
+  1. もちろんだが
+  2. 欠かせないのは
+  3. 上達に
+  4. 間違った方法で
+ĐÁP ÁN CHÍNH THỨC: 2 (欠かせないのは)
+Web dịch câu hỏi: Dù môn thể thao nào, luyện tập hằng ngày là điều không thể thiếu cho tiến bộ, nhưng nếu làm bằng phương pháp sai thì dù tốn thời gian cũng mãi không giỏi lên.
+Web lời giải ngắn: Đáp án đúng là ②: 欠かせないのは. Đáp án đề: ★ là 欠かせないのは (②).
+--- Câu 46 ---
+Câu đề: 姉は歌手の赤川ケイの大ファンで、彼女の ＿ ＿ ★ ＿ 知りたいと言ってる。
+  1. ことなら
+  2. ちいさな
+  3. ことでも
+  4. どんなに
+ĐÁP ÁN CHÍNH THỨC: 2 (ちいさな)
+Web dịch câu hỏi: Chị tôi là fan lớn của ca sĩ Akagawa Kei, nói rằng dù là chuyện nhỏ nhất về cô ấy cũng muốn biết.
+Web lời giải ngắn: Đáp án đúng là ②: ちいさな. Đáp án đề: ★ là ちいさな (②).
+--- Câu 47 ---
+Câu đề: 明日の夕方が締め切りのレポートがまだ終わっていない。明日は一日中授業があって時間がとれないので、今晩 ＿ ＿ ★ ＿ いけない。
+  1. 終わらせて
+  2. 徹夜して
+  3. しまわないと
+  4. でも
+ĐÁP ÁN CHÍNH THỨC: 1 (終わらせて)
+Web dịch câu hỏi: Báo cáo hạn nộp chiều mai vẫn chưa xong. Ngày mai cả ngày có giờ học, không có thời gian nên tối nay dù phải thức trắng cũng phải làm xong.
+Web lời giải ngắn: Đáp án đúng là ①: 終わらせて. Đáp án đề: ★ là 終わらせて (①).
+--- Câu 48 ---
+Câu đề: 田中さんは ＿ ＿ ★ ＿ 冬はいつもミカンを大量に買うそうだ。
+  1. 食べだすと
+  2. 一度
+  3. みかんが好きらしく
+  4. 止まらないほど
+ĐÁP ÁN CHÍNH THỨC: 4 (止まらないほど)
+Web dịch câu hỏi: Nghe nói anh Tanaka thích quýt đến mức hễ ăn là không dừng được, nên mùa đông luôn mua rất nhiều.
+Web lời giải ngắn: Đáp án đúng là ④: 止まらないほど. Đáp án đề: ★ là 止まらないほど (④).
+--- Câu 49 ---
+Câu đề: 私は、中学生になったころから ＿ ＿ ★ ＿ 医者になろうと決めていた。
+  1. 将来
+  2. 医学に興味を持ち始め
+  3. 高校に入ったことには
+  4. 次第に
+ĐÁP ÁN CHÍNH THỨC: 3 (高校に入ったことには)
+Web dịch câu hỏi: Từ khi lên cấp 2 tôi bắt đầu quan tâm y học, dần dần đến khi vào cấp 3 thì đã quyết sau này làm bác sĩ.
+Web lời giải ngắn: Đáp án đúng là ③: 高校に入ったことには. Đáp án đề: ★ là 高校に入ったことには (③) (bản số hóa có lỗi chữ).
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、 <u>（50）</u> 」から <u>（54）</u> の中に入る最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+道路のひみつ
+仕事、買い物、遊びに行くとき、誰でも必ずお世話になるものがある。（50）だ。当たり前のよう
+に存在し、多くの人に利用されているが、様々な工夫がされていることはあまり知られていない。
+例えば、高速道路や大きな道路の多くで雨水が道路上にたまりにくい設計になっていることは
+（51）。道路表面に小さな無数の穴があり、水が舗装の下に抜けるという仕組みだ。高速道路で雨の日に事故が多かった地点も、この舗装にした後、雨の日の事故が約80%減少したという。
+（52）、寒い地域では雪や氷が原因でスリップ事故が多発する。そのため、雪や氷を砕く機能をもった
+道路が開発されている。粒状のゴムなど、柔軟性のある小さな素材を道路に埋め込み、車の重みで道路をわずかに変形させて雪や氷を砕く。カーブや坂道などをそういう舗装にすれば、道路に雪や氷が密着するのを防ぐことができ、スリップの危険性が減る。
+道路表面の温度を下げる（53）。道路は太陽に熱せられ、夏は特に熱くなりやすい。そこで、太陽
+光線の吸収を防ぐ物質を表面に塗ることで温度上昇を抑えている。この舗装により、道路の温度は最大10度以上も下がる。人やペットが歩く公園や歩道にぴったりだ。
+これら以外にも、様々な機能の道路が日々開発され、利用されている。道路の違いは見た目には
+よくわからないかもしれない。しかし、人々がより安全で快適に暮らせるよう、足元で <u>（54）</u> 。
+<u>読解</u>
+--- Bản dịch tiếng Việt của web ---
+Khi chúng ta đi làm, đi mua đồ hay đi chơi, có 1 thứ luôn hữu ích với bất kì ai,đó chính là con  đường.tồn tại như 1 điều hiển nhiên, mặc dù được nhiều người sử dụng nhưng nó được làm kỳ công như thế nào thì lại ko hay được biết đến.
+ví dụ việc thế kế sao cho ở những con đường lớn hay đường cao tốc, để nước mưa khó đọng lại trên mặt đường ,bạn có biết hay ko?đó chính là hệ thống những lỗ nhỏ trên mặt đường, nước sẽ qua đó chảy xuống dưới lớp nhựa đường.ở những địa điểm hay sảy ra tai nạn khi trời mưa trên đường cao tốc,sau khi làm mặt đường này, nghe nói số vụ tai nạn khi trời mưa đã giảm đến 80%.
+Thêm nữa,ở những khu vực lạnh giá,những vụ tai nạn trơn trượt nguyên nhân do băng tuyết cũng sảy ra nhiều.vì thế nên con đường có tính năng giải quyết vấn đề băng, tuyết đã được tạo ra.họ gắn những nguyên liệu nhỏ mềm dẻo như là cao su hình hạt vào con đường, bằng độ nặng của ô tô làm con đường biến dạng một chút rồi nghiền nát băng, tuyết.nếu trải, lát mặt đường này ở những khúc cua hay những con dốc thì sẽ phòng được việc băng tuyết bám chặt trên đường,và cũng sẽ giảm đc sự nguy hiểm khi bị trơn trượt.
+Người ta cũng đang suy nghĩ về việc đào sâu nghiên cứu việc làm giảm nhiệt độ trên mặt đường.con đường bị mặt trời chiếu vào, đặc biệt vào mùa hè rất dễ nóng lên.ở đó người ta hạn chế sự tăng cao của nhiệt độ bằng cách quét lên bề mặt đường chất chống hấp thu ánh sáng mặt trời.nhờ có việc trải mặt đường này mà nhiệt độ của con đường giảm hơn 10 độ. Rất phù hợp cho công viên hay đường dành cho người đi bộ, nơi mà con người và thú cưng đi dạo.
+Ngoài những điều kể trên, các tính năng khác nhau của đường đang dần được khai phá và sử dụng.sự khác nhau của các loại đường nhìn bằng mắt thường có lẽ khó phân biệt được. tuy nhiên con đường đã nâng đỡ bước chân chúng ta để ta có thể thoải mái lợi và an toàn hơn.
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 道路
+  2. ある道路
+  3. その道路こんな道路
+  4. 
+ĐÁP ÁN CHÍNH THỨC: 1 (道路)
+Web dịch câu hỏi: Câu chỉ nơi chốn: "con đường như thế này".
+Web lời giải ngắn: Đáp án đúng là ①: 道路. こんな道路: con đường như thế này. Chọn 1.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. ご存じだ
+  2. ご存じのようだ
+  3. ご存じだろうか
+  4. ご存じなのだろう
+ĐÁP ÁN CHÍNH THỨC: 3 (ご存じだろうか)
+Web dịch câu hỏi: Hỏi người đọc: "Quý vị có biết không?"
+Web lời giải ngắn: Đáp án đúng là ③: ご存じだろうか. ご存じだろうか. Chọn 3.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. また
+  2. すると
+  3. こうして
+  4. したがって
+ĐÁP ÁN CHÍNH THỨC: 1 (また)
+Web dịch câu hỏi: Nối kết quả theo trình tự kể.
+Web lời giải ngắn: Đáp án đúng là ①: また. また: ngoài ra (liệt kê tiếp). Chọn 1.
+--- Câu 53 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 工夫だと言える
+  2. 工夫も考えられる
+  3. 工夫だと思われる
+  4. 工夫も見られる
+ĐÁP ÁN CHÍNH THỨC: 4 (工夫も見られる)
+Web dịch câu hỏi: Câu kết: "cũng có thể thấy cách khéo léo".
+Web lời giải ngắn: Đáp án đúng là ④: 工夫も見られる. 工夫も見られる. Chọn 4.
+--- Câu 54 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 支えてくれているはずだった
+  2. 支えてくれているわけだ
+  3. 支えてくれているからだった
+  4. 支えてくれているおかげだ
+ĐÁP ÁN CHÍNH THỨC: 2 (支えてくれているわけだ)
+Web dịch câu hỏi: "Nhờ có (gia đình) hỗ trợ mà ...": nguyên nhân là ơn nghĩa.
+Web lời giải ngắn: Đáp án đúng là ②: 支えてくれているわけだ. 支えてくれているわけだ. Chọn 2.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

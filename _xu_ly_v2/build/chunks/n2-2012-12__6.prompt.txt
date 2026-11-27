@@ -1,0 +1,173 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2012 (n2-2012-12)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+論理的に書かれている文章を読んでいくときには、書かれた文章を自分が理解できたかどうかということにとどまらず書かれている主張や根拠が本当に妥当だろうか、論理的に筋が通っているだろうか、別の考え方はないだろうかと考えて読むことが、とても大切です。<u>こうして読む</u>ことによって、書かれている内容についての理解を深め、見方を広げることができます。これは批判的読みとよばれるものです。
+(秋田喜代美『読む心・書く心―文章の心理学入門』による)
+(注1)根拠:ある考えのもとになるもの
+(注2)筋が通っている:矛盾がない
+--- Bản dịch tiếng Việt của web ---
+Trong khi đọc một đoạn văn được viết một cách logic thì không chỉ dừng lại ở việc mình đã lý giải được đoạn văn đó chưa mà cần thiết phải đọc và suy nghĩ xem quan điểm và dẫn chứng được viết có thật sự thỏa đáng hay chưa, cốt truyện có logic không, hay có thể suy nghĩ theo một cách hiểu khác không? Dựa vào cách đọc như thế này sẽ giúp chúng ta hiểu rõ hơn về nội dung được viết và có thể mở rộng được cách nhìn nhận. Đây được gọi là cách đọc mang tính phê phán.
+Đọc như thế này là việc đọc như thế nào?
+Vừa đọc vừa tìm xem những quan điểm và ý kiến khác có thể được nêu ra hay không?
+Vừa đọc vừa suy nghĩ về tính logic và tính hợp lý củ nội dung.
+Đọc để tăng thêm sự hiểu biết và mở rộng cách nhìn nhận.
+Vừa đọc vừa xác nhận xem lý giải đúng chưa.
+--- Câu 55 ---
+Câu đề: <u>こうして読む</u>とは、どのように読むことか。
+  1. 別の主張や意見が述べられていないか探しながら読むこと。
+  2. 内容の論理性や妥当性などを考えながら読むこと。
+  3. 理解を深めたり、見方を広げるように読むこと。
+  4. 理解が妥当かどうか確認しながら読むこと。
+ĐÁP ÁN CHÍNH THỨC: 2 (内容の論理性や妥当性などを考えながら読むこと。)
+Web dịch câu hỏi: "Đọc như vậy" là đọc trong khi suy nghĩ tính logic, tính hợp lý của nội dung.
+Web lời giải ngắn: Đáp án đúng là ②: 内容の論理性や妥当性などを考えながら読むこと。. Chọn 2: 内容の論理性や妥当性などを考えながら読むこと.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)
+以下は、ある市役所のホームページに掲載されたお知らせである。
+2012年6月24日
+環境課
+市民水質調査デーのお知らせ安井市では、毎年、美安川の水質調査を行っております。今年は、身の回りの環境への理解を深めていただくため、市民の皆様にもご参加いただ
+きたいと考えております。
+日時:2012年7月28日(土)9時集合、11時解散 ※雨天中止集合場所:安井市市民センター前募集人数:20名当日は、市の調査員とともに美安川の数か所を回り、調査を行います。調査結果は、後日ホームページ上で公開いたします。ホームページには、調査にご参加
+くださった皆様の感想なども掲載させていただく予定です。
+参加申し込みは、7月1日より電話またはホームページ上で受け付けます。
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là một bản thông báo được đăng trên trang chủ của một thành phố.
+Ngày 24 tháng 6 năm 2012
+Phòng môi trường
+Thông báo ngày điều tra chất lượng nước của người dân trong thành phố.
+Tại thành phố Yasui, hàng năm sẽ tiến hành cuộc điều tra chất lượng nước của sông Bian.
+Năm nay, chúng tôi mong muốn những người dân trong thành phố cũng sẽ tham gia cùng để nâng cao sự hiểu biết của mình về môi trường xung quanh chúng ta.
+Ngày giờ: 28/7/2012 (thứ 7) 9h: tập trung, 11h: giải tán ※ Nếu trời mưa sẽ hủy bỏ
+Địa điểm tập trung: trước cửa trung tâm hành chính thành phố Yasui.
+Số người tuyển mộ: 20 người
+Ngày hôm đó, các bạn sẽ cùng với nhân viên điều tra của thành phố đi đến một vài điểm ở sông Bian để tiến hành điều tra. 数ヵ所: vài điểm
+Kết quả điều tra sẽ công bố trên trang chủ vào ngày hôm sau. Chúng tôi cũng dự định sẽ đăng cảm nhận của các bạn những người tham gia vào cuộc điều tra lên trang chủ của thành phố.
+Đăng ký tham dự sẽ tiếp nhận từ ngày 1/7 trên trang chủ hoặc gọi điện.
+Điều muốn truyền đạt nhất trong thông báo này là gì?
+Muốn mọi người học phương pháp điều tra chất lượng nước và kiểm tra sự ô nhiễm của con sông xung quanh.
+Muốn mọi người thăm quan học tập việc điều tra chất lượng nước, và nâng sự hiểu biết về hoạt động của thành phố.
+Muốn mọi người tham gia cuộc điều tra chất lượng nước, và biết thêm về môi trường xung quanh.
+Vì kết quả của cuộc điều tra chất lượng nước sẽ được công bố trên trang chủ nên muốn mọi người vào xem.
+--- Câu 56 ---
+Câu đề: このお知らせで最も伝えたいことは何か。
+  1. 水質調査方法を学び、周辺の川の汚染を調べてほしい。
+  2. 水質調査を見学し、市役所の活動への理解を深めてほしい。
+  3. 水質調査に参加し、身近な環境についてもっと知ってほしい。
+  4. 水質調査結果について、ホームページで公開するので見てほしい。
+ĐÁP ÁN CHÍNH THỨC: 3 (水質調査に参加し、身近な環境についてもっと知ってほしい。)
+Web dịch câu hỏi: Thông báo muốn nói: mong mọi người tham gia khảo sát chất lượng nước để hiểu hơn về môi trường quanh mình.
+Web lời giải ngắn: Đáp án đúng là ③: 水質調査に参加し、身近な環境についてもっと知ってほしい。. Chọn 3: 水質調査に参加し、身近な環境についてもっと知ってほしい.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)以下は、ある会社の社内文書である。
+平成24年10月1日
+社員各位
+総務課長
+資料室からのお願い
+資料室が開設されて半年が経ち、多くの方に利用されるようになりました。しかし、利
+用者が増えるにつれ、昼食時には本来の目的以外で席を利用している、私語が多く迷惑になっているなどといった、様々な苦情が総務課に寄せられています。
+社員皆が気持ちよく利用できるようご協力をお願いします。
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là văn bản nội bộ của một công ty.
+Ngày 1 tháng 10 năm 2012
+Trưởng phòng tổng vụ
+Yêu cầu từ phòng tài liệu
+Phòng tài liệu được thành lập nửa năm nay, đã được rất nhiều người sử dụng. Tuy nhiên, đã có rất nhiều khiếu nại đến khoa tổng vụ rằng số lượng người sử dụng càng tăng thì khiến nhiều người sử dụng cho việc riêng, khi ăn cơm trưa việc sử dụng ghế ngoài mục đích vốn dĩ, dẫn đến gây phiền toái cho mọi người.
+Rất mong mọi người hợp tác sao cho mọi cán bộ công nhân viên đều có thể sử dụng thoải mái.
+Mục đích khi viết văn bản này là gì?
+Yêu cầu sử dụng phòng tài liệu một cách hợp lý.
+Yêu cầu sử dụng phòng vật liệu nhiều hơn.
+Yêu cầu khắt khe trong thời gian sử dụng phòng tài liệu.
+Trưng cầu ý kiến về cách sử dụng phòng tài liệu.
+--- Câu 57 ---
+Câu đề: この文書を書いた、一番の目的は何か。
+  1. 資料室の適切な利用を求める。
+  2. 資料室のいっそうの利用を求める。
+  3. 資料室の利用時間の厳守を求める。
+  4. 資料室の利用法について意見を求める。
+ĐÁP ÁN CHÍNH THỨC: 1 (資料室の適切な利用を求める。)
+Web dịch câu hỏi: Mục đích văn bản: yêu cầu sử dụng phòng tài liệu đúng cách.
+Web lời giải ngắn: Đáp án đúng là ①: 資料室の適切な利用を求める。. Chọn 1: 資料室の適切な利用を求める.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)本来、異なる種類の光源(たとえば太陽光と蛍光灯)のもとでは、同じイチゴでも異な
+る色の見え方をするはずです。ところが、私たちはふだん生活している中で、つまり太陽の光のもとで見たとき、イチゴがどんな色をしているのかを知っています。そのため、光源の色や明るさが太陽の色とは変わっても、その変化した照明のもとで見るイチゴの色を、<u>すで</u><u>に知っているイチゴの色</u>に近づけて知覚(注)してしまう、といったことが起こります。これを色の恒常性といいますが、意識することなく行われている、視覚のみごとな仕組みのひとつです。
+(近江源太郎監修『色の名前』による)
+(注)知覚する:感じ取る
+--- Bản dịch tiếng Việt của web ---
+Vốn dĩ, cùng một quả dâu tây nhưng chắc chắn chúng ta sẽ nhìn ra màu sắc khác nhau dưới các nguồn sáng khác nhau (chẳng hạn như ánh sáng mặt trời, ánh sáng huỳnh quang). Nhưng trong cuộc sống thường ngày khi nhìn dưới ánh sáng của mặt trời quả dâu tay có màu sắc như thế nào chúng ta đều biết. Do đó, sẽ xảy ra sự việc là ngay cả khi màu sắc và độ sáng của nguồn sáng khác với ánh sáng mặt trời, màu sắc của dâu tây nhìn thấy dưới ánh sáng thay đổi vẫn được nhận biết gần với màu sắc của dâu tây đã biết. Người ta gọi đó là tính không đổi của màu sắc, nhưng được thực hiện mà không có nhận thức và là một trong những cấu tạo tuyệt vời của thị giác.
+Trong đoạn văn có viết màu sắc của dâu tây đã biết, ở đây là màu sắc gì?
+Là màu sắc nhìn từ nguồn ánh sáng khác nhau.
+Là màu sắc nhìn từ nguồn ánh sáng mặt trời và huỳnh quang.
+Là màu sắc nhìn từ ánh sáng huỳnh quang.
+Là màu sắc nhìn từ ánh sáng mặt trời.
+--- Câu 58 ---
+Câu đề: <u>すでに知っているイチゴの色</u>とあるが、ここではどのような色か。
+  1. 異なる照明のもとで見た色
+  2. 太陽や蛍光灯のもとで見た色
+  3. 蛍光灯のもとで見た色
+  4. 太陽のもとで見た色
+ĐÁP ÁN CHÍNH THỨC: 4 (太陽のもとで見た色)
+Web dịch câu hỏi: "Màu dâu tây đã biết" là màu nhìn dưới ánh mặt trời.
+Web lời giải ngắn: Đáp án đúng là ④: 太陽のもとで見た色. Chọn 4: 太陽のもとで見た色.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)
+他人にわかるように教えることは、実は大変むずかしい。自分がよくわかっていないと
+相手にわからせることはできないからだ。「何かを学ぶもっともよい方法は、それを教えてみることだ」。こういった人がいるが、まさに至言だろう。とすれば、一見理解したようでいて実はまだあいまいさがのこっているーーこんなときには、他人に教えようとすることにより、逆に、自分の知識の不完全さに気づかせ、よく自分で考えなおしてみることを動機づけることになるだろう。これは、知識を安定したものにするのに役立つ。
+(波多野誼余夫・稲垣佳世子『知的好奇心』による)
+(注)至言だろう:ここでは、その通りだろう
+--- Bản dịch tiếng Việt của web ---
+Việc giảng dạy để sao cho người khác hiểu thì thật sự rất là khó. Vì nếu bản thân mình không hiểu rõ thì sẽ không thể làm cho đối phương hiểu được. “Phương pháp tốt nhất để học một cái gì đó là thử dạy về cái đó”. Có người đã nói như vậy, tuy nhiên đúng là như vậy. Nếu làm như vậy thì, nhờ vào việc chỉ dạy cho người khác trong lúc có vẻ mình đã hiểu rõ rồi nhưng thực tế vẫn còn chút mập mờ thì ngược lại nó lại giúp mình nhận ra được sự chưa hoàn thiện kiến thức của bản thân, và nó trở thành động cơ giúp cho bản thân thử sửa đổi cách suy nghĩ. Điều này có ích cho việc ổn định kiến thức.
+Điều tác giả muốn nói trong đoạn văn này là gì?
+Động cơ học tập tăng lên nhờ việc được người khác chỉ dạy cho.
+Việc được người khác chỉ dạy cho có gắn kết với việc học tập mang tính hiệu quả.
+Nhờ việc chỉ dạy cho người khác mà học được sự khóa khăn khi giảng dạy.
+Việc chỉ dạy cho người khác có liên quan đến việc học của chính bản thân.
+--- Câu 59 ---
+Câu đề: この文章で筆者の言いたいことは何か。
+  1. 他人におしえてもらうことで、学ぶ動機が高まる
+  2. 他人におしえてもらうことは、効果的な学びにつながる
+  3. 他人におしえることで、おしえるむずかしさを学ぶ
+  4. 他人におしえることは、自分自身の学びにつながる
+ĐÁP ÁN CHÍNH THỨC: 4 (他人におしえることは、自分自身の学びにつながる)
+Web dịch câu hỏi: Ý chính: dạy người khác sẽ dẫn đến học tập của chính mình.
+Web lời giải ngắn: Đáp án đúng là ④: 他人におしえることは、自分自身の学びにつながる. Chọn 4: 他人におしえることは、自分自身の学びにつながる.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

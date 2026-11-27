@@ -1,0 +1,349 @@
+{
+ "q": [
+  {
+   "no": 45,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "khoảng / cỡ",
+     "dung": true,
+     "ly_do": "Đứng sau từ chỉ lượng thời gian 「1週間（いっしゅうかん）」 để biểu thị mức độ ước lượng, tạo thành cụm 「1週間ぐらい（いっしゅうかんぐらい）」 (khoảng một tuần), nằm ở ô ★ (ô thứ ba)."
+    },
+    {
+     "so": 2,
+     "nghia": "một tuần",
+     "dung": false,
+     "ly_do": "Là từ chỉ lượng thời gian 「1週間（いっしゅうかん）」, kết hợp với từ 「あと」 ở trước để diễn tả khoảng thời gian cần thêm, nằm ở ô thứ hai."
+    },
+    {
+     "so": 3,
+     "nghia": "thêm / còn",
+     "dung": false,
+     "ly_do": "Từ 「あと」 đi kèm số lượng từ để biểu thị \"thêm nữa\", đứng ngay sau 「まだ」 ở ô thứ nhất."
+    },
+    {
+     "so": 4,
+     "nghia": "thì / ít nhất thì",
+     "dung": false,
+     "ly_do": "Trợ từ 「は」 đứng sau cụm số lượng ước lượng 「1週間ぐらい（いっしゅうかんぐらい）」 để nhấn mạnh mức tối thiểu, đứng ở ô thứ tư trước 「休みたい（やすみたい）」."
+    }
+   ],
+   "thu_tu": [
+    3,
+    2,
+    1,
+    4
+   ],
+   "cau_dung": "そうだね。でもまだあと1週間ぐらいは休みたいよね。",
+   "ghi_nho": "「あと ＋ số lượng」: thêm... nữa; 「số lượng ＋ ぐらい ＋ は」: ít nhất khoảng..."
+  },
+  {
+   "no": 46,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "trước tiên phải kể đến / tiêu biểu là",
+     "dung": false,
+     "ly_do": "Cấu trúc 「〜をはじめ」 đi sau danh từ đại diện tiêu biểu 「北川先生（きたがわせんせい）」, nằm ở ô thứ hai."
+    },
+    {
+     "so": 2,
+     "nghia": "thầy Kitagawa",
+     "dung": false,
+     "ly_do": "Danh từ 「北川先生（きたがわせんせい）」 là đối tượng tiêu biểu đi trước 「をはじめ」, nằm ở ô thứ nhất."
+    },
+    {
+     "so": 3,
+     "nghia": "đối với / từ (trợ từ)",
+     "dung": false,
+     "ly_do": "Trợ từ 「に」 đi sau danh từ chỉ người 「多くの方々（おおくのかたがた）」 để kết nối với vị ngữ 「お世話になり（おせわになり）」, nằm ở ô thứ tư."
+    },
+    {
+     "so": 4,
+     "nghia": "nhiều vị / nhiều người",
+     "dung": true,
+     "ly_do": "Danh từ 「多くの方々（おおくのかたがた）」 chỉ tập thể đối tượng rộng lớn hơn sau cấu trúc 「〜をはじめ」, nằm ở ô ★ (ô thứ ba)."
+    }
+   ],
+   "thu_tu": [
+    2,
+    1,
+    4,
+    3
+   ],
+   "cau_dung": "日本滞在中は北川先生をはじめ多くの方々にお世話になり、本当にありがとうございました。",
+   "ghi_nho": "「〜をはじめ（をはじめ）」: trước tiên phải kể đến / tiêu biểu là..."
+  },
+  {
+   "no": 47,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "là tốt nhất / là số một",
+     "dung": false,
+     "ly_do": "Mẫu ngữ pháp 「〜に限る（にかぎる）」 đi sau động từ thể từ điển để khẳng định lựa chọn tốt nhất, nằm ở ô thứ tư."
+    },
+    {
+     "so": 2,
+     "nghia": "sớm",
+     "dung": false,
+     "ly_do": "Phó từ 「早く（はやく）」 bổ nghĩa cho hành động đi ngủ ở phía sau, nằm ở ô thứ hai."
+    },
+    {
+     "so": 3,
+     "nghia": "ngủ",
+     "dung": true,
+     "ly_do": "Động từ thể từ điển 「寝る（ねる）」 đứng sau phó từ 「早く（はやく）」 và kết hợp với 「に限る（にかぎる）」 tạo thành lời khuyên tối ưu, nằm ở ô ★ (ô thứ ba)."
+    },
+    {
+     "so": 4,
+     "nghia": "làm... (dạng te)",
+     "dung": false,
+     "ly_do": "Động từ 「して」 kết hợp với 「あたたかく」 thành 「あたたかくして」 (giữ ấm), nằm ở ô thứ nhất để nối hành động."
+    }
+   ],
+   "thu_tu": [
+    4,
+    2,
+    3,
+    1
+   ],
+   "cau_dung": "私の祖父は、風邪をひいても、「風邪のときはあたたかくして早く寝るに限る」と言って病院に行かない。",
+   "ghi_nho": "「〜に限る（にかぎる）」: ... là tốt nhất / không gì bằng..."
+  },
+  {
+   "no": 48,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "nghĩ rằng",
+     "dung": false,
+     "ly_do": "Động từ thể te 「思って（おもって）」 kết hợp với cụm 「当たり前だと（あたりまえだと）」 tạo thành vế \"nghĩ là điều đương nhiên\", nằm ở ô thứ hai."
+    },
+    {
+     "so": 2,
+     "nghia": "ngay cả nghi vấn / thậm chí thắc mắc",
+     "dung": true,
+     "ly_do": "Cụm 「疑問にすら（ぎもんにすら）」 dùng trợ từ 「すら」 để nhấn mạnh mức độ tối thiểu, kết hợp với phủ định ở ô sau thành \"ngay cả thắc mắc cũng không nghĩ tới\", nằm ở ô ★ (ô thứ ba)."
+    },
+    {
+     "so": 3,
+     "nghia": "đã không nghĩ đến",
+     "dung": false,
+     "ly_do": "Động từ phủ định 「思っていなかった（おもっていなかった）」 đi sau 「疑問にすら（ぎもんにすら）」 và bổ nghĩa cho danh từ 「こと」, nằm ở ô thứ tư."
+    },
+    {
+     "so": 4,
+     "nghia": "là điều đương nhiên / hiển nhiên",
+     "dung": false,
+     "ly_do": "Cụm 「当たり前だと（あたりまえだと）」 đứng sau 「今まで（いままで）」 để diễn đạt suy nghĩ mặc định trước đây, nằm ở ô thứ nhất."
+    }
+   ],
+   "thu_tu": [
+    4,
+    1,
+    2,
+    3
+   ],
+   "cau_dung": "留学中、自分の国のことを聞かれて初めて、今まで当たり前だと思って疑問にすら思っていなかったことが多いのに気づいた。",
+   "ghi_nho": "「〜すら（すら）」: ngay cả / thậm chí...; 「疑問に思う（ぎもんにおもう）」: nghi vấn / thắc mắc"
+  },
+  {
+   "no": 49,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "như sắp sửa cử động và...",
+     "dung": false,
+     "ly_do": "Cụm 「今にも動き出して（いまにもうごきだして）」 mở đầu miêu tả trạng thái sống động như sắp chuyển động, nằm ở ô thứ nhất."
+    },
+    {
+     "so": 2,
+     "nghia": "đến mức như sắp tiến lại gần",
+     "dung": false,
+     "ly_do": "Cụm 「近づいてきそうなほど（ちかづいてきそうなほど）」 biểu thị mức độ cực kỳ sống động, bổ nghĩa cho cụm ở ô sau, nằm ở ô thứ hai."
+    },
+    {
+     "so": 3,
+     "nghia": "được vẽ",
+     "dung": false,
+     "ly_do": "Động từ thể bị động 「描かれて（えがかれて）」 kết hợp với 「いる」 ở cuối câu tạo thành vị ngữ 「描かれている（えがかれている）」, nằm ở ô thứ tư."
+    },
+    {
+     "so": 4,
+     "nghia": "giống hệt như thật",
+     "dung": true,
+     "ly_do": "Cụm từ 「本物そっくりに（ほんものそっくりに）」 làm phó từ bổ nghĩa trực tiếp cho động từ 「描かれて（えがかれて）」 ở ô sau, nằm ở ô ★ (ô thứ ba)."
+    }
+   ],
+   "thu_tu": [
+    1,
+    2,
+    4,
+    3
+   ],
+   "cau_dung": "彼が描いたライオンの絵は、今にも動き出して近づいてきそうなほど本物そっくりに描かれている。",
+   "ghi_nho": "「〜そっくり（そっくり）」: giống hệt; 「〜そうなほど（そうなほど）」: đến mức như sắp..."
+  },
+  {
+   "no": 50,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "bắt gặp / gặp gỡ",
+     "dung": true,
+     "ly_do": "Động từ thể từ điển 「出会う（であう）」 kết hợp với cấu trúc 「Vる＋と」 ở vế trước để diễn tả một sự việc hay hiện tượng hiển nhiên, thường thấy trong đời sống hàng ngày khi đi bộ ở ga lớn."
+    },
+    {
+     "so": 2,
+     "nghia": "đã tình cờ gặp gỡ sao?",
+     "dung": false,
+     "ly_do": "Dạng câu hỏi nghi vấn trong quá khứ 「出会ったのか（であったのか）」 không phù hợp với câu trần thuật khách quan miêu tả hiện tượng phổ biến."
+    },
+    {
+     "so": 3,
+     "nghia": "cũng từng có lúc bắt gặp",
+     "dung": false,
+     "ly_do": "Dạng 「出会うこともあった（であうこともあった）」 diễn tả sự việc thỉnh thoảng xảy ra trong quá khứ, không phù hợp với cấu trúc 「〜と」 diễn đạt quy luật tất yếu thường thấy ở hiện tại."
+    },
+    {
+     "so": 4,
+     "nghia": "lẽ ra đã phải gặp",
+     "dung": false,
+     "ly_do": "Dạng 「出会うはずだった（であうはずだった）」 diễn tả một sự việc đáng lẽ đã xảy ra nhưng thực tế lại không, sai lệch hoàn toàn với mạch văn."
+    }
+   ],
+   "cau_dung": "新宿や渋谷などの大きな駅を出て少し歩くと、ポケットティッシュを配っている人にあちこちで出会う。",
+   "can_cu": "新宿や渋谷などの大きな駅を出て少し歩くと、ポケットティッシュを配っている人にあちこちで(（50）)。",
+   "ghi_nho": "「Vる ＋ と」: hễ... là... (chỉ thói quen, quy luật hoặc hiện tượng đương nhiên xảy ra)"
+  },
+  {
+   "no": 51,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "công ty đó",
+     "dung": false,
+     "ly_do": "Chỉ từ 「その会社（そのかいしゃ）」 dùng để chỉ đối tượng đã được nhắc đến trước đó, trong khi đoạn văn phía trước chưa từng đề cập đến công ty nào."
+    },
+    {
+     "so": 2,
+     "nghia": "một công ty nọ / một công ty nào đó",
+     "dung": true,
+     "ly_do": "Cụm 「ある会社（あるかいしゃ）」 dùng để giới thiệu lần đầu tiên một đối tượng cụ thể nhưng chưa xác định danh tính trong câu chuyện lịch sử."
+    },
+    {
+     "so": 3,
+     "nghia": "công ty của họ",
+     "dung": false,
+     "ly_do": "Cụm 「彼らの会社（かれらのかいしゃ）」 không hợp lý vì trước đó không có nhóm người nào mang nghĩa \"họ\" để quy chiếu."
+    },
+    {
+     "so": 4,
+     "nghia": "công ty kiểu này / như thế này",
+     "dung": false,
+     "ly_do": "Cụm 「こういう会社（こういうかいしゃ）」 dùng để quy chiếu loại hình công ty có tính chất vừa được miêu tả, không phù hợp để kể về sự kiện lịch sử lần đầu tiên."
+    }
+   ],
+   "cau_dung": "その十数年後、ある会社が広告宣伝用に配るためのポケットティッシュを開発した。",
+   "can_cu": "ティッシュペーパーが日本で使われるようになったのは、1950年代。その十数年後、(（51）)が広告宣伝用に配るためのポケットティッシュを開発した。",
+   "ghi_nho": "「ある ＋ danh từ」: một... nào đó (dùng khi giới thiệu lần đầu một đối tượng cụ thể chưa xác định danh tính)"
+  },
+  {
+   "no": 52,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "nên biến thành phương pháp",
+     "dung": false,
+     "ly_do": "Cụm 「方法にするべきだ（ほうほうにするべきだ）」 thể hiện ý kiến khuyên răn phải làm gì, không phù hợp khi tác giả đang đánh giá thực tế về một phương pháp đã và đang tồn tại."
+    },
+    {
+     "so": 2,
+     "nghia": "có thể nói là phương pháp...",
+     "dung": true,
+     "ly_do": "Mẫu 「方法だと言える（ほうほうだといえる）」 dùng để đưa ra nhận định, đánh giá khách quan của người viết về tính hiệu quả của phương thức quảng cáo này."
+    },
+    {
+     "so": 3,
+     "nghia": "có nguy cơ trở thành phương pháp...",
+     "dung": false,
+     "ly_do": "Mẫu 「方法になりかねない（ほうほうになりかねない）」 mang sắc thái tiêu cực (e rằng/có nguy cơ dẫn đến hậu quả xấu), trái ngược với ý khen ngợi của câu văn."
+    },
+    {
+     "so": 4,
+     "nghia": "chắc chắn có phương pháp...",
+     "dung": false,
+     "ly_do": "Cụm 「方法があるに違いない（ほうほうがあるにちがいない）」 khẳng định sự tồn tại của phương pháp, không thể kết hợp trực tiếp sau tính từ 「効果的な（こうかてきな）」 để làm vị ngữ cho câu."
+    }
+   ],
+   "cau_dung": "個人情報を集めなくても、宣伝したい相手に宣伝できる効果的な方法だと言える。",
+   "can_cu": "個人情報を集めなくても、宣伝したい相手に宣伝できる効果的な(（52）)。",
+   "ghi_nho": "「〜と言える（といえる）」: có thể nói rằng... (dùng để đưa ra nhận định, đánh giá mang tính khách quan)"
+  },
+  {
+   "no": 53,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "đúng hơn là / ngược lại thì",
+     "dung": false,
+     "ly_do": "Từ 「むしろ」 dùng để so sánh hai lựa chọn nhằm nhấn mạnh một bên đúng hơn, không dùng để nối hai đoạn văn có quan hệ tương phản, nhượng bộ."
+    },
+    {
+     "so": 2,
+     "nghia": "tóm lại là",
+     "dung": false,
+     "ly_do": "Cụm 「要するに（ようするに）」 dùng để tóm lược ý đã diễn giải ở trên, không phù hợp khi câu sau chuyển sang một thực tế trái ngược của cá nhân người viết."
+    },
+    {
+     "so": 3,
+     "nghia": "do đó / vì vậy",
+     "dung": false,
+     "ly_do": "Từ 「したがって」 là liên từ biểu thị kết quả tất yếu từ nguyên nhân phía trước, mâu thuẫn với ý tương phản ở đoạn sau."
+    },
+    {
+     "so": 4,
+     "nghia": "dẫu nói là thế / tuy vậy",
+     "dung": true,
+     "ly_do": "Liên từ 「とはいえ」 dùng để chuyển ý nhượng bộ, thừa nhận điều vừa nói ở trên là đúng nhưng thực tế bản thân người viết lại có hành vi hoàn toàn trái ngược."
+    }
+   ],
+   "cau_dung": "とはいえ、私はポケットティッシュの広告を見て行動を起こしたことはない。",
+   "can_cu": "また、ティッシュなら実用的で、ちらしだけよりも受け取ってもらいやすいし、使うたびに広告を見てもらえるという利点もある。(（53）)、私はポケットティッシュの広告を見て行動を起こしたことはない。",
+   "ghi_nho": "「とはいえ（とはいえ）」: dẫu nói là thế / tuy vậy (liên từ nối biểu thị sự nhượng bộ, tương phản)"
+  },
+  {
+   "no": 54,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "hóa ra là đã được giới thiệu",
+     "dung": false,
+     "ly_do": "Cụm 「紹介されたわけだ（しょうかいされたわけだ）」 dùng thể bị động trong quá khứ để giải thích lý do, không phù hợp để thể hiện dự định tương lai của chính người viết."
+    },
+    {
+     "so": 2,
+     "nghia": "là vì tôi đã giới thiệu",
+     "dung": false,
+     "ly_do": "Cụm 「ご紹介したからだ（ごしょうかいしたからだ）」 dùng khiêm nhường ngữ ở thì quá khứ chỉ nguyên nhân, trong khi hành động phát cho bạn bè chưa diễn ra."
+    },
+    {
+     "so": 3,
+     "nghia": "tôi nghĩ sẽ giới thiệu / tôi định giới thiệu",
+     "dung": true,
+     "ly_do": "Mẫu ngữ pháp 「紹介しようと思う（しょうかいしようとおもう）」 dùng thể ý chí kết hợp 「と思う（とおもう）」 để bày tỏ ý định, dự tính của bản thân tác giả khi về nước."
+    },
+    {
+     "so": 4,
+     "nghia": "tôi nghĩ việc nó được giới thiệu",
+     "dung": false,
+     "ly_do": "Cụm 「紹介されるのだと思う（しょうかいされるのだとおもう）」 dùng thể bị động khách quan, làm mất đi tính chủ động trong ý định cá nhân của người viết."
+    }
+   ],
+   "cau_dung": "だから、帰国したら友達に配りたい。日本文化の一つとして紹介しようと思う。",
+   "can_cu": "だから、帰国したら友達に配りたい。日本文化の一つとして(（54）)。",
+   "ghi_nho": "「V ý chí ＋ と思う（とおもう）」: dự định làm gì (bày tỏ ý chí, nguyện vọng của người nói)"
+  }
+ ]
+}

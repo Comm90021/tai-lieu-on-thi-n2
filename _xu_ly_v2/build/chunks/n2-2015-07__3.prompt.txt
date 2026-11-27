@@ -1,0 +1,143 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2015 (n2-2015-07)
+
+##### Mondai 5: 言い換え類義 / Từ đồng nghĩa
+Lời dẫn: ____の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。
+--- Câu 23 ---
+Câu đề: 森さんはこの辺りに店を<u>所有して</u>いるらしい。
+  1. 探して
+  2. 借りて
+  3. 持って
+  4. 建てて
+ĐÁP ÁN CHÍNH THỨC: 3 (持って)
+Web dịch câu hỏi: Có vẻ như là Mori đang sở hữu cửa tiệm ở khu vực này
+Web lời giải ngắn: Đáp án đúng là ③: mang, có.
+Web dịch phương án: 1. tìm kiếm | 2. vạy, mượn | 3. mang, có | 4. xây dựng
+--- Câu 24 ---
+Câu đề: 佐藤さんは<u>おそらく</u>来ないと思う。
+  1. たぶん
+  2. 当然
+  3. やはり
+  4. 絶対
+ĐÁP ÁN CHÍNH THỨC: 1 (たぶん)
+Web dịch câu hỏi: Tôi nghĩ sợ rằng Sato không đến
+Web lời giải ngắn: Đáp án đúng là ①: có thể, chắc là.
+Web dịch phương án: 1. có thể, chắc là | 2. đương nhiên | 3. quả nhiên, quả thật là | 4. tuyệt đối
+--- Câu 25 ---
+Câu đề: まだ<u>収納して</u>いない物がたくさんある。
+  1. 集めて
+  2. 預けて
+  3. 返して
+  4. しまって
+ĐÁP ÁN CHÍNH THỨC: 4 (しまって)
+Web dịch câu hỏi: Có nhiều thứ vẫn chưa được thu dọn
+Web lời giải ngắn: Đáp án đúng là ④: cất.
+Web dịch phương án: 1. thu thập, tập hợp | 2. nhờ ai giữ giùm, gửi ai, giao cho ai | 3. trả lời lại | 4. cất
+--- Câu 26 ---
+Câu đề: 妹は母に似て<u>小柄</u>だ。
+  1. 声が小さい
+  2. 力が弱い
+  3. 体が小さい
+  4. 心が弱い
+ĐÁP ÁN CHÍNH THỨC: 3 (体が小さい)
+Web dịch câu hỏi: Em gái nhỏ người giống mẹ tôi
+Web lời giải ngắn: Đáp án đúng là ③: nhỏ người.
+Web dịch phương án: 1. giọng nói nhỏ | 2. mạnh mẽ, hùng hồn, (nét) đâm | 3. nhỏ người | 4. yếu đuối
+--- Câu 27 ---
+Câu đề: 鈴木さんは<u>無口</u>だ。
+  1. あまり笑わない
+  2. あまり話さない
+  3. あまり怒らない
+  4. あまり食べない
+ĐÁP ÁN CHÍNH THỨC: 2 (あまり話さない)
+Web dịch câu hỏi: Suzuki là người ít nói
+Web lời giải ngắn: Đáp án đúng là ②: không nói chuyện nhiều lắm.
+Web dịch phương án: 1. không hay cười lắm | 2. không nói chuyện nhiều lắm | 3. không tức giận lắm | 4. không hay ăn
+##### Mondai 6: 用法 / Cách dùng từ
+Lời dẫn: 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 28 ---
+Câu đề: 温暖
+  1. 佐藤さんはいつも厳しいが、本当はとても<u>温暖</u>な性格の人だ。
+  2. 冷めるとおいしくないので、なるべく<u>温暖</u>なうちに召し上がってください。
+  3. この地方は<u>温暖</u>で暮らしやすく、野菜や果物などの農産物も豊富だ。
+  4. エアコンをつけたら、部屋の中が<u>温暖</u>になって眠くなってきた。
+ĐÁP ÁN CHÍNH THỨC: 3 (この地方は<u>温暖</u>で暮らしやすく、野菜や果物などの農産物も豊富だ。)
+Web dịch câu hỏi: ấm áp, nóng (khí hậu) (ÔN – NOÃN)
+Web lời giải ngắn: Đáp án đúng là ③: Vùng này vì ấm áp nên dễ sống, nông sản chẳng hạn như rau củ hay hoa quả cũng phong phú.
+Web dịch phương án: 1. Sato luông nghiêm khắc, thực sự là người tính cách rất nóng | 2. Nếu nguội thì không ngon nên hãy ăn trong khi càng nóng tốt | 3. Vùng này vì ấm áp nên dễ sống, nông sản chẳng hạn như rau củ hay hoa quả cũng phong phú | 4. Sau khi bật điều hòa, trong phòng trở nên ấm áp hơn nên buồn ngủ
+--- Câu 29 ---
+Câu đề: 振り向く
+  1. だれかに後ろから呼ばれたので<u>振り向い</u>たら、課長だった。
+  2. 道を渡るときは、左右を<u>振り向い</u>て車が来ないことを確認しよう。
+  3. だれかが空を指さしたので、近くにいた人たちが一斉に上を<u>振り向い</u>た。
+  4. 森さんは私を見ると、恥ずかしそうに下を<u>振り向い</u>たまま顔を上げなかった。
+ĐÁP ÁN CHÍNH THỨC: 1 (だれかに後ろから呼ばれたので<u>振り向い</u>たら、課長だった。)
+Web dịch câu hỏi: quay lại, ngoảnh lại / chú ý, bận tâm (CHẤN – HƯỚNG)
+Web lời giải ngắn: Đáp án đúng là ①: bị ai đó gọi từ đằng sau nên tôi đã ngoảnh lại, thì ra là tổ trưởng.
+Web dịch phương án: 1. bị ai đó gọi từ đằng sau nên tôi đã ngoảnh lại, thì ra là tổ trưởng | 2. khi băng qua đường, hãy ngoảnh lại trái phải để xác nhận việc không có ô tô đến | 3. vì ai đó đã chỉ tay lên trời nên mọi người ở gần đó đã đồng loạt nhìn lên | 4. khi Mori nhìn tôi, cô ấy trông có vẻ bẽn lẽn cứ ngoảnh lại phía dưới mà không ngẩng mặt lên
+--- Câu 30 ---
+Câu đề: 用途
+  1. 新しい趣味を始めるため、時間の<u>用途</u>を工夫することにした。
+  2. 会社での私の<u>用途</u>は、新入社員の指導をすることだ。
+  3. 鈴木さんの才能は、多くの<u>用途</u>に生かされるだろう。
+  4. 本来の<u>用途</u>ではないが、この容器は花瓶にしてもいいと思う。
+ĐÁP ÁN CHÍNH THỨC: 4 (本来の<u>用途</u>ではないが、この容器は花瓶にしてもいいと思う。)
+Web dịch câu hỏi: Cách sử dụng (DỤNG – ĐỒ)
+Web lời giải ngắn: Đáp án đúng là ④: không chỉ cách sử dụng vốn dĩ, đồ đựng này tôi nghĩ cũng có thể làm bình hoa.
+Web dịch phương án: 1. vì bắt đầu những sở thích mới, tôi quyết định bắt đầu tìm tòi cách sử dụng của thời gian | 2. cách sử dụng của tôi ở công ty là việc chỉ đạo các nhân viên mới | 3. tài năng của Suzuki có lẽ là sinh ra nhiều cách sử dụng | 4. không chỉ cách sử dụng vốn dĩ, đồ đựng này tôi nghĩ cũng có thể làm bình hoa
+--- Câu 31 ---
+Câu đề: 甘やかす
+  1. 今年のA社の就職試験は、昨年より内容が<u>甘やかされ</u>ている。
+  2. 林さんは、ずっと親に<u>甘やかされ</u>て育ったせいか、わがままで困る。
+  3. ひどくなったら大変だから、風邪を<u>甘やかされ</u>ないほうがいいですよ。
+  4. 今日は、いつもより多めに砂糖を入れて、コーヒーを<u>甘やかした</u>。
+ĐÁP ÁN CHÍNH THỨC: 2 (林さんは、ずっと親に<u>甘やかされ</u>て育ったせいか、わがままで困る。)
+Web dịch câu hỏi: Chiều chuộng, nuông chiều (CAM)
+Web lời giải ngắn: Đáp án đúng là ②: Hayashi chỉ tại được nuôi nấng trong sự chiều chuộng của cha mẹ mãi nên sẽ gặp rắc rối vì sự ích kỷ.
+Web dịch phương án: 1. kinh nghiệm xin việc của công ty A trong năm nay là nội dung được chiều chuộng hơn năm ngoái | 2. Hayashi chỉ tại được nuôi nấng trong sự chiều chuộng của cha mẹ mãi nên sẽ gặp rắc rối vì sự ích kỷ | 3. vì thật khó khăn nếu nó trở nên tồi tệ, nên bạn không nên làm nuông chiều cảm lạnh | 4. hôm nay, tôi đã cho bỏ nhiều đường hơn bình thường một chút nên đã nuông chiều cà phê
+--- Câu 32 ---
+Câu đề: 行方
+  1. この写真の二人は事件に関係があるらしいが、まだ<u>行方</u>が分からない。
+  2. 慌てていたので、<u>行方</u>を確かめずにバスに乗ってしまった。
+  3. 交差点を右に曲がると、<u>行方</u>に黒い高層ビルが見えた。
+  4. 日曜日の私の<u>行方</u>はいつも決まっていて、近くの喫茶店か図書館だ。
+ĐÁP ÁN CHÍNH THỨC: 1 (この写真の二人は事件に関係があるらしいが、まだ<u>行方</u>が分からない。)
+Web dịch câu hỏi: Hành tung, tung tích (HÀNH – PHƯƠNG)
+Web lời giải ngắn: Đáp án đúng là ①: hai người trong bức ảnh này có vẻ như là có liên quan đến vụ tai nạn nhưng vẫn chưa rõ tung tích.
+Web dịch phương án: 1. hai người trong bức ảnh này có vẻ như là có liên quan đến vụ tai nạn nhưng vẫn chưa rõ tung tích | 2. vì đã vội vàng, hấp tấp nên đã lên xe bus mà không xác nhận rõ hành tung | 3. nếu rẻ phải ở chỗ vòng xuyến thì có thể nhìn thấy tòa nhà cao tầng màu đen ở tung tích | 4. tung tích của tôi hôm chủ nhật luôn cố định, tại thư viện hoặc quán cà phê ở gần
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

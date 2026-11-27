@@ -1,0 +1,177 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2024 (n2-2024-12)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(1)
+新年度が始まった。進級や進学、転勤やそれに伴う転居など変化の多い季節だ。新しい学校に進学したり職場が変わったりして新しい環境に入っていく人も多いだろう。(中略)
+新しい環境では緊張や不安を感じるものだ。人見知りが強い性格だと、こうした変化が苦手だ。私もその一人だが、どんな場所でもいつも通り元気に自分の力を発揮する人を見ると、うらやましくも思える。こちらは少々なことで気持ちが揺れ動いているように思え、いつでも平常心で行動できればと考える。
+しかし新しい環境で不安を感じないというのは、<u>必ずしも良いことではない</u>。慣れない環境で、何の不安も感じずにこれまでと同じような行動をしていたのでは、思いがけない失敗をする可能性がある。これまでの経験からは想定できないことが起きるかもしれない。人生、何があるかわからないのだ。
+慣れない場所では、むしろ良くないことが起きる可能性を考えて慎重に行動した方が安全だ。私たちは不安を感じるからこそ、良くない事態に備えて準備しようと考える。緊張するからこそ、集中して、しかも慎重に問題に対応できる。実際に良くないことが起きたときの対応法もシミュレーションできる。
+不安や緊張は自分を守る安全弁の働きをしている。不安や緊張を感じたときは、そのような気持ちを感じられる自分のこころの力を信じて、あれこれ考えすぎずに今自分にできることに集中するようにしてほしい。
+(注1)人見知り:初対面の相手に緊張する気持ち
+(注2)想定する:ここでは、想像する
+(注3)シミュレーションする:ここでは、想像する
+(注4)安全弁:ここでは、安全のための装置
+--- Bản dịch tiếng Việt của web ---
+(1) Năm học mới bắt đầu. Đó là mùa có nhiều thay đổi như lên lớp, lên cấp, thuyên chuyển công tác và chuyển nhà kèm theo. Chắc cũng có nhiều người bước vào môi trường mới do vào trường mới hay đổi nơi làm. (Lược bỏ)
+Ở môi trường mới người ta thường cảm thấy căng thẳng và lo lắng. Người có tính cách nhút nhát (chú thích 1) mạnh thì không giỏi những thay đổi này. Tôi cũng là một trong số đó, và khi thấy người ở đâu cũng phát huy năng lực một cách khỏe khoắn như thường lệ, tôi cũng thấy ghen tị. Tôi thấy mình dao động chỉ vì chuyện nhỏ nên nghĩ giá mà lúc nào cũng hành động với tâm thế bình thản.
+Tuy nhiên, việc không cảm thấy lo lắng ở môi trường mới thì không hẳn là điều tốt. Ở nơi chưa quen mà không cảm thấy lo lắng gì, cứ hành động như trước đây thì có khả năng mắc sai lầm bất ngờ. Có thể xảy ra điều không thể lường (chú thích 2) từ kinh nghiệm trước đây. Cuộc đời thì không biết điều gì xảy ra.
+Ở nơi chưa quen, thay vào đó hành động thận trọng, cân nhắc khả năng xảy ra điều không tốt thì an toàn hơn. Chính vì cảm thấy lo lắng nên chúng ta nghĩ đến việc chuẩn bị cho tình huống xấu. Chính vì căng thẳng nên ta tập trung và xử lý vấn đề một cách thận trọng. Ta cũng có thể mô phỏng (chú thích 3) trước cách đối phó khi điều xấu thật sự xảy ra.
+Lo lắng và căng thẳng đóng vai trò như van an toàn (chú thích 4) bảo vệ bản thân. Khi cảm thấy lo lắng hay căng thẳng, hãy tin vào sức mạnh của tâm hồn mình có thể cảm nhận những cảm xúc đó, đừng nghĩ ngợi quá nhiều mà hãy tập trung vào những điều mình có thể làm lúc này.
+--- Câu 57 ---
+Câu đề: <u>必ずしも良いことではない</u>とあるが、なぜか。
+  1. 予想しなかったことにうまく対応できないかもしれないから。
+  2. これまでと同じような失敗をする可能性があるから。
+  3. これまでのやり方を周囲に押しつけてしまうから。
+  4. いつまでも新しい環境に慣れることができないから。
+ĐÁP ÁN CHÍNH THỨC: 1 (予想しなかったことにうまく対応できないかもしれないから。)
+Web dịch câu hỏi: Không cảm thấy lo lắng ở môi trường mới mà hành động như trước có thể gây sai sót bất ngờ, có những việc không lường được từ kinh nghiệm cũ.
+Web lời giải ngắn: Đáp án đúng là ①: 予想しなかったことにうまく対応できないかもしれないから。. Chọn 1: 予想しなかったことにうまく対応できないかもしれないから.
+--- Câu 58 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 不安や緊張を感じないように、平常心で今できることに集中すればいい。
+  2. 不安や緊張を感じたら、原因を考えて次の行動に生かした方がいい。
+  3. 不安や緊張を感じたら、その気持ちを大切にして迷わず行動するのがいい。
+  4. 不安や緊張を感じても気にしないで、いつも通りのことをした方がいい。
+ĐÁP ÁN CHÍNH THỨC: 3 (不安や緊張を感じたら、その気持ちを大切にして迷わず行動するのがいい。)
+Web dịch câu hỏi: Tác giả nói lo lắng, căng thẳng là van an toàn bảo vệ bản thân; hãy tin vào sức mạnh của tâm hồn đã cảm nhận được những cảm xúc đó, đừng nghĩ ngợi quá nhiều mà tập trung vào điều mình có thể làm lúc này.
+Web lời giải ngắn: Đáp án đúng là ③: 不安や緊張を感じたら、その気持ちを大切にして迷わず行動するのがいい。. Chọn 3: coi trọng cảm xúc lo lắng, căng thẳng và hành động không do dự. Câu 1 sai vì tác giả không bảo cố gắng "không cảm thấy"; câu 4 sai vì tác giả không bảo "cứ làm như mọi khi".
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+(2)
+「いぬ」は人間の家畜(注1)になる前から、群れて暮らしていた動物です。人間の家族の一員ともなれば集団生活の掟(注2)そのままに、飼い主を群れのリーダーや上位のものとみなし(注3)、日頃から服従(注4)の態度を示します。また、飼い主のその日の顔色をうかがうなど、家庭内の空気を読みとりながら、上手にふるまう(注5)ことにも長けています(注6)。群れで生活する動物は、お互いの状況を把握して(注7)、それにあわせた行動をとることが、群れ社会のなかで生きていくには必要だからです。人間にとっても、「いぬのきもち」は非常にわかりやすく、会話はできなくとも、お互いになにを考えているかが理解しやすい動物です。そこが、「いぬ」と一緒に暮らすことのひとつの魅力でもあるのでしょう。
+一方、「ねこ」は、もともとが単独で行動していた動物ですので、家の中で人間の家族と一緒に暮らすようになっても、協調性のようなものはありません。また、家庭の中で自分の立場もあまり気にしないので、いぬのように、飼い主をリーダーとみなして服従することはありません。(中略)ねこがいったい飼い主である自分のことをどう思っているのか、飼い主であれば誰しも知りたいところですが、人間の持つ気持ちや感情の尺度では、完全には理解しがたい動物だと思います。ねこはそもそも集団生活をしない、個を重視する孤独な生き物だからです。しかし、この理解できないところが、ねこの大きな魅力のひとつであり、人間が、ねこと一緒に暮らしたがる理由のひとつではないでしょうか。
+(注1)家畜:人間が飼って利用する動物
+(注2)掟:ここでは、決まり
+(注3)みなす:考える
+(注4)服従の態度:ここでは、従う態度
+(注5)ふるまう:行動する
+(注6)長ける:優れている
+(注7)把握する:ここでは、理解する
+--- Bản dịch tiếng Việt của web ---
+(2) "Chó" là loài động vật đã sống thành bầy trước khi trở thành gia súc (chú thích 1) của con người. Khi trở thành thành viên của gia đình, chúng giữ nguyên luật lệ (chú thích 2) của đời sống tập thể, coi (chú thích 3) chủ nuôi là thủ lĩnh của bầy hoặc kẻ ở bậc cao hơn, và thường ngày thể hiện thái độ phục tùng (chú thích 4). Chúng cũng giỏi (chú thích 6) đọc không khí trong gia đình như xem sắc mặt chủ mỗi ngày và cư xử khéo léo (chú thích 5). Vì động vật sống theo bầy cần nắm bắt (chú thích 7) tình hình của nhau và hành động phù hợp thì mới sống được trong xã hội bầy đàn. Với con người, "tâm trạng của chó" cũng rất dễ hiểu, dù không trò chuyện được vẫn dễ hiểu nhau đang nghĩ gì. Có lẽ đó cũng là một sức hấp dẫn của việc sống cùng "chó".
+Mặt khác, "mèo" vốn là loài hành động đơn độc nên dù đã sống cùng gia đình trong nhà, chúng cũng không có tính hợp tác. Chúng cũng không để ý nhiều đến vị thế của mình trong gia đình, nên không coi chủ là thủ lĩnh để phục tùng như chó. (Lược bỏ) Chủ nuôi nào cũng muốn biết mèo rốt cuộc nghĩ gì về mình, nhưng tôi cho rằng đó là loài khó hiểu hoàn toàn bằng thước đo cảm xúc của con người. Vì mèo vốn không sống tập thể, là sinh vật cô độc coi trọng cá thể. Tuy nhiên, chính điểm không hiểu được này là một sức hấp dẫn lớn của mèo, và chẳng phải cũng là một lý do khiến con người muốn sống cùng mèo hay sao?
+--- Câu 59 ---
+Câu đề: いぬについて、筆者はどのように述べているか。
+  1. 所属する集団のリーダーとして行動しようとする。
+  2. リーダーや上位のものの利益のために行動できる。
+  3. 孤独に慣れていないので、集団で行動することを好む。
+  4. 集団生活をしていたので、周囲にあわせた行動ができる。
+ĐÁP ÁN CHÍNH THỨC: 4 (集団生活をしていたので、周囲にあわせた行動ができる。)
+Web dịch câu hỏi: Chó vốn sống thành bầy, nên đọc không khí, nắm tình hình xung quanh và hành động phù hợp.
+Web lời giải ngắn: Đáp án đúng là ④: 集団生活をしていたので、周囲にあわせた行動ができる。. Chọn 4: 集団生活をしていたので、周囲にあわせた行動ができる.
+--- Câu 60 ---
+Câu đề: 筆者によると、ねこを飼う人は、ねこのどんな点がいいと思っているか。
+  1. 人間には気持ちがわかりにくいこと。
+  2. 人間の気持ちが理解できないこと。
+  3. 集団生活を嫌い、協調性がないこと。
+  4. 孤独を好み、人間に愛情を示さないこと。
+ĐÁP ÁN CHÍNH THỨC: 1 (人間には気持ちがわかりにくいこと。)
+Web dịch câu hỏi: Người nuôi mèo thấy hấp dẫn ở chỗ con người khó hiểu mèo nghĩ gì (đó là điểm hấp dẫn lớn).
+Web lời giải ngắn: Đáp án đúng là ①: 人間には気持ちがわかりにくいこと。. Chọn 1: 人間には気持ちがわかりにくいこと.
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+(3)
+作家が小説を書くときは、頭の中に書いているシーンが「絵」や「映像」として浮かんでいます。そのシーンを言語化し、文字という記号にしているのです。読者は作家が書いた文字を読み、頭の中で想像しながら映像化します。そこで感情移入が起きて、笑ったり、涙したりしているのです。
+小説がベストセラーとなり映画化されると「この配役じゃない」「そのシーンは違う」といった声がよく上がりますが、これは<u>当たり前のことです</u>。映画というのは監督が原作を読んでイメージを膨らませ、映像化した作品だからです。原作の小説は読者一人一人が作家からの記号(文字)を受け取って、それぞれが自由にシーンを思い浮かべています。
+フランスの哲学者ロラン・バルトはこの現象を「作者の死」と表現しました。
+「物語は作者の意図通りに読まなくてもいい。読者が好きな読み方をして、それぞれ解釈すればいい」
+「作者は作品を支配できず、読者に解釈を任せなければならない」
+ロラン・バルトはそう主張しました。私たちは作品の解釈を作者に求めがちです。これは作者の意図を正確に読み取ろうという発想です。そうではなく、作品の解釈は読者それぞれでいい。読者それぞれが頭の中で好き勝手に映像化していいのです。
+(注1) 感情移入:ここでは、登場人物と同じ気持ちになること
+(注2 )ベストセラー:最もよく売れている本
+(注3 )この配役じゃない:ここでは、演じている俳優がこの役に合っていない
+--- Bản dịch tiếng Việt của web ---
+(3) Khi nhà văn viết tiểu thuyết, cảnh đang viết hiện ra trong đầu như "tranh" hay "hình ảnh". Họ chuyển cảnh đó thành ngôn ngữ, thành ký hiệu là chữ viết. Độc giả đọc chữ của nhà văn và vừa tưởng tượng trong đầu vừa hình ảnh hóa. Ở đó xảy ra sự đồng cảm (chú thích 1), và họ cười hay rơi nước mắt.
+Khi tiểu thuyết trở thành sách bán chạy nhất (chú thích 2) và được chuyển thể thành phim, thường có những ý kiến như "vai này không hợp (chú thích 3)", "cảnh đó khác", nhưng điều đó là chuyện đương nhiên. Vì phim là tác phẩm mà đạo diễn đọc nguyên tác, mở rộng hình dung rồi hình ảnh hóa. Còn tiểu thuyết gốc thì từng độc giả nhận ký hiệu (chữ) từ nhà văn và mỗi người tự do hình dung cảnh trong đầu.
+Nhà triết học người Pháp Roland Barthes đã diễn đạt hiện tượng này là "cái chết của tác giả". "Không cần đọc câu chuyện theo ý đồ của tác giả. Độc giả cứ đọc theo cách mình thích và mỗi người tự diễn giải." "Tác giả không thể chi phối tác phẩm mà phải giao việc diễn giải cho độc giả." Barthes chủ trương như vậy. Chúng ta thường tìm kiếm cách diễn giải tác phẩm ở tác giả. Đó là ý tưởng muốn đọc chính xác ý đồ của tác giả. Thay vì vậy, diễn giải tác phẩm là việc của từng độc giả. Độc giả cứ tự do hình ảnh hóa trong đầu theo ý thích.
+--- Câu 61 ---
+Câu đề: <u>当たり前のことです</u>とあるが、なぜか。
+  1. 監督より読者のほうが、感情を入れてイメージを膨らませるから。
+  2. 読者より監督のほうが、正確に原作を理解しようとするから。
+  3. 頭の中のイメージを正確に映像化することはできないから。
+  4. 人によって原作を読んで得たイメージが異なるから。
+ĐÁP ÁN CHÍNH THỨC: 4 (人によって原作を読んで得たイメージが異なるから。)
+Web dịch câu hỏi: Phim là tác phẩm đạo diễn hình ảnh hóa theo hình dung của mình, còn mỗi độc giả hình dung khác nhau, nên khác nhau là đương nhiên.
+Web lời giải ngắn: Đáp án đúng là ④: 人によって原作を読んで得たイメージが異なるから。. Chọn 4: 人によって原作を読んで得たイメージが異なるから.
+--- Câu 62 ---
+Câu đề: 小説の読み方について、筆者はどのように述べているか。
+  1. 作者の意図を読み取ろうという姿勢があれば、自由に解釈していい。
+  2. 作者の意図を読み取るのは不可能なので、好きなように読めばいい。
+  3. 作者の意図に縛られずに、作品の解釈を行えばいい。
+  4. 作者の意図を想像しながら、読んだほうがいい。
+ĐÁP ÁN CHÍNH THỨC: 3 (作者の意図に縛られずに、作品の解釈を行えばいい。)
+Web dịch câu hỏi: Barthes chủ trương không cần đọc theo ý đồ tác giả, độc giả tự do diễn giải.
+Web lời giải ngắn: Đáp án đúng là ③: 作者の意図に縛られずに、作品の解釈を行えばいい。. Chọn 3: 作者の意図に縛られずに、作品の解釈を行えばいい.
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+(4)
+哲学は一般の人が、一般的な問題について考えるための学問です。「人生の意味とは何か」「人類に共通の利益はあるのか」「時間とは何か」「愛とは何か」「正義はどのように定まるのか」「国はどのようにあるべきか」「法の役割とは何か」「正しい認識にはどうやって到達するのか」「宗教は必要か」などが<u>哲学の典型的な問い</u>です。
+これらの問いは、複数の教科や学問分野の根底に関わるような問題であることはおわかりでしょう。「愛とは何か」を考えることは、個人的な愛についての考えを尋ねているだけではなく、隣人愛は、社会の中で人々のつながりはどうあるべきか、家族愛は、家族とはどうあるべきかといった、社会におけるみんなの問題となってくるはずです。社会観や家族観は、政策や法律の設定とも関係してくるでしょう。(中略)
+しかし哲学の<u>もうひとつの重要な仕事</u>は、それぞれの専門的な知識をより一般的で全体的な観点から問い直すことです。たとえば、遺伝子治療は非常に専門性が高い分野です。しかし遺伝子治療の範囲をどこまで認めていいのか。遺伝子を組み替えて難病にかかりにくくした子どもを作っていいのか。人間の遺伝子に対して、人間はどこまで改変してよいものなのでしょうか。
+こうしたことは、社会のだれにでも関わってくるので、医学の専門家だけに判断を任せてよい問題ではありません。社会に存在している常識や知識や技術を、人間の根本的な価値に照らし合わせてあらためて検討することは重要な哲学の役割です。
+(注1)正義:人としての正しい行い
+(注2)認識:ここでは、理解
+(注3)根底:土台
+(注4)隣人愛:ここでは、社会で交流のある人への愛
+(注5)政策:政治の方針と手段
+(注6)遺伝子治療:遺伝子に働きかける治療法
+(注7)改変する:変える
+--- Bản dịch tiếng Việt của web ---
+(4) Triết học là môn học để người bình thường suy nghĩ về những vấn đề phổ quát. "Ý nghĩa của cuộc sống là gì", "Nhân loại có lợi ích chung không", "Thời gian là gì", "Tình yêu là gì", "Công lý (chú thích 1) được xác định thế nào", "Quốc gia nên như thế nào", "Vai trò của luật pháp là gì", "Làm sao đạt được nhận thức (chú thích 2) đúng", "Tôn giáo có cần không"... là những câu hỏi điển hình của triết học.
+Bạn hẳn đã hiểu rằng những câu hỏi này là vấn đề liên quan đến nền tảng (chú thích 3) của nhiều môn học và lĩnh vực học thuật. Suy nghĩ "tình yêu là gì" không chỉ hỏi về quan niệm tình yêu cá nhân mà còn trở thành vấn đề của mọi người trong xã hội, như tình yêu láng giềng (chú thích 4) hay mối liên kết giữa người với người trong xã hội nên thế nào, tình yêu gia đình thì gia đình nên ra sao. Quan niệm về xã hội và gia đình sẽ liên quan đến việc đặt ra chính sách (chú thích 5) và luật pháp. (Lược bỏ)
+Nhưng một công việc quan trọng khác của triết học là xem xét lại kiến thức chuyên môn từ góc nhìn tổng thể và phổ quát hơn. Ví dụ liệu pháp gen (chú thích 6) là lĩnh vực chuyên môn rất cao. Nhưng phạm vi liệu pháp gen có thể chấp nhận đến đâu? Có được tạo ra đứa trẻ khó mắc bệnh nan y bằng cách tái tổ hợp gen không? Con người được phép thay đổi (chú thích 7) gen của con người đến mức nào?
+Những việc này liên quan đến tất cả mọi người trong xã hội nên không thể chỉ giao cho chuyên gia y học phán đoán. Việc xem xét lại lẽ thường, kiến thức, kỹ thuật tồn tại trong xã hội đối chiếu với giá trị căn bản của con người là một vai trò triết học quan trọng.
+--- Câu 63 ---
+Câu đề: 筆者によると、哲学の典型的な問いとはどのようなものか。
+  1. 複数の学問分野の知識をもとにして考えるべき問い。
+  2. 社会のなかでの理想的な愛の形についての問い。
+  3. 個人の利益ではなく、社会全体の利益につながる問い。
+  4. さまざまな事柄の基礎につながる、あらゆる人々にかかわる問い。
+ĐÁP ÁN CHÍNH THỨC: 4 (さまざまな事柄の基礎につながる、あらゆる人々にかかわる問い。)
+Web dịch câu hỏi: Câu hỏi điển hình của triết học liên quan đến nền tảng của nhiều lĩnh vực và vấn đề của mọi người trong xã hội.
+Web lời giải ngắn: Đáp án đúng là ④: さまざまな事柄の基礎につながる、あらゆる人々にかかわる問い。. Chọn 4: さまざまな事柄の基礎につながる、あらゆる人々にかかわる問い.
+--- Câu 64 ---
+Câu đề: <u>もうひとつの重要な仕事</u>とは何か。
+  1. 専門ではない人の視点で、専門的な知識を再検討すること。
+  2. 各分野の専門家の視点で、人間の根本的な価値観を検討すること。
+  3. 一般の人に、専門的な知識をわかりやすく伝えること。
+  4. 一般の人に、人間の根本的な価値観を理解させること。
+ĐÁP ÁN CHÍNH THỨC: 1 (専門ではない人の視点で、専門的な知識を再検討すること。)
+Web dịch câu hỏi: Công việc quan trọng khác của triết học là xem xét lại kiến thức chuyên môn từ góc nhìn tổng thể, của người không chuyên.
+Web lời giải ngắn: Đáp án đúng là ①: 専門ではない人の視点で、専門的な知識を再検討すること。. Chọn 1: 専門ではない人の視点で、専門的な知識を再検討すること.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

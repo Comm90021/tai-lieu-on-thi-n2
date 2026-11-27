@@ -1,0 +1,213 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2022 (n2-2022-07)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)
+もの心つくかつかないかというころの子供(注1) は、まだ言葉では表現できない自分の感情や欲求を、何らかの方法で吐き出そうとする。身近に鉊筆やクレヨンなどがあれば、そこらに何かを描きなぐる(注2)のもその一つだ。注意深く見ていると、その段階ですでに、絵の好きな子は、絵らしきもの(注3)を描き始めている。そこですぐ、「あ、この子は絵が好きだ。画家にしょう」と考えるのは早すぎるが、大事なことは、「部屋がきたなくなる。そこらを汚す。」といって、子供の遊びをやみくもに禁じて(注4) しまわないことだ。(中略)
+絵を学ぼうとして大学にまで来た人たちは、子供のときに両親から、絵を描くことを禁じられなかった人たちであることは確かである。画家になりたい、自分の芸術を発見したい、というところまでこぎつけた(注5)。この人々にとって、あとは自分自身の問題だ。調子よくいったときにどう考えるか、不調のときにどうがんばるか。ただ、私はやはり、彼ら自身も、教える方としても、いやな勉強を無理に続けたり押しつけたりしても、いい結果は得られないと思う。人は、いやなことをさせられれば、早くそこを通りすぎようとばかりするが、自分から喜んで、遊び心をもってやることはよく身につき、蓄積されていくものだ。楽しく、遊び心でというのは、楽をするというのとは違う。それ自体は非常に苦しいことでも、自分を一段高いところへ進ませてくれるものだと、どこかで信じていれば、楽しくもなる。
+(注1) もの心つくかつかないかというころの子供: ここでは、幼い子供
+(注2) 描きなぐる: 乱暴に描く
+(注3) 絵らしきもの: 絵のようなもの
+(注4) やみくもに禁じる: よく考えないでやめさせる
+(注5) こぎつける: 到達する
+--- Bản dịch tiếng Việt của web ---
+Những đứa trẻ ở độ tuổi chập chững nhận thức thường cố gắng bộc lộ cảm xúc và mong muốn của mình bằng nhiều cách khác nhau khi chưa thể diễn đạt bằng lời nói. Nếu có bút chì hay bút màu trong tầm tay, chúng sẽ bắt đầu nguệch ngoạc những nét vẽ đầu tiên - đó chính là một trong những cách thể hiện đó. Nếu quan sát kỹ, chúng ta có thể thấy ngay từ giai đoạn này, những đứa trẻ có hứng thú với hội họa đã bắt đầu vẽ những hình thù giống như tranh vẽ. Tuy nhiên, việc ngay lập tức kết luận "À, con mình thích vẽ tranh. Sau này sẽ thành họa sĩ" là quá sớm. Điều quan trọng là đừng vội cấm đoán trẻ với những lý do như "Làm bẩn phòng, vẽ bậy khắp nơi".
+Những người theo học hội họa đến tận bậc đại học chắc chắn là những người không bị cha mẹ cấm vẽ tranh khi còn nhỏ. Họ đã đạt đến mức độ mong muốn trở thành họa sĩ, muốn khám phá nghệ thuật của bản thân. Đối với những người này, vấn đề còn lại thuộc về chính họ: cách suy nghĩ khi thuận lợi, cách nỗ lực khi gặp khó khăn. Tuy nhiên, tôi vẫn cho rằng dù là bản thân họ hay người dạy, nếu ép buộc tiếp tục những bài học nhàm chán thì cũng không đạt được kết quả tốt. Khi bị bắt làm điều mình không thích, con người thường chỉ muốn nhanh chóng vượt qua, nhưng khi tự nguyện làm với tâm thế vui vẻ, thoải mái thì kiến thức sẽ được tiếp thu sâu sắc và tích lũy dần.
+"Vui vẻ, thoải mái" không có nghĩa là lười biếng. Ngay cả những việc cực kỳ khó khăn, nếu ta tin rằng chúng sẽ đưa mình lên một tầm cao mới, thì bản thân công việc đó cũng trở nên thú vị.
+--- Câu 57 ---
+Câu đề: 筆者によると、親は何かを描こうとしている子供にどう接したらいいか。
+  1. さらに描きたい気持ちにさせる。
+  2. 描きたがっているのを止めない。
+  3. 描いているものを批判しない。
+  4. 描く楽しみを教える。
+ĐÁP ÁN CHÍNH THỨC: 2 (描きたがっているのを止めない。)
+Web dịch câu hỏi: Khi con muốn vẽ, cha mẹ không nên ngăn cản.
+Web lời giải ngắn: Đáp án đúng là ②: 描きたがっているのを止めない。. Chọn 2: 描きたがっているのを止めない.
+--- Câu 58 ---
+Câu đề: 絵を学ぶ人に対して、筆者が言いたいことは何か。
+  1. 楽をしようと考えなければ、自分を向上させられる。
+  2. 画家になりたいという気持ちを持ち続けるべきだ。
+  3. 不調のときにこそ、自分の芸術が発見できる。
+  4. 自ら楽しんで取り組むことが大切だ。
+ĐÁP ÁN CHÍNH THỨC: 4 (自ら楽しんで取り組むことが大切だ。)
+Web dịch câu hỏi: Điều tác giả muốn nói với người học vẽ: tự mình vui vẻ làm là quan trọng.
+Web lời giải ngắn: Đáp án đúng là ④: 自ら楽しんで取り組むことが大切だ。. Chọn 4: 自ら楽しんで取り組むことが大切だ.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+読書は、本の書き手や登場人物のワールド(注1)が自分の中に根づくことで、人生を豊かにしていくことができるものです。読書でワールドを増やしていけるのです。
+一方で、他者が自分の中に入り込む怖さもあります。自分よりはるかに思考力がある人の考えを読み、その人が深く入り込んできたら...。自分がなくなってしまうくらい影響を受けるかもしれません。読み方を間違えれば1<u>危険</u>でもあるのです。(中略)
+言葉を使っているというのもポイントで、著者の思考をなぞる(注2)ことができてしまう。それだけ深いレベルで影響を受けやすいのです。そう考えると、場合によっては「批判的に読む」ことも必要でしょう。ただ注意したいのは、何でも批判的に、ナナメに(注3)読めば思考力が深まるわけではないということです。著者の思考、世界観をいったんはそのまま受け入れるほうが得るものは大きいはずです。「どっぷり読書」も、それはそれで2<u>いいものです</u>。その世界にどっぷりはまる(注4)ことで、思考が深まる面もあります。そのうえで批判的に読む。ちょっと離れたところから見るような感じです。この視点は、さまざまな本を読んでいるうちに自然と身につくものでもあります。
+一人の作家に入れ込ん(注5)で、その作家のものばかり読んでいると、どうしても視点が偏りがちになります。その作家しか受けつけない(注6)、というのではやはり思考も深まりません。違うタイプの作家のものを読んだり、違うジャンル(注7) の本を読んでいると、同時にいくつかの視点を持てるようになります。
+(注1) ワールド: 世界
+(注2) なぞる: ここでは、追う
+(注3) ナナメに: ここでは、悪い点を探そうとして
+(注4) どっぷりはまる: 深く入り込む
+(注5) 入れ込む: 夢中になる
+(注6) 受けつける: 受け入れる
+(注7) ジャンル: 分野
+--- Bản dịch tiếng Việt của web ---
+Đọc sách là cách để thế giới của tác giả và nhân vật thấm sâu vào bản thân, giúp cuộc sống thêm phong phú. Qua việc đọc, ta mở rộng thế giới quan của mình.
+Tuy nhiên, cũng tồn tại nỗi sợ khi tư tưởng người khác xâm nhập vào mình. Nếu đọc suy nghĩ của một người có tư duy vượt trội và để họ ảnh hưởng quá sâu... ta có thể bị cuốn theo đến mức đánh mất bản thân. Nếu sai cách, đọc sách thậm chí ①nguy hiểm.
+Việc sử dụng ngôn từ cũng là điểm then chốt — ta có thể sẽ lần theo mạch tư duy của tác giả, như vậy dễ bị ảnh hưởng ở mức độ sâu sắc. Vì thế, đôi khi cần "đọc phê phán". Nhưng cần lưu ý: việc cố tìm khuyết điểm trong mọi cuốn sách không giúp tư duy sâu sắc hơn. Trái lại, tiếp nhận nguyên vẹn tư tưởng và thế giới quan của tác giả sẽ mang lại nhiều giá trị hơn.
+"Đắm mình vào sách" cũng là một cách ②tốt. Việc chìm đắm vào thế giới sách đôi khi giúp tư duy thêm sâu sắc. Sau đó mới đọc phê phán — như thể nhìn từ một góc độ khác. Góc nhìn này cũng tự nhiên hình thành khi ta đọc nhiều thể loại sách.
+Nếu mê mẩn một tác giả và chỉ đọc sách của họ, góc nhìn sẽ thiên lệch. Nếu chỉ chấp nhận duy nhất tác giả đó, tư duy khó phát triển. Đọc nhiều tác giả khác nhau hoặc sách thuộc thể loại khác biệt giúp ta có nhiều góc nhìn đa chiều.
+ナナメに: Có ác ý/tìm điểm xấu (ở đây: đọc với thái độ phê phán cực đoan).
+Cần đọc sách viết từ góc nhìn khách quan để phát triển tư duy.
+--- Câu 59 ---
+Câu đề: 1<u>危険</u>とあるが、どのような点が危険か。
+  1. 筆者の考えに疑問を持つこと。
+  2. 筆者の考えに支配されてしまうこと。
+  3. 筆者の考えを読み間違えてしまうこと。
+  4. 筆者の考えを理解することで満足してしまうこと。
+ĐÁP ÁN CHÍNH THỨC: 2 (筆者の考えに支配されてしまうこと。)
+Web dịch câu hỏi: "Nguy hiểm" là bị suy nghĩ của tác giả chi phối.
+Web lời giải ngắn: Đáp án đúng là ②: 筆者の考えに支配されてしまうこと。. Chọn 2: 筆者の考えに支配されてしまうこと.
+--- Câu 60 ---
+Câu đề: 2<u>いいものです</u>とあるが、なぜか。
+  1. 筆者の観点がすぐに身につくから。
+  2. 筆者の問題点に気付くようになるから。
+  3. 自分の考えも深まることがあるから。
+  4. 自分の考えを筆者に近づけることもできるから。
+ĐÁP ÁN CHÍNH THỨC: 3 (自分の考えも深まることがあるから。)
+Web dịch câu hỏi: "Tốt" vì suy nghĩ của mình cũng có thể sâu hơn.
+Web lời giải ngắn: Đáp án đúng là ③: 自分の考えも深まることがあるから。. Chọn 3: 自分の考えも深まることがあるから.
+--- Câu 61 ---
+Câu đề: 読書について、筆者の考えに合うのはどれか。
+  1. 視点が偏らないように、さまざまな種類の本を読むことが大切だ。
+  2. 思考を深めるには、偏りのない視点で書かれた本を読むことが必要だ。
+  3. 一人の作家を理解するには、その作家の違う類の本を読んだ方がいい。
+  4. 作家から影響を受けすぎないように、常に批判的に読まないければいけない。
+ĐÁP ÁN CHÍNH THỨC: 1 (視点が偏らないように、さまざまな種類の本を読むことが大切だ。)
+Web dịch câu hỏi: Về đọc sách: nên đọc nhiều loại sách để quan điểm không bị lệch.
+Web lời giải ngắn: Đáp án đúng là ①: 視点が偏らないように、さまざまな種類の本を読むことが大切だ。. Chọn 1: 視点が偏らないように、さまざまな種類の本を読むことが大切だ.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)
+1<u>長く同じ活動を行ってきた組織</u>には、安定的な動きができるという長所があります。ところがこういう組織には同時に、ある一つの方向からの固定的な見方しかできないという欠点もあります。
+この欠点はなかなかやっかいなものです。こうした見方が組織内に一度根づいて(注1)しまうと、なかなか変えることができない難しさがあるからです。よそから見れば危険極まりない(注2)状態なのに、組織の中では誰もそれにまったく気付かないということが起こるのはそのためです。
+これは2<u>組織を支配する「気」</u>が原因です。言葉を変えると、囲まれた本人は気づいていない、空気や雰囲気、あるいは文化といったものといえます。企業のように独特の文化を持つ組織の中では、これが原因で気に囲まれた人々が等しくおかしな見方をしてしまうことがよく起こります。
+組織の中でふだん慣れ親しんでいる価値観が、いつの間にかその人たちの価値観になってしまうのです。
+その状況を変えることができるのは、じつはトップだけです。トップがやらなければならないのは、組織全体を包んでいる「気」に惑わされない(注3)ことです。そしてできれば見たくないものを逆にしっかりと見るようにして、事業の全体像を正確に把握する(注4)ことです。その上でしっかりと価値付けを行い、組織の人たちが正しい方向に動ける戦略を示すことができたら、いつの時代も最高の力を発揮できる組織をつくることができます。
+(注1) 根づく: 定着する
+(注2) 危険極まりない: 非常に危険な
+(注3) 惑わされる: 迷わされる
+(注4) 把握する: しつかりと理解する
+--- Bản dịch tiếng Việt của web ---
+① Những tổ chức duy trì hoạt động giống nhau trong thời gian dài có ưu điểm là vận hành ổn định. Tuy nhiên, đồng thời chúng cũng mang một nhược điểm: chỉ có thể nhìn nhận vấn đề từ một góc độ cố định. Nhược điểm này khá phiền phức vì một khi cách nhìn này đã bám rễ trong tổ chức, sẽ rất khó thay đổi. Đó là lý do tại sao có những tình huống bên ngoài nhìn vào thấy cực kỳ nguy hiểm, nhưng bên trong tổ chức lại không ai nhận ra.
+Nguyên nhân nằm ở ② "khí" chi phối tổ chức. Nói cách khác, đó là bầu không khí, tâm lý tập thể hoặc văn hóa mà chính những người trong cuộc không nhận thức được. Trong các tổ chức có văn hóa đặc thù như doanh nghiệp, hiện tượng này thường khiến mọi người cùng có cách nhìn sai lệch. Những giá trị quen thuộc trong tổ chức dần dần trở thành giá trị cá nhân của họ mà không hề hay biết.
+Chỉ có lãnh đạo cấp cao mới có thể thay đổi tình trạng này. Nhiệm vụ của họ là không bị "khí" bao trùm tổ chức làm mê hoặc, chủ động nhìn thẳng vào những điều không muốn thấy để nắm bắt chính xác bức tranh tổng thể, định hướng giá trị rõ ràng và vạch ra chiến lược giúp tổ chức hành động đúng đắn. Như vậy, họ mới có thể xây dựng được một tổ chức luôn phát huy tối đa năng lực trong mọi thời đại.
+62 Về vấn đề của các tổ chức đã duy trì hoạt động giống nhau trong thời gian dài (được đánh dấu ①), tác giả chỉ ra vấn đề gì?
+Việc nhiều người trong tổ chức có cách nhìn sai lệch nhưng không ai nhận ra
+Tổ chức ở trong tình trạng cực kỳ nguy hiểm nhưng không ai dám nói ra
+Toàn bộ tổ chức có cùng cách nhìn và không ai nhận ra tình huống nguy hiểm
+Không ai đặt câu hỏi về việc duy trì hoạt động giống nhau trong thời gian dài
+63 "Khí" chi phối tổ chức (được đánh dấu ②) là gì?
+Các giá trị được chia sẻ vô thức trong tổ chức
+Các giá trị bị áp đặt trong tổ chức
+Các giá trị mà thành viên tổ chức muốn thay đổi
+Các giá trị mà thành viên tổ chức luôn ý thức được
+64 Theo tác giả, điều gì được yêu cầu ở lãnh đạo cấp cao?
+Xem xét lại các giá trị hiện có và phát triển tổ chức dựa trên ưu điểm của chúng
+Thừa nhận giá trị của cấp dưới và đề ra chiến lược phát huy năng lực của họ
+Hiểu văn hóa tổ chức để xây dựng tổ chức phù hợp với thời đại
+Không bị cuốn theo văn hóa tổ chức, mà dẫn dắt tổ chức đi đúng hướng
+--- Câu 62 ---
+Câu đề: 1<u>長く同じ活動を行ってきた組織</u>について、筆者が挙げている問題点は何か。
+  1. 組織の中に間違った見方をしている人が多いことに誰も気づかないこと。
+  2. 組織が非常に危険な状態なのに、そのことをだれも言い出せないこと。
+  3. 組織全体が同じ見方をしていて、危ない状況であることにだれ気づかないこと。
+  4. 長く同じ活動を行っていることに、誰も疑問を持とうとしないこと。
+ĐÁP ÁN CHÍNH THỨC: 3 (組織全体が同じ見方をしていて、危ない状況であることにだれ気づかないこと。)
+Web dịch câu hỏi: Vấn đề của tổ chức hoạt động lâu: cả tổ chức có cùng một cách nhìn nên không ai nhận ra tình huống nguy hiểm.
+Web lời giải ngắn: Đáp án đúng là ③: 組織全体が同じ見方をしていて、危ない状況であることにだれ気づかないこと。. Chọn 3: 組織全体が同じ見方をしていて、危ない状況であることにだれも気づかないこと.
+--- Câu 63 ---
+Câu đề: 2<u>組織を支配する「気」</u>とはどのようなものか。
+  1. 組織内で無意識に共有されている価値観。
+  2. 組織内で押し付けられている価値観。
+  3. 組織内の人が変えたいと思っている価値観。
+  4. 組織内の人が常に意識している価値観。
+ĐÁP ÁN CHÍNH THỨC: 1 (組織内で無意識に共有されている価値観。)
+Web dịch câu hỏi: "Khí chi phối tổ chức" là giá trị quan được chia sẻ vô thức trong tổ chức.
+Web lời giải ngắn: Đáp án đúng là ①: 組織内で無意識に共有されている価値観。. Chọn 1: 組織内で無意識に共有されている価値観.
+--- Câu 64 ---
+Câu đề: 筆者によると、トップに求められることは何か。
+  1. これまでの価値観を見直し、その良い点を伸ばした組織にすること。
+  2. 部下たちの価値観を認め、力を引き出せるような戦略を示すこと。
+  3. 組織の文化を理解した上で、時代に合った組織をつくること。
+  4. 組織の文化に流されずに、組織を適切な方向に導くこと。
+ĐÁP ÁN CHÍNH THỨC: 4 (組織の文化に流されずに、組織を適切な方向に導くこと。)
+Web dịch câu hỏi: Người đứng đầu cần dẫn dắt tổ chức theo hướng phù hợp mà không bị cuốn theo văn hóa tổ chức.
+Web lời giải ngắn: Đáp án đúng là ④: 組織の文化に流されずに、組織を適切な方向に導くこと。. Chọn 4: 組織の文化に流されずに、組織を適切な方向に導くこと.
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から 1つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A感謝の手紙を書くとき、どうしたら相手に自分の思いをうまく伝えられるだろう
+か。手紙というと、始まりや終わりの決まり文句など、形式的な表現や文を使わなければならないと思われがちだ。そのような表現や文を使うことは、確かに表面上は相手のことを大切に考えているような印象を与えるが、実は失礼にならないように自分を飾っているだけなのではないか。
+思いを伝えるには、手紙を読んだ相手の気持ちを想像することが大事になる。その
+うえで、形式的な表現や文を使わずに自分の言葉で書けば、思いが相手の心にまっすぐ届く。
+B
+感謝の思いは、手紙で伝えるのがいいと思う。ふだんとは違う丁寧に書かれた文章から、真剣な気持ちが伝わるからだ。手紙で思いを伝えるには、始まりや終わりの決まり文句など、形式的な表現や文を、正しく理解して使ったほうがいい。相手と自分との関係に合わせて適切に使い、相手が読んでどう感じるかもよく考えながら書くことが重要だ。
+手紙は個人的なものだから、どのように書いても自由だと思うかもしれない。しか
+し、形式的な表現や文を正しく使い、礼儀正しい印象を持ってもらうことで、自分が伝えたいこともしっかり伝わるものだ。
+--- Bản dịch tiếng Việt của web ---
+A
+Khi viết thư cảm ơn, làm thế nào để truyền đạt khéo léo suy nghĩ của mình đến người nhận? Nói đến thư, người ta thường nghĩ phải dùng các câu và cách diễn đạt hình thức như câu chào đầu, cuối thư. Việc dùng chúng quả thật tạo ấn tượng bề ngoài là coi trọng đối phương, nhưng thực ra có phải chỉ là tô vẽ bản thân để không thất lễ không?
+Để truyền đạt suy nghĩ, điều quan trọng là tưởng tượng cảm xúc của người đọc. Trên cơ sở đó, nếu viết bằng lời của mình mà không dùng các cách diễn đạt hình thức thì suy nghĩ sẽ đến thẳng trái tim đối phương.
+B
+Tôi nghĩ nên truyền đạt lòng biết ơn bằng thư. Vì từ văn bản được viết cẩn thận khác thường ngày, tấm lòng nghiêm túc được truyền đạt. Để truyền đạt suy nghĩ bằng thư, nên hiểu đúng và dùng các cách diễn đạt hình thức như câu chào đầu cuối thư. Quan trọng là dùng cho phù hợp với mối quan hệ giữa mình và đối phương, vừa suy nghĩ kỹ người đọc sẽ cảm thấy thế nào.
+Có thể nghĩ thư là việc cá nhân nên viết thế nào cũng tự do. Nhưng khi dùng đúng các cách diễn đạt hình thức và tạo ấn tượng lịch sự, điều mình muốn truyền đạt cũng được truyền tải chắc chắn.
+--- Câu 65 ---
+Câu đề: 感謝の手紙を書く際に形式的な表現や文を使うことについて、Aと B はどのように述べているか。
+  1. AもBも、礼儀正しすぎる印象を与えるのであまり使わないほうがいいと述べている。
+  2. AもBも、自分の思いをきちんと伝えるためにできるだけ使ったほうがいいと述べている。
+  3. Aは自分をよく見せようとしているだけなので使わないほうがいいと述べ、Bは使い方を理解してうまく使ったほうがいいと述べている。
+  4. A は正しく使うのは難しいので使わないほうがいいと述べ、B は真剣な気持ちが伝
+ĐÁP ÁN CHÍNH THỨC: 3 (Aは自分をよく見せようとしているだけなので使わないほうがいいと述べ、Bは使い方を理解してうまく使ったほうがいいと述べている。)
+Web dịch câu hỏi: A: dùng cách diễn đạt hình thức chỉ để tô vẽ bản thân nên không dùng. B: nên hiểu đúng và dùng khéo vì truyền đạt được tấm lòng nghiêm túc.
+Web lời giải ngắn: Đáp án đúng là ③: Aは自分をよく見せようとしているだけなので使わないほうがいいと述べ、Bは使 い方を理解してうまく使ったほうがいいと述べている。. Chọn 3: Aは自分をよく見せようとしているだけなので使わないほうがいいと述べ、Bは使い方を理解してうまく使ったほうがいいと述べている.
+--- Câu 66 ---
+Câu đề: 感謝の手紙を書く上で、AとBが共通して大切だと述べていることは何か。
+  1. 自分の思いを自由に表現すること。
+  2. 自分らしい文章にすること。
+  3. 相手との関係に合わせて書き方を変えること。
+  4. 相手の気持ちを考えて書くこと。
+ĐÁP ÁN CHÍNH THỨC: 4 (相手の気持ちを考えて書くこと。)
+Web dịch câu hỏi: A: tưởng tượng cảm xúc người đọc; B: nghĩ người đọc sẽ cảm thấy thế nào. Điểm chung: nghĩ đến cảm xúc của người nhận.
+Web lời giải ngắn: Đáp án đúng là ④: 相手の気持ちを考えて書くこと。. Chọn 4: 相手の気持ちを考えて書くこと.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

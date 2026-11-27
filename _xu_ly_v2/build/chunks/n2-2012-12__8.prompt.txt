@@ -1,0 +1,262 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2012 (n2-2012-12)
+
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から 1つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A
+旅は非日常の世界へ入っていくことであり、目的地をどこにするかが重視されることが多い。しかし、私はむしろ目的地に着くまでの過程を大切にしたいと思っている。その過程には思わぬ発見や驚きがあるだろうし、計画していなかった出来事に出会えるかもしれない。少し予定を変えて寄り道をすることによって、自分が想像していた以上の素晴らしい旅になる可能性が出てくる。たとえ目的地での滞在時間が削られても、そこに行くまでに出会う偶然を大切にすることが、旅全体を楽しくすることになると思う。B
+交通機関が発達することで、人々の移動できる範囲は確実に広がっている。移動にかかる時間も、ひと昔前とは比較できないほど短縮されている。移動にかかる時間が短くなった分、目的地にゆっくり滞在できるようになったのは幸いである。旅の楽しみは、ふだんとは違う何かを見付けることであるから、目的地に少しでも長くいることができるようにしたいものだ。そうすることで、日々のあわただしい生活を忘れて、再び日常に戻るときのためのエネルギーを充電することができる。
+--- Bản dịch tiếng Việt của web ---
+(A)
+Chuyến du lịch chính là chúng ta bước vào thế giới không bình thường, và thường hay chú trọng đến việc đích đến là ở đâu. Tuy nhiên, thay vào đó, tôi nghĩ rằng chúng ta nên coi trọng quá trình để đến được đích đó. Trong quá trình đó chúng ta sẽ có những khám phá, ngạc nhiên mà chúng ta không hề nghĩ đến, hay có thể sẽ gặp những sự vật sự việc mà chúng ta không lường trước được. Từ việc thay đổi một chút trong kế hoạch, tiện đường ghé ngang đâu đó có thể mang đến cho chúng ta một chuyến đi tuyệt vời trên cả những điều mà mình đã tưởng tượng ra. Tôi nghĩ rằng cho dù chúng ta bỏ bớt thời gian ở điểm đến đó nhưng việc coi trọng những việc ngẫu nhiên gặp ở chặng đường đến điểm đích đó sẽ giúp chúng ta cảm thấy chuyến đi trở lên thú vị hơn.
+(B)
+Cơ quan giao thông phát triển thì phạm vi có thể di chuyển của mọi người chắc chắn được mở rộng. Thời gian cho việc di chuyển cũng được rút ngắn đến mức không thể so sánh với những người thời xa xưa. Phần thời gian dành cho việc di chuyển được rút ngắn đó sẽ giúp chúng ta có thể thong thả ở lại điểm dừng chân, đó là sự hạnh phúc. Vì điều thú vị của chuyến đi chính là chúng ta tìm thấy sự khác lạ so với thường ngày, vì thế cho dù là chút ít cũng muốn ở lại điểm dừng chân lâu hơn. Nhờ đó chúng ta có thể quên đi cuộc sống bận rộn hàng ngày và có thể nạp thêm năng lượng để sẵn sàng quay lại với cuộc sống thường ngày.
+Nội dung đều được nói đến trong cả đoạn văn A và B là đáp án nào?
+Phát triển phương pháp di chuyển của chuyến du lịch.
+Phát hiện những điều mới trong chuyến du lịch.
+Ảnh hưởng mang đến cuộc sống hàng ngày của chuyến du lịch.
+Lựa chọn đích đến trong chuyến du lịch.
+A và B khi đi du lịch chú trọng nhất đến điều gì?
+A chú trọng đến cả quá trình đi đến điểm dừng chân, B chú trọng đến việc ở lại điểm dừng chân lâu hơn.
+A chú trọng đến việc đích đến là ở đâu, B coi trọng đến việc rút ngắn thời gian di chuyển.
+A chú trọng đến việc khám phá trong chuyến đi, B chú trọng đến việc lựa chọn địa điểm có thể thoát khỏi cuộc sống hàng ngày.
+A chú trọng đến việc lập kế hoạch, B chú trọng đến việc mở rộng phạm vi di chuyển.
+--- Câu 69 ---
+Câu đề: AとBのどちらの文章にも触れられている内容はどれか。
+  1. 旅の移動手段の発達
+  2. 旅における新しい発見
+  3. 旅の日常に与える影響
+  4. 旅における目的地の選択
+ĐÁP ÁN CHÍNH THỨC: 2 (旅における新しい発見)
+Web dịch câu hỏi: Nội dung cả A và B đều nhắc: khám phá mới trong chuyến đi.
+Web lời giải ngắn: Đáp án đúng là ②: 旅における新しい発見. Chọn 2: 旅における新しい発見.
+--- Câu 70 ---
+Câu đề: AとBがそれぞれ旅をするときに最も重視していることは何か。
+  1. Aは目的地までの過程を重視し、Bは目的地に長くいられることを重視している。
+  2. Aは目的地をどこにするかを重視し、Bは移動時間を短くすることを重視している。
+  3. Aは滞在中の発見を重視し、Bは日常から離れられる場所を選ぶことを重視している。
+  4. Aは計画を立てることを重視し、Bは移動する範囲を広げることを重視している。
+ĐÁP ÁN CHÍNH THỨC: 1 (Aは目的地までの過程を重視し、Bは目的地に長くいられることを重視している。)
+Web dịch câu hỏi: A coi trọng quá trình đến đích; B coi trọng việc được ở lâu ở đích.
+Web lời giải ngắn: Đáp án đúng là ①: Aは目的地までの過程を重視し、Bは目的地に長くいられることを重視している。. Chọn 1: Aは目的地までの過程を重視し、Bは目的地に長くいられることを重視している.
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+自分の能力や適性と、実際に就いている職業や希望する職業、あるいは生き方が必要とす
+る能力や適性との間のギャップに悩むというのは、1<u>よくあること</u>です。むしろピッタリ一致しているとか、能力・適性が十分あるとかいうケースのほうが稀でしょう。
+もともと能力とか適性というのは、とてもつかみどころのないものであり、また経験によ
+りたえず引き出されたり磨かれたりしていくものです。運動面の能力や適性は比較的はっきり表面にあらわれるし、素質の影響が強いと思われますが、知的側面や社会的側面の能力や適性は自分自身でもなかなかわからないし、また経験によって伸びていく可能性も十分あります。
+実は、能力や適性がないという自分観も、努力する一歩を踏み出すことのできない2<u>自分</u>
+<u>に対する言い訳</u>として用いられている面があります。仕事がうまくいかない人が自分にはどうもこの仕事の適性がないと嘆いたり、今の仕事が向いてないと言いつつ転職への覚悟ができない人が、自分には能力がないからどんな仕事に替わってもどうせダメなんだと自嘲(注1)気味に言ったりするのをよく耳にします。このような言い方も、今ひとつ頑張りきれない自分や、思いきって仕事を替えてみる勇気のない自分に対する弁解(注2)だったりするのです。
+自分は能力がない、適性がない、自分には無理だなどと萎縮(注3)している人は、それ
+は勝手な思い込みにすぎないのではないか、意欲や行動力の乏しさに対する弁解にすぎないのではないか、と自らに問いかけてみるべきでしょう。能力や適性というのは、昨日までなかったのに、気持ちを入れ替えたからといって突然高まるなどということは考えにくいものです。しかし、意欲や行動力なら、気持ちを入れ替えることで突然高まるということは十分ありえることです。
+ゆえに(注4)自分自身の不遇(注5)な職場生活や充実感の乏しい仕事内容の原因が、
+能力や適性の不足でなく意欲や行動力の不足であることが明らかになれば、「どうせ自分には無理だ」といった後ろ向きの姿勢から、「やるだけやってみるか」といった前向きの姿勢に転じることもできるはずです。
+(榎本博明『社会人のための「本当の自分」づくり』による)
+(注1) 自嘲:自分をつまらない、だめな人間だと思うこと
+(注2) 弁解:言い訳
+(注3) 萎縮している:自信をなくして消極的になっている
+(注4) ゆえに:だから
+(注5) 不遇な:恵まれない
+--- Bản dịch tiếng Việt của web ---
+Chúng ta hay có sự phiền não trong khoảng cách giữa năng lực và khả năng của bản thân với năng lực và khả năng mà công việc đang làm thực tế, công việc mong muốn hoặc cách sống của chúng ta đang cần. Có lẽ hiếm có trường hợp nào hoàn hảo tương đồng, hay đầy đủ về cả năng lực và khả năng.
+Ngay từ ban đầu năng lực và khả năng là thứ rất khó để nắm bắt, hơn nữa nó là thứ được lấy ra từ kinh nghiệm không ngừng và được mài giũa. Người ta cho rằng năng lực và năng khiếu về mặt vận động được thể hiễn rõ trên bề mặt và được cho là ảnh hưởng mạnh mẽ bởi tố chất. Thế nhưng, năng lực và năng khiếu về mặt tri thức và xã hội thì ngay cả bản thân mình cũng không thể hiểu được, hơn nữa nhờ vào kinh nghiệm chắc chắn có khả năng phát triển hơn.
+Thực tế, có trường hợp quan điểm của bản thân cho rằng mình không có năng lực và năng khiếu nó chỉ được áp dụng như một sự biện minh cho bản thân không thể tiến lên phía trước một bước nữa một cách nỗ lực. Tôi hay nghe thấy những người không làm tốt được công việc thường hay than vãn rằng bản thân mình dường như không có năng khiếu làm công việc này, hay có những người nói công việc không phù hợp với bản thân nhưng cũng không sẵn sàng để chuyển việc thì cho dù có chuyển việc cũng chỉ đến thế mà thôi vì bản thân không có năng lực. Cách nói như thế này cũng chính là sự biện minh đối với bản thân không có dũng khí quyết tâm thử thay đổi công việc, hoặc không chịu cố gắng hết mình.
+Những người rụt rè cho rằng bản thân không có năng lực, không có năng khiếu hoặc quá sức với bản thân thì nên thử hỏi bản thân xem đó chẳng phải đó chỉ là cái suy nghĩ tùy tiện hay sao, đó chẳng phải chỉ là sự biện minh cho sự bần cùng về mong muốn và khả năng hành động của mình hay sao? Năng lực và khả năng là thứ thật khó để cảm nhận được sự tăng lên đổi đột ngột kể từ khi thay đổi cảm xúc mặc dù ngày hôm qua vẫn chưa có. Tuy nhiên nếu là mong muốn và khả năng hành động thì có thể cảm nhận được sự tăng lên đột ngột kể từ khi thay đổi cảm xúc.
+Chính vì thế, nếu làm rõ nguyên nhân của việc nội dung công việc khó có thể hoàn thành hay sinh hoạt nơi làm việc không đúng như ý mình đó không phải là do thiếu năng lực hay năng khiếu mà là thiếu mong muốn và năng lực hành động thì bộ dạng tiêu cực như là “đằng nào thì công việc đó quá sức với mình” chắc chắn có thể thay đổi thành tư thế tích cực như là “hay là cứ làm những gì mình có thể”.
+Trong đoạn văn có viết hay có, có cái gì?
+Phiền não năng lực và khả năng cần thiết cho công việc và kiểu sống của mình là cái gì?
+Suy nghĩ rằng năng lực và khả năng của bản thân không phù hợp với công việc và kiểu sống của mình.
+Phiền não về việc bản thân mình không hiểu năng lực và khả năng mà mình có là cái gì.
+Suy nghĩ rằng việc phát triển năng lực và khả năng mình đã có thì rất khó.
+Ví dụ về một sự biện minh cho bản thân đáp án nào là phù hợp nhất?
+Việc không giỏi nói chuyện trước đám đông là do bản thân mình hiền lành từ trước.
+Việc không giỏi nói chuyện trước đám đông là do ở trường không được học về cách nói chuyện.
+Việc không giỏi nói chuyện trước đám đông là do không có nhiều cơ hội như vậy.
+Việc không giỏi nói chuyện trước đám đông là do bị nói là nói chuyện quá nhiều không tốt.
+Trong đoạn văn này tác giả muốn nói điều gì?
+Ngay cả năng lực và khả năng được cho là không thay đổi thì nó là thứ thay đổi tùy theo cách suy nghĩ.
+Việc lý giải năng lực và khả năng của bản thân quan trọng hơn việc thay đổi suy nghĩ.
+Tư thế hướng đến mong muốn và khả năng hành động quan trọng hơn năng lực và khả năng.
+Nếu có mong muốn và khả năng hành động thì cho dù không có năng lực và khả năng thì bất cứ việc gì cũng sẽ được trôi chảy.
+--- Câu 71 ---
+Câu đề: 1<u>よくあること</u>とあるが、どういうことがあるのか。
+  1. 自分の仕事や生き方に必要な能力や適性は何かと悩むこと。
+  2. 自分の仕事や生き方と自分の能力や適性が合っていないと思うこと。
+  3. 自分の持っている能力や適性が何かわからないと悩むこと。
+  4. 自分の持っている能力や適性を伸ばしていくのが難しいと思うこと。
+ĐÁP ÁN CHÍNH THỨC: 2 (自分の仕事や生き方と自分の能力や適性が合っていないと思うこと。)
+Web dịch câu hỏi: "Việc hay xảy ra": nghĩ rằng công việc/cách sống không khớp với năng lực, sở trường của mình.
+Web lời giải ngắn: Đáp án đúng là ②: 自分の仕事や生き方と自分の能力や適性が合っていないと思うこと。. Chọn 2: 自分の仕事や生き方と自分の能力や適性が合っていないと思うこと.
+--- Câu 72 ---
+Câu đề: 2<u>自分に対する言い訳</u>の例として、最も近いものはどれか。
+  1. 人前で話すのが苦手なのは、自分はもともとおとなしいからだ。
+  2. 人前で話すのが苦手なのは、学校で話し方を習わなかったかうだ。
+  3. 人前で話すのが苦手なのは、そういう機会があまりなかったからだ。
+  4. 人前で話すのが苦手なのは、しゃべりすぎはよくないと言われたからだ
+ĐÁP ÁN CHÍNH THỨC: 1 (人前で話すのが苦手なのは、自分はもともとおとなしいからだ。)
+Web dịch câu hỏi: Ví dụ lời bào chữa với bản thân: "tôi kém nói trước đông người vì vốn dĩ hiền lành".
+Web lời giải ngắn: Đáp án đúng là ①: 人前で話すのが苦手なのは、自分はもともとおとなしいからだ。. Chọn 1: 人前で話すのが苦手なのは、自分はもともとおとなしいからだ.
+--- Câu 73 ---
+Câu đề: 筆者がこの文章で言いたいことは何か。
+  1. 変わらないと思われがちな能力や適性も考え方によって変わるものだ。
+  2. 考え方を変えるよりも自分の能力や適性を理解することが重要だ。
+  3. 能力や適性よりも意欲や行動力に目を向けるという姿勢が大切だ。
+  4. 能力や適性がなくても意欲や行動力があれば何でもうまくいくものだ。
+ĐÁP ÁN CHÍNH THỨC: 3 (能力や適性よりも意欲や行動力に目を向けるという姿勢が大切だ。)
+Web dịch câu hỏi: Ý chính: quan trọng là chú ý đến ý chí và năng lực hành động hơn là năng lực, sở trường.
+Web lời giải ngắn: Đáp án đúng là ③: 能力や適性よりも意欲や行動力に目を向けるという姿勢が大切だ。. Chọn 3: 能力や適性よりも意欲や行動力に目を向けるという姿勢が大切だ.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 下は、ある冷蔵庫の取扱説明書の一部である。下の問いに対する答えとして最もよいものを、 1・2・3・4から1つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+故障かな?
+こんなときは、まず次の点をお確かめください。
+__
+こんなとき お確かめください こうしてください
+__大量の食品を入れていません 食品はすき間をあけて収納してくだか? さい。__温度設定が 「弱」になってい 温度設定を「中」か「強」にしてか
+よく冷えない
+ませんか? ださい。__冷蔵庫の周囲に熱を逃がすス 据え付けの位置をチェックしてくだペースがありますか? さい。__温度設定が「強」になってい
+温度設定を 「中」にしてください。
+冷えすぎる、 ませんか?
+__
+凍ってしまう 冷蔵庫がある場所の気温が
+温度設定を 「弱」にしてください。
+5°C以下になっていませんか?____冷蔵庫は、内部の熱を外側に 異常に熱くならないか注意してくだ
+冷蔵庫の側面が熱く 出すことで、内部を冷やして さい。そうでなければ心配ません。
+なることがある います。それで、側面が熱く
+なることがあります。__
+冷蔵庫が水平に設置されているかどうか確認してください。水平になっ
+冷蔵庫が水平に設置されてい
+揺れることがある ていなかったら、左右の高さを調節
+ますか。
+してください。
+__においの強い食品をそのまま ラップをかけるなどして収納してく収納したりしていませんか? ださい。__
+においが気になる 内部にプラスチック部品を多 冷えるまでお待ちください。プラス
+く使用しているので、におい チックのにおいは庫内が冷えてくるがすることがあります。 と少なくなります。__庫内の温度が高くなって、
+冷えるまでお待ちください。十分冷
+音が気になる 再び冷やし始めたときに音が
+えると音が小さくなります。
+出ることがあります。__
+●次のような場合はすぐに使用を中止し、点検をご依頼ください。
+・電源コードが異常に熱くなる。・電源コードに深いきずや変形がある。・何かが焦げるようなにおいがしたり、運転中に急に激しい振動がある。ご不明な点は
+お買い上げの販売店、サービスセンターにお問い合わせください。
+<u>聴解</u>
+問題1 では、まず質問を聞いてください。それから話を聞いて、問題用紙の(1)から(4)の中
+から、最もよいものを一つ選んでください。
+1 番
+1 しりょうをさがす 2 ファイルにしりょうの名前を書く
+3 しりょうをならべなおす 4 しりょうを分類する方法の案を作る2 番
+1 じゅこうりょう 2 かいいんしょう3 包丁 4 教室を予約する
+3 番
+1 家で本をさがす 2 本の代金を払う3 同じ本を買う 4 相談カウンターへ行く
+4 番
+1 一 2 二 3 三 4 四
+5 番
+1 ボランティア活動をする 2 けんしゅうに参加する
+3 申込書に記入する 4 都合のいい曜日をれんらくする問題2 では、まず質問を聞いてください。そのあと、問題用紙のせんたくしを読んでください。読む時間があります。それから話を聞いて、問題用紙の(1)から(4)の中から、最もよいものを一つ選んでください。1 番
+1 日当たりがいいこと 2 建物が新しいこと3 駅から近いこと 4 部屋が広いこと
+2 番
+1 今から会議の準備をするから 2 店員が話し上手だから3 きんちょうして食べる気がしないから 4 少し前に食べたばかりだから
+3 番
+1 家族にすすめられたから 2 運動不足だと感じたから3 会社の人にさそわれたから 4 気分転換したかったから
+4 番
+1 客とのしんらい関係を大切にしてきたから2 運よく時代の流れに乗れたから3 事業のきぼを大きくしたから4 経営のプロからアドバイスを受けたから
+5 番
+1 うすい方の紙で150部いんさつする 2 うすい方の紙で200部いんさつする3 厚い方の紙で150部いんさつする 4 厚い方の紙で200部いんさつする
+6 番
+1 パソコンを国内で生産して海外で売ること2 パソコンを海外で生産して国内で売ること3 けいたい電話を国内で生産して海外で売ること4 けいたい電話を海外で生産して国内で売ること
+問題3 では、問題用紙に何も印されていません。この問題は、全体としてどんな内容かを聞く問題です。話の前に質問はありません。まず話を聞いてください。それから、質問とせんたくしを聞いて、
+(1)から(4)の中から、最もよいものを一つ選んでください。
+―メモ―
+____
+1 2 3 4
+________
+問題4 では、問題用紙に何も印刷されていません。まず文を聞いてください。それから、それに対する返事を聞いて、(1)から(3)の中から、最もよいものを一つ選んでください。
+―メモ―
+_____
+1 2 3 4 5 6
+__________
+7 8 9 10 11 12
+__________
+問題5 では長めの話を聞きます。この問題には練習はありません。メモをとってもかまいません。1 番、2 番問題用紙に何も印刷されていません。まず話を聞いてください。それから、質問とせんたくしを聞いて、(1)から(4)の中から、最もよいものを一つ選んでください。
+―メモ―
+1 2
+3 番まず話を聞いてください。それから、二つの質問を聞いて、それぞれ問題用紙の(1)から(4)の中から、最もよいものを一つ選んでください。質問1
+1 木曜日 2 金曜日3 土曜日 4 日曜日
+質問2
+1 木曜日 2 金曜日3 土曜日 4 日曜日
+--- Bản dịch tiếng Việt của web ---
+Hình như là bị hỏng thì phải.
+Những lúc như thế này trước tiên hãy xác nhận những điểm dưới đây.
+Trường hợp như dưới đây hãy ngừng sử dụng và hãy nhờ kiểm tra.
+Khi rắc cắm dây điện bị nóng bất thường.
+Khi rắc cắm dây điện có vết xước sâu và biến dạng.
+Khi có mùi gì đó khét hoặc đột nhiên rung lắc mạnh khi hoạt động.
+Có điểm gì không rõ hãy gọi điện đến trung tâm dịch vụ, đại lý bán hàng mà quý khách đã mua.
+74. Anh John đang sử dụng tủ lạnh, nhưng gần đây đồ ăn bên trong tủ không được làm lạnh. Thứ anh John không cần thiết phải kiểm tra là cái gì dưới đây.
+1. Thiết đặt nhiệt độ tủ lạnh
+2. Lượng đồ ăn trong tủ
+3. Không gian xung quanh tủ
+4. Nhiệt độ nơi để tủ lạnh
+75. Nên dừng sử dụng tủ lạnh ngay trong khi đang dùng và nhờ người ở đại lý đến kiểm tra cho là đáp án nào dưới đây?
+1. Từ tủ lạnh có tỏa mùi của thức ăn.
+2. Khi sờ vào bên sườn tủ lạnh có cảm thấy nóng.
+3. Tủ lạnh bị rung lắc mạnh.
+4. Từ tủ lạnh phát ra âm thanh to.
+--- Câu 74 ---
+Câu đề: ジョージさんはこの冷蔵庫を使っているが、最近、中の食品があまり冷えない。ジョージさん
+が確認する必要がないことはどれか。
+  1. 冷蔵庫の温度設定。
+  2. 冷蔵庫の中の食品の量。
+  3. 冷蔵庫の周囲のスペース。
+  4. 冷蔵庫がある場所の気温。
+ĐÁP ÁN CHÍNH THỨC: 4 (冷蔵庫がある場所の気温。)
+Web dịch câu hỏi: Điều không cần kiểm tra khi tủ lạnh không đủ lạnh: nhiệt độ nơi đặt tủ lạnh (theo mục hướng dẫn).
+Web lời giải ngắn: Đáp án đúng là ④: 冷蔵庫がある場所の気温。. Chọn 4: 冷蔵庫がある場所の気温.
+--- Câu 75 ---
+Câu đề: この冷蔵庫の使用中にすぐに使うのをやめて販売店などに故障かどうか調べてもらったほうが
+いいのは、次のうちのどれか。
+  1. 冷蔵庫から食品のにおいがもれてくる。
+  2. 冷蔵庫の側面を触ると熱く感じる。
+  3. 冷蔵庫が激しく振動することがある。
+  4. 冷蔵庫から大きい音がすることがある。
+ĐÁP ÁN CHÍNH THỨC: 3 (冷蔵庫が激しく振動することがある。)
+Web dịch câu hỏi: Nên ngừng dùng ngay và nhờ cửa hàng kiểm tra khi tủ lạnh rung mạnh.
+Web lời giải ngắn: Đáp án đúng là ③: 冷蔵庫が激しく振動することがある。. Chọn 3: 冷蔵庫が激しく振動することがある.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

@@ -1,0 +1,150 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2024 (n2-2024-12)
+
+##### Mondai 7: 文の文法1 / Ngữ pháp: chọn hình thức đúng
+Lời dẫn: 次の文の( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 31 ---
+Câu đề: 水泳教室に通い始めたころは、怖くて水に顔をつけること( )できなかったが、今は泳ぐのが大好きだ。
+  1. なら
+  2. ほど
+  3. さえ
+  4. ばかり
+ĐÁP ÁN CHÍNH THỨC: 3 (さえ)
+Web dịch câu hỏi: Hồi mới đi học bơi, tôi sợ đến mức thậm chí không thể úp mặt xuống nước, nhưng bây giờ tôi rất thích bơi.
+Web lời giải ngắn: Đáp án đúng là ③: さえ. Nさえ〜ない: ngay cả N cũng không (mức tối thiểu).
+--- Câu 32 ---
+Câu đề: この作業はかなり大変なので、一日で終わらせるのは( )無理だろう。
+  1. つい
+  2. まず
+  3. たとえ
+  4. 今に
+ĐÁP ÁN CHÍNH THỨC: 2 (まず)
+Web dịch câu hỏi: Công việc này khá vất vả nên chắc chắn là không thể xong trong một ngày.
+Web lời giải ngắn: Đáp án đúng là ②: まず. まず無理だろう: gần như chắc chắn là không thể (まず + phủ định/khả năng thấp).
+--- Câu 33 ---
+Câu đề: 母はいちごジャムを作るとき、いちご100グラム( )80グラムの砂糖を使う。
+  1. に対して
+  2. に関して
+  3. によって
+  4. にあたって
+ĐÁP ÁN CHÍNH THỨC: 1 (に対して)
+Web dịch câu hỏi: Mẹ tôi khi làm mứt dâu thì dùng 80 gram đường cho 100 gram dâu.
+Web lời giải ngắn: Đáp án đúng là ①: に対して. AにたいしてB: B tương ứng với A (tỷ lệ).
+--- Câu 34 ---
+Câu đề: この図書館には、借りている本を全部( )、ほかの本が借りられないという規則がある。
+  1. 返したすえに
+  2. 返したとはいえ
+  3. 返してはじめて
+  4. 返してからでないと
+ĐÁP ÁN CHÍNH THỨC: 4 (返してからでないと)
+Web dịch câu hỏi: Thư viện này có quy định rằng nếu chưa trả hết sách đang mượn thì không mượn được sách khác.
+Web lời giải ngắn: Đáp án đúng là ④: 返してからでないと. V-てからでないと〜ない: nếu chưa ... thì không thể.
+--- Câu 35 ---
+Câu đề: タクシー会社を経営する青山氏は、インタビューで「お客様から感謝の言葉を( )、人の役に立つ喜びを感じます。」と語った。
+  1. いただくよう
+  2. さしあげるよう
+  3. いただくたび
+  4. さしあげるたび
+ĐÁP ÁN CHÍNH THỨC: 3 (いただくたび)
+Web dịch câu hỏi: Ông Aoyama, người điều hành công ty taxi, nói trong buổi phỏng vấn: "Mỗi khi nhận được lời cảm ơn từ khách, tôi cảm thấy niềm vui khi giúp ích cho người khác."
+Web lời giải ngắn: Đáp án đúng là ③: いただくたび. V-るたび: mỗi lần. いただく là khiêm nhường ngữ (nhận).
+--- Câu 36 ---
+Câu đề: 妻は息子にどうしてもピアノを習わせたいと言っているが、私は本人が ( )無理にさせなくてもいいと思っている。
+  1. やらされないのなら
+  2. やりたがらないのなら
+  3. やってほしくないのに
+  4. やってもはじまらないのに
+ĐÁP ÁN CHÍNH THỨC: 2 (やりたがらないのなら)
+Web dịch câu hỏi: Vợ tôi nói muốn cho con trai học piano bằng được, nhưng tôi nghĩ nếu bản thân nó không muốn làm thì không cần ép buộc.
+Web lời giải ngắn: Đáp án đúng là ②: やりたがらないのなら. V-たがらないのなら: nếu (nó) không muốn làm thì.
+--- Câu 37 ---
+Câu đề: この研究を始めたころは、そんなことを研究して意味が( )批判的な意も多かったが、最近少しずつ認めてもらえるようになってきた。
+  1. あるというような
+  2. あるのかというような
+  3. あるということの
+  4. あるのかということの
+ĐÁP ÁN CHÍNH THỨC: 2 (あるのかというような)
+Web dịch câu hỏi: Hồi mới bắt đầu nghiên cứu này, có nhiều ý kiến phê phán kiểu "nghiên cứu cái đó thì có ý nghĩa gì không", nhưng gần đây dần dần được công nhận.
+Web lời giải ngắn: Đáp án đúng là ②: あるのかというような. 〜のかというような: kiểu như hỏi "có ... không". Mệnh đề nghi vấn đi với というような.
+--- Câu 38 ---
+Câu đề: 腕のけがはまだ完全に( )が、日常生活には困らなくなった。
+  1. 治りようがない
+  2. 治らないでもない
+  3. 治ったにすぎない
+  4. 治ったわけではない
+ĐÁP ÁN CHÍNH THỨC: 4 (治ったわけではない)
+Web dịch câu hỏi: Vết thương ở tay chưa lành hẳn, nhưng không còn gây khó khăn trong sinh hoạt hằng ngày.
+Web lời giải ngắn: Đáp án đúng là ④: 治ったわけではない. 〜わけではない: không hẳn là (phủ định một phần). 完全に治ったわけではない.
+--- Câu 39 ---
+Câu đề: 私は20年前に初めて富士山に登った。山頂に立ったときの感動は今でも( )。
+  1. 忘れがたい
+  2. 忘れかけている
+  3. 忘れないといい
+  4. 忘れるおそれがある
+ĐÁP ÁN CHÍNH THỨC: 1 (忘れがたい)
+Web dịch câu hỏi: Tôi leo núi Phú Sĩ lần đầu cách đây 20 năm. Nỗi xúc động khi đứng trên đỉnh núi đến nay vẫn khó mà quên được.
+Web lời giải ngắn: Đáp án đúng là ①: 忘れがたい. V-がたい: khó mà (làm được). 忘れがたい: khó quên.
+--- Câu 40 ---
+Câu đề: 洗濯機に入れるときに気づいたからよかったが、もう少しで大事な領収書をズボンのポケットに入れたまま( )。
+  1. 洗濯したようだ
+  2. 洗濯するつもりだった
+  3. 洗濯したせいだ
+  4. 洗濯するところだった
+ĐÁP ÁN CHÍNH THỨC: 4 (洗濯するところだった)
+Web dịch câu hỏi: May mà tôi nhận ra khi cho vào máy giặt, chứ suýt nữa là giặt luôn tờ hóa đơn quan trọng còn trong túi quần.
+Web lời giải ngắn: Đáp án đúng là ④: 洗濯するところだった. V-るところだった: suýt nữa thì (đã làm).
+--- Câu 41 ---
+Câu đề: 毎晩私は、5歳の娘が寝る前にベッドで本を読んでやるのだが、読んでいるうちに自分のほうが( )。
+  1. 寝てしまうことがある
+  2. 寝ておくことがある
+  3. 寝てしまうことにする
+  4. 寝ておくことにする
+ĐÁP ÁN CHÍNH THỨC: 1 (寝てしまうことがある)
+Web dịch câu hỏi: Mỗi tối tôi đọc sách cho con gái 5 tuổi trên giường trước khi ngủ, nhưng đọc một lúc thì đôi khi chính tôi lại ngủ thiếp đi.
+Web lời giải ngắn: Đáp án đúng là ①: 寝てしまうことがある. V-てしまうことがある: đôi khi lỡ (làm gì).
+--- Câu 42 ---
+Câu đề: 社長として、社員全員が仕事に満足できる環境を整えたい。それは単なる理想
+( )。いや、私は理想ではなく必ず実現できると信じている。
+  1. でしかないはずだ
+  2. でなくてはいけないはずだ
+  3. でしかないのだろうか
+  4. でなくてはいけないのだろうか
+ĐÁP ÁN CHÍNH THỨC: 3 (でしかないのだろうか)
+Web dịch câu hỏi: Với tư cách giám đốc, tôi muốn tạo môi trường để toàn thể nhân viên hài lòng với công việc. Chẳng lẽ đó chỉ là lý tưởng thôi sao? Không, tôi tin đó không phải lý tưởng mà nhất định thực hiện được.
+Web lời giải ngắn: Đáp án đúng là ③: でしかないのだろうか. でしかないのだろうか: chẳng lẽ chỉ là... sao? (câu hỏi tu từ phủ định).
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

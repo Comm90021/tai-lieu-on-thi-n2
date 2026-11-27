@@ -1,0 +1,211 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2025 (n2-2025-07)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(1)
+ゾウの鼻は進化(注1)の産物です。長い進化の中で鼻が何か目的を持って自らを変化させたわけではないかもしれません。何かの副産物かもしれません。しかし、ゾウは鼻を長くすることでどんな得をしているのかを考えてみることは、ゾウが生きる世界を、ゾウの視点から理解するためにも大切なことです。
+まず、ゾウの体を分析してみましょう。長い鼻があって、その根元には大きな頭があります。頭の重さは500キログラムほど。その頭を支えるには、太い首は不可欠です。(中略)
+ゾウの頭はなぜこんなにも大きいのでしょう?ゾウの頭は頑丈な頭骨とむきむきの(注2)筋肉からなります。ゾウはとても賢い動物で豊かな感情を持っています。そういった知能や心の世界を支えるのは、もちろん脳です。5000グラムにも及ぶ(注3)大きな脳を守る頑丈な頭骨と、ゾウの象徴である太くて長い鼻を維持するための筋肉がついてゾウの頭はあんなにも大きくなったのです。
+大きな脳と長い鼻の間にも関係があると、私は考えています。大きな脳、つまり大きな頭を支えるために、首が十分に太くなければなりませんでした。首を太く頑丈にすると、困ったことに、頭部の動きが制限されてしまったのです。その不自由さを、長く機動性に優れた(注4)鼻が十分に補ってくれたのではないでしょうか。鼻がよく動くことで、首が固定されていても生活に困りません。大きな頭を保ったまま、鼻で動きの自由も得たのです。
+(注1)進化:ここでは、世代を超えて生物の形や性質が変化すること
+(注2)むきむきの:盛り上がった
+(注3)及ぶ:達する
+(注4)機動性に優れた:ここでは、よく動く
+--- Bản dịch tiếng Việt của web ---
+(1) Vòi voi là sản phẩm của tiến hóa (chú thích 1). Có thể trong quá trình tiến hóa dài, chiếc vòi không tự thay đổi mình vì một mục đích nào. Có thể nó là sản phẩm phụ. Tuy nhiên, việc nghĩ xem voi được lợi gì khi có vòi dài cũng quan trọng để hiểu thế giới nơi voi sống từ góc nhìn của voi.
+Trước hết hãy phân tích cơ thể voi. Có vòi dài, và ở gốc vòi là cái đầu lớn. Đầu nặng khoảng 500 kg. Để nâng đỡ cái đầu đó, cái cổ to là không thể thiếu. (Lược bỏ)
+Vì sao đầu voi lại lớn đến vậy? Đầu voi gồm xương sọ chắc chắn và cơ bắp cuồn cuộn (chú thích 2). Voi là loài vật rất thông minh và có cảm xúc phong phú. Thứ nâng đỡ trí tuệ và thế giới tâm hồn như vậy tất nhiên là não. Cái đầu voi lớn như vậy là nhờ xương sọ chắc chắn bảo vệ bộ não lớn nặng tới (chú thích 3) 5000 gram, và cơ bắp để duy trì chiếc vòi to và dài, biểu tượng của voi.
+Tôi cho rằng giữa não lớn và vòi dài cũng có mối quan hệ. Để nâng đỡ não lớn, tức cái đầu lớn, cổ phải đủ to. Nhưng khi làm cổ to và chắc thì rắc rối là chuyển động của phần đầu bị hạn chế. Phải chăng chiếc vòi dài và vận động linh hoạt (chú thích 4) đã bù đắp đầy đủ sự bất tiện đó? Nhờ vòi cử động tốt, dù cổ cố định vẫn không gặp khó khăn trong sinh hoạt. Voi vừa giữ được cái đầu lớn vừa có được sự tự do vận động nhờ chiếc vòi.
+--- Câu 57 ---
+Câu đề: ゾウの頭について、筆者はどのように述べているか。
+  1. 高い知能を持つ脳を守るため、頭骨が頑丈である。
+  2. 筋肉がついていて大きいので、感情が分かりやすい。
+  3. 頭骨が頑丈なので、太くて長い鼻が維持できる。
+  4. 重量がほとんどが脳の重さで、知能が高い。
+ĐÁP ÁN CHÍNH THỨC: 1 (高い知能を持つ脳を守るため、頭骨が頑丈である。)
+Web dịch câu hỏi: Đầu voi có xương sọ chắc chắn bảo vệ bộ não lớn.
+Web lời giải ngắn: Đáp án đúng là ①: 高い知能を持つ脳を守るため、頭骨が頑丈である。. Chọn 1: 高い知能を持つ脳を守るため、頭骨が頑丈である.
+--- Câu 58 ---
+Câu đề: ゾウの鼻について、筆者はどのように考えているか。
+  1. 脳が発達しているので、首が固定されていても自由に動かせる。
+  2. 自由に動かすことで頭部の動きがよくなり、脳も発達した。
+  3. 首が太く頭部が自由に動かないのを補っている。
+  4. 大きな頭を支えるために、太く長くなった。
+ĐÁP ÁN CHÍNH THỨC: 3 (首が太く頭部が自由に動かないのを補っている。)
+Web dịch câu hỏi: Tác giả cho rằng vòi dài linh hoạt bù đắp việc đầu không cử động tự do do cổ to.
+Web lời giải ngắn: Đáp án đúng là ③: 首が太く頭部が自由に動かないのを補っている。. Chọn 3: 首が太く頭部が自由に動かないのを補っている.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(2)
+若い人たちの職業観で、気になることがある。ある調査では、自分に合った仕事をしたいと多くの若者が考えているらしい。僕に言わせれば、それが大きな勘違いである。そんなことにこだわるから、ますます就職するのがキツくなるのだ。
+仕事というのは社会のニーズだ。(中略)
+たとえば僕の本が売れたとする。<u>売れた理由</u>は買った人に聞いてみないとわからないが、少なくともそこに”穴”があいていたから、とは言えるだろう。埋まっていない隙間があって、実はみんなが気になっていた。そこを本の形で埋めたから買ってもらえた。一見(注1)平坦な(注2)場所に穴が、つまり隠れたニーズがあったということである。
+起業(注1)という言葉をメディア(注4)でよく目にするが、この言葉の使われ方を見ていると、平らな場所に新しく何かを積み上げるようなイメージだ。しかし話はまったく逆だと僕は思う。起業というのは社会にあいている穴を見つけて埋めることではないか。何か足りない、不便だとみんなが思っている。
+それを埋めてやったら、即(注5)、商売になるはずだ。穴があったら入りたい。そう考えてとにかく仕事に就き、身体を動かして現場の作業を知ることだ。どの穴も、外側から見て全体がわかるほど単純な形はしていない。入ってみないで頭でばかり考えたって何もわからないのである。
+(注1)一見:ちょっと見たところ
+(注2)平坦な:平らな
+(注3)起業:新しい事業を始めること
+(注4)メディア:ここでは、テレビや雑誌など
+(注5)即:すぐに
+--- Bản dịch tiếng Việt của web ---
+(2) Có điều tôi lấy làm bận tâm về quan niệm nghề nghiệp của giới trẻ. Theo một cuộc điều tra, nhiều người trẻ muốn làm công việc phù hợp với mình. Theo tôi thì đó là sự hiểu lầm lớn. Vì cứ khăng khăng điều đó nên việc xin việc càng khó.
+Công việc là nhu cầu của xã hội. (Lược bỏ) Ví dụ giả sử sách của tôi bán chạy. Lý do bán được thì phải hỏi người mua mới biết, nhưng ít nhất có thể nói là vì ở đó có một "cái hố". Có khoảng trống chưa được lấp, thực ra mọi người đều để ý. Tôi lấp chỗ đó bằng hình thức cuốn sách nên được mua. Thoạt nhìn (chú thích 1) là chỗ bằng phẳng (chú thích 2) nhưng có cái hố, tức là có nhu cầu tiềm ẩn.
+Từ "khởi nghiệp" (chú thích 3) thường thấy trên truyền thông (chú thích 4), nhưng nhìn cách dùng từ này thì nó có hình ảnh chồng chất thứ gì mới lên chỗ phẳng. Nhưng tôi nghĩ câu chuyện hoàn toàn ngược lại. Khởi nghiệp chẳng phải là tìm ra cái hố mở trong xã hội rồi lấp nó sao? Mọi người đều nghĩ thiếu gì đó, bất tiện.
+Nếu lấp nó thì sẽ thành kinh doanh ngay (chú thích 5). Gặp cái hố thì muốn chui vào. Nghĩ như vậy, điều quan trọng là cứ đi làm, vận động cơ thể và biết công việc hiện trường. Cái hố nào cũng không có hình dạng đơn giản đến mức nhìn từ ngoài hiểu được toàn thể. Không vào thử mà chỉ nghĩ bằng đầu thì chẳng hiểu gì cả.
+--- Câu 59 ---
+Câu đề: <u>売れた理由</u>とあるが、筆者はなぜ売れたと考えているか。
+  1. 多くの人が知らない新しいことを書いたから。
+  2. 多くの人が何か足りないと思っていたことを取り上げたから。
+  3. 多くの人が気づいていなかった社会の問題を指摘したから。
+  4. 多くの人が感じていた社会のニーズをわかりやすく説明したから。
+ĐÁP ÁN CHÍNH THỨC: 2 (多くの人が何か足りないと思っていたことを取り上げたから。)
+Web dịch câu hỏi: Tác giả cho rằng sách bán chạy vì lấp đúng "cái hố" (khoảng trống) mà mọi người đều cảm thấy thiếu.
+Web lời giải ngắn: Đáp án đúng là ②: 多くの人が何か足りないと思っていたことを取り上げたから。. Chọn 2: 多くの人が何か足りないと思っていたことを取り上げたから.
+--- Câu 60 ---
+Câu đề: 若い人たちに対して、筆者が言いたいことは何か。
+  1. 自分に合った仕事より、社会のニーズに応えられる仕事に就くべきだ。
+  2. 自分に合った仕事を見つけるには、身体を動かす仕事をしてみるべきだ。
+  3. 自分に合った仕事を探すよりも、まずは仕事に就いてみることが大切だ。
+  4. どんな仕事でも、仕事をしているうちに自分に合った仕事になっていく。
+ĐÁP ÁN CHÍNH THỨC: 3 (自分に合った仕事を探すよりも、まずは仕事に就いてみることが大切だ。)
+Web dịch câu hỏi: Tác giả khuyên cứ đi làm, vận động cơ thể, biết công việc hiện trường thay vì tìm việc phù hợp bằng đầu.
+Web lời giải ngắn: Đáp án đúng là ③: 自分に合った仕事を探すよりも、まずは仕事に就いてみることが大切だ。. Chọn 3: 自分に合った仕事を探すよりも、まずは仕事に就いてみることが大切だ.
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+(3)
+子どもはむずかしいことが好きである。
+ニュースなどを見ていて、なにか関心を持ったようなら、子どもにわかるよう言葉を選んで教えてあげるといい。
+親がそのように努力して教えても、実はわかっていないことのほうが多いのだが、それでいいのである。子どもをわかったような気にさせるというのでいい。なぜなら、そこから好奇心(注1)が動き出し、やがて本当にわかるように調べてみようという気になる。
+そして、そうやっているうちに、本当にわかってくることも多い。
+要は、好奇心を刺激し、いろいろなものに関心を持たせることがいちばん重要なのである。
+子どもは、どこか背伸びしたがる(注2)ものだ。それを否定的に見るのではなく、表面的な理解であってもかまわない、自分なりの理解でいい、とおおらかに(注3)受け止めよう。やがて、本格的な学びの場面で、その関心が伸びてくるからだ。(中略)
+子どもの理解力はゴムのようなもので、伸びないと思えばまったく伸びないままだが、伸びると思えばおそろしく伸びる。
+そのわかれ目は、課題に出会ったとき、興味をそそる(注4)ように話してやれるかどうかだ。
+いざとなれば(注5)、大人がじゅうぶんわかっていなくてもいい。もちろん、まちがったことを教えるのはよくないが、「自分にもよくわからないが、こういうことだろうと思う」と正直に言えば、子どもは納得する。大人もわからないことがあるのだと知ったり、子ども自身がなんとなくわかったような気がするというのでもいいだろう。
+(注1)好奇心:興味を持つ心
+(注2)背伸びする:実力以上のことをしようとする
+(注3)おおらかに:広い心で
+(注4)そそる:ここでは、引く
+(注5)いざとなれば:ここでは、場合によっては
+--- Bản dịch tiếng Việt của web ---
+(3) Trẻ con thích những điều khó. Khi xem tin tức mà thấy trẻ quan tâm điều gì thì hãy chọn từ ngữ mà trẻ hiểu để dạy.
+Dù cha mẹ nỗ lực dạy như vậy, thực ra phần lớn là trẻ chưa hiểu, nhưng như thế cũng được. Chỉ cần làm cho trẻ có cảm giác như đã hiểu là được. Vì từ đó trí tò mò (chú thích 1) bắt đầu hoạt động, rồi dần dần trẻ muốn tìm hiểu để hiểu thật sự. Và trong khi làm như vậy, nhiều điều cũng thực sự hiểu ra.
+Tóm lại, điều quan trọng nhất là kích thích trí tò mò, khiến trẻ quan tâm nhiều thứ. Trẻ con thường muốn nhón chân vươn lên (chú thích 2). Đừng nhìn điều đó theo hướng phủ nhận, hãy rộng rãi (chú thích 3) chấp nhận rằng hiểu hời hợt cũng được, hiểu theo cách của mình cũng được. Vì rồi đến khi học nghiêm túc thì sự quan tâm đó sẽ phát triển. (Lược bỏ)
+Khả năng hiểu của trẻ như dây cao su: nghĩ rằng nó không giãn thì hoàn toàn không giãn, còn nghĩ rằng nó giãn thì giãn ra kinh khủng. Ranh giới là khi gặp vấn đề, ta có thể nói chuyện sao cho gợi (chú thích 4) hứng thú hay không.
+Khi cần (chú thích 5), người lớn không cần hiểu đủ. Tất nhiên dạy điều sai thì không tốt, nhưng nếu thành thật nói "bố/mẹ cũng không hiểu rõ, nhưng nghĩ là như thế này" thì trẻ sẽ hiểu. Trẻ biết người lớn cũng có điều không biết, hoặc bản thân trẻ cảm thấy mang máng đã hiểu cũng tốt.
+--- Câu 61 ---
+Câu đề: 筆者によると、子どもにわからないことがあったとき、親はどうすればいいか。
+  1. すぐにわかることだけを理解させる。
+  2. わかったつもりにとさせる。
+  3. 全部わからなくてもいいと思わせる。
+  4. 全部わかるようにする。
+ĐÁP ÁN CHÍNH THỨC: 2 (わかったつもりにとさせる。)
+Web dịch câu hỏi: Cha mẹ nên làm cho trẻ có cảm giác như đã hiểu, dù chưa hiểu hết.
+Web lời giải ngắn: Đáp án đúng là ②: わかったつもりにとさせる。. Chọn 2: わかったつもりにさせる (làm cho trẻ có cảm giác đã hiểu).
+--- Câu 62 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 子どもにわからないことがあったら、大人は一緒に興味を持って調べるべきだ。
+  2. 子どもが関心を持ったとき、大人は興味がわくように話してやることが大切だ。
+  3. 子どもが課題に出会ったら、大人は答えを教えないで自分で考えさせるべきだ。
+  4. 子どもが疑問を持ったとき、大人は納得するまで教えてやることが大切だ。
+ĐÁP ÁN CHÍNH THỨC: 2 (子どもが関心を持ったとき、大人は興味がわくように話してやることが大切だ。)
+Web dịch câu hỏi: Tác giả nói khi trẻ quan tâm, người lớn nên nói chuyện sao cho gợi hứng thú; không nhất thiết phải hiểu đủ.
+Web lời giải ngắn: Đáp án đúng là ②: 子どもが関心を持ったとき、大人は興味がわくように話してやることが大切だ。. Chọn 2: 子どもが関心を持ったとき、大人は興味がわくように話してやることが大切だ.
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+(4)
+あまり語られないことですが、医療というものは、非常に「個別性」が高い分野です。「個別性」とは言いかえると、治療方針は10人いれば10通りあるということです。どれほど苦しくても生きられるなら辛い治療を頑張りたい人がいる一方で、痛みや苦しみがあるくらいなら命が短くなっても治療は一切(注1)したくない人だっているのです。我々医者は、科学的な根拠(注2)のある方法を知りながらも、あくまで患者さんのやりたいよう、生きたいように手助けするという使命があります。
+これからの時代、この「個別性」はよりいっそう加速されるでしょう。これは、一人ひとりの患者さんに合わせた治療をしていくという意味で「テーラーメイド医療」などと呼ばれています。
+目の前の患者さんが、どんな生き方を望んでいるのか。決して十分とはいいがたい時間のなかで、医者は把握(注3)せねばなりません。それを知る唯一の方法は、やはり面と向かって(注4)の会話なのです。その意味で、話を聞いてくれない医者は、患者さんに向き合っていないと、私は思います。時間がないのは私も医者なので痛いほどわかるのですが、それでも「話を聞く姿勢」だけは死守したい(注5)と思っています。
+(注1) 一切:全く
+(注2) 根拠:理由
+(注3) 把握する:しっかりと理解する
+(注4) 面と向かう:相手と向かい合う
+(注5) 死守する:絶対に守る
+--- Bản dịch tiếng Việt của web ---
+(4) Ít được nói đến, nhưng y tế là lĩnh vực có "tính cá biệt" rất cao. Nói cách khác, "tính cá biệt" nghĩa là có 10 người thì có 10 phương châm điều trị. Trong khi có người dù đau khổ đến đâu nếu sống được vẫn cố gắng chịu điều trị vất vả, thì cũng có người nếu có đau đớn, khổ sở thì dù ngắn mạng cũng không muốn điều trị gì cả (chú thích 1). Chúng tôi, các bác sĩ, dù biết phương pháp có căn cứ khoa học (chú thích 2), nhưng sứ mệnh vẫn là giúp bệnh nhân làm điều họ muốn và sống như họ muốn.
+Trong thời đại tới, "tính cá biệt" này sẽ được đẩy nhanh hơn nữa. Điều này, theo nghĩa điều trị phù hợp từng bệnh nhân, được gọi là "y tế may đo".
+Bệnh nhân trước mắt mong muốn cách sống như thế nào. Trong thời gian không thể nói là đủ, bác sĩ phải nắm bắt (chú thích 3). Cách duy nhất để biết là trò chuyện trực tiếp, đối mặt (chú thích 4). Theo nghĩa đó, tôi cho rằng bác sĩ không chịu nghe chuyện là không đối diện bệnh nhân. Là bác sĩ nên tôi hiểu rõ nỗi đau thiếu thời gian, nhưng dù vậy, riêng "tư thế lắng nghe" tôi muốn giữ đến cùng (chú thích 5).
+--- Câu 63 ---
+Câu đề: 筆者によると、医療における「個別性」とはどういうことか。
+  1. 医者と患者との人間関係がさまざまであること。
+  2. 患者の考え方に応じて、治療方針がさまざまになること。
+  3. 同じ治療を行っても、患者の受け止め方はさまざまであること。
+  4. 同じ病気でも患者の症状が異なるので、治療方針もさまざまになること。
+ĐÁP ÁN CHÍNH THỨC: 2 (患者の考え方に応じて、治療方針がさまざまになること。)
+Web dịch câu hỏi: "Tính cá biệt": có 10 người thì có 10 phương châm điều trị, tùy theo suy nghĩ của bệnh nhân.
+Web lời giải ngắn: Đáp án đúng là ②: 患者の考え方に応じて、治療方針がさまざまになること。. Chọn 2: 患者の考え方に応じて、治療方針がさまざまになること.
+--- Câu 64 ---
+Câu đề: 筆者が医者として大切にしていることは何か。
+  1. 患者と直接話をして、患者の考えや希望を理解すること。
+  2. 患者が治療方針を理解するまで、時間をかけて話し合うこと。
+  3. 患者の考えや希望を聞いた上で、自分の方針を示すこと。
+  4. 患者の話をよく聞いて、治療に対する不安を取り除くこと。
+ĐÁP ÁN CHÍNH THỨC: 1 (患者と直接話をして、患者の考えや希望を理解すること。)
+Web dịch câu hỏi: Tác giả coi trọng việc nói chuyện trực tiếp, đối mặt để biết bệnh nhân muốn sống thế nào.
+Web lời giải ngắn: Đáp án đúng là ①: 患者と直接話をして、患者の考えや希望を理解すること。. Chọn 1: 患者と直接話をして、患者の考えや希望を理解すること.
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 13) tiếng Nhật ===
+A
+私はスポーツを観戦するのが好きだ。レベルの高いプレーが見られるのも魅力の一つだが、選手と感情を共有できるというのが最大の魅力だ。応援したチームや選手が勝てばうれしいと感じ、選手がミスをしたときは悔しいと感じる。必死に戦う選手の姿を見ていると、まるで自分が選手と一緒にその場にいてプレーしているかのような感覚になるのだ。スポーツ観戦に興味がないと言う人の中には、ルールを知らないから試合が理解できず楽しめないと思い込んでいる人もいるようだ。しかし、私は、知らなくても十分楽しめると思う。ルールのことは気にせず、気軽にスポーツ観戦を楽しんでほしい。B
+スポーツを観戦する魅力とは何だろうか。試合の結果がどうなるか分からない状況を見ていて味わう緊張感だと言う人がいる。確かに試合中は予期しないことが起こるので最後まで勝敗が予想できず、はらはらどきどきするというのも魅力の一つだ。だが、私が感じる魅力は、選手と同じように喜んだり悔しく思ったりできることだ。点が入ったり奪われたりするシーンだけでなく、試合を見ていると、選手と同様の心理や感情になってくる。このような体験をするには、ルールを理解しておくといい。チームや選手の戦略が分かるからだ。細かいルールをすべて知っている必要はないが、試合が理解できる程度の知識があれば、スポーツ観戦の魅力が分かるだろう。
+知っているほうがいいと述べている。
+--- Bản dịch tiếng Việt của web ---
+A
+Tôi thích xem thể thao. Được xem những pha chơi trình độ cao cũng là một sức hấp dẫn, nhưng sức hấp dẫn lớn nhất là có thể chia sẻ cảm xúc với cầu thủ. Nếu đội hay cầu thủ mình cổ vũ thắng thì vui, khi cầu thủ mắc lỗi thì tiếc. Nhìn dáng vẻ cầu thủ chiến đấu hết mình, tôi có cảm giác như chính mình đang ở đó chơi cùng họ. Trong những người nói không hứng thú xem thể thao, cũng có người cứ nghĩ rằng vì không biết luật nên không hiểu trận đấu và không thể thưởng thức. Nhưng tôi nghĩ dù không biết vẫn hoàn toàn thưởng thức được. Hãy đừng bận tâm luật lệ mà cứ thoải mái xem thể thao.
+B
+Sức hấp dẫn của việc xem thể thao là gì? Có người nói là sự căng thẳng khi xem tình huống không biết kết quả trận đấu sẽ ra sao. Quả thật trong trận đấu xảy ra những điều không lường trước nên đến cuối cùng không đoán được thắng thua, hồi hộp cũng là một sức hấp dẫn. Nhưng sức hấp dẫn tôi cảm nhận là có thể vui hay tiếc giống như cầu thủ. Không chỉ cảnh ghi bàn hay bị mất điểm, khi xem trận đấu, tâm lý và cảm xúc của ta cũng trở nên giống cầu thủ. Để có trải nghiệm này, nên hiểu luật vì sẽ hiểu chiến lược của đội và cầu thủ. Không cần biết hết luật chi tiết, nhưng nếu có kiến thức đủ để hiểu trận đấu thì sẽ hiểu được sức hấp dẫn của việc xem thể thao.
+--- Câu 65 ---
+Câu đề: スポーツ観戦の魅力について、AとBが共通して述べていることはどれか。
+  1. 選手の高度なプレーが見られること。
+  2. 選手と同じ気持ちになれること。
+  3. 応援したチームや選手が勝つこと。
+  4. 緊張感が味わえること。
+ĐÁP ÁN CHÍNH THỨC: 2 (選手と同じ気持ちになれること。)
+Web dịch câu hỏi: A: sức hấp dẫn lớn nhất là chia sẻ cảm xúc với cầu thủ. B: sức hấp dẫn mình cảm nhận là có thể vui, tiếc giống cầu thủ.
+Web lời giải ngắn: Đáp án đúng là ②: 選手と同じ気持ちになれること。. Chọn 2: 選手と同じ気持ちになれること.
+--- Câu 66 ---
+Câu đề: スポーツ観戦でその競技のルールを知っているかどうかついてAとBはどのように述べているか。
+  1. AもBも、ルールを全く知らなくても楽しめると述べている。
+  2. AもBも、できるだけ多くのルールを理解しておくほうがいいと述べている。
+  3. Aは必ずしもルールを知らなくてもいいと述べ、Bはルールの基本を理解しておくほうがいいと述べている。
+  4. Aは知らなくても、観戦しながらルールを学べると述べ、Bは細かいルールまで
+ĐÁP ÁN CHÍNH THỨC: 3 (Aは必ずしもルールを知らなくてもいいと述べ、Bはルールの基本を理解しておくほうがいいと述べている。)
+Web dịch câu hỏi: A: không biết luật vẫn thưởng thức được. B: nên hiểu luật để hiểu chiến lược, có kiến thức đủ hiểu trận đấu.
+Web lời giải ngắn: Đáp án đúng là ③: Aは必ずしもルールを知らなくてもいいと述べ、Bはルールの基本を理解して おくほうがい いと述べている。. Chọn 3: Aは必ずしもルールを知らなくてもいいと述べ、Bはルールの基本を理解しておくほうがいいと述べている.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

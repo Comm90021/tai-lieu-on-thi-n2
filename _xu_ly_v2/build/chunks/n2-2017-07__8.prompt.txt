@@ -1,0 +1,213 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2017 (n2-2017-07)
+
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+人生はいつも旅になぞらえられる。
+人は人生という旅路を、地図もなく歩いている。誰しもそうだし、それが人間としては自然な姿
+である。人生に地図などあるわけがない。なのに人は、人生の地図をもとうとするのが常だ。暗闇の中を歩くのが不安で仕様がないのだ。迷ってしまった時の恐怖を想像したくないからだ。
+そして自分の地図には、人生の設計図としてわがままな道程が記されている。三十歳までには結
+婚し、三十五歳頃には二人の子どもをもつ。四十歳には課長になり、五十歳までには何とか部長に昇進
+する。
+(中略)
+人生の地図に描かれた道を、その通りに歩むことができるなら、そんなに楽なことはない。一度も脇道
+にそれずに、ただまっすぐに歩くことができるのなら、人は何も悩まなくても済むだろう。そんな人生を送る人間は、おそらくこの世に一人もいない。もしそういう人間がいるのだとしたら、それはその人間の人生ではない。<u>その人生</u>は他人から与えられたものに過ぎない。
+五十歳の時には部長になっている。これは今という現在地から見た目標であろう。目標をもつことはも
+ちろん大切なことだ。しかし、その目標へたどり着く道は決して一本ではない。五十歳という現在地に立った時、もし部長になっていなければどうするのか。一枚の地図しか持っていない人、あるいは決して地図を書き変えようとしない人は、そこで人生の現在地を見失ってしまうだろう。「今、自分はこの場所にいるはずなのに、全く違う所に来てしまった」と、そんな思いにとらわれてしまい、行くべき道も見失ってしまうのである。
+地図をもたない人生が不安であるならば、地図をもてばいいだけのことだ。しかし、その一枚の地図に
+こだわってはならない。常に現在地を確認しながら、どんどん地図を書き変えていくことだ。
+少し脇道に入ってしまったのなら、その脇道を歩いてみればいい。無理をして元の道に戻ろうとして
+も、余計に迷うだけだ。脇道を歩いているうちに、いつの間にか元の道に戻ることもあるだろうし、また別の大通りに出会うこともあるだろう。人生には数え切れないほどの道があることを知っておいたほうがいい。今いる場所さえしっかりと認識できていれば、人はどんな道だって歩いていくことができるものだ。
+(立松平和『人生の現在地――まだまだ迷っているぞ、私は。』による)
+(注1)なぞらえられる:たとえられる (注2)誰しも:誰でも
+(注3)道程:ここでは、道 (注4)昇進する:出世する
+(注5)~を見失う:~がわからなくなる (注6)とらわれる:縛られる
+(注7)認識できる:わかる
+--- Bản dịch tiếng Việt của web ---
+Cuộc đời được ví như một chuyến phiêu lưu ( đời ng là một hành trình )
+Con người đang bước đi trên một hành trình mà không có bản đồ gọi là cuộc đời. Bất kể ai cũng như vậy và đó tư thế, dáng dấp rất tự nhiên của một con người ( đã là con ng thì ai cũng như vậy). Không có bản đồ trong cuộc đời. Ấy vậy mà con người lại luôn muốn có được một bản đồ cuộc đời của họ. Bởi việc đi trong bóng tối thì bất an nhưng chúng ta không có sự lựa chọn nào khác. Bởi vì chúng ta không muốn cảm nhận sự sợ hãi khi bị lạc đường nên chúng ta luôn muốn có dc một bản đồ cuộc đời mình.
+Và trên bản đồ của mình, một hành trình mà tự bản thân mong muốn như là 1 bản thiết kế của cuộc đời được vẽ ra. Mình sẽ kết hôn ở tuổi 30 và có hai con khi ba mươi lăm. 40 tuổi sẽ trở thành trưởng phòng  và đến năm 50 tuổi, bằng cách nào đó phải được thăng chức thành trưởng bộ phận.
+(lược bỏ)
+Việc nếu có thể đi theo giống như thế, trên con đường được vẽ trên bản đồ cuộc đời của mình, thì ko bao giờ có chuyện đơn giản dễ dàng đến như thế. Nếu có thể đi thẳng mà không bị chệch sang đường khác lần nào thì có lẽ cọn người đã chẳng có gì phải phiền lòng trong cuộc đời. Có lẽ chẳng có một ai trên thế gian này có được một cuộc đời như vậy. Nếu có một người như vậy, thì đó không phải là cuộc đời của người đó. Đó chỉ là cuộc đời được ban tặng từ người khác mà thôi ko hơn ko kém.
+Chúng ta trở thành trưởng bộ phận khi 40 tuổi. Đây có thể là mục tiêu nhìn thấy từ vị trí hiện tại. Việc sống có mục tiêu là điều quan trọng. Thế nhưng, con đường để đạt dc mục tiêu đó thì tuyệt đối ko chỉ có một. Khi bạn ở vị trí hiện tại là 40 tuổi giả sử lúc đó bạn không phải là trưởng bộ phận thì bạn sẽ thế nào? Những người chỉ có một bản đồ, hoặc nhất quyết không chịu vẽ lại thay đổi bản đồ thì sẽ đánh mất,  mất dấu vị trí hiện tại của họ trong cuộc đời. Nếu bạn bị bó buộc trong suy nghĩ "Hiện tại,  đáng lẽ tôi phải ở nơi này vậy mà tôi đã đến một nơi hoàn toàn khác", thì bạn cũng sẽ không biết mình nên đi đâu.
+Nếu bạn thấy bất an về một cuộc đời không có bản đồ, thì chỉ là việc nếu có bản đồ thi tốt. Thế nhưng, bạn không nên suy nghĩ quá nhiều về một tờ bản đồ đó. Hãy nên vừa xác định vị trí hiện tại thường xuyên vừa liên tục vẽ và thay đổi bản đồ đó.
+Nếu bạn nỡ đi nhầm vào đường rẽ một chút, hãy thử đi theo đường đó cũng được. Nếu bạn cố ép mình trở lại con đường ban đầu, bạn sẽ chỉ bị lạc hơn mà thôi. Trong lúc bạn đi tiếp con đường đó thì có thể bạn sẽ quay lại được con đường lúc đầu từ lúc nào không hay hoặc bạn có thể gặp một con đường to khác. Chúng ta nên biết rằng có rất nhiều con đường trong cuộc đời chúng ta., nhiểu đến độ ko đếm xuể. Nếu con người ngay cả vị trí hiện tại của minh cũng nhận thức dc rõ ràng xem mình đang ở đâu trên bản dồ cuộc đời thì có thể bước đi trên bất cứ con đường nào.
+--- Câu 71 ---
+Câu đề: 筆者によると、なぜ人は人生の地図をもとうとするのか。
+  1. 人間として自然な姿だから
+  2. 希望通りの人生を送りたいから
+  3. 行くべき道がわからないと不安だから
+  4. 早く目標に到達しないと不安になるから
+ĐÁP ÁN CHÍNH THỨC: 3 (行くべき道がわからないと不安だから)
+Web dịch câu hỏi: 71. Tại sao mọi người muốn có được một bản đồ của cuộc đời họ?
+Web lời giải ngắn: Đáp án đúng là ③: Vì không biết nên đi con đường nào nên họ thấy bất an
+--- Câu 72 ---
+Câu đề: <u>その人生</u>とは、どのような人生か。
+  1. 地図に頼らずにまっすぐに歩む人生
+  2. 地図通りの道を歩む人生
+  3. 他人と同じような道を歩む人生
+  4. 道に迷いながら歩んでいく人生
+ĐÁP ÁN CHÍNH THỨC: 2 (地図通りの道を歩む人生)
+Web dịch câu hỏi: 72.その人生とは ( cuộc đời như thế) là cuộc đời như nào?
+Web lời giải ngắn: Đáp án đúng là ②: Cuộc đời đi theo con đường có bản đồ
+--- Câu 73 ---
+Câu đề: この文章で筆者が最も言いたいことは何か。
+  1. たくさんの地図を用意しておけば、人生で道に迷う心配がない。
+  2. 人生は現在地さえわかっていれば、新たな道を進むことができる。
+  3. 人生は行き先を決めれば、道に迷わずに自身の力で歩んでいける。
+  4. 人生の可能性を広げるには、地図にない道を進むべきだ。
+ĐÁP ÁN CHÍNH THỨC: 2 (人生は現在地さえわかっていれば、新たな道を進むことができる。)
+Web dịch câu hỏi: 73. Ở đoạn văn này, tác giả muốn nói điều gì nhất
+Web lời giải ngắn: Đáp án đúng là ②: Cuộc đời nếu  biết vị trí hiện tại, thì có thể đi vào con đường mới
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 右のページは、ある大学の公開講座の案内である。下の問いに対する答えとして最もよいものを、1・2・3・4 から一つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+影山大学 経済学部・商学部
+無料公開講座のご案内
+公開講座一覧(講座の詳しい内容は、裏面をご覧ください)
+____
+講座名 日程 時間 実施キャンパス 実施する学部
+____
+日本経済の現状 7/2(日)、 14:00~
+1 北影山 経済学部
+[全2回] 7/9(日) 16:30
+____
+比較経営論 7/15(土)~ 13:00~
+2 影山 商学部
+[全3回] 7/17(月) 17:15
+____
+国際金融論 7/26(水)、 18:00~
+3 影山 経済学部
+[全2回] 8/2(水) 19:30
+____
+経済統計データの分析 7/29(土)、 9:00~
+4 影山 経済学部
+[全2回] 8/5(土) 17:00
+____
+組織行動学 8/21(月) 13:45~
+5 北影山 商学部
+[全2回] 8/22(水) 16:15
+____
+社会政策と経済政策 9/7(水)、 10:00~
+6 影山 経済学部
+[全2回] 9/14(木) 12:30
+____
+ 受講は、高校生以上の方ならどなたでも可能です。 各講座、定員は30名となっています。申込・受付について 郵送、または影山キャンパス経済学部事務所窓口で受け付けます。(申込者多数の場合、抽選) 諦め切りは、各講座初回の2週間前となります。 裏面の「公開講座申込書」にご記入の上、ご提出ください。複数の講座を希望される場合も、申込書
+は1枚でお願いします。
+ 各講座初回 1 週間前までに、受講できるかどうかを文書で通知しますので、お申し込み時に返信用の
+封筒1枚(長形3号)[120x235mm]もご提出ください。封筒には82円分の切手をはり、住所と氏名をご記入ください。
+<u>聴解</u>
+問題1 では、まず質問を聞いてください。それから話を聞いて、問題用紙の(1)から(4)の中から、最もよいものを
+一つ選んでください。
+1 番
+1 しょくば体験の予定表を配る 2 パスワードをさいせっていする3 報告書を書く 4 新しい座席表を作る
+2 番
+1 申込書を窓口に出す 2 申込書を郵送する3 はがきで申し込む 4 申込書をメールで送る
+3 番
+1 店のスタッフにさつえいきょかを取る 2 客にさつえいの日の来店を呼びかける3 ケーキをしょうかいする一言を考える 4 新しいきせつのケーキを売り出す
+4 番
+1 会場を予約する 2 食べ物を注文する3 プログラムの内容を決める 4 交流会の日をれんらくする
+5 番
+1 アンケートの質問の数を減らす 2 アンケートの回答時間を計る
+3 アンケートの回答形式を変える 4 アンケートの回答者の数を増やす問題2 では、まず質問を聞いてください。そのあと、問題用紙のせんたくしを読んでください。読む時間があります。それから
+話を聞いて、問題用紙の(1)から(4)の中から、最もよいものを一つ選んでください。
+1 番
+1 子どものおべんとうを作るついでだから 2 えいようのバランスがよい食事にしたいから3 昼休みの時間をゆうこうに使いたいから 4 食費をせつやくしたいから
+2 番
+1 好きなはいゆうが出ているところ 2 ストーリーてんかいが面白いところ3 ぶたいになっている町がみりょくてきなところ 4 最後に流れる歌がいいところ
+3 番
+1 働く場所が不足している問題 2 高齢者をかいごする人が不足している問題3 小児科の医師が不足している問題 4 ほいくしょが不足している問題
+4 番
+1 女の社員が商品を思いついたから 2 課長が会議に出られないから3 女の社員に商品を説明する経験をさせたいから 4 女の社員はプレゼンテーションが上手だから
+5 番
+1 日常からかいほうされること 2 達成感が得られること3 自然を味わえること 4 足腰がきたえられること
+6 番
+1 めずらしい動物に会えるようになったから2 動物に直接えさをあたえられるようになったから3 動物が歩くすがたを近くで見られるようになったから4 夜の動物の行動が見られるようになったから
+問題3 では、問題用紙に何も印されていません。この問題は、全体としてどんな内容かを聞く問題です。話の前に質問はありません。まず話を聞いてください。それから、質問とせんたくしを聞いて、(1)から(4)の中から、最もよいものを一つ選んでください。
+―メモ―
+____
+1 2 3 4 5
+________
+問題4 では、問題用紙に何もいんさつされていません。まず文を聞いてください。それから、それに対する返事を聞いて、
+(1)から(3)の中から、最もよいものを一つ選んでください。
+―メモ―
+___________
+1 2 3 4 5 6 7 8 9 10 11 12
+______________________
+問題5 では長めの話を聞きます。問題用紙にメモをとってもかまいません。1 番、2 番問題用紙に何も印刷されていません。まず話を聞いてください。それから、質問とせんたくしを聞いて、(1)から(4)の中から、最もよいものを一つ選んでください。
+―メモ―
+__
+1 2
+____
+3 番まず話を聞いてください。それから、二つの質問を聞いて、それぞれ問題用紙の(1)から(4)の中から、最もよいものを一つ選んでください。質問1
+1 きらきらチケット 2 にこにこチケット3 わくわくチケット 4 どきどきチケット
+質問2
+1 きらきらチケット 2 にこにこチケット3 わくわくチケット 4 どきどきチケット
+--- Bản dịch tiếng Việt của web ---
+Đại học Kageyama Khoa kinh tế - Ngành khoa học thương mại
+Thông tin các khóa học mở miễn phí
+Danh sách các khóa hoặc cho mọi đối tượng  (Chi tiết của khóa học xin xem ở mặt sau)
+Đối tượng tham gia: Từ học sinh trung học phổ thông trở lên đều có thể tham gia
+Tất cả các khóa học số người quy định là 30 người
+Về việc đăng ký, tiếp nhận
+Sẽ tiếp nhận qua đường bưu điện hoặc tại quầy tiếp khách văn phòng khoa kinh tế của trường Kageyama (trường hợp có quá nhiều người đăng ký sẽ tiến hành bốc thăm)
+Hạn chót: trước 2 tuần bắt đầu các khóa học
+Hãy viết vào đơn xin tham gia khóa học ở mặt sau và nộp lại. Nếu muốn tham gia nhiều khóa học thì xin hãy viết vào 1 đơn
+Nhà trường sẽ thông báo bằng văn bản về việc có thể tham gia được hay không trước 1 tuần trước khi bắt đầu các khóa học. Vì vậy xin hãy nộp 1 phong bì (120x235mm) để dùng cho việc phản hồi khi nộp hồ sơ. Hãy dán tem và viết tên, địa chỉ vào phong bì.
+--- Câu 74 ---
+Câu đề: 高校生のエミリさんは公開講座を受けてみようと考えている。7月25日から8月30日の間に行われる
+経済学部が実施する講座で、会場が影山キャンパスのものがいい。エミリさんに合うのはどの講座か。
+  1. 1と3と4と6
+  2. 3と4と6
+  3. 3と4
+  4. 4のみ
+ĐÁP ÁN CHÍNH THỨC: 3 (3と4)
+Web dịch câu hỏi: Emily (THPT) muốn học khóa của Khoa Kinh tế từ 25/7 đến 30/8, địa điểm cơ sở Kageyama: khóa 3 (26/7, 2/8) và 4 (29/7, 5/8).
+Web lời giải ngắn: Đáp án đúng là ③: 3と4. Chọn 3: 3と4.
+--- Câu 75 ---
+Câu đề: 会社員のバコさんは二つの講座に申し込みたいと思っている。申し込みは、直接事務所窓口に行く
+つもりだ。バコさんが提出しなければならないものは何か。
+  1. 公開講座申込書1枚のみ
+  2. 公開講座申込書2枚のみ
+  3. 公開講座申込書1枚と返信用の封筒1枚
+  4. 公開講座申込書2枚と返信用の封筒1枚
+ĐÁP ÁN CHÍNH THỨC: 3 (公開講座申込書1枚と返信用の封筒1枚)
+Web dịch câu hỏi: Bako đăng ký hai khóa tại quầy: chỉ cần một đơn đăng ký (dù nhiều khóa) và một phong bì hồi âm.
+Web lời giải ngắn: Đáp án đúng là ③: 公開講座申込書1枚と返信用の封筒1枚. Chọn 3: 公開講座申込書1枚と返信用の封筒1枚.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

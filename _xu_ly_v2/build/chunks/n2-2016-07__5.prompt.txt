@@ -1,0 +1,158 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2016 (n2-2016-07)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 45 ---
+Câu đề: 一人暮らしを始めたころは、料理も洗濯もすべて自分でするのが大変で、これまでずっと
+＿ ＿ ★ ＿ 。
+  1. 環境にいたか
+  2. 毎日だった
+  3. どんなに恵まれた
+  4. と感じさせられる
+ĐÁP ÁN CHÍNH THỨC: 4 (と感じさせられる)
+Web dịch câu hỏi: Khi bắt đầu cuộc sống một mình, thật vất vả khi tất cả mọi việc như nấu ăn, giặt giũ tôi đều phải tự làm, những ngày tháng đó khiến tôi bị cảm thấy từ trước đến thời điểm đó hóa ra mình đã từng được ở trong môi trường, hoàn cảnh sung sướng may mắn như thế nào
+Web lời giải ngắn: 3-1-4-2
+--- Câu 46 ---
+Câu đề: このお菓子はとても簡単に作れるから初心者でも失敗する ＿ ＿ ★ ＿ 友人の話を聞いて、作ってみようと思った。
+  1. ことは
+  2. という
+  3. ない
+  4. まず
+ĐÁP ÁN CHÍNH THỨC: 3 (ない)
+Web dịch câu hỏi: Tôi đã nghe bạn kể là bánh này có thể làm được rất đơn giản, dù là người mới đầu làm cũng không có chuyện thất bại nên tôi đã định làm thử
+Web lời giải ngắn: 1－4－3－2
+まずない=ありえない、絶対にないという意味です。
+「たぶんそんなことはないだろう」という意味になりますね。
+彼が映画に行くことはまずない。
+He seldom, if ever, goes to the movies.
+彼が本を読むことはまずない。
+He seldom, if ever, reads a book.
+--- Câu 47 ---
+Câu đề: 近所のスーパーの隣にはクリーニング屋がある。スーパーもクリーニング屋も私が
+＿ ＿ ★ ＿ 助かる。
+  1. 開いていて
+  2. 買い物するついでに
+  3. 預けた服を取りに行けるのが
+  4. 仕事から帰る時間でも
+ĐÁP ÁN CHÍNH THỨC: 2 (買い物するついでに)
+Web dịch câu hỏi: Có cửa hàng giặt là quần áo ở siêu thị gần nhà, ở siêu thị cũng có tiệm giặt nên dù tôi đi làm về thì vẫn mở cửa nên tôi có thể vừa mua sắm, vừa có thể đi lấy quần áo gửi giặt
+Web lời giải ngắn: 4-1-2-3
+--- Câu 48 ---
+Câu đề: 薬を正しく ＿ ＿ ★ ＿ 状態を悪化させてしまう危険もある。
+  1. 効果が
+  2. 飲まないと
+  3. 得られるはずの
+  4. 得られないだけでなく
+ĐÁP ÁN CHÍNH THỨC: 1 (効果が)
+Web dịch câu hỏi: Thuốc nếu không uống đúng thì không chỉ không có hiệu quả mà còn có nguy hiểm khiến cho tình trạng trở lên xấu đi.
+Web lời giải ngắn: 2-3-1-4
+--- Câu 49 ---
+Câu đề: いつ行っても長い行列ができているラーメン屋なのに ＿ ＿ ★ ＿ だ。
+  1. 行ったから
+  2. 何時ごろがすいているか
+  3. 事前に確認してから
+  4. 今回あまり並ばないで済んだのは
+ĐÁP ÁN CHÍNH THỨC: 3 (事前に確認してから)
+Web dịch câu hỏi: Cửa hàng ramen đó lúc nào tôi đi cũng xếp hàng dài nhưng lần này tôi không phải xếp hàng lâu vì trước khi đi tôi đã xác nhận khi nào vắng
+Web lời giải ngắn: 4-2-3-1
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、 <u>（50）</u> から <u>（54）</u>の中に入る最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+以下は、留学生の作文である。
+25時
+ロベズエドガー
+先日、サッカーの日本代表が海外で試合を行い、その試合が深夜にテレビで生中継された。生中継が
+始まる前に、放送は何時からか確認しようとインターネットで調べて驚いた。あるサイトに「金曜25時放送」と書いてあったのだ。一日は（50）。知人に聞いて、「金曜 25 時」というのは土曜の午前1時のことだと知った。「25 時」のような表現は、店の営業時間の掲示などでも見るという。なぜ、午前1時を「25 時」と表現するのだろうか。
+（51）表現を使い始めたのはテレビ局だとする説が有力だ。日本の多くのテレビ局では、朝4時前後に
+一日の放送が始まり、そこからの24 時間を一日と考える。つまり、テレビ局にとっては、夜の0時が一日の終わりではない。22 時、23時ときたら、その次は0時ではなく24時で、午前1時は25時なのである。このようにして「25 時」という表現が（52）。
+現代の日本社会は夜型化が進み、午前0時を過ぎても活動している人が多い。だから、午前0時を過
+ぎても「今日」は続く。（53）、「起きてから寝るまでが今日」だと考えれば、翌日の午前1時ではなく、その日の25 時と表現したほうが的確かもしれない。私も、土曜の午前1時に見た番組は金曜の夜に見たという感じがするので、金曜 25時と考えたほうが実際の感覚に近い気もする。生活の夜型化と「寝るまでが今日」という考え方が、24時間しかない一日に「25時」を（54）。
+<u>読解</u>
+--- Bản dịch tiếng Việt của web ---
+Ngày hôm trước, đội tuyển bóng đá quốc gia Nhật Bản tham gia thi đấu tại nước ngoài, trận đấu đó được truyền hình trực tiếp trên TV vào đêm khuya. Trước giờ truyền hình trực tiếp, tôi tra giờ phát sóng xem khi nào bắt đầu thì tôi đã ngạc nhiên. Có một trang web nọ ghi là phát sóng 25h ngày thứ 6. Một ngày chả phải là 24h thôi hay sao? (2) Khi tôi hỏi người quen thì được biết 25h thứ 6 chính là 1h sáng thứ 7. Cách diễn đạt 25h nghe nói cũng có thể nhìn thấy trên bản thông báo giờ kinh doanh làm việc của cửa hàng. Vậy tại sao người ta lại diễn đạt 1h sáng là 25h nhỉ?
+Có 1 giải thích phổ biến rằng đài truyền hình đã bắt đầu sử dụng cách diễn đạt như vậy (1). Nhiều đài truyền hình ở Nhật việc phát sóng của 1 ngày thường bắt đầu khoảng 4h sáng, và họ sẽ nghĩ là 24h 1 ngày bắt đầu tính từ lúc đó. Tóm lại, đối với đài truyền hình, 0h đêm không phải là kết thúc của 1 ngày. Nhắc đến 22h, 23h thì tiếp đó không phải là 0h mà là 24h và 1h sáng là 25h. ( 1)
+Có vẻ cách biểu thị 25h đã dc được sinh ra theo cách này. ( 4)
+Xã hội Nhật bản hiện tại đang theo xu hướng hoạt động về đêm, có rất nhiều người làm việc dù đã qua 0 giờ sáng. Vì vậy, dù giờ đã hơn 0 giờ sáng nhưng “ ngày hôm nay” vẫn tiếp diễn. Quả thât, nếu nghĩ là “từ lúc thức dậy đến lúc đi ngủ là 1 ngày”, nên diễn đạt là 25h giờ ngày hôm đó hơn là 1h sáng ngày hôm nay thì có vẻ chính xác hơn. Bản thân tôi những chương trình đã xem vào lúc 1h sáng thứ 7 thì tôi lại có cảm giác là minh đã xem vào đêm ngày thứ 6, nên cách nghĩ 25h ngày thứ 6 có cảm giác khá gần với thực tế (3)
+Có lẽ cuộc sống hoạt động về đêm và cách suy nghĩ rằng “Tới lúc ngủ mới kết thúc một ngày hôm nay” đã tạo ra 25 cho một ngày chỉ có 24h chăng, ( đã tạo ra khái niệm một ngày không chỉ có 24h mà tận 25h chăng? ( 2)
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 24時間なのか
+  2. 24時間ではないのか
+  3. 24時間といえるか
+  4. 24時間だっただろうか
+ĐÁP ÁN CHÍNH THỨC: 2 (24時間ではないのか)
+Web dịch câu hỏi: Chỗ trống 50 là mệnh đề nghi vấn: "có phải không đúng 24 giờ".
+Web lời giải ngắn: Đáp án đúng là ②: 24時間ではないのか. 24時間ではないのか. Chọn 2.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. こういう
+  2. それ以外の
+  3. 同じ
+  4. 次のような
+ĐÁP ÁN CHÍNH THỨC: 1 (こういう)
+Web dịch câu hỏi: Chỉ cái được nêu ngay sau: "như sau/ như thế này".
+Web lời giải ngắn: Đáp án đúng là ①: こういう. こういう. Chọn 1.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 生まれることになっている
+  2. 生まれたとしよう
+  3. 生まれるといわれていた
+  4. 生まれたらしい
+ĐÁP ÁN CHÍNH THỨC: 4 (生まれたらしい)
+Web dịch câu hỏi: Đặt giả định "giả sử đã sinh ra".
+Web lời giải ngắn: Đáp án đúng là ④: 生まれたらしい. 生まれたらしい: nghe nói/có vẻ đã sinh ra (suy đoán dựa trên thông tin). Chọn 4.
+--- Câu 53 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. ただ
+  2. 一方
+  3. 確かに
+  4. それでも
+ĐÁP ÁN CHÍNH THỨC: 3 (確かに)
+Web dịch câu hỏi: Mở đầu câu dẫn nhượng bộ: "Quả thật ...".
+Web lời giải ngắn: Đáp án đúng là ③: 確かに. 確かに. Chọn 3.
+--- Câu 54 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 作ったからだ
+  2. 作ったのだろう
+  3. 作ったこともある
+  4. 作ったほどだ
+ĐÁP ÁN CHÍNH THỨC: 2 (作ったのだろう)
+Web dịch câu hỏi: Câu giải thích lý do/ phỏng đoán: "có lẽ vì đã làm".
+Web lời giải ngắn: Đáp án đúng là ②: 作ったのだろう. 作ったのだろう. Chọn 2.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

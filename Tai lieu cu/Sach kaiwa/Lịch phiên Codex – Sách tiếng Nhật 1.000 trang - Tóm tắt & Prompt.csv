@@ -1,0 +1,15 @@
+﻿Tổng số phiên,158
+Sol 6.2 · medium,120
+Astra 6.2 · medium,14
+Astra 6.2 · high,24
+Đã xong,0
+Tiến độ,0%
+,
+Dự phòng,"Thêm khoảng 10–15 phiên Sol 6.2 · low để sửa lỗi máy móc do check.py báo (thiếu mục, Romaji, lệch số từ). Không dùng low để viết nội dung."
+Sửa BLUEPRINT,P3-C06 ghi 14 trang nhưng 6.720 từ: dùng 5.880 từ (14 × 420) để Phần P3 khớp 150 trang.
+Thứ tự,Làm đúng thứ tự STT. P1-C05 (test đầu vào) và P9-C04 (phụ lục) để cuối vì phải dựa vào nội dung đã viết.
+,
+Prompt phiên A (viết mục 0–5),"Đọc AGENTS.md và STATE.md. Viết mục 0–5 của chương {MÃ} vào chapters/{MÃ}.md, đúng đặc tả của chương này trong BLUEPRINT.md (Phần 4). Không viết nội dung của chương khác; khái niệm ngoài phạm vi chỉ trỏ '→ Px-Cyy'. Đăng ký lỗi mới vào ERRORS.md, mẫu câu mới vào PATTERNS.md."
+Prompt phiên B (viết mục 6–10),"Đọc AGENTS.md, STATE.md và chapters/{MÃ}.md (đã có mục 0–5). Viết tiếp mục 6–10 theo hệ bài tập 7 tầng, đủ số lượng tối thiểu. Chạy python scripts/check.py chapters/{MÃ}.md và sửa đến khi qua. Cập nhật STATE.md: chương đã xong, số từ, từ vựng N2–N1 đã dùng làm ví dụ."
+Prompt soát chương khó,"Đọc AGENTS.md và chapters/{MÃ}.md. Soát từng câu tiếng Nhật: chia thể, trợ từ, 敬語, độ tự nhiên của câu ✅/◎, đáp án. Kiểm tra ranh giới theo BLUEPRINT. Chỉ sửa chỗ sai, ghi danh sách đã sửa vào STATE.md, không viết lại chương."
+Prompt soát Phần,"Đọc STATE.md, ERRORS.md, PATTERNS.md và các file chapters/P{n}-*.md. Tìm ví dụ trùng giữa các chương, mã lỗi định nghĩa hơn một lần, liên kết chéo trỏ sai, chương lệch số từ quá ±5%. Soát mẫu 3 đoạn tiếng Nhật mỗi chương. Sửa trực tiếp và ghi báo cáo vào STATE.md."

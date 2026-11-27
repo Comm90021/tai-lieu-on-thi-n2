@@ -1,0 +1,220 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2012 (n2-2012-07)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・ 3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)
+僕は学校が好きだった。毎日わくわくしながら学校に通ったものだ。学校にはいやな
+奴も大勢いたが、好きな友達がそれ以上たくさんいたからである。向こうは僕のことをどう思っていたのかは分からないが、構わなかった。僕はかってに彼らのことを友達だと思っていたのである。
+友達を作る、とよく言う。あの頃先生や親は僕によく「いい友達をいっぱい作りなさ
+い。」と言っていた。僕は彼らがそう言うたびに1「<u>それは違う。</u>」と心の中で反発したものだった。友達は作るものじゃない、と今でも思っている。友達を作るなんて第一友達に対して失礼だと思った。第二に作った友達は偽物のような気がしたのだ。
+僕は友達は作るものではなく、自然に出来るものなのだと思う。僕にも友達が出来なく
+て辛い時期があったけれど、僕は決して友達を作ろうとはしなかった。つまり無理して誰かに合わせたりしてつきあうことはなかったのだ。僕はいつも自然にしていた。大人になってから、ああ、あの頃あいつは僕の友達だったのだな、と思い知らされた奴もいた。その頃は喧嘩ばっかりしていたからである。後になってそうやって分かる友達もまたいいものだ。
+(中略)大人になった今、僕は学校を失ってしまった。毎日楽しみにしていた学校はもうない。
+社会にでてから今日まで、僕は孤独に仕事をしてきた。それでも一生懸命仕事がやれたのは、ふりかえると僕には素晴らしい仲間たちが大勢いたからなのだ。2<u>彼ら</u>と過ごした自然な日々は、僕の人生において大いなる大地となっている。そして僕はそこからすくすくと伸びる一本の木なのだ。僕の根っこは彼らと繋がり、僕は空を目指している。
+(辻仁成『そこに僕はいた』による)
+(注1) 反発する:返抗して、受け付けない (注2)思い知らされる:強く思わされる
+--- Bản dịch tiếng Việt của web ---
+Tôi đã rất yêu thích trường học. Hàng ngày tôi đã đến trường một cách phấn khởi. Mặc dù trong trường có rất nhiều thằng đáng ghét, nhưng mà những người bạn mà tôi yêu quý thì có nhiều hơn thế. Tôi không biết bọn họ nghĩ gì về con người tôi nhưng tôi chẳng quan tâm. Tôi đã ích kỉ nghĩ bọn họ là những người bạn của tôi.
+Tôi hay nói rằng sẽ làm bạn. Khi đó, bố mẹ và thầy cô nói với tôi rằng “hãy làm bạn với nhiều người bạn tốt nhé”. Hễ bọn họ nói như vậy thì trong thâm tâm tôi không chấp nhận được và cho rằng “điều đó không phải như thế”. Ngay cả bây giờ cũng vậy tôi luôn nghĩ rằng bạn bè không phải là thứ tạo ra được. Thứ nhất việc tạo ra bạn bè thì thật là mất lịch sự với những người bạn quan trọng. Thứ hai bạn bè được tạo ra có cảm giác như là thứ giả tạo.
+Tôi cho rằng bạn bè không phải là thứ mình tạo ra mà đó chíng là thứ có được một cách tự nhiên. Ngay bản thân tôi cũng vậy có những thời kỳ rất buồn bã vì không có bạn bè nhưng tôi đã nhất quyết không có ý định kết bạn. Nói tóm lại, tôi đã không gượng ép mình phải giao tiếp hay hòa hợp làm vừa lòng một ai đó. Tôi luôn để một cách tự nhiên. Khi lớn lên, cũng có thằng bạn được tôi nghĩ rằng à cái thằng hồi đó mới chính là bạn của mình. Bởi vì hồi đó toàn cãi cọ nhau. Sau này thì đứa mà hiểu mình như thế lại tốt.
+Khi đã trưởng thành như bây giờ, tôi đã đánh mất trường học. Cái trường học mà một thời tôi đã mong mỏi được đi học thì không còn nữa. Từ khi ra ngoài xã hội đến hôm nay tôi đã làm việc một cách cô độc. Tuy nhiên, việc tôi đã có thể làm việc chăm chỉ, khi nhìn lại tôi biết là nhờ đã từng có được rất nhiều những người bạn tuyệt vời. Hàng ngày sống với họ một cách tự nhiên như vậy đã trở thành một vùng đất rộng lớn tuyệt vời trong cuộc đời của tôi. Và tôi chính là một cái cây nhanh chóng vươn lên từ vùng đất đó. Cái rễ cây của tôi gắn liền với họ và tôi đang hướng đến bầu trời.
+Trong bài có viết “điều đó không phải như thế”, điều đó có nghĩa là gì?
+Bạn bè thật sự sẽ không phải là thứ được làm ra mang tính ý đồ.
+Cho dù không kết bạn mới vẫn có đủ bạn.
+Việc tạo ra những người bạn tốt nó không hề đơn giản như thế.
+Nếu cả hai không cùng nhau nghĩ là bạn bè thì không thể gọi là bạn bè thật sự.
+“họ” ở đây là ai?
+Là những người bạn đã gặp hồi học ở trường.
+Là những người bạn có liên quan đến công việc hay trường học.
+Là những người cùng làm việc.
+Là tất cả những người đã gặp trong cuộc đời.
+Đối với tác giả khi đã lớn lên thì bạn bè tồn tại như thế nào?
+Ở bên cạnh mình và bảo vệ mình.
+Hỗ trợ tinh thần cho mình ngay cả bây giờ.
+Từ khoá nằm ở đoạn cuối
+Chính lúc cô độc lại được nhớ đến.
+Ngay cả bây giờ cũng ở cùng nhau và cùng nhau trải nghiệm.
+--- Câu 60 ---
+Câu đề: 1「<u>それは違う</u>」とあるがどういうことか。
+  1. 本当の友達は、決して意図的に作るものではない。
+  2. 新しく友達を作らなくても、すでに友達は十分にいる。
+  3. いい友達を作ることは、それほど簡単なことではない。
+  4. 互いに友達だと思えなければ、本当の友達とは言えない。
+ĐÁP ÁN CHÍNH THỨC: 1 (本当の友達は、決して意図的に作るものではない。)
+Web dịch câu hỏi: "Không phải như vậy": bạn thật sự không bao giờ do cố ý mà có.
+Web lời giải ngắn: Đáp án đúng là ①: 本当の友達は、 決して意図的に作るものではない。. Chọn 1: 本当の友達は、決して意図的に作るものではない.
+--- Câu 61 ---
+Câu đề: 2<u>彼ら</u>とは誰のことか。
+  1. 学校にいた頃に出会った友達
+  2. 学校や仕事で繋がっている友達
+  3. 一緒に仕事をしてきた人たち
+  4. 人生で出会ったすべての人たち
+ĐÁP ÁN CHÍNH THỨC: 1 (学校にいた頃に出会った友達)
+Web dịch câu hỏi: "Họ" là những người bạn gặp hồi còn đi học.
+Web lời giải ngắn: Đáp án đúng là ①: 学校にいた頃に出会った友達. Chọn 1: 学校にいた頃に出会った友達.
+--- Câu 62 ---
+Câu đề: 大人になった筆者にとって、友達とはどのような存在か。
+  1. そばにいて見守ってくれている。
+  2. 今でも心の支えになってくれている。
+  3. 孤独になったときこそ思い出される。
+  4. 今も一緒にいて多くの経験を共にしている。
+ĐÁP ÁN CHÍNH THỨC: 2 (今でも心の支えになってくれている。)
+Web dịch câu hỏi: Với tác giả khi đã lớn, bạn bè vẫn là chỗ dựa tinh thần.
+Web lời giải ngắn: Đáp án đúng là ②: 今でも心の支えになってくれている。. Chọn 2: 今でも心の支えになってくれている.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+人間の顔には、いろいろな特徴があります。毛がないというのがその一つ、そしてもう
+一つの特徴は、顔が非常に柔らかいということです。特に口が柔らかいというのが人間の顔の特徴です。もともと口の役割は、食べ物を食べるということでした。しかも口でその食べ物をつかむことが必要ですから、顔の中でも口が一番前にないと食べられません。したがって、ほとんどの哺乳類では口が前にとび出しています。
+口にはもう一つの役割があります。相手を攻撃する道具としての口です。相手に噛みつ
+いて攻撃する。そのためにはやはり口は一番前にとび出ていて、しかも固くなければいけません。一番前にとび出ていて固い、それが普通の動物の口の特徴なのです。
+ところが、人間では、直立歩行をするようになって、口の役割が変わりました。なぜな
+ら、食べ物をつかむということは、直接口を使うのではなくて、手でできるようになったからです。食べ物を手でつかんで口のところまでもってくることによって、口は必ずしも( )。人間の口が進化の過程でだんだん引っ込んできたのはそのためです。
+さらに、直立歩行で手が自由になったために、相手への攻撃も手を使ってできるように
+なりました。その結果、攻撃の道具としての口の役割もだんだん失われてきました。必ずしも固い必要はない。柔らかくてもいい。こうして、口の周りがどんどん柔らかくなっていったのです。
+(原島博「演学への招待』による)
+(注1) 哺乳類:子を乳で育てる動物
+(注2) 進化:生物が発達によって長い間に変化すること
+--- Bản dịch tiếng Việt của web ---
+Trên khuôn mặt của chúng ta có rất nhiều đặc điểm. Không có lông cũng là 1 điểm, một điểm nữa đó là mặt của chúng ta rất là mềm mại. Đặc biệt, miệng mềm mại cũng là một nét đặc trưng của khuôn mặt. Ngay từ ban đầu chức năng của miệng là để ăn . Hơn nữa, vì cần thiết phải giữ thức ăn bằng miệng, nên ngay cả trong khuôn mặt miệng không ở phía trước nhất sẽ không ăn được. Bởi thế hầu hết những loài động vật cho con bú miệng đều nhô ra phía trước.
+Ở miệng còn có một vai trò nữa. Miệng như một công cụ để tấn công đối phương cắn và tấn công vào đối phương. Chính vì lý do này rõ ràng miệng phải ở phía trước và hơn nữa phải cứng chắc. Miệng nhô ra phía trước và cứng chắc đó là một đặc trưng của động vật thông thường.
+Thế nhưng, ở con người khi biết đi thẳng thì chức năng của miệng bắt đầu thay đổi. Tại sao lại nói như vậy là bởi vì việc giữ thức ăn không sử dụng trực tiếp bằng miệng nữa mà chuyển sang có thể sử dụng bằng tay. Nhờ vào việc dùng tay giữ thức ăn rồi đưa vào miệng nên miệng không nhất định (      ). Miệng của con người trong quá trình tiến hóa dần dần co lại là vì lý do đó.
+Hơn nữa, vì khi chúng ta đứng dậy đi thẳng thì tay trở nên tự do nên việc tấn công đối phương cũng có thể sử dụng bằng tay. Kết quả là chức năng của miệng như một công cụ để tấn công đối phương cũng dần mất đi. Nên nó không cần thiết phải cứng nữa. Mềm mại cũng được. Chính vì vậy vùng xung quanh miệng đã dần trở nên mềm mại.
+Đối với miệng của động vật có vú ngoại trừ con người là cái nào sau đây?
+Miệng trên khuôn mặt là cái cứng chắc nhất, nhưng dần được tiến hóa giống với con người.
+Vì miệng dùng để cắn đối phương, cắn đồ ăn nên miệng cứng và được nhô ra phía trước.
+Do loài động vật có vú có thể cho thức ăn vào miệng nhanh hơn những loài động vật khác nên miệng được nhô ra ở phía trước.
+Do quá trình tiến hóa nên miệng không nhất thiết phải là công cụ để tấn công đối phương.
+Dưới đây đáp án nào phù hợp để điền vào (   ).
+Cho dù không nhô ra phía trước cũng được.
+Cho dù không cứng và không cần co lại cũng được.
+Nó không còn là thứ để tấn công đối phương nữa.
+Nó không còn là thứ chỉ sử dụng cho việc ăn nữa.
+Đáp án nào dưới đây giải thích đúng nhất về lý do tiến hóa miệng của con người?
+Vì xung quanh miệng của con người so với động vật thì mềm hơn và nó không còn chở thành công cụ tấn công đối phương nữa.
+Có thể đứng dậy đi thẳng và dùng tay và chân tấn công đối phương.
+Động vật có vú đã trở nên dùng tay để ăn, không cần dùng miệng để giữ đồ ăn nữa.
+Có thể dùng tay khi giữ đồ ăn và khi tấn công đối phương.
+--- Câu 63 ---
+Câu đề: 人間以外の哺乳類の口について述べているのはどれか。
+  1. 口は顔の中で一番固いが、人間と同じように進化して引っ込んできた。
+  2. 相手を噛んだり食べ物をつかんだりするため、口は固く前にでている。
+  3. 食べ物を他の動物より早く口に入れるため、口が一番前に出ている。。
+  4. 進化の過程で口が必ずしも相手を攻撃する道具ではなくなってきた。
+ĐÁP ÁN CHÍNH THỨC: 2 (相手を噛んだり食べ物をつかんだりするため、口は固く前にでている。)
+Web dịch câu hỏi: Miệng của động vật có vú không phải người: cứng và nhô ra phía trước để cắn, tha thức ăn.
+Web lời giải ngắn: Đáp án đúng là ②: 相手を噛んだり食べ物をつかんだりするため、口は固く前にでている。. Chọn 2: 相手を噛んだり食べ物をつかんだりするため、口は固く前にでている.
+--- Câu 64 ---
+Câu đề: ( ) に入る文として適当なものはどれか。
+  1. 一番前にとび出ていなくてもよくなりました
+  2. 固くて引っ込んでいなくてもよくなりました
+  3. 相手を攻撃するためのものではなくなりました
+  4. 食べるためだけに使うものではなくなりました
+ĐÁP ÁN CHÍNH THỨC: 1 (一番前にとび出ていなくてもよくなりました)
+Web dịch câu hỏi: Câu điền: "Miệng không còn cần nhô ra phía trước nhất nữa".
+Web lời giải ngắn: Đáp án đúng là ①: 一番前にとび出ていなくてもよくなりました. Chọn 1: 一番前にとび出ていなくてもよくなりました.
+--- Câu 65 ---
+Câu đề: 人間の口が変化した理由について、正しく説明しているものはどれか。
+  1. 人間の口の周りは動物と比べて柔らかく、攻撃の道具にならなかったから
+  2. 直立歩行で手や足を使って相手を攻撃することができるようになったから
+  3. 哺乳類は手を使って食べるようになり、口でつかむ必要がなくなったから
+  4. 食べ物をつかんだり相手を攻撃したりするとき手を使うようになったから
+ĐÁP ÁN CHÍNH THỨC: 4 (食べ物をつかんだり相手を攻撃したりするとき手を使うようになったから)
+Web dịch câu hỏi: Miệng người thay đổi vì dùng tay để giữ thức ăn và tấn công.
+Web lời giải ngắn: Đáp án đúng là ④: 食べ物をつかんだり相手を攻撃したりするとき手を使うようになったから. Chọn 4: 食べ物をつかんだり相手を攻撃したりするとき手を使うようになったから.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)
+アサヒビールは子供の誕生日や運動会などのために休暇を取れる「子育て休暇」を導入
+した。中学校入学前の子供を持つ社員が対象で、子供が一人の場合は年 5 日、二人以上の場合は年10日まで休める。育児・介護休業法では、未就学児の病気・けがの看護を目的とする休暇の取得を認めている。アサヒは要件を育児全体に広げ、社員の子育てを後押しする。
+新制度は9月1日付で新設した。子供が3歳未満なら有給、3歳以上なら無給で休暇を
+取れる。理由は子供の誕生日や入学式のほか、PTA への参加など「育児全般に関する幅広い事由」とする。これまでは看護で休む際にも診断書や薬袋のコピーなどを証拠として提出する必要があったが、新制度は申請するだけで利用できる。
+新制度で育児中の女性社員の負担を軽減すると同時に、男性社員の育児参加を促す。育
+児・介護休業法に基づく休暇は育児をする女性のほとんどが取得しているものの、男性の取得率は 3%にとどまっている。同社には最大 2 年間を無給で休める育児休業制度もあるが、利用できる制度の選択肢を増やす必要があると判断した。
+(「子育て休暇」2007年9月5日付日本経済新聞による)
+(注1) 未就学児:小学校に入る前の子供 (注2) 要件:必要な条件
+(注3) PTA:学校の先生と父母の会
+--- Bản dịch tiếng Việt của web ---
+Công ty bia Asahi đã đưa khẩu hiệu “kỳ nghỉ nuôi dạy trẻ” tức là nghỉ phép để thực hiện đại hội thể thao hay tiệc sinh nhật,... cho trẻ em. Đối tượng là những nhân viên có con ở độ tuổi trước khi vào trường trung học, trường hợp người có 1 con thuộc độ tuổi đó thì 1 năm được nghỉ 5 ngày, trường hợp có 2 con ở độ tuổi đó thì 1 năm có thể được nghỉ đến 10 ngày. Với chế độ nghỉ nuôi dạy và chăm sóc trẻ chấp thuận cho nhân viên lấy ngày nghỉ phép với mục đích chăm sóc cho trẻ chẳng may bị ốm đua hay thương tích. Asahi đã mở rộng điều kiện cần thiết đến việc nuôi trẻ toàn diện, hỗ trợ việc chăm sóc trẻ cho cán bộ công nhân viên.
+Thể chế mới đã được thiết lập vào ngày 1 tháng 9. Với trẻ em dưới 3 tuổi thì bố mẹ có thể nghỉ phép có lương, còn trẻ trên 3 tuổi được nghỉ phép không lương. Lý do là để tham gia như là tiệc sinh nhật con, lễ nhập học, họp phụ huynh với giáo viên của trường,.. “ nhiều lý do liên quan đến nuôi trẻ toàn diện”. Cho đến bây giờ khi nghỉ để chăm sóc trẻ cũng cần thiết phải xuất trình bằng chứng như là copy phiếu khám bệnh hay đơn thuốc,...nhưng chế độ mới thì chỉ đăng ký là có thể sử dụng ngày nghỉ phép.
+Chế độ mới làm giảm đi gánh nặng về việc nuôi trẻ của nhân viên nữ, đồng thời thúc đẩy việc tham gia nuôi dạy trẻ của nhân viên nam. Ngày nghỉ theo chế độ nghỉ chăm sóc nuôi dạy trẻ thì hầu hết những nhân viên nữ đang nuôi trẻ đều có thể sử dụng ngày nghỉ, nhưng tỷ lệ được sử dụng của nam nhân viên nam chỉ dừng lại ở 3%. Trong cùng công ty cũng có chế độ nghỉ nuôi dạy trẻ đó là nhân viên có thể nghỉ phép không lương tối đa 2 năm, nhưng họ đã phán định cần thiết tăng thêm việc lựa chọn chế độ có thể sử dụng ngày nghỉ.
+要件ようけん「YẾU KIỆN」Yêu cầu; điều kiện tất yếu; điều kiện cần thiết
+PTA Hội phụ huynh học sinh
+Mục đích của “ kỳ nghỉ nuôi dạy trẻ” là gì?
+Từ việc hỗ trợ nuôi dạy trẻ cho nhân viên công ty có thể ngăn chặn việc giảm thiểu dân số ở Nhật.
+Do trẻ chưa vào tiểu học nên bố mẹ cần quan tâm đến trẻ.
+Gia tăng nhân viên sử dụng ngày nghỉ nuôi trẻ cho dù là nghỉ không lương sẽ nâng cao hiệu quả sản xuất.
+Nới lỏng điều kiện, tạo điều kiện cho nhân viên có thể dễ dàng nuôi dạy trẻ hơn nữa.
+Điều kiện cần thiết để có thể sử dụng ngày nghỉ nuôi dạy trẻ là gì?
+Cả vợ và chồng cùng đang làm trong công ty này.
+Nhân viên nam có con ở độ tuổi trước khi vào trường trung học.
+Nhân viên có trên 2 con học tiểu học.
+Nhân viên có con học đến tiểu học.
+Khi sử dụng ngày nghỉ phép này cần những thủ tục gì?
+Đăng ký kèm theo phiếu khám bệnh để chứng minh lý do nghỉ.
+Đăng ký kèm theo văn bản thông báo như là sự kiện ở trường học.
+Chỉ cần đăng ký mà không cần những thứ như là giấy chứng nhận để xuất trình.
+Nếu đăng ký kèm theo giấy chứng nhận tuổi của trẻ là được.
+--- Câu 66 ---
+Câu đề: 「子育て休暇」の目的は何か。
+  1. 社員の子育てを支援することで、日本の人口減をくい止めること
+  2. 子供が未就学児のうちから親が教育に関心を持つようにすること
+  3. 無給でも育児休暇を取る社員を増やし、生産の能率を上げること
+  4. 条件をゆるくし、社員がもっと子育てしやすいように助けること
+ĐÁP ÁN CHÍNH THỨC: 4 (条件をゆるくし、社員がもっと子育てしやすいように助けること)
+Web dịch câu hỏi: Mục đích "nghỉ nuôi con": nới điều kiện để nhân viên dễ nuôi con hơn.
+Web lời giải ngắn: Đáp án đúng là ④: 条件をゆるくし、社員がもっと子育てしやすいように助けること. Chọn 4: 条件をゆるくし、社員がもっと子育てしやすいように助けること.
+--- Câu 67 ---
+Câu đề: 「子育て体暇」を取るのに必要な条件はどれか。
+  1. 夫婦ともにこの会社に勤めている社員
+  2. 中学校入学前の子供がいる男性社員
+  3. 小学生の子供が二人以上いる社員
+  4. 小学生までの子供がいる社員
+ĐÁP ÁN CHÍNH THỨC: 4 (小学生までの子供がいる社員)
+Web dịch câu hỏi: Điều kiện: nhân viên có con đến tuổi tiểu học.
+Web lời giải ngắn: Đáp án đúng là ④: 小学生までの子供がいる社員. Chọn 4: 小学生までの子供がいる社員.
+--- Câu 68 ---
+Câu đề: この休暇を取るときに、どんな手続きが必要か。
+  1. 休暇の理由を証明する診断書などを添えて申請する。
+  2. 学校の行事等の通知文書のコピーを添えて申請する。
+  3. 提出する証明書などは不要で、申請すればよい。
+  4. 子供の年齢の証明書を添えて、申請すればよい。
+ĐÁP ÁN CHÍNH THỨC: 3 (提出する証明書などは不要で、申請すればよい。)
+Web dịch câu hỏi: Thủ tục: không cần nộp giấy chứng nhận, chỉ cần đăng ký.
+Web lời giải ngắn: Đáp án đúng là ③: 提出する証明書などは不要で、申請すればよい。. Chọn 3: 提出する証明書などは不要で、申請すればよい.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

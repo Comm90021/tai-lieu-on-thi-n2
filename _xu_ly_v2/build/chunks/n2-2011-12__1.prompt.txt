@@ -1,0 +1,135 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2011 (n2-2011-12)
+
+##### Mondai 1: 漢字読み / Cách đọc Kanji
+Lời dẫn: ____言葉の読み方として最もよいものを1・2・3・4から一つ選びなさい。
+--- Câu 1 ---
+Câu đề: この大学は<u>地元</u>の学生が多い。
+  1. ちげん
+  2. ちもと
+  3. じけん
+  4. じもと
+ĐÁP ÁN CHÍNH THỨC: 4 (じもと)
+Web dịch câu hỏi: Trường đại học này có rất nhiều sinh viên ở trong vùng này.
+Web lời giải ngắn: 地元(じもと):địa phương, trong vùng; このチームは地元で非常に人気がある。Đội bóng đó rất được yêu thích ở địa phương.
+--- Câu 2 ---
+Câu đề: 両国経済的に<u>密接</u>な関係にある。
+  1. ひっせつ
+  2. みつせつ
+  3. みっせつ
+  4. ひつせつ
+ĐÁP ÁN CHÍNH THỨC: 3 (みっせつ)
+Web dịch câu hỏi: Có mối quan hệ mật thiết mang tính kinh tế giữa hai nước.
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 3 ---
+Câu đề: 野菜にはビタミンが<u>豊富</u>に含まれている。
+  1. のうふ
+  2. ほうふう
+  3. ほうふ
+  4. のうふう
+ĐÁP ÁN CHÍNH THỨC: 3 (ほうふ)
+Web dịch câu hỏi: Trong rau xanh rất giàu vitamin.
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 4 ---
+Câu đề: 実力が足りないところは、努力で<u>補いたい</u>。
+  1. やしないたい
+  2. すくいたい
+  3. かばいたい
+  4. おぎないたい
+ĐÁP ÁN CHÍNH THỨC: 4 (おぎないたい)
+Web dịch câu hỏi: Những chỗ chưa đủ năng lực tôi muốn bổ sung thêm bằng sự nỗ lực.
+Web lời giải ngắn: 補う(おぎなう):bổ sung, bù đắp, đền bù; 損失を補う:đền bù tổn thất；経験不足を勤勉で補う:bổ sung sự thiếu kinh nghiệm bằng sự chăm chỉ.
+--- Câu 5 ---
+Câu đề: みなさんの<u>率直</u>な考えを聞かせてください。
+  1. そつじき
+  2. りつじき
+  3. そっちょく
+  4. りっちょく
+ĐÁP ÁN CHÍNH THỨC: 3 (そっちょく)
+Web dịch câu hỏi: Hãy cho tôi biết suy nghĩ thẳng thắn của các bạn.
+Web lời giải ngắn: 率直(そっちょく):ngay thật, thẳng thắn, bộc trực； 彼は思っていることを率直に述べた。 Anh ấy đã thẳng thắn nói lên những gì mình nghĩ.
+##### Mondai 2: 表記 / Viết Kanji / Biểu ký
+Lời dẫn: ____の言葉を漢字を書くとき、最もよいものを1・2・3・4から一つ選びなさい。
+--- Câu 6 ---
+Câu đề: 彼女の生き方は多くの人に感動を<u>あたえた</u>。
+  1. 与えた
+  2. 授えた
+  3. 贈えた
+  4. 供えた
+ĐÁP ÁN CHÍNH THỨC: 1 (与えた)
+Web dịch câu hỏi: Cách sống của cô ấy đã đem lại sự xúc động cho rất nhiều người.
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 7 ---
+Câu đề: この公園は市が<u>かんり</u>している。
+  1. 管利
+  2. 管理
+  3. 官利
+  4. 官理
+ĐÁP ÁN CHÍNH THỨC: 2 (管理)
+Web dịch câu hỏi: Công viên này thành phố đang quản lý.
+Web lời giải ngắn: Đáp án đúng là ②.
+--- Câu 8 ---
+Câu đề: この国は<u>ふくし</u>が充実している。
+  1. 福施
+  2. 副施
+  3. 副詞
+  4. 福祉
+ĐÁP ÁN CHÍNH THỨC: 4 (福祉)
+Web dịch câu hỏi: Đất nước này chế độ phúc lợi đầy đủ.
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 9 ---
+Câu đề: テレビで外国語教育についての<u>とうろん</u>が行われた。
+  1. 討論
+  2. 討諭
+  3. 投論
+  4. 投諭
+ĐÁP ÁN CHÍNH THỨC: 1 (討論)
+Web dịch câu hỏi: Trên TV có cuộc thảo luận về giáo dục ngoại ngữ.
+Web lời giải ngắn: Đáp án đúng là ①: 討論. 討論（とうろん）: thảo luận, tranh luận.
+--- Câu 10 ---
+Câu đề: この二つの会社は、同じ企業グループに<u>ぞくして</u>いる。
+  1. 続して
+  2. 属して
+  3. 族して
+  4. 束して
+ĐÁP ÁN CHÍNH THỨC: 2 (属して)
+Web dịch câu hỏi: Trên tivi đang diễn ra cuộc thảo luần về chương trình dạy tiếng nước ngoài.
+Web lời giải ngắn: 1. THẢO DỤ
+3. ĐẦU
+Hai công ty này đều thuộc một nhóm doanh nghiệp giống nhau.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

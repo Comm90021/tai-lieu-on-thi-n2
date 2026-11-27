@@ -1,0 +1,349 @@
+{
+ "q": [
+  {
+   "no": 45,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "sẽ về ngay vì...",
+     "dung": true,
+     "ly_do": "Đứng ở ô ★ (ô thứ 3), kết hợp sau 「買（か）って」 tạo thành cấu trúc 「買（か）ってきますから」（mua rồi về ngay vì...）, đưa ra lý do cho yêu cầu ở vế sau."
+    },
+    {
+     "so": 2,
+     "nghia": "đi",
+     "dung": false,
+     "ly_do": "Đứng ở ô thứ 1 ngay sau 「コンビニに」 để tạo thành cụm 「コンビニに行（い）って」（đi đến cửa hàng tiện lợi）."
+    },
+    {
+     "so": 3,
+     "nghia": "chờ, đợi",
+     "dung": false,
+     "ly_do": "Đứng ở ô thứ 4 đi liền trước 「いてください」 để tạo thành lời đề nghị 「待（ま）っていてください」（xin hãy đợi ở đây）."
+    },
+    {
+     "so": 4,
+     "nghia": "mua",
+     "dung": false,
+     "ly_do": "Đứng ở ô thứ 2, nối tiếp thể te sau 「行（い）って」 thành 「行（い）って買（か）って」（đi mua）."
+    }
+   ],
+   "thu_tu": [
+    2,
+    4,
+    1,
+    3
+   ],
+   "cau_dung": "A「あ、飲み物がなくなってしまいましたね。」 B「じゃあ、私がちょっとコンビニに行って買ってきますから待っていてください。」 A「私もいっしょに買いに行きますよ。」",
+   "ghi_nho": "～てきます（về ngay）、～てください（xin hãy...）"
+  },
+  {
+   "no": 46,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "cần phải / có sự cần thiết",
+     "dung": false,
+     "ly_do": "Đứng ở ô thứ 4 đi ngay trước 「だろう」 để tạo thành vị ngữ kết câu 「必要（ひつよう）があるだろう」（có lẽ cần phải...）."
+    },
+    {
+     "so": 2,
+     "nghia": "dù sao đi nữa / dù thế nào đi nữa",
+     "dung": false,
+     "ly_do": "Đứng ở ô thứ 2 làm trạng từ liên kết giữa vế phân vân 「進（すす）めるかやめるか」 và vế hành động phía sau."
+    },
+    {
+     "so": 3,
+     "nghia": "nhanh chóng đưa ra kết luận",
+     "dung": true,
+     "ly_do": "Đứng ở ô ★ (ô thứ 3), là cụm động từ bổ nghĩa trực tiếp cho danh từ 「必要（ひつよう）」 ở ô thứ 4 tạo thành 「早急（そうきゅう）に結論（けつろん）を出（だ）す必要（ひつよう）がある」."
+    },
+    {
+     "so": 4,
+     "nghia": "tiếp tục hay dừng lại",
+     "dung": false,
+     "ly_do": "Đứng ở ô thứ 1 ngay sau 「この計画（けいかく）をこのまま」 để tạo thành cụm phân vân lựa chọn 「進（すす）めるかやめるか」."
+    }
+   ],
+   "thu_tu": [
+    4,
+    2,
+    3,
+    1
+   ],
+   "cau_dung": "「この計画をこのまま進めるかやめるか、いずれにしても早急に結論を出す必要があるだろう。」",
+   "ghi_nho": "いずれにしても（dù thế nào đi nữa）、～必要がある（ひつようがある：cần phải）"
+  },
+  {
+   "no": 47,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "có ghi là... nhưng mà",
+     "dung": false,
+     "ly_do": "Đứng ở ô thứ 2 sau 「のことと」 tạo thành 「のこととありますが」（có ghi là... nhưng mà） để dẫn nhập câu hỏi."
+    },
+    {
+     "so": 2,
+     "nghia": "đại khái khoảng mấy chiếc",
+     "dung": true,
+     "ly_do": "Đứng ở ô ★ (ô thứ 3), là từ để hỏi số lượng 「何枚（なんまい）」 đứng trước điều kiện 「用意（ようい）すれば」."
+    },
+    {
+     "so": 3,
+     "nghia": "rằng là việc... / về việc...",
+     "dung": false,
+     "ly_do": "Đứng ở ô thứ 1 ngay sau danh từ 「持参（じさん）」 tạo thành cấu trúc thông báo quy định 「持参（じさん）のこと」 đi với trợ từ trích dẫn 「と」."
+    },
+    {
+     "so": 4,
+     "nghia": "nếu chuẩn bị",
+     "dung": false,
+     "ly_do": "Đứng ở ô thứ 4 mang đuôi giả định 「～ば」 nối với vế sau tạo thành 「用意（ようい）すれば足（た）りる」（nếu chuẩn bị... thì đủ）."
+    }
+   ],
+   "thu_tu": [
+    3,
+    1,
+    2,
+    4
+   ],
+   "cau_dung": "「来週の登山の持ち物について質問があります。配られたプリントに、ビニール袋を持参のこととありますが、だいたい何枚ぐらい用意すれば足りるのでしょうか。」",
+   "ghi_nho": "～のこと（quy định/yêu cầu bằng văn bản）、～ば足りる（ばたりる：chuẩn bị... là đủ）"
+  },
+  {
+   "no": 48,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "đã đi để làm cái gì",
+     "dung": true,
+     "ly_do": "Đứng ở ô ★ (ô thứ 3), là mệnh đề nghi vấn lồng ghép làm tân ngữ cho động từ 「忘（わす）れてしまう」."
+    },
+    {
+     "so": 2,
+     "nghia": "lỡ quên mất",
+     "dung": false,
+     "ly_do": "Đứng ở ô thứ 4, bổ nghĩa trực tiếp cho danh từ 「こと」 để tạo thành cụm 「忘（わす）れてしまうということがある」."
+    },
+    {
+     "so": 3,
+     "nghia": "đáng lẽ ra là... vậy mà",
+     "dung": false,
+     "ly_do": "Đứng ở ô thứ 2 ngay sau 「行（い）った」 tạo thành 「行（い）ったはずなのに」 diễn tả sự mâu thuẫn trái ngược với dự kiến."
+    },
+    {
+     "so": 4,
+     "nghia": "đã đi đến địa điểm đó",
+     "dung": false,
+     "ly_do": "Đứng ở ô thứ 1 kết nối với vế trước thành 「何（なに）か目的（もくてき）があってその場所（ばしょ）に行（い）った」."
+    }
+   ],
+   "thu_tu": [
+    4,
+    3,
+    1,
+    2
+   ],
+   "cau_dung": "何か目的があってその場所に行ったはずなのに、何をしにいったのか忘れてしまうということがよくある。",
+   "ghi_nho": "～はずなのに（lẽ ra phải... thế mà lại）、～てしまう（lỡ, tiếc nuối）"
+  },
+  {
+   "no": 49,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "không thể thiếu",
+     "dung": false,
+     "ly_do": "Đứng ở ô thứ 1 kết hợp với vế trước thành 「日本（にほん）の食卓（しょくたく）に欠（か）かせない」 để bổ nghĩa cho các món gia vị phía sau."
+    },
+    {
+     "so": 2,
+     "nghia": "trở thành nguyên liệu / là nguyên liệu",
+     "dung": false,
+     "ly_do": "Đứng ở ô thứ 4, làm định ngữ bổ nghĩa trực tiếp cho danh từ 「大豆（だいず）」 ở ngay sau chỗ trống."
+    },
+    {
+     "so": 3,
+     "nghia": "của gia vị",
+     "dung": true,
+     "ly_do": "Đứng ở ô ★ (ô thứ 3), theo sau danh từ 「調味料（ちょうみりょう）」 nối với 「原料（げんりょう）となる」 tạo thành cụm 「調味料（ちょうみりょう）の原料（げんりょう）となる」."
+    },
+    {
+     "so": 4,
+     "nghia": "như là miso hay xì dầu",
+     "dung": false,
+     "ly_do": "Đứng ở ô thứ 2, dùng mẫu 「～といった」 để liệt kê ví dụ cho danh từ 「調味料（ちょうみりょう）」 ở ô thứ 3."
+    }
+   ],
+   "thu_tu": [
+    1,
+    4,
+    3,
+    2
+   ],
+   "cau_dung": "日本の食卓に欠かせないみそやしょうゆといった調味料の原料となる大豆だが、日本国内で作られているものはわずかで、その多くを海外からの輸入頼っているという。",
+   "ghi_nho": "～に欠かせない（にかかせない：không thể thiếu đối với）、～といった（như là...）"
+  },
+  {
+   "no": 50,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "chỉ tại vì nghĩ rằng",
+     "dung": false,
+     "ly_do": "Mẫu 「～せい」 dùng để chỉ nguyên nhân dẫn đến kết quả xấu, không dùng để nêu suy đoán ý nghĩ phổ biến của người khác."
+    },
+    {
+     "so": 2,
+     "nghia": "có lẽ sẽ nghĩ rằng",
+     "dung": true,
+     "ly_do": "Mẫu 「～かもしれない」 thể hiện phỏng đoán nhẹ nhàng về suy nghĩ thông thường của độc giả, mở đầu cho việc tác giả giải thích vấn đề tiếp theo."
+    },
+    {
+     "so": 3,
+     "nghia": "đến mức nghĩ rằng",
+     "dung": false,
+     "ly_do": "Mẫu 「～ほど」 dùng để chỉ mức độ so sánh, không phù hợp với cấu trúc nêu quan điểm thông thường ở đây."
+    },
+    {
+     "so": 4,
+     "nghia": "đã quyết định nghĩ rằng",
+     "dung": false,
+     "ly_do": "Mẫu 「～ことにする」 diễn tả quyết định chủ quan của bản thân người nói, không dùng cho suy nghĩ chung của mọi người."
+    }
+   ],
+   "cau_dung": "花なんて暖かくなれば咲くものだと思うかもしれません。",
+   "can_cu": "確かに、気温の上昇も重要です。ただ、皆さんは、春に花を咲かせる木がいつその準備をしているかご存じですか。",
+   "ghi_nho": "～かもしれない（có lẽ, có thể）"
+  },
+  {
+   "no": 51,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "hơn nữa, ngoài ra",
+     "dung": false,
+     "ly_do": "Từ 「また」 dùng để bổ sung thông tin cùng loại, không phù hợp để bắt đầu câu giải đáp sự thật bất ngờ sau một câu hỏi."
+    },
+    {
+     "so": 2,
+     "nghia": "như thế này / bằng cách này",
+     "dung": false,
+     "ly_do": "Từ 「こうして」 dùng để chỉ kết quả hoặc quá trình diễn tiến, không khớp với ngữ cảnh đưa ra thông tin đối lập với suy nghĩ thông thường."
+    },
+    {
+     "so": 3,
+     "nghia": "thực ra là / sự thật là",
+     "dung": true,
+     "ly_do": "Từ 「実（じつ）は」 dùng để tiết lộ một sự thật bất ngờ ít người biết, nối tiếp tự nhiên câu hỏi gợi mở của tác giả ở ngay trước đó."
+    },
+    {
+     "so": 4,
+     "nghia": "mặt khác / trái lại",
+     "dung": false,
+     "ly_do": "Từ 「一方（いっぽう）」 dùng để đối chiếu hai sự việc song song hoặc trái ngược, ở đây không mang ý nghĩa so sánh hai đối tượng."
+    }
+   ],
+   "cau_dung": "実は、開花する前の年の夏には、すでに花となる芽(花芽)が作られ、花を咲かせる準備ができているのです。",
+   "can_cu": "ただ、皆さんは、春に花を咲かせる木がいつその準備をしているかご存じですか。",
+   "ghi_nho": "実は（じつは：thực ra, thực chất là）"
+  },
+  {
+   "no": 52,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "trong khoảng thời gian này",
+     "dung": true,
+     "ly_do": "Chỉ thị từ 「この」 được dùng để quy chiếu về danh từ 「休眠（きゅうみん）」 vừa được đề cập ở câu trước trong văn bản, và trợ từ 「は」 làm chủ đề câu."
+    },
+    {
+     "so": 2,
+     "nghia": "ở khoảng thời gian kia",
+     "dung": false,
+     "ly_do": "Chỉ thị từ 「あの」 thường chỉ điều cả người nói và nghe cùng biết từ trước ngoài văn cảnh, không dùng để quy chiếu thông tin vừa xuất hiện ngay câu liền trước."
+    },
+    {
+     "so": 3,
+     "nghia": "với khoảng thời gian cỡ chừng này",
+     "dung": false,
+     "ly_do": "Từ 「これくらい」 mang nghĩa ước lượng độ dài thời gian, không phù hợp vì câu trước chỉ mới gọi tên giai đoạn chứ chưa nhắc tới độ dài bao lâu."
+    },
+    {
+     "so": 4,
+     "nghia": "khoảng thời gian cỡ chừng kia",
+     "dung": false,
+     "ly_do": "Vừa sai chỉ thị từ 「あれ」 khi trỏ văn cảnh gần, vừa sai khi dùng từ ước lượng độ dài 「あれくらい」."
+    }
+   ],
+   "cau_dung": "この期間は花芽は成長しません。",
+   "can_cu": "それが花芽にたまると、葉が落ち、花芽は「休眠」という期間に入ります。",
+   "ghi_nho": "この＋Danh từ（chỉ sự vật vừa nhắc đến trong văn bản）"
+  },
+  {
+   "no": 53,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "đang được điều tra xem có cần thiết hay không",
+     "dung": false,
+     "ly_do": "Vế trước đã nêu con số cụ thể 「約（やく）900時間（じかん）」, chứng tỏ đã có kết luận rõ ràng chứ không còn đang trong giai đoạn điều tra 「調査（ちょうさ）されます」."
+    },
+    {
+     "so": 2,
+     "nghia": "sẽ được làm sáng tỏ xem có cần hay không",
+     "dung": false,
+     "ly_do": "Ngữ cảnh đang nêu ra tri thức khoa học đã xác thực, không phải là việc chuẩn bị làm sáng tỏ 「明（あき）らかになります」."
+    },
+    {
+     "so": 3,
+     "nghia": "được cho là / được xem là cần thiết",
+     "dung": true,
+     "ly_do": "Mẫu 「～とされている」 diễn đạt một nhận định hoặc tri thức khoa học đã được thừa nhận rộng rãi, phù hợp với văn phong thuyết minh."
+    },
+    {
+     "so": 4,
+     "nghia": "bị làm cho nhận ra là cần thiết",
+     "dung": false,
+     "ly_do": "Dạng sai khiến bị động 「気（き）づかされます」 diễn tả cảm xúc/nhận thức cá nhân bị tác động, không dùng cho sự thật khoa học khách quan."
+    }
+   ],
+   "cau_dung": "例えば、サクラのソメイヨシノでは、5度前後の気温が約900時間必要だとされています。",
+   "can_cu": "休眠から目覚めるには、一定の低温期間を経験することが必要です。「一定の低温期間」とはどれくらいかというと、それは花によって違うことがわかっています。",
+   "ghi_nho": "～とされている（được cho là, được coi là）"
+  },
+  {
+   "no": 54,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "quý vị có biết không?",
+     "dung": false,
+     "ly_do": "Mẫu 「ご存（ぞん）じでしょうか」 dùng để thăm dò kiến thức người đọc trước khi giải thích, trong khi tác giả đã giải thích xong cơ chế ở đoạn trước."
+    },
+    {
+     "so": 2,
+     "nghia": "hóa ra quý vị đã biết rồi nhỉ",
+     "dung": false,
+     "ly_do": "Đuôi câu 「～のですね」 khẳng định độc giả đã biết trước thông tin, đi ngược lại mục đích thuyết minh kiến thức mới của bài viết."
+    },
+    {
+     "so": 3,
+     "nghia": "quý vị có thể hiểu được nhỉ",
+     "dung": false,
+     "ly_do": "Cách diễn đạt này áp đặt sự thấu hiểu lên người đọc thay vì một câu hỏi giao tiếp lịch sự để tổng kết bài."
+    },
+    {
+     "so": 4,
+     "nghia": "quý vị đã hiểu rồi chứ ạ?",
+     "dung": true,
+     "ly_do": "Dùng dạng quá khứ lịch sự 「おわかりいただけましたか」 để hỏi xem người đọc đã hiểu rõ cơ chế mà tác giả vừa giải thích hay chưa, kết nối trọn vẹn với câu mở đầu."
+    }
+   ],
+   "cau_dung": "春に一斉に咲く花の仕組み、おわかりいただけましたか。",
+   "can_cu": "一体どういう仕組みなのでしょう。",
+   "ghi_nho": "おわかりいただけましたか（quý vị đã hiểu chưa ạ? - kính ngữ của わかりましたか）"
+  }
+ ]
+}

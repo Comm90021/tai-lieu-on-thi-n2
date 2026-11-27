@@ -1,0 +1,144 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2025 (n2-2025-07)
+
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・ 3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 14) tiếng Nhật ===
+以下は、数学を学ぶ人に向けて書かれた文章である。
+よく1「<u>分かる」とは「分ける」ことだ</u>と言われます。みなさんの頭の中に沢山のラベルがつけられた「箱」があるとイメージしてみてください。みなさんは郵便局員のように入ってくる情報に対して、これはこっちの箱、これはこっちの箱と仕分けをしていきます。新しい情報を頭の中のしかるべき(注1)「箱」に入れることが「分かる」ことであり、どの箱にいれるべきかを的確にガイドしてくれる説明がいわゆる「分かりやすい説明」というわけです。
+しかし、もしやってきた情報が、みなさんにとって新しい概念(注2)であったらどうでしょう。それはみなさんの持っているどの箱にも分類できないようなものです。「分けられない」のですから「分からない」、その「分からない」状態でいることに私達は我慢できなくなってしまうのですね。そんなとき、その概念を手近な箱に無理やり押し込んでくれる説明があると、それを「分かりやすい」と感じてしまいがちです。でもそれはみなさんを安心させるためのその場しのぎの(注3)説明、確かに分かったつもりにはなれるでしょうが、誤った箱に入れられた情報は二度と顧みられる(注4)ことはなく、本質的な(注5)理解からは永遠に遠ざかったままになってしまいます。2 <u>これ</u>が「分かりやすさ」のとても危険な落とし穴なのです。
+学習においてとても大切な姿勢は何か、それは「分からないを分からないものとして一旦受け入れるということ」だと僕は思うのです。言ってみれば「分からない」というラベルのついた「箱」を作り、行き場のない情報はひとまずそこに放り込んでおくということです。もちろんそれは少し居心地が悪いことかもしれません。でもその違和感(注6)をうまく飼いならし(注7)ながら、ときどきは箱の中をチラチラと眺めながら先に進んでいくと、不思議なもので「分からない」の箱にいれておいたいくつかの情報が結びつき、きちんと意味を持ちはじめる日がくるのです。頭の中にその概念をおさめる新しい「箱」が立ち上がる。これが真の「エウレカ(分かったぞ!)」の瞬間です。「分からない」は学びの障害物ではありません。むしろ学びにおいてなくてはならない重要な通過点なのです。
+(注1)しかるべき:適切な
+(注2)概念:ここでは、意味内容
+(注3)その場しのぎの:とりあえずの
+(注4)顧みる:振り返る
+(注5)本質的な:ここでは、本当の
+(注6)違和感:何か違うという感覚
+(注7)飼いならす:ここでは、受け入れる
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là bài viết dành cho người học toán. Người ta thường nói "hiểu" (分かる) là "phân chia" (分ける). Hãy hình dung trong đầu các bạn có nhiều "chiếc hộp" dán nhãn. Các bạn như nhân viên bưu điện, với thông tin đến thì phân loại: cái này vào hộp này, cái kia vào hộp kia. Việc đưa thông tin mới vào "hộp" thích hợp (chú thích 1) trong đầu chính là "hiểu", và lời giải thích hướng dẫn chính xác nên cho vào hộp nào chính là cái gọi là "giải thích dễ hiểu".
+Nhưng nếu thông tin đến là khái niệm (chú thích 2) mới với bạn thì sao? Nó là thứ không thể phân vào hộp nào bạn có. Vì "không phân được" nên "không hiểu", và chúng ta không chịu nổi việc ở trong trạng thái "không hiểu". Khi đó, nếu có lời giải thích nhét cưỡng ép khái niệm vào hộp gần tay nhất thì ta dễ cảm thấy nó "dễ hiểu". Nhưng đó là lời giải thích tạm bợ (chú thích 3) để bạn yên tâm; quả thật bạn có thể có cảm giác đã hiểu, nhưng thông tin bị cho vào hộp sai sẽ không bao giờ được xem lại (chú thích 4) và mãi mãi xa rời sự hiểu bản chất (chú thích 5). Đây chính là cái bẫy rất nguy hiểm của "sự dễ hiểu".
+Tư thế rất quan trọng trong học tập là gì? Tôi nghĩ đó là "tạm chấp nhận cái không hiểu là cái không hiểu". Nói cách khác, là tạo một chiếc "hộp" dán nhãn "không hiểu" và tạm thời ném thông tin không có chỗ đi vào đó. Tất nhiên điều đó có thể hơi khó chịu. Nhưng nếu khéo léo thuần hóa (chú thích 7) cảm giác khó chịu (chú thích 6) đó, thỉnh thoảng liếc nhìn trong hộp và tiếp tục tiến lên, thì kỳ lạ là sẽ có ngày vài thông tin bỏ vào hộp "không hiểu" kết nối với nhau và bắt đầu có ý nghĩa. Một "chiếc hộp" mới chứa khái niệm đó dựng lên trong đầu. Đây là khoảnh khắc "Eureka (hiểu rồi!)" đích thực. "Không hiểu" không phải chướng ngại của học tập, mà là điểm đi qua quan trọng không thể thiếu.
+--- Câu 67 ---
+Câu đề: なぜ<u>1「分かる」とは「分ける」ことだ</u>と言われるのか。
+  1. 「分かる」とは、新しい情報を頭の中にある知識と関連づけて分類することだから。
+  2. 「分かる」とは、新しい情報と頭の中にある知識との違いを明らかにすることだから。
+  3. 「分かる」とは、新しい情報を頭の中に入れるものと入れないものに分けることだから。
+  4. 「分かる」とは、新しい情報をどう分類すべきかを教えてくれる説明を選ぶことだから。
+ĐÁP ÁN CHÍNH THỨC: 1 (「分かる」とは、新しい情報を頭の中にある知識と関連づけて分類することだから。)
+Web dịch câu hỏi: "Hiểu" là đưa thông tin mới vào "chiếc hộp" thích hợp trong đầu, tức là phân loại thông tin mới liên hệ với kiến thức sẵn có.
+Web lời giải ngắn: Đáp án đúng là ①: 「分かる」とは、新しい情報を頭の中にある知識と関連づけて分類することだから。. Chọn 1: 新しい情報を頭の中にある知識と関連づけて分類することだから.
+--- Câu 68 ---
+Câu đề: 2<u>これ</u>とは何か。
+  1. どの箱に入れればよいか分からず、結局どの箱にも入れられないこと
+  2. 適切な箱に入れたか誤った箱に入れたか、分からなくなってしまうこと
+  3. 誤った箱に入れたと分かっていても、気になってしまうこと
+  4. 誤った箱に入れたのに、適切な箱に入れたつもりになって忘れてしまうこと
+ĐÁP ÁN CHÍNH THỨC: 4 (誤った箱に入れたのに、適切な箱に入れたつもりになって忘れてしまうこと)
+Web dịch câu hỏi: これ: việc thông tin bị nhét vào hộp sai nhưng vì có cảm giác đã hiểu nên không bao giờ được xem lại.
+Web lời giải ngắn: Đáp án đúng là ④: 誤った箱に入れたのに、適切な箱に入れたつもりになって忘れてしまうこと. Chọn 4: 誤った箱に入れたのに、適切な箱に入れたつもりになって忘れてしまうこと.
+--- Câu 69 ---
+Câu đề: 筆者が言いたいことは何か。
+  1. 「分からない」点が分かるようになることが学習だ。
+  2. 「分からない」点が多くあるほうが、よい学習につながる。
+  3. 学習においては、「分からない」状態を大切にする態度が重要だ。
+  4. 学習においては、「分からない」状態から抜け出せるまで考えたほうがいい。
+ĐÁP ÁN CHÍNH THỨC: 3 (学習においては、「分からない」状態を大切にする態度が重要だ。)
+Web dịch câu hỏi: Tác giả nói quan trọng là tạm chấp nhận "không hiểu" là "không hiểu" và coi trọng trạng thái đó.
+Web lời giải ngắn: Đáp án đúng là ③: 学習においては、「分からない」状態を大切にする態度が重要だ。. Chọn 3: 学習においては、「分からない」状態を大切にする態度が重要だ.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 右のページは、ある大学の公開講座の案内である。下の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 15) tiếng Nhật ===
+野村農業大学 公開講座「自然に親しむ講座」
+野村農業大学では、自然への理解を深めるための講座を実施します。
+___
+タイトル 講座内容 日時 受講料
+___
+秋の花に 秋の花の育て方を学び、実習で鉢に花を 10/8 (日)
+1 3,000円
+親しむ 植えます。 14時〜16時
+___
+森の木を 日本の森の現状を知り、森の木を守り、 10/14 (土)
+2 2,000円
+守る 育てる方法を学びます。 9時〜11時
+___
+身近な花を 身近にさいている花の種類について 12/2 (土)
+3 2,500 円
+撮る 学び、実習で大学周辺での撮影を行います。 9時〜11時
+___
+野菜を 家庭で簡単に育てられる野菜を知り、 12/10 (日) 3,000円
+4
+知る 実習でホウレンソウを収穫します。 14時〜16時
+___
+木の香りを 木の香りとその効果を学び、実習で香水を 12/16 (土)
+5 5,000円
+楽しむ 作ります。 9時〜11時
+___
+<u>講座について</u>・定員:各講座25名・2以外の講座では、講義のほかに実習も行います。実習にかかる材料登等は受講科に含まれています。<u>受講手続きについて</u>・申し込み受付期間:12 9月1日(金)〜9月15日(金)
+345 11月1日(水) 〜11月15日(水)
+・申し込み方法:ホームページまたは電話で申し込みをしてください。申し込み多数の場合は
+抽選となります。・受講が決定した方には、しめ切り後10日以内にふり込み用紙を送ります。講座開始の5日前
+までに受講料のふり込みをお願いします。・申し込み受付期間が過ぎている場合でも、定員に達していなければ講座開始の3日前まで
+なら申し込み可能です。電話でご確認ください。その際にふり込み先をお伝えしますので、
+講座開始の2日前までに受講料をふり込んでください。<u>問い合わせ・申し込み先</u>野村農業大学生涯学習センター窓口 15号館1階(平日9:00〜17:00)電話:021-543-0101 ホームページ:https:/www.nomura_nougyou.ac.jp/kouza
+--- Bản dịch tiếng Việt của web ---
+Đại học Nông nghiệp Nomura, khóa học mở "Gần gũi thiên nhiên". Đại học Nông nghiệp Nomura tổ chức các khóa học nhằm hiểu sâu hơn về thiên nhiên.
+1 Gần gũi hoa mùa thu: học cách trồng hoa mùa thu, thực hành trồng hoa vào chậu. Chủ nhật 8/10, 14–16 giờ, 3.000 yên. 2 Bảo vệ cây rừng: biết hiện trạng rừng Nhật, học cách bảo vệ và nuôi dưỡng cây rừng. Thứ Bảy 14/10, 9–11 giờ, 2.000 yên. 3 Chụp ảnh hoa gần gũi: học các loại hoa nở gần gũi, thực hành chụp quanh khuôn viên đại học. Thứ Bảy 2/12, 9–11 giờ, 2.500 yên. 4 Tìm hiểu rau: biết các loại rau dễ trồng ở nhà, thực hành thu hoạch rau chân vịt. Chủ nhật 10/12, 14–16 giờ, 3.000 yên. 5 Thưởng thức hương gỗ: học hương gỗ và tác dụng, thực hành làm nước hoa. Thứ Bảy 16/12, 9–11 giờ, 5.000 yên.
+Về khóa học: sĩ số mỗi khóa 25 người. Các khóa ngoài khóa 2 ngoài giảng còn có thực hành; chi phí vật liệu thực hành đã nằm trong học phí. Về thủ tục đăng ký: thời gian nhận đăng ký: khóa 1, 2: thứ Sáu 1/9 – thứ Sáu 15/9; khóa 3, 4, 5: thứ Tư 1/11 – thứ Tư 15/11. Cách đăng ký: đăng ký qua trang chủ hoặc điện thoại. Nếu nhiều người đăng ký sẽ bốc thăm. Người được quyết định sẽ được gửi phiếu chuyển khoản trong vòng 10 ngày sau hạn chót, xin chuyển học phí trước 5 ngày khi khóa học bắt đầu.
+Ngay cả khi đã quá thời gian nhận đăng ký, nếu chưa đủ sĩ số thì vẫn có thể đăng ký đến 3 ngày trước khi khóa học bắt đầu. Xin xác nhận qua điện thoại. Khi đó chúng tôi sẽ báo nơi chuyển khoản, xin chuyển học phí trước 2 ngày khi khóa học bắt đầu. Liên hệ, đăng ký: Quầy Trung tâm học tập suốt đời Đại học Nông nghiệp Nomura, tầng 1 tòa nhà 15 (ngày thường 9:00–17:00). Điện thoại 021-543-0101.
+--- Câu 70 ---
+Câu đề: 前田さんは、花か木について学べる講座を受けたいと思っている。午前中に行われる
+講座で、 講義だけではなく実習もある講座がいい。前田さんの希望に合う講座はどれか。
+  1. 1と3と5
+  2. 2と3
+  3. 3と5
+  4. 3のみ
+ĐÁP ÁN CHÍNH THỨC: 3 (3と5)
+Web dịch câu hỏi: Điều kiện: học về hoa hoặc cây, buổi sáng, có cả thực hành. Khóa 3 và 5 là sáng, có thực hành. Khóa 2 là sáng nhưng không có thực hành; khóa 1 buổi chiều.
+Web lời giải ngắn: Đáp án đúng là ③: 3と5. Chọn 3: 3と5.
+--- Câu 71 ---
+Câu đề: ニコラスさんは公開講座の案内を見て、4の講座を受けたいと思った。今日は12月3
+日である。ニコラスさんはどのように申し込まなければならないか。
+  1. 12月5日までにホームページか電話で空きを確認し申し込む。
+  2. 12月5日までに電話で空きを確認し申し込む。
+  3. 12月7日までにホームページか電話で空きを確認し申し込む。
+  4. 12月7日までに電話で空きで確認し申し込む。
+ĐÁP ÁN CHÍNH THỨC: 4 (12月7日までに電話で空きで確認し申し込む。)
+Web dịch câu hỏi: Khóa 4 vào 10/12; đợt đăng ký 1/11–15/11 đã qua (hôm nay 3/12). Nếu chưa đủ sĩ số thì có thể đăng ký bằng điện thoại đến 3 ngày trước khi khóa bắt đầu, tức 7/12.
+Web lời giải ngắn: Đáp án đúng là ④: 12月7日までに電話で空きで確認し申し込む。. Chọn 4: 12月7日までに電話で空きを確認し申し込む.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

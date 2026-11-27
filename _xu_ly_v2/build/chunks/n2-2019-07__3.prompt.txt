@@ -1,0 +1,91 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2019 (n2-2019-07)
+
+##### Mondai 6: 用法 / Cách dùng từ
+Lời dẫn: 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 26 ---
+Câu đề: 廃止
+  1. 予想以上のコストがかかることがわかり、新製品の開発を<u>廃止した</u>。
+  2. 石川さんは毎日ジョッギングすることを<u>廃止した</u>らしい。
+  3. ほかの人に話すことで、不安を<u>廃止できる</u>こともある。
+  4. あの銀行はATM手数料無料のサービスを<u>廃止する</u>そうだ。
+ĐÁP ÁN CHÍNH THỨC: 4 (あの銀行はATM手数料無料のサービスを<u>廃止する</u>そうだ。)
+Web dịch câu hỏi: Hủy bỏ, bãi bỏ (PHÊ – CHỈ)
+Web lời giải ngắn: Đáp án đúng là ④: nghe nói ngân hàng nọ sẽ bãi bỏ dịch vụ miễn phí giao dịch ATM.
+Web dịch phương án: 1. Sau khi hiểu mất chi phí hơn tưởng tượng thì đã bãi bỏ phát triển sản phẩm mới | 2. Ishikawa mỗi ngày có vẻ như là đã bãi bỏ việc chạy bộ | 3. đôi lục có thể bãi bỏ sự bất an bằng việc nói chuyện với người khác | 4. nghe nói ngân hàng nọ sẽ bãi bỏ dịch vụ miễn phí giao dịch ATM
+--- Câu 27 ---
+Câu đề: 初歩
+  1. 3年前に英語を<u>初歩</u>から始め、今では自由に話せるようになった。
+  2. バスケットボールの試合で、<u>初歩</u>から大量の点を取られた。
+  3. 今日は暑さはまだほんの<u>初歩</u>で、これからますます暑くなっていくだろう。
+  4. 兄とのけんかの<u>初歩</u>は、くだらないことだった。
+ĐÁP ÁN CHÍNH THỨC: 1 (3年前に英語を<u>初歩</u>から始め、今では自由に話せるようになった。)
+Web dịch câu hỏi: Bước đầu, sợ cấp (Liên quna đến học tập)
+Web lời giải ngắn: Đáp án đúng là ①: Tôi đã bắt đầu học từ sơ cấp tiếng Anh vào 3 năm trước nên hiện tại tôi có thể nói chuyện thoại mái.
+Web dịch phương án: 1. Tôi đã bắt đầu học từ sơ cấp tiếng Anh vào 3 năm trước nên hiện tại tôi có thể nói chuyện thoại mái | 2. Trong trận đấu bóng rổ, có được rất nhiều điểm từ bước đầu | 3. Cái nóng của hôm nay chỉ mới là bước đầu, từ bây giờ có thể sẽ dần dần nóng hơn | 4. Bước đầu của việc cãi nhau với anh ta là việc tào lao
+--- Câu 28 ---
+Câu đề: だらしない
+  1. 昨日から作ったスープは塩がたりなかったのか、とても<u>だらしない</u>味だった。
+  2. この公園は管理する人がいないので、あちこち草<u>だらしなく</u>生えている。
+  3. 知識が<u>だらしなかった</u>せいで、間違ったことを人に教えてしまった。
+  4. 先月までは、仕事もしないで遊んでばかりの<u>だらしない</u>生活をしていた。
+ĐÁP ÁN CHÍNH THỨC: 4 (先月までは、仕事もしないで遊んでばかりの<u>だらしない</u>生活をしていた。)
+Web dịch câu hỏi: Vô tích sự, bừa bộn, luộm thuộm, lôi thôi
+Web lời giải ngắn: Đáp án đúng là ④: Đến tháng trước tôi vẫn sống vô tích sự chỉ toàn đi chơi mà chẳng làm việc gì cả.
+Web dịch phương án: 1. Bát soup mà đã nấu ngày hôm qua vì không đủ muốn nên vị rất lôi thôi | 2. Công viên này vì không có người quản lý nên cỏ mọc bừa bãi ở khắp nơi | 3. Chỉ tại kiến thức lôi thôi nên đã chỉ cho người khác cái sai mất rồi | 4. Đến tháng trước tôi vẫn sống vô tích sự chỉ toàn đi chơi mà chẳng làm việc gì cả
+--- Câu 29 ---
+Câu đề: 即座に
+  1. 私が駅に着くと<u>即座に</u>友人たちも来た。
+  2. さっきまで晴れていたのに、<u>即座に</u>雲が出てきた。
+  3. 先生は学生からの質問に<u>即座に</u>答えた。
+  4. 一月になってから<u>即座に</u>仕事が忙しくなった。
+ĐÁP ÁN CHÍNH THỨC: 3 (先生は学生からの質問に<u>即座に</u>答えた。)
+Web dịch câu hỏi: Ngay lập tức
+Web lời giải ngắn: Đáp án đúng là ③: Thầy giáo đã trả lời ngay lập tức câu hỏi từ học sinh.
+Web dịch phương án: 1. Khi tôi đến ga bạn bè cũng đã đến ngay lập tức | 2. Cho đến vừa nay thì trời đã nắng ấy vậy mà ngay lập tức mây kéo đến | 3. Thầy giáo đã trả lời ngay lập tức câu hỏi từ học sinh | 4. Sau 1 tháng ngay lập tức công việc bận rộn
+--- Câu 30 ---
+Câu đề: 尽きる
+  1. あしたで定期券の期限が<u>尽きる</u>ので、新しいのを買いに行った。
+  2. 森さんと会うのは久しぶりだったので、いくら話しても話が<u>尽きなかった</u>。
+  3. 木村選手は、けがのせいで連続出場の記録が<u>尽きて</u>しまった。
+  4. この作家の絵は好きなので、展示会が<u>尽きない</u>うちにもう一度見に来たい。
+ĐÁP ÁN CHÍNH THỨC: 2 (森さんと会うのは久しぶりだったので、いくら話しても話が<u>尽きなかった</u>。)
+Web dịch câu hỏi: Hết, dồn sức vào điều gì đó
+Web lời giải ngắn: Đáp án đúng là ②: Việc gặp Mori vì đã lâu rồi nên dù nói bao nhiêu cũng không hết chuyện.
+Web dịch phương án: 1. Vì kỳ hạn của vé định kỳ vào ngày mai sẽ hết nên tôi đã đi để mua cái mới | 2. Việc gặp Mori vì đã lâu rồi nên dù nói bao nhiêu cũng không hết chuyện | 3. Cầu thủ Kimura chỉ tại chấn thương nên việc đăng ký liên tục đã hết | 4. Vì thích bức tranh của tác giả này nên trong lúc hội triển lãm chưa hết thì tôi muốn đến xem thêm lần nữa
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

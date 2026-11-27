@@ -1,0 +1,376 @@
+{
+ "q": [
+  {
+   "no": 33,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "trợ từ を (chỉ đối tượng)",
+     "dung": false,
+     "ly_do": "Trợ từ を không dùng để nối nội dung trích dẫn trực tiếp với động từ 言う（いう） trong trường hợp này."
+    },
+    {
+     "so": 2,
+     "nghia": "trợ từ は (chủ đề/nhấn mạnh)",
+     "dung": false,
+     "ly_do": "Trợ từ は không đi liền sau だめ để làm bổ ngữ trích dẫn cho động từ 言う（いう）; câu sẽ sai ngữ pháp và không tự nhiên."
+    },
+    {
+     "so": 3,
+     "nghia": "những lời như, đại loại như",
+     "dung": true,
+     "ly_do": "Mẫu とか dùng để đưa ra ví dụ mang tính đại diện, mang sắc thái nói những câu đại loại như 'không được rồi' một cách tùy tiện, rất tự nhiên khi đi với 言う（いう）."
+    },
+    {
+     "so": 4,
+     "nghia": "rằng/thì (nhấn mạnh hoặc định nghĩa)",
+     "dung": false,
+     "ly_do": "Cấu trúc とは thường dùng để định nghĩa hoặc bày tỏ sự ngạc nhiên trước một sự thật, không dùng để diễn đạt thói quen buông lời phàn nàn như trong câu."
+    }
+   ],
+   "cau_dung": "A「もう無理だよ、私には5キロなんて走れないよ。」B「まだ500メートルだよ。なんでそうやってすぐ、もうだめとか言うの。」",
+   "ghi_nho": "～とか言う（いう）: nói những lời như, nói đại loại như..."
+  },
+  {
+   "no": 34,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "trước, phía trước (先に（さきに）)",
+     "dung": false,
+     "ly_do": "Cụm từ 先に（さきに） chỉ thời gian phía trước hoặc nơi chốn, không đi sau động từ thể quá khứ để diễn đạt kết quả sau một quá trình dài trăn trở."
+    },
+    {
+     "so": 2,
+     "nghia": "sau một hồi, sau cùng (末に（すえに）)",
+     "dung": true,
+     "ly_do": "Ngữ pháp ～末に（すえに） đi sau động từ thể quá khứ hoặc danh từ biểu thị ý nghĩa sau một hồi dài trăn trở, suy nghĩ kỹ thì cuối cùng đã đưa ra quyết định."
+    },
+    {
+     "so": 3,
+     "nghia": "đúng vào lúc (ところに)",
+     "dung": false,
+     "ly_do": "Mẫu ～ところに dùng để chỉ đúng vào thời điểm một sự việc đang diễn ra thì có sự việc khác chen ngang, không chỉ kết quả sau một quá trình suy nghĩ."
+    },
+    {
+     "so": 4,
+     "nghia": "theo như, đúng như (通りに（とおりに）)",
+     "dung": false,
+     "ly_do": "Mẫu ～通りに（とおりに） có nghĩa là làm theo đúng như những gì đã nghĩ hoặc theo chỉ dẫn, không mang ý nghĩa kết cục sau một hồi đắn đo."
+    }
+   ],
+   "cau_dung": "あれこれ悩んだ末に、ABC大学を志望校に決めた。",
+   "ghi_nho": "～末に（すえに）: sau một hồi, sau thời gian dài suy nghĩ, trăn trở thì..."
+  },
+  {
+   "no": 35,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "đã bắt/cho phép (thể sai khiến)",
+     "dung": false,
+     "ly_do": "Dạng させた là thể sai khiến chủ động, nghĩa là người nói bắt người khác làm, trái với ngữ cảnh người nói bị nhân viên đối phương bắt trả lời câu hỏi."
+    },
+    {
+     "so": 2,
+     "nghia": "bị bắt làm (thể bị sai khiến, hiện tại)",
+     "dung": false,
+     "ly_do": "Dạng させられる là thể bị sai khiến nhưng ở dạng từ điển; ngữ pháp ～あげく đòi hỏi động từ phải chia ở thể quá khứ để chỉ hành động đã xảy ra."
+    },
+    {
+     "so": 3,
+     "nghia": "bắt làm (thể sai khiến, hiện tại)",
+     "dung": false,
+     "ly_do": "Dạng させる vừa là thể sai khiến chủ động vừa ở dạng từ điển, không phù hợp cả về chiều hướng tác động lẫn cấu trúc nối với ～あげく."
+    },
+    {
+     "so": 4,
+     "nghia": "đã bị bắt làm (thể bị sai khiến, quá khứ)",
+     "dung": true,
+     "ly_do": "Dạng させられた là thể bị sai khiến quá khứ, vừa đúng cấu trúc thể quá khứ kết hợp với あげく vừa thể hiện đúng việc người nói bị nhân viên phụ trách bắt trả lời nhiều câu hỏi."
+    }
+   ],
+   "cau_dung": "プリンターの調子が悪くなり、製造会社に電話で問い合わせたら、向こうの担当者に、あれこれ質問に答えさせられたあげく、対応できないと言われた。",
+   "ghi_nho": "～たあげく: sau một hồi... rốt cuộc dẫn đến kết quả xấu; 答えさせられる（こたえさせられる）: bị bắt trả lời."
+  },
+  {
+   "no": 36,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "chắc cũng không cần đến mức phải",
+     "dung": false,
+     "ly_do": "Mẫu ～までもない mang nghĩa không cần thiết phải làm, đi với あるまい biểu thị phán đoán không cần phải nhận, mâu thuẫn với câu trước là không thể từ chối."
+    },
+    {
+     "so": 2,
+     "nghia": "không cần phải, không hẳn là",
+     "dung": false,
+     "ly_do": "Cấu trúc ～こともない biểu thị ý không cần phải làm điều gì đó, không thể hiện được tính ép buộc phải nhận công việc."
+    },
+    {
+     "so": 3,
+     "nghia": "chắc chắn không có lý nào",
+     "dung": false,
+     "ly_do": "Mẫu ～はずがない hoặc はずもない khẳng định chắc chắn một việc không thể xảy ra, nếu chọn sẽ mang nghĩa chắc chắn không nhận việc, trái ngược ý đề bài."
+    },
+    {
+     "so": 4,
+     "nghia": "chỉ còn cách là, đành phải",
+     "dung": true,
+     "ly_do": "Mẫu ～しかあるまい là cách nói trang trọng của ～しかないだろう, diễn tả tâm trạng đành phải chấp nhận làm vì không còn lựa chọn nào khác."
+    }
+   ],
+   "cau_dung": "面倒だが、やはりこの仕事は断れない。引き受けるしかあるまい。",
+   "ghi_nho": "～しかあるまい: chỉ còn cách là..., đành phải... (cách nói trang trọng của ～しかないだろう)."
+  },
+  {
+   "no": 37,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "đã về (khiêm nhường ngữ của くる/いく)",
+     "dung": true,
+     "ly_do": "Động từ 参る（まいる） là khiêm nhường ngữ của 行く（いく） và 来る（くる）, dùng dạng 戻ってまいりました（もどってまいりました） để hạ mình khi phát biểu trước toàn thể hội trường."
+    },
+    {
+     "so": 2,
+     "nghia": "đã đến/đã về (tôn kính ngữ)",
+     "dung": false,
+     "ly_do": "Từ いらっしゃる là tôn kính ngữ dùng để nâng cao người nghe hoặc người thứ ba, tuyệt đối không dùng cho hành động của chính bản thân 私（わたし）."
+    },
+    {
+     "so": 3,
+     "nghia": "đã đến thăm/đã hỏi (khiêm nhường ngữ)",
+     "dung": false,
+     "ly_do": "Từ 伺う（うかがう） là khiêm nhường ngữ mang tính hướng đến đối tượng tôn kính (đến thăm, hỏi ai đó), không dùng khi nói về việc tự mình trở về quê hương."
+    },
+    {
+     "so": 4,
+     "nghia": "đã đến/đã về (tôn kính ngữ)",
+     "dung": false,
+     "ly_do": "Cụm từ おいでになる là tôn kính ngữ của 行く（いく） và 来る（くる）, không được dùng cho hành động của chính người nói."
+    }
+   ],
+   "cau_dung": "山田監督の、「私、山田は、50年ぶりにふるさとに戻ってまいりました。」というあいさつに、会場からは大きな拍手が起こった。",
+   "ghi_nho": "戻ってまいる（もどってまいる）: trở về (khiêm nhường ngữ); không dùng tôn kính ngữ cho bản thân 私（わたし）."
+  },
+  {
+   "no": 38,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "chẳng lẽ nào, không đời nào",
+     "dung": false,
+     "ly_do": "Phó từ まさか biểu thị sự ngạc nhiên, thường đi với câu phủ định mang nghĩa không thể nào ngờ được, không dùng trong cấu trúc so sánh hơn kém này."
+    },
+    {
+     "so": 2,
+     "nghia": "cho dù, dẫu cho",
+     "dung": false,
+     "ly_do": "Phó từ たとえ thường đi kèm với thể điều kiện để biểu thị giả định dù cho có thế nào, không phù hợp với ngữ cảnh so sánh."
+    },
+    {
+     "so": 3,
+     "nghia": "đúng hơn là, ngược lại",
+     "dung": true,
+     "ly_do": "Phó từ むしろ kết hợp với より tạo thành mẫu ～よりむしろ, dùng để so sánh hai vế và nhấn mạnh vế sau mới là điều nổi bật hơn hẳn."
+    },
+    {
+     "so": 4,
+     "nghia": "giả định là, giả sử là",
+     "dung": false,
+     "ly_do": "Phó từ 仮に（かりに） dùng để đặt ra một tình huống giả định, thường đi với câu điều kiện, không dùng để so sánh mức độ đánh giá thực tế."
+    }
+   ],
+   "cau_dung": "彼女の絵は、国内よりむしろ海外での評価が高い。",
+   "ghi_nho": "～よりむしろ: hơn là..., đúng hơn là... (dùng để so sánh và nhấn mạnh vế sau)."
+  },
+  {
+   "no": 39,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "chắc sẽ trở thành (tương lai đơn thuần)",
+     "dung": false,
+     "ly_do": "Dạng なるだろう chỉ sự thay đổi bắt đầu xảy ra tại thời điểm đó, trong khi ngữ cảnh nhấn mạnh việc đến lúc gặp lại thì họ đã hoàn tất việc trưởng thành rồi."
+    },
+    {
+     "so": 2,
+     "nghia": "chắc là đã trở thành (quá khứ)",
+     "dung": false,
+     "ly_do": "Dạng なっただろう dùng để phán đoán về một sự việc trong quá khứ, không thể đi với mốc thời gian tương lai là 次に会うとき（つぎにあうとき）."
+    },
+    {
+     "so": 3,
+     "nghia": "chắc là sẽ đã trở thành (hoàn thành ở tương lai)",
+     "dung": true,
+     "ly_do": "Dạng なっているだろう diễn tả trạng thái đã hoàn tất và duy trì tính đến một thời điểm trong tương lai, rất phù hợp khi nói đến lúc gặp lại thì các em đã là người lớn rồi."
+    },
+    {
+     "so": 4,
+     "nghia": "chắc là lúc đó đã đang (quá khứ hoàn thành)",
+     "dung": false,
+     "ly_do": "Dạng なっていただろう là dạng quá khứ, dùng để suy đoán về sự việc trong quá khứ hoặc câu giả định ngược thực tế, không dùng cho tương lai."
+    }
+   ],
+   "cau_dung": "今年も卒業生を送り出した。次に会うときには、彼らも立派な大人になっているだろう。",
+   "ghi_nho": "～ているだろう: chắc là sẽ đã... (chỉ trạng thái hoàn tất tính đến một thời điểm trong tương lai)."
+  },
+  {
+   "no": 40,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "dù viết hay không viết (thường đi với phủ định)",
+     "dung": false,
+     "ly_do": "Mẫu ～とも～とも thường đi với các từ như 言わない（いわない） hoặc 決まらない（きまらない） để diễn tả sự lưỡng lự, không kết hợp với どちらでもいい."
+    },
+    {
+     "so": 2,
+     "nghia": "đã viết hay chưa viết (câu hỏi gián tiếp)",
+     "dung": false,
+     "ly_do": "Cụm từ ～たか～なかったか thường là mệnh đề câu hỏi lồng đi với 分からない（わからない） hoặc 忘れた（わすれた）, không đi với どちらでもいい."
+    },
+    {
+     "so": 3,
+     "nghia": "viết hay không viết (cũng đều...)",
+     "dung": true,
+     "ly_do": "Mẫu ～ても～なくても kết hợp tự nhiên với どちらでもいい để tạo thành cấu trúc 'làm hay không làm cái nào cũng được', chỉ những việc vụn vặt không quan trọng."
+    },
+    {
+     "so": 4,
+     "nghia": "nào là viết nào là không viết",
+     "dung": false,
+     "ly_do": "Cấu trúc ～とか～とか dùng để liệt kê ví dụ, thường đi với động từ chỉ lời nói hoặc hành động, không kết hợp trực tiếp với どちらでもいい."
+    }
+   ],
+   "cau_dung": "毎日書いても書かなくてもどちらでもいいことばかりを日記に書いているのだが、それがストレス解消になっている。",
+   "ghi_nho": "～ても～なくてもどちらでもいい: làm hay không làm thì cũng thế, sao cũng được."
+  },
+  {
+   "no": 41,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "không dùng quá nhiều mà...",
+     "dung": true,
+     "ly_do": "Động từ 使いすぎる（つかいすぎる） chia sang thể phủ định dạng liên từ là 使いすぎずに（つかいすぎずに）, mang nghĩa không dùng quá mức, nối mượt mà với vế sau."
+    },
+    {
+     "so": 2,
+     "nghia": "chỉ là dùng (thể liên từ)",
+     "dung": false,
+     "ly_do": "Cấu trúc ～にすぎない mang nghĩa chỉ dừng lại ở mức đó, không hơn không kém; dạng 使うにすぎず（つかうにすぎず） hoàn toàn sai nghĩa trong ngữ cảnh rửa mặt."
+    },
+    {
+     "so": 3,
+     "nghia": "chỉ là dùng (dạng liên kết không tự nhiên)",
+     "dung": false,
+     "ly_do": "Dạng chia này vừa sai ngữ nghĩa của cấu trúc ～にすぎない vừa dùng hình thức liên kết 使うにすぎなく（つかうにすぎなく） không tự nhiên."
+    },
+    {
+     "so": 4,
+     "nghia": "không có sự dùng quá nhiều mà...",
+     "dung": false,
+     "ly_do": "Cách kết hợp 使いすぎもなくて（つかいすぎもなくて） sai ngữ pháp và gượng ép, trong tiếng Nhật không dùng hình thức này để nối hai hành động."
+    }
+   ],
+   "cau_dung": "顔を洗うときには、せっけんを使いすぎずに、さっと洗うのが肌にはよい。",
+   "ghi_nho": "V-ずに = V-ないで: không làm gì mà...; 使いすぎる（つかいすぎる）: dùng quá nhiều."
+  },
+  {
+   "no": 42,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "chỉ nhận ra việc không phải là...",
+     "dung": false,
+     "ly_do": "Cụm でないことにしか kết hợp với 気付いていなかった（きづいていなかった） sẽ mang nghĩa 'chỉ nhận ra việc không phải là', sai lệch hoàn toàn ngữ nghĩa của câu."
+    },
+    {
+     "so": 2,
+     "nghia": "việc chẳng qua chỉ là...",
+     "dung": true,
+     "ly_do": "Mẫu ～でしかない mang nghĩa không gì khác ngoài, chẳng qua chỉ là; danh từ hóa bằng こと và đi với trợ từ に trước 気付く（きづく） tạo nên câu hoàn toàn chính xác."
+    },
+    {
+     "so": 3,
+     "nghia": "chỉ bằng việc không có ở...",
+     "dung": false,
+     "ly_do": "Cụm にないことでしか dùng sai trợ từ và ngữ pháp, 一部分（いちぶぶん） không kết hợp với にない để diễn đạt ý 'chỉ là một phần'."
+    },
+    {
+     "so": 4,
+     "nghia": "vì là việc chỉ có ở...",
+     "dung": false,
+     "ly_do": "Cụm にしかないことで vừa sai trợ từ vừa biến đổi đuôi thành chỉ lý do với で, không thể liên kết đúng với động từ 気付いていなかった（きづいていなかった）."
+    }
+   ],
+   "cau_dung": "留学するまで、私は自分が見ている世界がすべてだと思っていた。実はそれが世界のほんの小さな一部分でしかないことに気付いていなかった。",
+   "ghi_nho": "～でしかない: chẳng qua chỉ là, không gì khác ngoài; ～に気付く（きづく）: nhận ra điều gì."
+  },
+  {
+   "no": 43,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "không phải là không có mặt ở đây đâu",
+     "dung": false,
+     "ly_do": "Cấu trúc ～わけじゃない là phủ định một phần, mang nghĩa 'không phải là không ở đây' (tức là có thể có ở đây), mâu thuẫn với việc Yamada đang đi công tác."
+    },
+    {
+     "so": 2,
+     "nghia": "làm sao mà có ở đây được chứ",
+     "dung": true,
+     "ly_do": "Cấu trúc ～わけがない hoặc わけない diễn đạt sự phủ định tuyệt đối vì có căn cứ rõ ràng (đang đi công tác), kết hợp đuôi じゃない tạo câu phản bác nhẹ nhàng rất tự nhiên."
+    },
+    {
+     "so": 3,
+     "nghia": "không phải là đã ở đây đâu",
+     "dung": false,
+     "ly_do": "Cụm いたわけじゃない dùng thì quá khứ いた trong khi câu đang nói về hiện tại 今（いま）, đồng thời chỉ là phủ định giải thích chứ không mang tính bác bỏ khả năng."
+    },
+    {
+     "so": 4,
+     "nghia": "không phải là đã không có mặt ở đây",
+     "dung": false,
+     "ly_do": "Mẫu phủ định kép ở thì quá khứ mang nghĩa 'thực ra lúc đó có ở đây', hoàn toàn trái ngược với ngữ cảnh và thời gian hiện tại 今（いま） của câu nói."
+    }
+   ],
+   "cau_dung": "(会社で)A「あれ?あそこにいるの、山田さんかな。」B「山田さんは出張中だよ。今ここにいるわけないじゃない。」",
+   "ghi_nho": "～わけがない / ～わけない: làm sao mà... được, tuyệt đối không có lý nào..."
+  },
+  {
+   "no": 44,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "đến mức có thể nói rằng...",
+     "dung": true,
+     "ly_do": "Cụm ～と言ってもいい（といってもいい） kết hợp với ぐらいだ biểu thị mức độ cao đến mức có thể nói như vậy ('đến mức có thể nói là không ngày nào không thấy')."
+    },
+    {
+     "so": 2,
+     "nghia": "chỉ cần nói là... là được",
+     "dung": false,
+     "ly_do": "Cụm từ ～だけだ mang nghĩa chỉ cần như vậy là đủ, không dùng để biểu thị mức độ thường xuyên xuất hiện của nhân vật trên truyền hình."
+    },
+    {
+     "so": 3,
+     "nghia": "vì có thể nói là...",
+     "dung": false,
+     "ly_do": "Đuôi からだ dùng để giải thích nguyên nhân lý do cho câu trước, không phù hợp để phụ họa mức độ tán đồng với câu cảm thán của người A."
+    },
+    {
+     "so": 4,
+     "nghia": "là điều nên nói là...",
+     "dung": false,
+     "ly_do": "Cụm ことだ dùng để khuyên bảo hoặc đưa ra nhận định về một sự việc, không dùng để diễn đạt mức độ phóng đại của tần suất gặp mặt."
+    }
+   ],
+   "cau_dung": "A「このタレント、最近よくテレビで見るね。」B「ほんと。この人を見ない日はないと言ってもいいぐらいだよね。」",
+   "ghi_nho": "～と言ってもいいくらいだ（といってもいいくらいだ）: đến mức có thể nói rằng..."
+  }
+ ]
+}

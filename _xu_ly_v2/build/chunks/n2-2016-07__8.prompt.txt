@@ -1,0 +1,177 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2016 (n2-2016-07)
+
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つびなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+幸福は人生の目標である。それだけに一体どういうものが「幸福」なのか知るのは、それを追求する
+前提として深刻な課題であると思う。あるとき、若い人が、私に向かって「幸福というのはあるのか」と深刻そうな顔をして聞いたことがある。
+彼は人間の欲望というのは無限に続くものであるから、幸福感まではなかなか到達しないのでは
+ないかというのだ。なるほどそういえるかもしれない。人間が進歩する動物であるならばなおさらのことだ。
+でも、私は幸福は存在すると思っている。趣味に例をとっても、ある人は野球することをあげ、他の
+人達は読書や映画、音楽とそれぞれに主張する。登山や魚釣りという人もいるだろう。このように趣味は人によってさまざまだが、同様に幸福についても人によっては考え方がまちまちだと思う。
+「幸福とはどのようなもの?」と聞かれたら「裕福になること」と答える人もいるのだろう。また、
+「社会的な地位に到達する」のを幸福だと考えているかもしれない。逆にそのような裕福とか社会的地位を否定して、「心の豊かな人」になることが幸福だと思っている人もいると思う。思考や感情、さらには生活様式さえ異なる人間のことだ。幸福についての考え方に、差があってもいいのではないか。ただ同じく裕福を主張しても、多くの人の幸福を願って慈善事業に協力する人もいれば、一方には「がめつい奴」
+の看板を背負って生きてるような人もいる。他人になんといわれようと、その人はそれで結構幸福な
+のだ。人間は自分のために生きるのだから、他人に迷惑さえかけなければこれでもいいのである。
+しかし、私は<u>スタートの段階</u>ではそれでもいいが、いつまでもそのままの考えから進歩しないのでは
+困ると思う。私自身としては、別な生き方をとる。幸福というものについて、これだといい切れる考えはまだ私も持っていないが、私は「会社での仕事も楽しく、家庭での生活も楽しい、つまり一日二十四時間を楽しく過ごすこと」が幸福だと思っている。言葉はすこぶる平凡だが、この内容は非凡だと自負している。それと、自分の幸福な状態が「他人の目にも楽しく、心も楽しませる」ものでありたいとも私は思う。
+(本田宗一郎『得手に帆あげて』による)
+(注1) 欲望:欲しいと強く望む気持ち
+(注2) なおさらのことだ:ここでは、ますますそうだといえる
+(注3) まちまちだ:それぞれ違っている (注4) 裕福:金持ち
+(注5) 「がめつい奴」の看板を背負って生きてるような人:けちで欲張りな人
+(注6) すこぶる:非常に (注7) 自負する:自分自身に自信や誇りを持つ
+--- Bản dịch tiếng Việt của web ---
+Hạnh phúc là mục tiêu của đời người. Bởi thế, để hiểu hạnh phúc rút cuộc là như thế nào là một  vấn đề quan trọng làm tiền đề để ta tìm kiếm hạnh phúc. Đã từng có  những người trẻ, đến hỏi tôi với bộ mặt nghiêm túc rằng có cái goi la hạnh phúc hay không .
+Anh ta nói rằng tham vọng con người không có giới hạn nên khó mà đạt được đến cái cảm giác gọi là hạnh phúc. Hóa ra là vậy, có lẽ có thể nói như vậy. Huống hồ con người là một loài động vật tiến bộ thì còn hơn thế nữa.
+Tuy nhiên, tôi nghĩ là có tồn tại hạnh phúc. Ví dụ như lấy vi du về sở thích, có người thích bóng chày, có người lại thích đọc sách hay phim ảnh, âm nhạc mỗi người một chủ trương khác nhau. Hay cũng có người thích leo núi và câu cá thì sao. Sở thích như thế này tùy từng người khác nhau nhưng đồng thời ngay cả về hanh phúc thì tôi nghĩ cách suy nghĩ về hạnh phúc của từng người cũng rất đa dạng.
+Nếu được hỏi “hạnh phúc là thứ như thế nào” thì cũng có người trả lời rằng hạnh phúc là trở nên giàu có, có nhiều tiền. Hay cũng có người nghĩ rằng hạnh phúc là khi đạt được địa vị trong xã hội. Ngược lại tôi nghĩ cũng có những người phủ định lại những tiền bạc và địa vị xã hội như thế (cho rằng những thứ đó ko phải hanh phúc) và cho rằng việc trở thành những người có tâm hồn phong phú thì là hanh phúc. Tư tưởng và cảm xúc, hơn thế nữa hình thức cuộc sống của con người khác nhau. Nên trong cách suy nghĩ về hạnh phúc dù có khác nhau cũng đúng thui. Cùng là những người chủ trương giàu có là hạnh phúc đi nữa cũng có nhiều người nỗ lực trong các công tác từ thiện để mong mọi người hạnh phúc, mặt khác cũng có người sống mà bị người ta gán cho cái mác là gã tham lam keo kiệt tính toán thiệt hơn. Dù bị người khác nói thế nào thì người đó cũng cho rằng thế này là hạnh phúc rồi. Bởi vì con người sống vì bản thân mình, nên miễn là không làm phiền tới người khác là được rồi.
+Tuy nhiên, đối với tôi thì giai đoạn bắt đầu như thế là tốt rồi nhưng nếu cứ giữ mãi cái suy nghĩ như vậy ko tiến bộ hơn thì không ổn. Bản thân tôi thì có cách sống khác. Về khái niệm của cái gọi là hạnh phúc, tôi không có suy nghĩ là sẽ có thể nói hết hạnh phúc nó là thế này nhưng đối với tôi việc mỗi ngày làm việc vui vẻ ở công ty, cuộc sống gia đình hạnh phúc, tức là mỗi ngày trải qua 24h vui vẻ thì như thế là hạnh phúc. Lý lẽ ngôn từ này tuy vô cùng bình thường nhưng lại là những điều phi thường mà bản thân tôi tự hào. Và rồi, tôi nghĩ là niềm hạnh phúc của bản thân là khi là từ sự vui vẻ từ trong ánh mắt người khác cũng khiến trái tim tôi hạnh phúc.
+--- Câu 71 ---
+Câu đề: 若い人が「幸福というのはあるのか」と聞いたのはなぜか。
+  1. 今まで何をしても幸福感に到達することができなかったから
+  2. 幸福についての考えにはいろいろあり、何が幸福かわからなくなったから
+  3. 人間の欲はなくならないので、いつまでも幸福感が得られないと考えたから
+  4. 人間の欲はそれそれ異なるので、幸福についての考え方も異なると考えたから
+ĐÁP ÁN CHÍNH THỨC: 3 (人間の欲はなくならないので、いつまでも幸福感が得られないと考えたから)
+Web dịch câu hỏi: 71) Những người trẻ tại sao lại hỏi “Có cái gọi là hạnh phúc không” ?
+Web lời giải ngắn: Đáp án đúng là ③: Bởi vì con người lúc nào cũng tham vọng, nên mãi mãi không thể có được cảm giác hạnh phúc.
+--- Câu 72 ---
+Câu đề: 筆者は<u>スタートの段階</u>ではどうすればいいと述べているか。
+  1. 自分が幸福だと思えることをすればいい。
+  2. 他人と同じ程度の幸福を目指せばいい。
+  3. 社会的に評価されることをすればいい。
+  4. 「心の豊かな人」になることを目指せばいい。
+ĐÁP ÁN CHÍNH THỨC: 1 (自分が幸福だと思えることをすればいい。)
+Web dịch câu hỏi: 72) Tác giả mô tả giai đoạn bắt đầu nên làm như thế nào.?
+Web lời giải ngắn: Đáp án đúng là ①: Việc nghĩ cho bản thân mình hạnh phúc là được.
+--- Câu 73 ---
+Câu đề: 筆者の目指している幸福とはどのようなものか。
+  1. 会社や家庭よりも、社会全体を優先する。
+  2. 一日二十四時間を、自分や家族のために大切に使う。
+  3. 常に楽しい生活を送り、その生き方を周りの人に認めてもらう。
+  4. 会社でも家庭でも楽しく過ごし、その姿が周りの人も楽しませる。
+ĐÁP ÁN CHÍNH THỨC: 4 (会社でも家庭でも楽しく過ごし、その姿が周りの人も楽しませる。)
+Web dịch câu hỏi: 73) Hạnh phúc mà tác giả chỉ ra ở đây là như thế nào?
+Web lời giải ngắn: Đáp án đúng là ④: Là trải qua niềm vui trong công ty cũng như gia đình và tận hưởng niềm vui từ những người xung quanh.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 下の内容は留学生寮の入居者の募集案内である。下の問いに対する答えとして最もよいものを、1・2・3・4 から一つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+留学生寮 入居者応募案内
+本協会では、下記のとおり来年度の居者を募集します。1. 募集対象者 2017年4月に東京都及びその周辺の大学の学部に在籍する留学生。2. 募集している部屋
+___
+寮名 部屋の種類 1ヶ月の寮費 設備
+___
+8階建て
+さくら寮 一人用 20000円
+各室に風呂トイレあり
+___
+一人用 28000円 6階建て
+__
+ふじ寮 駐車場あり
+家族用(四人まで) 48000円*
+各室に風呂トイレあり
+___
+一人用 15,000円* 3階建て
+__
+すみれ寮
+二人用 10,000円* 各室に風呂トイレあり
+___
+3階建て
+つばき寮 一人用 8000円
+各室に風呂トイレなし
+___
+注意 (1) *がついている場合、寮費には光熱費が含まれません。
+(2) すみれ寮二人用の部屋の寮費は、一人当たりの金額です。3. 入居可能期間
+学部の標準休業年限まで(最長入居期間は、1年生なら4年、2年生なら3年、3年生なら2年、4年生なら1年までです。)4. 入居開始日 2017年3月25日から(さくら寮のみ建築中のため4月15日から)5. 応募方法 必要な書類を郵送または持参してください。(海外在住者はEメールでの提出も可)6. 応募期間 2017年2月1日~2月20日(必着) ☆持参の場合は 20日 17時まで7. 応募先 東丘国際交流協会 留学生寮入居者募集係8. 必要書類 1申請書(本ホームページからダウンロード可能)
+2大学の在学証明書(入学予定者は合格通知書)のコピー
+3パスポート「写真およびパスポート番号のページ」のコピー(入学予定者のみ)
+Eメール提出の場合、2、3は画像データを添付してください。9. 結果通知 本協会の基準に基づき選考を行い、2017年2月28日にEメールで通知します。
+東丘国際交流協会 留学生寮入居者募集係 〒199-0001 東丘市南区 591
+電話/FAX:021-159-7620 Eメール:nyukyo-bosyu@higashiokahigashioka-kokusai.jp
+--- Bản dịch tiếng Việt của web ---
+KÝ TÚC XÁ DU HỌC SINH THÔNG BÁO TUYỂN MỘ NGƯỜI THUÊ TRỌ
+Hiệp hội xin tuyển mộ người thuê trọ trong năm tiếp theo
+. Đối tượng tuyển mộ: du học sinh các trường đại học ở Tokyo và lân cận từ 4/2017.
+2. Về phòng ốc
+Lưu ý:  1. Các mục ký hiệu *, phí thuê không bao gồm tiền ga.
+Ký túc xá Sumire loại phòng dành cho hai người, thì giá trên là phí dành cho từng người.
+Thời hạn có thể ở : cho đến năm ra trường của từng học vụ ( thời gian ở tối đa là, sinh viên năm nhất là 4 năm, năm 2 là 3 năm, năm 3 là 2 năm, năm 4 là 1 năm )
+Thời gian bắt đầu ở : Từ 25/3/2017(riêng Sakura đang sửa chữa nên sẽ bắt đầu từ tháng ngày 15/4)
+Cách đăng ký: gửi bưu điện hoặc đem nộp những giấy tờ cần thiết (người đang ở nước ngoài có thể gửi mail)
+Thời hạn đăng ký : 1/2 ~ 20/2/2017 (bắt buộc) *Đem nộp trực tiếp thì đến trước 17 giờ ngày 20.
+Nơi đăng ký: Hiệp hội giao lưu quốc tế Keihin, bộ phận đăng ký thuê ký túc xá cho du học sinh
+Giấy tờ cần thiết :
+Bản đăng ký ( có thể download từ trang Homepage).
+Bản Copy thẻ học sinh (người dự định nhập học thì nộp giấy báo trúng tuyển).
+Bản copy Passport (Trang có hình và số passport)  (chỉ đối với người dự định nhập học).
+Trường hợp gửi mail, hãy đính kèm hình ảnh của mục 2 và 3.
+Thông báo kết quả: căn cứ dựa theo tiêu chuẩn của Hiệp hội, sẽ thông báo qua email từ 28/2/2017
+(  Hiệp hội giao lưu quốc tế Keihin, bộ phận đăng ký thuê ký túc xá cho du học sinh 199-0001)
+・Chi phí dưới 30 ngàn yên.
+・ Phòng một người ở có nhà tắm toilet.
+・ Chi phí có bao gồm tiền điện thì tốt.
+・Muốn vào trước ngày 3/4
+(3) Ký túc xá Fuji
+--- Câu 74 ---
+Câu đề: ジエゴさんは東京の大学の3年生である。2017年4月から寮に入居したいと思い、自分の希望を
+メモにまとめたが、ジエゴさんの希望に合う寮はどれか。
+<u>ジエゴさんのメモ</u>
+・寮費は3万円以下のところがいい。
+・寮費に光熱費が含まれているところがいい。
+・1人用で、トイレと風呂がある部屋がいい。
+・4月3日までに引っ越したい。
+  1. さくら寮のみ
+  2. さくら寮、ふじ寮
+  3. ふじ寮のみ
+  4. ふじ寮、すみれ寮
+ĐÁP ÁN CHÍNH THỨC: 3 (ふじ寮のみ)
+Web dịch câu hỏi: Jego đang là sinh viên năm ba đại học Tokyo. Sẽ vào ở ký túc xá từ tháng 4/2017, theo như ghi chú mong muốn của bản thân thì Jego sẽ phù hợp với ký túc xá nào
+Web lời giải ngắn: Đáp án đúng là ③: Ghi chú của Jego :
+--- Câu 75 ---
+Câu đề: ベップさんは 2017年4月から日本に留学し、東京の大学に入学予定である。ベップさんは
+2017年の3月に来日する予定だ。ベップさんに可能な応募方法はどれか。
+  1. 2月20日の17時までに、申請書と、合格通知書のコピーのみを持参する。
+  2. 2月20日必着で、申請書と、合格通知書コピーのみを郵送する。
+  3. 2月20日必着で、申請書と、合格通知書・パスポートの各コピーをFAXする。
+  4. 2月20日必着で、申請書と、合格通知書・パスポートの各データをEメールで送る。
+ĐÁP ÁN CHÍNH THỨC: 4 (2月20日必着で、申請書と、合格通知書・パスポートの各データをEメールで送る。)
+Web dịch câu hỏi: 75)  Bepu đi du học Nhật từ tháng 4, dự định nhập học đại học Tokyo. Bepu dự định đến Nhật từ tháng 3/2017. Bepu có thể đăng ký như thế nào?
+Web lời giải ngắn: Đáp án đúng là ④: Gửi email đơn đăng ký, dữ liệu passport và giấy báo đỗ đến trước ngày 20 tháng 2.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

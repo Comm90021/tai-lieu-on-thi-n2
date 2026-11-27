@@ -1,0 +1,135 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2020 (n2-2020-12)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(1)
+以下は、ペットとして犬を飼う人に向けて書かれた文章である。犬は、本能(注1)の
+ままに動くことに喜びを感じます。獲物(注2)を探す、追いかける、取ってくるなどはその象徴的な行動です。しかし現代の人間社会では、このような行動はほとんど必要なくなってしまいました。その結果、「犬がしたいこと」と「飼い主がさせたいこと」との間に、ギャップが生じるようになってきました。
+(注1)本能:ここでは、生まれつき持っている性質
+(注2)獲物: ここでは、食べるための動物
+--- Bản dịch tiếng Việt của web ---
+(1) Dưới đây là bài viết dành cho người nuôi chó làm thú cưng. Chó cảm thấy vui khi hành động theo bản năng (chú thích 1). Tìm con mồi (chú thích 2), đuổi theo, tha về là các hành vi tiêu biểu. Nhưng trong xã hội loài người hiện đại, những hành vi này gần như không còn cần thiết. Kết quả là giữa "điều chó muốn làm" và "điều chủ muốn cho làm" nảy sinh khoảng cách.
+(Chú thích) 1 Bản năng: ở đây là tính chất bẩm sinh. 2 Con mồi: ở đây là động vật để ăn.
+--- Câu 52 ---
+Câu đề: ギャップが生じるのはなぜか。
+  1. 犬の生まれつき持っている性質が、人間社会に合わせて変化したから。
+  2. 犬がしたい行動は、現代の人間社会では必要ないことが多いから。
+  3. 犬が喜びを感じる行動が、飼い主にはわからなくなったたから。
+  4. 飼い主がさせたい行動は、犬にはできないことが多いから。
+ĐÁP ÁN CHÍNH THỨC: 2 (犬がしたい行動は、現代の人間社会では必要ないことが多いから。)
+Web dịch câu hỏi: Khoảng cách xuất hiện vì hành vi chó muốn làm thì xã hội loài người hiện đại phần nhiều không cần.
+Web lời giải ngắn: Đáp án đúng là ②: 犬がしたい行動は、現代の人間社会では必要ないことが多いから。. Chọn 2: 犬がしたい行動は、現代の人間社会では必要ないことが多いから.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(2)壁はともすれば(注1)行動の限界を決めてしまうネガティブな(注2)イメージをもたれ
+ていますが、実は人間が他の個体と関係を調整するための大変重要なエレメント(注3) だったのではないか、とぼくは考えています。
+壁があったから、人間は仲良く暮らしてこられたのだ。壁によって隔てられれば、心
+理的な距離ができますから、密度高く住むこともできて、移動する距離は少なくてすむ。会おうと思えば会えますし、会いたくなければ壁のうちにこもっていれば(注4)いい。
+(注1) ともすれば〜もたれる:ここでは、〜もたれることもある(注2) ネガティブなここでは、マイナスという意味
+(注3)エレメント: 要素
+(注4)〜にこもっている:〜から出ないでいる
+--- Bản dịch tiếng Việt của web ---
+(2) Tường thường (chú thích 1) bị mang hình ảnh tiêu cực (chú thích 2) là quyết định giới hạn hành động, nhưng tôi nghĩ thực ra nó là yếu tố (chú thích 3) rất quan trọng để con người điều chỉnh quan hệ với các cá thể khác.
+Nhờ có tường mà con người sống hòa thuận được. Bị tường ngăn thì có khoảng cách tâm lý, nên có thể sống mật độ cao, khoảng cách di chuyển ngắn. Muốn gặp thì gặp được, không muốn gặp thì ở trong tường là xong.
+(Chú thích) 1 ともすれば～もたれる: có khi bị. 2 ネガティブ: tiêu cực. 3 エレメント: yếu tố. 4 ～にこもっている: không ra khỏi.
+--- Câu 53 ---
+Câu đề: 筆者は、壁にはどのような役割があると考えているか。
+  1. 生きていくために必要な場所を確保する。
+  2. 周りの人との心理的なつながりを切る。
+  3. 周りの人との適度な距離を保つ。
+  4. 人間の行動範囲を制限する。
+ĐÁP ÁN CHÍNH THỨC: 3 (周りの人との適度な距離を保つ。)
+Web dịch câu hỏi: Tác giả cho rằng tường có vai trò giữ khoảng cách vừa phải với người xung quanh.
+Web lời giải ngắn: Đáp án đúng là ③: 周りの人との適度な距離を保つ。. Chọn 3: 周りの人との適度な距離を保つ.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(3)
+以下は、ある会社で回覧された文書である。
+10月15日
+各課担当者各位
+総務課
+年始の挨拶状について
+取引先にお送りする年始の挨拶状につきまして、総務課から一括発送する相手先のリストを作成しました。添付の資料を各課でご確認のうえ、修正が必要な箇所があれば来週木曜 (22日)までに総務課にご連絡ください。
+また、そのほかに各課から直接送付したい相手先がある場合は、各課で発送をお願いします。必要分の挨拶状を配りますので、10 月 30 日までにその数をお知らせください。12月初旬に各課に配る予定です。
+以上
+--- Bản dịch tiếng Việt của web ---
+(3) Dưới đây là văn bản được lưu hành trong một công ty. Ngày 15/10. Gửi người phụ trách các bộ phận. Phòng Tổng vụ. Về thiệp chúc mừng năm mới.
+Về thiệp chúc đầu năm gửi đối tác, Phòng Tổng vụ đã lập danh sách nơi nhận sẽ gửi tập trung. Các bộ phận vui lòng xem tài liệu đính kèm, nếu có chỗ cần sửa thì liên lạc Phòng Tổng vụ trước thứ Năm tuần sau (22).
+Ngoài ra, nếu có nơi nhận muốn tự gửi trực tiếp từ bộ phận thì nhờ bộ phận gửi. Chúng tôi sẽ phát số thiệp cần thiết, vui lòng báo số lượng trước 30/10. Dự định phát cho các bộ phận vào đầu tháng 12. Trân trọng.
+--- Câu 54 ---
+Câu đề: 各課の担当者がしなければならないこととして合っているのはどれか。
+  1. 総務課から送付してほしい相手先のリストを作成し、22日までに総務課に出す。
+  2. 総務課から送付する相手先のリストを確認し、修正があれば 22 日までに総務課に知らせる。
+  3. 各課から直接送付する相手先のリストを作成し、 30 日までに総務課に出す。
+  4. 各課から直接送付する相手先のリストを確認し、修正があれば 30 日までに総務課
+ĐÁP ÁN CHÍNH THỨC: 2 (総務課から送付する相手先のリストを確認し、修正があれば 22 日までに総務課に知らせる。)
+Web dịch câu hỏi: Người phụ trách từng bộ phận phải kiểm tra danh sách nơi nhận do Tổng vụ gửi và báo lại nếu cần sửa trước ngày 22.
+Web lời giải ngắn: Đáp án đúng là ②: 総務課から送付する相手先のリストを確認し、修正があれば 22 日までに総務課 に知らせる。. Chọn 2: 総務課から送付する相手先のリストを確認し、修正があれば22日までに総務課に知らせる.
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+に知らせる。
+(4)
+研究者人口が増えれば、それだけ科学の進歩に速くなる。もちろん、重要な科学的成果があげられるかどうかは、研究の作業量に比例するものではない。運にも左右される偶然性の高いものだ。だが、様々な考えを持った多様な研究者が多数研究に従事する(注1) ことで、誰かが大発見をする確率が高くなる。多くの研究者は、多様な考えに基づいて研究することはこのうえなく(注2)重要だ。多数の研究者がひとつの考え方に沿って研究するというのでは、未来はないだろう。
+(注1)~に従事する: ここでは、~を行う
+(注2)このうえなく:最も
+--- Bản dịch tiếng Việt của web ---
+(4) Nếu dân số nhà nghiên cứu tăng thì khoa học tiến bộ nhanh hơn. Tất nhiên, có đạt được thành quả khoa học quan trọng hay không không tỉ lệ với khối lượng công việc nghiên cứu. Nó phụ thuộc cả vận may, mang tính ngẫu nhiên cao. Nhưng khi nhiều nhà nghiên cứu có cách nghĩ đa dạng tham gia (chú thích 1) nghiên cứu, xác suất ai đó có phát hiện lớn tăng lên. Việc nhiều nhà nghiên cứu nghiên cứu dựa trên cách nghĩ đa dạng là cực kỳ (chú thích 2) quan trọng. Nếu đông nhà nghiên cứu cùng nghiên cứu theo một cách nghĩ thì sẽ không có tương lai.
+(Chú thích) 1 従事する: thực hiện. 2 このうえなく: nhất.
+--- Câu 55 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 研究者が増加し考え方も多様化すれば、科学はより進歩する。
+  2. 科学が進歩すればするほど研究者人口が増え、研究は多様化する。
+  3. 一人一人の研究者が研究の作業量を増やせば、科学はより進歩する。
+  4. 多数の研究者が、ひとつの考え方に沿って研究することが大発見につながる。
+ĐÁP ÁN CHÍNH THỨC: 1 (研究者が増加し考え方も多様化すれば、科学はより進歩する。)
+Web dịch câu hỏi: Nếu số nhà nghiên cứu tăng và cách nghĩ đa dạng hóa thì khoa học tiến bộ hơn.
+Web lời giải ngắn: Đáp án đúng là ①: 研究者が増加し考え方も多様化すれば、科学はより進歩する。. Chọn 1: 研究者が増加し考え方も多様化すれば、科学はより進歩する.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(5)
+もしつらい恋愛で苦しんだ人が、ある恋愛ものを読んで慰められたとすると、そのときのことというのは、あとあとまで、ずうっと覚えているものです。人生でそういう経験をもっている人はやっぱり幸いだと、私は思います。何も恋愛に限らないけれど、そのような深い体験をもっていると、こんどは「源氏物語』のような古典作品を読んでも、深く味わうことができる。そうやって人間の精神は大人になっていくんです。
+--- Bản dịch tiếng Việt của web ---
+(5) Nếu một người từng đau khổ vì tình yêu và được an ủi khi đọc một truyện tình, thì chuyện lúc đó sẽ được nhớ mãi về sau. Tôi nghĩ người có trải nghiệm như vậy trong đời thật là có phúc. Không chỉ riêng tình yêu, nhưng có trải nghiệm sâu sắc như thế thì lần này khi đọc tác phẩm cổ điển như Truyện Genji cũng thưởng thức được sâu sắc. Nhờ vậy tinh thần con người trở thành người lớn.
+--- Câu 56 ---
+Câu đề: 筆者によると、人間の精神が大人になるには、何が必要か。
+  1. つらい出来事を読書で慰められた経験
+  2. つらい恋愛をいつまでも忘れられない経験
+  3. 苦しんでいる人を慰めた経験
+  4. 古曲作品をたくさん読んだ経験
+ĐÁP ÁN CHÍNH THỨC: 1 (つらい出来事を読書で慰められた経験)
+Web dịch câu hỏi: Để tinh thần con người trưởng thành cần kinh nghiệm được sách an ủi khi gặp chuyện đau khổ.
+Web lời giải ngắn: Đáp án đúng là ①: つらい出来事を読書で慰められた経験. Chọn 1: つらい出来事を読書で慰められた経験.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

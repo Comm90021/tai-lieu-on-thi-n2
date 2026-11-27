@@ -1,0 +1,140 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2025 (n2-2025-07)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 43 ---
+Câu đề: このパン屋では、原料の ＿ ＿ ★ ＿ 一つ一つ丁寧にパンを作っているそうだ。
+  1. こだわって
+  2. 小麦粉は
+  3. 水にまで
+  4. もちろん
+ĐÁP ÁN CHÍNH THỨC: 3 (水にまで)
+Web dịch câu hỏi: Nghe nói tiệm bánh mì này chăm chút từng thứ một một cách cẩn thận, không chỉ bột mì nguyên liệu mà cả nước, rồi làm bánh.
+Web lời giải ngắn: Đáp án đúng là ③: 水にまで. Thứ tự đúng: 小麦粉は → もちろん → 水にまで → こだわって. Ô ★ là 水にまで.
+--- Câu 44 ---
+Câu đề: 昨日は、梅雨の ＿ ＿ ★ ＿ 、久しぶりに洗濯物を外に干すことができた。
+  1. いい天気で
+  2. 時期にしては
+  3. この
+  4. 珍しく
+ĐÁP ÁN CHÍNH THỨC: 4 (珍しく)
+Web dịch câu hỏi: Hôm qua, hiếm khi thấy trời đẹp vào thời kỳ này của mùa mưa, nên tôi đã lâu rồi mới phơi đồ ngoài trời được.
+Web lời giải ngắn: Đáp án đúng là ④: 珍しく. Thứ tự đúng: この → 時期にしては → 珍しく → いい天気で. Ô ★ là 珍しく.
+--- Câu 45 ---
+Câu đề: 今回のセミナーの開催日が人の ＿ ＿ ★ ＿ 参加者が集まったのは大成功といえる。
+  1. 集まりにくい
+  2. ことを考えると
+  3. 平日だった
+  4. 200名もの
+ĐÁP ÁN CHÍNH THỨC: 2 (ことを考えると)
+Web dịch câu hỏi: Dù ngày tổ chức buổi hội thảo lần này là ngày thường khó tập hợp người, việc có đến 200 người tham dự có thể coi là thành công lớn.
+Web lời giải ngắn: Đáp án đúng là ②: ことを考えると. Thứ tự đúng: 集まりにくい → 平日だった → ことを考えると → 200名もの. Ô ★ là ことを考えると.
+--- Câu 46 ---
+Câu đề: 人には ＿ ＿ ★ ＿ 気づくのは難しい。
+  1. 良さがあるというが
+  2. 誰にでも
+  3. その人にしかない
+  4. 自分でそれに
+ĐÁP ÁN CHÍNH THỨC: 1 (良さがあるというが)
+Web dịch câu hỏi: Người ta nói ai cũng có điểm tốt chỉ riêng mình có, nhưng bản thân thì khó nhận ra điều đó.
+Web lời giải ngắn: Đáp án đúng là ①: 良さがあるというが. Thứ tự đúng: 誰にでも → その人にしかない → 良さがあるというが → 自分でそれに. Ô ★ là 良さがあるというが.
+--- Câu 47 ---
+Câu đề: 昨日の晩、目覚まし時計をセットするのを忘れてしまい、今朝は寝坊してしまった。
+それでも ＿ ＿ ★ ＿ からだ。
+  1. のは
+  2. たまたまかかってきた
+  3. 電話に起こされた
+  4. 遅刻をせずに済んだ
+ĐÁP ÁN CHÍNH THỨC: 2 (たまたまかかってきた)
+Web dịch câu hỏi: Tối qua tôi quên cài đồng hồ báo thức nên sáng nay ngủ quên. Dù vậy, không bị trễ là vì tình cờ bị đánh thức bởi một cuộc điện thoại.
+Web lời giải ngắn: Đáp án đúng là ②: たまたまかかってきた. Thứ tự đúng: 遅刻をせずに済んだ → のは → たまたまかかってきた → 電話に起こされた. Ô ★ là たまたまかかってきた.
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、（48）から（51）の中に入る最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+以下は、留学生の作文である。
+高齢者の外出支援
+オヒョンミ
+現在、日本では65歳以上の高齢者が人口の約3割に達するほど高齢化が進んでいる。そんな日本で今、高齢者の体と心の健康のために外出を支援するサービスの重要性が増しているそうだ。このサービスには、どのような効果があるのだろうか。
+外出を支援するサービスは、大きく分けて二つある。まず一つ目は、移動をサポートするサービスで、主に車での送迎サービスだ。車の運転が困難な人や、最寄りのバス停や駅まで歩くことが負担になる人に（48）。二つ目は、外出の機会を提供するサービスだ。用事がないから外出しないという高齢者は（49）。そのため、商店街での割引を実施したり、集まっておしゃべりができる会を開いたりするなど、外出の目的や場所を提供している。これらのサービスにより、外出の回数が増えたという人も多いそうだ。
+外出回数は、高齢者の体と心の健康に大きく影響する。（50）調査では、歩行に障害が出た人の数は、外出回数が1日1回以上の人より3日に1回未満の人のほうが約4倍も多かった。また、外出は心の健康のために欠かせないという研究報告もある。外出によって脳に刺激を与えることは、脳の機能が低下するのを防ぎ、心の健康につながるのだそうだ。
+外出と健康の関係を考えると、高齢者が外出することには大きな意味がある。高齢化が進む日本（51）、外出支援サービスは重要な役割を果たしているのだ。
+___
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là bài văn của một du học sinh. Hỗ trợ người cao tuổi đi ra ngoài. Oh Hyeon-mi
+Hiện nay ở Nhật Bản, tình trạng già hóa tiến triển đến mức người từ 65 tuổi trở lên chiếm khoảng 3 phần 10 dân số. Nghe nói ở Nhật Bản như vậy, hiện nay các dịch vụ hỗ trợ người cao tuổi đi ra ngoài vì sức khỏe thể chất và tinh thần của họ ngày càng quan trọng. Dịch vụ này có tác dụng gì?
+Dịch vụ hỗ trợ đi ra ngoài chia làm hai loại lớn. Loại thứ nhất là dịch vụ hỗ trợ di chuyển, chủ yếu là dịch vụ đưa đón bằng ô tô. Dịch vụ này được sử dụng bởi những người khó lái xe hoặc những người thấy đi bộ đến trạm xe buýt, nhà ga gần nhất là gánh nặng. Loại thứ hai là dịch vụ cung cấp cơ hội ra ngoài. Số người cao tuổi nói không có việc nên không ra ngoài là không ít. Vì vậy người ta cung cấp mục đích và địa điểm ra ngoài, như giảm giá ở khu phố mua sắm hay tổ chức buổi họp mặt trò chuyện. Nghe nói nhờ những dịch vụ này, nhiều người đã ra ngoài nhiều lần hơn.
+Số lần ra ngoài ảnh hưởng lớn đến sức khỏe thể chất và tinh thần của người cao tuổi. Một cuộc điều tra cho thấy số người bị khó khăn khi đi lại ở nhóm ra ngoài dưới 1 lần mỗi 3 ngày nhiều gấp khoảng 4 lần so với nhóm ra ngoài từ 1 lần/ngày trở lên. Ngoài ra, cũng có báo cáo nghiên cứu cho rằng ra ngoài là điều không thể thiếu cho sức khỏe tinh thần. Việc kích thích não bằng cách ra ngoài giúp ngăn chức năng não suy giảm và dẫn đến sức khỏe tinh thần.
+Xét mối quan hệ giữa ra ngoài và sức khỏe, việc người cao tuổi ra ngoài có ý nghĩa lớn. Ở Nhật Bản đang già hóa, dịch vụ hỗ trợ ra ngoài đóng vai trò quan trọng.
+--- Câu 48 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 利用させてほしい
+  2. 利用されている
+  3. 利用してくれている
+  4. 利用してもいい
+ĐÁP ÁN CHÍNH THỨC: 2 (利用されている)
+Web dịch câu hỏi: Đoạn nói về dịch vụ đưa đón: "...được sử dụng bởi những người khó lái xe." Dùng bị động để nói dịch vụ được người ta sử dụng.
+Web lời giải ngắn: Đáp án đúng là ②: 利用されている. 利用されている: đang được sử dụng. 利用させてほしい (muốn được dùng) không hợp văn cảnh giới thiệu dịch vụ.
+--- Câu 49 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 少なかったはずだ
+  2. 少なくなったのだ
+  3. 少なくないという
+  4. 少なくなりかねない
+ĐÁP ÁN CHÍNH THỨC: 3 (少なくないという)
+Web dịch câu hỏi: "Số người cao tuổi nói không có việc nên không ra ngoài là không ít."
+Web lời giải ngắn: Đáp án đúng là ③: 少なくないという. 少なくないという: được cho là không ít (cách nói dẫn thông tin).
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. このような
+  2. その
+  3. 次の
+  4. ある
+ĐÁP ÁN CHÍNH THỨC: 4 (ある)
+Web dịch câu hỏi: Đây là điểm bắt đầu đưa dẫn chứng cụ thể về một cuộc điều tra nào đó, nên dùng ある.
+Web lời giải ngắn: Đáp án đúng là ④: ある. ある調査では: theo một cuộc điều tra nào đó.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. において
+  2. に限らず
+  3. を中心に
+  4. をはじめ
+ĐÁP ÁN CHÍNH THỨC: 1 (において)
+Web dịch câu hỏi: "Ở Nhật Bản đang già hóa..., dịch vụ hỗ trợ ra ngoài đóng vai trò quan trọng". Chỉ phạm vi, tình huống bối cảnh.
+Web lời giải ngắn: Đáp án đúng là ①: において. Nにおいて: ở, trong (bối cảnh, phạm vi). 日本において là "tại Nhật Bản".
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

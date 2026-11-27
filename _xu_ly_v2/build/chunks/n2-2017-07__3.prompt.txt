@@ -1,0 +1,134 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2017 (n2-2017-07)
+
+##### Mondai 5: 言い換え類義 / Từ đồng nghĩa
+Lời dẫn: ____の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。
+--- Câu 23 ---
+Câu đề: 最近は生産が<u>過剰である</u>ことが問題になっている。
+  1. 早すぎる
+  2. 少なすぎる
+  3. 遅すぎる
+  4. 多すぎる
+ĐÁP ÁN CHÍNH THỨC: 4 (多すぎる)
+Web dịch câu hỏi: Gần đây, sản xuất dư thừa đang trở thành vấn nạn.
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 24 ---
+Câu đề: もし資料に<u>あやまり</u>があったら知らせてください。
+  1. 読みにくいところ
+  2. 汚れているところ
+  3. わかりにくいところ
+  4. 間違っているところ
+ĐÁP ÁN CHÍNH THỨC: 4 (間違っているところ)
+Web dịch câu hỏi: Nếu tài liệu có nhầm lẫn thì xin hãy cho tôi biết
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 25 ---
+Câu đề: うちの子は<u>臆病</u>だ。
+  1. よく病気をする
+  2. 何でも怖がる
+  3. 何でも忘れる
+  4. よく泣く
+ĐÁP ÁN CHÍNH THỨC: 2 (何でも怖がる)
+Web dịch câu hỏi: Con tôi thì nhút nhát
+Web lời giải ngắn: Đáp án đúng là ②.
+--- Câu 26 ---
+Câu đề: 高橋さんなら<u>とっくに</u>帰りましたよ。
+  1. ずっと前に
+  2. 一人で
+  3. あわてて
+  4. 何も持たずに
+ĐÁP ÁN CHÍNH THỨC: 1 (ずっと前に)
+Web dịch câu hỏi: Nếu là Takahashi san thì đã về từ lâu rồi ấy
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 27 ---
+Câu đề: あの自転車は弟に<u>ゆずりました</u>。
+  1. 貸しました
+  2. もらいました
+  3. あげました
+  4. 借りました
+ĐÁP ÁN CHÍNH THỨC: 3 (あげました)
+Web dịch câu hỏi: Chiếc xe đạp đó tôi đã để lại cho em trai
+Web lời giải ngắn: Đáp án đúng là ③.
+##### Mondai 6: 用法 / Cách dùng từ
+Lời dẫn: 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 28 ---
+Câu đề: 頂上
+  1. この星は、夏の夜12時ごろ、空の<u>頂上</u>のあたりに見える。
+  2. 山に登り始めて5時間ぐらいして、ようやく<u>頂上</u>に着いた。
+  3. この家の2階の部屋は、<u>頂上</u>にも窓がついているので、とても明るい。
+  4. 本棚がいっぱいになってしまい、本棚の<u>頂上</u>にも本を置いている。
+ĐÁP ÁN CHÍNH THỨC: 2 (山に登り始めて5時間ぐらいして、ようやく<u>頂上</u>に着いた。)
+Web dịch câu hỏi: Bắt đầu leo núi mất khoảng 5 tiếng đồng hồ cuối cũng chúng tôi cũng lên tới đỉnh.
+Web lời giải ngắn: Đáp án đúng là ②.
+--- Câu 29 ---
+Câu đề: 節約
+  1. 駅に向かう道路の渋滞を<u>節約</u>するため、道の幅を広げる工事が行われている。
+  2. 美術館の中は、かびが発生して絵が傷まないように、温度や湿度を<u>節約</u>しています。
+  3. 試験が近くなってきたので、アルバイトの仕事を少し<u>節約</u>することにした。
+  4. 私の会社では、紙や郵送費を<u>節約</u>するため、資料はすべてメールで送っている。
+ĐÁP ÁN CHÍNH THỨC: 4 (私の会社では、紙や郵送費を<u>節約</u>するため、資料はすべてメールで送っている。)
+Web dịch câu hỏi: Công ty chúng tôi, tài liệu tất cả đang gửi bằng email để tiết kiệm giấy và phí gửi bưu điện
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 30 ---
+Câu đề: 分解
+  1. 機械の調子が悪かったので、<u>分解</u>して部品の点検をした。
+  2. すいかを買ってきたが、大きくて冷蔵庫に入らなかったので、四つに<u>分解</u>した。
+  3. 細かいお金がなかったので、近くの店で千円札を<u>分解</u>してもらった。
+  4. 急ぎの仕事が入ったので、三人で<u>分解</u>して進めることにした。
+ĐÁP ÁN CHÍNH THỨC: 1 (機械の調子が悪かったので、<u>分解</u>して部品の点検をした。)
+Web dịch câu hỏi: Vì tình trạng máy trục trặc nên chúng tôi đã tháo ra và kiểm tra linh kiện
+Web lời giải ngắn: 時計を分解する
+--- Câu 31 ---
+Câu đề: 略す
+  1. 時間がないので、詳しい説明は<u>略して</u>、要点だけお話しします。
+  2. 合計で1万円以上ご購入の場合、送料は<u>略します</u>。
+  3. 健康のために、砂糖を<u>略した</u>ジャムを使っています。
+  4. このオフィスは、壁を<u>略して</u>、開放感のあるデザインにしました。
+ĐÁP ÁN CHÍNH THỨC: 1 (時間がないので、詳しい説明は<u>略して</u>、要点だけお話しします。)
+Web dịch câu hỏi: Vì không có thời gian, nên giải thích chi tiết bị lược bỏ và chỉ nói đến các điểm trọng yếu
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 32 ---
+Câu đề: 覆う
+  1. 私のうちは、周りを高層マンションに<u>覆われて</u>いて、日当たりが悪い。
+  2. 優勝した森選手は大勢の記者に<u>覆われて</u>インタビューを受けていた。
+  3. 公園に続く並木道はすっかり落ち葉で<u>覆われて</u>ていた。
+  4. 部屋が暑いのか、中島さんの顔は汗で<u>覆われて</u>いた。
+ĐÁP ÁN CHÍNH THỨC: 3 (公園に続く並木道はすっかり落ち葉で<u>覆われて</u>ていた。)
+Web dịch câu hỏi: Con đường với hàng cây 2 bên đường dẫn đến công viên bị  phủ đầy lá rụng
+Web lời giải ngắn: < chữa đến mondai 6 >
+NGỮ PHÁP
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

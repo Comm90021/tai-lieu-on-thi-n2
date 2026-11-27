@@ -1,0 +1,128 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2025 (n2-2025-07)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(1)
+人間は「私」として生きるのですが、よく言われるように「私」とは、「あなた」がいて初めてその像を結びます(注)。これは、「他人の評価によって自分が決まる」ということではなく、「他人と自分の違いを通して初めて、自分というものがどういうものかがわかる」ということです。他人との好みの違いや意見の対立。そういうものを通して初めて自分とは何が好きで何が嫌いで何を何を支えにしているのかがわかるということです。それは、他者との付き合いなしに生まれることはありません。
+(注)像を結ぶ:ここでは、姿がわかる
+--- Bản dịch tiếng Việt của web ---
+(1) Con người sống với tư cách "tôi", nhưng như người ta thường nói, "tôi" chỉ có thể định hình (chú thích) khi có "bạn". Điều này không có nghĩa là "bản thân được quyết định bởi đánh giá của người khác", mà là "chỉ thông qua sự khác biệt giữa người khác và mình, lần đầu tiên ta mới hiểu mình là người thế nào". Qua sự khác nhau về sở thích, sự đối lập ý kiến với người khác, lần đầu tiên ta mới hiểu mình thích gì, ghét gì, và dựa vào điều gì. Điều đó không thể có nếu không có sự giao thiệp với người khác.
+(Chú thích) 像を結ぶ: ở đây là hiểu rõ hình dáng.
+--- Câu 52 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 自分がどういう人間かは、他者とのかかわりがなければわからない。
+  2. 相手がどういう人間かは、自分との好みの違いを知ればわかる。
+  3. 他者からの評価がなければ、自分がどういう人間かわからない。
+  4. 他者との付き合いを通して、自分への評価がわかる。
+ĐÁP ÁN CHÍNH THỨC: 1 (自分がどういう人間かは、他者とのかかわりがなければわからない。)
+Web dịch câu hỏi: Tác giả nói "tôi" chỉ có thể định hình khi có "bạn", hiểu mình thông qua sự khác biệt với người khác, không có giao thiệp thì không có.
+Web lời giải ngắn: Đáp án đúng là ①: 自分がどういう人間かは、他者とのかかわりがなければわからない。. Chọn 1: 自分がどういう人間かは、他者とのかかわりがなければわからない.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(2)水石食品商品開発部田中由夏様
+昨日は「水石りんごジャム」のサンプルをお届けいただき、ありがとうございました。本日試食をし、予定どおり来月から朝食で提供することにいたしました。
+また、お客様から名産のりんごを使ったお土産がないかたびたびご質問を受けますので、このジャムを売店でも販売したいと考えております。同じ時期に販売を開始したいと思っておりますが、ご対応いただけるでしょうか。
+ご検討いただきたく、どうぞよろしくお願いいたします。水石温泉ホテル営業部島本陸太
+--- Bản dịch tiếng Việt của web ---
+(2) Gửi cô Tanaka Yuka, Phòng Phát triển sản phẩm, Công ty Thực phẩm Mizuishi. Hôm qua cảm ơn cô đã gửi mẫu "Mứt táo Mizuishi". Hôm nay chúng tôi đã dùng thử và quyết định sẽ cung cấp trong bữa sáng từ tháng sau như dự định.
+Ngoài ra, vì khách hàng thường xuyên hỏi liệu có quà lưu niệm dùng táo đặc sản không, chúng tôi muốn bán mứt này tại quầy bán đồ của khách sạn. Chúng tôi muốn bắt đầu bán vào cùng thời kỳ, không biết quý công ty có đáp ứng được không? Rất mong quý công ty xem xét. Shimamoto Yota, Phòng Kinh doanh, Khách sạn suối nước nóng Mizuishi.
+--- Câu 53 ---
+Câu đề: このメールで問い合わせていることは何か。
+  1. 来月から「水石りんごジャム」をホテルの朝食で提供できるか。
+  2. 来月から販売予定の「水石りんごジャム」は、名産のりんごを使っているか。
+  3. 来月までに名産のりんごを使った新しい土産品が作れるか。
+  4. 完店で販売するための「水石りんごジャム」を、来月から納品できるか。
+ĐÁP ÁN CHÍNH THỨC: 4 (完店で販売するための「水石りんごジャム」を、来月から納品できるか。)
+Web dịch câu hỏi: Khách sạn đã quyết định dùng mứt trong bữa sáng từ tháng sau, nay hỏi liệu công ty có thể cung cấp để bán ở quầy bán đồ từ cùng thời điểm không.
+Web lời giải ngắn: Đáp án đúng là ④: 完店で販売するための「水石りんごジャム」を、来月から納品できるか。. Chọn 4: 売店で販売するための「水石りんごジャム」を、来月から納品できるか.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(3)
+ラジオというのはながら聴きができるところが好きだった。何か他のことをしながら聴く。いい音楽や話があると、それが突然まるでボリュームが上がったように大きく聴こえ、そこから頭の中に空想の世界が浮かびだす。ラジオは余白のあるメディア(注1)だ。音しかそこには存在しないわけで、そこから先は聞き手である自分たちの手に委ねられる(注2)。まるで本で読む小説のように。与えられる情報が少ないほど、ある意味、自由度が高い。
+(注1)メディア:情報を伝えるもの
+(注2)委ねる:任せる
+--- Bản dịch tiếng Việt của web ---
+(3) Tôi thích ở radio việc có thể nghe "vừa làm vừa nghe". Vừa làm việc khác vừa nghe. Nếu có nhạc hay hay câu chuyện hay, thì bỗng nhiên nó nghe to như thể tăng âm lượng, và từ đó thế giới tưởng tượng hiện ra trong đầu. Radio là phương tiện truyền thông (chú thích 1) có khoảng trống. Ở đó chỉ có âm thanh, nên phần còn lại được giao phó (chú thích 2) cho chính người nghe. Giống như tiểu thuyết đọc bằng sách. Thông tin được cho càng ít thì ở một nghĩa nào đó mức độ tự do càng cao.
+--- Câu 54 ---
+Câu đề: ラジオについて、筆者はどのように考えているか。
+  1. 他のことをしながら聴け、時間が有効に使える。
+  2. いい音楽や話が聴け、自由が感じられる。
+  3. 音以外の情報がなく、自由に空想が広がりやすい。
+  4. 目からの情報がなく、小説より自由に空想ができる。
+ĐÁP ÁN CHÍNH THỨC: 3 (音以外の情報がなく、自由に空想が広がりやすい。)
+Web dịch câu hỏi: Tác giả thích radio vì chỉ có âm thanh, thông tin ít nên mức độ tự do cao, trí tưởng tượng dễ lan rộng.
+Web lời giải ngắn: Đáp án đúng là ③: 音以外の情報がなく、自由に空想が広がりやすい。. Chọn 3: 音以外の情報がなく、自由に空想が広がりやすい.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(4)以下は、あるガス会社からのお知らせである。
+6月10日
+坂元ガスをご利用のお客様へ
+坂元ガス株式会社
+使用量および料金の通知について
+いつも坂元ガスをご利用いただき、ありがとうございます。
+これまで月々のガスの使用量と料金は、紙の通知書でお伝えしていましたが、資源節約のため8月末で廃止いたします。
+9月以降、使用量と料金の確認は、ウェブ会員サービス「サカモト・ガスネット」をご利用ください。引き続き通知書でのご希望のお客様には郵送でお届けいたしますが、手数料180円/月をご負担いただきます。なお、「サカモト・ガスネット」のご利用方法、および通知書を希望される場合のお申込み方法は、7月中にお知らせいたします。
+ご理解、ご協力をお願い申し上げます。この件に関するお問い合わせ先ウェブサイト:https://www.paperless.sakamoto_gas.co電話:063−554−3169(受付時間月−土 9:00〜18:00)
+--- Bản dịch tiếng Việt của web ---
+(4) Dưới đây là thông báo của một công ty gas. Ngày 10/6. Gửi quý khách sử dụng gas Sakamoto. Công ty cổ phần gas Sakamoto. Về thông báo lượng sử dụng và cước phí. Cảm ơn quý khách luôn sử dụng gas Sakamoto. Từ trước đến nay, lượng gas sử dụng và cước phí hằng tháng được thông báo bằng giấy, nhưng để tiết kiệm tài nguyên, chúng tôi sẽ ngừng vào cuối tháng 8.
+Từ tháng 9 trở đi, quý khách vui lòng dùng dịch vụ hội viên web "Sakamoto Gasnet" để xem lượng sử dụng và cước phí. Với khách vẫn muốn nhận thông báo bằng giấy, chúng tôi sẽ gửi bưu điện nhưng khách phải chịu phí 180 yên/tháng. Cách dùng "Sakamoto Gasnet" và cách đăng ký khi muốn nhận thông báo giấy sẽ được thông báo trong tháng 7. Mong quý khách thông cảm và hợp tác. Liên hệ về việc này: website https://www.paperless.sakamoto_gas.co, điện thoại 063-554-3169 (nhận từ thứ Hai đến thứ Bảy, 9:00–18:00).
+--- Câu 55 ---
+Câu đề: ガスの使用量と料金の通知について、このお知らせで伝えたかったことは何か。
+  1. 7月中にウェブ会員サービスの申し込みを始めるので、登録してほしい。
+  2. 8月末で使用量と料金の通知を終了するので、知りたい場合は連絡してほしい。
+  3. 9月から新しい形式の通知書を郵送するので、手数料を負担してほしい。
+  4. 9月から紙の通知書を有料にするので、無料で確認したい場合はウェブで
+ĐÁP ÁN CHÍNH THỨC: 4 (9月から紙の通知書を有料にするので、無料で確認したい場合はウェブで)
+Web dịch câu hỏi: Từ tháng 9 bỏ thông báo giấy miễn phí; ai muốn nhận giấy phải trả phí 180 yên/tháng, nếu muốn kiểm tra miễn phí thì dùng web.
+Web lời giải ngắn: Đáp án đúng là ④: 9月から紙の通知書を有料にするので、無料で確認したい場合はウェブで. Chọn 4: 9月から紙の通知書を有料にするので、無料で確認したい場合はウェブで確認してほしい.
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+確認してほしい。
+(5)
+仕事というものは、自分の専門分野のことだけ考えればよいのではなく、専門を超えてどんな影響を与えあうか考え調整しながらやるべきものである。自部門に余裕があれば、忙しい他部門を手伝ってあげるべきだが、誰もそういう具合には考えない。そして、いつのまにか自分の城を築き、守りに入る。これでは「会社」ではない。会社は、そこで働く普通の人たちの力が、みんなで働くことによって何倍にも大きくなり、個人では成し(注)えないような偉大なことを行う場所である。
+(注)成す:ここでは、達成する
+--- Bản dịch tiếng Việt của web ---
+(5) Công việc không phải chỉ cần nghĩ đến lĩnh vực chuyên môn của mình, mà nên làm trong khi cân nhắc và điều chỉnh việc các lĩnh vực ảnh hưởng lẫn nhau vượt ra ngoài chuyên môn. Nếu bộ phận mình có thời gian rảnh thì nên giúp bộ phận bận rộn khác, nhưng không ai nghĩ như vậy. Và không biết từ lúc nào họ xây "thành trì" của riêng mình và rút vào phòng thủ. Như thế thì không phải là "công ty". Công ty là nơi sức mạnh của những người bình thường làm việc ở đó nhờ làm chung mà lớn lên nhiều lần, làm được những điều vĩ đại mà cá nhân không thể làm được (chú thích: 成す = đạt được).
+--- Câu 56 ---
+Câu đề: 会社について、筆者はどのように述べているか。
+  1. 各部門の仕事量に差があると、会社は発展していかない。
+  2. 部門を分けないほうが、会社は大きな成果を上げられる。
+  3. 部門内で助け合って仕事をしていれば、社内の雰囲気もよくなる。
+  4. 部門同士が互いのことを考えて仕事をしなければ、会社とはいえない。
+ĐÁP ÁN CHÍNH THỨC: 4 (部門同士が互いのことを考えて仕事をしなければ、会社とはいえない。)
+Web dịch câu hỏi: Tác giả nói công ty là nơi mọi người làm việc chung tạo sức mạnh; nếu các bộ phận không nghĩ cho nhau mà chỉ phòng thủ thì không phải công ty.
+Web lời giải ngắn: Đáp án đúng là ④: 部門同士が互いのことを考えて仕事をしなければ、会社とはいえない。. Chọn 4: 部門同士が互いのことを考えて仕事をしなければ、会社とはいえない.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

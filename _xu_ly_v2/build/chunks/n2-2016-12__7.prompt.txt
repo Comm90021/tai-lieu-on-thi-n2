@@ -1,0 +1,184 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2016 (n2-2016-12)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)日本ではよく、「若者はもっと個性を発揮すべきだ」とか、「個性を磨くべきだ」などと言われ
+ます。けれど私は、そういう言葉にはあまり意味がないと思っています。
+また、日本では「個性」という言葉が主に人の外観に関して使われることにも、私は違和感
+を持っています。たとえば、「個性的なファッション、個性的なヘアスタイル」は、「人がアッと驚くような奇抜なスタイル」であることが多いでしょう。
+(中略)このように考えると、「個性=人より目立つこと」と、多くの人が錯覚しているのではないか
+と思います。
+でも、根本的なことを言ってしまえば、この世に生まれた人間は一人残らず全員、それぞれの個
+性を持っています。だから、誰かに「磨きなさい」と命令されて、義務のように磨く必要などないのです。
+あなたが生まれ持った個性は、明らかにあなただけのものです。世界中に、あなたと同じ個性を
+持つ人など誰一人としていないのですから、「他の人はどうかな?」とキョロキョロすることは不必要だし、他人の真似をする必要もありません。真似しようとしても真似できないのが、個性というものなのです。
+あなた自身が「楽しい、面白い、不思議だ、ワクワクする、ドキドキする」と感じ、心から求めてい
+るものを優先すれば、それでいいのです。「磨く」とか「発揮する」などと意識しなくても、自分が本当に好きなもの、興味があることに気持ちが向かっていけば、自分の世界がどんどん広がっていく。それが<u>本当の意味で「個性を磨く」</u>ということです。
+(今北純一『自分力を高める』による)
+(注1)違和感:ここでは、なにか違うという感じ (注2)奇抜な:珍しくて目立っている
+(注3)錯覚する:勘違いする
+--- Bản dịch tiếng Việt của web ---
+Ở Nhật Bản họ hay nói là “những người trẻ nên phát huy hơn nữa cá tính của mình” hay là “ nên mài giũa cá tính của bản thân”. Tuy nhiên, tôi lại nghĩ rằng những câu nói như vậy chẳng có ý nghĩa gì cả.
+Bên cạnh đó, ngay cả việc ở Nhật “cá tính” là từ chủ yếu được dùng liên quan đến vẻ bề ngoài của con người (ng kia ăn mặc cá tính nhỉ này nọ), điều đó khiến tôi thấy kỳ kỳ. Ví dụ như rât nhiều khi “thời trang cá tính, kiểu tóc cá tính” là những kiểu style, GU kỳ quái, lập dị khiến người khác phải kinh ngạc.
+Nếu suy nghĩ như vậy, thì tôi nghĩ rằng có rất nhiều người lầm tưởng, ảo giác rằng “cá tính = nổi bật hơn người khác.
+Tuy nhiên, nếu nói một điều rất cơ bản ai cũng biết, thì con người được sinh ra trên thế giới này tất cả mọi người không trừ một ai đều có những cá tính riêng của mình. Chính vì vậy không cần thiết phải bị ai đó ra lệnh là “hãy mài giũa cá tính đi” rồi mài giũa cá tính mình như là một nghĩa vụ.
+Cá tính mà bẩm sinh bạn đã có thì rõ ràng đó là cái chỉ thuộc về bạn, chỉ bạn mới có. Vì trên thế giới này không có ai có cá tính giống hệt như bạn cả nên không cần thiết phải láo liên hỏi xem là “người khác thì thế nào nhỉ?” mà cũng chẳng cần thiết phải bắt chước giống với người khác. Mình có cố gắng bắt chước giống người khác thì cũng không thể bắt chước được đó chính là cái gọi là cá tính.
+Bản thân bạn cảm thấy “vui vẻ, thú vị, kỳ lạ, hồi hộp”, và bạn lựa chọn theo con tim mách bảo là được. Dù bạn không ý thức “mài giũa”, “phát huy”, chỉ cần bản thân để tâm vào, hướng tâm trạng vào những thứ bản thân mình thật sự yêu thích và hứng thú thì thế giới xung quanh bản thân bạn ngày càng được mở rộng. Đó mới là ý nghĩa thật sự của việc “mài giũa cá tính bản thân”. ( mài giũa cá tính bản thân chính là như vậy.)
+--- Câu 60 ---
+Câu đề: 日本人が使う「個性」という言葉について、筆者はどのように述べているか。
+  1. 本来の意味とは違う使い方がされている。
+  2. 意味がないと思っている人が多い。
+  3. 主に若者に対して使われている。
+  4. 人によって使い方がさまざまだ。
+ĐÁP ÁN CHÍNH THỨC: 1 (本来の意味とは違う使い方がされている。)
+Web dịch câu hỏi: 60. Đối với cụm từ “cá tính” mà người Nhật sử dụng thì tác giả đã bày tỏ như thế nào?
+Web lời giải ngắn: Đáp án đúng là ①: Ý nghĩa từ trước đến nay đang bị sử dụng sai lệch..
+Web dịch phương án: 1. Ý nghĩa từ trước đến nay đang bị sử dụng sai lệch. | 2. Có rất nhiều người nghĩ là không có ý nghĩa gì. | 3. Chủ yếu được các bạn trẻ sử dụng. | 4. Tùy từng người mà cách sử dụng là khác nhau.
+--- Câu 61 ---
+Câu đề: 個性について、筆者の考えに合うものはどれか。
+  1. 他人には理解できないものである。
+  2. 人より目立つことで発揮できるものである。
+  3. 人間なら誰でも持っているものである。
+  4. ファッションを通して主張できるものである。
+ĐÁP ÁN CHÍNH THỨC: 3 (人間なら誰でも持っているものである。)
+Web dịch câu hỏi: 61. Về “cá tính” thì câu nào hợp với suy nghĩ của tác giả?
+Web lời giải ngắn: Đáp án đúng là ③: Nếu là con người thì ai cũng có cá tính của riêng mình..
+Web dịch phương án: 1. Là thứ không thể giải thích cho người khác. | 2. Là thứ làm nổi bật hơn người khác. | 3. Nếu là con người thì ai cũng có cá tính của riêng mình. | 4. Là thứ có thể làm nổi bật thông qua thời trang.
+--- Câu 62 ---
+Câu đề: 筆者によると、<u>本当の意味で「個性を磨く」</u>とはどのようなことか。
+  1. 自分の心に従って、関心があることを追い求めること
+  2. 自分が好きかどうかより、個性的に見られるかどうかを優先すること
+  3. 周囲の意見を参考に、無理なく自分の世界を広げること
+  4. どんな物事にも、楽しさや面白さを見つける努力をすること
+ĐÁP ÁN CHÍNH THỨC: 1 (自分の心に従って、関心があることを追い求めること)
+Web dịch câu hỏi: 62. Theo tác giả “ý nghĩa thật sự của “mài giũa cá tính” là điều như thế nào?
+Web lời giải ngắn: Đáp án đúng là ①: Theo đuổi đam mê, nghe theo trái tim mách bảo..
+Web dịch phương án: 1. Theo đuổi đam mê, nghe theo trái tim mách bảo. | 2. Ưu tiên việc được coi là cá tính hơn là việc xem mình có thích hay không. | 3. Tham khảo ý kiến xung quanh, mở rộng thế giới của bản thân. | 4. Nỗ lực tìm kiếm niềm vui, sự thú vị trọng bất cứ sự vật sự việc nào.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+「話し言葉」の最も重要な特徴は、声を使うところにあるのではなく、聞き手が目の前にいるというところにあります。話し手と聞き手は、親しい関係の場合もあれば、初対面の人、行きずりの人の場合もありますが、少なくとも両者は、そこがどんな場所で、どんな状況であるかについて、一定の共通認識を持っています。同時に、相手がどういう人であるかについても、ある程度はわかります。
+(中略)
+ところが「書き言葉」になると、たとえ親しい相手への手紙でも、あちこちで説明が必要になります。自分しか読まないはずの覚え書きでも、時間がたつと書かれた状況がわからなくなりますから、「あとで読み返すかもしれない自分」への最低限の配慮はしておかなくてはなりません。説明するというのは、「自分には言葉にしなくてもわかっていること」を、わざわざ言葉にする作業ですから、とてもやっかいです。でも、そこがきちんとできていないと、<u>誤解が生じて</u>取り返しのつかない結果になることもありえます。面とむかっての話なら、相手が気を悪くすれば急いで謝ることもできますが、手紙だと、怒らせたことに気づかないまま関係が切れる恐れすらあるのです。
+ですから、「書き言葉」においては、文字の読み書きという知識に加えて、自分が書いたものを読む相手がどんな情報を必要としているかを推測する力、そして、その情報を、どんな言い方、どんな順序で提供すれば、わかってもらいやすく、誤解が生じにくいかを考える力が、いかに大きな意味を持つかが分かっていただけると思います。
+(脇明子『読む力が未来をひらくー小学生への読書支援』による)
+(注1)行きずりの人:たまたま出会った人 (注2)認識:理解 (注3)配慮:気配り
+(注4)取り返しのつかない:もとに戻せば大変な (注5)面とむかって:対面して
+(注6)推測する:ここでは、想像する (注7)いかに:どんなに
+--- Bản dịch tiếng Việt của web ---
+Đặc trưng quan trọng nhất của “ngôn ngữ nói” không phải ở chỗ sử dụng giọng nói mà là ở chỗ có người nghe trước mắt mình. Người nói và người nghe cũng có khi là mối quan hệ thân thiết, cũng có khi chỉ là người lần đầu gặp mặt hay tình cờ gặp, nhưng tối thiểu cả hai đều có cùng nhận biết chung nhất định về việc cả hai đang ở nơi như thế nào và đang nói chuyện trong hoàn cảnh như thế nào. Đồng thời, cũng hiểu đại khái về con người đối phương là người như thế nào.
+Thế nhưng, nếu chuyển sang “ngôn ngữ viết” thì giả dụ viết thư cho người thân thiết cũng cần thiết phải giải thích chỗ này chỗ kia. Ngay cả bản nháp viết ghi chú chỉ để cho mình đọc nếu thời gian trôi qua mình cũng sẽ không nhớ nó được viết trong hoàn cảnh như thế nào, vì vậy, phải có sự cân nhắc tối thiểu trước việc “mình sau này có thể sẽ đọc lại”. Giải thích là một việc cất công chuyển những điều mà bản thân có thể hiểu dù không chuyển thành ngôn từ thành ngôn từ cho nên nó rất phiền toái rắc rối. Tuy nhiên, nếu điều này không được làm cẩn thận có thể (e là) sẽ phát sinh hiểu lầm và dẫn đến hậu quả ko thể cứu vãn được. Nếu nói chuyện mặt đối mặt thì khi làm đối phương khó chịu ngay lập tức có thể xin lỗi được, nhưng khi viết thư thì thậm chí e rằng mối quan hệ sẽ bị rạn nứt, trong khi chúng ta vẫn không nhận ra được việc chúng ta đã làm đối phương tức giận.
+Chính vì vậy, tôi nghĩ rằng trong “ngôn ngữ viết” ngoài những kiến thức về đọc và viết những con chữ thì quý vị có thể hiểu được rằng cái năng lực phán đoán, suy đoán xem đối phương đọc thứ mình viết họ cần những thông tin như thế nào, và khả năng suy nghĩ xem nếu cung cấp những thông tin đó thì nên nói theo cách như thế nào, theo trình tự nào để đối phương dễ hiểu và khó gây ra sự hiểu lầm, nó có vai trò ý nghĩa to lớn thế nào.
+--- Câu 63 ---
+Câu đề: 筆者によると、「話し言葉」の重要な特徴とは何か。
+  1. 話し手と聞き手が声を使って情報を共有するところ
+  2. 話し手と聞き手の関係が多様であるところ
+  3. 話し手が聞き手との親しさによって表現を使い分けるところ
+  4. 話し手が聞き手と場面を共有するところ
+ĐÁP ÁN CHÍNH THỨC: 4 (話し手が聞き手と場面を共有するところ)
+Web dịch câu hỏi: 63. Theo tác giả thì đặc trưng của “ngôn ngữ nói” là gì?
+Web lời giải ngắn: Đáp án đúng là ④: Người nói chia sẻ hoàn cảnh cho người nghe..
+Web dịch phương án: 1. Người nói và người nghe sử dụng tiếng nói để chia sẻ thông tin. | 2. Mối quan hệ giữa người nói và người nghe rất đa dạng. | 3. Sử dụng đúng biểu cảm tùy vào mức độ thân thiết của người nói và người nghe. | 4. Người nói chia sẻ hoàn cảnh cho người nghe.
+--- Câu 64 ---
+Câu đề: <u>誤解が生じて</u>とあるが、どのような時に誤解が生じるのか。
+  1. 読み手に必要な情報を十分に説明していない時
+  2. 読み手が理解していることを再び説明してしまった時
+  3. 自分のために書いたものを相手に送ってしまった時
+  4. 気を悪くした相手にきちんと謝らなかった時
+ĐÁP ÁN CHÍNH THỨC: 1 (読み手に必要な情報を十分に説明していない時)
+Web dịch câu hỏi: 64. Trong đoạn văn có viết “gây ra hiểu lầm”, vậy khi nào thì gây ra hiểu lầm?
+Web lời giải ngắn: Đáp án đúng là ①: Khi không giải thích đầy đủ thông tin cần thiết cho người đọc..
+Web dịch phương án: 1. Khi không giải thích đầy đủ thông tin cần thiết cho người đọc. | 2. Khi trót giải thích nhiều lần về điều mà người đọc đã biết. | 3. Khi trót gửi cho đối phương thứ mình viết chỉ để cho bản thân đọc. | 4. Khi không xin lỗi cẩn thận người đang tức giận mình.
+--- Câu 65 ---
+Câu đề: 「書き言葉」について、筆者の考えに合うのはどれか。
+  1. 相手がどのような情報を必要としているのかを調べることが大切だ。
+  2. 何をどのように書けば相手が理解できるかを考えることが大切だ。
+  3. 言い方や順序よりも文字と言葉の正確さを優先させたほうがいい。
+  4. 読み書きの知識よりも書く内容を重視したほうがいい。
+ĐÁP ÁN CHÍNH THỨC: 2 (何をどのように書けば相手が理解できるかを考えることが大切だ。)
+Web dịch câu hỏi: 65. Đối với “ngôn ngữ viết” , câu nào phù hợp với suy nghĩ của tác giả?
+Web lời giải ngắn: Đáp án đúng là ②: Cần thiết suy nghĩ xem nên viết như thế nào để đối phương có thể hiểu được..
+Web dịch phương án: 1. Cần thiết phải tìm hiểu xem đối phương cần những thông tin như thế nào. | 2. Cần thiết suy nghĩ xem nên viết như thế nào để đối phương có thể hiểu được. | 3. Nên ưu tiên độ chính xác của ngôn ngữ hơn là cách nói và trình tự. | 4. Nên chú trọng đến nội dung viết hơn là kiến thức đọc viết.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)
+従来、旅行業にとって顧客を喜ばせることは難しくなかった。自分の行ったことがな
+いところに行きたい、見たことがないものを見たい、食べたことのないものを食べたいというのが主なニーズであったし、長い休みの存在自体が旅行の動機になり得たからだ。だから参加者の多くは、そこに行って、そこそこの観光ができれば、十分に満足した。旅行会社は、価格を抑えるために人々を大量に効率良く送客すればよかった。北海道や沖縄、グアムやハワイ、アジアのリゾート地...場所の魅力を繰り返し伝えて刺激し続ければそれでよかった。
+しかし、そうして多くの人がさまざまな場所に出掛けるようになると、今度はただ行くだけでは満
+足しなくなる。目的が必要になる。行ってどうするのか、何ができるのかという目的が重要になる。
+(中略)この流れは現在も続いており、旅の動機づけとしては重要な視点となっている。ただ、残念なが
+らそういうことをマスとしてとらえることが、価値観の多様化のなかで難しくなってきている。個々の目的を一つに束ねてマスの企画にすることが難しいのだ。ブームが発生しづらくなっている状況と原因は同じであろう。
+(近藤康生『なぜ、人は旅に出るのか』による)
+(注1)従来:これまで (注2)顧客:客 (注3)そこそこの:まあまあの
+(注4)効率良く:ここでは、経費や時間をかけずに (注5)マス:集団
+--- Bản dịch tiếng Việt của web ---
+Cho đến nay, đối với ngành du lịch thì việc làm hài lòng khách hàng không khó. Nhu cầu chủ yếu của khách hàng đó chính là muốn đi những nơi chưa từng đi, muốn ngắm những nơi chưa từng ngắm, muốn ăn những thứ chưa từng ăn và vì chính những đợt nghỉ dài trở thành động cơ muốn đi du lịch.Vì vậy, có rất nhiều người tham gia du lịch khi được đi đến những nơi như thế, rồi có thể tham quan được tàm tạm là họ đủ thỏa mãn rồi.
+Để có thể giảm giá thì công ty du lịch phải đưa được lượng khách lớn. Sẽ rất tốt nếu liên tục truyền đạt, kích thích tới khách hàng sự cuốn hút của các địa điểm du lịch như Hokkaido, Okinawa, Hawai, Guam, Resort Asia,..
+Tuy nhiên, nếu làm như vậy sẽ có rất nhiều người đi đến nhiều địa điểm khác nhau. Nếu chỉ đơn thuần là đi thì lần này sẽ không làm họ thỏa mãn. Cần phải có mục đích. Đi đến đó thì làm gì, đạt được những gì thì đó mới là mục đích quan trọng.
+Quy trình này cho đến hiện tại vẫn được tiếp diễn, đối với động cơ đi du lịch thì đay là quan điểm trọng yếu. Tuy nhiên, với tư cách đi theo tập thể thì việc nhận thức quan điểm đó trở nên rất khó trong sự đa dạng hóa của giá trị quan.Việc tập hợp các mục tiêu đó để lên một kế hoạch cho số đông, cho tập thể là rất khó. Nguyên nhân và hiện trạng khó tạo nên sự bùng nổ thì cũng có lẽ cũng giống như vậy.
+--- Câu 66 ---
+Câu đề: 筆者によると、これまでの旅はどのようなものだったか。
+  1. 高くても遠い場所でのんびり過ごせればよかった。
+  2. 経験したことのないことができればよかった。
+  3. 気に入った場所に繰り返し行ければよかった。
+  4. 近くて安い場所に短期間に行ければよかった。
+ĐÁP ÁN CHÍNH THỨC: 2 (経験したことのないことができればよかった。)
+Web dịch câu hỏi: 66. Theo tác giả thì quan niệm về du lịch cho đến bây giờ là thứ như thế nào?
+Web lời giải ngắn: Đáp án đúng là ②: Nếu được đến những nơi mình chưa được trải nghiệm thì tốt hơn..
+Web dịch phương án: 1. Cho dù đắt cũng được nhưng nếu được thư giãn ở một nơi xa thì tốt hơn. | 2. Nếu được đến những nơi mình chưa được trải nghiệm thì tốt hơn. | 3. Nếu được đến lại nơi mình thích thì tốt hơn. | 4. Nếu được đến nơi gần mà giá rẻ trong thời gian ngắn thì tốt hơn.
+--- Câu 67 ---
+Câu đề: 筆者によると、客は旅で何を重視するようになってきたか。
+  1. 一回の旅行でさまざまな場所へ行けるかどうか
+  2. 観光するだけで満足できるかどうか
+  3. 行ってしたいことができるかどうか
+  4. 新しい場所へ行けるかどうか
+ĐÁP ÁN CHÍNH THỨC: 3 (行ってしたいことができるかどうか)
+Web dịch câu hỏi: 67. Theo tác giả thì khách hàng đã trở lên chú trọng đến điều gì khi đi du lịch?
+Web lời giải ngắn: Đáp án đúng là ③: Đến có được làm những điều mình thích hay không?.
+Web dịch phương án: 1. Một lần đi du lịch có thể đi được nhiều nơi hay không? | 2. Chỉ ngắm cảnh liệu có được thỏa mãn hay không? | 3. Đến có được làm những điều mình thích hay không? | 4. Có thể đi đến những điểm du lịch mới hay không?
+--- Câu 68 ---
+Câu đề: 筆者によると、旅行会社が難しいと感じている点は何か。
+  1. 個々のニーズに合った団体旅行を考え出すこと
+  2. 魅力を感じてもらえる場所を探し続けること
+  3. 旅行に行こうという気持ちにさせること
+  4. 価格を抑えた団体旅行を企画すること
+ĐÁP ÁN CHÍNH THỨC: 1 (個々のニーズに合った団体旅行を考え出すこと)
+Web dịch câu hỏi: 68. Theo tác giả thì điểm mà công ty du lịch cảm thấy khó khăn là gì?
+Web lời giải ngắn: Đáp án đúng là ①: Suy nghĩ về phương án du lịch tập thể phù hợp với nhu cầu của từng cá nhân..
+Web dịch phương án: 1. Suy nghĩ về phương án du lịch tập thể phù hợp với nhu cầu của từng cá nhân. | 2. Liên tục tìm kiếm địa điểm thu hút khách du lịch. | 3. Mang lại cảm giác khiến khách muốn đi du lịch. | 4. Lên kế hoạch du lịch tập thể để làm giảm giá cả.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

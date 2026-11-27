@@ -1,0 +1,170 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2018 (n2-2018-07)
+
+##### Mondai 3: 語形成 / Tạo từ ghép
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4・から一つ選びなさい。
+--- Câu 11 ---
+Câu đề: 正月もスキー( )は、人でいっぱいだ。
+  1. 所
+  2. 場
+  3. 区
+  4. 地
+ĐÁP ÁN CHÍNH THỨC: 2 (場)
+Web dịch câu hỏi: Khu trượt tuyết chật kín người vào dịp tết.
+Web lời giải ngắn: 場 ば「TRÀNG」Địa điểm; nơi; chốn
+所 ところ「SỞ」Lúc, nơi ,thời điểm / 区 く「KHU」Quận / 地 ち「ĐỊA」 đất
+--- Câu 12 ---
+Câu đề: ( )学期から新しいプログラムが始まる。
+  1. 明
+  2. 近
+  3. 隣
+  4. 来
+ĐÁP ÁN CHÍNH THỨC: 4 (来)
+Web dịch câu hỏi: Một chương trình mới sẽ bắt đầu vào học kỳ tới.
+Web lời giải ngắn: 来 らい「LAI」Sự tới, đến
+明 みょう「MINH」sáng / 近 - CẬN, CẤN, KÍ Gần / 隣 となり「LÂN」bên cạnh; hàng xóm
+--- Câu 13 ---
+Câu đề: この高校は進学( )が非常に高く、ほとんどの生徒が大学に進む。
+  1. 量
+  2. 値
+  3. 率
+  4. 割
+ĐÁP ÁN CHÍNH THỨC: 3 (率)
+Web dịch câu hỏi: Trường cấp 3 này có tỷ lệ đỗ đại học rất cao và hầu hết các học sinh đều vào đại học.
+Web lời giải ngắn: 率 りつ「SUẤT」Tỷ lệ; tần suất
+量 りょう「LƯỢNG」Khối lượng; lượng / 値 ね「TRỊ」Giá trị; giá cả / 割 わり「CÁT」Tỷ lệ, phần trăm
+--- Câu 14 ---
+Câu đề: 大臣の下に二人の( )大臣がいるのが一般的です。
+  1. 補
+  2. 助
+  3. 次
+  4. 副
+ĐÁP ÁN CHÍNH THỨC: 4 (副)
+Web dịch câu hỏi: Thường thì dưới bộ trưởng sẽ có 2 thứ trưởng.
+Web lời giải ngắn: 副 ふく「PHÓ」Phụ; phó
+補「BỔ」bù, bổ sung / 助「TRỢ」 giúp đỡ; cứu / 次 つぎ「THỨ」Tiếp theo, kế tiếp
+--- Câu 15 ---
+Câu đề: スポーツテストの結果を学年( )に見ると、一年生だけが昨年を上回っていた。
+  1. 別
+  2. 境
+  3. 段
+  4. 節
+ĐÁP ÁN CHÍNH THỨC: 1 (別)
+Web dịch câu hỏi: Nhìn vào kết quả bài kiểm tra thể chất theo từng khối thì chỉ có học sinh năm nhất trội hơn năm ngoái.
+Web lời giải ngắn: 学年別 Riêng biệt theo từng khóa học(Năm nhất, năm 2...)
+##### Mondai 4: 文脈規定 / Điền từ theo ngữ cảnh
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 16 ---
+Câu đề: 昨日の試合では実力を( )できず、一試合目で負けてしまった。
+  1. 表現
+  2. 明示
+  3. 公開
+  4. 発揮
+ĐÁP ÁN CHÍNH THỨC: 4 (発揮)
+Web dịch câu hỏi: Không thể phát huy được thực lực của mình trong trận đấu ngày hôm qua nên tôi đã lỡ để thua trận đấu đầu tiên.
+Web lời giải ngắn: 発揮 はっき「PHÁT HUY」phát huy; thể hiện
+表現 ひょうげん「BIỂU HIỆN」biểu hiện; diễn đạt; biểu thị
+明示 めいじ「MINH KÌ」Sự chỉ bảo rõ ràng; sự trình bày rõ ràng
+公開 こうかい「CÔNG KHAI」Sự công khai; công bố; công chiếu; tiết lộ
+--- Câu 17 ---
+Câu đề: 料理本を見ながら、自分の好みに合うように味付けを( )する。
+  1. コメント
+  2. デザイン
+  3. アレンジ
+  4. ケア
+ĐÁP ÁN CHÍNH THỨC: 3 (アレンジ)
+Web dịch câu hỏi: Vừa xem sách hướng dẫn vừa nêm nếm gia vị sao cho phù hợp với khẩu vị của mình.
+Web lời giải ngắn: アレンジ Sự chỉnh lý; sự điều chỉnh
+コメント bình luận; phê bình / デザイン thiết kế / ケア chăm sóc
+--- Câu 18 ---
+Câu đề: あの人が描く絵には、ほかの人の絵にはない( )の雰囲気がある。
+  1. 専属
+  2. 独特
+  3. 限定
+  4. 孤立
+ĐÁP ÁN CHÍNH THỨC: 2 (独特)
+Web dịch câu hỏi: Bức tranh người đó vẽ có nét độc đáo riêng biệt không thể thấy ở các bức tranh của người khác.
+Web lời giải ngắn: 独特 どくとく「ĐỘC ĐẶC」độc đáo, riêng biệt
+専属 せんぞく「CHUYÊN CHÚC」độc quyền; chuyên về - giành riêng cho~
+限定 げんてい「HẠN ĐỊNH」Sự hạn định; sự hạn chế; sự quy định giới hạn
+孤立 こりつ「CÔ LẬP」Sự cô lập; lẻ loi; không có ai giúp đỡ
+--- Câu 19 ---
+Câu đề: 父は、どんなに忙しい時でも、朝の運動を( )。
+  1. 空けない
+  2. 離さない
+  3. 奪わない
+  4. 欠かさない
+ĐÁP ÁN CHÍNH THỨC: 4 (欠かさない)
+Web dịch câu hỏi: Bố tôi không bao giờ bỏ tập thể dục buổi sáng dù ông ấy có bận như thế nào.
+Web lời giải ngắn: 欠かさない không bỏ qua / 欠かす かかす「KHIẾM」Thiếu sót; khiếm khuyết; thất bại; bỏ qua
+「KHÔNG」空けない không để trống / 「LI」離さない không bỏ ra / 「ĐOẠT」奪わない không cướp đoạt
+--- Câu 20 ---
+Câu đề: クイズの答えがわからなくて( )答えたのに、正解だった。
+  1. でたらめに
+  2. わがままに
+  3. ぎざぎざに
+  4. ごちゃごちゃに
+ĐÁP ÁN CHÍNH THỨC: 1 (でたらめに)
+Web dịch câu hỏi: Mặc dù không biết đáp án của câu đố và trả lời một cách ngẫu nhiên nhưng nó lại chính xác.
+Web lời giải ngắn: 出鱈目 でたらめ「XUẤT TUYẾT MỤC」Chọn bừa (đáp án trắc nghiệm); một cách ngẫu nhiên; bừa; đại; không có căn cứ; nhảm nhí…
+わがままに cứng đầu, ương bướng, ích kỷ
+ぎざぎざに nham nhở; lởm chởm / ごちゃごちゃに lộn xộn; lung tung; rối loạn
+--- Câu 21 ---
+Câu đề: 昨夜はこの冬で一番の寒さとなり、最低気温はマイナス20度に( )。
+  1. 減った
+  2. 達した
+  3. 通じた
+  4. 沈んだ
+ĐÁP ÁN CHÍNH THỨC: 2 (達した)
+Web dịch câu hỏi: Đêm qua đã trở thành đêm lạnh nhất trong mùa đông năm nay, nhiệt độ thấp nhất xuống tới âm 20 độ.
+Web lời giải ngắn: 達す たっす「ĐẠT」đạt tới; tiếp cận tới
+減る へる「GIẢM」Giảm; suy giảm; giảm bớt
+通じる つうじる「THÔNG」dẫn đến, kết nối – thông qua
+沈む しずむ「TRẦM」buồn bã – đau khổ; chìm đắm; lặn
+--- Câu 22 ---
+Câu đề: 来月の結婚式に向けて準備が( )進んでいる。
+  1. 着々と
+  2. 慎重に
+  3. いちいち
+  4. ぐんぐん
+ĐÁP ÁN CHÍNH THỨC: 1 (着々と)
+Web dịch câu hỏi: Công việc chuẩn bị cho lễ cưới vào tháng sau đang dần được tiến hành.
+Web lời giải ngắn: 着々 ちゃくちゃく「TRỨ」ổn định; dần dần
+慎重に しんちょう「THẬN TRỌNG」thận trọng. cẩn thận
+いちいち từng cái một; tách ra  / ぐんぐん nhanh chóng; mau lẹ
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

@@ -1,0 +1,143 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2014 (n2-2014-07)
+
+##### Mondai 5: 言い換え類義 / Từ đồng nghĩa
+Lời dẫn: ____の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。
+--- Câu 23 ---
+Câu đề: 文字のサイズを<u>そろえて</u>ください。
+  1. 大きくして
+  2. 同じにして
+  3. 調べて
+  4. 教えて
+ĐÁP ÁN CHÍNH THỨC: 2 (同じにして)
+Web dịch câu hỏi: Hãy căn chỉnh kích thước phông chữ
+Web lời giải ngắn: Đáp án đúng là ②: làm đồng đều, giống nhau.
+Web dịch phương án: 1. làm to lên | 2. làm đồng đều, giống nhau | 3. điều tra | 4. chỉ dạy
+--- Câu 24 ---
+Câu đề: 中野氏は、古い工場が取り壊されて空いた土地を<u>買いしめた</u>そうだ。
+  1. 無理に買った
+  2. 全部買った
+  3. 安く買った
+  4. さっそく買った
+ĐÁP ÁN CHÍNH THỨC: 2 (全部買った)
+Web dịch câu hỏi: Ông Nakano, nghe nói sau khi công trường bị phá bỏ thì đã mua toàn bộ đất.
+Web lời giải ngắn: Đáp án đúng là ②: mua toàn bộ.
+Web dịch phương án: 1. mua cưỡng ép | 2. mua toàn bộ | 3. mua rẻ | 4. mua ngay và luôn
+--- Câu 25 ---
+Câu đề: 出発<u>間際</u>に、妹から電話がかかってきた。
+  1. 直前
+  2. 直後
+  3. 当日
+  4. 前日
+ĐÁP ÁN CHÍNH THỨC: 1 (直前)
+Web dịch câu hỏi: Ngay trước khi xuất phát, tôi có điện thoại từ em gái
+Web lời giải ngắn: Đáp án đúng là ①: trước đó (TRỰC – TIỀN) 直前.
+Web dịch phương án: 1. trước đó (TRỰC – TIỀN) 直前 | 2. ngay sau | 3. hôm ấy (ĐƯƠNG – NHẬT) 当日 | 4. ngay trước đó, trước đó 1 hôm
+--- Câu 26 ---
+Câu đề: 薬を飲んだら<u>たちまち</u>痛みが治まった。
+  1. すっかり
+  2. やっと
+  3. すぐに
+  4. たしかに
+ĐÁP ÁN CHÍNH THỨC: 3 (すぐに)
+Web dịch câu hỏi: Sau khi uống thuốc, ngay lập tức cơn đau được chữa khỏi まる
+Web lời giải ngắn: Đáp án đúng là ③: ngay lập tức.
+Web dịch phương án: 1. hoàn toàn, toàn bộ | 2. cuối cùng | 3. ngay lập tức | 4. quả thật là, đúng là
+--- Câu 27 ---
+Câu đề: もう<u>お勘定は済ましました</u>。
+  1. 料理は注文しました
+  2. 店は予約しました
+  3. 店員は呼びました
+  4. お金は払いました
+ĐÁP ÁN CHÍNH THỨC: 4 (お金は払いました)
+Web dịch câu hỏi: Đã thanh toán rồi. お勘定は済む
+Web lời giải ngắn: Đáp án đúng là ④: Đã trả tiền.
+Web dịch phương án: 1. đã gọi món | 2. cửa tiệm đã hẹn trước | 3. nhân viên cửa hàng đã gọi | 4. Đã trả tiền
+##### Mondai 6: 用法 / Cách dùng từ
+Lời dẫn: 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 28 ---
+Câu đề: 頑丈
+  1. 石川さんは<u>頑丈</u>で、なかなか意見を変えない。
+  2. 重要な書類は必ず金庫に入れて、<u>頑丈</u>に管理してください。
+  3. このいすはとても<u>頑丈</u>で、少しくらい乱暴に扱っても壊れません。
+  4. A社との間には<u>頑丈</u>な信頼関係があるので安心です。
+ĐÁP ÁN CHÍNH THỨC: 3 (このいすはとても<u>頑丈</u>で、少しくらい乱暴に扱っても壊れません。)
+Web dịch câu hỏi: Chặt chẽ, vững chắc, bền (NGOAN – TRƯỢNG)
+Web lời giải ngắn: Đáp án đúng là ③: Chiếc ghế này rất vững chắc, dù có sử dụng hơi thô thô bạo một chút cũng không bị hỏng..
+Web dịch phương án: 1. Ishigawa thì vững chắc nên khó mà có thể thay đổi ý kiến. | 2. Các hồ sơ quan trọng nhất định hãy bỏ vào két sắt, hãy quản lí một cách bền vững. | 3. Chiếc ghế này rất vững chắc, dù có sử dụng hơi thô thô bạo một chút cũng không bị hỏng. | 4. Khoảng thời gian với công ty A vì có quan hệ tin tưởng vững chắc nên yên tâm.
+--- Câu 29 ---
+Câu đề: 畳む
+  1. 青木さんは、小さな紙を器用に<u>畳んで</u>鶴を作った。
+  2. この上着は小さく<u>畳む</u>ことができるので、旅行に持っていくのに便利だ。
+  3. 髪が長いと首の周りが暑いので、夏はいつも髪を<u>畳んで</u>います。
+  4. 中川さんは腕を<u>畳んで</u>、何か考えているようだった。
+ĐÁP ÁN CHÍNH THỨC: 2 (この上着は小さく<u>畳む</u>ことができるので、旅行に持っていくのに便利だ。)
+Web dịch câu hỏi: Gấp (ĐIỆP)
+Web lời giải ngắn: Đáp án đúng là ②: Áo khoác này vì có thể gấp nhỏ lai nên tiện lợi để mang đi du lịch.
+Web dịch phương án: 1. Aoki đã gấp giấy nhỏ một cách khéo léo thành con hạc 折って | 2. Áo khoác này vì có thể gấp nhỏ lai nên tiện lợi để mang đi du lịch | 3. Nếu tóc dài thì xung quanh cổ rất nóng nên mùa hè luôn luôn gấp tóc. ねる | 4. Nakagawa gập khuỷu tay như đang suy nghĩ cái gì đó 組む
+--- Câu 30 ---
+Câu đề: 合図
+  1. スタートの<u>合図</u>で、選手たちは一斉に走り出した。
+  2. ガス会社から、器具の点検を来月行うという<u>合図</u>があった。
+  3. 山道に何か小さな動物が歩いたような<u>合図</u>があった。
+  4. 種をまいたところを忘れないように、<u>合図</u>をつけておいた。
+ĐÁP ÁN CHÍNH THỨC: 1 (スタートの<u>合図</u>で、選手たちは一斉に走り出した。)
+Web dịch câu hỏi: Ra hiệu, ra dấu, đèn xi nhan (trong giao thông)
+Web lời giải ngắn: Đáp án đúng là ①: tất cả các tuyển thủ đã đồng loạt chạy vì ra hiệu bắt đầu..
+Web dịch phương án: 1. tất cả các tuyển thủ đã đồng loạt chạy vì ra hiệu bắt đầu. | 2. công ty gas ra hiệu sẽ kiểm tra các dụng cụ vào tháng tới 知らせ | 3. có dấu hiệu nhỏ như có con vật nào đó đang đi trên đường núi | 4. tôi đã ra hiệu để không quên những nơi gieo hạt マーク
+--- Câu 31 ---
+Câu đề: こつこつ
+  1. 何度も説明を聞いていたら、<u>こつこつ</u>とわかってきた。
+  2. 料理が熱くて、舌をやけどしそうなので、<u>こつこつ</u>と食べた。
+  3. 朝は涼しかったが、昼になって<u>こつこつ</u>と気温が上がり始めた。
+  4. 資格をとるために、この一年間、毎日<u>こつこつ</u>と勉強をしてきた。
+ĐÁP ÁN CHÍNH THỨC: 4 (資格をとるために、この一年間、毎日<u>こつこつ</u>と勉強をしてきた。)
+Web dịch câu hỏi: Cần cù, siêng năng, chăm chỉ
+Web lời giải ngắn: Đáp án đúng là ④: để lấy chứng chỉ thì trong một năm này mỗi ngày tôi sẽ phải học hành chăm chỉ, cần mẫn.
+Web dịch phương án: 1. sau khi nghe giải thích nhiều lần, tôi đã hiểu cần, chăm chỉ やっと | 2. vì đồ ăn nóng nên trông như sắp bỏng lưỡi nên tôi đã ăn chăm chỉ 少しずつ | 3. buổi sáng mát mẻ nhưng nhiệt độ lại bắt đầu tăng cần cù vào lúc trưa 一気 | 4. để lấy chứng chỉ thì trong một năm này mỗi ngày tôi sẽ phải học hành chăm chỉ, cần mẫn
+--- Câu 32 ---
+Câu đề: 縮む
+  1. 箱を積み重ねておいたら、重さで一番下の箱が<u>縮んで</u>いた。
+  2. この鉛筆はもう<u>縮んで</u>いて、ちょっと書きづらい。
+  3. 洗濯機でセーターを洗ったら、<u>縮んで</u>着られなくなった。
+  4. 建て替えて、家は広くなったが、庭が<u>縮んで</u>しまった。
+ĐÁP ÁN CHÍNH THỨC: 3 (洗濯機でセーターを洗ったら、<u>縮んで</u>着られなくなった。)
+Web dịch câu hỏi: Rút ngắn, co lại
+Web lời giải ngắn: Đáp án đúng là ③: sau khi giặt áo len bằng máy giặt thì tôi đã không thể mặc vì sun lại.
+Web dịch phương án: 1. sau khi xếp chồng các hộp lên nhau thì các hộp ở dưới cùng bị co lại vì trong lượng れて | 2. chiếc bút chì này vì đã co lại nên hơi khó viết một chút 短くなって | 3. sau khi giặt áo len bằng máy giặt thì tôi đã không thể mặc vì sun lại | 4. sau khi xây mới thì ngôi nhà đã trở nên rộng hơn nhưng vườn bị thu hẹp lại 小さくなって
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

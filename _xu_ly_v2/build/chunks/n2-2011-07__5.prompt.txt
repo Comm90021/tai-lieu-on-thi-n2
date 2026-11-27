@@ -1,0 +1,161 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2011 (n2-2011-07)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 45 ---
+Câu đề: 不調だった山中選手がついにゴールを決めた。彼に_____ _____ __★__ _____相当あったはずだ。
+  1. したら
+  2. という
+  3. プレッシャーは
+  4. 「もし、またミスをしたら」
+ĐÁP ÁN CHÍNH THỨC: 2 (という)
+Web dịch câu hỏi: Với anh ấy, áp lực "nếu lại mắc lỗi thì sao" chắc rất lớn.
+Web lời giải ngắn: Đáp án đúng là ②: という. Trật tự đúng: したら → 「もし、またミスをしたら」→ という → プレッシャーは. ★ là という (②).
+--- Câu 46 ---
+Câu đề: 「これは地元ではよく知られた料理で、このすっぱさがおいしい。ただ、_____
+_____ __★__ _____増えていることだね。」と田中さんは語る。
+  1. なんていう
+  2. 残念なのは
+  3. 若者が最近
+  4. すっぱいのが苦手だ
+ĐÁP ÁN CHÍNH THỨC: 1 (なんていう)
+Web dịch câu hỏi: Điều đáng tiếc là dạo này giới trẻ không còn...
+Web lời giải ngắn: Đáp án đúng là ①: なんていう. Đáp án đề: ★ là なんていう (①); đối chiếu cả câu trong đề gốc.
+--- Câu 47 ---
+Câu đề: 忘れられないプレゼントは、小学生のときに両親が買ってくれた自転車です。苦しい生活の中、_____ _____ __★__ _____涙が出ます。
+  1. それだけで
+  2. どんな思いで
+  3. 買ってくれたのかと
+  4. 思うと
+ĐÁP ÁN CHÍNH THỨC: 4 (思うと)
+Web dịch câu hỏi: Nghĩ cha mẹ đã mua bằng tâm trạng thế nào trong cuộc sống cực khổ, chỉ vậy thôi đã rơi nước mắt.
+Web lời giải ngắn: Đáp án đúng là ④: 思うと. Trật tự đúng: どんな思いで → 買ってくれたのかと → 思うと → それだけで. ★ là 思う… (④).
+--- Câu 48 ---
+Câu đề: 最近、子どもがピアノを習いたいと言いだした。わたしは、子どもが_____ _____
+__★__ _____と思っている。
+  1. したい
+  2. やりたい
+  3. やらせて
+  4. と思うことは
+ĐÁP ÁN CHÍNH THỨC: 3 (やらせて)
+Web dịch câu hỏi: Con muốn học piano. Tôi nghĩ sẽ cho con làm điều nó muốn làm.
+Web lời giải ngắn: Đáp án đúng là ③: やらせて. Trật tự đúng: やりたい → と思うことは → やらせて → したい. ★ là やらせて (③).
+--- Câu 49 ---
+Câu đề: 国民の、政治_____ _____ __★__ _____政治家は指導力を発揮できるのだ。
+  1. 初めて
+  2. に対する
+  3. があって
+  4. 信頼
+ĐÁP ÁN CHÍNH THỨC: 3 (があって)
+Web dịch câu hỏi: Chính trị gia chỉ phát huy được khả năng lãnh đạo khi có niềm tin của dân với chính trị.
+Web lời giải ngắn: Đáp án đúng là ③: があって. Trật tự đúng: に対する → 信頼 → があって → 初めて. ★ là があって (③).
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、「（50）」から「（54）」の中に入る最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+日本の鉄道ファン
+鉄道ファンとは、鉄道が好きで鉄道に関することを趣味にしている人たちのことだ。鉄
+道ファンは単に「鉄」と言われたりもする。日本では、これまでは「鉄」といえば男性だと思われていたが、近年は女性のファンが急増しているらしい。
+ところで、彼ら鉄道ファンたちは (（50）) 趣味を楽しんでいるのだろうか。一言で鉄道ファンといってもその趣味の内容は多種多様だ。そして、電車に乗るのが好
+きな「鉄」は「乗り鉄」というように、それぞれその内容に対応した呼び名がある。
+「乗り鉄」(（51）)、写真を撮るのが好きな「撮り鉄」、車両や鉄道がある風景を描く「描
+き鉄」、鉄道の模型が好きな「模型鉄」などだ。
+ある40代の「乗り鉄」の女性は鉄道の魅力を (（52）) 語る。「窓の外の風景をながめてい
+ると旅の気分が味わえるし、車と違って座っているだけで目的地に着けるのがいい」。「模型鉄」である30代の男性は、模型の魅力について「車両の形を見ているだけでうっとり。本物は買えないけど模型なら買えるし」と説明する。
+また、最近急増している女性ファンには「ママ鉄」も多い。電車を見たがる子どもを連
+れて電車を見に行くうち、自分も鉄道ファンになってしまったという人たちだ。(（53）) の特徴は、他の「鉄」とは異なり、ホームではなく、電車が見えるところにある公園やレストランなど、子どもと一緒にゆっくり過ごせる場所で電車を見るという点である。
+鉄道ファンにはいろいろなタイプがあり、楽しみ方も (（54）)。
+<u>読解</u>
+--- Bản dịch tiếng Việt của web ---
+Những người đam mê đường sắt là những người thích đường sắt và quan tâm đến đường sắt. Người đam mê  đường sắt thường được gọi đơn giản là "sắt". Cho đến bây giờ, tại Nhật Bản, khi nói đến "鉄" là người ta nghĩ đến nam giới. Gần đây, dường như số lượng  nữ giới đam mê  đang tăng lên nhanh chóng.
+50. Vậy, người đam mê đường sắt họ tận hưởng sở thích của họ như thế nào?(2)
+Người đam mê đường sắt , nội dung sở thích của họ được nói bằng một từ phong phú và đa dạng. Có các cách gọi tương ứng với từng nội dung đó ví dụ như “鉄” thích đi xe lửa gọi là” đi xe 乗り鉄”
+51. Ngoài”乗り鉄“ còn có như: thích chụp ảnh là “ 撮り鉄”, vẽ phong cảnh có phương tiện giao thông hay đường sắt là “ 描き鉄“, thích mô hình đường sắt là “鉄” (4)
+52.Một người phụ nữ khoảng 40 tuổi trong ngành乗り鉄nói về sự quyến rũ của đường sắt. (1) "Khi bạn ngắm nhìn khung cảnh bên ngoài cửa sổ, bạn có thể cảm thấy cảm giác đi du lịch, và khác với xe hơi, bạn có thể đến đích  bằng  việc ngồi .)
+Một người đàn ông khoảng 30 tuổi nói về sức hấp dẫn của mô hình” Tôi bị thu hút khi chỉ hìn vào hình dạng của xe cộ, mặc dù không thể mua xe thật nhưng  là mô hình thì có thể mua.
+Ngoài ra, hiện nay có rất nhiều "ママ鉄" trong giới nữ đang tăng nhanh trong ngành này. Khi họ đi xem xe lửa với những đứa trẻ muốn xem tàu thì họ cũng trở thành những người đam mê đường sắt
+53. (3)
+Không giống như "鉄" khác, điểm riêng  của các cô ấy là có thể thư thái cùng con ngắm xe lửa ở những nơi có thể nhìn thấy xe lửa như trong công viên hay nhà hàng chứ không phải ở nhà.
+54. ( 1) Có rất nhiều kiểu đam mê đường sắt nên cách thưởng thức cũng phong phú.
+ĐỌC HIỂU
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. それほど
+  2. どのように
+  3. それでも
+  4. どちらの
+ĐÁP ÁN CHÍNH THỨC: 2 (どのように)
+Web dịch câu hỏi: Câu hỏi "họ tận hưởng sở thích theo cách thế nào?"
+Web lời giải ngắn: Đáp án đúng là ②: どのように. どのように: như thế nào. Chọn 2.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. にかわって
+  2. によって
+  3. のうえ
+  4. のほか
+ĐÁP ÁN CHÍNH THỨC: 4 (のほか)
+Web dịch câu hỏi: Liệt kê các loại "tetsu": "tetsu đi tàu", ngoài ra còn...
+Web lời giải ngắn: Đáp án đúng là ④: のほか. のほか: ngoài ra. Chọn 4.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. こう
+  2. そう
+  3. 同様に
+  4. 以上のように
+ĐÁP ÁN CHÍNH THỨC: 1 (こう)
+Web dịch câu hỏi: Người phụ nữ nói về sức hấp dẫn đường sắt như thế này.
+Web lời giải ngắn: Đáp án đúng là ①: こう. こう: như thế này (trước dấu trích). Chọn 1.
+--- Câu 53 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 鉄道ファン
+  2. 女性ファン
+  3. 彼女たち
+  4. 大人たち
+ĐÁP ÁN CHÍNH THỨC: 3 (彼女たち)
+Web dịch câu hỏi: Chỉ các "mama tetsu".
+Web lời giải ngắn: Đáp án đúng là ③: 彼女たち. 彼女たち: họ (các mẹ). Chọn 3.
+--- Câu 54 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. さまざまだ
+  2. さまざまだと言われた
+  3. さまざまである点だ
+  4. さまざまだと思われている
+ĐÁP ÁN CHÍNH THỨC: 1 (さまざまだ)
+Web dịch câu hỏi: Kết bài: cách thưởng thức cũng đa dạng.
+Web lời giải ngắn: Đáp án đúng là ①: さまざまだ. さまざまだ: đa dạng. Chọn 1.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

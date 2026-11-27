@@ -1,0 +1,376 @@
+{
+ "q": [
+  {
+   "no": 33,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "cũng / ngay cả đối với",
+     "dung": false,
+     "ly_do": "Trợ từ 「にも」 biểu thị đối tượng hoặc sự thêm vào, không kết hợp với thể điều kiện 「ば」 để diễn tả điều kiện tối thiểu."
+    },
+    {
+     "so": 2,
+     "nghia": "chính là",
+     "dung": false,
+     "ly_do": "Trợ từ 「こそ」 dùng để nhấn mạnh một đối tượng hay lý do đặc biệt, không tạo cấu trúc điều kiện 「〜こそあれば」 trong ngữ cảnh này."
+    },
+    {
+     "so": 3,
+     "nghia": "dù là / cùng với",
+     "dung": false,
+     "ly_do": "Trợ từ 「とも」 không kết hợp với 「あれば」 để tạo thành mẫu câu điều kiện mang ý nghĩa hợp lý."
+    },
+    {
+     "so": 4,
+     "nghia": "chỉ cần",
+     "dung": true,
+     "ly_do": "Đi đúng mẫu ngữ pháp 「〜さえ〜ば」 mang nghĩa chỉ cần có điều kiện tối thiểu này là đủ để vế sau xảy ra (chỉ cần có thịt gà và trứng là nấu được ngay)."
+    }
+   ],
+   "cau_dung": "この料理はとても簡単で、鶏肉と卵さえあればすぐに作れます。",
+   "ghi_nho": "〜さえ〜ば（〜さえ〜ば）：chỉ cần... là... (điều kiện tối thiểu)."
+  },
+  {
+   "no": 34,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "men theo, dựa theo",
+     "dung": false,
+     "ly_do": "Mẫu 「に沿って（にそって）」 dùng với nghĩa men theo con đường hoặc tuân thủ theo nguyên tắc, kế hoạch, không dùng để nêu khía cạnh đánh giá."
+    },
+    {
+     "so": 2,
+     "nghia": "hướng tới, dành cho",
+     "dung": false,
+     "ly_do": "Mẫu 「に向けて（にむけて）」 biểu thị mục tiêu hướng tới hoặc đối tượng phục vụ, không dùng để xác định tiêu chí so sánh."
+    },
+    {
+     "so": 3,
+     "nghia": "trải suốt, trên toàn",
+     "dung": false,
+     "ly_do": "Phương án viết sai trợ từ (đúng phải là 「にわたって」) và mẫu này chỉ phạm vi thời gian hoặc không gian kéo dài, không hợp nghĩa."
+    },
+    {
+     "so": 4,
+     "nghia": "về mặt, xét trên phương diện",
+     "dung": true,
+     "ly_do": "Đi đúng mẫu 「N＋において」 dùng để xác định phạm vi, lĩnh vực hoặc khía cạnh được đem ra đánh giá, so sánh (xét về mặt an toàn thì vượt trội hơn)."
+    }
+   ],
+   "cau_dung": "このメーカーのヘルメットは安全性において、他のどのメーカーの製品よりも優れている。",
+   "ghi_nho": "〜において（〜において）：về mặt, xét ở khía cạnh / tại (địa điểm, thời gian)."
+  },
+  {
+   "no": 35,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "đi (thể Masu bỏ masu)",
+     "dung": false,
+     "ly_do": "Sai quy tắc kết hợp ngữ pháp vì cấu trúc 「ものなら」 không đi với động từ dạng bỏ 「ます」."
+    },
+    {
+     "so": 2,
+     "nghia": "hãy đi, định đi (thể ý chí)",
+     "dung": false,
+     "ly_do": "Động từ thể ý chí 「行こう（いこう）」 không kết hợp với 「ものなら」 để diễn tả mong muốn giả định."
+    },
+    {
+     "so": 3,
+     "nghia": "có thể đi (thể khả năng)",
+     "dung": true,
+     "ly_do": "Đi đúng cấu trúc 「V可能形（かのうけい）＋ものなら」 diễn tả một giả định khó thành sự thật (nếu có thể đi thì tôi rất muốn đi, nhưng thực tế bận việc nên không đi được)."
+    },
+    {
+     "so": 4,
+     "nghia": "muốn đi (thể Tai)",
+     "dung": false,
+     "ly_do": "Dạng mong muốn 「〜たい」 không đứng trước 「ものなら」 và gây lặp từ bất hợp lý với vế sau 「行きたい（いきたい）」."
+    }
+   ],
+   "cau_dung": "森「行けるものなら行きたいけど、今度の連休は仕事が入っちゃったんだよね。」",
+   "ghi_nho": "V可能形＋ものなら（かのうけい＋ものなら）：nếu có thể... thì muốn... (giả định khó thực hiện)."
+  },
+  {
+   "no": 36,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "tuy nhiên, có điều là",
+     "dung": true,
+     "ly_do": "Liên từ 「ただし」 dùng ở đầu câu để bổ sung điều kiện ràng buộc, ngoại lệ hoặc điều cần lưu ý cho câu trước (học phí miễn phí, nhưng tiền tài liệu thì thu)."
+    },
+    {
+     "so": 2,
+     "nghia": "và, cũng như",
+     "dung": false,
+     "ly_do": "Từ 「および」 dùng để liệt kê song song các danh từ cùng loại, không dùng đứng đầu câu nối hai mệnh đề có ý hạn chế, bổ sung điều kiện."
+    },
+    {
+     "so": 3,
+     "nghia": "nói cách khác, tức là",
+     "dung": false,
+     "ly_do": "Từ 「すなわち」 dùng để giải thích hoặc tóm tắt lại ý của vế trước bằng cách diễn đạt khác, không phù hợp mạch văn."
+    },
+    {
+     "so": 4,
+     "nghia": "hoặc là",
+     "dung": false,
+     "ly_do": "Từ 「あるいは」 dùng để đưa ra phương án lựa chọn thay thế, không dùng để nêu điều kiện ngoại lệ kèm theo."
+    }
+   ],
+   "cau_dung": "受講料は、無料です。ただし、資料代500円をいただきます。",
+   "ghi_nho": "ただし（ただし）：tuy nhiên, có điều là (bổ sung điều kiện, lưu ý hoặc ngoại lệ)."
+  },
+  {
+   "no": 37,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "chỉ đến mức, cùng lắm là",
+     "dung": false,
+     "ly_do": "Mẫu 「までだ」 dùng để nhấn mạnh giới hạn hành động hoặc chấp nhận tình huống xấu nhất, không dùng để dự đoán chiều hướng phát triển số liệu."
+    },
+    {
+     "so": 2,
+     "nghia": "do đó, chuyện là...",
+     "dung": false,
+     "ly_do": "Mẫu 「次第だ（しだいだ）」 dùng để trình bày nguồn cơn, lý do dẫn đến kết quả hiện tại, không dùng để phán đoán xu thế."
+    },
+    {
+     "so": 3,
+     "nghia": "trên đà, với đà này",
+     "dung": true,
+     "ly_do": "Đi đúng mẫu 「Vる＋勢いだ（いきおいだ）」 dùng để miêu tả một khí thế, đà tăng trưởng mạnh mẽ khiến người ta dự đoán sẽ vượt mốc 20 vạn người."
+    },
+    {
+     "so": 4,
+     "nghia": "đang đúng vào lúc",
+     "dung": false,
+     "ly_do": "Mẫu 「最中だ（さいちゅうだ）」 diễn tả một hành động đang diễn ra tại đúng thời điểm nói, không dùng cho việc dự đoán vượt qua con số trong tương lai."
+    }
+   ],
+   "cau_dung": "八日間の開催期間で最終的には昨年の20万人を大幅に上回る勢いだ。",
+   "ghi_nho": "〜勢いだ（〜いきおいだ）：trên đà này, với đà này (dự đoán xu hướng tiến triển mạnh)."
+  },
+  {
+   "no": 38,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "xem, nhìn (khiêm nhường ngữ)",
+     "dung": false,
+     "ly_do": "Động từ 「拝見する（はいけんする）」 là khiêm nhường ngữ chỉ hành động của bản thân người nói khi xem đồ của người khác, không dùng cho hành động của ứng viên."
+    },
+    {
+     "so": 2,
+     "nghia": "kính mời xem (tôn kính ngữ)",
+     "dung": true,
+     "ly_do": "Dạng kính ngữ 「ご覧いただく（ごらんいただく）」 thể hiện sự tôn trọng khi hướng dẫn người xem kiểm tra thông tin trên trang chủ."
+    },
+    {
+     "so": 3,
+     "nghia": "cho xem (khiêm nhường ngữ)",
+     "dung": false,
+     "ly_do": "Cụm 「ご覧に入れる（ごらんにいれる）」 là khiêm nhường ngữ của 「見せる（みせる）」 mang nghĩa người nói cho đối phương xem cái gì, không hợp văn cảnh."
+    },
+    {
+     "so": 4,
+     "nghia": "đối phương cho mình xem",
+     "dung": false,
+     "ly_do": "Dạng 「見せてくださる（みせてくださる）」 biểu thị việc người khác cho mình xem, không dùng để yêu cầu hay hướng dẫn khách tự xem thông tin."
+    }
+   ],
+   "cau_dung": "詳細は、ホームページをご覧いただくか、直接お電話でお問い合わせください。",
+   "ghi_nho": "ご覧いただく（ごらんいただく）：kính mời quý vị xem (kính ngữ lịch sự hướng dẫn đối phương)."
+  },
+  {
+   "no": 39,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "cũng không phải là",
+     "dung": false,
+     "ly_do": "Cụm từ chỉ mang tính phủ định đơn thuần, không làm nổi bật được sự tương phản về quy mô giữa quá khứ và hiện tại."
+    },
+    {
+     "so": 2,
+     "nghia": "chỉ còn cách là",
+     "dung": false,
+     "ly_do": "Mẫu 「〜よりほかない」 diễn tả việc không còn lựa chọn nào khác ngoài việc thực hiện hành động, không kết hợp với danh từ chỉ quy mô làng mạc."
+    },
+    {
+     "so": 3,
+     "nghia": "chẳng qua chỉ là",
+     "dung": true,
+     "ly_do": "Đi đúng mẫu 「N＋にすぎなかった」 mang nghĩa nhấn mạnh quá khứ nơi đây chẳng qua chỉ là một ngôi làng nhỏ 5 nghìn dân, đối lập với đại đô thị 50 vạn dân ngày nay."
+    },
+    {
+     "so": 4,
+     "nghia": "không chỉ toàn là",
+     "dung": false,
+     "ly_do": "Cụm từ biểu thị ý nghĩa không chỉ dừng lại ở điều đó mà còn nhiều cái khác, không ăn nhập với ngữ cảnh so sánh xưa và nay."
+    }
+   ],
+   "cau_dung": "北川市は、かつては人口5千人の小さな村にすぎなかったが、今では人口50万人の大都市だ。",
+   "ghi_nho": "〜にすぎない（〜にすぎない）：chẳng qua chỉ là, chỉ dừng lại ở mức (nhấn mạnh mức độ không đáng kể)."
+  },
+  {
+   "no": 40,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "dù là... vậy mà",
+     "dung": false,
+     "ly_do": "Mẫu 「にしては」 dùng khi kết quả đi ngược lại tiêu chuẩn thông thường, không dùng để đặt hai tình huống cạnh nhau nhằm so sánh tính phù hợp."
+    },
+    {
+     "so": 2,
+     "nghia": "nếu giả sử là",
+     "dung": false,
+     "ly_do": "Mẫu 「としたら」 đưa ra giả định đơn thuần, không thể hiện được sắc thái chấp nhận tình huống này nhưng bài bác tình huống kia."
+    },
+    {
+     "so": 3,
+     "nghia": "nếu là... thì còn chấp nhận được, chứ...",
+     "dung": true,
+     "ly_do": "Đi đúng cấu trúc 「N/Vる＋ならともかく」 mang ý: nếu mặc đi hẹn hò thì còn chấp nhận được, chứ đi làm thì quá lòe loẹt."
+    },
+    {
+     "so": 4,
+     "nghia": "sai ngữ pháp",
+     "dung": false,
+     "ly_do": "Không tồn tại dạng kết hợp ngữ pháp 「からとはいえ」 trong tiếng Nhật (chỉ có 「からといって」 hoặc 「とはいえ」)."
+    }
+   ],
+   "cau_dung": "デートで着るならともかく、仕事には派手すぎるよ。",
+   "ghi_nho": "〜ならともかく（〜ならともかく）：nếu là... thì còn được/bỏ qua, chứ... (vế sau là trường hợp không thể chấp nhận)."
+  },
+  {
+   "no": 41,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "việc mình nghe giúp người khác",
+     "dung": false,
+     "ly_do": "Mẫu 「〜てあげる」 chỉ hành động người nói làm việc tốt cho người khác, trái ngược với ngữ cảnh bản thân đang có tâm sự cần người khác lắng nghe."
+    },
+    {
+     "so": 2,
+     "nghia": "nhờ việc được ai đó lắng nghe",
+     "dung": true,
+     "ly_do": "Đi đúng thể 「〜てもらう」 biểu thị việc nhận hành động lắng nghe từ người khác, kết hợp với trợ từ 「で」 chỉ phương thức giúp tâm trạng thoải mái hơn."
+    },
+    {
+     "so": 3,
+     "nghia": "đối với việc ai đó nghe cho mình",
+     "dung": false,
+     "ly_do": "Cách nối 「ことに」 không phù hợp để chỉ nguyên nhân hay phương thức dẫn tới kết quả 「気持ちが楽になる（きもちがらくになる）」 ở vế sau."
+    },
+    {
+     "so": 4,
+     "nghia": "việc nghe hộ (cho người dưới)",
+     "dung": false,
+     "ly_do": "Cách nói 「〜てやる」 dùng khi làm điều gì cho đối tượng bậc dưới, vừa sai sắc thái vừa sai hướng hành động của câu."
+    }
+   ],
+   "cau_dung": "悩んでいる時は、誰かに話を聞いてもらうことで気持ちが楽になる場合もある。",
+   "ghi_nho": "〜てもらう（〜てもらう）：được ai đó làm giúp cho; 〜ことで（〜ことで）：nhờ việc, bằng cách."
+  },
+  {
+   "no": 42,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "đừng có giục tôi như thế chứ",
+     "dung": true,
+     "ly_do": "Động từ thể sai khiến phủ định 「急がせないで（いそがせないで）」 dùng rất tự nhiên để yêu cầu người khác đừng hối thúc, giục giã mình."
+    },
+    {
+     "so": 2,
+     "nghia": "liệu không thể bị giục hay sao",
+     "dung": false,
+     "ly_do": "Dạng khả năng bị động kết hợp câu hỏi lửng khiến câu nói trở nên tối nghĩa, không phù hợp trong đối đáp trực tiếp hàng ngày."
+    },
+    {
+     "so": 3,
+     "nghia": "phải vội lên thôi nhỉ",
+     "dung": false,
+     "ly_do": "Cách nói 「〜なくちゃ」 biểu thị sự cần thiết phải làm gì, hoàn toàn mâu thuẫn với câu trước 「vẫn còn tận 5 phút cơ mà」."
+    },
+    {
+     "so": 4,
+     "nghia": "vì bị bắt phải vội mà",
+     "dung": false,
+     "ly_do": "Dạng bị sai khiến 「急がされる（いそがされる）」 kết hợp với đuôi giải thích lý do không phù hợp để làm câu phản bác lại lời giục giã của đối phương."
+    }
+   ],
+   "cau_dung": "まだ5分もあるでしょう。そんなに急がせないでよ。",
+   "ghi_nho": "急がせる（いそがせる）：giục/bắt ai vội; V使役＋ないで（しえき＋ないで）：đừng bắt/đừng giục ai làm gì."
+  },
+  {
+   "no": 43,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "để chúng tôi gọi lại nhé",
+     "dung": true,
+     "ly_do": "Mẫu khiêm nhường ngữ 「お＋V(bỏ ます)＋いたしましょうか」 dùng khi nhân viên lịch sự đề nghị làm việc gì đó (gọi lại điện thoại) cho khách hàng."
+    },
+    {
+     "so": 2,
+     "nghia": "tôi nói nhé / gọi tên nhé",
+     "dung": false,
+     "ly_do": "「申す（もうす）」 là khiêm nhường ngữ của 「言う（いう）」, không thể kết hợp với 「お電話（おでんわ）」 để diễn đạt hành động gọi điện thoại."
+    },
+    {
+     "so": 3,
+     "nghia": "quý khách có thể gọi lại cho tôi không",
+     "dung": false,
+     "ly_do": "Mẫu 「〜てくださいませんか」 dùng để nhờ đối phương làm gì, mâu thuẫn với vế trước 「こちらから（từ phía chúng tôi）」."
+    },
+    {
+     "so": 4,
+     "nghia": "quý khách có làm cho tôi không",
+     "dung": false,
+     "ly_do": "Mẫu 「〜ていただきませんか」 là câu thỉnh cầu đối phương làm gì cho mình, không dùng khi bản thân chủ động đề xuất phục vụ."
+    }
+   ],
+   "cau_dung": "戻りましたらこちらからお電話いたしましょうか。",
+   "ghi_nho": "お〜いたしましょうか（お〜いたしましょうか）：để tôi làm... cho nhé (đề nghị phục vụ khiêm nhường lịch sự)."
+  },
+  {
+   "no": 44,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "đang đúng lúc nghĩ",
+     "dung": false,
+     "ly_do": "Mẫu 「〜ているところ」 diễn tả hành động đang diễn ra tại một thời điểm cụ thể, không đi cùng phó từ 「つい」 (lỡ, vô thức) và liên từ đối lập 「だが」."
+    },
+    {
+     "so": 2,
+     "nghia": "thường hay lỡ nghĩ rằng",
+     "dung": true,
+     "ly_do": "Đi đúng cấu trúc 「Vて＋しまいがち」 kết hợp với phó từ 「つい」 biểu thị xu hướng vô thức dễ mắc phải một sai lầm trong suy nghĩ."
+    },
+    {
+     "so": 3,
+     "nghia": "e sợ người khác muốn nghĩ",
+     "dung": false,
+     "ly_do": "Đuôi 「〜たがる」 dùng để biểu thị mong muốn của người thứ ba, không thể dùng cho việc diễn tả suy nghĩ của chính bản thân mình."
+    },
+    {
+     "so": 4,
+     "nghia": "vì chỉ còn cách nghĩ",
+     "dung": false,
+     "ly_do": "Mẫu 「〜しかない」 diễn tả tình thế bắt buộc không có lựa chọn nào khác, không phù hợp với văn cảnh tự nhận thức và nhắc nhở bản thân."
+    }
+   ],
+   "cau_dung": "「自分がされてうれしいことは相手もうれしい」とつい思ってしまいがちだが、相手が嫌がる場合もあるので、気を付けようと思う。",
+   "ghi_nho": "つい〜てしまいがち（つい〜てしまいがち）：thường vô thức/hay lỡ làm gì (xu hướng tiêu cực khó kiểm soát)."
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2018 (n2-2018-12)
+
+##### Mondai 5: 言い換え類義 / Từ đồng nghĩa
+Lời dẫn: ____の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。
+--- Câu 21 ---
+Câu đề: この機械を扱うには、特別な<u>テクニック</u>が必要だ。
+  1. 技術
+  2. 知識
+  3. 工夫
+  4. 訓練
+ĐÁP ÁN CHÍNH THỨC: 1 (技術)
+Web dịch câu hỏi: Để sử dụng máy này cần kỹ thuật đặc biệt
+Web lời giải ngắn: Đáp án đúng là ①: công nghệ, kỹ thuật, kỹ năng tay nghề.
+Web dịch phương án: 1. công nghệ, kỹ thuật, kỹ năng tay nghề | 2. kiến thức, tri thức | 3. tìm tòi, tỉ mỉ, kỳ công, công phu | 4. huấn luyện
+--- Câu 22 ---
+Câu đề: 青木さんはしばらく黙って<u>うつむいて</u>いた。
+  1. 遠くを見て
+  2. 目を閉て
+  3. 下を向いて
+  4. 腕を組んで
+ĐÁP ÁN CHÍNH THỨC: 3 (下を向いて)
+Web dịch câu hỏi: Aoki đã im lặng một lúc rồi cúi mặt lảng tránh
+Web lời giải ngắn: Đáp án đúng là ③: cúi gằm mặt.
+Web dịch phương án: 1. nhìn xa | 2. nhắm mắt, ngủ | 3. cúi gằm mặt | 4. khoanh tay lại / khoác tay vào tay người khác (OẢN – TỔ) をむ
+--- Câu 23 ---
+Câu đề: この犬は、本当に<u>利口</u>な犬ですね。
+  1. かわいい
+  2. 頭がいい
+  3. 元気な
+  4. かっこいい
+ĐÁP ÁN CHÍNH THỨC: 2 (頭がいい)
+Web dịch câu hỏi: Con chó này là con chó thực sự lanh lợi
+Web lời giải ngắn: Đáp án đúng là ②: thông minh.
+Web dịch phương án: 1. đáng yêu | 2. thông minh | 3. khỏe mạnh | 4. đẹp trai, ngầu
+--- Câu 24 ---
+Câu đề: もう少し<u>用心した</u>ほうがいいんじゃないですか。
+  1. 落ち着いた
+  2. がんばった
+  3. よく考えて
+  4. 気をつけた
+ĐÁP ÁN CHÍNH THỨC: 4 (気をつけた)
+Web dịch câu hỏi: Chẳng phải là nên cảnh giác hơn chút hay sao
+Web lời giải ngắn: Đáp án đúng là ④: chú ý.
+Web dịch phương án: 1. bình tĩnh | 2. cố gắng, đồng hành | 3. suy nghĩ kỹ | 4. chú ý
+--- Câu 25 ---
+Câu đề: 説明が<u>くどくて</u>すみません。
+  1. つまらなくて
+  2. 下手で
+  3. 複雑で
+  4. しつこくて
+ĐÁP ÁN CHÍNH THỨC: 4 (しつこくて)
+Web dịch câu hỏi: Xin lỗi vì đã giải thích dài dòng
+Web lời giải ngắn: Đáp án đúng là ④: dài dòng, lằng nhằng, dai dẳng.
+Web dịch phương án: 1. nhàm chán | 2. kém | 3. phức tạp | 4. dài dòng, lằng nhằng, dai dẳng
+##### Mondai 6: 用法 / Cách dùng từ
+Lời dẫn: 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 26 ---
+Câu đề: 保存
+  1. 将来のためにお金は<u>保存</u>したほうがいいですよ。
+  2. 食堂に早く着いたので、後から来る友達の席を<u>保存</u>しておいた。
+  3. この食品は必ず冷蔵庫で<u>保存</u>してください。
+  4. 山登りは長時間の運動なので、体力を<u>保存</u>しないと後半が大変だ。
+ĐÁP ÁN CHÍNH THỨC: 3 (この食品は必ず冷蔵庫で<u>保存</u>してください。)
+Web dịch câu hỏi: Lưu trữ, bảo quản (BẢO – TỒN)
+Web lời giải ngắn: Đáp án đúng là ③: Thực phẩm này nhất định hãy bảo quản trong tủ lạnh.
+Web dịch phương án: 1. Tiền dành cho tương lai thì nên lưu trữ   tiết kiệm | 2. Vì đã đến nhà ăn sớm nên đã bảo quản chỗ cho bạn đến sau   giữ chỗ | 3. Thực phẩm này nhất định hãy bảo quản trong tủ lạnh | 4. Leo núi vì là vận động trong thời gian dài nên nếu không bảo quản thể lực thì nửa cuối chặng rất vất vả   giữ
+--- Câu 27 ---
+Câu đề: 鈍い
+  1. 私は数学が苦手で、計算がとても<u>鈍い</u>。
+  2. 今日は仕事が暇で、時間がたつのが<u>鈍く</u>感じられた。
+  3. 彼は仕事が<u>鈍い</u>が、その分丁寧だ。
+  4. 疲れているのか、彼はいつもより動きが<u>鈍い</u>。
+ĐÁP ÁN CHÍNH THỨC: 4 (疲れているのか、彼はいつもより動きが<u>鈍い</u>。)
+Web dịch câu hỏi: (dao) cùn / yếu chậm (cảm giác, nhạy bén) / lờ mờ không rõ ràng (cơn đau, ánh sáng,…)鈍い
+Web lời giải ngắn: Đáp án đúng là ④: Đang mệt mỏi, anh ấy làm việc chậm chạp hơn bình thường..
+Web dịch phương án: 1. Vì tôi không giỏi toán nên tính toán rất yếu chậm  い | 2. Hôm nay vì công việc rảnh, nên thời gian trôi cứ cảm thấy lờ, không rõ ràng  く chậm | 3. Anh ấy chậm công việc nhưng lịch sự  い cẩu thả | 4. Đang mệt mỏi, anh ấy làm việc chậm chạp hơn bình thường.
+--- Câu 28 ---
+Câu đề: 日課
+  1. 停留所でバスの<u>日課</u>を見ると、次の発車時刻は20分後だった。
+  2. 今日は売り上げが10万円以上あったので、<u>日課</u>が達成できた。
+  3. 朝9時までに出社することが会社の<u>日課</u>で決まっている。
+  4. 健康のため、毎朝30分体操することを<u>日課</u>にしている。
+ĐÁP ÁN CHÍNH THỨC: 4 (健康のため、毎朝30分体操することを<u>日課</u>にしている。)
+Web dịch câu hỏi: Thói quen hàng ngày (NHẬT – KHÓA)
+Web lời giải ngắn: Đáp án đúng là ④: Vì sức khỏe nên mỗi sáng tôi đều lập thói quen hàng ngày là chơi thể thao 30 phút..
+Web dịch phương án: 1. Khi nhìn vào thói quen hàng ngày của xe buýt ở bến xe, thời điểm xe khởi hành tiếp theo là 20 phút sau | 2. Hôm nay vì có doanh thu hơn 100.000 yên nên thói quen hàng ngày đã có thể hoàn thành  目標 | 3. Việc đến công ty trước 9h sáng được quyết định như thói quen hàng ngày của công ty  規則 | 4. Vì sức khỏe nên mỗi sáng tôi đều lập thói quen hàng ngày là chơi thể thao 30 phút.
+--- Câu 29 ---
+Câu đề: 多彩
+  1. 高橋氏は、小説家や画家として<u>多彩</u>な活動を行っている。
+  2. 今夜は空に星が<u>多彩</u>に輝いていて、とてもきれいです。
+  3. 文章にあいまいな表現を使うと、読者が<u>多彩</u>な理解をするだろう。
+  4. 木村さんには生活全般において<u>多彩</u>にお世話になりました。
+ĐÁP ÁN CHÍNH THỨC: 1 (高橋氏は、小説家や画家として<u>多彩</u>な活動を行っている。)
+Web dịch câu hỏi: Đa dạng, muôn màu, (người) đa tài
+Web lời giải ngắn: Đáp án đúng là ①: Ông Takahashi có nhiều hoạt động như là tiểu thuyết gia, họa sĩ..
+Web dịch phương án: 1. Ông Takahashi có nhiều hoạt động như là tiểu thuyết gia, họa sĩ. | 2. Tối nay những vì sao chiếu lấp lánh muôn màu trên bầu trời, rất đẹp  多数 muôn ngàn | 3. Nếu sử dụng biểu hiện không rõ ràng, mơ hồ trong văn chương, có lẽ độc giả sẽ hiểu đa dạng   nhiều hướng | 4. Tôi cảm ơn Kimura đa dạng vì đã giúp đỡ tôi trong mọi mặt trong cuộc sống
+--- Câu 30 ---
+Câu đề: 乘リ継ぐ
+  1. 居眠りをして、降りるつもりだった駅を<u>乗り継いで</u>しまった。
+  2. 疲れたので友達に運転を<u>乗り継いで</u>もらった。
+  3. バスと電車を<u>乗り継いで</u>、やっと目的地に着いた。
+  4. 朝はたくさんの人が電車を<u>乗り継ぐ</u>ので、ドアの近くに立っていると大変だ。
+ĐÁP ÁN CHÍNH THỨC: 3 (バスと電車を<u>乗り継いで</u>、やっと目的地に着いた。)
+Web dịch câu hỏi: Đổi tàu liên tục, bay quá cảnh (THỪA – KẾ) りぐ
+Web lời giải ngắn: Đáp án đúng là ③: Sau khi chuyển đổi liên tục giữa tàu và xe buýt thì cuối cùng tôi đã đến được điểm cần đến..
+Web dịch phương án: 1. Vì ngủ gất nên tôi đã tổi tàu ga mà tôi đã dự định xuống  乗り過ごして | 2. Vì mệt mỏi nên đã được đổi tàu liên tục vận chuyển cho bạn bè  代わって đổi lái | 3. Sau khi chuyển đổi liên tục giữa tàu và xe buýt thì cuối cùng tôi đã đến được điểm cần đến. | 4. Sáng vì nhiều người đổi tàu điện liên tục nên khi đứng gần cửa rất vất vả.  乗り降りする
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

@@ -1,0 +1,143 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2023 (n2-2023-07)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文のに入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 43 ---
+Câu đề: 隣のクラスの友達とけんかをしてしまい、学校の廊下で ＿ ＿ ★ ＿ ななくなってしまった。
+  1. こと
+  2. すら
+  3. 目を合わせる
+  4. すれ違っても
+ĐÁP ÁN CHÍNH THỨC: 1 (こと)
+Web dịch câu hỏi: Tôi cãi nhau với bạn lớp bên, và ở hành lang trường học, ngay cả việc nhìn mắt nhau khi đi lướt qua cũng không còn.
+Web lời giải ngắn: Đáp án đúng là ①: こと. Thứ tự đúng: すれ違っても → 目を合わせる → こと → すら. Ô ★ là こと.
+--- Câu 44 ---
+Câu đề: このソファーは、それなりの大きさはあるが、見た目 ＿ ＿ ★ ＿ 楽楽に動かせる。
+  1. ほどの
+  2. でも
+  3. 重さはないため
+  4. 一人
+ĐÁP ÁN CHÍNH THỨC: 4 (一人)
+Web dịch câu hỏi: Chiếc sofa này có kích thước đáng kể nhưng không nặng như vẻ ngoài nên một người cũng di chuyển dễ dàng.
+Web lời giải ngắn: Đáp án đúng là ④: 一人. Thứ tự đúng: ほどの → 重さはないため → 一人 → でも. Ô ★ là 一人.
+--- Câu 45 ---
+Câu đề: 友達にスキー旅行に誘われている。返事を ＿ ＿ ★ ＿ まだ返事ができていない。
+  1. 決まっていなくて
+  2. 仕事の予定が
+  3. しなければ
+  4. と思いながらも
+ĐÁP ÁN CHÍNH THỨC: 2 (仕事の予定が)
+Web dịch câu hỏi: Tôi được bạn rủ đi du lịch trượt tuyết. Tôi nghĩ phải trả lời nhưng lịch công việc chưa quyết định nên vẫn chưa trả lời được.
+Web lời giải ngắn: Đáp án đúng là ②: 仕事の予定が. Thứ tự đúng: しなければ → と思いながらも → 仕事の予定が → 決まっていなくて. Ô ★ là 仕事の予定が.
+--- Câu 46 ---
+Câu đề: 私は、美術館では音声ガイドの機械を借りて、説明を聞きながら作品を鑑賞する。
+作品のどこに ＿ ＿ ★ ＿ その作品をより深く味わえるからだ。
+  1. わかると
+  2. 注目して
+  3. いいのかが
+  4. 鑑賞したら
+ĐÁP ÁN CHÍNH THỨC: 3 (いいのかが)
+Web dịch câu hỏi: Ở bảo tàng mỹ thuật, tôi thuê máy hướng dẫn âm thanh và nghe giải thích khi ngắm tác phẩm. Vì khi biết nên chú ý vào đâu của tác phẩm để ngắm thì thưởng thức tác phẩm sâu sắc hơn.
+Web lời giải ngắn: Đáp án đúng là ③: いいのかが. Thứ tự đúng: 注目して → 鑑賞したら → いいのかが → わかると. Ô ★ là いいのかが.
+--- Câu 47 ---
+Câu đề: 雪が降っている ＿ ＿ ★ ＿ 風がほとんどないからだろう。
+  1. わりに
+  2. のは
+  3. 寒く感じない
+  4. そんなに
+ĐÁP ÁN CHÍNH THỨC: 3 (寒く感じない)
+Web dịch câu hỏi: Có lẽ vì gần như không có gió nên dù trời đang tuyết cũng không cảm thấy lạnh lắm.
+Web lời giải ngắn: Đáp án đúng là ③: 寒く感じない. Thứ tự đúng: わりに → そんなに → 寒く感じない → のは. Ô ★ là 寒く感じない.
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、（48）から（51）の中に入る最もよいものを、1・2・ 3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+以下は、留学生がスピーチのために書いた文章である。
+香道
+ベルナールマリー
+「香道」とは、香りを楽しむ日本の伝統文化です。私は、友人が香道の体験ができる教室に誘ってくれたのをきっかけに、初めて香道のことを知りました。私は普段から香水などで香りを楽しんでいるので、香道の体験も楽しむことができました。
+香道は、「香木」と呼ばれる木の破片を熱し、その香りを楽しみます。「香木」（48）そのような名前の木がもともと存在するわけではありません。いくつかの種類の木の中で、様々な自然条件のもとで、年月の経過によって香りを発生させるようになった木をそう呼びます。人工的に生産できないため、大変貴重なものと（49）。
+香道には 600 年以上の歴史がありますが、その存在はあまり知られていません。数に限りがある香木は、香道が広まり需要が増えすぎればなくなるおそれもあります。（50）、香道ではあまり多くの弟子を受け入れませんでした。香道がよく知られていないのは、そういった事情もあるそうです。
+香道では、香りをかいで、じっくりと味わうことを「香りを聞く」と言います。香りに心を傾けて聞くことを基本に、香りを聞きながら古典文学を鑑賞したり、どれがどの香木の香りかを当てて楽しんだりもします。
+繊細な香りを心の中でゆっくり味わうことを通して、私は「香りを聞く」という意味が
+わかったような気がしました。香水のように手軽ではありませんが、このような香りの楽しみ方も _（51）。
+<u>読解</u>
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là bài văn một du học sinh viết để phát biểu. Hương đạo. Bernard Marie
+"Hương đạo" là nền văn hóa truyền thống Nhật Bản thưởng thức hương thơm. Tôi biết đến hương đạo lần đầu nhờ bạn rủ đến lớp có thể trải nghiệm hương đạo. Vì bình thường tôi vốn thưởng thức hương thơm bằng nước hoa v.v. nên tôi đã tận hưởng được cả trải nghiệm hương đạo.
+Hương đạo là đốt nóng những mảnh gỗ gọi là "hương mộc" rồi thưởng thức mùi hương. "Hương mộc" không phải là có loại cây vốn mang tên như vậy. Trong vài loại cây, loại cây qua năm tháng dưới nhiều điều kiện tự nhiên khác nhau mà tỏa ra hương thơm được gọi như thế. Vì không thể sản xuất nhân tạo nên nó rất quý hiếm.
+Hương đạo có lịch sử hơn 600 năm nhưng ít được biết đến. Hương mộc có số lượng hạn chế, nếu hương đạo lan rộng, nhu cầu tăng quá mức thì có nguy cơ cạn kiệt. Vì vậy, hương đạo đã không nhận nhiều đệ tử. Nghe nói việc hương đạo ít được biết đến cũng có nguyên nhân như vậy.
+Trong hương đạo, việc ngửi hương và thưởng thức kỹ gọi là "nghe hương". Lấy việc dồn tâm vào nghe hương làm cơ bản, người ta vừa nghe hương vừa thưởng thức văn học cổ điển hoặc đoán xem mùi nào là của hương mộc nào để vui.
+Qua việc thong thả thưởng thức hương thơm tinh tế trong lòng, tôi cảm thấy như đã hiểu ý nghĩa của "nghe hương". Tuy không đơn giản như nước hoa, nhưng cách thưởng thức hương thơm như thế này cũng là điều tốt.
+--- Câu 48 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. のように
+  2. のほかに
+  3. といっても
+  4. であっても
+ĐÁP ÁN CHÍNH THỨC: 3 (といっても)
+Web dịch câu hỏi: Sau「香木」 là "không phải có loại cây vốn mang tên như vậy" nên dùng といっても (nói là vậy nhưng không phải).
+Web lời giải ngắn: Đáp án đúng là ③: といっても. といっても: tuy nói là... nhưng. Chọn 3.
+--- Câu 49 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. しておきます
+  2. されています
+  3. しておく点です
+  4. されている点です
+ĐÁP ÁN CHÍNH THỨC: 2 (されています)
+Web dịch câu hỏi: "Vì không thể sản xuất nhân tạo nên nó được coi là rất quý hiếm."
+Web lời giải ngắn: Đáp án đúng là ②: されています. されています: được coi là, được cho là. Chọn 2.
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 一方
+  2. ちなみに
+  3. ところが
+  4. そのため
+ĐÁP ÁN CHÍNH THỨC: 4 (そのため)
+Web dịch câu hỏi: Nhu cầu tăng quá mức thì có nguy cơ cạn → vì vậy hương đạo không nhận nhiều đệ tử.
+Web lời giải ngắn: Đáp án đúng là ④: そのため. そのため: vì thế (nguyên nhân kết quả). Chọn 4.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. いいものだと思います
+  2. いいと思ったのでしょう
+  3. よかったはずです
+  4. よかったのではありませんか
+ĐÁP ÁN CHÍNH THỨC: 1 (いいものだと思います)
+Web dịch câu hỏi: Phát biểu cảm nghĩ: "cách thưởng thức này cũng là điều tốt".
+Web lời giải ngắn: Đáp án đúng là ①: いいものだと思います. いいものだと思います: tôi nghĩ là điều tốt. Chọn 1.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

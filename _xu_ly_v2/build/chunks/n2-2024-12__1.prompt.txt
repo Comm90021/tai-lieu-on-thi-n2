@@ -1,0 +1,162 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2024 (n2-2024-12)
+
+##### Mondai 1: 漢字読み / Cách đọc Kanji
+Lời dẫn: の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 1 ---
+Câu đề: 山本さんは<u>優秀</u>な社員だ。
+  1. ゆしゅう
+  2. ゆうしゅ
+  3. ゆしゅ
+  4. ゆうしゅう
+ĐÁP ÁN CHÍNH THỨC: 4 (ゆうしゅう)
+Web dịch câu hỏi: Anh Yamamoto là nhân viên xuất sắc.
+Web lời giải ngắn: Đáp án đúng là ④: ゆうしゅう. 優秀（ゆうしゅう）: ưu tú, xuất sắc.
+--- Câu 2 ---
+Câu đề: そんなことを言われたら、私も<u>迷った</u>に違いない。
+  1. あやまった
+  2. あせった
+  3. まよった
+  4. うたがって
+ĐÁP ÁN CHÍNH THỨC: 3 (まよった)
+Web dịch câu hỏi: Nếu bị nói như thế thì chắc chắn tôi cũng sẽ phân vân.
+Web lời giải ngắn: Đáp án đúng là ③: まよった. 迷う（まよう）: do dự, phân vân, lạc đường.
+--- Câu 3 ---
+Câu đề: 今から行うのは<u>背骨</u>を伸ばす体操です。
+  1. せこう
+  2. せほね
+  3. せごう
+  4. せぼね
+ĐÁP ÁN CHÍNH THỨC: 4 (せぼね)
+Web dịch câu hỏi: Từ giờ chúng ta sẽ làm bài thể dục kéo giãn xương sống.
+Web lời giải ngắn: Đáp án đúng là ④: せぼね. 背骨（せぼね）: xương sống; 骨 đọc ぼね khi biến âm.
+--- Câu 4 ---
+Câu đề: すぐに<u>実践</u>できるとは思っていなかった。
+  1. じっせん
+  2. じっけん
+  3. じっぜん
+  4. じっげん
+ĐÁP ÁN CHÍNH THỨC: 1 (じっせん)
+Web dịch câu hỏi: Tôi không nghĩ là có thể thực hành ngay được.
+Web lời giải ngắn: Đáp án đúng là ①: じっせん. 実践（じっせん）: thực hành, thực tiễn.
+--- Câu 5 ---
+Câu đề: 彼はコンサートで派手な<u>衣装</u>を着ていた。
+  1. いそう
+  2. いしょう
+  3. いじょう
+  4. いぞう
+ĐÁP ÁN CHÍNH THỨC: 2 (いしょう)
+Web dịch câu hỏi: Anh ấy mặc trang phục sặc sỡ trong buổi hòa nhạc.
+Web lời giải ngắn: Đáp án đúng là ②: いしょう. 衣装（いしょう）: trang phục (biểu diễn).
+##### Mondai 2: 表記 / Viết Kanji / Biểu ký
+Lời dẫn: の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。
+--- Câu 6 ---
+Câu đề: <u>けいび</u>をもっと厳しくしたほうがいい。
+  1. 警護
+  2. 係備
+  3. 警備
+  4. 係護
+ĐÁP ÁN CHÍNH THỨC: 3 (警備)
+Web dịch câu hỏi: Nên siết chặt hơn nữa việc canh gác, bảo vệ.
+Web lời giải ngắn: Đáp án đúng là ③: 警備. 警備（けいび）: cảnh vệ, canh phòng.
+--- Câu 7 ---
+Câu đề: 安全な場所に<u>ひなん</u>をしてください。
+  1. 被離
+  2. 避離
+  3. 被難
+  4. 避難
+ĐÁP ÁN CHÍNH THỨC: 4 (避難)
+Web dịch câu hỏi: Xin hãy đi lánh nạn đến nơi an toàn.
+Web lời giải ngắn: Đáp án đúng là ④: 避難. 避難（ひなん）: lánh nạn, sơ tán.
+--- Câu 8 ---
+Câu đề: 先祖を<u>うやまう</u>心を大切にしたい。
+  1. 拝う
+  2. 敬う
+  3. 礼う
+  4. 尊う
+ĐÁP ÁN CHÍNH THỨC: 2 (敬う)
+Web dịch câu hỏi: Tôi muốn trân trọng tấm lòng kính trọng tổ tiên.
+Web lời giải ngắn: Đáp án đúng là ②: 敬う. 敬う（うやまう）: kính trọng, tôn kính.
+--- Câu 9 ---
+Câu đề: パソコン教室の<u>じゅこう</u>の申し込みをした。
+  1. 受講
+  2. 授講
+  3. 受校
+  4. 授校
+ĐÁP ÁN CHÍNH THỨC: 1 (受講)
+Web dịch câu hỏi: Tôi đã đăng ký học khóa ở lớp tin học.
+Web lời giải ngắn: Đáp án đúng là ①: 受講. 受講（じゅこう）: nghe giảng, theo học khóa học.
+--- Câu 10 ---
+Câu đề: あの人は本当に<u>あつかましい</u>人だ。
+  1. 圧かましい
+  2. 厚かましい
+  3. 熱かましい
+  4. 暑かましい
+ĐÁP ÁN CHÍNH THỨC: 2 (厚かましい)
+Web dịch câu hỏi: Người đó thật là trơ trẽn, mặt dày.
+Web lời giải ngắn: Đáp án đúng là ②: 厚かましい. 厚かましい（あつかましい）: mặt dày, trơ tráo.
+##### Mondai 3: 語形成 / Tạo từ ghép
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 11 ---
+Câu đề: 中村選手は日本を代表する( )選手だ。
+  1. 高
+  2. 優
+  3. 名
+  4. 真
+ĐÁP ÁN CHÍNH THỨC: 3 (名)
+Web dịch câu hỏi: Tuyển thủ Nakamura là tuyển thủ nổi tiếng đại diện cho Nhật Bản.
+Web lời giải ngắn: Đáp án đúng là ③: 名. 名選手: tuyển thủ nổi danh, xuất sắc. 名 gắn với danh từ chỉ người giỏi.
+--- Câu 12 ---
+Câu đề: 今日は月が地球に( )接近する日なので、常の満月より大きく見えます。
+  1. 特
+  2. 最
+  3. 極
+  4. 激
+ĐÁP ÁN CHÍNH THỨC: 2 (最)
+Web dịch câu hỏi: Hôm nay là ngày Mặt Trăng tiến sát Trái Đất nhất, nên trăng tròn trông lớn hơn bình thường.
+Web lời giải ngắn: Đáp án đúng là ②: 最. 最接近: tiến gần nhất; 最 chỉ mức cao nhất.
+--- Câu 13 ---
+Câu đề: 家のポストに私( )の手紙が入っていた。
+  1. 宛て
+  2. 着き
+  3. 届け
+  4. 便り
+ĐÁP ÁN CHÍNH THỨC: 1 (宛て)
+Web dịch câu hỏi: Trong hòm thư ở nhà có một bức thư gửi cho tôi.
+Web lời giải ngắn: Đáp án đúng là ①: 宛て. 私宛て（あて）の手紙: thư gửi cho tôi; 宛て chỉ người nhận.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

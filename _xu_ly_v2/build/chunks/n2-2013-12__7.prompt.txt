@@ -1,0 +1,236 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2013 (n2-2013-12)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4 から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)
+1<u>面接の準備をする作業</u>は自分自身を見つめ直すいいきっかけになると私は思います。自分って要するになんなんだろう?何が人と違って、どこが優れているんだろう?普段は自分自身のことをそこまで考えないでしょうが、面接に臨むためには、自分で自分を的確に語れるようになっていなくてはダメです。それも短い的確な言葉に絞り込まなければなりません。
+新聞記事をよく見てください。太い大見出しというのは10文字以下です。あれがニュース
+です。世界中に起きていること、国会で起きていること、大きな事件、それらをたった10文字以下で表現しているのです。
+一日の国会でどれだけたくさんの論戦が戦わされていることでしょう。その事実だけを列
+挙しても新聞にはなりません。すべてを書かれても、読み手はそのすべてを受け取ることもできません。そこで記者が膨大な事実の中からニュースと判断されるものを探し出し、たった一言でまとめてしまう、それがニュースであり、大見出しなのです。
+(中略)面接で自分を語るということは2<u>自分自身を見出しにする</u>ということです。自分
+の人生という長く膨大な時の流れと経験の数々、その都度心に去来したありとあらゆる思い、それをたったヒトコトで表現するのです。ヒトコトなんかじゃ語れないことは分かっています。でも、ヒトコトで語らなければならないのです。
+(黒石祐治「メッセージを高める黒石の法則」による)
+(注1) 面接に臨む:面接を受ける
+(注2) 列挙する:並べる
+(注3) その都度:そのたびに
+(注4) 心に去来する:ここでは、心に浮かぶ
+(注5) ありとあらゆる:すべての
+(注6) ヒトコト:普通「一言」と書く
+--- Bản dịch tiếng Việt của web ---
+(1) Tôi nghĩ "việc chuẩn bị phỏng vấn" là cơ hội tốt để nhìn lại bản thân. Rốt cuộc mình là gì? Mình khác người khác ở đâu, giỏi ở đâu? Thường ngày bạn không nghĩ đến thế, nhưng để bước vào phỏng vấn (chú thích 1) bạn phải nói về mình một cách chính xác. Hơn nữa phải gói gọn bằng lời ngắn gọn, chính xác.
+Hãy nhìn kỹ bài báo. Tít lớn đậm không quá 10 chữ. Đó là tin tức. Những chuyện xảy ra trên thế giới, ở Quốc hội, vụ việc lớn đều được diễn đạt chỉ trong dưới 10 chữ.
+Một ngày ở Quốc hội diễn ra biết bao tranh luận. Chỉ liệt kê (chú thích 2) sự thật đó thì không thành báo. Dù viết hết thì người đọc cũng không tiếp nhận hết. Vì thế phóng viên tìm ra thứ được xem là tin tức từ vô số sự thật và gói gọn trong một lời, đó là tin tức, là tít lớn.
+(Lược bỏ) Nói về bản thân khi phỏng vấn nghĩa là "biến bản thân thành tít". Dòng thời gian dài và vô số kinh nghiệm của cuộc đời, mọi suy nghĩ lúc đó (chú thích 3, 4, 5) ùa vào lòng, đều phải diễn đạt bằng một lời (chú thích 6). Tôi biết một lời thì không nói hết. Nhưng vẫn phải nói bằng một lời. (Kuroishi Yuji)
+--- Câu 60 ---
+Câu đề: 1<u>面接の準備をする作業</u>について、筆者はどのように考えているか。
+  1. 人とは違う優れた能力を発見することにつながる。
+  2. 自分の本当にしたいことが見えてくるようになる。
+  3. 自分のことをありのままに語れるようになる。
+  4. 自分のことをよりよく知ることにつながる。
+ĐÁP ÁN CHÍNH THỨC: 4 (自分のことをよりよく知ることにつながる。)
+Web dịch câu hỏi: "Công việc chuẩn bị phỏng vấn" dẫn đến hiểu bản thân hơn.
+Web lời giải ngắn: Đáp án đúng là ④: 自分のことをよりよく知ることにつながる。. Chọn 4: 自分のことをよりよく知ることにつながる.
+--- Câu 61 ---
+Câu đề: 面接と新聞の共通点は何か。
+  1. できるだけ多くのことを正確に伝えなければならない。
+  2. 相手が何を知りたいかを考えて伝えなければならない。
+  3. 伝えたいことを選んで簡潔に伝えなければならない。
+  4. 実際にあったことだけを伝えなければならない。。
+ĐÁP ÁN CHÍNH THỨC: 3 (伝えたいことを選んで簡潔に伝えなければならない。)
+Web dịch câu hỏi: Điểm chung của phỏng vấn và báo chí: nghĩ đối phương muốn biết gì rồi truyền đạt.
+Web lời giải ngắn: Đáp án đúng là ③: 伝えたいことを選んで簡潔に伝えなければならない。. Chọn 3: 伝えたいことを選んで簡潔に伝えなければならない.
+--- Câu 62 ---
+Câu đề: 2<u>自分自身を見出しにする</u>とあるが、どういうことか。
+  1. これまで生きてきた自分について短く的確に語る。
+  2. これまでの人生で感動したことを印象的に伝える。
+  3. 自身にとっての大きな出来事をまとめて説明する。
+  4. 自身の経験を時の流れに沿って分かりやすく説明する。
+ĐÁP ÁN CHÍNH THỨC: 1 (これまで生きてきた自分について短く的確に語る。)
+Web dịch câu hỏi: "Lấy bản thân làm tít" là nói ngắn gọn, chính xác về bản thân đã sống đến giờ.
+Web lời giải ngắn: Đáp án đúng là ①: これまで生きてきた自分について短く的確に語る。. Chọn 1: これまで生きてきた自分について短く的確に語る.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+美術館に展示してあるものに答案は一つもない。その作品をどう観るかはまったくの自由だ。もちろん、その作品を制作したアーティストの意図は存在する。しかし、それは決してただ一つの答案ではない。作者も考えていなかったような見方、読み方ができることが芸術作品の魅力なのだ。優れた作品は作者の意図を軽々と超えて、観客の心のなかで多様な気づきを生み出していく。多様な解釈ができることは、優れた美術作品の条件だと言ってもいい。しかし、日本人は、この「答えがない」ことが苦手なのだ。「美術が難しい」「絵がわからない」という声をよく聞くのは、多くの日本人が美術や絵の見方に「正確」があると思っているからである。欧米ではこうした声は聞かれない。「美術は好きじゃない」「絵には興味ない」という人はいる。しかし、「わからない」ものだと思っている人はあまりないのではないかと思う。
+ただし、「絵がわからない」と当惑気味につぶやくのは大人たちだけだ。子供はそんなことは言わない。美術館で子供たちは、それぞれのやり方で作品を受け止める。(中略)面白いと思えばハマる。思わなければ忘れてしまう。子供たちと美術の最初の出会いはそれでいいのだと思う。
+(哀豊『超(集客力)革命一人気美術館が知っているお客の呼び方』による)
+(注1) 展示(てんじ)する:並べて見せる
+(注2) 当惑(とうわく)気味につぶやく:困ったように小声で言う
+(注3) ハマる:ここでは、夢中になる
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là văn bản của một người liên quan đến việc biên soạn từ điển đã viết.
+Ý nghĩa mới nhất của từ thì không có trong từ điển đó là điều mà tôi hay bị mọi người nói. Họ nói rằng tôi quá bảo thủ (không tiếp thu những cái mới mà chỉ giữ lại những thứ cũ). Về điểm này thì từ điển ko có khả năng thích nghi linh động dc. Tuy nhiên, ngay sau khi đưa ý nghĩa mới nhất của từ vựng lên từ điển, ý nghĩa đó lại biến mất thì sẽ như thế nào nhỉ? Từ điển lúc đó thành ra đưa những ý nghĩa cũ ko còn dc sử dụng vào nữa. Vì thế, người biên soạn từ điển nhìn thấu được việc cái ý nghĩa mới đó sẽ có chỗ đứng vững chắc trong tiếng Nhật hay ko. Tôi muốn mọi người hãy nói chúng tôi là thận trọng hơn là bảo thủ.
+thương hiệu đã có chỗ đứng vững chắc trên thị trường
+Trong đoạn văn có viết Ý nghĩa mới nhất không có trong từ điển . Vì sao?
+Vì phải phán đoán một cách cẩn thận xem ý nghĩa mới có được giữ lại trong tương lai hay không
+Vì suy nghĩ xem ý nghĩa mới sẽ biến đổi như thế nào.
+Vì suy nghĩ kỹ càng xem giải thích ý nghĩa mới đó như thế nào.
+Vì nghĩ rằng thời gian trôi đi, một ngày nào đó ý nghĩa mới sẽ bị phai mờ đi.
+--- Câu 63 ---
+Câu đề: 筆者は、どのような芸術作品が優れていると述べているか。
+  1. 観る人が自由に解釈できる作品。
+  2. 観る人が共通の解釈を持てる作品。
+  3. 作者の意図が観る人の解釈を超える作品。
+  4. 作者の意図が明確で素直に解釈できる作品。
+ĐÁP ÁN CHÍNH THỨC: 1 (観る人が自由に解釈できる作品。)
+Web dịch câu hỏi: Tác phẩm nghệ thuật xuất sắc là tác phẩm người xem có thể tự do diễn giải.
+Web lời giải ngắn: Đáp án đúng là ①: 観る人が自由に解釈できる作品。. Chọn 1: 観る人が自由に解釈できる作品.
+--- Câu 64 ---
+Câu đề: 筆者によると、日本人の大人が美術を難しいと感じるのはなぜか。
+  1. 決まった見方があるのに自由に観ようとするから
+  2. 見方に正しい答えがあるはずだと思っているから。
+  3. 誰も正しい見方を教えてくれないから
+  4. 見方がいろいろあって選べないから
+ĐÁP ÁN CHÍNH THỨC: 2 (見方に正しい答えがあるはずだと思っているから。)
+Web dịch câu hỏi: Người lớn Nhật thấy mỹ thuật khó vì nghĩ cách xem có đáp án đúng.
+Web lời giải ngắn: Đáp án đúng là ②: 見方に正しい答えがあるはずだと思っているから。. Chọn 2: 見方に正しい答えがあるはずだと思っているから.
+--- Câu 65 ---
+Câu đề: 子供と美術の出会いについて、筆者はどのように考えているか。
+  1. 絵がわからなくても大丈夫だ。
+  2. 絵がわかったという実感が大切だ。
+  3. 優れた作品に多く触れたほうがいい。
+  4. 興味を持ったものを観ればいい。
+ĐÁP ÁN CHÍNH THỨC: 4 (興味を持ったものを観ればいい。)
+Web dịch câu hỏi: Về gặp gỡ giữa trẻ và mỹ thuật: xem cái mình hứng thú là được.
+Web lời giải ngắn: Đáp án đúng là ④: 興味を持ったものを観ればいい。. Chọn 4: 興味を持ったものを観ればいい.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)
+暑い夏、外を歩くと汗が出る。汗を止めるために冷房のきいた部屋に入る。誰もがしがちな行動だが、実は、私たちの体にとっては1<u>良いことではない</u>。
+汗は汗腺によって作られるが、この汗腺は汗を作るだけではなく、汗を体外に出す働きも持っている。そして多くの汗腺が活発に働いていれば、蒸発しやすいさらさらした汗が作られ、体温調節がスムーズに行われる。汗腺は人の体には200~500万か所ほどあるが、通常、そのうちの半分程度が働かずに休んでいる。そして、通常でも半分しか働いていないのに、冷房を多用するなどして汗を出さないでいると、さらに休む汗腺が増えていく。
+働いている汗腺が100か所あって、そこで100ccの汗を作って出すという処理をしなければならないとして考えてみよう。その時にもし冷房のきいた部屋に入り 2<u>汗腺が</u> <u>50</u> <u>か所しか働かなくな</u><u>れば</u>、一カ所当たり1ccの処理のはずが、2倍の2ccの処理になる。そうなると、処理が間に合わず、塩分などの体内に吸収されるべき成分を含んだままの汗が体外に出てしまうことになる。このような汗はべたべたとしており、蒸発しにくく、「蒸発することで体温調節をする」という汗の役割をうまく果たせない。
+休む汗腺を増やさないためには、日ごろから汗が出る時にはそのまま出すという生活をしたほうがいい。飲食物に気をつけることも有効である。汗が出ている時に冷えたものをとると、脳が「体は冷えた」と判断し、汗を止めてしまうので注意が必要だ。
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là một văn bản được chuyền tay nhau để đọc tại một công ty nọ.
+Gửi tất cả các cán bộ nhân viên công ty.
+Nhờ vào sự chung lưng đấu cật của tất cả mọi người mà tình hình phân loại rác đã được cải thiện rất nhiều nhưng những loại giấy có thể tái chế được hiện giờ vẫn đang bị vứt vào thùng “rác cháy được”.
+Chẳng hạn như không chỉ có báo, tạp chí mà còn hộp đựng bánh kẹo, túi giấy, ... có thể tái chế được. Tất cả những thứ này tuyệt đối phải cho vào thùng “đựng đồ tái chế”.
+Cách phân loại rác chi tiết được hiển thị trên các thùng, vì vậy trước khi vứt rác vui lòng xác nhận lại. Rất mong mọi người thực hiện triệt để việc phân loại rác.
+⟦phân loại⟧
+⟦loại giấy⟧
+⟦hộp bánh kẹo⟧
+⟦túi giấy⟧
+⟦hiển thị (trưng bày, …)⟧
+Trong đoạn văn này điều muốn truyền đạt nhất là cái gì?
+Muốn mọi người phân loại các loại giấy có thể tái chế một cách cẩn thận.
+Muốn mọi người ghi nhớ từng loại rác có thể tái chế.
+Vì có thay đổi ở cách phân loại rác nên muốn mọi người phân loại rác mà ko bị nhầm lẫn.
+Muốn mọi người vứt “rác cháy được” vào thùng “ đựng rác tái chế”.
+--- Câu 66 ---
+Câu đề: 1<u>良いことではない</u>とあるが、なぜか。
+  1. 汗腺の数が減ってしまうから。
+  2. 汗腺が汗を作れなくなるから。
+  3. 働くべき汗腺が働かなくなるから。
+  4. 一つ一つの汗腺の働きが弱まるから。
+ĐÁP ÁN CHÍNH THỨC: 3 (働くべき汗腺が働かなくなるから。)
+Web dịch câu hỏi: "Không tốt" vì tuyến mồ hôi cần hoạt động lại không hoạt động.
+Web lời giải ngắn: Đáp án đúng là ③: 働くべき汗腺が働かなくなるから。. Chọn 3: 働くべき汗腺が働かなくなるから.
+--- Câu 67 ---
+Câu đề: 2<u>汗腺が50か所しか働かなくなれば</u>とあるが、そうなった場合どうなるか?
+  1. 汗の中の塩分などが増えて体温調節がしにくくなる。
+  2. 汗の中の塩分などが減って蒸発しにくくなる。
+  3. 汗の量が増えて蒸発しにくくなる。
+  4. 汗の量が減って体温調節がしにくくなる。
+ĐÁP ÁN CHÍNH THỨC: 1 (汗の中の塩分などが増えて体温調節がしにくくなる。)
+Web dịch câu hỏi: Nếu chỉ 50 tuyến mồ hôi hoạt động thì muối trong mồ hôi tăng và khó điều chỉnh thân nhiệt.
+Web lời giải ngắn: Đáp án đúng là ①: 汗の中の塩分などが増えて体温調節がしにくくなる。. Chọn 1: 汗の中の塩分などが増えて体温調節がしにくくなる.
+--- Câu 68 ---
+Câu đề: 筆者によると、良い汗を出すにはどうすればよいか。
+  1. 日ごろから水分を多く取り、汗が出やすい状態にする。
+  2. 汗をたくさん出して、働いている汗腺の機能を高める。
+  3. 汗が出るときには、できるだけ止めないようにする。
+  4. 脳を刺激し、汗腺への命令の伝わりをよくする。
+ĐÁP ÁN CHÍNH THỨC: 3 (汗が出るときには、できるだけ止めないようにする。)
+Web dịch câu hỏi: Để ra mồ hôi tốt: khi mồ hôi ra, cố đừng ngăn lại (theo đáp án đề).
+Web lời giải ngắn: Đáp án đúng là ③: 汗が出るときには、できるだけ止めないようにする。. Chọn 3: 汗が出るときには、できるだけ止めないようにする.
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から1 つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A
+1969年に人類は初めて月に到達した。その後も人類の夢はとどまらず、各国は国の誇
+りをかけて膨大な費用を使い、先を争うように宇宙開発を進めてきた。
+しかし近年、多くの国でこのような状況が問題となっている。多額の国家予算を使うに
+も関わらず成果が見えにくい宇宙開発に対して、国民が疑問を感じ始めたのだ。
+現在、世界には環境問題や資源問題など早急に解決しなければならない課題が数多く存
+在する。同じように多額の費用を使うなら、宇宙開発よりも身近で現実的な問題を解決することの方が優先されなければならない。政府は、我々の生活に直結するような問題にこそ、予算を使うべきである。B
+宇宙開発に伴い近年の科学技術が発展したと言ってもよい。宇宙開発は、特に気象観測
+や通信、交通システムの分野で、人間生活の向上に大きく貢献してきた。人工衛星技術の進歩により信頼性の高い気象予測が可能になるなど、身近な生活でも、私たち多くの恩恵を受けていることは誰もが認める事実だろう。
+しかし近ごろ宇宙開発に対して否定的な意見が多く聞かれるようになってきた。確か
+に、ばくだいな費用の割に目的も成果も不明瞭だ。
+だが、宇宙開発は短期間で成果が得られるものではない。これまでの成果を活かすため
+にも、長期的な視野に立って研究開発を進めていくべきではないだろうか?
+べきだと述べている。
+--- Bản dịch tiếng Việt của web ---
+A
+Nhân loại lần đầu tiên lên mặt trăng vào năm 1969. Kể từ đó giấc mơ của con người không dừng lại, các quốc gia đã chi những khoản tiền khổng lồ cho niềm tự hào của quốc gia và thúc đẩy phát triển không gian một cách cạnh tranh.
+Tuy nhiên, những năm gần đây, tình trạng này đang trở thành vấn nạn ở nhiều quốc gia. Mọi người cũng đã bắt đầu cảm thấy nghi ngờ về việc khám phá không gian, mà kết quả của nó rất khó nhìn thấy mặc dù đã sử dụng đến các loại ngân sách quốc gia khác.
+Hiện tại, trên thế giới đang có rất nhiều vấn đề cần được giải quyết cấp bách như vấn đề môi trường hay vấn đề tài nguyên. Nếu sử dụng cùng một số tiền, chúng ta nên ưu tiên các vấn đề quen thuộc cần giải quyết mang tính thực tiễn hơn là phát triển không gian. Chính phủ nên sử dụng ngân sách cho chính những vấn đề liên quan trực tiếp đến cuộc sống của chúng ta.
+B
+Có thế nói cùng với phát triển không gian thì công nghệ khoa học trong những năm gần đây cũng đã phát triển. Phát triển không gian đã góp phần lớn trong nâng cao đời sống con người, đặc biệt là trong quan sát khí tượng hay thông tin liên lạc hay hệ thống giao thông. Có một thực tế mà ai cũng phải thừa nhận là việc chúng ta nhận được hưởng lợi khá nhiều trong đời sống hàng ngày, chẳng hạn như khả năng dự báo khí tượng có tính chính xác cao nhờ vào tiến bộ công nghệ vệ tinh nhân tạo.
+Tuy nhiên dạo gần đây, những ý kiến mang tính bác bỏ đối với phát triển không gian được nghe ngày càng nhiều. Quả thật, những mục tiêu hay thành quả so với việc sử dụng chi phí khổng lồ cũng không rõ rang.
+Nhưng, việc phát triển không gian không thể nào có được những thành quả trong thời gian ngắn. Để tận dụng thành quả từ trước đến nay, chẳng phải là chúng ta vẫn nên thúc đẩy sự phát triển nghiên cứu từ những quan điểm mang tính dài hạn.
+Ý kiến nào sau đây là ý kiến chung được xem như ý kiến gần đây đối với phát triển không gian ở trong đoạn A và B?
+1: phát triển không gian chi phí tốn kém nhưng thành quả lại không rõ ràng.
+2: phát triển không gian chi phí tốn kém nhưng lại đóng góp cho phát triển công nghệ khoa học.
+3: để phát triển không gian, dù có ước mơ nhưng lại ít lợi ích mang tính thực tiễn.
+4: để phát triển không gian, dù có tốn kém cũng có nhiều vấn đề không thể giải quyết.
+Về phát triển không gian, A và B bày tỏ như thế nào?
+1: A và B cùng bày tỏ nếu như để nâng cao thành quả phát triển không gian, buộc phải mất nhiều thời gian.
+2: A và B cùng bày tỏ trên thế giới vẫn còn các vấn đề phải nỗ lực ngoài việc phát triển không gian.
+3: A thì bày tỏ không cần thiết phải gấp gáp thành quả của lĩnh vực phát triển không gian, B bày tỏ nên đưa ra thành quả phát triển không gian gấp.
+4: A bày tỏ vẫn còn nhiều vấn đề nên giải quyết trước hơn là phát triển không gian, B bày tỏ từ giờ trở đi cũng vẫn nên tiếp tục phát triển không gian.
+--- Câu 69 ---
+Câu đề: 宇宙開発に対する最近の意見としてAとBで共通して触れられているのはどれか。
+  1. 宇宙開発は費用がかかるが成果が明確ではない。
+  2. 宇宙開発は費用がかかるが、科学技術の発展に貢献している。
+  3. 宇宙開発には、夢はあっても実用的利益は少ない。
+  4. 宇宙開発には、費用をかけても解決できない問題が多い。
+ĐÁP ÁN CHÍNH THỨC: 1 (宇宙開発は費用がかかるが成果が明確ではない。)
+Web dịch câu hỏi: A và B cùng đề cập: khai thác vũ trụ tốn kém nhưng thành quả chưa rõ ràng.
+Web lời giải ngắn: Đáp án đúng là ①: 宇宙開発は費用がかかるが成果が明確ではない。. Chọn 1: 宇宙開発は費用がかかるが成果が明確ではない.
+--- Câu 70 ---
+Câu đề: 宇宙開発について、AとBはどのように述べているか。
+  1. AもBも、宇宙開発の成果を上げるためなら、時間がかかるのはやむをえないと述べている。
+  2. AもBも、世界には宇宙開発以外に、取り組まなければならない問題があると述べている。
+  3. Aは宇宙開発の成果を急ぐ必要はないと述べ、Bは早急に宇宙開発の成果を出すようにすべきだと述べている。
+  4. Aは宇宙開発よりも先に解決すべき課題があると述べ、Bはこれからも宇宙開発を続ける
+ĐÁP ÁN CHÍNH THỨC: 4 (Aは宇宙開発よりも先に解決すべき課題があると述べ、Bはこれからも宇宙開発を続ける)
+Web dịch câu hỏi: A và B đều nói thế giới còn nhiều vấn đề phải giải quyết ngoài khai thác vũ trụ.
+Web lời giải ngắn: Đáp án đúng là ④: Aは宇宙開発よりも先に解決すべき課題があると述べ、Bはこれからも宇宙開発を続ける. Chọn 4 theo đáp án đề.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

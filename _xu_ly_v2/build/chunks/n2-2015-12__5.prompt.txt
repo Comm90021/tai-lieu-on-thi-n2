@@ -1,0 +1,151 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2015 (n2-2015-12)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 45 ---
+Câu đề: 狭い部屋でもテーブルの上に物を置かない ＿ ＿ ★ ＿ 本に書いてあった。
+  1. だけで
+  2. ようになると
+  3. ようにする
+  4. 広く感じられる
+ĐÁP ÁN CHÍNH THỨC: 4 (広く感じられる)
+Web dịch câu hỏi: Từ khi bắt đầu làm thêm tại nhà hàng này đến hôm nay đã hơn 1 năm vậy mà tôi không những làm vỡ bát mà còn nhầm cả order, gọi món của khách hàng ( 3)
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 46 ---
+Câu đề: レストランでアルバイトを始めてから ＿ ＿ ★ ＿ ミスまでしてしまった。
+  1. 今日で1年たつのに
+  2. 皿を割るという
+  3. うえに
+  4. 客の注文を間違えた
+ĐÁP ÁN CHÍNH THỨC: 3 (うえに)
+Web dịch câu hỏi: Tôi không bật ô trong lúc mưa to, mà đi về nên bị ngã bệnh, bệnh cảm lạnh ngày càng nặng hơn, từ sáng nay nước mũi cứ chảy ra không ngừng(1)
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 47 ---
+Câu đề: 大雨の中を傘を差さずに ＿ ＿ ★ ＿ 今朝からずっと鼻水が止まらない。
+  1. 風邪が
+  2. 治りかけていた
+  3. またひどくなって
+  4. 帰ったせいか
+ĐÁP ÁN CHÍNH THỨC: 1 (風邪が)
+Web dịch câu hỏi: Tôi nghĩ là thức ăn như thịt, cá, trứng chứa nhiều protein nhưng đậu nành cũng chứa nhiều (3)
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 48 ---
+Câu đề: ＿ ＿ ★ ＿ ものが思い浮かぶと思いますが、大豆にもたくさん含まれています。
+  1. 肉や魚や卵といった
+  2. たんぱく質が
+  3. 食べ物というと
+  4. 多く含まれる
+ĐÁP ÁN CHÍNH THỨC: 3 (食べ物というと)
+Web dịch câu hỏi: Để chuẩn bị cho sự kiện, tôi nghĩ rằng tối thiểu phải mất 2 ngày nhưng nhờ sự giúp sức của nhiều tình nguyện viên nên chỉ trong 1 ngày đã xong nên thời gian dư ra so với kế hoạch ( 2)
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 49 ---
+Câu đề: イベントの準備には ＿ ＿ ★ ＿ スケジュールに余裕ができた。
+  1. 二日はかかるだろうと思われたが
+  2. 多くのボランティアの方の協力で
+  3. 最低でも
+  4. 一日で終わったので
+ĐÁP ÁN CHÍNH THỨC: 2 (多くのボランティアの方の協力で)
+WEB CHƯA CÓ BẢN DỊCH câu đề: BẮT BUỘC thêm trường "dich" cho câu này.
+Web lời giải ngắn: Đáp án đúng là ②.
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、「（50）」から「（54）」の中に入る最もよいものを、1・2・3・4 から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+以下の文章は、雑誌のコラムである。
+すしを載せた皿が、客席沿いに設置された台の上を通って次々に流れていく。回転ずしの店で、目の前を通り過ぎるおいしそうなすしを見ていると、どれも食べたくなる。つい食べ過ぎてしまうという人も（50）。回転ずしで1回に食べる量の平均は一人約10皿だという。すし1つのご飯の量が約200グラムで、普通、回転ずしでは1皿にすしが2つ載っているから、約400グラムもご飯を食べていることになる。茶わん1杯分のご飯の量が約150グラムだとすると、（51）。回転ずしでたくさん食べてしまうのはなぜなのか。
+こんな（52）。すしが好きな人たちにすしを食べてもらう。まずは、すしの皿を台に載せて流さず、1皿ずつ注文してすしを食べる。別の日に今度は、流れているすしの皿を取ってすしを食べる。
+（53）、流れているときに食べた量は、そうでないときの約1.5倍になったという。
+心理学の専門家によると、これは「目の前に流れてくる」ことの効果らしい。すしが目の前に流れてくると、意識しなくても目に入り、あれもこれも食べたいと思ってしまう。また、人間は、目の前で動いている食べ物を見ると目で追って手に入れようとする性質を持っており、それも思わず皿を取ってしまう原因の一つだということだ。
+回転ずしでたくさん食べてしまうのには、納得の理由があったのだ。回転ずしの店に行ったとき、食べ過ぎてしまうのは（54）。
+--- Bản dịch tiếng Việt của web ---
+Những đĩa sushi chạy lần lượt thông quá giá đỡ, bệ được bố trí dọc theo ghế ngồi khách hàng. Tại quán sushi băng chuyền, khi nhìn thấy món sushi trông ngon miệng đi ngang qua trước mắt, tôi thấy cái nào cũng muốn ăn.
+Chẳng phải nhiều người sẽ nỡ ăn quá no hay không? ( 2)
+Người ta nói rằng, tại băng chuyền sushi, lượng ăn trung bình 1 lần là 1 người ăn khoảng 10 đĩa. Lượng gạo của 1 miếng sushi là khoảng 20 gram, thông thường 1 đĩa sushi được đặt 2 miếng nên lượng cơm chúng ta ăn khoảng 400gram gạo.
+Giả sử lượng gạo 1 bát cơm là khoảng 150 gram thì như vậy chúng ta đã ăn hơn 2 bát cơm. ( 1). Vậy tại sao chúng ta lại nỡ ăn nhiều sushi băng chuyền như vậy?
+Có một thí nghiệm như này ( 3) . Chúng tôi mời những người thích ăn sushi ăn sushi. Trước tiên, chúng tôi không xếp sushi lên máy băng chuyền, mà gọi từng đĩa một để ăn.
+Và vào 1 ngày khác, lần này là lấy những đĩa sushi đang chạy trên băng chuyền để ăn.
+Và thế rồi, thế thì, lượng ăn khi sushi chạy  trên băng chuyền gấp khoảng 1.5 lần so vs khi ko như thế (ko chạy băng chuyền). (2)
+Theo các nhà tâm lý học, đây là hiệu quả của việc “ sushi chạy băng chuyền bày ra trước mắt”, Khi sushi chạy trước mắt mình, mặc dù không để ý nhưng nó lại lọt vào mắt và khiến mình nghĩ rằng muốn ăn tất cả cái này, cái kia. Bên cạnh đó, con người có bản chất khi nhìn thấy đồ ăn chạy qua trước mắt, họ sẽ có thói quen nhìn theo và với tay lấy, và nghe nói nó được cho rằng là một trong những nguyên nhân con người lấy đĩa ăn mà không suy nghĩ gì.
+Việc trót ăn quá nhiều tại băng chuyền sushi, có lí do rất dễ hiểu. Khi đến quán sushi băng chuyền, việc ăn quá nhiều có lẽ là điều không thể tránh khỏi ( 4)
+ĐỌC HIỂU
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 多かったのか
+  2. 多いのではないか
+  3. 多ければいい
+  4. 多くてよかった
+ĐÁP ÁN CHÍNH THỨC: 2 (多いのではないか)
+Web dịch câu hỏi: Câu hỏi/ phỏng đoán nhẹ về số lượng "chẳng phải nhiều sao".
+Web lời giải ngắn: Đáp án đúng là ②: 多いのではないか. 多いのではないか: chẳng phải là nhiều sao. Chọn 2.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 2杯分以上だ
+  2. 2杯分以上でもおかしくない
+  3. 2杯分以上だからだ
+  4. 2杯分以上でなければいけない
+ĐÁP ÁN CHÍNH THỨC: 1 (2杯分以上だ)
+Web dịch câu hỏi: Chỗ trống nói về lượng: "từ 2 cốc trở lên".
+Web lời giải ngắn: Đáp án đúng là ①: 2杯分以上だ. 2杯分以上だ. Chọn 1.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 実験だといえる
+  2. 実験だとしている
+  3. 実験がある
+  4. 実験になる
+ĐÁP ÁN CHÍNH THỨC: 3 (実験がある)
+Web dịch câu hỏi: Diễn đạt "có thể nói là một thí nghiệm".
+Web lời giải ngắn: Đáp án đúng là ③: 実験がある. 実験だといえる. Chọn 3.
+--- Câu 53 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. つまり
+  2. すると
+  3. ところが
+  4. 一方で
+ĐÁP ÁN CHÍNH THỨC: 2 (すると)
+Web dịch câu hỏi: Nối ý: "tức là".
+Web lời giải ngắn: Đáp án đúng là ②: すると. すると: thế là, khi đó (kết quả theo sau). Chọn 2.
+--- Câu 54 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 避けたいに決まっている
+  2. 避けるべきだった
+  3. 避けられたかもしれない
+  4. 避けられないのだろう
+ĐÁP ÁN CHÍNH THỨC: 4 (避けられないのだろう)
+Web dịch câu hỏi: Dạng phủ định khả năng: "không thể tránh được".
+Web lời giải ngắn: Đáp án đúng là ④: 避けられないのだろう. 避けられないのだろう. Chọn 4.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

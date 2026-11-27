@@ -1,0 +1,157 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2011 (n2-2011-12)
+
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 下は、歴史博物館の見学申し込み案内である。下の問いに対する答えとして最もよいものを、 1・2・3・4から1つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+松川歴史博物館別館見学申し込み案内
+松川歴史博物館別館では、明治時代の政治家の別荘を別館として公開しています。別館では係員による歴史的な背景の説明を聞きながら、ゆっくり見学していただけます。
+1<u>.見学について</u>・見学は無料ですが、事前の申し込みが必要です。・別館の見学ができるのは、小学生以上の方に限ります。
+小学生は、大人と一緒に入場してください。・見学はツアーのみで、自由見学は受け付けていません。ツアーは係員が日本語でご案内します
+が、各国語版の声ガイドを無料で貸し出します。
+・見学休止日1 土曜日、日曜日、国民の祝日、年末年始(12月28日〜翌年1月4日)2 博物館の休館日
+見学開始時間...午前9時、10時、11時
+午後2時、3時、4時(見学時間約40分)・当日は結果通知の葉書または身分を証明するものを持参してください。
+2<u>.申込み</u>・申し込みは以下の方法(郵送)でお願いします。受け日に順に処理して、定員に達したら締め切りとなります。・はがき1通で申し込める人数は、4人までです。・5人以上での見学を希望される場合は、4人以下のグループに分けてお申し込みください。だだし、同じ時間に見学できるとはかぎりませんので、ご了承ください。【方法】
+はがきに以下の項目を記入して郵送してください。結果は、はがきでお知らせします。・代表者の氏名(ふりがな)、郵便番号、住所、電話番号。・見学希望日、時間 (第 1 希望から第 3 希望までお書きください。)・代表者を含む参加者全員の氏名(ふりがな)。【申し込み時間】
+見学希望日の3ヵ月前の月の1日から希望日の1ヵ月前の日まで(期間中の必着)(例)5月10日希望の場合...2月1日〜4月10日
+※注意:見学日は申し込み状況などによりご希望に添えない場合があります。
+<u>聴解</u>
+問題1 では、まず質問を聞いてください。それから話を聞いて、問題用紙の(1)から(4)の中
+から、最もよいものを一つ選んでください。
+1 番
+1 なべを買う 2 田中さんと話す
+3 お金を集める 4 花を買う2 番
+1 ア ウ 2 ア エ3 イ ウ 4 イ エ
+3 番
+1 ボトルの形 2 お茶の種3 開発のコスト 4 はんばいの方法
+4 番
+1 林さんに予定表を送る 2 予定表の内容をしゅうせいする3 林さんに連絡する 4 出張の準備をする
+5 番
+1 1番の薬品 2 2番の薬品
+3 3番の薬品 4 4番の薬品問題2 では、まず質問を聞いてください。そのあと、問題用紙のせんたくしを読んでください。読む時間があります。それから話を聞いて、問題用紙の(1)から(4)の中から、最もよいものを一つ選んでください。1 番
+1 妻を病院に連れていくから 2 子供をほいくえんに迎えに行くから3 他の打ち合わせの予定があるから 4 資料の用意をしていないから
+2 番
+1 名物料理を作るのをやめたから 2 市場にいつも使う魚がなかったから3 いつも使う魚が店に届いていないから 4 名物料理はもう売り切れたから
+3 番
+1 途中でも質問を受けること 2 説明の流れを変えないこと3 図や写真を使用すること 4 印刷資料事前に配ること
+4 番
+1 手をきちんとゆかにつけること 2 リズムにうまく合わせること3 体操の間、呼吸を続けること 4 体操の途中で休まないこと
+5 番
+1 幼稚園に通っていた時 2 高校に通っていた時3 大学に通っていた時 4 会社の同僚になった時
+6 番
+1 広告が間違っていたため 2 客が予想より多いため3 商品を追加したため 4 レジが混雑していたため
+問題3 では、問題用紙に何も印されていません。この問題は、全体としてどんな内容かを聞く問題です。話の前に質問はありません。まず話を聞いてください。それから、質問とせんたくしを聞いて、
+(1)から(4)の中から、最もよいものを一つ選んでください。
+―メモ―
+____
+1 2 3 4 5
+____
+問題4 では、問題用紙に何も印刷されていません。まず文を聞いてください。それから、それに対する返事を聞いて、(1)から(3)の中から、最もよいものを一つ選んでください。
+―メモ―
+_____
+1 2 3 4 5 6
+__________
+7 8 9 10 11
+__________
+問題5 では長めの話を聞きます。この問題には練習はありません。メモをとってもかまいません。1 番、2 番問題用紙に何も印刷されていません。まず話を聞いてください。それから、質問とせんたくしを聞いて、(1)から(4)の中から、最もよいものを一つ選んでください。
+―メモ―
+1 2
+3 番まず話を聞いてください。それから、二つの質問を聞いて、それぞれ問題用紙の(1)から(4)の中から、最もよいものを一つ選んでください。質問1
+1 「夏の空」 2 「ジュース」3 「ふたつのカギ」 4 「タロウ」
+質問2
+1 「夏の空」 2 「ジュース」3 「ふたつのカギ」 4 「タロウ」
+--- Bản dịch tiếng Việt của web ---
+Căn nhà chái của viện bảo tàng lịch sử Matsukawa.
+Bản hướng dẫn thăm quan
+Ở căn nhà chái của viện bảo tàng lịch sử Matsukawa đang triển lãm ngôi biệt thự như là một căn nhà chái của một chính trị gia thời đại Minh Trị. Ở căn nhà chái này mọi người vừa nghe người phụ trách thuyết trình về bối cảnh lịch sử vừa thong thả thăm quan học hỏi.
+Đối với việc thăm quan học tập:
+・Thăm quan học tập miễn phí nhưng cần phải đăng ký trước.
+・Những người thăm quan căn nhà chái phải là học sinh trên tiểu học. Nếu là học sinh tiểu học phải vào thăm quan cùng với người lớn.
+・Thăm quan chỉ thực hiện theo tua, thăm quan tự do sẽ không được tiếp nhận. Một tua sẽ có người phụ trách hướng dẫn bằng tiếng Nhật, nhưng chúng tôi sẽ điều động hướng dẫn viên nói được các thứ tiếng nước ngoài miễn phí.
+・Ngày tạm ngừng thăm quan
+Thứ 7, CN, ngày lễ theo quy định nhà nước, tết (28/12 - 4/1)
+Ngày nghỉ cố định của viện bảo tàng.
+Giờ mở cửa thăm quan:  Sáng 9h,10h,11h
+Chiều: 2h, 3h, 4h (giờ thăm quan 40 phút)
+・Ngày đến thăm quan vui lòng mang theo giấy tờ tùy thân hoặc bưu thiếp thông báo kết quả.
+Đăng ký:
+Vui lòng đăng ký theo cách thức dưới đây (gửi bưu điện) . Chúng tôi sẽ xử lý theo trình tự ngày tiếp nhận, nếu đạt đủ số người dự tính sẽ chấm dứt việc đăng ký.
+Số lượng người có thể đăng ký vào một bưu thiếp là 4 người.
+Trường hợp có nguyện vọng thăm quan trên 5 người, hãy chia 4 người 1 nhóm rồi đăng ký. Tuy nhiên, không có nghĩa là có thể thăm quan đồng thời cùng một lúc, vậy rất mong quý khách hiểu cho.
+【Phương pháp】
+Sau khi viết các hạng mục dưới đây vào bưu thiếp hãy gửi bằng bưu điện cho chúng tôi. Kết quả sẽ được thông báo băng bưu thiếp.
+・Tên người đại diện (viết Katakana), mã số bưu điện, địa chỉ, số điện thoại
+・Ngày nguyện vọng thăm quan, thời gian (Hãy ghi nguyện 3 nguyện vọng)
+・Họ tên của tất cả những người tham gia, bao gồm cả người đại diện (viết bằng Katakana).
+【Thời gian đăng ký】
+Từ ngày mùng 1 của tháng mà cách ngày có nguyện vọng thăm quan 3 tháng đến ngày của tháng trước ngày thăm quan 1 tháng. (phải đăng ký trong khoảng thời gian đó)
+Ví dụ: trường hợp nguyện vọng thăm quan ngày 10/5 thì thời gian đăng ký là từ 1/2 đến 10/4
+Chú ý: Ngày thăm quan có trường hơp không đáp ứng được đúng ngày nguyện vọng của quý khách do tình trạng đăng ký.
+Du học sinh Ly muốn thăm quan căn nhà chái (nhà phụ) cùng 6 người bạn của mình. Có thể đăng ký 1 nhóm 6 người được không? Ngoài ra, 6 người có thể tham quan đồng thời cùng 1 lúc được không?
+Có thể đăng ký 6 người cùng 1 lúc và có thể thăm quan đồng thời cùng 1 lúc.
+Có thể đăng ký 6 người cùng 1 lúc nhưng không chắc thể thăm quan đồng thời cùng 1 lúc.
+Cần chia ra làm 2 nhóm rồi đăng ký, có khả năng không thể thăm quan đồng thời cùng 1 lúc.
+Phải chia ra làm 3 nhóm rồi đăng ký, không thể thăm quan đồng thời cùng 1 lúc.
+Cậu Tanaka- một học sinh trung học có hứng thú với những tòa nhà cổ kính nên nhất định muốn thăm quan căn nhà chái này. Cậu ấy phải làm gì trong ngày thăm quan đó.
+Đi cùng người lớn
+Trả tiền phí trước khi thăm quan.
+Tham gia tua thăm quan căn nhà chái này.
+Mang bưu thiếp thông báo kết quả.
+--- Câu 74 ---
+Câu đề: 留学生のリーさんは、友人と一緒に6人でこの別館を見学したいと考えている。6人1
+組で一緒に申し込むことはできるか。また、6 人が同じ時間に一緒に見学することは可
+能か。
+  1. 6人1組で申し込むことが可能で、同じ時間に一緒に見学することができる。
+  2. 6人1組で申し込むことはできるが、同じ時間に一緒に見学できるとは限らない。
+  3. 2組に分けて申し込む必要があり、同じ時間に一緒に見学できない可能性もある。
+  4. 3組に分けて申し込まなければならず、同じ時間に一緒に見学することはできない。
+ĐÁP ÁN CHÍNH THỨC: 3 (2組に分けて申し込む必要があり、同じ時間に一緒に見学できない可能性もある。)
+Web dịch câu hỏi: Đăng ký theo nhóm: 6 người phải chia 2 nhóm và có thể không cùng giờ tham quan.
+Web lời giải ngắn: Đáp án đúng là ③: 2組に分けて申し込む必要があり、同じ時間に一緒に見学できない可能性もある。. Chọn 3: 2組に分けて申し込む必要があり、同じ時間に一緒に見学できない可能性もある.
+--- Câu 75 ---
+Câu đề: 中学生の田中さんは古い建物に興味があるので、この別館をぜひ見学したいと考えて
+いる。田中さんが見学当日に必ずしなければならないことは何か。
+  1. 大人と一緒に行く
+  2. 見学の前に料金を支払う
+  3. 別館見学ツアーに参加する
+  4. 結果通知のはがきを持参する
+ĐÁP ÁN CHÍNH THỨC: 3 (別館見学ツアーに参加する)
+Web dịch câu hỏi: Việc Tanaka nhất định phải làm vào ngày tham quan: tham gia tour tham quan nhà phụ.
+Web lời giải ngắn: Đáp án đúng là ③: 別館見学ツアーに参加する. Chọn 3: 別館見学ツアーに参加する.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

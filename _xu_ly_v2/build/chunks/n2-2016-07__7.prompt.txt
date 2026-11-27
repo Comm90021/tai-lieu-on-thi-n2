@@ -1,0 +1,210 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2016 (n2-2016-07)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1) 以下は、絵本の選び方について述べた文章である。
+たいへん有効な一つの方法は、絵本を見るとき、子どもと同じやり方、つまり、字は読まず、絵だけで物語を追っていくというやり方で、絵本を見ていくことです。わたしも、新しい本を手にしたときは、かならずこのやり方で見ることにしていますが、そうすると、いろんなことが、とてもよくわかってきます。
+字にたよらず絵だけ見ることは、わたしたちの心を、必然的に、単純で具体的な考え方のレベルにとどめてくれますし、当然のことながら、絵の中に意味をさぐろうとする心の働きを強めてくれます。そうして見ていくと、絵それ自体が何かを語りかけてくれる場合と、文を読んでからでなければ何の意味ももたない。いわば装飾的な働きしかしていない場合とが、実にはっきりしてきます。絵が何かを語りかけてくれないものは、ほんとうの意味では絵本とはいえないので、こうして見ていくと、体裁は絵本でも、1<u>絵本とは呼べないもの</u>が少なくないことがわかってきます。(中略)
+また絵だけを丹念に見ていると、絵のもつ雰囲気も調子も、文と合わせ見るときより、よくわかる気がします。そして、それをつかんだあとで文を読むと、絵と文の関係がしっくりいっているかどうかが、はっきりわかります。登場人物の服装とか、背景とかの具体的な事実が、文と絵で違っていることがいけないのはもちろんですが、絵全体の調子やムードが、物語のそれと合わないのは、絵本としては、2<u>大きな欠点です</u>。
+(松岡享子・東京子ども図書館『えほんのせかいこどものせかい』による)
+(注1) 必然的に:ここでは、必ず (注2) ~にとどめる:~のままにする
+(注3) 装飾的な:飾りのような (注4) 体裁:形式
+(注5) 丹念に:細かく注意しながら (注6) しっくりいく:よく合う
+(注7) 背景:ここでは、後ろの景色
+--- Bản dịch tiếng Việt của web ---
+1) Dưới đây là bài văn miêu tả cách lựa chọn sách tranh.
+Phương pháp hữu hiệu nhất là làm giống trẻ con khi xem sách tranh, tức là, khi xem sách tranh, ko đọc chữ, chỉ cần nhìn tranh là có thể hiểu được theo mạch câu chuyện. Tôi cũng vậy, khi mua cuốn sách mới, nhất định tôi cũng xem sách theo cách đó,  khi làm như vậy, tôi đã hiểu rõ được rất nhiều điều.
+Việc chỉ nhìn tranh mà không dựa vào chữ này, nó sẽ ghim trái tim của tôi  một cách tự nhiên ở mức suy nghĩ cụ thể đơn sơ nhất, mặc dù là chuyện đương nhiên nhưng nó làm cho tim tôi mạnh mẽ tìm kiếm lần ra ý nghĩa trong những bức tranh. Làm như vậy và xem tranh, tự bản thân bức tranh sẽ kể ra, tâm sự cho ta những điều gi đó, và trường hợp nếu không đoc chữ thì tranh cũng không có ý nghĩa gì. Tức là trường hợp những bức tranh với chức năng mang tính để trang trí thui, thì thực sự trở nên rõ ràng. Bức tranh nếu không truyền tải điều gì cho chúng ta, thì cũng không thể nói là Sách tranh đúng nghĩa, nếu xem như vậy, dù hình thức bề ngoài là sách tranh nhưng tôi hiểu nhiều khi ko thể gọi đó là sách tranh được.
+Thêm nữa khi tôi chú ý đến từng chi tiết nhỏ trong tranh, tôi cảm thấy dễ hiểu về không khí và tình trạng của bức tranh hơn là xem tranh kết hợp với nhìn chữ. Và, sau khi nắm được những điều đó, khi tôi đọc đến phần chữ, tôi sẽ hiểu được rõ là tranh và chữ có liên quan ăn khớp với nhau hay không. Về những sự thật cụ thể như trang phục của nhân vật xuất hiện trong tranh hay cảnh sắc, ở chữ viết và tranh không thể khác nhau là điều đương nhiên, nhưng tình trạng và bối cảnh của toàn thể bữc tranh nếu không khớp với những điều đó của câu chuyện thì thật là một khuyết điểm lớn của một cuốn sách tranh.
+--- Câu 60 ---
+Câu đề: 筆者によると、字を読まないで絵だけで絵本を見るとどうなるか。
+  1. 字を読むより感動できる。
+  2. 字を読むより物語がよくわかる。
+  3. 絵を見て自由に物語を作ろうとする。
+  4. 絵の中から意味を見つけようとする。
+ĐÁP ÁN CHÍNH THỨC: 4 (絵の中から意味を見つけようとする。)
+Web dịch câu hỏi: Theo tác giả, xem Sách tranh mà chỉ nhìn hình nhưng không đọc chữ thì sẽ thế nào?
+Web lời giải ngắn: Đáp án đúng là ④: Có thể tìm được ý nghĩa trong bức tranh.
+--- Câu 61 ---
+Câu đề: 1<u>絵本とは呼べないもの</u>とはどのようなものか。
+  1. 絵だけでは何も伝わってこないもの
+  2. 絵がないと、文の意味がわからないもの
+  3. 絵と文の意味が合っていないもの
+  4. 絵と文を一緒に見ても、面白くないもの
+ĐÁP ÁN CHÍNH THỨC: 1 (絵だけでは何も伝わってこないもの)
+Web dịch câu hỏi: Sách không được gọi là sách tranh là sách như thế nào?
+Web lời giải ngắn: Đáp án đúng là ①: Chỉ là tranh  mà không truyền tải được điều gì.
+--- Câu 62 ---
+Câu đề: 2<u>大きな欠点</u>とは何か。
+  1. 絵の雰囲気や調子がつかみにくいこと
+  2. 絵の具体的な部分が、絵全体と合っていないこと
+  3. 絵と物語の、雰囲気や調子が異なること
+  4. 物語としてあまり感動を与えられないこと
+ĐÁP ÁN CHÍNH THỨC: 3 (絵と物語の、雰囲気や調子が異なること)
+Web dịch câu hỏi: Khuyết điểm lớn nhất là gì?
+Web lời giải ngắn: Đáp án đúng là ③: Không khí và bối cảnh của tranh khác với câu chuyện.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+長い間水の中にいると手足の指にたくさん「しわ」ができる。このしわを見たことがない人はいな
+いだろう。私はこれまで、このしわは単に皮膚が水分を吸収し膨らんでできたもので、何の役割もないと思っていた。ところで、1<u>そうではない</u>という記事を読んだ。滑り止めの役割を果たしているというのだ。
+この記事は、ある論文の実験結果をもとに書かれていた。2<u>実験</u>は次のように行われた。ひとつの
+容器に小さなガラス玉を入れ、それを指でつかんで別の容器に移し替えるのにかかる時間を計る。ガラス玉が入っている容器には、水入りのものと水なしのものが準備された。また、手はしわがある状態とない状態で、それぞれのかかる時間が計測された。しわは、ぬるま湯に手を浸すことで発生させた。結果は次のようなものである。
+まず水の有無について見てみると、水入りの容器から移し替えるより、水なしの容器から移し替えるほ
+うが速い。次に水入り、水なしの各条件において、しわの有無の違いによる結果を見てみると、水なしの場合、しわがあってもなくても大した差はない。しかし、水入りの場合、しわがあるほうが速い。以上の結果から、実験者は、しわは水中などぬれた環境で物をつかみやすくするためにできるようになった可能性があると述べているそうだ。
+しかし、どうなのだろうか。滑り止めのためであれば、水に入れたらすぐにしわができないとおか
+しいのではないだろうか。しわの役割を知るためには、新たな実験を待たなければならない。
+--- Bản dịch tiếng Việt của web ---
+2) Khi ngón chân ngón tay ngâm lâu trong nước sẽ xuất hiện những “nếp nhăn”. Chắc là không có ai chưa từng thấy điều này. Tôi trước giờ cứ nghĩ rằng vết nhăn này đơn giản là phần da hấp thụ nước rồi phình ra như vậy mà không có vai trò gì hết. Tuy nhiên, tôi đã đọc một ký sự nói rằng  điều đó không đúng. Nó có lợi ích là chống trơn trượt.
+Ký sự này được viết theo kết quả thực nghiệm của một bài luận văn nọ. Thực nghiệm đã được tiến hành như sau. Bỏ một hạt cườm (viên ngọc bằng thủy tinh) vào một cái hộp đựng nhỏ, rồi đo thời gian dùng ngón tay bắt lấy hạt cườm rồi chuyển sang một bình đựng khác. Trong bình đựng có chứa hạt cườm được chuẩn bị là một hộp không đổ nước và một hộp có đổ nước. Rồi sẽ đo xem tay có vết nhăn và tay không có nếp nhăn, từng cái trạng thái sẽ tốn bao nhiêu thời gian để thực hiện. Vết nhăn phát sinh khi tay được ngâm trong nước ấm. Và kết quả như dưới đây.
+Ban đầu khi xem việc có hay không có nước thì, việc lấy từ hạt cườm từ hộp không có nước nhanh hơn ở hộp có nước. Tiếp theo ở trong các điều kiện có nước và ko có nước, ta xem kết quả từ việc ngón tay có vết nhăn hay không có vết nhăn. Trong trường hợp không có nước, ngón tay có vết nhăn hay không thì không có khác biệt lớn. Tuy nhiên trường hợp có đổ nước vào, thì tay có vết nhăn lại nhanh hơn.
+Từ kết quả trên, người làm thí nghiệm nêu ra rằng, vết nhăn có khả năng giúp cho ta dễ tóm được đồ vật trong môi trường ướt như là trong nước được dễ dàng hơn.
+Tuy nhiên, điều này là sao? Nếu như chống trơn trượt, khi cho tay vào nước những vết nhăn không xuất hiện ngay lập tức không phải kỳ lạ lắm sao. Để biết được vai trò của vết nhăn, ta lại phải chờ một thí nghiệm mới thôi.
+--- Câu 63 ---
+Câu đề: 1<u>そうではない</u>とあるが、どういうことか。
+  1. 「しわ」は長い間水の中にいるとできるわけではない。
+  2. 「しわ」はすべての人にできるというわけではない。
+  3. 「しわ」には滑り止めの役割があるわけではない。
+  4. 「しわ」に役割がないわけではない。
+ĐÁP ÁN CHÍNH THỨC: 4 (「しわ」に役割がないわけではない。)
+Web dịch câu hỏi: “ Điều đó không đúng” , là điều gì?
+Web lời giải ngắn: Đáp án đúng là ④: “ Vết nhăn” không phải là không có vai trò gì.
+--- Câu 64 ---
+Câu đề: 2<u>実験</u>で最も時間がかかったのはどの場合か。
+  1. 容器に水があり、「しわ」がある場合
+  2. 容器に水があり、「しわ」がない場合
+  3. 容器に水がなく、「しわ」がある場合
+  4. 容器に水がなく、「しわ」がない場合
+ĐÁP ÁN CHÍNH THỨC: 2 (容器に水があり、「しわ」がない場合)
+Web dịch câu hỏi: Thực nghiệm tốn thời gian nhất là trường hợp nào?
+Web lời giải ngắn: Đáp án đúng là ②: Trường hợp hộp có nước, và không có “ vết nhăn”
+--- Câu 65 ---
+Câu đề: 筆者は記事を読んでどのように考えているか。
+  1. 「しわ」ができるまでに時間がかかるので、滑り止めだと決めるにはまだ早い。
+  2. 「しわ」ができるまでに時間がかかるが、滑り止めである可能性が高いだろう。
+  3. 「しわ」があっても滑るので、滑り止めだと決めるにはまだ早い。
+  4. 「しわ」があると滑りにくいので、滑り止めである可能性が高いだろう。
+ĐÁP ÁN CHÍNH THỨC: 1 (「しわ」ができるまでに時間がかかるので、滑り止めだと決めるにはまだ早い。)
+Web dịch câu hỏi: Tác giả khi đọc ký sự trên thì suy nghĩ như thế nào?
+Web lời giải ngắn: Đáp án đúng là ①: Cần có thời gian để vết nhăn xuất hiện, nên việc quyết định là nó chống trơn trượt là còn sớm.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3) 以下は、企業の経営について書かれた文章である。
+いろんな規則や罰則を作って、社員をがんじがらめにしてひたすら働かせるというタイプの経営者も、まあ今時は少ないとは思うが、まだいることはいる。1<u>そういうやり方が間違っていると思う</u>のは、たとえそれで社員の労働力を物理的に100パーセント引き出すことができたとしても、そのかわり精神面での労動力を捨てることになるからだ。
+精神面での労働力というのは、たとえば創意工夫する能力だ。強制的に仕事をさせるやり方では、人の創意工夫の能力を引き出すことはできないのだ。人間の心は、自由なときにその本来の能力を発揮する。楽しんで、興味を持って何かをしているとき、人はいろんなアイデアを思いつく。(中略)
+そして、どんな仕事であろうとも、人間のする仕事には、この創意工夫の才能が重要な役割を果たす。一日中、ひたすらネジを締める仕事であってもそうだ。どうすれば不良品を減らせるか、どうすれば作業効率を上げられるか。たとえばQC活動 (Quality Control:品質管理のこと)を通して、作業する人が自分たちで2<u>そういうこと</u>を積極的に考えるようになるシステムを創り上げたからこそ、日本の製造業は世界一になれたのだ。
+そしてそういう能力を引き出すためには、従業員にとって、そこで働くことが本当の意味で自分のためになるという環境を作ることが欠かせない。
+本人の幸せと会社の業績が一致すれば、愛社精神なんてものは自然に育つ。強制なんかしなくても、従業員はプライドを持って心から会社のために働こうと思う。
+(高田神助『ご飯を大盛りにするオバチャンの店は必ず繁盛する一絶対に失敗しないビジネス経営哲学』による)
+(注1) 罰則:違反したときに従わなければならない規則 (注2) がんじがらめにする:ここでは、縛る
+(注3) 創意工夫する:新しいアイデアを考え出す (注4) 強制的に:無理やり
+(注5) 作業効率:ここでは、作業を進める速度 (注6) 業績:仕事の成果
+--- Bản dịch tiếng Việt của web ---
+3) Dưới đây là một đoạn văn về kinh doanh của một xí nghiệp.
+Những doanh nhân theo kiểu tạo ra nhiều quy định và quy tắc xử phạt để trói buộc nhận viên để họ làm việc sốt sắng thì tôi nghĩ bây giờ thì ít, nhưng còn thì vẫn còn. Tôi nghĩ cách làm đó là sai là vì, giả sử vì làm như thế ( ra nhiều quy đinh và quy tắc xử phạt) mà có lấy được 100% sức lao động mang tính vật lý của nhân viên đi nữa, thì đổi lại lại ném đi sức lao động về phương diện tinh thần.
+Sức lao động về mặt tinh thần ví dụ như là năng lực đề xuất ý tưởng sáng tạo. Với cách ép buộc làm việc một cách cưỡng chế, năng lực suy nghĩ sáng tạo của con người ko thể  phát huy. Trái tim con người, sẽ phát huy năng lực vốn dĩ của nó khi có tự do. Khi làm điều gi đó bằng sự vui vẻ, hứng thú thì con người cũng sẽ nghĩ ra nhiều ý tưởng ( Lược đoạn)
+Và dù là bất cứ công việc nào, khả năng suy nghĩ ý tưởng sáng tạo này đóng vai trò quan trọng cho công việc của con người.  Trong suốt một ngày, cho dù là công việc vặn ốc vít (thắt chặt ốc vít) cũng vậy. Làm thế nào để giảm hàng lỗi, làm thế nào để tăng năng suất sản lượng. Ví dụ thông qua hoạt động QC ( QualityControlQ: quản lý chất lượng), chính vì đã tạo ra một hệ thống  khiến cho bản thân người lao động có những suy nghĩ tích cực những điều đó nên nền công nghiệp chế tạo của Nhật đã trở nên hàng đầu thế giới.
+Và để phát huy năng lực này, đối với người lao động, việc tạo dựng môi trường làm việc để việc làm việc ở đó đúng nghĩa là cho bản thân, vì bản thân là không thể thiếu.
+Hạnh phúc của chính người đó và thành tích kinh doanh của công ty nếu nhất quán với nhau, thì tinh thần xả thân vì công ty là nảy sinh tự nhiên. Không cần phải cưỡng chế thì  người lao động cũng có tự lòng hào mà dốc lòng làm việc vì công ty.
+--- Câu 66 ---
+Câu đề: 1<u>そういうやり方が間違っていると思う</u>のはなぜか。
+  1. 社員からアイデアが生まれなくなるから
+  2. 社員のアイデアが採用されなくなるから
+  3. 社員の物理的な労働力が無駄になるから
+  4. 社員が会社を辞めたいと思うようになるから
+ĐÁP ÁN CHÍNH THỨC: 1 (社員からアイデアが生まれなくなるから)
+Web dịch câu hỏi: “ Tôi nghĩ nghĩ cách làm đó là sai “ ở đây là vì sao?
+Web lời giải ngắn: Đáp án đúng là ①: Vì sẽ không sinh ra những ý tưởng từ người nhân viên.
+--- Câu 67 ---
+Câu đề: 2<u>そういうこと</u>とは何か。
+  1. 仕事の楽しみ方
+  2. よりよい仕事の仕方
+  3. 単純な作業を減らす方法
+  4. 世界一の会社になる方法
+ĐÁP ÁN CHÍNH THỨC: 2 (よりよい仕事の仕方)
+Web dịch câu hỏi: “những điều đó”  là gì?
+Web lời giải ngắn: Đáp án đúng là ②: Cách làm việc tốt hơn
+--- Câu 68 ---
+Câu đề: 筆者によると、経営者が社員の能力を引き出すために必要なことは何か。
+  1. 社員に自分の能力を高める方法を教えること
+  2. 社員に仕事に対してプライドを持つ大切さを教えること
+  3. 社員が集中して仕事に取り組める環境を作ること
+  4. 社員自身が働き続けたいと思える環境にすること
+ĐÁP ÁN CHÍNH THỨC: 4 (社員自身が働き続けたいと思える環境にすること)
+Web dịch câu hỏi: 68. Theo tác giả, người kinh doanh cần làm gì để nhân viên đề xuất ý tưởng.
+Web lời giải ngắn: Đáp án đúng là ④: Tạo ra môi trường tự thân nhân viên muốn làm việc.
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から 1つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A
+皆さんはどのように服を選んでいますか。ファッション雑誌などを参考に、はやっているものを買う
+という方も多いのではないかと思います。でも、そうして選んだ服は本当に自分に似合っていますか。
+自分の性格や年齢、体型、つまり自分自身の個性に合った服、それが「似合う服」です。世の中に自
+分と全く同じ人間はいないのですから、似合う服も人それぞれです。それなのに、ファッション雑誌のまねばかりをしていると、自分らしさと服との間にギャップが生まれてしまいます。自分自身をしっかり見つめること、そして自分に合った服を選ぶことが大切です。B
+スーツを着ると気持ちが引き締まったり、明るい色の服を着ると心がうきうきしたりという経験を
+したことはないだろうか。私は、服は着る人の気持ちに影響を与えると考えている。大げさだと思われるかもしれないが、服によって人生さえも変わると思っている。服が気持ちに影響を与え、気持ちが行動に影響を与えるからだ。
+しかし、周囲に聞いてみると、はやっているからという理由だけで服を選んでいる人も多いようだ。
+私は、これはとても残念なことだと思う。みんな、もっと積極的に服の力を利用したほうがいい。服を買うときには、まずどんな自分になりたいのかをイメージして、そのイメージに合った服を選ぶのだ。なりたい自分になることを、服が応援してくれるはずだ。
+(注)引き締まる:しっかりする
+て選ぶといいと述べている。
+--- Bản dịch tiếng Việt của web ---
+A.
+Các bạn thường chọn trang phục như thế nào. Tôi nghĩ là không chừng có nhiều người tham khảo trong các tạp chí thời trang để mua những bộ quần áo đang mốt, đang thịnh hành. Thế nhưng những bộ quần áo mình đã lựa chọn như thế có thật sự hợp với bản thân mình không?
+Quần áo hợp với tính cách, tuổi tác, thể trạng hay hợp với cá tính của bản thân thì gọi là quần áo hợp với mình. Bởi vì trên thế giới không có ai giống ai nên mỗi người hợp vs một trang phục khác nhau. Ấy vậy mà, nếu chúng ta toàn bắt chước tạp chí thời trang, thì bản thân ta và trang phục sẽ nảy sinh khoản cách bất đồng. Việc ngắm nghía kỹ càng vào bản thân rồi lựa chọn trang phục phù hơp vs mình là rất quan trọng.
+B
+Các bạn đã bao giờ trải nghiệm cảm giác rằng, khi mặc vest thì tâm trạng trở nên cứng nhắc nghiêm trang, còn mặc những trang phục tươi tắn thì trong lòng cảm thấy hân hoan hay chưa. Tôi thì nghĩ là, trang phục có ảnh hưởng đến tâm trạng người mặc. Nghe có vẻ phóng đại nhưng mà tôi nghĩ tùy thuộc vào trang phục mà ngay cả đời người cũng sẽ thay đổi. Quần áo trang phục làm ảnh hưởng đến tâm trạng, tâm trạng gây ảnh hưởng đến hành động.
+Tuy nhiên khi tôi hỏi thử những người xung quanh thì những người chọn trang phục chỉ với lý do là nó đang mốt thì khá nhiều. Tôi thấy đáng tiếc với điều này. Mọi người nên tích cực sử dụng sức mạnh của trang phục. Khi mua quần áo, trước tiên hãy tưởng tượng xem bản thân mình muốn trở nên như thế nào, và chọn trang phục phù hợp với hình ảnh đó. Trang phục chắc chắn sẽ hỗ trợ bạn rất nhiều để bạn trở thành người mà mình muốn.
+--- Câu 69 ---
+Câu đề: はやっているという理由で服を選ぶことについて、AとBはどのように考えているか。
+  1. AもBも、賛成している。
+  2. AもBも、反対している。
+  3. Aは賛成しているが、Bは反対している。
+  4. Aは反対しているが、Bは賛成している。
+ĐÁP ÁN CHÍNH THỨC: 2 (AもBも、反対している。)
+Web dịch câu hỏi: Việc lựa chọn trang phục chỉ với lý do là nó đang mốt thì A và B nghĩ như nào?
+Web lời giải ngắn: Đáp án đúng là ②: Cả đoạn A và B đều phản đối.
+--- Câu 70 ---
+Câu đề: 服の選び方について、AとBはどのように述べているか。
+  1. Aは自分らしさを表現できるものを選ぶといいと述べ、Bは気持ちの明るくなるものを選ぶといいと述べている。
+  2. Aは他の人とは異なるものを選ぶといいと述べ、Bは行動的になれるものを選ぶといいと述べている。
+  3. Aは自分の個性に合ったものを選ぶといいと述べ、Bはなりたい自分をイメージして選ぶといいと述べている。
+  4. Aは周囲によい印象を与えるものを選ぶといいと述べ、Bは自分のイメージに合っているかを考え
+ĐÁP ÁN CHÍNH THỨC: 3 (Aは自分の個性に合ったものを選ぶといいと述べ、Bはなりたい自分をイメージして選ぶといいと述べている。)
+Web dịch câu hỏi: Về cách lựa chọn trang phục, đoạn A và B mô tả như thế nào?
+Web lời giải ngắn: Đáp án đúng là ③: Đoạn A nói rằng nên lựa chọn trang phục hợp với cá tính, còn đoạn B nói rằng nên chọn theo hình ảnh mà mình muốn trở thành.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

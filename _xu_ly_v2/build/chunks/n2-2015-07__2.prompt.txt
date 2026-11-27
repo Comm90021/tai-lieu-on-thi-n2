@@ -1,0 +1,163 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2015 (n2-2015-07)
+
+##### Mondai 3: 語形成 / Tạo từ ghép
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4・から一つ選びなさい。
+--- Câu 11 ---
+Câu đề: 社長の代わりに( )社長が会見を行った。
+  1. 従
+  2. 準
+  3. 補
+  4. 副
+ĐÁP ÁN CHÍNH THỨC: 4 (副)
+Web dịch câu hỏi: Phó Giám đốc sẽ tổ chức buổi họp báo thay cho Giám đốc.
+Web lời giải ngắn: Đáp án đúng là ④.
+Web dịch phương án: 1. — | 2. — | 3. — | 4. —
+--- Câu 12 ---
+Câu đề: 彼の発言は( )責任だと批判された。
+  1. 不
+  2. 無
+  3. 放
+  4. 否
+ĐÁP ÁN CHÍNH THỨC: 2 (無)
+Web dịch câu hỏi: Phát ngôn của anh ấy bị chỉ trích là vô trách nhiệm
+Web lời giải ngắn: Đáp án đúng là ②.
+Web dịch phương án: 1. — | 2. — | 3. — | 4. —
+--- Câu 13 ---
+Câu đề: 週末の遊園地は、子ども( )の客でいっぱいだった。
+  1. 連れ
+  2. 込み
+  3. 付き
+  4. 加え
+ĐÁP ÁN CHÍNH THỨC: 1 (連れ)
+Web dịch câu hỏi: Khu vui chơi giải trí cuối tuần đầy ắp khách dẫn theo con
+Web lời giải ngắn: Đáp án đúng là ①: dẫn theo.
+Web dịch phương án: 1. dẫn theo | 2. — | 3. — | 4. —
+--- Câu 14 ---
+Câu đề: 友達にパーティーの招待( )を送った。
+  1. 書
+  2. 便
+  3. 状
+  4. 紙
+ĐÁP ÁN CHÍNH THỨC: 3 (状)
+Web dịch câu hỏi: Tôi đã gửi thiệp mời buổi tiệc cho bạn bè
+Web lời giải ngắn: Đáp án đúng là ③.
+Web dịch phương án: 1. — | 2. — | 3. — | 4. —
+--- Câu 15 ---
+Câu đề: 弟は、買ったばかりの( )新しい靴をはいて出かけていった。
+  1. 実
+  2. 真
+  3. 素
+  4. 本
+ĐÁP ÁN CHÍNH THỨC: 2 (真)
+Web dịch câu hỏi: Em trai tôi đi đôi giày mới toanh vừa mới mua rồi đi ra ngoài
+Web lời giải ngắn: Đáp án đúng là ②.
+Web dịch phương án: 1. — | 2. — | 3. — | 4. —
+##### Mondai 4: 文脈規定 / Điền từ theo ngữ cảnh
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 16 ---
+Câu đề: この学校の( )は、国際交流が盛んなことだ。
+  1. 得点
+  2. 性能
+  3. 効用
+  4. 特色
+ĐÁP ÁN CHÍNH THỨC: 4 (特色)
+Web dịch câu hỏi: Đặc sắc của ngôi trường này là việc sôi nổi trong giao lưu quốc tế.
+Web lời giải ngắn: Đáp án đúng là ④: đặc sắc (điểm nổi bật so với những thứ khác).
+Web dịch phương án: 1. ghi bàn, đạt điểm số | 2. hiệu năng, tính năng của thiết bị | 3. hiệu quả, mức độ hài lòng, thỏa mãn | 4. đặc sắc (điểm nổi bật so với những thứ khác)
+--- Câu 17 ---
+Câu đề: だんだん雨が激しくなって、傘を差していたのに服が( )ぬれてしまった。
+  1. すっきり
+  2. ぎっしり
+  3. びっしょり
+  4. ぴったり
+ĐÁP ÁN CHÍNH THỨC: 3 (びっしょり)
+Web dịch câu hỏi: Mưa dần dần dữ dội hơn, dù đã che ô nhưng quần áo vẫn ướt sũng
+Web lời giải ngắn: Đáp án đúng là ③: ướt sũng.
+Web dịch phương án: 1. sảng khoái | 2. chật kín, sin sít | 3. ướt sũng | 4. vừa vặn, một cách chính xác / hoàn toàn / đột nhiên
+--- Câu 18 ---
+Câu đề: このチームは何度も優勝し、( )成績を残している。
+  1. 力強い
+  2. 輝かしい
+  3. 分厚い
+  4. 限りない
+ĐÁP ÁN CHÍNH THỨC: 2 (輝かしい)
+Web dịch câu hỏi: Đội này nhiều lần vô địch và để lại bảng thành tích
+Web lời giải ngắn: Đáp án đúng là ②: huy hoàng, rực rỡ.
+Web dịch phương án: 1. hùng hồn, (nét) đậm, (nét vẽ) mạnh mẽ | 2. huy hoàng, rực rỡ | 3. rấy dày, dày cộm | 4. không có giới hạn
+--- Câu 19 ---
+Câu đề: Aホテルは大通りに( )いて、分かりやすい場所にある。
+  1. 当たって
+  2. 触れて
+  3. 面して
+  4. 合わせて
+ĐÁP ÁN CHÍNH THỨC: 3 (面して)
+Web dịch câu hỏi: Khách sạn A giáp ngay đường lớn nên ở địa điểm rất dễ biết.
+Web lời giải ngắn: Đáp án đúng là ③: giáp mặt.
+Web dịch phương án: 1. tương ứng | 2. tiếp xúc | 3. giáp mặt | 4. làm cho phù hợp với
+--- Câu 20 ---
+Câu đề: それは、問題点を的確にとらえた( )質問だった。
+  1. するどい
+  2. にぶい
+  3. けわしい
+  4. ゆるい
+ĐÁP ÁN CHÍNH THỨC: 1 (するどい)
+Web dịch câu hỏi: Đó là câu hỏi sắc bén nắm bắt đích xác được những điểm hạn chế
+Web lời giải ngắn: Đáp án đúng là ①: sắc bén, nhạy bén.
+Web dịch phương án: 1. sắc bén, nhạy bén | 2. cùn/ yếu về cảm giác / lờ mờ không rõ (cơn đau, âm thanh) | 3. hiểm trở, cộc cằn | 4. rộng, lỏng lẻo, ẻo lả / (dốc) thoải / nhẹ nhàng
+--- Câu 21 ---
+Câu đề: このいすは、大きさがちょうどいいし、色や( )も気に入っている。
+  1. インテリア
+  2. スペース
+  3. リビング
+  4. デザイン
+ĐÁP ÁN CHÍNH THỨC: 4 (デザイン)
+Web dịch câu hỏi: Chiếc ghế này độ lớn vừa đủ, màu sắc cũng như thiết kế cũng mọi người được ưa thích.
+Web lời giải ngắn: Đáp án đúng là ④: thiết kế - design.
+Web dịch phương án: 1. nội thất / nội tâm (nghĩa bóng) – interior | 2. khoảng trống / không gian – space | 3. phòng khách – living room | 4. thiết kế - design
+--- Câu 22 ---
+Câu đề: 一つの考え方に縛られず、( )思考を持つことで、新しい発想が生まれるだろう。
+  1. 快適な
+  2. 柔軟な
+  3. 円満な
+  4. 順調な
+ĐÁP ÁN CHÍNH THỨC: 2 (柔軟な)
+Web dịch câu hỏi: Không bị ràng buộc bởi một cách suy nghĩ, mà việc có tư tưởng khoáng đạt, có thể sẽ sinh ra những ý tưởng mới.
+Web lời giải ngắn: Đáp án đúng là ②: (suy nghĩ) thoáng hơn, (tư tưởng) khoáng đạt, tiến bộ / mềm dẻo, linh hoạt.
+Web dịch phương án: 1. thoái mái, dễ chịu | 2. (suy nghĩ) thoáng hơn, (tư tưởng) khoáng đạt, tiến bộ / mềm dẻo, linh hoạt | 3. trọn vẹn, êm đẹp | 4. thuận lợi, trôi chảy, cái tốt
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

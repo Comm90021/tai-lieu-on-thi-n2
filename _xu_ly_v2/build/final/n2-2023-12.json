@@ -1,0 +1,4247 @@
+{
+ "id": "n2-2023-12",
+ "y": 2023,
+ "m": 12,
+ "title": "N2 12/2023",
+ "sections": [
+  {
+   "key": "moji",
+   "label": "文字・語彙",
+   "mondai": [
+    {
+     "n": 1,
+     "kind": "Cách đọc Kanji",
+     "ja": "漢字読み",
+     "instr": "の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。",
+     "qs": [
+      {
+       "no": 1,
+       "cau_hoi": "昨日から<u>腕</u>が痛くて困っている。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "こし",
+         "nghia": "eo, thắt lưng (cách đọc của chữ 腰（こし）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đây là cách đọc kun-yomi của chữ 腰（こし）, nghĩa là eo hoặc thắt lưng, không phải cách đọc của chữ 腕（うで）."
+        },
+        {
+         "so": 2,
+         "text": "うで",
+         "nghia": "cánh tay (cách đọc của chữ 腕（うで）)",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Chữ 腕（うで）có cách đọc kun-yomi là うで, mang nghĩa cánh tay, hoàn toàn phù hợp với ngữ cảnh đau cánh tay."
+        },
+        {
+         "so": 3,
+         "text": "かた",
+         "nghia": "bờ vai (cách đọc của chữ 肩（かた）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đây là cách đọc kun-yomi của chữ 肩（かた）, nghĩa là bờ vai."
+        },
+        {
+         "so": 4,
+         "text": "ひざ",
+         "nghia": "đầu gối (cách đọc của chữ 膝（ひざ）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đây là cách đọc kun-yomi của chữ 膝（ひざ）, nghĩa là đầu gối."
+        }
+       ],
+       "dap_an": 2,
+       "vi": "Từ hôm qua cánh tay tôi đau nên đang rất khó chịu.",
+       "exp_web": "Đáp án đúng là ②: うで. 腕（うで）: cánh tay. こし: eo; かた: vai; ひざ: đầu gối.",
+       "ghi_nho": "腕（うで）: cánh tay; phân biệt với 腰（こし）: eo, 肩（かた）: vai, 膝（ひざ）: đầu gối."
+      },
+      {
+       "no": 2,
+       "cau_hoi": "青木さんは<u>善良</u>な人です。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "せんりょう",
+         "nghia": "chiếm lĩnh (cách đọc của chữ 占領（せんりょう）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Phương án này nhầm âm của chữ 善（ぜん）sang âm không đục せん; せんりょう thường là cách đọc của từ 占領（せんりょう）."
+        },
+        {
+         "so": 2,
+         "text": "ぜんりゅう",
+         "nghia": "cách đọc sai âm của chữ 良（りょう）",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Phương án này đọc sai âm on-yomi của chữ 良（りょう）thành りゅう."
+        },
+        {
+         "so": 3,
+         "text": "ぜんりょう",
+         "nghia": "lương thiện, tốt bụng (cách đọc của chữ 善良（ぜんりょう）)",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Từ 善良（ぜんりょう）kết hợp giữa 善（ぜん）và 良（りょう）, mang nghĩa lương thiện, tốt bụng."
+        },
+        {
+         "so": 4,
+         "text": "せんりゅう",
+         "nghia": "thơ senryu (cách đọc của chữ 川柳（せんりゅう）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Phương án này sai cả âm đục của chữ 善（ぜん）lẫn âm của chữ 良（りょう）; せんりゅう là cách đọc của 川柳（せんりゅう）."
+        }
+       ],
+       "dap_an": 3,
+       "vi": "Anh Aoki là người lương thiện.",
+       "exp_web": "Đáp án đúng là ③: ぜんりょう. 善良（ぜんりょう）: lương thiện, tốt bụng.",
+       "ghi_nho": "善良（ぜんりょう）: lương thiện, tốt bụng (chú ý âm đục của chữ 善（ぜん）)."
+      },
+      {
+       "no": 3,
+       "cau_hoi": "丸山さんは意外に<u>幼い</u>ところがある。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "おさない",
+         "nghia": "non nớt, ngây thơ, trẻ con (cách đọc của chữ 幼い（おさない）)",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Tính từ 幼い（おさない）nghĩa là non nớt, còn mang nét tính cách trẻ con, phù hợp với ngữ cảnh nhận xét về tính cách con người."
+        },
+        {
+         "so": 2,
+         "text": "するどい",
+         "nghia": "sắc bén, nhạy bén (cách đọc của chữ 鋭い（するどい）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đây là cách đọc của chữ 鋭い（するどい）, mang nghĩa sắc nhọn hoặc nhạy bén, sâu sắc."
+        },
+        {
+         "so": 3,
+         "text": "かしこい",
+         "nghia": "thông minh, khôn ngoan (cách đọc của chữ 賢い（かしこい）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đây là cách đọc của chữ 賢い（かしこい）, mang nghĩa thông minh, khôn khéo."
+        },
+        {
+         "so": 4,
+         "text": "しつこい",
+         "nghia": "dai dẳng, lằng nhằng (cách đọc của từ しつこい)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đây là cách đọc của tính từ しつこい mang nghĩa dai dẳng, cố chấp hoặc vị nồng, không phải cách đọc của 幼い（おさない）."
+        }
+       ],
+       "dap_an": 1,
+       "vi": "Anh Maruyama có phần non nớt, trẻ con một cách bất ngờ.",
+       "exp_web": "Đáp án đúng là ①: おさない. 幼い（おさない）: non nớt, ấu trĩ. 鋭い: sắc bén; 賢い: thông minh; しつこい: dai dẳng.",
+       "ghi_nho": "幼い（おさない）: non nớt, trẻ con; phân biệt với 鋭い（するどい）: sắc bén, 賢い（かしこい）: thông minh."
+      },
+      {
+       "no": 4,
+       "cau_hoi": "古いデータを<u>削除</u>した。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "そくよ",
+         "nghia": "cách đọc sai cả hai chữ Hán",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Phương án này đọc sai hoàn toàn âm on-yomi của cả hai chữ 削（さく）và 除（じょ）."
+        },
+        {
+         "so": 2,
+         "text": "さくよ",
+         "nghia": "cách đọc sai chữ 除（じょ）",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Phương án này đọc sai chữ 除（じょ）thành よ; chữ 除（じょ）trong từ ghép có âm on-yomi là じょ."
+        },
+        {
+         "so": 3,
+         "text": "そくじょ",
+         "nghia": "cách đọc sai chữ 削（さく）",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Phương án này đọc sai chữ 削（さく）thành そく do nhầm với các chữ có bộ thủ gần giống như 促（そく）."
+        },
+        {
+         "so": 4,
+         "text": "さくじょ",
+         "nghia": "xóa bỏ, gạch bỏ (cách đọc của chữ 削除（さくじょ）)",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Từ 削除（さくじょ）ghép từ 削（さく）và 除（じょ）, đọc chính xác là さくじょ, có nghĩa là xóa bỏ dữ liệu."
+        }
+       ],
+       "dap_an": 4,
+       "vi": "Tôi đã xóa dữ liệu cũ.",
+       "exp_web": "Đáp án đúng là ④: さくじょ. 削除（さくじょ）: xóa bỏ.",
+       "ghi_nho": "削除（さくじょ）: xóa bỏ (chú ý cách đọc on-yomi của 削（さく）và 除（じょ）)."
+      },
+      {
+       "no": 5,
+       "cau_hoi": "私たちは働く機会の<u>平等</u>を求めています。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "へいど",
+         "nghia": "cách đọc sai cả hai chữ Hán",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Phương án này đọc sai chữ 平（びょう）thành へい và thiếu trường âm ở chữ 等（どう）."
+        },
+        {
+         "so": 2,
+         "text": "びょうどう",
+         "nghia": "bình đẳng (cách đọc của chữ 平等（びょうどう）)",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Từ 平等（びょうどう）được đọc theo âm go-on đặc biệt của chữ 平（びょう）và chữ 等（どう）, mang nghĩa bình đẳng."
+        },
+        {
+         "so": 3,
+         "text": "びょうど",
+         "nghia": "cách đọc thiếu trường âm ở chữ 等（どう）",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Phương án này thiếu trường âm ở chữ 等（どう）; chữ 等（どう）trong từ này phải có trường âm."
+        },
+        {
+         "so": 4,
+         "text": "へいどう",
+         "nghia": "cách đọc sai âm của chữ 平（びょう）",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Phương án này mắc bẫy đọc chữ 平（へい）theo âm kan-on thông thường; trong từ này chữ 平（びょう）phải đọc là びょう."
+        }
+       ],
+       "dap_an": 2,
+       "vi": "Chúng tôi yêu cầu sự bình đẳng về cơ hội làm việc.",
+       "exp_web": "Đáp án đúng là ②: びょうどう. 平等（びょうどう）: bình đẳng.",
+       "ghi_nho": "平等（びょうどう）: bình đẳng (chú ý âm go-on びょう của chữ 平（びょう）và trường âm của chữ 等（どう）)."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "kind": "Viết Kanji / Biểu ký",
+     "ja": "表記",
+     "instr": "の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+     "qs": [
+      {
+       "no": 6,
+       "cau_hoi": "お金の<u>かんり</u>は、きちんとしてください。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "管利",
+         "nghia": "quản lợi (chữ 利（り）trong 便利（べんり）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Chữ 利（り）trong 便利（べんり）mang nghĩa tiện lợi, quyền lợi, không dùng để ghép từ chỉ việc quản lý tài chính."
+        },
+        {
+         "so": 2,
+         "text": "官理",
+         "nghia": "quan lý (chữ 官（かん）trong 官僚（かんりょう）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Chữ 官（かん）trong 官僚（かんりょう）mang nghĩa quan chức, cơ quan nhà nước, không phải chữ 管（かん）chỉ sự trông nom."
+        },
+        {
+         "so": 3,
+         "text": "管理",
+         "nghia": "quản lý (chữ 管理（かんり）)",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Từ 管理（かんり）gồm chữ 管（かん）nghĩa là trông coi và 理（り）nghĩa là xử lý, mang đúng nghĩa quản lý tiền bạc, tài sản."
+        },
+        {
+         "so": 4,
+         "text": "官利",
+         "nghia": "quan lợi (viết sai cả hai chữ Hán)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Phương án này viết sai cả hai chữ Hán 官（かん）và 利（り）."
+        }
+       ],
+       "dap_an": 3,
+       "vi": "Hãy quản lý tiền bạc cho cẩn thận.",
+       "exp_web": "Đáp án đúng là ③: 管理. 管理（かんり）: quản lý.",
+       "ghi_nho": "管理（かんり）: quản lý (chữ 管（かん）trong trông coi, chữ 理（り）trong xử lý)."
+      },
+      {
+       "no": 7,
+       "cau_hoi": "今日から2週間の<u>けんしゅう</u>を行います。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "演習",
+         "nghia": "diễn tập (từ 演習（えんしゅう）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Từ 演習（えんしゅう）đọc là えんしゅう, mang nghĩa diễn tập quân sự hoặc bài tập thực hành, không đọc là けんしゅう."
+        },
+        {
+         "so": 2,
+         "text": "研習",
+         "nghia": "nghiên tập (viết sai chữ thứ hai)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Chữ 習（しゅう）mang nghĩa học tập, nhưng từ chỉ việc tập huấn đào tạo chuẩn phải dùng chữ 修（しゅう）trong rèn luyện tu dưỡng."
+        },
+        {
+         "so": 3,
+         "text": "研修",
+         "nghia": "tập huấn, tu nghiệp (từ 研修（けんしゅう）)",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Từ 研修（けんしゅう）viết bằng chữ 研（けん）trong nghiên cứu và 修（しゅう）trong tu nghiệp, mang đúng nghĩa khóa tập huấn đào tạo nhân viên."
+        },
+        {
+         "so": 4,
+         "text": "演修",
+         "nghia": "diễn tu (từ kết hợp sai)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Không tồn tại từ 演修（えんしゅう）trong tiếng Nhật; đây là sự kết hợp sai chữ Hán."
+        }
+       ],
+       "dap_an": 3,
+       "vi": "Từ hôm nay sẽ tiến hành đợt tập huấn 2 tuần.",
+       "exp_web": "Đáp án đúng là ③: 研修. 研修（けんしゅう）: tập huấn, đào tạo nội bộ.",
+       "ghi_nho": "研修（けんしゅう）: khóa tập huấn, đào tạo (chữ 研（けん）trong nghiên cứu, chữ 修（しゅう）trong tu dưỡng)."
+      },
+      {
+       "no": 8,
+       "cau_hoi": "社会は<u>たえず</u>変化している。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "完えず",
+         "nghia": "hoàn (viết sai chữ Hán)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Chữ 完（かん）trong 完全（かんぜん）không có cách đọc kun-yomi là たえず."
+        },
+        {
+         "so": 2,
+         "text": "絶えず",
+         "nghia": "không ngừng, liên tục (chữ 絶えず（たえず）)",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Chữ 絶えず（たえず）bắt nguồn từ động từ 絶える（たえる）nghĩa là gián đoạn, ở dạng phủ định mang nghĩa không ngừng nghỉ, luôn luôn biến đổi."
+        },
+        {
+         "so": 3,
+         "text": "停えず",
+         "nghia": "đình (viết sai chữ Hán)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Chữ 停（てい）trong 停止（ていし）nghĩa là dừng lại, không có cách đọc kun-yomi là たえず."
+        },
+        {
+         "so": 4,
+         "text": "滞えず",
+         "nghia": "trệ (viết sai chữ Hán)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Chữ 滞（たい）trong 滞在（たいざい）hoặc 滞る（とどこおる）nghĩa là ứ đọng, đình trệ, không dùng cho たえず."
+        }
+       ],
+       "dap_an": 2,
+       "vi": "Xã hội không ngừng thay đổi.",
+       "exp_web": "Đáp án đúng là ②: 絶えず. 絶えず（たえず）: không ngừng, liên tục.",
+       "ghi_nho": "絶えず（たえず）: không ngừng, liên tục (chữ 絶（ぜつ）trong 絶える（たえる）)."
+      },
+      {
+       "no": 9,
+       "cau_hoi": "選挙で誰に<u>とうひょう</u>するかまだ決めていない。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "投票",
+         "nghia": "bỏ phiếu (từ 投票（とうひょう）)",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Từ 投票（とうひょう）gồm chữ 投（とう）nghĩa là bỏ vào và 票（ひょう）nghĩa là lá phiếu, dùng chính xác cho hành động bỏ phiếu bầu cử."
+        },
+        {
+         "so": 2,
+         "text": "当票",
+         "nghia": "đương phiếu (viết sai chữ thứ nhất)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Chữ 当（とう）trong 当選（とうせん）mang nghĩa trúng cử, không dùng để chỉ hành động bỏ phiếu bầu cử."
+        },
+        {
+         "so": 3,
+         "text": "投標",
+         "nghia": "đầu tiêu (viết sai chữ thứ hai)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Chữ 標（ひょう）trong 目標（もくひょう）nghĩa là cột mốc hoặc đích đến, đã bị nhầm với chữ 票（ひょう）chỉ lá phiếu."
+        },
+        {
+         "so": 4,
+         "text": "当標",
+         "nghia": "đương tiêu (viết sai cả hai chữ Hán)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Phương án này viết sai cả chữ 当（とう）lẫn chữ 標（ひょう）."
+        }
+       ],
+       "dap_an": 1,
+       "vi": "Tôi vẫn chưa quyết định sẽ bỏ phiếu cho ai trong cuộc bầu cử.",
+       "exp_web": "Đáp án đúng là ①: 投票. 投票（とうひょう）する: bỏ phiếu.",
+       "ghi_nho": "投票（とうひょう）する: bỏ phiếu bầu cử (chữ 投（とう）- bỏ vào, chữ 票（ひょう）- lá phiếu)."
+      },
+      {
+       "no": 10,
+       "cau_hoi": "中島さんは何かを<u>かかえて</u>部屋に入ってきた。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "押えて",
+         "nghia": "ấn, giữ chặt (chữ 押さえて（おさえて）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Chữ 押（お）trong động từ 押さえる（おさえる）nghĩa là ấn hoặc giữ chặt, không đọc là かかえる."
+        },
+        {
+         "so": 2,
+         "text": "捕えて",
+         "nghia": "bắt giữ, tóm lấy (chữ 捕らえて（とらえて）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Chữ 捕（と）trong động từ 捕らえる（とらえる）nghĩa là bắt giữ hoặc tóm lấy, không đọc là かかえる."
+        },
+        {
+         "so": 3,
+         "text": "握えて",
+         "nghia": "nắm chặt (chữ 握る（にぎる）viết sai đuôi)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Chữ 握（にぎ）trong động từ 握る（にぎる）nghĩa là nắm chặt bằng bàn tay, không kết hợp với okurigana え để đọc là かかえる."
+        },
+        {
+         "so": 4,
+         "text": "抱えて",
+         "nghia": "ôm, mang vác bằng hai tay (chữ 抱えて（かかえて）)",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Động từ 抱える（かかえる）viết bằng chữ 抱（かかえる）, mang nghĩa ôm thứ gì đó trước ngực hoặc mang theo đồ đạc vào phòng."
+        }
+       ],
+       "dap_an": 4,
+       "vi": "Anh Nakajima ôm theo thứ gì đó và bước vào phòng.",
+       "exp_web": "Đáp án đúng là ④: 抱えて. 抱える（かかえる）: ôm, mang theo (trong tay).",
+       "ghi_nho": "抱える（かかえる）: ôm trước ngực, mang theo đồ đạc, gánh vác (chữ 抱（かかえる）)."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "kind": "Tạo từ ghép",
+     "ja": "語形成",
+     "instr": "( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+     "qs": [
+      {
+       "no": 11,
+       "cau_hoi": "彼は兄に対抗( )を持っているようだ。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "心",
+         "nghia": "tâm, lòng (chữ 心（しん）)",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Hậu tố 心（しん）kết hợp với 対抗（たいこう）tạo thành danh từ 対抗心（たいこうしん）nghĩa là lòng ganh đua, tính đối kháng."
+        },
+        {
+         "so": 2,
+         "text": "欲",
+         "nghia": "ham muốn, dục vọng (chữ 欲（よく）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Hậu tố 欲（よく）thường chỉ dục vọng như 支配欲（しはいよく）nghĩa là ham muốn kiểm soát, không ghép thành từ 対抗欲（たいこうよく）."
+        },
+        {
+         "so": 3,
+         "text": "願",
+         "nghia": "nguyện ước (chữ 願（がん）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Hậu tố 願（がん）dùng trong nguyện vọng hoặc thỉnh cầu, không kết hợp thành từ 対抗願（たいこうがん）."
+        },
+        {
+         "so": 4,
+         "text": "熱",
+         "nghia": "nhiệt huyết (chữ 熱（ねつ）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Hậu tố 熱（ねつ）thường chỉ sự say mê như 研究熱（けんきゅうねつ）nghĩa là say mê nghiên cứu, không kết hợp thành từ 対抗熱（たいこうねつ）."
+        }
+       ],
+       "dap_an": 1,
+       "vi": "Có vẻ anh ấy có lòng đối kháng với anh trai.",
+       "exp_web": "Đáp án đúng là ①: 心. 対抗心（たいこうしん）: tinh thần đối đầu, ganh đua; 心 chỉ tâm lý.",
+       "cau_dung": "彼は兄に対抗心を持っているようだ。",
+       "ghi_nho": "対抗心（たいこうしん）: tinh thần ganh đua, tính đối kháng; đi với cụm 対抗心（たいこうしん）を持つ（もつ）."
+      },
+      {
+       "no": 12,
+       "cau_hoi": "引っ越しのための( )手続きをしなければならない。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "総",
+         "nghia": "tổng, toàn bộ (tiền tố 総（そう）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Tiền tố 総（そう）thường chỉ tổng thể gộp lại như 総数（そうすう）nghĩa là tổng số, không ghép thành từ 総手続き（そうてつづき）."
+        },
+        {
+         "so": 2,
+         "text": "複",
+         "nghia": "phức, lặp lại (tiền tố 複（ふく）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Tiền tố 複（ふく）thường mang nghĩa kép hoặc phức hợp như 複合（ふくごう）, không đứng trước để tạo thành 複手続き（ふくてつづき）."
+        },
+        {
+         "so": 3,
+         "text": "多",
+         "nghia": "đa, nhiều (tiền tố 多（た）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Tiền tố 多（た）thường kết hợp thành 多機能（たきのう）nghĩa là đa năng hoặc 多数（たすう）nghĩa là đa số, không ghép thành 多手続き（たてつづき）."
+        },
+        {
+         "so": 4,
+         "text": "諸",
+         "nghia": "các, nhiều loại khác nhau (tiền tố 諸（しょ）)",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Tiền tố 諸（しょ）mang nghĩa các loại khác nhau, ghép thành 諸手続き（しょてつづき）chỉ nhiều loại thủ tục chuyển nhà cần thực hiện."
+        }
+       ],
+       "dap_an": 4,
+       "vi": "Tôi phải làm các thủ tục khác nhau cho việc chuyển nhà.",
+       "exp_web": "Đáp án đúng là ④: 諸. 諸手続き（しょてつづき）: các thủ tục (khác nhau); 諸 nghĩa là \"nhiều, các\".",
+       "cau_dung": "引っ越しのための諸手続きをしなければならない。",
+       "ghi_nho": "諸手続き（しょてつづき）: các loại thủ tục (tiền tố 諸（しょ）chỉ nhiều loại, các)."
+      },
+      {
+       "no": 13,
+       "cau_hoi": "買い物をしている二人( )にインタビューをしました。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "出かけ",
+         "nghia": "đi ra ngoài (từ 出かけ（でかけ）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Danh từ 出かけ（でかけ）chỉ việc đi ra ngoài, không dùng làm hậu tố đếm người hay ghép thành 二人出かけ（ふたりでかけ）."
+        },
+        {
+         "so": 2,
+         "text": "連れ",
+         "nghia": "người đi cùng (hậu tố 連れ（づれ）)",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Hậu tố 連れ（づれ）kết hợp với số lượng người tạo thành danh từ chỉ nhóm người cùng đi, 二人連れ（ふたりづれ）nghĩa là nhóm đi hai người."
+        },
+        {
+         "so": 3,
+         "text": "会い",
+         "nghia": "gặp gỡ (từ 会い（あい）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Từ 会い（あい）chỉ sự gặp gỡ, không dùng làm hậu tố chỉ nhóm người hay ghép thành 二人会い（ふたりあい）."
+        },
+        {
+         "so": 4,
+         "text": "集まり",
+         "nghia": "cuộc tụ họp (từ 集まり（あつまり）)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Danh từ 集まり（あつまり）nghĩa là buổi tụ họp đông người, không ghép sau số từ để tạo thành 二人集まり（ふたりあつまり）."
+        }
+       ],
+       "dap_an": 2,
+       "vi": "Chúng tôi đã phỏng vấn hai người đi mua sắm cùng nhau.",
+       "exp_web": "Đáp án đúng là ②: 連れ. 二人連れ: hai người đi cùng nhau; 連れ chỉ người đồng hành.",
+       "cau_dung": "買い物をしている二人連れにインタビューをしました。",
+       "ghi_nho": "〜連れ（づれ）: nhóm người cùng đi (ví dụ: 二人連れ（ふたりづれ）: nhóm hai người, 家族連れ（かぞくづれ）: nhóm đi theo gia đình)."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "kind": "Điền từ theo ngữ cảnh",
+     "ja": "文脈規定",
+     "instr": "( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+     "qs": [
+      {
+       "no": 14,
+       "cau_hoi": "このアニメは、登場人物がとてもかわいいと、若者の間で( )になっている。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "課題",
+         "nghia": "chủ đề, đề tài nghiên cứu",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "課題（かだい） chỉ nhiệm vụ, đề tài nghiên cứu hoặc vấn đề nan giải cần giải quyết, không đi với mẫu 若者の間（わかもののあいだ）で～になっている trong ngữ cảnh được giới trẻ bàn tán sôi nổi."
+        },
+        {
+         "so": 2,
+         "text": "題名",
+         "nghia": "nhan đề, tựa đề",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "題名（だいめい） là tiêu đề của tác phẩm sách, phim, bài hát, không thể dùng với cụm ～になっている để diễn đạt việc được mọi người nói tới."
+        },
+        {
+         "so": 3,
+         "text": "題材",
+         "nghia": "đề tài, chất liệu sáng tác",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "題材（だいざい） là chất liệu, chủ đề để sáng tác nghệ thuật, không tạo thành quán ngữ chỉ việc trở thành tâm điểm bàn tán."
+        },
+        {
+         "so": 4,
+         "text": "話題",
+         "nghia": "chủ đề bàn tán, đề tài nóng hổi",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Ta có cụm cố định 話題（わだい）になる mang nghĩa trở thành đề tài được mọi người bàn tán xôn xao, hoàn toàn phù hợp với ngữ cảnh bộ phim hoạt hình được giới trẻ quan tâm vì nhân vật dễ thương."
+        }
+       ],
+       "dap_an": 4,
+       "vi": "Bộ anime này được giới trẻ bàn tán vì nhân vật rất dễ thương.",
+       "exp_web": "Đáp án đúng là ④: 話題. 話題（わだい）になる: trở thành chủ đề bàn tán. 課題: bài tập; 題名: tựa; 題材: đề tài.",
+       "cau_dung": "このアニメは、登場人物がとてもかわいいと、若者の間で話題になっている。",
+       "ghi_nho": "話題（わだい）になる: trở thành đề tài bàn tán, thu hút sự chú ý."
+      },
+      {
+       "no": 15,
+       "cau_hoi": "あのとき、友達に謝らなかったことをずっと( )している。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "同情",
+         "nghia": "đồng cảm, thương hại",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "同情（どうじょう） là cảm thông, trắc ẩn trước nỗi đau hay hoàn cảnh khó khăn của người khác, không dùng cho cảm giác tự trách lỗi lầm của chính mình."
+        },
+        {
+         "so": 2,
+         "text": "後悔",
+         "nghia": "hối hận, ăn năn",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "後悔（こうかい）する nghĩa là hối hận, tiếc nuối về việc mình đã làm hoặc không làm trong quá khứ, hoàn toàn phù hợp với việc hối tiếc vì lúc đó không xin lỗi bạn bè."
+        },
+        {
+         "so": 3,
+         "text": "我慢",
+         "nghia": "chịu đựng, nhẫn nại",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "我慢（がまん） nghĩa là kiềm chế, chịu đựng điều khó chịu, đau đớn hoặc cám dỗ, không mang nghĩa tự trách bản thân vì sai lầm trong quá khứ."
+        },
+        {
+         "so": 4,
+         "text": "恐縮",
+         "nghia": "áy náy, e ngại",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "恐縮（きょうしゅく） dùng trong giao tiếp lịch sự để bày tỏ lòng biết ơn pha lẫn áy náy khi làm phiền người khác, không dùng để diễn đạt sự ân hận trong lòng suốt thời gian dài."
+        }
+       ],
+       "dap_an": 2,
+       "vi": "Tôi luôn hối hận vì lúc đó đã không xin lỗi bạn.",
+       "exp_web": "Đáp án đúng là ②: 後悔. 後悔（こうかい）する: hối hận. 同情: đồng cảm; 我慢: chịu đựng; 恐縮: e ngại.",
+       "cau_dung": "あのとき、友達に謝らなかったことをずっと後悔している。",
+       "ghi_nho": "後悔（こうかい）する: hối hận, tiếc nuối về việc đã qua."
+      },
+      {
+       "no": 16,
+       "cau_hoi": "楽器の音量を確認するために、コンサートの前日に会場で( )をした。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "チャージ",
+         "nghia": "nạp tiền, tính phí",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "チャージ chỉ việc nạp điện, nạp tiền vào thẻ hoặc tiền phụ phí, không liên quan đến việc kiểm tra âm lượng hay tập dượt âm nhạc."
+        },
+        {
+         "so": 2,
+         "text": "アポイントメント",
+         "nghia": "cuộc hẹn, lịch hẹn gặp",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "アポイントメント mang nghĩa hẹn gặp công việc với đối tác, khách hàng, không thể dùng với hành động kiểm tra âm lượng biểu diễn ở hội trường."
+        },
+        {
+         "so": 3,
+         "text": "オリエンテーション",
+         "nghia": "buổi định hướng, hướng dẫn",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "オリエンテーション là buổi hướng dẫn mở đầu cho nhân viên hoặc học sinh mới nhập môn, không dùng cho việc tập dượt sân khấu."
+        },
+        {
+         "so": 4,
+         "text": "リハーサル",
+         "nghia": "buổi tổng duyệt, diễn tập",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "リハーサル mang nghĩa diễn tập, tổng duyệt trước buổi biểu diễn chính thức, kết hợp với をする để chỉ việc chạy thử âm thanh, nhạc cụ tại hội trường trước ngày hòa nhạc."
+        }
+       ],
+       "dap_an": 4,
+       "vi": "Để kiểm tra âm lượng nhạc cụ, hôm trước ngày hòa nhạc chúng tôi đã tập dượt ở hội trường.",
+       "exp_web": "Đáp án đúng là ④: リハーサル. リハーサル: buổi diễn tập. チャージ: nạp tiền/phí; オリエンテーション: định hướng.",
+       "cau_dung": "楽器の音量を確認するために、コンサートの前日に会場でリハーサルをした。",
+       "ghi_nho": "リハーサルをする: tiến hành tổng duyệt, diễn tập trước buổi biểu diễn."
+      },
+      {
+       "no": 17,
+       "cau_hoi": "この魚は、いつでもこの辺りの海にいるわけではなく、( )の時期にしかない。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "特定",
+         "nghia": "cụ thể, nhất định",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "特定（とくてい） đi với danh từ ở dạng 特定（とくてい）の để chỉ một đối tượng hay thời điểm cụ thể; cụm 特定（とくてい）の時期（じき） nghĩa là thời kỳ nhất định, đối lập hoàn toàn với việc xuất hiện mọi lúc."
+        },
+        {
+         "so": 2,
+         "text": "指定",
+         "nghia": "chỉ định, ấn định",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "指定（してい） mang nghĩa chỉ định, lựa chọn do con người hay tổ chức đặt ra như trong từ 指定席（していせき） mang nghĩa ghế chỉ định, không dùng để miêu tả thời kỳ xuất hiện của loài cá trong tự nhiên."
+        },
+        {
+         "so": 3,
+         "text": "固定",
+         "nghia": "cố định",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "固定（こてい） chỉ trạng thái giữ nguyên vị trí, không xê dịch như trong từ 固定給（こていきゅう） mang nghĩa lương cố định, không kết hợp thành cụm để chỉ mùa nhất định trong tự nhiên."
+        },
+        {
+         "so": 4,
+         "text": "限定",
+         "nghia": "giới hạn, hạn chế",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "限定（げんてい） thường dùng ở dạng danh từ ghép như 期間限定（きかんげんてい） hoặc 限定（げんてい）する chứ không dùng dạng 限定の時期 để miêu tả đặc tính theo mùa của sinh vật."
+        }
+       ],
+       "dap_an": 1,
+       "vi": "Loài cá này không phải lúc nào cũng có ở vùng biển quanh đây mà chỉ có vào thời kỳ nhất định.",
+       "exp_web": "Đáp án đúng là ①: 特定. 特定の時期: thời kỳ cụ thể, nhất định. 指定: chỉ định; 固定: cố định; 限定: giới hạn.",
+       "cau_dung": "この魚は、いつでもこの辺りの海にいるわけではなく、特定の時期にしかない。",
+       "ghi_nho": "特定（とくてい）の＋Danh từ: một ... nhất định, cụ thể."
+      },
+      {
+       "no": 18,
+       "cau_hoi": "この季節は乾燥していて、肌が( )になる。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "どろどろ",
+         "nghia": "sền sệt, nhão nhoét",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "どろどろ miêu tả trạng thái bùn lầy, chất lỏng sền sệt hoặc sự nhầy nhụa, không dùng để tả tình trạng bề mặt da khi thời tiết hanh khô."
+        },
+        {
+         "so": 2,
+         "text": "ふさふさ",
+         "nghia": "rậm rạp, bồng bềnh",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "ふさふさ miêu tả tóc dày, lông động vật rậm rạp và bồng bềnh, hoàn toàn không liên quan đến bề mặt của làn da."
+        },
+        {
+         "so": 3,
+         "text": "かさかさ",
+         "nghia": "khô ráp, nứt nẻ",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "かさかさ là từ tượng hình mô tả tình trạng khô ráp, sần sùi, thiếu độ ẩm của da như trong cụm 肌（はだ）がかさかさになる do thời tiết hanh khô gây ra."
+        },
+        {
+         "so": 4,
+         "text": "べたべた",
+         "nghia": "bết dính, nhờn rít",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "べたべた miêu tả cảm giác nhờn rít, bết dính do mồ hôi hoặc keo dán, trái ngược với trạng thái thiếu ẩm khi thời tiết 乾燥（かんそう） tức hanh khô."
+        }
+       ],
+       "dap_an": 3,
+       "vi": "Mùa này khô nên da bị khô ráp.",
+       "exp_web": "Đáp án đúng là ③: かさかさ. かさかさ: khô ráp. どろどろ: sền sệt; ふさふさ: rậm; べたべた: dính.",
+       "cau_dung": "この季節は乾燥していて、肌がかさかさになる。",
+       "ghi_nho": "肌（はだ）がかさかさになる: da trở nên khô ráp, nứt nẻ."
+      },
+      {
+       "no": 19,
+       "cau_hoi": "先生の発音をよく聞いて、同じになるように発音を( )みましょう。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "まねて",
+         "nghia": "bắt chước, mô phỏng theo",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "まねる hoặc dạng chia まねて mang nghĩa bắt chước, lặp lại hành động hoặc âm thanh giống như người khác, hoàn toàn phù hợp với yêu cầu nghe giáo viên phát âm rồi bắt chước theo cho giống."
+        },
+        {
+         "so": 2,
+         "text": "かなえて",
+         "nghia": "biến thành hiện thực",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "かなえる hoặc dạng chia かなえて dùng với 夢（ゆめ） mang nghĩa ước mơ hoặc 願い（ねがい） mang nghĩa nguyện vọng để chỉ việc hiện thực hóa điều ước, không đi với từ ngữ chỉ phát âm."
+        },
+        {
+         "so": 3,
+         "text": "映して",
+         "nghia": "chiếu, soi bóng",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "映す（うつす） mang nghĩa soi gương, chiếu bóng, phản chiếu hình ảnh, không dùng cho việc nhại theo âm thanh hay giọng phát âm."
+        },
+        {
+         "so": 4,
+         "text": "保って",
+         "nghia": "duy trì, giữ gìn",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "保つ（たもつ） mang nghĩa duy trì, giữ gìn trạng thái hoặc cự ly, không mang nghĩa học theo hay bắt chước cách phát âm của người khác."
+        }
+       ],
+       "dap_an": 1,
+       "vi": "Hãy nghe kỹ cách phát âm của giáo viên và thử bắt chước để phát âm giống như vậy.",
+       "exp_web": "Đáp án đúng là ①: まねて. まねる: bắt chước, mô phỏng. かなえる: thực hiện (ước mơ); 映す: chiếu; 保つ: giữ.",
+       "cau_dung": "先生の発音をよく聞いて、同じになるように発音をまねてみましょう。",
+       "ghi_nho": "まねる: bắt chước, làm theo mẫu."
+      },
+      {
+       "no": 20,
+       "cau_hoi": "金子さんとは初めて会ったが、お互いサッカーが大好きだと分かって、話が( )。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "飛び出した",
+         "nghia": "nhảy bổ ra, lao vọt ra",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "飛び出す（とびだす） miêu tả hành động lao vọt hoặc nhảy ra từ bên trong ra ngoài, không đi với 話（はなし） để chỉ cuộc trò chuyện trở nên vui vẻ."
+        },
+        {
+         "so": 2,
+         "text": "行き過ぎた",
+         "nghia": "đi quá đà, vượt giới hạn",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "行き過ぎる（いきすぎる） dùng để chỉ việc đi quá trạm hoặc hành động vượt quá giới hạn chừng mực, không phù hợp với ngữ cảnh hai người vui vẻ vì cùng sở thích."
+        },
+        {
+         "so": 3,
+         "text": "盛り上がった",
+         "nghia": "sôi nổi, hào hứng",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Quán ngữ 話（はなし）が盛り上がる（もりあがる） diễn tả cuộc trò chuyện trở nên rôm rả, hào hứng và sôi nổi, hoàn toàn khớp với ngữ cảnh hai người biết nhau cùng mê bóng đá."
+        },
+        {
+         "so": 4,
+         "text": "駆け抜けた",
+         "nghia": "chạy băng qua",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "駆け抜ける（かけぬける） miêu tả hành động chạy băng qua thật nhanh một địa điểm, không thể dùng cho việc giao tiếp trò chuyện giữa người với người."
+        }
+       ],
+       "dap_an": 3,
+       "vi": "Lần đầu gặp anh Kaneko nhưng biết được cả hai cùng rất mê bóng đá nên câu chuyện trở nên sôi nổi.",
+       "exp_web": "Đáp án đúng là ③: 盛り上がった. 話が盛り上がる: câu chuyện sôi nổi.",
+       "cau_dung": "金子さんとは初めて会ったが、お互いサッカーが大好きだと分かって、話が盛り上がった。",
+       "ghi_nho": "話（はなし）が盛り上がる（もりあがる）: cuộc trò chuyện trở nên sôi nổi, rôm rả."
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "kind": "Từ đồng nghĩa",
+     "ja": "言い換え類義",
+     "instr": "の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+     "qs": [
+      {
+       "no": 21,
+       "cau_hoi": "これについては、<u>各自</u>が責任を持つことにします。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "私",
+         "nghia": "tôi, bản thân tôi",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "私（わたし） là đại từ nhân xưng ngôi thứ nhất, chỉ riêng bản thân người nói, không thể thay thế cho từ mang nghĩa bao hàm từng cá nhân trong tập thể."
+        },
+        {
+         "so": 2,
+         "text": "代表者",
+         "nghia": "người đại diện",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "代表者（だいひょうしゃ） chỉ người đại diện cho một nhóm hay đoàn thể, trái ngược với ý nghĩa từng người đều phải tự chịu trách nhiệm."
+        },
+        {
+         "so": 3,
+         "text": "一人一人",
+         "nghia": "từng người một, mỗi người",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "各自（かくじ） nghĩa là mỗi cá nhân, từng người một trong nhóm; từ này đồng nghĩa hoàn toàn với 一人一人（ひとりひとり）."
+        },
+        {
+         "so": 4,
+         "text": "あなた",
+         "nghia": "bạn, anh/chị",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "あなた là đại từ nhân xưng ngôi thứ hai, chỉ riêng người nghe đối diện, không mang nghĩa tất cả từng cá nhân."
+        }
+       ],
+       "dap_an": 3,
+       "vi": "Về việc này, mỗi người sẽ tự chịu trách nhiệm.",
+       "exp_web": "Đáp án đúng là ③: 一人一人. 各自（かくじ） = 一人一人 (từng người một).",
+       "ghi_nho": "各自（かくじ） ＝ 一人一人（ひとりひとり）: mỗi người, từng người một."
+      },
+      {
+       "no": 22,
+       "cau_hoi": "明日はレポートを<u>仕上げる</u>つもりです",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "書く",
+         "nghia": "viết",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "書く（かく） chỉ đơn thuần là hành động viết, chưa diễn đạt được ý làm xong khâu cuối cùng để đưa bài báo cáo tới trạng thái hoàn chỉnh."
+        },
+        {
+         "so": 2,
+         "text": "完成させる",
+         "nghia": "hoàn thành, hoàn tất",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "仕上げる（しあげる） có nghĩa là hoàn thành, làm xong xuôi các công đoạn hoàn thiện, đồng nghĩa với 完成させる（かんせいさせる）."
+        },
+        {
+         "so": 3,
+         "text": "出す",
+         "nghia": "nộp, đưa ra",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "出す（だす） mang nghĩa nộp bài báo cáo như trong từ 提出（ていしゅつ）する, là bước thực hiện sau khi bài đã viết xong, không đồng nghĩa với hoàn thiện tác phẩm."
+        },
+        {
+         "so": 4,
+         "text": "整理する",
+         "nghia": "sắp xếp, chỉnh lý",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "整理する（せいりする） mang nghĩa sắp xếp, thu dọn cho ngăn nắp hoặc hệ thống hóa tài liệu, không diễn đạt ý hoàn tất một bài báo cáo."
+        }
+       ],
+       "dap_an": 2,
+       "vi": "Ngày mai tôi định hoàn thành bài báo cáo.",
+       "exp_web": "Đáp án đúng là ②: 完成させる. 仕上げる = 完成させる (hoàn thiện).",
+       "ghi_nho": "仕上げる（しあげる） ＝ 完成させる（かんせいさせる）: hoàn thiện, làm xong xuôi."
+      },
+      {
+       "no": 23,
+       "cau_hoi": "それは<u>深刻な</u>問題だ。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "箪純な",
+         "nghia": "đơn thuần, đơn giản",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "単純な（たんじゅんな） nghĩa là đơn thuần, giản đơn, trái ngược hoàn toàn với vấn đề nghiêm trọng, nguy cấp."
+        },
+        {
+         "so": 2,
+         "text": "身近な",
+         "nghia": "gần gũi, thân thuộc",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "身近な（みぢかな） chỉ những điều quen thuộc, gần gũi ngay xung quanh trong đời sống hàng ngày, không đồng nghĩa với mức độ nghiêm trọng."
+        },
+        {
+         "so": 3,
+         "text": "微妙な",
+         "nghia": "tế nhị, mơ hồ khó nói",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "微妙な（びみょうな） chỉ tính chất mơ hồ, tế nhị, khó xác định rạch ròi, không diễn tả tính chất nặng nề hay tác hại to lớn của vấn đề."
+        },
+        {
+         "so": 4,
+         "text": "重大な",
+         "nghia": "trọng đại, nghiêm trọng",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "深刻な（しんこくな） miêu tả tính chất nghiêm trọng, hiểm nghèo có thể dẫn tới hậu quả xấu, hoàn toàn đồng nghĩa với 重大な（じゅうだいな）."
+        }
+       ],
+       "dap_an": 4,
+       "vi": "Đó là vấn đề nghiêm trọng.",
+       "exp_web": "Đáp án đúng là ④: 重大な. 深刻な = 重大な (nghiêm trọng, hệ trọng).",
+       "ghi_nho": "深刻な（しんこくな） ＝ 重大な（じゅうだいな）: nghiêm trọng, hệ trọng."
+      },
+      {
+       "no": 24,
+       "cau_hoi": "今日は<u>同僚</u>と食事に行く予定です。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "同じ会社の人",
+         "nghia": "người cùng công ty",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "同僚（どうりょう） chỉ những người làm việc chung tại một cơ quan hoặc công ty, tương đương với cụm 同じ会社の人（おなじかいしゃのひと）."
+        },
+        {
+         "so": 2,
+         "text": "同じアパートの人",
+         "nghia": "người cùng khu chung cư",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Người sống cùng khu chung cư là người láng giềng như trong từ 隣人（りんじん） hoặc bạn cùng phòng, không phải người cùng làm việc tại cơ quan."
+        },
+        {
+         "so": 3,
+         "text": "同じ出身地の人",
+         "nghia": "người cùng quê",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Người cùng quê hương được gọi là 同郷の人（どうきょうのひと）, không đồng nghĩa với người cùng làm việc trong một công ty."
+        },
+        {
+         "so": 4,
+         "text": "同じクラスの人",
+         "nghia": "người cùng lớp học",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Người học chung một lớp là bạn cùng lớp như クラスメート hoặc 同級生（どうきゅうせい）, không dùng từ đồng nghiệp."
+        }
+       ],
+       "dap_an": 1,
+       "vi": "Hôm nay tôi định đi ăn cùng đồng nghiệp.",
+       "exp_web": "Đáp án đúng là ①: 同じ会社の人. 同僚（どうりょう） = 同じ会社の人 (người cùng công ty).",
+       "ghi_nho": "同僚（どうりょう） ＝ 同じ会社の人（おなじかいしゃのひと）: đồng nghiệp."
+      },
+      {
+       "no": 25,
+       "cau_hoi": "前田さんはさっきから<u>うつむいて</u>いる。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "上を向いて",
+         "nghia": "ngước nhìn lên trên",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "上を向く（うえをむく） là ngước nhìn lên cao, trái ngược hoàn toàn với hành động rũ đầu nhìn xuống."
+        },
+        {
+         "so": 2,
+         "text": "横を向いて",
+         "nghia": "quay mặt sang ngang",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "横を向く（よこをむく） là quay mặt sang bên cạnh, không thể hiện tư thế cúi gằm mặt xuống dưới."
+        },
+        {
+         "so": 3,
+         "text": "下を向いて",
+         "nghia": "cúi mặt nhìn xuống",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "うつむく mang nghĩa cúi gằm mặt, gục đầu nhìn xuống đất, đồng nghĩa chính xác với 下を向く（したをむく）."
+        },
+        {
+         "so": 4,
+         "text": "後ろを向いて",
+         "nghia": "ngoảnh nhìn lại phía sau",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "後ろを向く（うしろをむく） là quay đầu ngoảnh nhìn lại phía sau, không đồng nghĩa với việc cúi đầu xuống."
+        }
+       ],
+       "dap_an": 3,
+       "vi": "Anh Maeda từ nãy đến giờ cứ cúi gằm mặt.",
+       "exp_web": "Đáp án đúng là ③: 下を向いて. うつむく = 下を向く (cúi xuống).",
+       "ghi_nho": "うつむく ＝ 下を向く（したをむく）: cúi đầu nhìn xuống."
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "kind": "Cách dùng từ",
+     "ja": "用法",
+     "instr": "次の言葉の使い方として最もよいものを、 1・2・3・4から一つ選びなさい。",
+     "qs": [
+      {
+       "no": 26,
+       "cau_hoi": "廃止",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "両親は20年以上続けてきた店を<u>廃止</u>することにした。",
+         "nghia": "Bố mẹ tôi quyết định đóng cửa tiệm đã duy trì hơn 20 năm.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Không dùng 廃止（はいし） cho việc đóng cửa kinh doanh của một cửa hàng; trường hợp này phải dùng 閉店（へいてん）する hoặc 畳む（たたむ）."
+        },
+        {
+         "so": 2,
+         "text": "点検のため、午前中はエレベーターの使用を<u>廃止</u>します。",
+         "nghia": "Để kiểm tra định kỳ, buổi sáng sẽ tạm ngừng sử dụng thang máy.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Thang máy chỉ tạm dừng hoạt động trong thời gian ngắn để kiểm tra chứ không phải bãi bỏ vĩnh viễn, nên phải dùng 停止（ていし）する hoặc 中止（ちゅうし）する chứ không dùng 廃止（はいし）."
+        },
+        {
+         "so": 3,
+         "text": "雨が降ってきたので、今日のイベントは<u>廃止</u>します。",
+         "nghia": "Vì trời đổ mưa nên sự kiện hôm nay bị hủy bỏ.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Hủy bỏ một sự kiện hoặc hoạt động đã lên lịch do thời tiết xấu thì phải dùng 中止（ちゅうし）する, không dùng 廃止（はいし）."
+        },
+        {
+         "so": 4,
+         "text": "時代に合わない古い制度は<u>廃止</u>したほうがいい。",
+         "nghia": "Nên bãi bỏ những chế độ cũ không còn phù hợp với thời đại.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "廃止（はいし） dùng rất chuẩn xác với ý nghĩa bãi bỏ, xóa bỏ hoàn toàn một 制度（せいど - chế độ）, 法律（ほうりつ - luật lệ） hoặc 習慣（しゅうかん - tập quán）."
+        }
+       ],
+       "dap_an": 4,
+       "vi": "Những chế độ cũ không phù hợp thời đại thì nên bãi bỏ.",
+       "exp_web": "Đáp án đúng là ④: 時代に合わない古い制度は廃止したほうがいい。. 廃止（はいし）する: bãi bỏ, xóa bỏ. Hủy sự kiện thì dùng 中止; ngừng dùng thì 停止.",
+       "ghi_nho": "廃止（はいし）：bãi bỏ, hủy bỏ (chế độ, quy định, luật lệ)."
+      },
+      {
+       "no": 27,
+       "cau_hoi": "腫れる",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "森さんのポケットは、物が多くて<u>腫れて</u>いる。",
+         "nghia": "Túi áo của anh Mori có nhiều đồ nên bị phồng to ra.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Túi quần áo bị nhồi nhét nhiều đồ phồng to ra thì phải dùng 膨らむ（ふくらむ）, không dùng 腫れる（はれる） vì từ này chỉ dùng cho da thịt, cơ thể."
+        },
+        {
+         "so": 2,
+         "text": "今日はたくさん食べたので、おなかが<u>腫れて</u>いる。",
+         "nghia": "Hôm nay ăn nhiều nên bụng tôi no căng.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bụng no căng do ăn nhiều thì dùng từ いっぱい hoặc 出ている（でている）, nếu căng tức khó chịu thì dùng 張る（はる）, không dùng 腫れる（はれる）."
+        },
+        {
+         "so": 3,
+         "text": "サッカーの試合でけがをして、足が<u>腫れて</u>しまった。",
+         "nghia": "Bị thương trong trận bóng đá nên chân tôi đã bị sưng vù lên.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "腫れる（はれる） diễn tả một bộ phận trên cơ thể bị sưng phồng tấy lên do chấn thương hoặc viêm nhiễm, ở đây dùng cho 足（あし - chân） là hoàn toàn chính xác."
+        },
+        {
+         "so": 4,
+         "text": "オーブンでクッキーを焼いたら、だんだん<u>腫れて</u>きた。",
+         "nghia": "Khi nướng bánh quy bằng lò nướng thì bánh dần dần nở phồng lên.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bánh hoặc thực phẩm nở phồng to ra khi nướng thì phải dùng 膨らむ（ふくらむ） hoặc 膨れる（ふくれる）, không dùng 腫れる（はれる）."
+        }
+       ],
+       "dap_an": 3,
+       "vi": "Chơi bóng đá bị thương nên chân bị sưng lên.",
+       "exp_web": "Đáp án đúng là ③: サッカーの試合でけがをして、足が腫れてしまった。. 腫れる（はれる）: sưng. Túi quần phồng thì 膨らむ; bụng no thì 張る/いっぱいになる; bánh thì 膨らむ.",
+       "ghi_nho": "腫れる（はれる）：sưng lên, phồng lên (cơ thể do vết thương, viêm nhiễm)."
+      },
+      {
+       "no": 28,
+       "cau_hoi": "上達",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "毎日練習しているので、ピアノがかなり<u>上達</u>した。",
+         "nghia": "Vì ngày nào cũng luyện tập nên trình độ chơi piano của tôi đã tiến bộ rõ rệt.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "上達（じょうたつ） chuyên dùng để nói về sự tiến bộ, nâng cao trình độ kỹ năng hoặc tay nghề (như âm nhạc, thể thao, ngoại ngữ), đi cùng ピアノ rất tự nhiên và chính xác."
+        },
+        {
+         "so": 2,
+         "text": "いい病院で治療してもらえたようで、祖父の体調は<u>上達</u>した。",
+         "nghia": "Dường như nhờ được chữa trị ở bệnh viện tốt nên thể trạng của ông tôi đã hồi phục.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Tình trạng sức khỏe, thể trạng tốt lên sau khi chữa trị thì phải dùng 回復（かいふく）する hoặc 良く（よく）なる, không dùng 上達（じょうたつ）."
+        },
+        {
+         "so": 3,
+         "text": "同じ作家が好きなことが分かって、大野さんとの仲が<u>上達</u>した。",
+         "nghia": "Biết được việc cùng thích một nhà văn nên mối quan hệ với anh Ohno đã trở nên thân thiết hơn.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mối quan hệ giữa người với người trở nên gắn bó, thân thiết hơn thì dùng 仲（なか）が 深まる（ふかまる） hoặc 良く（よく）なる, không dùng 上達（じょうたつ）."
+        },
+        {
+         "so": 4,
+         "text": "小川さんが詳しく説明してくれたので、理解が<u>上達</u>した。",
+         "nghia": "Vì chị Ogawa giải thích cặn kẽ nên tôi đã hiểu sâu sắc hơn.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mức độ hiểu biết được nâng cao, sâu sắc hơn thì dùng 理解（りかい）が 深まる（ふかまる） hoặc 進む（すすむ）, không dùng 上達（じょうたつ）."
+        }
+       ],
+       "dap_an": 1,
+       "vi": "Vì ngày nào cũng luyện tập nên tôi đã tiến bộ nhiều trong đàn piano.",
+       "exp_web": "Đáp án đúng là ①: 毎日練習しているので、ピアノがかなり上達した。. 上達（じょうたつ）する: tiến bộ (kỹ năng). Câu khác nên dùng 回復, 深まった, 深まる.",
+       "ghi_nho": "上達（じょうたつ）する：tiến bộ, nâng cao trình độ kỹ năng (nghệ thuật, thể thao, ngôn ngữ)."
+      },
+      {
+       "no": 29,
+       "cau_hoi": "暮れ",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "この物語の<u>暮れ</u>は、意外な内容だった。",
+         "nghia": "Phần kết thúc của câu chuyện này là một nội dung đầy bất ngờ.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Phần kết thúc, kết cục của một tác phẩm hoặc câu chuyện thì phải dùng 結末（けつまつ） hoặc 終わり（おわり）, không dùng 暮れ（くれ）."
+        },
+        {
+         "so": 2,
+         "text": "旅行の<u>暮れ</u>に、みんなで記念に写真を撮った。",
+         "nghia": "Vào cuối chuyến du lịch, mọi người đã cùng nhau chụp ảnh kỷ niệm.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Thời điểm cuối của một chuyến đi hay sự kiện thì dùng 終わり（おわり） hoặc 終盤（しゅうばん）, không dùng 暮れ（くれ）."
+        },
+        {
+         "so": 3,
+         "text": "授業の<u>暮れ</u>に、先生が今日の宿題を出した。",
+         "nghia": "Vào cuối giờ học, giáo viên đã giao bài tập về nhà hôm nay.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Thời điểm cuối của buổi học, tiết học thì phải dùng 終わり（おわり）, không dùng 暮れ（くれ）."
+        },
+        {
+         "so": 4,
+         "text": "今年の<u>暮れ</u>は、実家で両親と過ごしたい。",
+         "nghia": "Cuối năm nay tôi muốn về quê sum vầy cùng bố mẹ.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "暮れ（くれ） mang nghĩa là thời điểm cuối năm (tương đương 年の暮れ（としのくれ）), kết hợp 今年の暮れ（ことしのくれ） mang nghĩa cuối năm nay là cách dùng hoàn toàn chính xác."
+        }
+       ],
+       "dap_an": 4,
+       "vi": "Cuối năm nay tôi muốn ở nhà bố mẹ.",
+       "exp_web": "Đáp án đúng là ④: 今年の暮れは、実家で両親と過ごしたい。. 暮れ（くれ）: cuối năm (年の暮れ). Câu khác nên dùng 結末, 終わり, 終わり.",
+       "ghi_nho": "暮れ（くれ）：cuối năm (年の暮れ（としのくれ）); lúc chạng vạng tối (日の暮れ（ひのくれ）)."
+      },
+      {
+       "no": 30,
+       "cau_hoi": "残高",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "私たちが会議室を利用できる<u>残高</u>は、あと10分です。",
+         "nghia": "Thời gian chúng tôi còn có thể sử dụng phòng họp là 10 phút.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Thời gian còn lại thì phải dùng 残り時間（のこりじかん） hoặc 残り（のこり）, không dùng 残高（ざんだか） vì từ này chỉ dùng cho số tiền."
+        },
+        {
+         "so": 2,
+         "text": "私の銀行口座の<u>残高</u>は、1,000円しかありません。",
+         "nghia": "Số dư trong tài khoản ngân hàng của tôi chỉ còn có 1.000 yên.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "残高（ざんだか） mang nghĩa là số tiền còn lại sau khi thu chi hoặc số dư tài khoản, thường kết hợp trong 口座残高（こうざざんだか - số dư tài khoản ngân hàng）."
+        },
+        {
+         "so": 3,
+         "text": "この町の<u>残高</u>は、ついに1万人を下回りました。",
+         "nghia": "Dân số của thị trấn này cuối cùng đã giảm xuống dưới 10.000 người.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Số lượng người dân sinh sống tại một khu vực thì phải dùng 人口（じんこう - dân số）, không dùng 残高（ざんだか）."
+        },
+        {
+         "so": 4,
+         "text": "山の頂上までの<u>残高</u>は、100メートルくらいです。",
+         "nghia": "Khoảng cách còn lại cho đến đỉnh núi là khoảng 100 mét.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Khoảng cách, cự ly còn lại thì dùng 残り（のこり） hoặc 残りの距離（のこりのきょり）, không dùng 残高（ざんだか）."
+        }
+       ],
+       "dap_an": 2,
+       "vi": "Số dư tài khoản ngân hàng của tôi chỉ có 1.000 yên.",
+       "exp_web": "Đáp án đúng là ②: 私の銀行口座の残高は、1,000円しかありません。. 残高（ざんだか）: số dư. Thời gian còn lại là 残り; dân số là 人口.",
+       "ghi_nho": "残高（ざんだか）：số dư, số tiền còn lại (thường gặp: 預金残高（よきんざんだか）)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "bunpou",
+   "label": "文法",
+   "mondai": [
+    {
+     "n": 7,
+     "kind": "Ngữ pháp: chọn hình thức đúng",
+     "ja": "文の文法1",
+     "instr": "次の文の( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+     "qs": [
+      {
+       "no": 31,
+       "cau_hoi": "私の3人の兄はみんな料理が苦手で、一番上の兄( )、卵もうまく割れない。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "にとって",
+         "nghia": "đối với...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mẫu「〜にとって」dùng để diễn tả lập trường đánh giá của một đối tượng, không phù hợp với ngữ cảnh đưa ra ví dụ cực đoan."
+        },
+        {
+         "so": 2,
+         "text": "にしては",
+         "nghia": "so với / thế mà...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mẫu「〜にしては」diễn tả kết quả trái ngược với tiêu chuẩn thông thường, không dùng để nhấn mạnh trường hợp dở nhất trong nhóm."
+        },
+        {
+         "so": 3,
+         "text": "に比べて",
+         "nghia": "so với...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mẫu「〜に比（くら）べて」dùng để so sánh tương quan giữa hai đối tượng, không mang ý nghĩa đưa ra trường hợp tồi tệ điển hình."
+        },
+        {
+         "so": 4,
+         "text": "に至っては",
+         "nghia": "đến mức như / riêng...",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Mẫu「〜に至（いた）っては」dùng để nêu ra một ví dụ cực đoan nhất trong một nhóm để làm rõ mức độ nghiêm trọng của vấn đề."
+        }
+       ],
+       "dap_an": 4,
+       "vi": "Ba người anh của tôi đều dở nấu ăn; riêng người anh cả thì ngay cả đập trứng cũng không khéo.",
+       "exp_web": "Đáp án đúng là ④: に至っては. Nに至っては: riêng đến N thì (nêu ví dụ cực đoan nhất).",
+       "cau_dung": "私の3人の兄はみんな料理が苦手で、一番上の兄に至っては、卵もうまく割れない。",
+       "ghi_nho": "N＋に至っては（にいたっては）: riêng đến N thì, đến cả N thì (nêu ví dụ cực đoan nhất)."
+      },
+      {
+       "no": 32,
+       "cau_hoi": "来週の説明会に参加するしない( )、この書類は必ず読んでおいてください。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "とはいえ",
+         "nghia": "dẫu nói là / tuy thế nhưng...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mẫu「〜とはいえ」dùng để nối hai vế tương phản mang nghĩa nhượng bộ, không đi cùng cặp động từ đối lập làm hay không làm."
+        },
+        {
+         "so": 2,
+         "text": "としても",
+         "nghia": "ngay cả khi / giả dụ...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mẫu「〜としても」dùng để đưa ra giả định dù có xảy ra thì vế sau vẫn vậy, không kết hợp với dạng「するしない」."
+        },
+        {
+         "so": 3,
+         "text": "に限らず",
+         "nghia": "không chỉ riêng...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mẫu「〜に限（かぎ）らず」thường đi trực tiếp với danh từ để biểu thị không chỉ giới hạn ở phạm vi đó, không đi sau cặp đối lập「するしない」."
+        },
+        {
+         "so": 4,
+         "text": "にかかわらず",
+         "nghia": "bất kể / không phân biệt...",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Mẫu「〜にかかわらず」đi với cặp từ đối lập như「するしない」để diễn tả ý bất kể có tham gia hay không thì vế sau vẫn phải thực hiện."
+        }
+       ],
+       "dap_an": 4,
+       "vi": "Dù có tham dự buổi giải thích tuần sau hay không, hãy nhất định đọc trước tài liệu này.",
+       "exp_web": "Đáp án đúng là ④: にかかわらず. 〜にかかわらず: bất kể, không phân biệt.",
+       "cau_dung": "来週の説明会に参加するしないにかかわらず、この書類は必ず読んでおいてください。",
+       "ghi_nho": "V-る・V-ない＋にかかわらず: bất kể có làm hay không làm..."
+      },
+      {
+       "no": 33,
+       "cau_hoi": "駅前に新しいラーメン屋がオープンしていた。( )できたのだろう。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "いまにも",
+         "nghia": "sắp sửa... tới nơi rồi",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Phó từ「いまにも」thường đi với dạng「〜そうだ」để diễn tả một sự việc sắp xảy ra ngay trước mắt, không đi với sự việc đã hoàn thành trong quá khứ."
+        },
+        {
+         "so": 2,
+         "text": "まさか",
+         "nghia": "chẳng lẽ nào / không thể nào",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Phó từ「まさか」thể hiện sự nghi ngờ hoặc không tin vào một sự việc, thường đi với câu phủ định chứ không dùng để hỏi về mốc thời gian."
+        },
+        {
+         "so": 3,
+         "text": "いつのまに",
+         "nghia": "từ lúc nào không hay",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Cụm từ「いつのまに」kết hợp với「〜のだろう」diễn tả sự ngạc nhiên tự hỏi một sự việc đã xảy ra và hoàn tất từ lúc nào mà bản thân không hề hay biết."
+        },
+        {
+         "so": 4,
+         "text": "そのうち",
+         "nghia": "chẳng mấy chốc / rồi thì",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Phó từ「そのうち」dùng để chỉ một thời điểm trong tương lai gần, không dùng cho sự việc đã hoàn thành trong quá khứ như「できた」."
+        }
+       ],
+       "dap_an": 3,
+       "vi": "Trước ga có một quán ramen mới khai trương. Không biết từ lúc nào đã mở rồi nhỉ.",
+       "exp_web": "Đáp án đúng là ③: いつのまに. いつのまに: từ lúc nào không hay.",
+       "cau_dung": "駅前に新しいラーメン屋がオープンしていた。いつのまにできたのだろう。",
+       "ghi_nho": "いつのまに: từ lúc nào không hay, không biết từ bao giờ."
+      },
+      {
+       "no": 34,
+       "cau_hoi": "この植物は、寒さに強い( )、暑さや湿気に弱い。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "反面",
+         "nghia": "ngược lại / mặt khác",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Mẫu「〜反面（はんめん）」dùng để nêu lên hai mặt tính chất trái ngược nhau cùng tồn tại trên một đối tượng."
+        },
+        {
+         "so": 2,
+         "text": "点で",
+         "nghia": "ở điểm / về mặt",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mẫu「〜点（てん）で」dùng để nêu ra tiêu chí hoặc khía cạnh để đánh giá, không dùng để nối hai vế mang ý nghĩa tương phản."
+        },
+        {
+         "so": 3,
+         "text": "ものを",
+         "nghia": "vậy mà / giá như mà...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mẫu「〜ものを」dùng để diễn tả sự tiếc nuối, bất mãn hoặc trách móc về một kết quả không như ý muốn, không dùng để nêu hai đặc tính đối lập."
+        },
+        {
+         "so": 4,
+         "text": "からといって",
+         "nghia": "dù nói là / chỉ vì...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mẫu「〜からといって」thường đi với vế sau mang nghĩa phủ định một phần như「〜とは限（かぎ）らない」, không phù hợp với cấu trúc câu này."
+        }
+       ],
+       "dap_an": 1,
+       "vi": "Loài cây này chịu lạnh tốt nhưng ngược lại yếu với nóng và ẩm.",
+       "exp_web": "Đáp án đúng là ①: 反面. 〜反面: mặt khác, ngược lại (hai mặt trái ngược).",
+       "cau_dung": "この植物は、寒さに強い反面、暑さや湿気に弱い。",
+       "ghi_nho": "〜反面（はんめん）: nhưng mặt khác, ngược lại (hai mặt trái ngược của cùng một sự vật)."
+      },
+      {
+       "no": 35,
+       "cau_hoi": "A「今度北町に行くんだけど、おいしいレストラン、知らない?」\nB「すし屋( )、1軒知ってるよ。」",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "でいいし",
+         "nghia": "bằng... cũng được và...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đuôi「〜し」dùng để liệt kê lý do, không dùng để đưa ra điều kiện nhượng bộ khi gợi ý một phương án cho người khác."
+        },
+        {
+         "so": 2,
+         "text": "でよければ",
+         "nghia": "nếu... là được / nếu bạn thấy ổn",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Mẫu「N＋でよければ」dùng khi đưa ra một gợi ý với thái độ khiêm tốn rằng phương án này có thể chưa hẳn là tốt nhất nhưng nếu đối phương chấp nhận thì xin giới thiệu."
+        },
+        {
+         "so": 3,
+         "text": "がいいと",
+         "nghia": "nếu... là tốt thì...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Cách nói「〜がいいと」không tự nhiên khi làm vế điều kiện để đưa ra lời gợi ý giúp đỡ đối phương trong hội thoại."
+        },
+        {
+         "so": 4,
+         "text": "がよくても",
+         "nghia": "cho dù... có tốt đi nữa",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Cách nói「〜ても」mang nghĩa nhượng bộ, tạo nên câu có ý nghĩa mâu thuẫn và không hợp logic giao tiếp khi giới thiệu quán ăn."
+        }
+       ],
+       "dap_an": 2,
+       "vi": "A: Lần tới mình đi Kitamachi, bạn có biết nhà hàng nào ngon không? B: Nếu là tiệm sushi thì mình biết một quán.",
+       "exp_web": "Đáp án đúng là ②: でよければ. Nでよければ: nếu là N thì được/thì có.",
+       "cau_dung": "A「今度北町に行くんだけど、おいしいレストラン、知らない?」 B「すし屋でよければ、1軒知ってるよ。」",
+       "ghi_nho": "N＋でよければ: nếu N mà được, nếu bạn thấy ổn với N (đưa ra gợi ý giải pháp)."
+      },
+      {
+       "no": 36,
+       "cau_hoi": "懐中電灯を( )、電池が切れていて、つかなかった。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "使おうとしたら",
+         "nghia": "vừa định dùng thì...",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Cấu trúc「V-ようとしたら」diễn tả khoảnh khắc người nói vừa định thực hiện một hành động thì có sự việc bất ngờ xảy ra cản trở hoặc làm gián đoạn."
+        },
+        {
+         "so": 2,
+         "text": "使うようにしたら",
+         "nghia": "nếu cố gắng tạo thói quen dùng...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Cấu trúc「V-るようにする」diễn tả việc cố gắng duy trì một thói quen, không phù hợp với hành động định bật đèn pin cụ thể ngay lúc đó."
+        },
+        {
+         "so": 3,
+         "text": "使おうとするなら",
+         "nghia": "nếu định dùng thì...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Liên từ「〜なら」dùng để đưa ra lời khuyên hoặc giả định hướng tới tương lai, không thể đi với kết quả thực tế đã xảy ra trong quá khứ là「つかなかった」."
+        },
+        {
+         "so": 4,
+         "text": "使うようにするなら",
+         "nghia": "nếu cố gắng làm cho dùng được thì...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Vừa sai cấu trúc duy trì thói quen, vừa sai khi dùng「〜なら」với một sự việc đã hoàn tất trong quá khứ."
+        }
+       ],
+       "dap_an": 1,
+       "vi": "Tôi định dùng đèn pin thì pin hết nên không sáng.",
+       "exp_web": "Đáp án đúng là ①: 使おうとしたら. V-ようとしたら: khi định làm gì thì (gặp sự việc bất ngờ).",
+       "cau_dung": "懐中電灯を使おうとしたら、電池が切れていて、つかなかった。",
+       "ghi_nho": "V-ようとしたら: vừa định làm gì thì (gặp sự việc bất ngờ chen ngang)."
+      },
+      {
+       "no": 37,
+       "cau_hoi": "(マラソン大会のホームページで)\n周辺住民の方の迷惑になりますので、指定の駐車場以外には( ) 、お願いいたします。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "駐車なさらないよう",
+         "nghia": "xin quý khách không đỗ xe",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Sử dụng tôn kính ngữ「なさらない」kết hợp với「〜ようお願（ねが）いいたします」để tạo thành lời đề nghị, nhắc nhở lịch sự yêu cầu người nghe không đỗ xe ngoài bãi chỉ định."
+        },
+        {
+         "so": 2,
+         "text": "駐車していただくよう",
+         "nghia": "xin hãy đỗ xe giúp",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Cụm từ này mang nghĩa nhờ người khác hãy đỗ xe, khi ghép với「以外（いがい）には」sẽ thành nhờ đỗ xe ra ngoài bãi chỉ định, hoàn toàn sai mục đích."
+        },
+        {
+         "so": 3,
+         "text": "駐車なさらないため",
+         "nghia": "để/vì không đỗ xe",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Từ「ため」dùng để chỉ mục đích hoặc nguyên nhân, không thể kết hợp với「お願（ねが）いいたします」để tạo thành câu nhờ vả, yêu cầu."
+        },
+        {
+         "so": 4,
+         "text": "駐車していただくため",
+         "nghia": "để được quý khách đỗ xe",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Vừa sai về mặt ý nghĩa do yêu cầu đỗ xe bừa bãi, vừa sai ngữ pháp vì không ai dùng「〜ためお願（ねが）いいたします」để đưa ra lời nhờ vả."
+        }
+       ],
+       "dap_an": 1,
+       "vi": "(Trang web giải marathon) Vì gây phiền cho cư dân xung quanh nên xin quý vị đừng đỗ xe ngoài bãi đỗ chỉ định.",
+       "exp_web": "Đáp án đúng là ①: 駐車なさらないよう. 駐車なさらないようお願いいたします: kính ngữ, nhờ vả lịch sự (なさる là tôn kính).",
+       "cau_dung": "周辺住民の方の迷惑になりますので、指定の駐車場以外には駐車なさらないよう、お願いいたします。",
+       "ghi_nho": "V-ないよう＋お願（ねが）いいたします: xin vui lòng không làm V (yêu cầu, nhắc nhở lịch sự)."
+      },
+      {
+       "no": 38,
+       "cau_hoi": "林選手がオリンピックに出場できるかどうかは、今度の大会の結果( )。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "のみだ",
+         "nghia": "chỉ có...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Từ「のみだ」chỉ mang ý nghĩa giới hạn duy nhất, không thể hiện được mối quan hệ phụ thuộc vào kết quả thi đấu như yêu cầu của câu."
+        },
+        {
+         "so": 2,
+         "text": "次第だ",
+         "nghia": "tùy thuộc vào...",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Mẫu「N＋次第（しだい）だ」mang ý nghĩa phụ thuộc vào quyết định hoặc kết quả của N, rất hay đi kèm với cấu trúc「〜かどうかは」ở vế trước."
+        },
+        {
+         "so": 3,
+         "text": "にほかならない",
+         "nghia": "chính là / không gì khác ngoài...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mẫu「〜にほかならない」dùng để khẳng định chắc nịch nguyên nhân hoặc bản chất của sự việc, không dùng cho sự việc chưa ngã ngũ phụ thuộc điều kiện."
+        },
+        {
+         "so": 4,
+         "text": "でも不思議ではない",
+         "nghia": "dù có... cũng không có gì lạ",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Cụm từ này không kết hợp tự nhiên với danh từ đứng trước theo cách diễn đạt này và không diễn đạt được ý phụ thuộc điều kiện."
+        }
+       ],
+       "dap_an": 2,
+       "vi": "Việc anh Hayashi có tham dự Thế vận hội hay không tùy vào kết quả giải đấu lần này.",
+       "exp_web": "Đáp án đúng là ②: 次第だ. N次第だ: tùy thuộc vào N.",
+       "cau_dung": "林選手がオリンピックに出場できるかどうかは、今度の大会の結果次第だ。",
+       "ghi_nho": "〜かどうかはN次第（しだい）だ: liệu... hay không tùy thuộc vào N."
+      },
+      {
+       "no": 39,
+       "cau_hoi": "最近、パソコンを使っていると、突然画面が真っ暗( )。故障しているのかもしれない。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "にすることがある",
+         "nghia": "thỉnh thoảng có làm cho...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Động từ「する」là tha động từ chỉ hành động có chủ đích của con người, không phù hợp khi chủ ngữ là hiện tượng màn hình tự tắt「画面（がめん）が」."
+        },
+        {
+         "so": 2,
+         "text": "にしたところだ",
+         "nghia": "vừa mới làm cho...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Vừa dùng sai tha động từ「する」, vừa sai cấu trúc vì「〜たところだ」diễn tả hành động vừa hoàn thành tức thì, không đi với thói quen hay hiện tượng lặp lại gần đây「最近（さいきん）」."
+        },
+        {
+         "so": 3,
+         "text": "になることがある",
+         "nghia": "thỉnh thoảng bị trở nên...",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Sử dụng tự động từ「なる」để chỉ trạng thái màn hình tự biến đổi, kết hợp với「〜ことがある」để chỉ hiện tượng thỉnh thoảng lại xảy ra gần đây."
+        },
+        {
+         "so": 4,
+         "text": "になったところだ",
+         "nghia": "vừa mới trở nên...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Cấu trúc「〜たところだ」chỉ việc vừa mới xảy ra một lần trong quá khứ tức thì, mâu thuẫn với ngữ cảnh hiện tượng lặp lại nhiều lần được báo hiệu bởi「最近（さいきん）」."
+        }
+       ],
+       "dap_an": 3,
+       "vi": "Gần đây, khi dùng máy tính, thỉnh thoảng màn hình đột nhiên tối đen. Có lẽ bị hỏng.",
+       "exp_web": "Đáp án đúng là ③: になることがある. V-ることがある: thỉnh thoảng có khi. 真っ暗になる (trở nên tối đen).",
+       "cau_dung": "最近、パソコンを使っていると、突然画面が真っ暗になることがある。故障しているのかもしれない。",
+       "ghi_nho": "V-ることがある: thỉnh thoảng có khi làm V (sự việc thi thoảng xảy ra)."
+      },
+      {
+       "no": 40,
+       "cau_hoi": "あのときの友人の言葉は、夢をあきらめそうになっていた私にもう一度頑張ろうと\n( )。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "思ってくれた",
+         "nghia": "đã nghĩ cho tôi",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Dạng này có chủ ngữ của hành động nghĩ là người bạn, trong khi câu diễn tả người nảy sinh suy nghĩ cố gắng phải là bản thân tôi."
+        },
+        {
+         "so": 2,
+         "text": "思ってほしかった",
+         "nghia": "đã muốn (ai đó) nghĩ",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mẫu「〜てほしかった」diễn tả mong muốn người khác làm gì cho mình trong quá khứ, không phù hợp với ngữ cảnh lời khuyên đem lại tác động tích cực cho tôi."
+        },
+        {
+         "so": 3,
+         "text": "思わせてくれた",
+         "nghia": "đã khiến cho tôi nghĩ",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Dùng thể sai khiến「思（おも）わせる」kết hợp với「〜てくれた」để diễn tả việc lời nói của người bạn đã tạo động lực, khiến tôi nghĩ rằng mình phải cố gắng và tôi rất biết ơn vì điều đó."
+        },
+        {
+         "so": 4,
+         "text": "思わせてほしかった",
+         "nghia": "đã muốn được làm cho nghĩ",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Dạng này diễn tả việc bản thân mong muốn người khác tạo động lực cho mình nhưng thực tế không nhận được, trái ngược với câu văn bày tỏ sự hàm ơn."
+        }
+       ],
+       "dap_an": 3,
+       "vi": "Lời nói của người bạn lúc đó đã khiến tôi, người đang sắp từ bỏ ước mơ, nghĩ rằng hãy cố gắng thêm lần nữa.",
+       "exp_web": "Đáp án đúng là ③: 思わせてくれた. 思わせてくれた: khiến tôi nghĩ (使役 + くれる).",
+       "cau_dung": "あのときの友人の言葉は、夢をあきらめそうになっていた私にもう一度頑張ろうと思わせてくれた。",
+       "ghi_nho": "思（おも）わせてくれた: đã khiến cho tôi nghĩ (lời nói/hành động của đối phương mang lại tác động tích cực cho tôi)."
+      },
+      {
+       "no": 41,
+       "cau_hoi": "(会社で)\n社長「あ、さっきの会議室にペンを忘れたみたいだ。」\n秘書「では、私が取って( )。」",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "おります",
+         "nghia": "đang làm...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Từ「おります」là khiêm nhường ngữ của「ている」, dùng để chỉ trạng thái đang diễn ra chứ không diễn đạt được ý đi lấy rồi mang về của cấu trúc「〜てくる」."
+        },
+        {
+         "so": 2,
+         "text": "まいります",
+         "nghia": "sẽ đi lấy (mang về) ạ",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Hành động đi lấy mang lại là「取（と）ってくる」, khi người nói là cấp dưới thực hiện hành động này sẽ dùng khiêm nhường ngữ「〜てまいる」thành「取（と）ってまいります」."
+        },
+        {
+         "so": 3,
+         "text": "くださいます",
+         "nghia": "làm cho tôi (kính ngữ)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Từ「くださる」dùng khi người khác làm việc gì đó cho mình với thái độ tôn kính, không thể dùng cho hành động do chính người nói là thư ký thực hiện."
+        },
+        {
+         "so": 4,
+         "text": "いらっしゃいます",
+         "nghia": "đi / đến (tôn kính ngữ)",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Từ「いらっしゃる」là tôn kính ngữ dùng để nâng cao hành động của đối phương, tuyệt đối không được dùng cho hành động của bản thân người nói「私（わたし）が」."
+        }
+       ],
+       "dap_an": 2,
+       "vi": "(Ở công ty) Giám đốc: A, hình như tôi để quên cây bút ở phòng họp lúc nãy. Thư ký: Vậy tôi sẽ đi lấy ạ.",
+       "exp_web": "Đáp án đúng là ②: まいります. まいります: khiêm nhường ngữ của 行く. 取ってまいります.",
+       "cau_dung": "社長「あ、さっきの会議室にペンを忘れたみたいだ。」 秘書「では、私が取ってまいります。」",
+       "ghi_nho": "取（と）ってまいります: tôi sẽ đi lấy mang về ạ (khiêm nhường ngữ của 〜てくる)."
+      },
+      {
+       "no": 42,
+       "cau_hoi": "(電話で)\n店員「お電話ありがとうございます。さくら美容院です。」\n田中「あ、今日の7時に予約している田中ですが、ちょっと仕事が長引いていて......。できたら8時に変更して( )。」\n店員「はい、大丈夫ですよ。」",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "もらったらいかがですか",
+         "nghia": "nếu thử nhận được thì thấy thế nào",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mẫu「〜したらいかがですか」dùng để đưa ra lời khuyên hoặc gợi ý cho đối phương làm gì, không dùng để bản thân người nói đi nhờ vả người khác."
+        },
+        {
+         "so": 2,
+         "text": "もらうのではないでしょうか",
+         "nghia": "chẳng phải là sẽ nhận được hay sao",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mẫu「〜のではないでしょうか」dùng để suy đoán hoặc nêu ý kiến cá nhân một cách e dè, không dùng để tạo thành câu nhờ vả đối phương giúp đỡ."
+        },
+        {
+         "so": 3,
+         "text": "もらわなければなりませんか",
+         "nghia": "có bắt buộc phải nhận được hay không",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mẫu「〜なければなりませんか」dùng để hỏi về nghĩa vụ bắt buộc, không phù hợp với mục đích xin dời lịch hẹn dịch vụ."
+        },
+        {
+         "so": 4,
+         "text": "もらえるとありがたいんですが",
+         "nghia": "nếu được đổi giúp thì tôi rất cảm kích",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Mẫu「〜てもらえるとありがたい」kết hợp với từ nối ngập ngừng「んですが」tạo thành cách nhờ vả vô cùng nhã nhặn, lịch sự khi muốn yêu cầu đối phương giúp đỡ mình."
+        }
+       ],
+       "dap_an": 4,
+       "vi": "(Điện thoại) Nhân viên: Cảm ơn quý khách đã gọi, đây là tiệm làm đẹp Sakura. Tanaka: À, tôi là Tanaka đã đặt hẹn lúc 7 giờ hôm nay, nhưng công việc kéo dài... Nếu được thì nếu đổi sang 8 giờ được thì tôi rất cảm ơn. Nhân viên: Vâng, không sao ạ.",
+       "exp_web": "Đáp án đúng là ④: もらえるとありがたいんですが. もらえるとありがたいんですが: cách nhờ vả lịch sự, nhẹ nhàng.",
+       "cau_dung": "田中「あ、今日の7時に予約している田中ですが、ちょっと仕事が長引いていて......。できたら8時に変更してもらえるとありがたいんですが。」 店員「はい、大丈夫ですよ。」",
+       "ghi_nho": "〜てもらえるとありがたい: nếu có thể... giúp tôi thì tốt quá (cách nhờ vả lịch sự, nhã nhặn)."
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "kind": "Ngữ pháp: sắp xếp câu (★)",
+     "ja": "文の文法2(★)",
+     "instr": "次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+     "qs": [
+      {
+       "no": 43,
+       "cau_hoi": "この本の内容をきちんと ＿ ★ ＿ ＿ 多いだろう。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "それなりの",
+         "nghia": "nhất định / tương ứng",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Đứng ở ô ★ (ô thứ hai), làm định ngữ bổ nghĩa cho danh từ 知識（ちしき） ở ô thứ ba để tạo thành cụm それなりの知識（ちしき）（lượng kiến thức nhất định/tương ứng)."
+        },
+        {
+         "so": 2,
+         "text": "理解するには",
+         "nghia": "để hiểu được",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đứng ở ô thứ nhất, nối tiếp sau phó từ きちんと để tạo thành vế điều kiện mục đích きちんと理解（りかい）するには (để có thể hiểu thấu đáo)."
+        },
+        {
+         "so": 3,
+         "text": "難しいと感じる人も",
+         "nghia": "người cảm thấy khó cũng...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đứng ở ô thứ tư, kết hợp với phần sau chỗ trống để tạo thành cụm vị ngữ 難（むずか）しいと感（かん）じる人（ひと）も多（おお）いだろう (có lẽ cũng có nhiều người cảm thấy khó)."
+        },
+        {
+         "so": 4,
+         "text": "知識が求められるので",
+         "nghia": "vì đòi hỏi phải có kiến thức",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đứng ở ô thứ ba, nhận định ngữ それなりの và kết thúc bằng liên từ ので để nối vế nguyên nhân với vế kết quả ở ô thứ tư."
+        }
+       ],
+       "dap_an": 1,
+       "vi": "Để hiểu đúng nội dung cuốn sách này, cần có kiến thức tương ứng nên có lẽ nhiều người sẽ thấy khó.",
+       "exp_web": "Đáp án đúng là ①: それなりの. Thứ tự hợp lý: 理解するには → それなりの → 知識が求められるので → 難しいと感じる人も. Theo thứ tự này ô ★ là 知識が求められるので; đáp án trong dữ liệu hiện ghi ① nên cần đối chiếu với đáp án chính thức.",
+       "thu_tu": [
+        2,
+        1,
+        4,
+        3
+       ],
+       "cau_dung": "この本の内容をきちんと理解するにはそれなりの知識が求められるので難しいと感じる人も多いだろう。",
+       "ghi_nho": "それなりの＋Danh từ: tương xứng, nhất định; 〜には…が求（もと）められる: để... thì đòi hỏi/cần có..."
+      },
+      {
+       "no": 44,
+       "cau_hoi": "石油は、自動車や航空機などの ＿ ★ ＿ ＿ 原料としても利用されている。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "使われる",
+         "nghia": "được sử dụng",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Đứng ở ô ★ (ô thứ hai), đi sau 燃料（ねんりょう）として và đi trước だけでなく để tạo thành cấu trúc 〜として使（つか）われるだけでなく (không chỉ được dùng làm...)."
+        },
+        {
+         "so": 2,
+         "text": "だけでなく",
+         "nghia": "không chỉ...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đứng ở ô thứ ba, đóng vai trò liên kết cấu trúc không chỉ... mà còn (〜だけでなく〜としても)."
+        },
+        {
+         "so": 3,
+         "text": "プラスチック製品を作る",
+         "nghia": "sản xuất các sản phẩm nhựa",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đứng ở ô thứ tư, làm mệnh đề định ngữ bổ nghĩa trực tiếp cho danh từ 原料（げんりょう） ngay sau chỗ trống để tạo thành cụm 作（つく）る原料（げんりょう） (nguyên liệu để sản xuất)."
+        },
+        {
+         "so": 4,
+         "text": "燃料として",
+         "nghia": "với vai trò là nhiên liệu",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đứng ở ô thứ nhất, nối tiếp sau cụm danh từ 航空機（こうくうき）などの để chỉ mục đích sử dụng."
+        }
+       ],
+       "dap_an": 1,
+       "vi": "Dầu mỏ không chỉ được dùng làm nhiên liệu cho ô tô, máy bay mà còn được dùng làm nguyên liệu sản xuất đồ nhựa.",
+       "exp_web": "Đáp án đúng là ①: 使われる. Thứ tự hợp lý: 燃料として → 使われる → だけでなく → プラスチック製品を作る. Theo thứ tự này ô ★ là だけでなく; đáp án trong dữ liệu hiện ghi ① nên cần đối chiếu với đáp án chính thức.",
+       "thu_tu": [
+        4,
+        1,
+        2,
+        3
+       ],
+       "cau_dung": "石油は、自動車や航空機などの燃料として使われるだけでなくプラスチック製品を作る原料としても利用されている。",
+       "ghi_nho": "〜だけでなく〜も: không chỉ... mà còn...; 〜として使（つか）われる: được sử dụng như là..."
+      },
+      {
+       "no": 45,
+       "cau_hoi": "東鉄道竹山線内にある二つの信号機が故障しており、大事故が、\n＿ ＿ ★ ＿ 明らかになった。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "起きかねない",
+         "nghia": "có nguy cơ xảy ra",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đứng ở ô thứ nhất, đi sau chủ ngữ 大事故（だいじこ）が và bổ nghĩa cho cụm từ chỉ trạng thái phía sau theo cấu trúc động từ bỏ ます cộng かねない."
+        },
+        {
+         "so": 2,
+         "text": "続いていたことが",
+         "nghia": "việc đã tiếp diễn",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đứng ở ô thứ tư, làm vị ngữ cho trạng thái và đi kèm hình thức danh từ hóa ことが để nối với cụm 明（あき）らかになった ở cuối câu."
+        },
+        {
+         "so": 3,
+         "text": "状態が",
+         "nghia": "trạng thái",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Đứng ở ô ★ (ô thứ ba), nhận định ngữ 危険（きけん）な ở ô thứ hai và làm chủ ngữ đi với trợ từ が cho vị ngữ 続（つづ）いていた ở ô thứ tư."
+        },
+        {
+         "so": 4,
+         "text": "危険な",
+         "nghia": "nguy hiểm",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đứng ở ô thứ hai, là tính từ đuôi な bổ nghĩa trực tiếp cho danh từ 状態（じょうたい） ở ô thứ ba."
+        }
+       ],
+       "dap_an": 3,
+       "vi": "Hai đèn tín hiệu trên tuyến Takeyama của đường sắt Higashi bị hỏng và đã rõ rằng trạng thái nguy hiểm có thể gây tai nạn lớn đã kéo dài.",
+       "exp_web": "Đáp án đúng là ③: 状態が. Thứ tự đúng: 起きかねない → 危険な → 状態が → 続いていたことが. Ô ★ là 状態が.",
+       "thu_tu": [
+        1,
+        4,
+        3,
+        2
+       ],
+       "cau_dung": "東鉄道竹山線内にある二つの信号機が故障しており、大事故が起きかねない危険な状態が続いていたことが明らかになった。",
+       "ghi_nho": "〜かねない: có nguy cơ xảy ra việc xấu; 〜ことが明（あき）らかになる: việc... được làm sáng tỏ."
+      },
+      {
+       "no": 46,
+       "cau_hoi": "(インタビューで)\n「店長になって最初の1年間は大変でした。店長になった ＿ ＿ ★ ＿ 、と悩むこともありました。」",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "といっても",
+         "nghia": "dẫu nói là...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đứng ở ô thứ nhất, nối tiếp sau cụm 店長（てんちょう）になった để tạo thành cấu trúc 〜といっても (dẫu nói là... nhưng thực tế thì)."
+        },
+        {
+         "so": 2,
+         "text": "ばかりで",
+         "nghia": "chỉ toàn là...",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Đứng ở ô ★ (ô thứ ba), đi sau わからないこと ở ô thứ hai để tạo thành cụm 〜ばかりで (chỉ toàn những điều không biết), nêu lý do cho sự trăn trở ở phía sau."
+        },
+        {
+         "so": 3,
+         "text": "わからないこと",
+         "nghia": "những điều chưa biết",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đứng ở ô thứ hai, đi sau ngữ pháp といっても và kết hợp với trợ từ ばかりで ở ô thứ ba."
+        },
+        {
+         "so": 4,
+         "text": "自分でいいのか",
+         "nghia": "liệu bản thân có ổn/xứng đáng không",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đứng ở ô thứ tư, đặt ngay trước trợ từ trích dẫn と để thể hiện nội dung của nỗi băn khoăn 自（じ）分（ぶん）でいいのかと悩（なや）む (trăn trở liệu bản thân có đảm đương được không)."
+        }
+       ],
+       "dap_an": 2,
+       "vi": "(Phỏng vấn) \"Năm đầu tiên sau khi làm cửa hàng trưởng thật vất vả. Tuy nói là cửa hàng trưởng nhưng mới nhậm chức nên có nhiều điều chưa biết, tôi cũng có lúc băn khoăn không biết mình có xứng đáng không.\"",
+       "exp_web": "Đáp án đúng là ②: ばかりで. Thứ tự đúng: といっても → ばかりで → わからないこと... Cách đọc đúng của câu: 店長になったといっても、(店長になった)ばかりでわからないことだらけで、自分でいいのか. Với các lựa chọn đã cho, thứ tự là といっても → わからないこと → ばかりで → 自分でいいのか. Ô ★ là ばかりで.",
+       "thu_tu": [
+        1,
+        3,
+        2,
+        4
+       ],
+       "cau_dung": "店長になって最初の1年間は大変でした。店長になったといってもわからないことばかりで、自分でいいのか、と悩むこともありました。",
+       "ghi_nho": "〜といっても: dẫu nói là... nhưng; N＋ばかりで: chỉ toàn là N; 自（じ）分（ぶん）でいいのかと悩（なや）む: trăn trở liệu bản thân có ổn không."
+      },
+      {
+       "no": 47,
+       "cau_hoi": "家を買うことについて ＿ ＿ ★ ＿ 簡単に引っ越せないのが嫌だと言っている。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "夫は",
+         "nghia": "chồng tôi thì",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đứng ở ô thứ hai, nhận định ngữ 否定的な（ひていてきな） ở ô thứ nhất và làm chủ ngữ mang trợ từ は cho vị ngữ 言（い）っている ở cuối câu."
+        },
+        {
+         "so": 2,
+         "text": "買ってしまうと",
+         "nghia": "một khi lỡ mua rồi thì",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đứng ở ô thứ tư, kết hợp với 一度（いちど） ở ô thứ ba để tạo thành vế điều kiện giả định 一度（いちど）〜てしまうと (một khi đã lỡ... thì)."
+        },
+        {
+         "so": 3,
+         "text": "否定的な",
+         "nghia": "có tính phản đối",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đứng ở ô thứ nhất, là tính từ đuôi な đi sau 家（いえ）を買（か）うことについて và bổ nghĩa trực tiếp cho danh từ 夫（おっと） ở ô thứ hai."
+        },
+        {
+         "so": 4,
+         "text": "一度",
+         "nghia": "một khi",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Đứng ở ô ★ (ô thứ ba), là phó từ đi cùng thể điều kiện 〜てしまうと ở ô thứ tư để nhấn mạnh ý một khi đã mua nhà thì khó chuyển đi."
+        }
+       ],
+       "dap_an": 4,
+       "vi": "Về việc mua nhà, chồng tôi phản đối, nói rằng một khi đã mua thì không thể chuyển nhà dễ dàng nên không thích.",
+       "exp_web": "Đáp án đúng là ④: 一度. Thứ tự đúng: 否定的な → 夫は → 一度 → 買ってしまうと. Ô ★ là 一度.",
+       "thu_tu": [
+        3,
+        1,
+        4,
+        2
+       ],
+       "cau_dung": "家を買うことについて否定的な夫は、一度買ってしまうと簡単に引っ越せないのが嫌だと言っている。",
+       "ghi_nho": "一度（いちど）〜たら／〜と: một khi đã... thì...; 〜に否定的（ひていてき）だ: có thái độ phản đối đối với..."
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "kind": "Ngữ pháp: điền vào đoạn văn",
+     "ja": "文章の文法",
+     "instr": "次の文章を読んで、文章全体の内容を考えて、（48）から（51）の中に入る最もよいものを、1・2・3・4から一つ選びなさい。",
+     "qs": [
+      {
+       "no": 48,
+       "cau_hoi": "",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "実は",
+         "nghia": "thực ra là",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Phó từ 実（じつ）は được dùng để hé lộ sự thật, giải thích nguyên nhân cốt lõi vì sao tắm suối nước nóng sai cách lại tạo gánh nặng cho cơ thể."
+        },
+        {
+         "so": 2,
+         "text": "一方で",
+         "nghia": "mặt khác / ngược lại",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Cụm 一（いっ）方（ぽう）で dùng để nêu ra một mặt đối lập hoặc một khía cạnh song song khác, không phù hợp để giải thích bản chất cho hiện tượng vừa nêu."
+        },
+        {
+         "so": 3,
+         "text": "しかも",
+         "nghia": "hơn nữa / thêm vào đó",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Liên từ しかも dùng để bổ sung thông tin cùng chiều, không dùng để mở đầu lời giải thích cho nghịch lý ở câu trước."
+        },
+        {
+         "so": 4,
+         "text": "ちなみに",
+         "nghia": "nhân tiện / tiện đây",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Từ ちなみに dùng để bổ sung thông tin phụ bên lề, không hợp ngữ cảnh cần đưa ra lời giải thích then chốt cho vấn đề."
+        }
+       ],
+       "dap_an": 1,
+       "passage": 2,
+       "vi": "Cả câu trước (nhiều người nói ngâm xong còn mệt hơn) và câu sau (thực ra, tắm sai cách thì gây gánh nặng) đều nói về sự thật ít ai biết, nên chọn 実は.",
+       "exp_web": "Đáp án đúng là ①: 実は. 実は: thực ra là (nêu sự thật bất ngờ để giải thích).",
+       "cau_dung": "実は、温泉は入り方を間違えると体に負担をかけてしまうのです。",
+       "can_cu": "ただ、温泉に入って、元気になるどころか逆に疲れてしまったという声を聞くことも少なくありません。実は、温泉は入り方を間違えると体に負担をかけてしまうのです。",
+       "ghi_nho": "実（じつ）は: thực ra là (dùng để giải thích bản chất thực sự); 体（からだ）に負担（ふたん）をかける: gây gánh nặng cho cơ thể."
+      },
+      {
+       "no": 49,
+       "cau_hoi": "",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "するからです",
+         "nghia": "vì làm...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đuôi câu 〜からです dùng để giải thích nguyên nhân, không thể đi liền sau phó từ chỉ mệnh lệnh hoặc yêu cầu 必ず（かならず）."
+        },
+        {
+         "so": 2,
+         "text": "するのでしょう",
+         "nghia": "chắc là sẽ làm...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đuôi câu 〜のでしょう dùng để suy đoán, không phù hợp với tính chất của bài viết hướng dẫn độc giả thực hiện thao tác đúng."
+        },
+        {
+         "so": 3,
+         "text": "するつもりです",
+         "nghia": "dự định làm...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đuôi câu 〜つもりです thể hiện ý định của bản thân người nói, không dùng để đưa ra lời khuyên hay yêu cầu đối với người đọc."
+        },
+        {
+         "so": 4,
+         "text": "するようにしてください",
+         "nghia": "xin hãy chú ý làm...",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Mẫu câu 〜ようにしてください là lời khuyên bảo, nhắc nhở lịch sự (xin hãy cố gắng làm...), kết hợp ăn khớp với phó từ 必ず（かならず） đứng trước."
+        }
+       ],
+       "dap_an": 4,
+       "passage": 2,
+       "vi": "Đoạn nói về cách làm đúng, nhắc nhở người đọc: \"Trước khi vào bồn hãy nhất định dội nước\".",
+       "exp_web": "Đáp án đúng là ④: するようにしてください. 〜するようにしてください: hãy cố gắng làm (lời khuyên, chỉ dẫn).",
+       "cau_dung": "お湯に入る前には必ず「かけ湯」をするようにしてください。",
+       "can_cu": "「かけ湯」には、お湯の温度や温泉の成分に体を慣れさせるといった重要な役割があります。お湯に入る前には必ず「かけ湯」をするようにしてください。",
+       "ghi_nho": "必ず（かならず）〜ようにしてください: nhất định hãy cố gắng/chú ý làm... (lời khuyên, chỉ dẫn lịch sự)."
+      },
+      {
+       "no": 50,
+       "cau_hoi": "。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "かけたとします",
+         "nghia": "giả sử là đã gây ra",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Cấu trúc 〜としたら／〜とします mang ý nghĩa giả định tình huống, không phù hợp để trình bày một nguy cơ hay hiện tượng khách quan."
+        },
+        {
+         "so": 2,
+         "text": "かけることもあります",
+         "nghia": "cũng có khi gây ra",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Cấu trúc động từ thể từ điển đi với こともある diễn đạt khả năng thỉnh thoảng có thể xảy ra, làm tiền đề tự nhiên cho lời khuyên rửa sạch da ở câu tiếp theo."
+        },
+        {
+         "so": 3,
+         "text": "かけたと思います",
+         "nghia": "tôi nghĩ là đã gây ra",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Cách diễn đạt thì quá khứ đi với と思（おも）います thể hiện suy đoán chủ quan về việc đã qua, không phù hợp khi trình bày kiến thức phổ thông."
+        },
+        {
+         "so": 4,
+         "text": "かけることにあります",
+         "nghia": "nằm ở việc gây ra",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Cấu trúc 〜ことにある dùng để nêu lý do, mục đích hoặc cốt lõi vấn đề (chính là ở chỗ...), không đúng với ý nghĩa cảnh báo nguy cơ kích ứng da."
+        }
+       ],
+       "dap_an": 2,
+       "passage": 2,
+       "vi": "Câu này nói thành phần suối có khi gây gánh nặng cho da (khả năng xảy ra), câu sau mới có \"Vì vậy khi ngâm suối axit...\".",
+       "exp_web": "Đáp án đúng là ②: かけることもあります. かけることもあります: cũng có khi gây (gánh nặng). 〜ことがある: có lúc.",
+       "cau_dung": "温泉の成分が肌に負担をかけることもあります。",
+       "can_cu": "温泉の成分が肌に負担をかけることもあります。ですから、刺激の強い酸性の温泉に入ったときや、肌への刺激が強いと感じたときは、最後に温泉ではないお湯や水を体にかけ、肌に残った温泉の成分を流しましょう。",
+       "ghi_nho": "V-る＋こともある: cũng có khi / thỉnh thoảng có lúc...; 負担（ふたん）をかける: gây gánh nặng."
+      },
+      {
+       "no": 51,
+       "cau_hoi": "。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "疲れてしまい",
+         "nghia": "lại bị mệt và...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Hình thức thể lửng 〜てしまい chỉ đơn thuần liệt kê hành động hoặc nêu nguyên nhân lửng, không tạo thành mệnh đề điều kiện liên kết với đánh giá もったいない ở phía sau."
+        },
+        {
+         "so": 2,
+         "text": "疲れてしまったのが",
+         "nghia": "việc lại bị mệt thì...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Dạng danh từ hóa 〜てしまったのが thường làm chủ ngữ cho sự việc cụ thể đã diễn ra, không phù hợp để diễn đạt một tình huống giả định đáng tiếc đi kèm câu cảm thán もったいない."
+        },
+        {
+         "so": 3,
+         "text": "疲れてしまっては",
+         "nghia": "nếu mà lại bị mệt thì...",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Cấu trúc 〜ては／〜てしまっては diễn đạt ý nghĩa nếu để việc gì đó xảy ra thì dẫn đến kết quả xấu hoặc đáng tiếc, rất tự nhiên khi đi cùng đánh giá もったいない (uổng phí/lãng phí)."
+        },
+        {
+         "so": 4,
+         "text": "疲れてしまうばかりで",
+         "nghia": "chỉ toàn lại bị mệt...",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Cấu trúc 〜ばかりで diễn tả ý chỉ toàn là việc gì đó, không tạo thành mối quan hệ điều kiện với tính từ đánh giá ở vế sau."
+        }
+       ],
+       "dap_an": 3,
+       "passage": 2,
+       "vi": "\"Mất công đi giải tỏa mệt mỏi mà lại ... thì uổng\": chỗ trống là điều kiện dẫn đến câu \"もったいない\".",
+       "exp_web": "Đáp án đúng là ③: 疲れてしまっては. 疲れてしまっては: nếu lại mệt thêm thì (thì thật uổng). Dạng 〜ては diễn đạt điều kiện xấu.",
+       "cau_dung": "せっかく疲れをとりに温泉に行ったのに、疲れてしまってはもったいないですよね。",
+       "can_cu": "せっかく疲れをとりに温泉に行ったのに、疲れてしまってはもったいないですよね。正しい入り方で日ごろの疲れがとれますように。",
+       "ghi_nho": "〜ては／〜てしまっては: nếu mà... thì (kết quả xấu/đáng tiếc); もったいない: lãng phí, uổng công."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "dokkai",
+   "label": "読解",
+   "mondai": [
+    {
+     "n": 10,
+     "kind": "Đọc hiểu đoạn ngắn",
+     "ja": "内容理解(短文)",
+     "instr": "次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。",
+     "qs": [
+      {
+       "no": 52,
+       "cau_hoi": "インタビューについて、筆者の考えに合うのはどれか。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "準備したものから離れて、相手の話をよく聞くことが重要だ。",
+         "nghia": "Tạm gác lại những gì đã chuẩn bị và tập trung lắng nghe kỹ đối phương là điều quan trọng.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Tác giả khẳng định khi bước vào phỏng vấn thực tế thì phải tạm thời gác bỏ những gì đã chuẩn bị（準備（じゅんび）で得（え）たものをすべて捨（す）てなくてはならない）và lắng nghe đối phương một cách nghiêm túc, sâu sắc（相手（あいて）の話（はなし）を真剣（しんけん）に深（ふか）く聞（き）く）."
+        },
+        {
+         "so": 2,
+         "text": "準備した質問に沿って、相手から大事なメッセージを引き出すことが重要だ。",
+         "nghia": "Đi theo các câu hỏi đã chuẩn bị để khơi gợi thông điệp quan trọng từ đối phương là điều quan trọng.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài viết nhấn mạnh một cuộc phỏng vấn tốt là khi ta thậm chí quên đi câu hỏi tiếp theo（次（つぎ）の質問（しつもん）を忘（わす）れて）để tập trung lắng nghe đối phương, trái ngược với việc chỉ chăm chăm bám sát những câu hỏi đã chuẩn bị."
+        },
+        {
+         "so": 3,
+         "text": "相手の話をしっかり聞くことが大切なので、準備をする必要はない。",
+         "nghia": "Lắng nghe kỹ câu chuyện của đối phương là quan trọng nên không cần phải chuẩn bị.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đoạn đầu bài đọc khẳng định việc chuẩn bị cũng quan trọng（準備（じゅんび）も重要（じゅうよう）だが）, tác giả chỉ khuyên tạm gác lại những điều đã chuẩn bị khi bước vào phỏng vấn thực tế chứ không nói không cần chuẩn bị."
+        },
+        {
+         "so": 4,
+         "text": "相手から素晴らしい言葉を引き出すには、準備しすぎないほうがいい。",
+         "nghia": "Để khơi gợi những lời nói tuyệt vời từ đối phương thì không nên chuẩn bị quá nhiều.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Tác giả không hề khuyên không nên chuẩn bị quá nhiều（準備（じゅんび）しすぎないほうがいい）, mà chỉ nói khi vào phỏng vấn thật thì cần tạm gác lại những gì đã chuẩn bị để toàn tâm lắng nghe đối phương."
+        }
+       ],
+       "dap_an": 1,
+       "passage": 3,
+       "vi": "Tác giả nói khi phỏng vấn thật phải bỏ hết những gì đã chuẩn bị và lắng nghe đối phương.",
+       "exp_web": "Đáp án đúng là ①: 準備したものから離れて、相手の話をよく聞くことが重要だ。. Chọn 1: 準備したものから離れて、相手の話をよく聞くことが重要だ.",
+       "can_cu": "実際のインタビューの場面になったら、いったんその準備で得たものをすべて捨てなくてはならない。そして、相手の話を真剣に深く聞き、その人が何を言わんとしているのか、丸ごと捉えて、そこで出てきた素晴らしい言葉、豊かな言葉、言葉に込められた大事なメッセージをしっかりとつかむことこそが必要なのだ。",
+       "ghi_nho": "～てこそ: chỉ khi... mới thật sự; 言（い）わんとする: định nói / muốn nói; 丸（まる）ごと: trọn vẹn, toàn bộ."
+      },
+      {
+       "no": 53,
+       "cau_hoi": "「緑山牧場チーズ詰め合わせ」を社内販売で購入したい社員は、期日までに営業課にメールで申し込んだあと、どうすればいいか。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "経理課で支払いをして受け取る。",
+         "nghia": "Thanh toán và nhận hàng tại phòng Kế toán.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Thông thường việc bán hàng nội bộ đúng là thực hiện ở phòng Kế toán（経理課（けいりか））, nhưng email thông báo lần này việc thanh toán và nhận hàng được chuyển sang phòng Kinh doanh（営業課（えいぎょうか））."
+        },
+        {
+         "so": 2,
+         "text": "経理課で支払いをして、営業課で受け取る。",
+         "nghia": "Thanh toán tại phòng Kế toán và nhận hàng tại phòng Kinh doanh.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Email thông báo nhận hàng ngay tại chỗ khi trả tiền（代金（だいきん）と引き換え（ひきかえ）に、その場（ば）で商品（しょうひん）をお渡し（わたし）します）tại phòng Kinh doanh, chứ không thanh toán một nơi rồi sang nơi khác nhận."
+        },
+        {
+         "so": 3,
+         "text": "営業課で支払いをして受け取る。",
+         "nghia": "Thanh toán và nhận hàng tại phòng Kinh doanh.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Email ghi rõ lần này việc thanh toán và giao hàng được thực hiện ở phòng Kinh doanh（今回（こんかい）は営業課（えいぎょうか）で行（おこな）います）và nhận hàng ngay tại chỗ khi trả tiền（代金（だいきん）と引き換え（ひきかえ）に、その場（ば）で商品（しょうひん）をお渡し（わたし）します）."
+        },
+        {
+         "so": 4,
+         "text": "営業課で支払いをして、経理課で受け取る。",
+         "nghia": "Thanh toán tại phòng Kinh doanh và nhận hàng tại phòng Kế toán.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Cả việc thanh toán lẫn giao nhận đều diễn ra đồng thời tại phòng Kinh doanh（営業課（えいぎょうか））, phòng Kế toán không đảm nhận khâu nào trong đợt này."
+        }
+       ],
+       "dap_an": 3,
+       "passage": 4,
+       "vi": "Mua nội bộ: đăng ký qua email cho phòng Kinh doanh, sau đó thanh toán và nhận hàng tại phòng Kinh doanh (lần này không phải phòng Kế toán).",
+       "exp_web": "Đáp án đúng là ③: 営業課で支払いをして受け取る。. Chọn 3: 営業課で支払いをして受け取る.",
+       "can_cu": "通常、社内販売の支払いと商品のお渡しは経理課で行っていますが、今回は営業課で行います。代金と引き換えに、その場で商品をお渡しします。",
+       "ghi_nho": "～と引き換え（ひきかえ）に: đổi lấy, trao đổi đồng thời; 各位（かくい）: kính gửi các vị; 詰め合わせ（つめあわせ）: gói / hộp quà tổng hợp."
+      },
+      {
+       "no": 54,
+       "cau_hoi": "鳥の記憶について、筆者の説明に合うのはどれか。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "何度も見たものを重要だと判断して記憶していく。",
+         "nghia": "Phán đoán thứ nhìn thấy nhiều lần là quan trọng rồi ghi nhớ.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài viết không hề nói chim ghi nhớ những gì nhìn thấy nhiều lần（何度（なんど）も見（み）たもの）, mà giải thích chúng đánh giá xem điều đó có quan trọng với cuộc sống của mình hay không để ưu tiên ghi nhớ."
+        },
+        {
+         "so": 2,
+         "text": "生活する場がちがっても、同じものを記憶していく。",
+         "nghia": "Dù nơi sinh sống khác nhau thì vẫn ghi nhớ những thứ giống nhau.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài đọc nêu rõ giữa môi trường hoang dã và nuôi nhốt thì những thứ được coi là quan trọng sẽ thay đổi rất nhiều（重要（じゅうよう）と判断（はんだん）されるものも大きく（おおきく）変わって（かわって）きます）, tức đối tượng ghi nhớ sẽ khác nhau."
+        },
+        {
+         "so": 3,
+         "text": "生活に重要なものを選んで記憶していく。",
+         "nghia": "Chọn lọc và ghi nhớ những thứ quan trọng đối với đời sống của mình.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Đoạn văn nêu rõ loài chim nhận biết thứ có quan trọng đối với cuộc sống của mình hay không（生活（せいかつ）にとって重要（じゅうよう）なものかどうかを見分け（みわけ））và vừa sống vừa ưu tiên ghi nhớ những thứ cần thiết（必要（ひつよう）なものを優先的（ゆうせんてき）に記憶（きおく）しながら）."
+        },
+        {
+         "so": 4,
+         "text": "生活に重要なものでも、次第に記憶から消えていく。",
+         "nghia": "Ngay cả thứ quan trọng với đời sống thì dần dần cũng biến mất khỏi trí nhớ.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài đọc chỉ ra rằng những thứ không được phán đoán là quan trọng mới dần dần biến mất khỏi trí nhớ（重要（じゅうよう）と判断（はんだん）されなかったものは、どんどん記憶（きおく）のなかから消えて（きえて）いきます）, chứ không phải thứ quan trọng."
+        }
+       ],
+       "dap_an": 3,
+       "passage": 5,
+       "vi": "Chim chọn những thứ quan trọng với đời sống để ghi nhớ; thứ không quan trọng thì quên dần.",
+       "exp_web": "Đáp án đúng là ③: 生活に重要なものを選んで記憶していく。. Chọn 3: 生活に重要なものを選んで記憶していく.",
+       "can_cu": "鳥は日常的に目であたりを観察し、自身の生活にとって重要なものかどうかを見分け、必要なものを優先的に記憶しながら暮らしています。",
+       "ghi_nho": "見分（みわ）ける: phân biệt, nhận biết; 優先的（ゆうせんてき）に: một cách ưu tiên; 次第（しだい）に: dần dần."
+      },
+      {
+       "no": 55,
+       "cau_hoi": "この文書で最も伝えたいことは何か。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "「資源ごみ」として出す衣類・布類の量を減らしてほしい。",
+         "nghia": "Muốn người dân giảm bớt lượng quần áo, vải vóc vứt ra dưới dạng rác tài nguyên.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Thông báo không hề yêu cầu giảm bớt lượng quần áo hay vải vóc đem vứt（量（りょう）を減らして（へらして）ほしい）, mà chỉ yêu cầu người dân vứt đúng vào ngày quy định để tái chế tài nguyên."
+        },
+        {
+         "so": 2,
+         "text": "「資源ごみ」の回収日に「可燃ごみ」を出さないでほしい。",
+         "nghia": "Mong người dân không vứt rác cháy được vào ngày thu gom rác tài nguyên.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Vấn đề thực tế đang xảy ra là người dân vứt quần áo và vải vóc vào ngày thu gom rác cháy được（「可燃（かねん）ごみ」の回収日（かいしゅうび）に衣類（いるい）・布類（ぬのるい）が多く（おおく）出されて（だされて）いる）, phương án này bị đảo ngược nội dung bị nhắc nhở."
+        },
+        {
+         "so": 3,
+         "text": "衣類・布類は、「資源ごみ」の回収日に出してほしい。",
+         "nghia": "Mong người dân vứt quần áo, vải vóc vào ngày thu gom rác tài nguyên.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Văn bản thông báo quy định của thành phố là quần áo, vải vóc phải vứt vào ngày rác tài nguyên thứ Ba hàng tuần（毎週（まいしゅう）火曜日（かようび）の「資源（しげん）ごみ」の回収日（かいしゅうび）に出す（だす）ことになっています）và đề nghị người dân hãy vứt đúng ngày quy định（決められた（きめられた）回収日（かいしゅうび）に出して（だして）ください）."
+        },
+        {
+         "so": 4,
+         "text": "衣類・布類は、新しく設置した回収ボックスに出してほしい。",
+         "nghia": "Mong người dân vứt quần áo, vải vóc vào các thùng thu gom mới được lắp đặt.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Thùng thu gom đặt ở 8 cơ sở công cộng chỉ là một hình thức thu gom bổ sung（回収（かいしゅう）ボックスでも回収（かいしゅう）しています）, văn bản không nói đây là thùng mới đặt và cũng không bắt buộc phải đem ra đó."
+        }
+       ],
+       "dap_an": 3,
+       "passage": 6,
+       "vi": "Văn bản nhắc quần áo, vải phải vứt vào ngày thu gom \"rác tái chế\", không phải rác cháy được.",
+       "exp_web": "Đáp án đúng là ③: 衣類・布類は、「資源ごみ」の回収日に出してほしい。. Chọn 3: 衣類・布類は、「資源ごみ」の回収日に出してほしい.",
+       "can_cu": "しかし、市の規則では、衣類・布類は毎週火曜日の「資源ごみ」の回収日に出すことになっています。資源を有効に活用するため、決められた回収日に出してください。",
+       "ghi_nho": "可燃（かねん）ごみ: rác cháy được; 資源（しげん）ごみ: rác tái chế / rác tài nguyên; 有効（ゆうこう）に活用（かつよう）する: tận dụng hiệu quả."
+      },
+      {
+       "no": 56,
+       "cau_hoi": "筆者は、<u>ひと</u>と出会うことによってどうなると述べているか。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "見えない枠が変なものだと気づく。",
+         "nghia": "Nhận ra chiếc khung vô hình là một thứ kỳ quặc.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài đọc viết ban đầu ta cảm thấy người kia kỳ quặc（変（へん）なひとに思える（おもえる））, và chính nhờ cảm giác đó mà ta nhận thức được khuôn khổ của bản thân, chứ không nói khuôn khổ đó là thứ kỳ lạ."
+        },
+        {
+         "so": 2,
+         "text": "自分をしばっていた考え方に気づく。",
+         "nghia": "Nhận ra cách suy nghĩ đã từng trói buộc bản thân.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Tác giả giải thích khi gặp người không cùng quan niệm với mình, ta mới ý thức được điều mình từng cho là hiển nhiên（自分（じぶん）があたりまえだと思っていた（おもっていた）ことを自覚（じかく）する）và nhìn thấy được chiếc khung vô hình từng trói buộc bản thân（見えない（みえない）枠（わく）として自分（じぶん）をしばっていたこと）."
+        },
+        {
+         "so": 3,
+         "text": "自分の常識が間違いだったと気づく。",
+         "nghia": "Nhận ra lẽ thường của mình là sai lầm.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Tác giả chỉ nói ta tự nhận thức được lẽ thường của mình và nhìn thấy được chiếc khung vô hình（見えない（みえない）枠（わく）が見える（みえる）ようになる）, chứ không hề nói lẽ thường đó là sai lầm（間違い（まちがい）だった）."
+        },
+        {
+         "so": 4,
+         "text": "ほかのひとの常識は理解できないと気づく。",
+         "nghia": "Nhận ra rằng không thể thấu hiểu được lẽ thường của người khác.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài đọc không bàn về việc không thể hiểu được người khác, mà nhấn mạnh vào việc gặp người khác biệt sẽ giúp ta tự nhận thức và nhìn ra khuôn khổ suy nghĩ của chính mình."
+        }
+       ],
+       "dap_an": 2,
+       "passage": 7,
+       "vi": "Gặp người không chia sẻ lẽ thường của mình, ta nhận ra khuôn khổ vô hình đã trói buộc mình.",
+       "exp_web": "Đáp án đúng là ②: 自分をしばっていた考え方に気づく。. Chọn 2: 自分をしばっていた考え方に気づく.",
+       "can_cu": "だけど、それが変だと感じることで、はじめて、自分があたりまえだと思っていたことを自覚するようになる。見えない枠が見えるようになる。",
+       "ghi_nho": "自覚（じかく）する: tự nhận thức, tự nhận ra; 枠（わく）: khuôn khổ, giới hạn; 縛（しば）る: trói buộc, ràng buộc."
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "kind": "Đọc hiểu đoạn trung",
+     "ja": "内容理解(中文)",
+     "instr": "次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。",
+     "qs": [
+      {
+       "no": 57,
+       "cau_hoi": "<u>そのようなとき</u>とはどのようなときか。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "努力や練習が不足して、結果が出ていないとき",
+         "nghia": "Khi thiếu nỗ lực và luyện tập nên không ra kết quả.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Đoạn trước tác giả nêu trường hợp thiếu nỗ lực là do năng lực hiện tại, còn cụm 「そのようなとき」 thay thế cho vế ngay trước: đã làm đúng và đi đúng hướng nhưng chưa có kết quả."
+        },
+        {
+         "so": 2,
+         "text": "どのような結果を出せばいいか分からないとき",
+         "nghia": "Khi không biết nên đưa ra kết quả như thế nào.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài đọc không hề nhắc đến việc không biết mình cần đưa ra kết quả gì, mà nói về việc đang nỗ lực đúng hướng nhưng chưa có thành quả."
+        },
+        {
+         "so": 3,
+         "text": "実力があっても、結果につながらないとき",
+         "nghia": "Khi dù có thực lực nhưng không dẫn đến kết quả.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Tác giả nhấn mạnh nếu kéo dài ba năm không ra kết quả thì đó chính là do bản thân thiếu thực lực（じつりょく）, phương án này diễn đạt sai lập luận của bài."
+        },
+        {
+         "so": 4,
+         "text": "やるべきことをやっても、結果につながらないとき",
+         "nghia": "Khi đã làm những việc nên làm nhưng vẫn không dẫn đến kết quả.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Khớp hoàn toàn với câu liền trước: việc đang làm không hề sai và phương hướng cũng đúng đắn nhưng vẫn chưa đạt được thành quả hay kết quả."
+        }
+       ],
+       "dap_an": 4,
+       "passage": 8,
+       "vi": "そのようなとき: lúc việc mình làm không sai, hướng đi cũng đúng nhưng vẫn không có thành quả.",
+       "exp_web": "Đáp án đúng là ④: やるべきことをやっても、結果につながらないとき. Chọn 4: やるべきことをやっても、結果につながらないとき.",
+       "can_cu": "やっていることは間違っていないし、方向性も正しい。それでも成果が出ていないときこそが、「不調」ということになります。",
+       "ghi_nho": "不調（ふちょう）：Tình trạng phong độ kém, sa sút."
+      },
+      {
+       "no": 58,
+       "cau_hoi": "筆者によると、不調のときはどうすればいいか。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "原因を考えて新しいやり方を取り入れる。",
+         "nghia": "Suy nghĩ nguyên nhân và áp dụng cách làm mới.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Việc học chiến thuật mới là giải pháp khi thiếu năng lực, còn khi rơi vào tình trạng phong độ kém thì tác giả khuyên đổi tâm trạng chứ không phải đổi phương pháp làm việc."
+        },
+        {
+         "so": 2,
+         "text": "結果がすぐに出ることから始める。",
+         "nghia": "Bắt đầu từ những việc cho ra kết quả ngay.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Tác giả khuyên bắt đầu từ việc nhỏ để thay đổi tâm trạng, hoàn toàn không nói phải bắt đầu từ những việc mau chóng ra kết quả."
+        },
+        {
+         "so": 3,
+         "text": "気分が変わるようなことをする。",
+         "nghia": "Làm những việc giúp thay đổi tâm trạng.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Trùng khớp với lời khuyên trong bài: khi phong độ kém thì trước hết phải thay đổi tâm trạng（きぶんをかえる）, làm những việc nhỏ mới mẻ trong sinh hoạt để tinh thần không bế tắc."
+        },
+        {
+         "so": 4,
+         "text": "生活を大きく変化させる。",
+         "nghia": "Làm cuộc sống thay đổi một cách to lớn.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Trái ngược với bài đọc, tác giả nhấn mạnh không làm việc lớn đột ngột mà nên bắt đầu từ những việc nhỏ trong đời sống."
+        }
+       ],
+       "dap_an": 3,
+       "passage": 8,
+       "vi": "Lúc phong độ kém, trước hết nên thay đổi tâm trạng (làm điều nhỏ để đổi gió).",
+       "exp_web": "Đáp án đúng là ③: 気分が変わるようなことをする。. Chọn 3: 気分が変わるようなことをする.",
+       "can_cu": "そのようなときは、まず気分を変えることです。",
+       "ghi_nho": "気分転換を図る（きぶんてんかんをはかる）：Cố gắng thay đổi tâm trạng, đổi gió."
+      },
+      {
+       "no": 59,
+       "cau_hoi": "1<u>根の性質</u>について、筆者の説明に合うのはどれか。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "芽生えのとき何日も水を与えないでおくと、よく発達し水を吸収するようになる。",
+         "nghia": "Khi cây non không được tưới nước nhiều ngày, rễ sẽ phát triển tốt và hút nước tốt.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Đúng với nội dung bài: khi không được tưới nước nhiều ngày, mầm cây non sẽ vươn rễ（ね） dài và khỏe để tìm nước, sau đó sẽ đồng loạt hút nước rất tốt."
+        },
+        {
+         "so": 2,
+         "text": "芽生えのとき水が不足すると、そのあと水を与えても吸収しなくなる。",
+         "nghia": "Khi cây non bị thiếu nước thì sau đó dù có tưới nước cũng không hút nữa.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Trái với bài đọc, bài nêu rõ rễ sau đó sẽ hút nước một cách đồng loạt chứ không phải không hút nữa."
+        },
+        {
+         "so": 3,
+         "text": "水を毎日適度に与え続けていると、強く長く張り水を吸収しやすくなる。",
+         "nghia": "Nếu tiếp tục tưới nước vừa phải mỗi ngày thì rễ sẽ bám dài khỏe và dễ hút nước hơn.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài nói nếu ngày nào cũng tưới nhiều nước thì rễ không phát triển nhiều vì cây vốn đã nhận đủ nước mà không cần vươn rễ."
+        },
+        {
+         "so": 4,
+         "text": "根が発達したあと水を与えない期間があると、さらに強く長くなる。",
+         "nghia": "Sau khi rễ đã phát triển, nếu có khoảng thời gian không tưới nước thì rễ sẽ càng dài và khỏe hơn.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài viết giải thích về giai đoạn cây non đang lớn khi thiếu nước thì sẽ vươn rễ dài ra, chứ không nói về giai đoạn sau khi rễ đã phát triển xong."
+        }
+       ],
+       "dap_an": 1,
+       "passage": 9,
+       "vi": "根の性質: khi thiếu nước (không tưới nhiều ngày), cây giăng rễ mạnh và dài để tìm nước, sau đó hút nước tốt.",
+       "exp_web": "Đáp án đúng là ①: 芽生えのとき何日も水を与えないでおくと、よく発達し水を吸収するようになる。. Chọn 1: 芽生えのとき何日も水を与えないでおくと、よく発達し水を吸収するようになる.",
+       "can_cu": "何日間も水が与えられないと、植物は根を強く長く張りめぐらせるのです。根を強く長く張りめぐらせた植物に、水が与えられると、この根が水をいっせいに吸収します。",
+       "ghi_nho": "張りめぐらせる（はりめぐらせる）：Giăng ra, đâm tủa ra khắp nơi."
+      },
+      {
+       "no": 60,
+       "cau_hoi": "2<u>心配はいりません</u>とあるが、なぜか。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "根から吸収された水で、果実が甘みや旨みのもとをつくるから。",
+         "nghia": "Vì nhờ nước hút từ rễ mà quả tự tạo ra nguồn vị ngọt và đậm đà.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài viết nêu rõ chất tạo độ ngọt và vị ngon được tạo ra nhờ lá quang hợp（こうごうせい）, chứ không phải do quả hấp thụ nước rồi tự tạo ra."
+        },
+        {
+         "so": 2,
+         "text": "葉が水を吸収し、果実に甘みや旨みのもとを送るから",
+         "nghia": "Vì lá hút nước rồi truyền nguồn vị ngọt và đậm đà đến quả.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Theo bài đọc, rễ mới là bộ phận hút nước chứ không phải lá hút nước."
+        },
+        {
+         "so": 3,
+         "text": "果実が大きくなれば、甘みや旨みを蓄えることができるから。",
+         "nghia": "Vì nếu quả to ra thì có thể tích trữ được vị ngọt và đậm đà.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài không giải thích theo hướng quả to thì tích trữ được, mà do lá quang hợp tạo ra nhiều vật chất tạo vị ngọt và vị ngon."
+        },
+        {
+         "so": 4,
+         "text": "大きくなった葉が、光を使って甘みや旨みのもとをつくるから。",
+         "nghia": "Vì lá cây phát triển to lớn sẽ dùng ánh sáng để tạo ra nguồn vị ngọt và đậm đà.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Hoàn toàn chính xác; bài giải thích rễ khỏe hút nhiều dưỡng chất giúp lá mở rộng, quang hợp（こうごうせい） đầy đủ nhờ ánh sáng để tạo ra nhiều chất ngọt và vị ngon."
+        }
+       ],
+       "dap_an": 4,
+       "passage": 9,
+       "vi": "Rễ hút mạnh thì dưỡng chất cũng được hút tốt, lá mở rộng to, quang hợp đầy đủ nên tạo nhiều chất ngọt, đậm.",
+       "exp_web": "Đáp án đúng là ④: 大きくなった葉が、光を使って甘みや旨みのもとをつくるから。. Chọn 4: 大きくなった葉が、光を使って甘みや旨みのもとをつくるから.",
+       "can_cu": "根が水を吸収する力が強くなると、養分もよく吸収され、葉が大きく展開し、光合成が十分にできます。だから、甘みや旨みのもとになる物質も多くつくられるのです。",
+       "ghi_nho": "光合成（こうごうせい）：Quang hợp (lá cây dùng ánh sáng tạo dưỡng chất)."
+      },
+      {
+       "no": 61,
+       "cau_hoi": "大勢の前で自分の意見を述べることについて、筆者たちの場合はどうだったか。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "仲間との議論より緊張するので、嫌いな人が多かった。",
+         "nghia": "Vì căng thẳng hơn thảo luận với bạn bè nên nhiều người ghét.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Trái với bài đọc, tác giả viết rằng thời của mình hầu như không có ai ghét việc nói lên suy nghĩ của bản thân."
+        },
+        {
+         "so": 2,
+         "text": "仲間との議論に慣れていたので、発言を避ける人は少なかった。",
+         "nghia": "Vì đã quen thảo luận với bạn bè nên ít người né tránh phát biểu.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Đúng với câu trong bài: thời của tác giả ít có người né tránh phát biểu vì mọi người đều đã quen với việc thảo luận（ぎろん） cùng bạn bè."
+        },
+        {
+         "so": 3,
+         "text": "仲間との議論を多くしていたので、みんな積極的に意見を言った。",
+         "nghia": "Vì thảo luận nhiều với bạn bè nên mọi người đều tích cực nói ý kiến.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài có nhắc vẫn có những người chùn bước do không biết nói chuyện khéo léo, nên nói tất cả mọi người đều tích cực phát biểu là không chính xác."
+        },
+        {
+         "so": 4,
+         "text": "仲間との議論をあまりしなかったので、うまく意見を言える人が少なかった。",
+         "nghia": "Vì ít thảo luận với bạn bè nên ít người có thể nói ý kiến trôi chảy.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Trái với bài đọc, thời của tác giả ai cũng thường xuyên thảo luận với bạn bè nên không có chuyện ít thảo luận."
+        }
+       ],
+       "dap_an": 2,
+       "passage": 10,
+       "vi": "Trong thế hệ của tác giả, ai cũng thảo luận với bạn nên ít người né tránh phát biểu ý kiến.",
+       "exp_web": "Đáp án đúng là ②: 仲間との議論に慣れていたので、発言を避ける人は少なかった。. Chọn 2: 仲間との議論に慣れていたので、発言を避ける人は少なかった.",
+       "can_cu": "ただ、私たちの場合は、うまく話せないからと尻込みする者はいたが、自分の考えを言うことを嫌がる者はあまりいなかった。というのは、仲間との議論はみんながやっていたからだろう。",
+       "ghi_nho": "尻込みする（しりごみする）：Chùn bước, ngần ngại không dám làm."
+      },
+      {
+       "no": 62,
+       "cau_hoi": "今の若い人たちが議論をしない理由として、筆者の考えに合うのはどれか",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "人の考えを聞いても、自分の考えは変わらないと思うから",
+         "nghia": "Vì nghĩ rằng dù nghe suy nghĩ của người khác thì suy nghĩ của mình cũng không đổi.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài đọc không hề đề cập đến lý do người trẻ nghĩ rằng nghe người khác nói thì suy nghĩ của mình cũng không thay đổi."
+        },
+        {
+         "so": 2,
+         "text": "自分が何か言うことで相手を傷つけたくないから",
+         "nghia": "Vì không muốn làm tổn thương đối phương bằng lời nói của mình.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Tác giả vạch rõ việc nhường nhịn đối phương không phải vì nghĩ cho bạn bè, mà thực chất là vì bản thân không muốn bị tổn thương."
+        },
+        {
+         "so": 3,
+         "text": "自分の考えに反対されて、いやな思いをしたくないから",
+         "nghia": "Vì không muốn chịu cảm giác khó chịu khi suy nghĩ của mình bị phản đối.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Đúng với câu kết của bài: người trẻ sợ bị phản đối（はんたい） rồi tổn thương, chỉ muốn bảo vệ bản thân nên không muốn tranh luận."
+        },
+        {
+         "so": 4,
+         "text": "自分の考えを相手に理解してもらうことは難しいと思うから",
+         "nghia": "Vì nghĩ rằng việc để đối phương thấu hiểu suy nghĩ của mình là rất khó.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Tác giả cho rằng việc bày tỏ sự khác biệt là để đối phương thấu hiểu mình, nhưng người trẻ không nói ra vì sợ bị tổn thương chứ không phải vì thấy khó hiểu."
+        }
+       ],
+       "dap_an": 3,
+       "passage": 10,
+       "vi": "Lý do người trẻ không thảo luận: không muốn bị tổn thương khi ý kiến bị phản đối.",
+       "exp_web": "Đáp án đúng là ③: 自分の考えに反対されて、いやな思いをしたくないから. Chọn 3: 自分の考えに反対されて、いやな思いをしたくないから.",
+       "can_cu": "本当は、「自分の言うことに反対されて傷つくのがいやだから、相手の言うことにも反対しないわけ」で、<結局、友だちに合わせているのは、友だちのことを思っているからではない。自分がかわいいのであり、傷つきたくないからなのだ>ということだろう。",
+       "ghi_nho": "傷つく（きずつく）：Bị tổn thương (tâm lý, tình cảm)."
+      },
+      {
+       "no": 63,
+       "cau_hoi": "<u>それ</u>とあるが、どういうことか。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "必要な条件が十分に揃ってから、動き始めたほうがいいこと",
+         "nghia": "Việc nên bắt đầu hành động sau khi các điều kiện cần thiết đã hội đủ.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Trái ngược với quan điểm của tác giả; tác giả khẳng định các điều kiện cần thiết không bao giờ có thể hội đủ hoàn toàn."
+        },
+        {
+         "so": 2,
+         "text": "必要な条件が何かわかってから、動き始めたほうがいいこと",
+         "nghia": "Việc nên bắt đầu hành động sau khi đã hiểu rõ điều kiện cần thiết là gì.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Phương án này không đúng vì câu liền trước nhấn mạnh vào hành động bắt đầu khi điều kiện chưa đủ, chứ không nói về việc đợi hiểu rõ điều kiện là gì."
+        },
+        {
+         "so": 3,
+         "text": "必要な条件が何かわからなくても、動き始めなければならないこと",
+         "nghia": "Việc phải bắt đầu hành động dù không biết điều kiện cần thiết là gì.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài nói về việc điều kiện chưa được chuẩn bị đầy đủ, chứ không phải là không biết điều kiện cần thiết là gì."
+        },
+        {
+         "so": 4,
+         "text": "必要な条件が揃わなくても、動き始めなければならないこと",
+         "nghia": "Việc phải bắt đầu hành động dù các điều kiện cần thiết chưa hội tụ đủ.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Chỉ thị từ 「それ」 thay thế cho nội dung câu ngay trước: việc phải bắt đầu hành động ngay cả khi thông tin hay điều kiện（じょうけん） cần thiết chưa chuẩn bị đầy đủ."
+        }
+       ],
+       "dap_an": 4,
+       "passage": 11,
+       "vi": "それ: việc phải bắt đầu hành động khi điều kiện mình cho là cần thiết chưa đủ.",
+       "exp_web": "Đáp án đúng là ④: 必要な条件が揃わなくても、動き始めなければならないこと. Chọn 4: 必要な条件が揃わなくても、動き始めなければならないこと.",
+       "can_cu": "欲しいと思っている情報や必要だと思っている条件が整わないうちに、動き始めなければならないのが決断の常なのです。",
+       "ghi_nho": "わきまえる（わきまえる）：Nhận thức rõ, hiểu rõ (đạo lý, tình hình)."
+      },
+      {
+       "no": 64,
+       "cau_hoi": "筆者は決断するためには、何が必要だと述べているか。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "不足している条件は何か、考えること",
+         "nghia": "Suy nghĩ xem điều kiện còn thiếu là gì.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Tác giả phê phán những người không quyết đoán thường hay viện cớ và liệt kê những điều kiện còn thiếu."
+        },
+        {
+         "so": 2,
+         "text": "状況に応じて、目標を変えていくこと",
+         "nghia": "Thay đổi mục tiêu tùy theo tình hình.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài đọc không hề khuyên nên thay đổi mục tiêu theo tình hình, mà khuyên phải luôn ý thức rõ hướng đi tới mục tiêu."
+        },
+        {
+         "so": 3,
+         "text": "自分の目標を明確に定めて、忘れずにいること",
+         "nghia": "Xác định rõ ràng mục tiêu của bản thân và luôn ghi nhớ nó.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Khớp hoàn toàn với lời khuyên trong bài: cần thiết lập mục tiêu（もくひょう）, có tầm nhìn và luôn ghi nhớ, ý thức về hướng đi đến mục tiêu đó."
+        },
+        {
+         "so": 4,
+         "text": "目標が自分に合っているか、常に意識すること",
+         "nghia": "Luôn ý thức xem mục tiêu có phù hợp với bản thân hay không.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài viết khuyên luôn ý thức về hướng đi hướng tới mục tiêu, chứ không nói phải luôn băn khoăn xem mục tiêu có phù hợp với mình hay không."
+        }
+       ],
+       "dap_an": 3,
+       "passage": 11,
+       "vi": "Để quyết định cần có mục tiêu, tầm nhìn rõ ràng và luôn ý thức hướng đi.",
+       "exp_web": "Đáp án đúng là ③: 自分の目標を明確に定めて、忘れずにいること. Chọn 3: 自分の目標を明確に定めて、忘れずにいること.",
+       "can_cu": "目標を設定し、そこに向かう方向性をいつも意識していれば、条件が不足していても決断ができるはずです。",
+       "ghi_nho": "目標を設定する（もくひょうをせっていする）：Đặt ra, thiết lập mục tiêu."
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "kind": "Đọc hiểu tổng hợp (so sánh A, B)",
+     "ja": "統合理解",
+     "instr": "次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。",
+     "qs": [
+      {
+       "no": 65,
+       "cau_hoi": "AとBは、それぞれどのように運動していると述べているか。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "AもBも、さまざまな運動に取り組んでいると述べている。",
+         "nghia": "Cả A và B đều nói rằng mình đang tham gia nhiều loại hình vận động đa dạng.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Cả A và B đều không tập nhiều môn vận động đa dạng; A lồng ghép đi bộ và leo cầu thang vào sinh hoạt, còn B chỉ chạy bộ cùng bạn bè."
+        },
+        {
+         "so": 2,
+         "text": "AもBも、簡単にできる運動をしていると述べている。",
+         "nghia": "Cả A và B đều nói rằng mình đang tập những bài vận động dễ làm.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài B không nói chạy bộ là bài tập đơn giản, thậm chí B có những lúc mệt mỏi và cảm thấy ngại vận động."
+        },
+        {
+         "so": 3,
+         "text": "Aは生活の中でできるだけ長く運動していると述べ、Bは仲間と成果を競いながら運動していると述べている。",
+         "nghia": "A nói vận động lâu nhất có thể trong sinh hoạt, còn B nói vừa thi đua thành quả với bạn bè vừa vận động.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "A không nói bản thân vận động càng lâu càng tốt, còn B chia sẻ thành quả với bạn bè để khích lệ nhau chứ không phải để cạnh tranh thi đua."
+        },
+        {
+         "so": 4,
+         "text": "Aは生活の中で体を動かしていると述べ、Bは仲間と一緒に運動していると",
+         "nghia": "A nói mình vận động cơ thể trong đời sống, còn B nói mình vận động cùng bạn bè.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Đúng với nội dung bài: A vận động cơ thể bằng cách lồng ghép vào đời sống hàng ngày, còn B thì chạy bộ cùng bạn bè sau giờ làm việc."
+        }
+       ],
+       "dap_an": 4,
+       "passage": 12,
+       "vi": "A: đưa vận động vào sinh hoạt hằng ngày (đi bộ, cầu thang). B: chạy bộ cùng đồng nghiệp.",
+       "exp_web": "Đáp án đúng là ④: Aは生活の中で体を動かしていると述べ、Bは仲間と一緒に運動していると. Chọn 4: Aは生活の中で体を動かしていると述べ、Bは仲間と一緒に運動している.",
+       "can_cu": "A: 日常生活の中に取り入れたほうがいいと思うようになった。 / B: そんなとき、仕事のあとで仲間と一緒にランニングを始めた。",
+       "ghi_nho": "日常生活に取り入れる（にちじょうせいかつにとりいれる）：Lồng ghép vào cuộc sống thường nhật."
+      },
+      {
+       "no": 66,
+       "cau_hoi": "AとBが共通して大切だと述べていることは何か。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "効果を理解したうえで運動すること。",
+         "nghia": "Vận động sau khi đã hiểu rõ hiệu quả của nó.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Dù bài A có nhắc đến hiệu quả nâng cao sức khỏe tinh thần nhưng đây không phải là điểm chung mà cả hai cùng xem là quan trọng nhất."
+        },
+        {
+         "so": 2,
+         "text": "自分に合った運動を見つけること。",
+         "nghia": "Tìm ra hình thức vận động phù hợp với bản thân.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Chỉ có bài A nhắc đến việc tìm phương pháp phù hợp với mình, còn bài B không đề cập đến ý này."
+        },
+        {
+         "so": 3,
+         "text": "楽しみながら運動すること。",
+         "nghia": "Vừa vận động vừa tận hưởng niềm vui.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài B có nhắc đến việc vận động vui vẻ cùng bạn bè, nhưng bài A chỉ nhấn mạnh vào việc biến vận động thành thói quen không gượng ép."
+        },
+        {
+         "so": 4,
+         "text": "継続して運動すること。",
+         "nghia": "Vận động một cách liên tục, bền bỉ.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Cả hai tác giả đều kết luận việc duy trì là quan trọng nhất: A muốn biến việc vận động thành thói quen để tiếp tục lâu dài, còn B khẳng định vận động có ý nghĩa ở chỗ duy trì liên tục."
+        }
+       ],
+       "dap_an": 4,
+       "passage": 12,
+       "vi": "Cả hai đều nói vận động có ý nghĩa ở chỗ tiếp tục lâu dài (A: thói quen, B: ý nghĩa là tiếp tục).",
+       "exp_web": "Đáp án đúng là ④: 継続して運動すること。. Chọn 4: 継続して運動すること.",
+       "can_cu": "A: 体を動かすことを習慣にすることが大事だと思う。 / B: 運動は続けていくことに意味があると思う。",
+       "ghi_nho": "継続する（けいぞくする）：Duy trì liên tục, làm đều đặn không bỏ dở."
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "kind": "Đọc hiểu đoạn dài (nắm chủ trương)",
+     "ja": "主張理解(長文)",
+     "instr": "次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・ 3・4から一つ選びなさい。",
+     "qs": [
+      {
+       "no": 67,
+       "cau_hoi": "<u>1奇妙な生き物である</u>とあるが、筆者はなぜそう考えるのか。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "自分の力で自分の利益になることができれば嬉しいから。",
+         "nghia": "Vì vui nếu có thể dùng sức mình làm điều có lợi cho bản thân.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài viết nêu rõ việc làm điều có lợi cho bản thân và thấy vui là điều đương nhiên（当然（とうぜん））để cá thể sinh tồn, chứ không phải lý do khiến con người là sinh vật kỳ lạ（奇妙（きみょう）な生き物（いきもの））."
+        },
+        {
+         "so": 2,
+         "text": "自分の喜びより他者の喜びを優先させるから。",
+         "nghia": "Vì ưu tiên niềm vui của người khác hơn niềm vui của bản thân.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài viết không hề nói con người ưu tiên（優先（ゆうせん））niềm vui của người khác hơn bản thân, mà chỉ giải thích rằng khi người khác vui thì bản thân cũng cảm thấy vui."
+        },
+        {
+         "so": 3,
+         "text": "他者を養うことが自分の利益になることだと思うから。",
+         "nghia": "Vì nghĩ rằng nuôi dưỡng người khác sẽ trở thành điều có lợi cho mình.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Trong bài không hề đề cập đến việc nuôi dưỡng（養う（やしなう））người khác để mưu cầu lợi ích cho bản thân（自分（じぶん）の利益（りえき））."
+        },
+        {
+         "so": 4,
+         "text": "他者を喜ばせることが自分の喜びとなるから。",
+         "nghia": "Vì việc làm người khác vui trở thành niềm vui của chính mình.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Tác giả chỉ ra bản tính con người là khi dùng sức mình làm điều gì đó khiến người khác vui mừng（喜ぶ（よろこぶ））thì bản thân cũng vui, và đặc điểm này hầu như không có ở sinh vật khác."
+        }
+       ],
+       "dap_an": 4,
+       "passage": 14,
+       "vi": "Tác giả nói con người là sinh vật kỳ lạ vì làm người khác vui thì mình cũng vui.",
+       "exp_web": "Đáp án đúng là ④: 他者を喜ばせることが自分の喜びとなるから。. Chọn 4: 他者を喜ばせることが自分の喜びとなるから.",
+       "can_cu": "自分の力を使って何かをやって、他者、とりわけ身近な他者が喜んでくれると、それがまた嬉しい。そういう生き物なのである。これもまた人間の自然であって、ほかの生き物にはあまり例がない。",
+       "ghi_nho": "奇妙（きみょう）: kỳ lạ; 他者（たしゃ）: người khác; とりわけ: đặc biệt là."
+      },
+      {
+       "no": 68,
+       "cau_hoi": "<u>2何かを任されて、相手を喜ばせる機会や体験</u>は、昔の子どもたちにどのような影響をあたえたか。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "自分が役立っていると実感でき、自信が持てるようになった。",
+         "nghia": "Thực sự cảm nhận được mình có ích và có được sự tự tin.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Đúng với nội dung bài viết, dù cha mẹ không khen ngợi thì trẻ vẫn cảm nhận chắc chắn rằng mình có ích（役立っている（やくだっている））, và điều đó đem lại sự tự tin（自信（じしん））cho trẻ."
+        },
+        {
+         "so": 2,
+         "text": "自分が働くのが当然だと考えるようになった。",
+         "nghia": "Trở nên nghĩ rằng việc mình lao động là đương nhiên.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Việc trẻ làm việc là đương nhiên（当然（とうぜん））vốn là hoàn cảnh chung của xã hội thời nghèo khó, không phải là ảnh hưởng do trải nghiệm được giao việc mang lại cho trẻ."
+        },
+        {
+         "so": 3,
+         "text": "生活に役立つ能力が向上していった。",
+         "nghia": "Năng lực có ích cho đời sống sinh hoạt được nâng cao.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài đọc không đề cập đến việc nâng cao năng lực（能力（のうりょく）向上（こうじょう））, mà nhấn mạnh vào cảm giác và tâm lý tự tin của trẻ."
+        },
+        {
+         "so": 4,
+         "text": "周囲から守られなくてもいいと思えるようになった。",
+         "nghia": "Có thể nghĩ rằng dù không được xung quanh bảo vệ cũng không sao.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài viết hoàn toàn không nhắc đến việc trẻ em nghĩ rằng bản thân không cần được xung quanh bảo vệ（守られる（まもられる））."
+        }
+       ],
+       "dap_an": 1,
+       "passage": 14,
+       "vi": "Trước đây, trẻ em được giao việc và làm người khác vui nên cảm thấy mình có ích, từ đó có tự tin.",
+       "exp_web": "Đáp án đúng là ①: 自分が役立っていると実感でき、自信が持てるようになった。. Chọn 1: 自分が役立っていると実感でき、自信が持てるようになった.",
+       "can_cu": "それでも子どものなかには、自分が役立っているという感覚が確実にあって、それが生活者としての子どもの自信となった。",
+       "ghi_nho": "役立つ（やくだつ）: có ích; 自信（じしん）: tự tin; 否応なく（いやおうなく）: dù muốn hay không."
+      },
+      {
+       "no": 69,
+       "cau_hoi": "筆者がおとなたちに言いたいことは何か。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "子ども自身にどうしたら人の役に立てるか考えさせるべきだ。",
+         "nghia": "Nên để bản thân trẻ tự suy nghĩ xem làm thế nào để có ích cho người khác.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Tác giả không hề nói người lớn phải bắt trẻ tự suy nghĩ（考えさせる（かんがえさせる））, mà nhấn mạnh việc người lớn không nên tước mất cơ hội của trẻ."
+        },
+        {
+         "so": 2,
+         "text": "子どもが人の役に立てる機会をなくさないほうがいい。",
+         "nghia": "Không nên làm mất đi cơ hội trẻ có thể giúp ích cho người khác.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Tác giả cảnh báo rằng nếu người lớn chỉ một mực bảo vệ trẻ thì sẽ tước đoạt bản tính tự nhiên của con người là làm việc có ích cho người khác, do đó không nên làm mất cơ hội（機会（きかい）をなくさない）này."
+        },
+        {
+         "so": 3,
+         "text": "子どもは守られる存在だという考えは誤りだ。",
+         "nghia": "Suy nghĩ trẻ em là đối tượng được bảo vệ là sai lầm.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Tác giả khẳng định việc bảo vệ trẻ em là điều đương nhiên（当然（とうぜん））, tác giả chỉ phản đối việc chỉ một mực bảo vệ（ひたすら守る（まもる））đến mức tước đi cơ hội của trẻ."
+        },
+        {
+         "so": 4,
+         "text": "親自身が人の役に立っている姿を子どもに見せるべきだ。",
+         "nghia": "Bản thân cha mẹ nên cho trẻ thấy hình ảnh mình đang giúp ích cho người khác.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài viết không đề cập đến việc cha mẹ phải làm gương hay cho con cái thấy hình ảnh（姿（すがた）を見せる（みせる））mình giúp ích cho người khác."
+        }
+       ],
+       "dap_an": 2,
+       "passage": 14,
+       "vi": "Tác giả nói nếu người lớn chỉ một mực bảo vệ trẻ thì tước mất cơ hội có ích cho người khác.",
+       "exp_web": "Đáp án đúng là ②: 子どもが人の役に立てる機会をなくさないほうがいい。. Chọn 2: 子どもが人の役に立てる機会をなくさないほうがいい.",
+       "can_cu": "しかしおとなたちが善意で子どもたちを<ひたすら守る>とき、それはかえって子どもたちから、相手に役立ち、相手を喜ばせて喜ぶという人間の自然を奪うことになる。",
+       "ghi_nho": "奪う（うばう）: tước đoạt; ひたすら: một mực, chỉ chăm chăm; 善意（ぜんい）: thiện ý."
+      }
+     ]
+    },
+    {
+     "n": 14,
+     "kind": "Tìm kiếm thông tin",
+     "ja": "情報検索",
+     "instr": "右のページは、ある着物レンタル店のホームページに載っている内容である。下の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
+     "qs": [
+      {
+       "no": 70,
+       "cau_hoi": "大学生のリンさんは、2週間後の日曜日に山林店で着物をレンタルしたいと思っている。\n着物は当日中に返却する予定だ。今日、予約をする場合、料金はいくらになるか。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "3,500円",
+         "nghia": "3.500 yên.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Rin đặt trước 2 tuần nên thuộc diện được giảm giá đặt trước, không phải thanh toán mức giá cơ bản（基本料金（きほんりょうきん））nguyên gốc là 3.500 yên."
+        },
+        {
+         "so": 2,
+         "text": "3,500円から200円が割引された金額",
+         "nghia": "Số tiền đã được giảm 200 yên từ mức 3.500 yên.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mức giảm 200 yên là giảm giá sinh viên（学生割引（がくせいわりびき））, nhưng quy định nêu rõ không dùng chung hai loại giảm giá, nên Rin sẽ chọn mức giảm đặt trước 300 yên có lợi hơn."
+        },
+        {
+         "so": 3,
+         "text": "3,500円から300円が割引された金額",
+         "nghia": "Số tiền đã được giảm 300 yên từ mức 3.500 yên.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Đặt trước 2 tuần đủ điều kiện giảm giá đặt trước（早期予約割引（そうきよやくわりびき））300 yên; do không được dùng đồng thời với giảm giá sinh viên nên áp dụng mức giảm 300 yên."
+        },
+        {
+         "so": 4,
+         "text": "3,500円から200円と300円が割引された金額",
+         "nghia": "Số tiền đã được giảm cả 200 yên và 300 yên từ mức 3.500 yên.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Bài đọc quy định rõ nếu dùng giảm giá đặt trước thì không được áp dụng giảm giá sinh viên, vì vậy không thể cộng gộp cả hai mức giảm giá."
+        }
+       ],
+       "dap_an": 3,
+       "passage": 15,
+       "vi": "2 tuần sau là đặt trước hơn 1 tuần nên giảm 300 yên; sinh viên giảm 200 yên nhưng không dùng chung, chọn mức giảm cao hơn.",
+       "exp_web": "Đáp án đúng là ③: 3,500円から300円が割引された金額. Chọn 3: 3,500 yên giảm 300 yên (3.200 yên).",
+       "can_cu": "・早期予約割引:1週間前までのご予約で基本料金から300円割引します。/ ※早期予約割引を使う場合は、学生割引は使えません。",
+       "ghi_nho": "早期予約割引（そうきよやくわりびき）: giảm giá đặt sớm; 割引（わりびき）: giảm giá."
+      },
+      {
+       "no": 71,
+       "cau_hoi": "ローザさんは、今日、森島店で着物を借りた。今日中に返却する予定だったが、店を出た\nあとで翌日返却に変更したくなった。今は14時である。明日の午前中に返却する場合、\nどうすればいいか。",
+       "phuong_an": [
+        {
+         "so": 1,
+         "text": "今日の18時までに森島店に電話をして、返却の際に1,200円を支払う。",
+         "nghia": "Gọi điện cho tiệm Morishima trước 18 giờ hôm nay và trả 1.200 yên lúc trả đồ.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mức phí 1.200 yên chỉ dành cho khách đăng ký trả ngày hôm sau ngay từ lúc đặt chỗ（予約時（よやくじ））, còn đổi sau khi ra ngoài thì phí là 1.500 yên."
+        },
+        {
+         "so": 2,
+         "text": "今日の18時までに森島店に電話をして、返却の際に1,500円を支払う。",
+         "nghia": "Gọi điện cho tiệm Morishima trước 18 giờ hôm nay và trả 1.500 yên lúc trả đồ.",
+         "nghia_nguon": "gemini",
+         "dung": true,
+         "ly_do": "Tiệm Morishima（森島店（もりしまてん））có giờ trả cuối là 18 giờ nên phải gọi trước giờ này; phí chuyển sang trả hôm sau sau khi đã ra ngoài là 1.500 yên và thanh toán lúc trả đồ."
+        },
+        {
+         "so": 3,
+         "text": "今日の18時までに森島店に電話をして、返却の際に1,500円と1,000円を支払う。",
+         "nghia": "Gọi điện cho tiệm Morishima trước 18 giờ hôm nay và trả 1.500 yên cùng 1.000 yên lúc trả đồ.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Phụ phí 1.000 yên chỉ phát sinh nếu trả sau 12 giờ trưa ngày hôm sau, còn Rosa trả vào buổi sáng nên không phải nộp thêm khoản tiền này."
+        },
+        {
+         "so": 4,
+         "text": "今日の18時30分までに森島店に電話をして、返却の際に1,500円を支払う。",
+         "nghia": "Gọi điện cho tiệm Morishima trước 18 giờ 30 phút hôm nay và trả 1.500 yên lúc trả đồ.",
+         "nghia_nguon": "gemini",
+         "dung": false,
+         "ly_do": "Mốc 18 giờ 30 phút là giờ trả cuối của hai tiệm khác, còn tiệm Morishima（森島店（もりしまてん））nơi Rosa thuê có giờ trả cuối cùng（最終返却時間（さいしゅうへんきゃくじかん））là 18 giờ."
+        }
+       ],
+       "dap_an": 2,
+       "passage": 15,
+       "vi": "Rosa thuê ở cửa hàng Morishima, thay đổi sau khi ra ngoài: phải gọi điện trước giờ trả cuối cùng (18 giờ) và trả phí hôm sau 1.500 yên.",
+       "exp_web": "Đáp án đúng là ②: 今日の18時までに森島店に電話をして、返却の際に1,500円を支払う。. Chọn 2: 今日の18時までに森島店に電話をして、返却の際に1,500円を支払う.",
+       "can_cu": "お出かけ後の変更の場合は、借りた日の最終返却時間までに借りた店にお電話ください。翌日返却料金は、返却の際にお支払いください。/ 森島店 18時",
+       "ghi_nho": "最終返却時間（さいしゅうへんきゃくじかん）: giờ trả đồ cuối cùng; 翌日（よくじつ）: ngày hôm sau; 正午（しょうご）: giữa trưa (12 giờ trưa)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "passages": {
+  "2": {
+   "ja": "以下は、雑誌のコラムである。\n温泉の正しい入り方\n疲れを感じたとき、温泉に行きたくなるという人も多いのではないでしょうか。た\nだ、温泉に入って、元気になるどころか逆に疲れてしまったという声を聞くことも少なくありません。a（48）、温泉は入り方を間違えると体に負担をかけてしまうのです。\n体に負担をかけないためにまずしてほしいのは、お湯に入る前に丁寧に「かけ湯」\nをすることです。心臓から遠い足先などから温泉のお湯をゆっくり、たっぷりかけていきましょう。「かけ湯」には、お湯の温度や温泉の成分に体を慣れさせるといった重要な役割があります。お湯に入る前には必ず「かけ湯」をa（49）。\nそして、お湯に入っている時間にも注意が必要です。お湯に入っている時間は、ぬ\nるく感じるお湯でも20分程度、熱いお湯なら3〜5分程度にするのが良いと言われています。また、1日に何度も温泉に入るのもあまり良くありません。1日に1、2回、多くても3回程度にしておきましょう。\n温泉の成分が肌に負担を a（50）。ですから、刺激の強い酸性の温泉に入ったときや、\n肌への刺激が強いと感じたときは、最後に温泉ではないお湯や水を体にかけ、肌に残った温泉の成分を流しましょう。なお、肌への刺激が強くなければ、流さないほうが温泉の成分が肌に残るのでおすすめです。\nせっかく疲れをとりに温泉に行ったのに、a（51）もったいないですよね。正しい入り方\nで日ごろの疲れがとれますように。\n",
+   "ja_nguon": "raw",
+   "full": [
+    "Dưới đây là chuyên mục của một tạp chí. Cách tắm suối nước nóng đúng cách",
+    "Khi cảm thấy mệt, chắc cũng nhiều người muốn đi suối nước nóng. Tuy nhiên, không ít người nói rằng ngâm suối nước nóng xong thì không những không khỏe lên mà ngược lại còn mệt hơn. Thực ra, suối nước nóng nếu tắm sai cách sẽ gây gánh nặng cho cơ thể.",
+    "Điều trước tiên bạn nên làm để không gây gánh nặng cho cơ thể là dội nước (\"kakeyu\") cẩn thận trước khi vào bồn. Hãy dội nước suối nóng từ từ, thật nhiều, bắt đầu từ các chi xa tim như đầu ngón chân. \"Kakeyu\" có vai trò quan trọng như làm cơ thể quen với nhiệt độ nước và thành phần của suối nước nóng. Trước khi vào bồn, hãy nhất định dội nước.",
+    "Và thời gian ngâm cũng cần chú ý. Người ta nói thời gian ngâm nên khoảng 20 phút với nước cảm thấy âm ấm, và khoảng 3–5 phút với nước nóng. Ngoài ra, ngâm nhiều lần trong ngày cũng không tốt lắm. Hãy giữ ở mức 1, 2 lần một ngày, nhiều nhất khoảng 3 lần.",
+    "Thành phần của suối nước nóng có thể gây gánh nặng cho da. Vì vậy, khi ngâm suối nước nóng có tính axit mạnh hoặc cảm thấy da bị kích ứng mạnh, hãy dội nước thường hoặc nước lạnh lên người ở bước cuối để rửa trôi thành phần suối còn lại trên da. Còn nếu không bị kích ứng mạnh thì không rửa sẽ tốt hơn vì thành phần suối còn lưu lại trên da.",
+    "Mất công đi suối nước nóng để giải tỏa mệt mỏi mà lại mệt thêm thì thật uổng phải không. Mong bạn nhờ cách tắm đúng mà xua tan mệt mỏi thường ngày."
+   ],
+   "s": [
+    {
+     "ja": "以下は、雑誌のコラムである。",
+     "vi": "Dưới đây là chuyên mục của một tạp chí.",
+     "p": 1
+    },
+    {
+     "ja": "温泉の正しい入り方疲れを感じたとき、温泉に行きたくなるという人も多いのではないでしょうか。",
+     "vi": "Cách tắm suối nước nóng đúng cách Khi cảm thấy mệt, chắc cũng nhiều người muốn đi suối nước nóng.",
+     "p": 1
+    },
+    {
+     "ja": "ただ、温泉に入って、元気になるどころか逆に疲れてしまったという声を聞くことも少なくありません。",
+     "vi": "Tuy nhiên, không ít người nói rằng ngâm suối nước nóng xong thì không những không khỏe lên mà ngược lại còn mệt hơn."
+    },
+    {
+     "ja": "a（48）、温泉は入り方を間違えると体に負担をかけてしまうのです。",
+     "vi": "Thực ra, suối nước nóng nếu tắm sai cách sẽ gây gánh nặng cho cơ thể."
+    },
+    {
+     "ja": "体に負担をかけないためにまずしてほしいのは、お湯に入る前に丁寧に「かけ湯」をすることです。",
+     "vi": "Điều trước tiên bạn nên làm để không gây gánh nặng cho cơ thể là dội nước (\"kakeyu\") cẩn thận trước khi vào bồn.",
+     "p": 1
+    },
+    {
+     "ja": "心臓から遠い足先などから温泉のお湯をゆっくり、たっぷりかけていきましょう。「かけ湯」には、お湯の温度や温泉の成分に体を慣れさせるといった重要な役割があります。",
+     "vi": "Hãy dội nước suối nóng từ từ, thật nhiều, bắt đầu từ các chi xa tim như đầu ngón chân. \"Kakeyu\" có vai trò quan trọng như làm cơ thể quen với nhiệt độ nước và thành phần của suối nước nóng."
+    },
+    {
+     "ja": "お湯に入る前には必ず「かけ湯」をa（49）。",
+     "vi": "Trước khi vào bồn, hãy nhất định dội nước."
+    },
+    {
+     "ja": "そして、お湯に入っている時間にも注意が必要です。",
+     "vi": "Và thời gian ngâm cũng cần chú ý.",
+     "p": 1
+    },
+    {
+     "ja": "お湯に入っている時間は、ぬるく感じるお湯でも20分程度、熱いお湯なら3〜5分程度にするのが良いと言われています。",
+     "vi": "Người ta nói thời gian ngâm nên khoảng 20 phút với nước cảm thấy âm ấm, và khoảng 3–5 phút với nước nóng."
+    },
+    {
+     "ja": "また、1日に何度も温泉に入るのもあまり良くありません。",
+     "vi": "Ngoài ra, ngâm nhiều lần trong ngày cũng không tốt lắm."
+    },
+    {
+     "ja": "1日に1、2回、多くても3回程度にしておきましょう。",
+     "vi": "Hãy giữ ở mức 1, 2 lần một ngày, nhiều nhất khoảng 3 lần."
+    },
+    {
+     "ja": "温泉の成分が肌に負担を a（50）。",
+     "vi": "Thành phần của suối nước nóng có thể gây gánh nặng cho da.",
+     "p": 1
+    },
+    {
+     "ja": "ですから、刺激の強い酸性の温泉に入ったときや、肌への刺激が強いと感じたときは、最後に温泉ではないお湯や水を体にかけ、肌に残った温泉の成分を流しましょう。",
+     "vi": "Vì vậy, khi ngâm suối nước nóng có tính axit mạnh hoặc cảm thấy da bị kích ứng mạnh, hãy dội nước thường hoặc nước lạnh lên người ở bước cuối để rửa trôi thành phần suối còn lại trên da."
+    },
+    {
+     "ja": "なお、肌への刺激が強くなければ、流さないほうが温泉の成分が肌に残るのでおすすめです。",
+     "vi": "Còn nếu không bị kích ứng mạnh thì không rửa sẽ tốt hơn vì thành phần suối còn lưu lại trên da."
+    },
+    {
+     "ja": "せっかく疲れをとりに温泉に行ったのに、a（51）もったいないですよね。",
+     "vi": "Mất công đi suối nước nóng để giải tỏa mệt mỏi mà lại mệt thêm thì thật uổng phải không.",
+     "p": 1
+    },
+    {
+     "ja": "正しい入り方で日ごろの疲れがとれますように。",
+     "vi": "Mong bạn nhờ cách tắm đúng mà xua tan mệt mỏi thường ngày."
+    }
+   ]
+  },
+  "3": {
+   "ja": "(1)\nインタビューでは準備も重要だが、実際のインタビューの場面になったら、いったん\nその準備で得たものをすべて捨てなくてはならない。そして、相手の話を真剣に深く聞き、その人が何を言わんとしている(注1)のか、丸ごと(注2)捉えて、そこで出てきた素晴らしい言葉、豊かな言葉、言葉に込められた大事なメッセージをしっかりとつかむことこそが必要なのだ。そこから良い対話が生まれてくる。良いインタビューは、次の質問を忘れて相手の話を聞けたときに初めて行えるものなのだ。\n(注1) 言わんとしている:言おうとしている\n(注2) 丸ごと:そのまま全部\n",
+   "ja_nguon": "raw",
+   "full": [
+    "(1) Trong phỏng vấn, chuẩn bị cũng quan trọng, nhưng khi đến cảnh phỏng vấn thực tế thì phải tạm bỏ hết những gì thu được từ chuẩn bị. Rồi lắng nghe câu chuyện của đối phương một cách nghiêm túc và sâu sắc, nắm bắt trọn vẹn (chú thích 2) điều người đó muốn nói (chú thích 1), và nắm chắc những lời tuyệt vời, phong phú, thông điệp quan trọng chứa trong lời nói, chính là điều cần thiết. Từ đó cuộc đối thoại hay mới sinh ra. Một cuộc phỏng vấn hay chỉ có thể thực hiện khi ta quên câu hỏi tiếp theo và lắng nghe câu chuyện của đối phương."
+   ],
+   "s": [
+    {
+     "ja": "(1)",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "インタビューでは準備も重要だが、実際のインタビューの場面になったら、いったんその準備で得たものをすべて捨てなくてはならない。",
+     "vi": "(1) Trong phỏng vấn, chuẩn bị cũng quan trọng, nhưng khi đến cảnh phỏng vấn thực tế thì phải tạm bỏ hết những gì thu được từ chuẩn bị.",
+     "p": 1
+    },
+    {
+     "ja": "そして、相手の話を真剣に深く聞き、その人が何を言わんとしている(注1)のか、丸ごと(注2)捉えて、そこで出てきた素晴らしい言葉、豊かな言葉、言葉に込められた大事なメッセージをしっかりとつかむことこそが必要なのだ。",
+     "vi": "Rồi lắng nghe câu chuyện của đối phương một cách nghiêm túc và sâu sắc, nắm bắt trọn vẹn (chú thích 2) điều người đó muốn nói (chú thích 1), và nắm chắc những lời tuyệt vời, phong phú, thông điệp quan trọng chứa trong lời nói, chính là điều cần thiết."
+    },
+    {
+     "ja": "そこから良い対話が生まれてくる。",
+     "vi": "Từ đó cuộc đối thoại hay mới sinh ra."
+    },
+    {
+     "ja": "良いインタビューは、次の質問を忘れて相手の話を聞けたときに初めて行えるものなのだ。",
+     "vi": "Một cuộc phỏng vấn hay chỉ có thể thực hiện khi ta quên câu hỏi tiếp theo và lắng nghe câu chuyện của đối phương."
+    },
+    {
+     "ja": "(注1) 言わんとしている:言おうとしている",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注2) 丸ごと:そのまま全部",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    }
+   ]
+  },
+  "4": {
+   "ja": "\n(2)以下は、ある会社で全社員に送られたメールである。社員各位\nわが社の人気商品「緑山牧場チーズ詰め合わせ」を、定価の30%引き(割引後3,500円)で社員向けに特別販売します。\n購入希望者は、添付の申込書にお名前と購入数をご記入のうえ、3月9日までに営業課までメールでお申し込みください。通常、社内販売の支払いと商品のお渡しは経理課で行っていますが、今回は営業課で行います。代金と引き換えに、その場で商品をお渡しします。お渡し期間は3月16日から19日の間です。\n以上、よろしくお願いします。\n添付ファイル:3月1日「緑山牧場チーズ詰め合わせ」申込書営業課安井\n",
+   "ja_nguon": "raw",
+   "full": [
+    "(2) Dưới đây là email gửi đến toàn bộ nhân viên của một công ty. Gửi các nhân viên. Sản phẩm được ưa chuộng của công ty chúng ta, \"Bộ pho mát tổng hợp trang trại Midoriyama\", sẽ được bán đặc biệt cho nhân viên với giá giảm 30% so với giá niêm yết (sau giảm 3.500 yên).",
+    "Người muốn mua xin điền tên và số lượng mua vào đơn đính kèm rồi đăng ký qua email gửi phòng Kinh doanh trước ngày 9/3. Thông thường việc thanh toán và giao hàng bán nội bộ do phòng Kế toán xử lý, nhưng lần này sẽ do phòng Kinh doanh làm. Hàng sẽ được giao ngay tại chỗ khi trả tiền. Thời gian giao hàng từ 16/3 đến 19/3. Xin cảm ơn. File đính kèm: Đơn đăng ký \"Bộ pho mát tổng hợp trang trại Midoriyama\" ngày 1/3. Yasui, phòng Kinh doanh."
+   ],
+   "s": [
+    {
+     "ja": "(2)以下は、ある会社で全社員に送られたメールである。",
+     "vi": "(2) Dưới đây là email gửi đến toàn bộ nhân viên của một công ty. Gửi các nhân viên.",
+     "p": 1
+    },
+    {
+     "ja": "社員各位わが社の人気商品「緑山牧場チーズ詰め合わせ」を、定価の30%引き(割引後3,500円)で社員向けに特別販売します。",
+     "vi": "Sản phẩm được ưa chuộng của công ty chúng ta, \"Bộ pho mát tổng hợp trang trại Midoriyama\", sẽ được bán đặc biệt cho nhân viên với giá giảm 30% so với giá niêm yết (sau giảm 3.500 yên)."
+    },
+    {
+     "ja": "購入希望者は、添付の申込書にお名前と購入数をご記入のうえ、3月9日までに営業課までメールでお申し込みください。通常、社内販売の支払いと商品のお渡しは経理課で行っていますが、今回は営業課で行います。",
+     "vi": "Người muốn mua xin điền tên và số lượng mua vào đơn đính kèm rồi đăng ký qua email gửi phòng Kinh doanh trước ngày 9/3. Thông thường việc thanh toán và giao hàng bán nội bộ do phòng Kế toán xử lý, nhưng lần này sẽ do phòng Kinh doanh làm.",
+     "p": 1
+    },
+    {
+     "ja": "代金と引き換えに、その場で商品をお渡しします。",
+     "vi": "Hàng sẽ được giao ngay tại chỗ khi trả tiền."
+    },
+    {
+     "ja": "お渡し期間は3月16日から19日の間です。",
+     "vi": "Thời gian giao hàng từ 16/3 đến 19/3. Xin cảm ơn."
+    },
+    {
+     "ja": "以上、よろしくお願いします。添付ファイル:3月1日「緑山牧場チーズ詰め合わせ」申込書営業課安井",
+     "vi": "File đính kèm: Đơn đăng ký \"Bộ pho mát tổng hợp trang trại Midoriyama\" ngày 1/3. Yasui, phòng Kinh doanh.",
+     "p": 1
+    }
+   ]
+  },
+  "5": {
+   "ja": "\n(3)\n鳥は日常的に目であたりを観察し、自身の生活にとって重要なものかどうかを見分け、必要なものを優先的に記憶しながら暮らしています。野生(注1)と飼育(注2)下では、そこに存在するものがちがっているため、重要と判断されるものも大きく変わってきますが、判断のしかた自体は変化しません。重要なものは詳細に、そうでないものはさっと流すくらいの注意で見る、というやりかたです。そして、重要と判断されなかったものは、どんどん記憶のなかから消えていきます。\n(注1) 野生:自然のなかで生きている状態\n(注2) 飼育下:飼われている状態\n",
+   "ja_nguon": "raw",
+   "full": [
+    "(3) Chim thường ngày quan sát xung quanh bằng mắt, phân biệt cái gì quan trọng với đời sống của mình, và sống trong khi ưu tiên ghi nhớ những thứ cần thiết. Ở môi trường hoang dã (chú thích 1) và trong điều kiện nuôi nhốt (chú thích 2), những thứ tồn tại ở đó khác nhau nên thứ được coi là quan trọng cũng thay đổi nhiều, nhưng cách phán đoán thì không thay đổi. Đó là cách nhìn chi tiết với thứ quan trọng, còn thứ không quan trọng thì chỉ lướt qua với mức chú ý nhẹ. Và những thứ không được coi là quan trọng sẽ dần dần biến mất khỏi trí nhớ."
+   ],
+   "s": [
+    {
+     "ja": "(3)",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "鳥は日常的に目であたりを観察し、自身の生活にとって重要なものかどうかを見分け、必要なものを優先的に記憶しながら暮らしています。",
+     "vi": "(3) Chim thường ngày quan sát xung quanh bằng mắt, phân biệt cái gì quan trọng với đời sống của mình, và sống trong khi ưu tiên ghi nhớ những thứ cần thiết.",
+     "p": 1
+    },
+    {
+     "ja": "野生(注1)と飼育(注2)下では、そこに存在するものがちがっているため、重要と判断されるものも大きく変わってきますが、判断のしかた自体は変化しません。",
+     "vi": "Ở môi trường hoang dã (chú thích 1) và trong điều kiện nuôi nhốt (chú thích 2), những thứ tồn tại ở đó khác nhau nên thứ được coi là quan trọng cũng thay đổi nhiều, nhưng cách phán đoán thì không thay đổi."
+    },
+    {
+     "ja": "重要なものは詳細に、そうでないものはさっと流すくらいの注意で見る、というやりかたです。",
+     "vi": "Đó là cách nhìn chi tiết với thứ quan trọng, còn thứ không quan trọng thì chỉ lướt qua với mức chú ý nhẹ."
+    },
+    {
+     "ja": "そして、重要と判断されなかったものは、どんどん記憶のなかから消えていきます。",
+     "vi": "Và những thứ không được coi là quan trọng sẽ dần dần biến mất khỏi trí nhớ."
+    },
+    {
+     "ja": "(注1) 野生:自然のなかで生きている状態",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注2) 飼育下:飼われている状態",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    }
+   ]
+  },
+  "6": {
+   "ja": "\n(4)以下は、ある町の掲示板に貼られていた文書である。\n10月5日\n住民の皆様へ\nごみに関するお願い\n最近、「可燃ごみ」の回収日に衣類・布類が多く出されています。しかし、市の規則では、衣類・布類は毎週火曜日の「資源ごみ」の回収日に出すことになっています。資源を有効に活用するため、決められた回収日に出してください。\n衣類・布類は、市内8か所の公共施設に設置してある回収ボックスでも回収しています。回収後は、中古の衣類として再使用したり、工場で再生利用したりします。ご協力をよろしくお願いします。\n竹川市役所市民生活課\n",
+   "ja_nguon": "raw",
+   "full": [
+    "(4) Dưới đây là văn bản dán trên bảng thông báo của một thị trấn. Ngày 5/10. Gửi toàn thể cư dân. Đề nghị về rác thải. Gần đây vào ngày thu gom \"rác cháy được\" có nhiều quần áo, vải được vứt ra. Tuy nhiên theo quy định của thành phố, quần áo và vải phải được vứt vào ngày thu gom \"rác tái chế\" vào thứ Ba hằng tuần. Để tận dụng hiệu quả tài nguyên, xin hãy vứt vào đúng ngày quy định.",
+    "Quần áo, vải còn được thu tại các thùng thu gom đặt ở 8 cơ sở công cộng trong thành phố. Sau khi thu gom, chúng được tái sử dụng làm quần áo cũ hoặc tái chế tại nhà máy. Rất mong quý vị hợp tác. Phòng Đời sống người dân, tòa thị chính thành phố Takekawa."
+   ],
+   "s": [
+    {
+     "ja": "(4)以下は、ある町の掲示板に貼られていた文書である。",
+     "vi": "(4) Dưới đây là văn bản dán trên bảng thông báo của một thị trấn.",
+     "p": 1
+    },
+    {
+     "ja": "10月5日住民の皆様へごみに関するお願い最近、「可燃ごみ」の回収日に衣類・布類が多く出されています。",
+     "vi": "Ngày 5/10. Gửi toàn thể cư dân. Đề nghị về rác thải. Gần đây vào ngày thu gom \"rác cháy được\" có nhiều quần áo, vải được vứt ra.",
+     "p": 1
+    },
+    {
+     "ja": "しかし、市の規則では、衣類・布類は毎週火曜日の「資源ごみ」の回収日に出すことになっています。",
+     "vi": "Tuy nhiên theo quy định của thành phố, quần áo và vải phải được vứt vào ngày thu gom \"rác tái chế\" vào thứ Ba hằng tuần."
+    },
+    {
+     "ja": "資源を有効に活用するため、決められた回収日に出してください。",
+     "vi": "Để tận dụng hiệu quả tài nguyên, xin hãy vứt vào đúng ngày quy định."
+    },
+    {
+     "ja": "衣類・布類は、市内8か所の公共施設に設置してある回収ボックスでも回収しています。",
+     "vi": "Quần áo, vải còn được thu tại các thùng thu gom đặt ở 8 cơ sở công cộng trong thành phố.",
+     "p": 1
+    },
+    {
+     "ja": "回収後は、中古の衣類として再使用したり、工場で再生利用したりします。",
+     "vi": "Sau khi thu gom, chúng được tái sử dụng làm quần áo cũ hoặc tái chế tại nhà máy."
+    },
+    {
+     "ja": "ご協力をよろしくお願いします。竹川市役所市民生活課",
+     "vi": "Rất mong quý vị hợp tác. Phòng Đời sống người dân, tòa thị chính thành phố Takekawa."
+    }
+   ]
+  },
+  "7": {
+   "ja": "\n(5)\n自分が常識と思っていたこと、そうして見えない枠として自分をしばっていたこと、それを共有しない<u>ひと</u>が現われる。最初、それは非常識なひと、変なひとに思えるかもしれない。だけど、それが変だと感じることで、はじめて、自分があたりまえだと思っていたことを自覚する(注)ようになる。見えない枠が見えるようになる。\n(注)自覚する:意識する\n",
+   "ja_nguon": "raw",
+   "full": [
+    "(5) Những điều mình cho là lẽ thường, và là khuôn khổ vô hình trói buộc mình, thì xuất hiện một người không chia sẻ nó. Ban đầu, có thể họ trông như người vô lý, người kỳ lạ. Nhưng chính nhờ cảm thấy điều đó kỳ lạ mà lần đầu tiên ta nhận ra (chú thích) điều mình cho là hiển nhiên. Khuôn khổ vô hình trở nên nhìn thấy được."
+   ],
+   "s": [
+    {
+     "ja": "(5)",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "自分が常識と思っていたこと、そうして見えない枠として自分をしばっていたこと、それを共有しない<u>ひと</u>が現われる。",
+     "vi": "(5) Những điều mình cho là lẽ thường, và là khuôn khổ vô hình trói buộc mình, thì xuất hiện một người không chia sẻ nó.",
+     "p": 1
+    },
+    {
+     "ja": "最初、それは非常識なひと、変なひとに思えるかもしれない。",
+     "vi": "Ban đầu, có thể họ trông như người vô lý, người kỳ lạ."
+    },
+    {
+     "ja": "だけど、それが変だと感じることで、はじめて、自分があたりまえだと思っていたことを自覚する(注)ようになる。",
+     "vi": "Nhưng chính nhờ cảm thấy điều đó kỳ lạ mà lần đầu tiên ta nhận ra (chú thích) điều mình cho là hiển nhiên."
+    },
+    {
+     "ja": "見えない枠が見えるようになる。",
+     "vi": "Khuôn khổ vô hình trở nên nhìn thấy được."
+    },
+    {
+     "ja": "(注)自覚する:意識する",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    }
+   ]
+  },
+  "8": {
+   "ja": "(1) 以下は、ある将棋のプロが書いた文章である。\n将棋の世界には、「不調も三年続けば実力」という言葉があります。\n自分自身が「自分には実力があるが、今は調子が悪いだけだ」と考えていたとしても、三年も結果を出せなければ、それが本人の持っている実力である、という結構シビアな(注1)言葉です。\n仮に、不調の原因が現在の能力、実力であれば、自分の努力や練習が足りないということなので、頑張ってスキル(注2)や能力を上げ、実力をつければいいということになります。新しい戦法を勉強するなど懸命に努力をして、基本的な力を身につけるしかありません。\nしかし、どのような物事でも、今日一生懸命やったからといって、明日すぐに結果が出るということはありません。やっていることは間違っていないし、方向性も正しい。それでも成果が出ていないときこそが、「不調」ということになります。\n<u>そのようなとき</u>は、まず気分を変えることです。どうしてもモチベーション(注3)が下がりやすくなっているので、気分転換を図る(注4)。つまり、何かを変えてみればいいということになります。これは本当に何でもいいのです。\nただし、調子は悪いので、いきなり大きなことではなく、小さなことから始めるのが良いでしょう。\nたとえば、今までの生活習慣を変えてみる。早起きをしてみる、新しい趣味を始めてみる。あるいは服装を変えて、気持ちを切り替える。何でも良いのですが、生活の中にメリハリ(注5)をつけて、気持ちが行き詰まらないように、落ちないようにするのです。\n(注1)シビアな:厳しい (注2)スキル:ここでは、技術\n(注3)モチベーション:やる気 (注4)図る:ここでは、する\n(注5)メリハリ:ここでは、変化\n",
+   "ja_nguon": "raw",
+   "full": [
+    "(1) Dưới đây là bài viết của một kỳ thủ shogi chuyên nghiệp. Trong thế giới shogi có câu \"phong độ kém kéo dài ba năm thì chính là thực lực\".",
+    "Câu này khá khắc nghiệt (chú thích 1): dù bản thân nghĩ \"mình có thực lực, chỉ là bây giờ phong độ kém\", nhưng nếu ba năm không có kết quả thì đó chính là thực lực của người đó.",
+    "Giả sử nguyên nhân của phong độ kém là năng lực, thực lực hiện tại, thì có nghĩa là nỗ lực và luyện tập của mình chưa đủ, nên chỉ cần cố gắng nâng cao kỹ năng (chú thích 2) và năng lực để có thực lực. Chỉ còn cách nỗ lực hết mình như học chiến thuật mới để có được sức mạnh cơ bản.",
+    "Tuy nhiên, với bất kỳ việc gì, dù hôm nay đã cố gắng hết sức cũng không có chuyện ngày mai có kết quả ngay. Việc mình làm không sai, hướng đi cũng đúng, vậy mà vẫn chưa có thành quả, đó chính là lúc \"phong độ kém\".",
+    "Những lúc như vậy, trước hết hãy thay đổi tâm trạng. Động lực (chú thích 3) dễ bị giảm xuống, nên hãy cố gắng đổi gió (chú thích 4). Tức là thử thay đổi điều gì đó. Điều này thật sự là gì cũng được.",
+    "Có điều, vì phong độ đang xấu nên tốt hơn là bắt đầu từ việc nhỏ chứ không phải việc lớn đột ngột. Ví dụ thử thay đổi thói quen sinh hoạt từ trước đến giờ: thử dậy sớm, bắt đầu sở thích mới. Hoặc thay đổi trang phục để chuyển tâm trạng. Gì cũng được, nhưng hãy tạo sự lên xuống (chú thích 5) trong cuộc sống để tâm trạng không bế tắc, không sa sút."
+   ],
+   "s": [
+    {
+     "ja": "(1) 以下は、ある将棋のプロが書いた文章である。",
+     "vi": "(1) Dưới đây là bài viết của một kỳ thủ shogi chuyên nghiệp.",
+     "p": 1
+    },
+    {
+     "ja": "将棋の世界には、「不調も三年続けば実力」という言葉があります。",
+     "vi": "Trong thế giới shogi có câu \"phong độ kém kéo dài ba năm thì chính là thực lực\".",
+     "p": 1
+    },
+    {
+     "ja": "自分自身が「自分には実力があるが、今は調子が悪いだけだ」と考えていたとしても、三年も結果を出せなければ、それが本人の持っている実力である、という結構シビアな(注1)言葉です。",
+     "vi": "Câu này khá khắc nghiệt (chú thích 1): dù bản thân nghĩ \"mình có thực lực, chỉ là bây giờ phong độ kém\", nhưng nếu ba năm không có kết quả thì đó chính là thực lực của người đó.",
+     "p": 1
+    },
+    {
+     "ja": "仮に、不調の原因が現在の能力、実力であれば、自分の努力や練習が足りないということなので、頑張ってスキル(注2)や能力を上げ、実力をつければいいということになります。",
+     "vi": "Giả sử nguyên nhân của phong độ kém là năng lực, thực lực hiện tại, thì có nghĩa là nỗ lực và luyện tập của mình chưa đủ, nên chỉ cần cố gắng nâng cao kỹ năng (chú thích 2) và năng lực để có thực lực.",
+     "p": 1
+    },
+    {
+     "ja": "新しい戦法を勉強するなど懸命に努力をして、基本的な力を身につけるしかありません。",
+     "vi": "Chỉ còn cách nỗ lực hết mình như học chiến thuật mới để có được sức mạnh cơ bản."
+    },
+    {
+     "ja": "しかし、どのような物事でも、今日一生懸命やったからといって、明日すぐに結果が出るということはありません。",
+     "vi": "Tuy nhiên, với bất kỳ việc gì, dù hôm nay đã cố gắng hết sức cũng không có chuyện ngày mai có kết quả ngay.",
+     "p": 1
+    },
+    {
+     "ja": "やっていることは間違っていないし、方向性も正しい。それでも成果が出ていないときこそが、「不調」ということになります。",
+     "vi": "Việc mình làm không sai, hướng đi cũng đúng, vậy mà vẫn chưa có thành quả, đó chính là lúc \"phong độ kém\"."
+    },
+    {
+     "ja": "<u>そのようなとき</u>は、まず気分を変えることです。",
+     "vi": "Những lúc như vậy, trước hết hãy thay đổi tâm trạng.",
+     "p": 1
+    },
+    {
+     "ja": "どうしてもモチベーション(注3)が下がりやすくなっているので、気分転換を図る(注4)。",
+     "vi": "Động lực (chú thích 3) dễ bị giảm xuống, nên hãy cố gắng đổi gió (chú thích 4)."
+    },
+    {
+     "ja": "つまり、何かを変えてみればいいということになります。",
+     "vi": "Tức là thử thay đổi điều gì đó."
+    },
+    {
+     "ja": "これは本当に何でもいいのです。",
+     "vi": "Điều này thật sự là gì cũng được."
+    },
+    {
+     "ja": "ただし、調子は悪いので、いきなり大きなことではなく、小さなことから始めるのが良いでしょう。",
+     "vi": "Có điều, vì phong độ đang xấu nên tốt hơn là bắt đầu từ việc nhỏ chứ không phải việc lớn đột ngột.",
+     "p": 1
+    },
+    {
+     "ja": "たとえば、今までの生活習慣を変えてみる。早起きをしてみる、新しい趣味を始めてみる。",
+     "vi": "Ví dụ thử thay đổi thói quen sinh hoạt từ trước đến giờ: thử dậy sớm, bắt đầu sở thích mới.",
+     "p": 1
+    },
+    {
+     "ja": "あるいは服装を変えて、気持ちを切り替える。",
+     "vi": "Hoặc thay đổi trang phục để chuyển tâm trạng."
+    },
+    {
+     "ja": "何でも良いのですが、生活の中にメリハリ(注5)をつけて、気持ちが行き詰まらないように、落ちないようにするのです。",
+     "vi": "Gì cũng được, nhưng hãy tạo sự lên xuống (chú thích 5) trong cuộc sống để tâm trạng không bế tắc, không sa sút."
+    },
+    {
+     "ja": "(注1)シビアな:厳しい (注2)スキル:ここでは、技術",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注3)モチベーション:やる気 (注4)図る:ここでは、する",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注5)メリハリ:ここでは、変化",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    }
+   ]
+  },
+  "9": {
+   "ja": "\n(2)\nナスやトマトは人間が栽培するときも、何日間か水を与えず、そのあと、たっぷりの水を与える栽培方法がとられることがあります。水を断つ(注1)のですから、その時期と期間を間違えば、植物は枯れてしまいます。でもこれは、1<u>根の性質</u>を考えると、納得できる理論です。\n成長する芽生えは、毎日、水をたっぷりと与えられると、根をあまり発達させません。根を発達させなくても、水が十分に得られるからです。逆に、水が不足すると、植物は水を求めて根を張り(注2)めぐらせます。何日間も水が与えられないと、植物は根を強く長く張りめぐらせるのです。\n根を強く長く張りめぐらせた植物に、水が与えられると、この根が水をいっせいに吸収します。\n(中略)\n「多くの水が一気に吸収されて、果実が大きくなると、果実が水っぽくなって、甘みや旨みが少ない果実になるのではないか」との心配があるかもわかりません。\nしかし、2<u>心配はいりません</u>。根が水を吸収する力が強くなると、養分(注3)もよく吸収され、葉が大きく展開し、光合成(注4)が十分にできます。だから、甘みや旨みのもとになる物質も多くつくられるのです。\n(注1) 断つ:ここでは、与えるのをやめる\n(注2) 張りめぐらせる:広く張る\n(注3) 養分:栄養となる成分\n(注4) 光合成:ここでは、植物が光を使って栄養となる成分をつくり出すこと\n",
+   "ja_nguon": "raw",
+   "full": [
+    "(2) Với cà tím và cà chua, khi con người trồng cũng có lúc dùng phương pháp không tưới nước vài ngày rồi sau đó tưới thật nhiều nước. Vì cắt (chú thích 1) nước nên nếu sai thời điểm và khoảng thời gian thì cây sẽ chết. Nhưng đây là lý thuyết có thể hiểu được nếu xét đến tính chất của rễ.",
+    "Mầm đang lớn nếu hằng ngày được tưới nhiều nước thì không phát triển rễ nhiều. Vì dù không phát triển rễ vẫn đủ nước. Ngược lại, nếu thiếu nước, cây sẽ giăng rễ (chú thích 2) khắp nơi để tìm nước. Nếu nhiều ngày không được tưới nước, cây giăng rễ mạnh và dài.",
+    "Khi cây đã giăng rễ mạnh và dài được tưới nước, những rễ này sẽ hút nước đồng loạt. (Lược bỏ)",
+    "Có thể có lo ngại rằng \"nếu hút nhiều nước cùng lúc, quả to ra thì quả sẽ nhiều nước, ít ngọt và ít vị đậm\". Nhưng không cần lo. Khi rễ hút nước mạnh thì dưỡng chất (chú thích 3) cũng được hút tốt, lá mở rộng to và có thể quang hợp (chú thích 4) đầy đủ. Vì vậy cũng tạo ra nhiều chất là nguồn của vị ngọt và vị đậm."
+   ],
+   "s": [
+    {
+     "ja": "(2)",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "ナスやトマトは人間が栽培するときも、何日間か水を与えず、そのあと、たっぷりの水を与える栽培方法がとられることがあります。",
+     "vi": "(2) Với cà tím và cà chua, khi con người trồng cũng có lúc dùng phương pháp không tưới nước vài ngày rồi sau đó tưới thật nhiều nước.",
+     "p": 1
+    },
+    {
+     "ja": "水を断つ(注1)のですから、その時期と期間を間違えば、植物は枯れてしまいます。",
+     "vi": "Vì cắt (chú thích 1) nước nên nếu sai thời điểm và khoảng thời gian thì cây sẽ chết."
+    },
+    {
+     "ja": "でもこれは、1<u>根の性質</u>を考えると、納得できる理論です。",
+     "vi": "Nhưng đây là lý thuyết có thể hiểu được nếu xét đến tính chất của rễ."
+    },
+    {
+     "ja": "成長する芽生えは、毎日、水をたっぷりと与えられると、根をあまり発達させません。",
+     "vi": "Mầm đang lớn nếu hằng ngày được tưới nhiều nước thì không phát triển rễ nhiều.",
+     "p": 1
+    },
+    {
+     "ja": "根を発達させなくても、水が十分に得られるからです。",
+     "vi": "Vì dù không phát triển rễ vẫn đủ nước."
+    },
+    {
+     "ja": "逆に、水が不足すると、植物は水を求めて根を張り(注2)めぐらせます。",
+     "vi": "Ngược lại, nếu thiếu nước, cây sẽ giăng rễ (chú thích 2) khắp nơi để tìm nước."
+    },
+    {
+     "ja": "何日間も水が与えられないと、植物は根を強く長く張りめぐらせるのです。",
+     "vi": "Nếu nhiều ngày không được tưới nước, cây giăng rễ mạnh và dài."
+    },
+    {
+     "ja": "根を強く長く張りめぐらせた植物に、水が与えられると、この根が水をいっせいに吸収します。",
+     "vi": "Khi cây đã giăng rễ mạnh và dài được tưới nước, những rễ này sẽ hút nước đồng loạt.",
+     "p": 1
+    },
+    {
+     "ja": "(中略)",
+     "vi": "(Lược bỏ)",
+     "p": 1
+    },
+    {
+     "ja": "「多くの水が一気に吸収されて、果実が大きくなると、果実が水っぽくなって、甘みや旨みが少ない果実になるのではないか」との心配があるかもわかりません。",
+     "vi": "Có thể có lo ngại rằng \"nếu hút nhiều nước cùng lúc, quả to ra thì quả sẽ nhiều nước, ít ngọt và ít vị đậm\".",
+     "p": 1
+    },
+    {
+     "ja": "しかし、2<u>心配はいりません</u>。",
+     "vi": "Nhưng không cần lo.",
+     "p": 1
+    },
+    {
+     "ja": "根が水を吸収する力が強くなると、養分(注3)もよく吸収され、葉が大きく展開し、光合成(注4)が十分にできます。",
+     "vi": "Khi rễ hút nước mạnh thì dưỡng chất (chú thích 3) cũng được hút tốt, lá mở rộng to và có thể quang hợp (chú thích 4) đầy đủ."
+    },
+    {
+     "ja": "だから、甘みや旨みのもとになる物質も多くつくられるのです。",
+     "vi": "Vì vậy cũng tạo ra nhiều chất là nguồn của vị ngọt và vị đậm."
+    },
+    {
+     "ja": "(注1) 断つ:ここでは、与えるのをやめる",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注2) 張りめぐらせる:広く張る",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注3) 養分:栄養となる成分",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注4) 光合成:ここでは、植物が光を使って栄養となる成分をつくり出すこと",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    }
+   ]
+  },
+  "10": {
+   "ja": "\n(3) 以下は、今の若い人について書かれた文章である。\n大勢の前で意見を述べるのは誰でも緊張する。うまく伝えられるかどうかと思う不安はあるから気後れする(注1)人もいる。それは、いつの時代も変わらないと思う。ただ、私たちの場合は、うまく話せないからと尻込みする(注2)者はいたが、自分の考えを言うことを嫌がる者はあまりいなかった。というのは、仲間との議論はみんながやっていたからだろう。\n私は別に議論がいいと言っているわけではない。ただ、自分が感じることや考えることを言って、友だちの意見を聞くことは、自分の考えを確かなものにしていくためには欠かせないと思うので、議論という言い方をしているだけなのである。\nところが、今は中高生に限らず若い人全体の中に、まったくと言っていいほど議論がない。違いを主張するのは相手に自分を理解してほしいと思うからで、仲のいい関係であればあるほど自然なことなのだが、それを主張しなくなっている。\n以前、若い人を取材して、なぜ言わないのかと訊いた(注3)ときの返事は、「人にはそれぞれ考え方があるのだから、とやかく(注4)言うことはできない」というものだった。これは、あたかも(注5)相手を尊重している「個人主義」のように聞こえるが、気のおけない(注6)はずの親しい友だちに対してもやっているのは不自然である。\n本当は、「自分の言うことに反対されて傷つくのがいやだから、相手の言うことにも反対しないわけ」で、<結局、友だちに合わせているのは、友だちのことを思っているからではない。自分がかわいいのであり、傷つきたくないからなのだ>ということだろう。\n(注1) 気後れする : 消極的になる\n(注2) 尻込みする : ここでは、不安になってやろうとしない\n(注3) 訊く: 尋ねる\n(注4) とやかく: 良いとか悪いとか\n(注5) あたかも : まるで\n(注6) 気のおけない:気をつかう必要がない\n",
+   "ja_nguon": "raw",
+   "full": [
+    "(3) Dưới đây là bài viết về giới trẻ hiện nay. Phát biểu ý kiến trước nhiều người thì ai cũng căng thẳng. Có lo lắng liệu mình có truyền đạt tốt không nên cũng có người e dè (chú thích 1). Tôi nghĩ điều đó thời nào cũng không đổi. Tuy nhiên, trong thế hệ chúng tôi, có người chùn bước (chú thích 2) vì nói không giỏi, nhưng ít ai ghét việc nói suy nghĩ của mình. Có lẽ vì ai cũng thường thảo luận với bạn bè.",
+    "Tôi không nhất thiết nói thảo luận là tốt. Chỉ là tôi nghĩ nói ra điều mình cảm nhận, suy nghĩ và nghe ý kiến bạn bè là điều không thể thiếu để làm cho suy nghĩ của mình chắc chắn, nên chỉ dùng cách nói \"thảo luận\" mà thôi.",
+    "Thế nhưng bây giờ, trong giới trẻ nói chung, không chỉ học sinh cấp 2, cấp 3, gần như hoàn toàn không có thảo luận. Việc chủ trương sự khác biệt là vì muốn đối phương hiểu mình, và càng thân thì càng tự nhiên, nhưng họ không còn chủ trương điều đó nữa.",
+    "Trước đây, khi tôi phỏng vấn người trẻ và hỏi (chú thích 3) vì sao không nói, câu trả lời là \"mỗi người có cách nghĩ riêng nên không thể nói này nọ (chú thích 4)\". Nghe như thể (chú thích 5) \"chủ nghĩa cá nhân\" tôn trọng đối phương, nhưng làm điều đó với cả những người bạn thân đáng lẽ không cần e ngại (chú thích 6) thì không tự nhiên.",
+    "Thực ra là \"vì không muốn bị tổn thương khi ý kiến mình bị phản đối nên cũng không phản đối ý kiến người khác\"; rốt cuộc hòa theo bạn bè không phải vì nghĩ cho bạn mà vì thương bản thân, không muốn bị tổn thương."
+   ],
+   "s": [
+    {
+     "ja": "(3) 以下は、今の若い人について書かれた文章である。",
+     "vi": "(3) Dưới đây là bài viết về giới trẻ hiện nay.",
+     "p": 1
+    },
+    {
+     "ja": "大勢の前で意見を述べるのは誰でも緊張する。",
+     "vi": "Phát biểu ý kiến trước nhiều người thì ai cũng căng thẳng.",
+     "p": 1
+    },
+    {
+     "ja": "うまく伝えられるかどうかと思う不安はあるから気後れする(注1)人もいる。",
+     "vi": "Có lo lắng liệu mình có truyền đạt tốt không nên cũng có người e dè (chú thích 1)."
+    },
+    {
+     "ja": "それは、いつの時代も変わらないと思う。",
+     "vi": "Tôi nghĩ điều đó thời nào cũng không đổi."
+    },
+    {
+     "ja": "ただ、私たちの場合は、うまく話せないからと尻込みする(注2)者はいたが、自分の考えを言うことを嫌がる者はあまりいなかった。",
+     "vi": "Tuy nhiên, trong thế hệ chúng tôi, có người chùn bước (chú thích 2) vì nói không giỏi, nhưng ít ai ghét việc nói suy nghĩ của mình."
+    },
+    {
+     "ja": "というのは、仲間との議論はみんながやっていたからだろう。",
+     "vi": "Có lẽ vì ai cũng thường thảo luận với bạn bè."
+    },
+    {
+     "ja": "私は別に議論がいいと言っているわけではない。",
+     "vi": "Tôi không nhất thiết nói thảo luận là tốt.",
+     "p": 1
+    },
+    {
+     "ja": "ただ、自分が感じることや考えることを言って、友だちの意見を聞くことは、自分の考えを確かなものにしていくためには欠かせないと思うので、議論という言い方をしているだけなのである。",
+     "vi": "Chỉ là tôi nghĩ nói ra điều mình cảm nhận, suy nghĩ và nghe ý kiến bạn bè là điều không thể thiếu để làm cho suy nghĩ của mình chắc chắn, nên chỉ dùng cách nói \"thảo luận\" mà thôi."
+    },
+    {
+     "ja": "ところが、今は中高生に限らず若い人全体の中に、まったくと言っていいほど議論がない。",
+     "vi": "Thế nhưng bây giờ, trong giới trẻ nói chung, không chỉ học sinh cấp 2, cấp 3, gần như hoàn toàn không có thảo luận.",
+     "p": 1
+    },
+    {
+     "ja": "違いを主張するのは相手に自分を理解してほしいと思うからで、仲のいい関係であればあるほど自然なことなのだが、それを主張しなくなっている。",
+     "vi": "Việc chủ trương sự khác biệt là vì muốn đối phương hiểu mình, và càng thân thì càng tự nhiên, nhưng họ không còn chủ trương điều đó nữa."
+    },
+    {
+     "ja": "以前、若い人を取材して、なぜ言わないのかと訊いた(注3)ときの返事は、「人にはそれぞれ考え方があるのだから、とやかく(注4)言うことはできない」というものだった。",
+     "vi": "Trước đây, khi tôi phỏng vấn người trẻ và hỏi (chú thích 3) vì sao không nói, câu trả lời là \"mỗi người có cách nghĩ riêng nên không thể nói này nọ (chú thích 4)\".",
+     "p": 1
+    },
+    {
+     "ja": "これは、あたかも(注5)相手を尊重している「個人主義」のように聞こえるが、気のおけない(注6)はずの親しい友だちに対してもやっているのは不自然である。",
+     "vi": "Nghe như thể (chú thích 5) \"chủ nghĩa cá nhân\" tôn trọng đối phương, nhưng làm điều đó với cả những người bạn thân đáng lẽ không cần e ngại (chú thích 6) thì không tự nhiên."
+    },
+    {
+     "ja": "本当は、「自分の言うことに反対されて傷つくのがいやだから、相手の言うことにも反対しないわけ」で、<結局、友だちに合わせているのは、友だちのことを思っているからではない。自分がかわいいのであり、傷つきたくないからなのだ>ということだろう。",
+     "vi": "Thực ra là \"vì không muốn bị tổn thương khi ý kiến mình bị phản đối nên cũng không phản đối ý kiến người khác\"; rốt cuộc hòa theo bạn bè không phải vì nghĩ cho bạn mà vì thương bản thân, không muốn bị tổn thương.",
+     "p": 1
+    },
+    {
+     "ja": "(注1) 気後れする : 消極的になる",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注2) 尻込みする : ここでは、不安になってやろうとしない",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注3) 訊く: 尋ねる",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注4) とやかく: 良いとか悪いとか",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注5) あたかも : まるで",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注6) 気のおけない:気をつかう必要がない",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    }
+   ]
+  },
+  "11": {
+   "ja": "\n(4)\n何かを決定するときに、人はその決定を裏付けるような条件を求めたくなるものです。「確実に儲かるとわかった時点で商売をしよう」「独立が成功する目算(注 )が立った時点で会社を辞めよう」というように、成功するための条件が揃ったら決断しよう、動き出そう、と考えるものです。\nしかし、現実には自分が知りたいと思うことを全部知ることはできませんし、必要だと思う条件が完全に揃うことは絶対にありません。\n欲しいと思っている情報や必要だと思っている条件が整わないうちに、動き始めなければならないのが決断の常な(注2)のです。\n決断ができる人は<u>それ</u>をわきまえていて(注3)、条件が不足していることを自覚し(注4)ながらきちんと決めていきます。この「条件不足を自覚しながら決断する」というのが大事なところなのです。\n一方、決断のできない人に限って、条件が整わないことを言い訳にしたがる。たとえ十分な条件が揃っていても、まだあれこれと不足の条件を並べ立てようとします。\n常に条件が不足する中で決断するコツの一つは目標を持つことです。「自分が何をしたいのか」「どうなりたいのか」「どうありたいのか」というビジョン(注5)を持つのです。目標を設定し、そこに向かう方向性をいつも意識していれば、条件が不足していても決断ができるはずです。\n(注1) 目算が立つ: 見通しがつく\n(注2) 〜の常だ: ここでは、〜というものだ\n(注3) わきまえている: わかっている\n(注4) 自覚する: ここでは、自分で認める\n(注5) ビジョン: 将来のイメージ\n",
+   "ja_nguon": "raw",
+   "full": [
+    "(4) Khi quyết định điều gì, người ta muốn tìm những điều kiện làm cơ sở cho quyết định đó. Như \"khi biết chắc chắn có lãi thì sẽ kinh doanh\", \"khi có dự tính (chú thích 1) thành công thì sẽ nghỉ việc ra riêng\", người ta nghĩ khi điều kiện thành công đã đủ thì sẽ quyết định và hành động.",
+    "Tuy nhiên, thực tế ta không thể biết hết những điều mình muốn biết, và điều kiện mình cho là cần thiết thì tuyệt đối không bao giờ đầy đủ hoàn toàn. Việc phải bắt đầu hành động khi thông tin muốn có hay điều kiện cần thiết chưa đủ chính là lẽ thường (chú thích 2) của quyết định.",
+    "Người có thể quyết định thì hiểu rõ điều đó (chú thích 3), và quyết định đàng hoàng trong khi tự nhận thức (chú thích 4) rằng điều kiện còn thiếu. \"Quyết định trong khi nhận thức điều kiện còn thiếu\" là điểm quan trọng.",
+    "Ngược lại, người không quyết định được thì chính họ lại hay lấy việc điều kiện chưa đủ làm cái cớ. Dù điều kiện đã đủ, họ vẫn cố liệt kê điều kiện còn thiếu này nọ.",
+    "Một mẹo để quyết định trong tình trạng điều kiện luôn thiếu là có mục tiêu. Hãy có tầm nhìn (chú thích 5) về \"mình muốn làm gì\", \"muốn trở thành thế nào\", \"muốn sống ra sao\". Nếu đặt mục tiêu và luôn ý thức hướng đi về đó thì dù điều kiện thiếu vẫn có thể quyết định."
+   ],
+   "s": [
+    {
+     "ja": "(4)",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "何かを決定するときに、人はその決定を裏付けるような条件を求めたくなるものです。",
+     "vi": "(4) Khi quyết định điều gì, người ta muốn tìm những điều kiện làm cơ sở cho quyết định đó.",
+     "p": 1
+    },
+    {
+     "ja": "「確実に儲かるとわかった時点で商売をしよう」「独立が成功する目算(注 )が立った時点で会社を辞めよう」というように、成功するための条件が揃ったら決断しよう、動き出そう、と考えるものです。",
+     "vi": "Như \"khi biết chắc chắn có lãi thì sẽ kinh doanh\", \"khi có dự tính (chú thích 1) thành công thì sẽ nghỉ việc ra riêng\", người ta nghĩ khi điều kiện thành công đã đủ thì sẽ quyết định và hành động."
+    },
+    {
+     "ja": "しかし、現実には自分が知りたいと思うことを全部知ることはできませんし、必要だと思う条件が完全に揃うことは絶対にありません。",
+     "vi": "Tuy nhiên, thực tế ta không thể biết hết những điều mình muốn biết, và điều kiện mình cho là cần thiết thì tuyệt đối không bao giờ đầy đủ hoàn toàn.",
+     "p": 1
+    },
+    {
+     "ja": "欲しいと思っている情報や必要だと思っている条件が整わないうちに、動き始めなければならないのが決断の常な(注2)のです。",
+     "vi": "Việc phải bắt đầu hành động khi thông tin muốn có hay điều kiện cần thiết chưa đủ chính là lẽ thường (chú thích 2) của quyết định.",
+     "p": 1
+    },
+    {
+     "ja": "決断ができる人は<u>それ</u>をわきまえていて(注3)、条件が不足していることを自覚し(注4)ながらきちんと決めていきます。この「条件不足を自覚しながら決断する」というのが大事なところなのです。",
+     "vi": "Người có thể quyết định thì hiểu rõ điều đó (chú thích 3), và quyết định đàng hoàng trong khi tự nhận thức (chú thích 4) rằng điều kiện còn thiếu. \"Quyết định trong khi nhận thức điều kiện còn thiếu\" là điểm quan trọng.",
+     "p": 1
+    },
+    {
+     "ja": "一方、決断のできない人に限って、条件が整わないことを言い訳にしたがる。",
+     "vi": "Ngược lại, người không quyết định được thì chính họ lại hay lấy việc điều kiện chưa đủ làm cái cớ.",
+     "p": 1
+    },
+    {
+     "ja": "たとえ十分な条件が揃っていても、まだあれこれと不足の条件を並べ立てようとします。",
+     "vi": "Dù điều kiện đã đủ, họ vẫn cố liệt kê điều kiện còn thiếu này nọ."
+    },
+    {
+     "ja": "常に条件が不足する中で決断するコツの一つは目標を持つことです。",
+     "vi": "Một mẹo để quyết định trong tình trạng điều kiện luôn thiếu là có mục tiêu.",
+     "p": 1
+    },
+    {
+     "ja": "「自分が何をしたいのか」「どうなりたいのか」「どうありたいのか」というビジョン(注5)を持つのです。",
+     "vi": "Hãy có tầm nhìn (chú thích 5) về \"mình muốn làm gì\", \"muốn trở thành thế nào\", \"muốn sống ra sao\"."
+    },
+    {
+     "ja": "目標を設定し、そこに向かう方向性をいつも意識していれば、条件が不足していても決断ができるはずです。",
+     "vi": "Nếu đặt mục tiêu và luôn ý thức hướng đi về đó thì dù điều kiện thiếu vẫn có thể quyết định."
+    },
+    {
+     "ja": "(注1) 目算が立つ: 見通しがつく",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注2) 〜の常だ: ここでは、〜というものだ",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注3) わきまえている: わかっている",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注4) 自覚する: ここでは、自分で認める",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注5) ビジョン: 将来のイメージ",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    }
+   ]
+  },
+  "12": {
+   "ja": "A\nかつて私は仕事が忙しく、運動が続けられずに悩んでいた。自分に合った運動方法を探しているうちに、無理やり時間を確保するよりも、日常生活の中に取り入れたほうがいいと思うようになった。現在は通勤や買い物に行くとき、車を使わずに歩いたり、エレべーターではなく階段を利用したりするようにしている。また、歩くときは、ふだんより早足で歩くようにしている。そうすれば時間が取れなくても、毎日運動ができる。体を動かすことを習慣にすることが大事だと思う。\n運動には体の健康だけでなく、ストレスを解消するなど心の健康を保つ効果もある。これからもずっと無理せずに続けていきたい。B\n私は、運動を始めてもなかなか続けられなかった。そんなとき、仕事のあとで仲間と一緒にランニングを始めた。仲間と互いに成果を報告し合ったり、情報交換したりすることで、運動への関心を高めることができた。また、仕事で疲れて運動するのが面倒なときや運動するのがつらいと感じるときでも、話を聞いてもらうことで、気分転換ができた。\n確かに、一人で運動するほうが自分のペースでできるので気楽だという人もいる。しかし、一人では、やる気がしないときに続けることは難しい。仲間と一緒に楽しく運動すれば、頑張ろうという意欲がわいてくる。運動は続けていくことに意味があると思う。\n",
+   "ja_nguon": "raw",
+   "full": [
+    "A",
+    "Trước đây tôi bận việc nên không duy trì được vận động và đã phiền não. Trong lúc tìm phương pháp vận động phù hợp, tôi nghĩ nên đưa vận động vào đời sống hằng ngày thay vì cố tạo thời gian. Hiện nay khi đi làm hay đi mua sắm, tôi không dùng ô tô mà đi bộ, hoặc dùng cầu thang thay thang máy. Ngoài ra khi đi bộ tôi cố đi nhanh hơn bình thường. Như vậy dù không có thời gian vẫn vận động được mỗi ngày. Tôi nghĩ biến việc vận động cơ thể thành thói quen là quan trọng.",
+    "Vận động không chỉ tốt cho sức khỏe thể chất mà còn có tác dụng giữ sức khỏe tinh thần như giải tỏa căng thẳng. Tôi muốn tiếp tục lâu dài mà không gượng ép.",
+    "B",
+    "Tôi bắt đầu vận động nhưng mãi không duy trì được. Lúc đó tôi bắt đầu chạy bộ cùng đồng nghiệp sau giờ làm. Nhờ báo cáo thành quả cho nhau và trao đổi thông tin, tôi nâng cao được sự quan tâm đến vận động. Ngoài ra, những lúc mệt vì công việc, ngại vận động hay thấy vận động vất vả, nhờ được người khác lắng nghe mà tôi đổi gió được.",
+    "Quả thật cũng có người nói tập một mình thì làm theo nhịp của mình nên thoải mái. Nhưng một mình thì khó duy trì khi không có hứng. Nếu vận động vui vẻ cùng bạn bè thì sẽ nảy ra ý chí cố gắng. Tôi nghĩ vận động có ý nghĩa ở chỗ tiếp tục lâu dài."
+   ],
+   "s": [
+    {
+     "ja": "A",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "かつて私は仕事が忙しく、運動が続けられずに悩んでいた。",
+     "vi": "A Trước đây tôi bận việc nên không duy trì được vận động và đã phiền não.",
+     "p": 1
+    },
+    {
+     "ja": "自分に合った運動方法を探しているうちに、無理やり時間を確保するよりも、日常生活の中に取り入れたほうがいいと思うようになった。",
+     "vi": "Trong lúc tìm phương pháp vận động phù hợp, tôi nghĩ nên đưa vận động vào đời sống hằng ngày thay vì cố tạo thời gian."
+    },
+    {
+     "ja": "現在は通勤や買い物に行くとき、車を使わずに歩いたり、エレべーターではなく階段を利用したりするようにしている。",
+     "vi": "Hiện nay khi đi làm hay đi mua sắm, tôi không dùng ô tô mà đi bộ, hoặc dùng cầu thang thay thang máy."
+    },
+    {
+     "ja": "また、歩くときは、ふだんより早足で歩くようにしている。",
+     "vi": "Ngoài ra khi đi bộ tôi cố đi nhanh hơn bình thường."
+    },
+    {
+     "ja": "そうすれば時間が取れなくても、毎日運動ができる。",
+     "vi": "Như vậy dù không có thời gian vẫn vận động được mỗi ngày."
+    },
+    {
+     "ja": "体を動かすことを習慣にすることが大事だと思う。",
+     "vi": "Tôi nghĩ biến việc vận động cơ thể thành thói quen là quan trọng."
+    },
+    {
+     "ja": "運動には体の健康だけでなく、ストレスを解消するなど心の健康を保つ効果もある。",
+     "vi": "Vận động không chỉ tốt cho sức khỏe thể chất mà còn có tác dụng giữ sức khỏe tinh thần như giải tỏa căng thẳng.",
+     "p": 1
+    },
+    {
+     "ja": "これからもずっと無理せずに続けていきたい。",
+     "vi": "Tôi muốn tiếp tục lâu dài mà không gượng ép. B"
+    },
+    {
+     "ja": "B私は、運動を始めてもなかなか続けられなかった。",
+     "vi": "Tôi bắt đầu vận động nhưng mãi không duy trì được.",
+     "p": 1
+    },
+    {
+     "ja": "そんなとき、仕事のあとで仲間と一緒にランニングを始めた。",
+     "vi": "Lúc đó tôi bắt đầu chạy bộ cùng đồng nghiệp sau giờ làm."
+    },
+    {
+     "ja": "仲間と互いに成果を報告し合ったり、情報交換したりすることで、運動への関心を高めることができた。",
+     "vi": "Nhờ báo cáo thành quả cho nhau và trao đổi thông tin, tôi nâng cao được sự quan tâm đến vận động."
+    },
+    {
+     "ja": "また、仕事で疲れて運動するのが面倒なときや運動するのがつらいと感じるときでも、話を聞いてもらうことで、気分転換ができた。",
+     "vi": "Ngoài ra, những lúc mệt vì công việc, ngại vận động hay thấy vận động vất vả, nhờ được người khác lắng nghe mà tôi đổi gió được."
+    },
+    {
+     "ja": "確かに、一人で運動するほうが自分のペースでできるので気楽だという人もいる。",
+     "vi": "Quả thật cũng có người nói tập một mình thì làm theo nhịp của mình nên thoải mái.",
+     "p": 1
+    },
+    {
+     "ja": "しかし、一人では、やる気がしないときに続けることは難しい。",
+     "vi": "Nhưng một mình thì khó duy trì khi không có hứng."
+    },
+    {
+     "ja": "仲間と一緒に楽しく運動すれば、頑張ろうという意欲がわいてくる。",
+     "vi": "Nếu vận động vui vẻ cùng bạn bè thì sẽ nảy ra ý chí cố gắng."
+    },
+    {
+     "ja": "運動は続けていくことに意味があると思う。",
+     "vi": "Tôi nghĩ vận động có ý nghĩa ở chỗ tiếp tục lâu dài."
+    }
+   ]
+  },
+  "14": {
+   "ja": "人間というのは1<u>奇妙な生き物である</u>。自分の力を使って自分の利益になることを行い、それがうまくいけば嬉しいというのは、個体が生き残っていくために当然のことだが、自分の力を使って何かをやって、他者、とりわけ(注1)身近な他者が喜んでくれると、それがまた嬉しい。そういう生き物なのである。これもまた人間の自然であって、ほかの生き物にはあまり例がない。思えば、親が子どもを喜ばせようと、美味しいものを食べさせたり、面白いおもちゃを買いあたえたりすること自体が、この人間的な喜びよう(注2)の典型である。子どもの笑顔を見たい親たちにとって、子どもを守ることそのもの(注3)が子育ての喜びとなる。教師もまた、子どもの喜ぶ姿を見ることを教育の喜びにしている。では、子どもの方はどうなのだろうか。\n子どもたちが周囲から守られて、喜びをあたえられる機会は、昔に比べて圧倒的に増えている。逆に、2<u>何かを任されて、相手を喜ばせる機会や体験</u>を、いまの子どもたちはどれくらい味わっているだろうか。まだ社会全体が貧しくて、子どもが一人の生活者として働かなければ家(注4)が回っていかなかった時代には、子どもたちは否応(注5)なくそうした体験を味わった。子どもが働くのが当然というなかでは、親が誉めてくれるわけでも、喜びをおもてに表してくれるわけでもないのだが、それでも子どものなかには、自分が役立っているという感覚が確実にあって、それが生活者としての子どもの自信となった。(中略)\nしかし、今日のように経済的に豊かな社会になって、生活のほとんどが貨幣でまかなわれる(注6)ようになると、子どもに頼り、子どもに任せる領域(注7)がどんどんと減ってくる。それにつれて、子どもたちは自分の力を使って役立つ機会を失い、結果として子どもは<ひたすら守られる存在>にされてきた。「子どもを守れ」というのは当然のことである。しかしおとなたちが善意で子どもたちを<ひたすら守る>とき、それはかえって子どもたちから、相手に役立ち、相手を喜ばせて喜ぶという人間の自然を奪うことになる。\n(注1) とりわけ:特に\n(注2) 喜びよう:喜び方\n(注3) そのもの:自体\n(注4) 家が回っていかない:ここでは、生活ができない\n(注5) 否応なく:嫌でも嫌でなくても\n(注6) まかなう:ここでは、済ませる\n(注7)領域 : 範囲\n",
+   "ja_nguon": "raw",
+   "full": [
+    "Con người là sinh vật kỳ lạ (chú thích: 奇妙な生き物). Dùng sức mình làm điều có lợi cho bản thân và vui khi thành công là điều đương nhiên để cá thể sinh tồn, nhưng dùng sức mình làm điều gì đó mà người khác, nhất là (chú thích 1) những người gần gũi, vui thì mình lại càng vui. Con người là sinh vật như vậy. Đây cũng là bản tính tự nhiên của con người, ít có ở sinh vật khác. Nghĩ lại, việc cha mẹ cho con ăn món ngon hay mua đồ chơi thú vị để làm con vui chính là điển hình của niềm vui kiểu con người (chú thích 2). Với cha mẹ muốn thấy nụ cười của con, chính việc (chú thích 3) bảo vệ con trở thành niềm vui nuôi dạy. Giáo viên cũng lấy việc nhìn thấy dáng vẻ vui của trẻ làm niềm vui của giáo dục. Vậy còn phía trẻ em thì sao?",
+    "Cơ hội để trẻ được bảo vệ và được cho niềm vui từ xung quanh đã tăng áp đảo so với ngày xưa. Ngược lại, ngày nay trẻ em được trải nghiệm bao nhiêu những cơ hội và trải nghiệm được giao việc gì đó và làm đối phương vui? Thời xã hội còn nghèo, trẻ em không làm việc như một người sinh hoạt thì gia đình không duy trì được (chú thích 4), trẻ em bất kể muốn hay không (chú thích 5) đều phải trải qua những trải nghiệm đó. Trong hoàn cảnh trẻ làm việc là đương nhiên, cha mẹ không khen hay bộc lộ niềm vui ra ngoài, nhưng trong lòng trẻ vẫn chắc chắn có cảm giác mình có ích, và điều đó trở thành sự tự tin của trẻ với tư cách người sinh hoạt. (Lược bỏ)",
+    "Tuy nhiên, trong xã hội giàu có về kinh tế như ngày nay, khi hầu hết sinh hoạt được đáp ứng (chú thích 6) bằng tiền, phạm vi (chú thích 7) dựa vào và giao việc cho trẻ ngày càng giảm. Theo đó, trẻ mất cơ hội dùng sức mình để có ích, và kết quả là trẻ bị biến thành \"đối tượng chỉ được bảo vệ\". \"Hãy bảo vệ trẻ em\" là điều đương nhiên. Nhưng khi người lớn với thiện ý chỉ \"một mực bảo vệ\" trẻ, thì ngược lại điều đó tước đi của trẻ bản tính tự nhiên của con người là có ích cho người khác, làm người khác vui rồi mình cũng vui."
+   ],
+   "s": [
+    {
+     "ja": "人間というのは1<u>奇妙な生き物である</u>。",
+     "vi": "Con người là sinh vật kỳ lạ (chú thích: 奇妙な生き物).",
+     "p": 1
+    },
+    {
+     "ja": "自分の力を使って自分の利益になることを行い、それがうまくいけば嬉しいというのは、個体が生き残っていくために当然のことだが、自分の力を使って何かをやって、他者、とりわけ(注1)身近な他者が喜んでくれると、それがまた嬉しい。",
+     "vi": "Dùng sức mình làm điều có lợi cho bản thân và vui khi thành công là điều đương nhiên để cá thể sinh tồn, nhưng dùng sức mình làm điều gì đó mà người khác, nhất là (chú thích 1) những người gần gũi, vui thì mình lại càng vui."
+    },
+    {
+     "ja": "そういう生き物なのである。",
+     "vi": "Con người là sinh vật như vậy."
+    },
+    {
+     "ja": "これもまた人間の自然であって、ほかの生き物にはあまり例がない。",
+     "vi": "Đây cũng là bản tính tự nhiên của con người, ít có ở sinh vật khác."
+    },
+    {
+     "ja": "思えば、親が子どもを喜ばせようと、美味しいものを食べさせたり、面白いおもちゃを買いあたえたりすること自体が、この人間的な喜びよう(注2)の典型である。",
+     "vi": "Nghĩ lại, việc cha mẹ cho con ăn món ngon hay mua đồ chơi thú vị để làm con vui chính là điển hình của niềm vui kiểu con người (chú thích 2)."
+    },
+    {
+     "ja": "子どもの笑顔を見たい親たちにとって、子どもを守ることそのもの(注3)が子育ての喜びとなる。",
+     "vi": "Với cha mẹ muốn thấy nụ cười của con, chính việc (chú thích 3) bảo vệ con trở thành niềm vui nuôi dạy."
+    },
+    {
+     "ja": "教師もまた、子どもの喜ぶ姿を見ることを教育の喜びにしている。",
+     "vi": "Giáo viên cũng lấy việc nhìn thấy dáng vẻ vui của trẻ làm niềm vui của giáo dục."
+    },
+    {
+     "ja": "では、子どもの方はどうなのだろうか。",
+     "vi": "Vậy còn phía trẻ em thì sao?"
+    },
+    {
+     "ja": "子どもたちが周囲から守られて、喜びをあたえられる機会は、昔に比べて圧倒的に増えている。",
+     "vi": "Cơ hội để trẻ được bảo vệ và được cho niềm vui từ xung quanh đã tăng áp đảo so với ngày xưa.",
+     "p": 1
+    },
+    {
+     "ja": "逆に、2<u>何かを任されて、相手を喜ばせる機会や体験</u>を、いまの子どもたちはどれくらい味わっているだろうか。",
+     "vi": "Ngược lại, ngày nay trẻ em được trải nghiệm bao nhiêu những cơ hội và trải nghiệm được giao việc gì đó và làm đối phương vui?"
+    },
+    {
+     "ja": "まだ社会全体が貧しくて、子どもが一人の生活者として働かなければ家(注4)が回っていかなかった時代には、子どもたちは否応(注5)なくそうした体験を味わった。",
+     "vi": "Thời xã hội còn nghèo, trẻ em không làm việc như một người sinh hoạt thì gia đình không duy trì được (chú thích 4), trẻ em bất kể muốn hay không (chú thích 5) đều phải trải qua những trải nghiệm đó."
+    },
+    {
+     "ja": "子どもが働くのが当然というなかでは、親が誉めてくれるわけでも、喜びをおもてに表してくれるわけでもないのだが、それでも子どものなかには、自分が役立っているという感覚が確実にあって、それが生活者としての子どもの自信となった。",
+     "vi": "Trong hoàn cảnh trẻ làm việc là đương nhiên, cha mẹ không khen hay bộc lộ niềm vui ra ngoài, nhưng trong lòng trẻ vẫn chắc chắn có cảm giác mình có ích, và điều đó trở thành sự tự tin của trẻ với tư cách người sinh hoạt."
+    },
+    {
+     "ja": "(中略)",
+     "vi": "(Lược bỏ)"
+    },
+    {
+     "ja": "しかし、今日のように経済的に豊かな社会になって、生活のほとんどが貨幣でまかなわれる(注6)ようになると、子どもに頼り、子どもに任せる領域(注7)がどんどんと減ってくる。",
+     "vi": "Tuy nhiên, trong xã hội giàu có về kinh tế như ngày nay, khi hầu hết sinh hoạt được đáp ứng (chú thích 6) bằng tiền, phạm vi (chú thích 7) dựa vào và giao việc cho trẻ ngày càng giảm.",
+     "p": 1
+    },
+    {
+     "ja": "それにつれて、子どもたちは自分の力を使って役立つ機会を失い、結果として子どもは<ひたすら守られる存在>にされてきた。「子どもを守れ」というのは当然のことである。",
+     "vi": "Theo đó, trẻ mất cơ hội dùng sức mình để có ích, và kết quả là trẻ bị biến thành \"đối tượng chỉ được bảo vệ\". \"Hãy bảo vệ trẻ em\" là điều đương nhiên."
+    },
+    {
+     "ja": "しかしおとなたちが善意で子どもたちを<ひたすら守る>とき、それはかえって子どもたちから、相手に役立ち、相手を喜ばせて喜ぶという人間の自然を奪うことになる。",
+     "vi": "Nhưng khi người lớn với thiện ý chỉ \"một mực bảo vệ\" trẻ, thì ngược lại điều đó tước đi của trẻ bản tính tự nhiên của con người là có ích cho người khác, làm người khác vui rồi mình cũng vui."
+    },
+    {
+     "ja": "(注1) とりわけ:特に",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注2) 喜びよう:喜び方",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注3) そのもの:自体",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注4) 家が回っていかない:ここでは、生活ができない",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注5) 否応なく:嫌でも嫌でなくても",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注6) まかなう:ここでは、済ませる",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "(注7)領域 : 範囲",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    }
+   ]
+  },
+  "15": {
+   "ja": "\n着物レンタル はなかわ\n着物レンタルのご案内\n着物を着て水森市を観光しませんか。「はなかわ」では、山林店、古寺店、森島店の三つの店で、レンタルの着物をご用意しております。<着物レンタルの流れ>\n1 ご利用になりたい店に電話でご予約ください。\n2 ご予約の日時にご来店になり、お好きな着物にお着替えください。必要な方には\n無料でお手伝いいたします。\n3 お支払いのあと、着物で観光をお楽しみください。\n4 各店の最終返却時間までに借りた店に戻り、当日中に着物をご返却ください\n(翌日返却も可能です。ご希望の方は、<翌日返却について>をお読みください)。<料金(1名様)>\n基本料金:3,500円<割引について>\n・早期予約割引:1週間前までのご予約で基本料金から300円割引します。\n・学生割引:学生の方は基本料金から200円割引します。\n※早期予約割引を使う場合は、学生割引は使えません。<お持ちになる物>\n特にありません。はき物などもセットでお貸しします。<翌日返却について>\n►ご予約時の申し込み\n1,200円の翌日返却料金で、返却時間を翌日の正午までに延長できます。\n►ご来店時の申し込み、またはお出かけ後の変更\n翌日返却料金は1,500円になります。\nお出かけ後の変更の場合は、借りた日の最終返却時間までに借りた店にお電話\nください。翌日返却料金は、返却の際にお支払いください。\n※ 返却が翌日の正午を過ぎる場合、追加料金1,000円をいただきます。その後は、\n1日遅れるごとに3,000円を請求いたします。<各店の営業・返却時間>\n__\n営業開始時間 最終返却時間\n__\n山林店、古寺店 18時30分\n9時\n森島店 18時\n__\n※電話番号など、詳細はホームページ内の各店のページをご覧ください。\n",
+   "ja_nguon": "raw",
+   "full": [
+    "Thuê kimono Hanakawa. Hướng dẫn thuê kimono. Bạn có muốn mặc kimono đi tham quan thành phố Mizumori không? Tại \"Hanakawa\", chúng tôi chuẩn bị kimono cho thuê ở ba cửa hàng: Sanrin, Koderа và Morishima.",
+    "<Quy trình thuê kimono> 1 Hãy đặt trước qua điện thoại tại cửa hàng muốn dùng. 2 Đến cửa hàng vào ngày giờ đã đặt và thay kimono yêu thích. Người cần sẽ được hỗ trợ miễn phí. 3 Sau khi thanh toán, hãy thưởng thức chuyến tham quan bằng kimono. 4 Hãy quay lại cửa hàng đã mượn trước giờ trả cuối cùng của mỗi cửa hàng và trả kimono trong ngày (cũng có thể trả vào hôm sau. Ai muốn vậy xin đọc <Về việc trả vào hôm sau>).",
+    "<Giá (1 người)> Giá cơ bản: 3.500 yên. <Về giảm giá> Giảm giá đặt sớm: đặt trước từ 1 tuần trở lên thì giảm 300 yên so với giá cơ bản. Giảm giá sinh viên: sinh viên giảm 200 yên so với giá cơ bản. * Nếu dùng giảm giá đặt sớm thì không dùng được giảm giá sinh viên.",
+    "<Đồ cần mang> Không có gì đặc biệt. Giày dép cũng được cho thuê kèm bộ. <Về việc trả vào hôm sau> Khi đăng ký lúc đặt chỗ: với phí trả hôm sau 1.200 yên, có thể kéo dài giờ trả đến trưa ngày hôm sau. Khi đăng ký lúc đến cửa hàng, hoặc thay đổi sau khi đã ra ngoài: phí trả hôm sau là 1.500 yên. Trường hợp thay đổi sau khi ra ngoài, hãy gọi điện cho cửa hàng đã mượn trước giờ trả cuối cùng của ngày mượn. Phí trả hôm sau xin thanh toán lúc trả. * Nếu quá trưa hôm sau mới trả, thu thêm 1.000 yên. Sau đó mỗi ngày trễ tính 3.000 yên.",
+    "<Giờ mở cửa, giờ trả của các cửa hàng> Giờ mở cửa: 9 giờ. Giờ trả cuối: Sanrin, Kodera: 18 giờ 30; Morishima: 18 giờ. * Số điện thoại và chi tiết xin xem trang của từng cửa hàng trên trang chủ."
+   ],
+   "s": [
+    {
+     "ja": "着物レンタルはなかわ",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "着物レンタルのご案内着物を着て水森市を観光しませんか。",
+     "vi": "Thuê kimono Hanakawa. Hướng dẫn thuê kimono.",
+     "p": 1
+    },
+    {
+     "ja": "「はなかわ」では、山林店、古寺店、森島店の三つの店で、レンタルの着物をご用意しております。",
+     "vi": "Bạn có muốn mặc kimono đi tham quan thành phố Mizumori không?"
+    },
+    {
+     "ja": "<着物レンタルの流れ>1 ご利用になりたい店に電話でご予約ください。",
+     "vi": "Tại \"Hanakawa\", chúng tôi chuẩn bị kimono cho thuê ở ba cửa hàng: Sanrin, Koderа và Morishima."
+    },
+    {
+     "ja": "2 ご予約の日時にご来店になり、お好きな着物にお着替えください。",
+     "vi": "<Quy trình thuê kimono> 1 Hãy đặt trước qua điện thoại tại cửa hàng muốn dùng.",
+     "p": 1
+    },
+    {
+     "ja": "必要な方には無料でお手伝いいたします。",
+     "vi": "2 Đến cửa hàng vào ngày giờ đã đặt và thay kimono yêu thích."
+    },
+    {
+     "ja": "3 お支払いのあと、着物で観光をお楽しみください。",
+     "vi": "Người cần sẽ được hỗ trợ miễn phí. 3 Sau khi thanh toán, hãy thưởng thức chuyến tham quan bằng kimono.",
+     "p": 1
+    },
+    {
+     "ja": "4 各店の最終返却時間までに借りた店に戻り、当日中に着物をご返却ください(翌日返却も可能です。",
+     "vi": "4 Hãy quay lại cửa hàng đã mượn trước giờ trả cuối cùng của mỗi cửa hàng và trả kimono trong ngày (cũng có thể trả vào hôm sau.",
+     "p": 1
+    },
+    {
+     "ja": "ご希望の方は、<翌日返却について>をお読みください)。",
+     "vi": "Ai muốn vậy xin đọc <Về việc trả vào hôm sau>). <Giá (1 người)> Giá cơ bản: 3.500 yên."
+    },
+    {
+     "ja": "<料金(1名様)>基本料金:3,500円<割引について>・早期予約割引:1週間前までのご予約で基本料金から300円割引します。",
+     "vi": "<Về giảm giá> Giảm giá đặt sớm: đặt trước từ 1 tuần trở lên thì giảm 300 yên so với giá cơ bản. Giảm giá sinh viên: sinh viên giảm 200 yên so với giá cơ bản."
+    },
+    {
+     "ja": "・学生割引:学生の方は基本料金から200円割引します。",
+     "vi": "* Nếu dùng giảm giá đặt sớm thì không dùng được giảm giá sinh viên.",
+     "p": 1
+    },
+    {
+     "ja": "特にありません。",
+     "vi": "<Đồ cần mang> Không có gì đặc biệt.",
+     "p": 1
+    },
+    {
+     "ja": "はき物などもセットでお貸しします。",
+     "vi": "Giày dép cũng được cho thuê kèm bộ."
+    },
+    {
+     "ja": "<翌日返却について>►ご予約時の申し込み1,200円の翌日返却料金で、返却時間を翌日の正午までに延長できます。",
+     "vi": "<Về việc trả vào hôm sau> Khi đăng ký lúc đặt chỗ: với phí trả hôm sau 1.200 yên, có thể kéo dài giờ trả đến trưa ngày hôm sau."
+    },
+    {
+     "ja": "►ご来店時の申し込み、またはお出かけ後の変更翌日返却料金は1,500円になります。",
+     "vi": "Khi đăng ký lúc đến cửa hàng, hoặc thay đổi sau khi đã ra ngoài: phí trả hôm sau là 1.500 yên.",
+     "p": 1
+    },
+    {
+     "ja": "お出かけ後の変更の場合は、借りた日の最終返却時間までに借りた店にお電話ください。",
+     "vi": "Trường hợp thay đổi sau khi ra ngoài, hãy gọi điện cho cửa hàng đã mượn trước giờ trả cuối cùng của ngày mượn.",
+     "p": 1
+    },
+    {
+     "ja": "翌日返却料金は、返却の際にお支払いください。",
+     "vi": "Phí trả hôm sau xin thanh toán lúc trả."
+    },
+    {
+     "ja": "1日遅れるごとに3,000円を請求いたします。",
+     "vi": "* Nếu quá trưa hôm sau mới trả, thu thêm 1.000 yên.",
+     "p": 1
+    },
+    {
+     "ja": "<各店の営業・返却時間>__営業開始時間最終返却時間__山林店、古寺店 18時30分9時森島店 18時__",
+     "vi": "Sau đó mỗi ngày trễ tính 3.000 yên."
+    },
+    {
+     "ja": "※早期予約割引を使う場合は、学生割引は使えません。<お持ちになる物>",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "※ 返却が翌日の正午を過ぎる場合、追加料金1,000円をいただきます。その後は、",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    },
+    {
+     "ja": "※電話番号など、詳細はホームページ内の各店のページをご覧ください。",
+     "vi": "",
+     "p": 1,
+     "t": 1
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,171 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2023 (n2-2023-07)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+はじめから相手に期待することをやめられれば、怒りもイライラも生まれず、穏やかな気持ちで過ごすことができます。人に期待してイライラしながら過ごすか、努力して期待することを手放し穏やかに生きるか、これはあなた自身のことなので、コントロールが可能です。「期待しない」というとなんだかさみしいことをいっているように思う方もいるかもしれませんが、そうではありません。
+多くの場合、周囲の環境や人間というのは、自分自身が変わることで面白いほど変化します。
+--- Bản dịch tiếng Việt của web ---
+Nếu ngay từ đầu bạn có thể ngừng kỳ vọng vào người khác, thì sự tức giận hay bực bội sẽ không nảy sinh, và bạn có thể sống với tâm trạng bình yên. Bạn có thể lựa chọn: hoặc sống trong bực bội vì kỳ vọng vào người khác, hoặc nỗ lực buông bỏ những kỳ vọng đó để sống thanh thản. Đây là vấn đề thuộc về bản thân bạn, nên hoàn toàn có thể kiểm soát được. Có người sẽ nghĩ rằng "không kỳ vọng" nghe có vẻ cô đơn, nhưng thực ra không phải vậy.
+Trong nhiều trường hợp, môi trường xung quanh và con người sẽ thay đổi một cách thú vị khi chính bản thân bạn thay đổi.
+--- Câu 52 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 自分が変われば、相手も期待どおりに変わってくれる。
+  2. 自分をコントロールできれば、相手も変えられる。
+  3. 穏やかな気持ちで接すれば、相手といい関係が築ける。
+  4. 相手に期待しなければ、穏やかな気持ちでいられる。
+ĐÁP ÁN CHÍNH THỨC: 4 (相手に期待しなければ、穏やかな気持ちでいられる。)
+Web dịch câu hỏi: Tác giả: (nội dung bài) nếu không kỳ vọng ở người khác thì có thể giữ tâm trạng bình thản.
+Web lời giải ngắn: Đáp án đúng là ④: 相手に期待しなければ、穏やかな気持ちでいられる。. Chọn 4: 相手に期待しなければ、穏やかな気持ちでいられる.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2) 以下は、ある会社の社員が総務課に送ったメールである。
+総務課ご担当者
+休憩室について、お願いがあってメールいたしました。
+より多くの人が休憩室を利用できるように、先日テーブルと椅子を増やしていただきましたが、まだ昼食時に多くの人が利用できず不便を感じています。そのため、昼休みの間は会議室を開放していただけないでしょうか。そうすれば、より多く人がそこで休憩できるようになると思います。
+ご検討をお願いいたします。
+営業1グループ大月友代
+--- Bản dịch tiếng Việt của web ---
+Kính gửi: Quý phòng Tổng vụ
+Tôi viết email này để trình bày một đề xuất liên quan đến phòng nghỉ.
+Nhằm giúp nhiều người có thể sử dụng phòng nghỉ hơn, quý công ty đã lắp thêm bàn ghế vào ngày trước. Tuy nhiên, hiện vẫn còn nhiều người không thể sử dụng phòng vào giờ nghỉ trưa, gây ra bất tiện. Do đó, tôi đề nghị chúng ta có thể mở cửa phòng họp trong giờ nghỉ trưa được không? Việc này sẽ giúp nhiều nhân viên có thêm không gian nghỉ ngơi hơn.
+Rất mong nhận được sự xem xét từ quý phòng.
+Trân trọng,
+Đại Nguyệt Hữu Đại
+Nhóm Kinh doanh 1
+53. Nội dung chính email này muốn truyền đạt là gì?
+Mong muốn được tăng thêm bàn ghế trong phòng họp
+Đề nghị mở phòng họp làm không gian nghỉ trưa trong giờ ăn trưa
+Yêu cầu ưu tiên phòng nghỉ cho nhân viên ăn trưa
+Muốn sử dụng phòng họp để nghỉ ngơi cả ngoài giờ nghỉ trưa
+--- Câu 53 ---
+Câu đề: このメールで伝えたいことは何か。
+  1. 会議室のテーブルといすをもっと増やしてほしい。
+  2. 昼休みに、会議室を休憩室として使えるようにしてほしい。
+  3. 昼休みには、昼食を取る人に休憩室を優先して使わせてほしい。
+  4. 昼休み以外にも、会議室で休憩できるようにしてほしい。
+ĐÁP ÁN CHÍNH THỨC: 2 (昼休みに、会議室を休憩室として使えるようにしてほしい。)
+Web dịch câu hỏi: Người viết muốn nói: trong giờ nghỉ trưa, mong có thể dùng phòng họp làm phòng nghỉ.
+Web lời giải ngắn: Đáp án đúng là ②: 昼休みに、会議室を休憩室として使えるようにしてほしい。. Chọn 2: 昼休みに、会議室を休憩室として使えるようにしてほしい.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)
+条件が違えば、勝者が敗者になり、敗者が勝者になるのが自然の生物社会です。どの生物もすべての環境条件で競争の勝者になることはできません。生態学の研究が示すのは多様な環境の重要性です。生物は競争があることで多様な環境の中に自分に適した環境を見つけることができます。
+競争は敗者を排除するプロセスではなく、多様な環境の中にそれぞれの生物の居
+場所をつくり出すプロセスといってもよいかもしれません。
+(注1) 生態学:生物の生き方と環境に関する科学
+(注2) 排除する:ここでは、取り除く
+--- Bản dịch tiếng Việt của web ---
+Trong thế giới sinh vật tự nhiên, khi điều kiện thay đổi, kẻ thắng có thể trở thành kẻ thua và ngược lại. Không loài nào có thể luôn chiến thắng trong mọi điều kiện môi trường. Nghiên cứu sinh thái học (chú thích 1) đã chỉ ra tầm quan trọng của môi trường đa dạng. Nhờ có cạnh tranh, các loài sinh vật mới có thể tìm được môi trường phù hợp với mình trong sự đa dạng đó.
+Cạnh tranh không phải là quá trình loại bỏ (chú thích 2) kẻ yếu thế, mà có lẽ nên hiểu đó là quá trình tạo ra chỗ đứng riêng cho từng loài trong môi trường đa dạng.
+(Chú thích 1) Sinh thái học: Khoa học nghiên cứu về cách sống của sinh vật và môi trường
+(Chú thích 2) Loại bỏ: Ở đây có nghĩa là đào thải
+--- Câu 54 ---
+Câu đề: 生物について、筆者の考えに合うのはどれか。
+  1. ある環境で競争に負けても、自分に合った別の環境で生き残れる。
+  2. 多様な環境の中で自らを変化させなければ、競争に勝てない。
+  3. 競争に負けた生物は、場所を変えずにそこで生きられるように変化する。
+  4. 競争に勝たなければ、すべての環境条件で生き残れない。
+ĐÁP ÁN CHÍNH THỨC: 1 (ある環境で競争に負けても、自分に合った別の環境で生き残れる。)
+Web dịch câu hỏi: Sinh vật dù thua cạnh tranh ở môi trường này vẫn có thể sống sót ở môi trường khác hợp với mình.
+Web lời giải ngắn: Đáp án đúng là ①: ある環境で競争に負けても、自分に合った別の環境で生き残れる。. Chọn 1: ある環境で競争に負けても、自分に合った別の環境で生き残れる.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4) 以下は、パソコンショップの店員から送られてきたメールである。
+高山かおり様
+フォレスト西山店の合田です。画面の修理のためルニ社製のノートパソコンをお預かりしておりますが、点検したところ電源部分の部品にも問題があり、接続状態が悪くなっていることが分かりました。このままですと急に電源が入らなくなる可能性がありますので、部品の交換をお勧めいたします。
+この場合、追加料金が2万円かかり、お返しは6月10日以降になります。画面の修理は6月5日に完了しますので、電源の修理を希望されない場合には、予定どおりお返しできます。
+お忙しいところ恐縮ですが、ご連絡をお持ちしております。
+PCフォレスト西山店
+担当:合田英子 <u>support_hm@pcforest.co.jp</u>
+--- Bản dịch tiếng Việt của web ---
+Kính gửi: Chị Takayama Kaori
+Tôi là Goda từ cửa hàng PC Forest Nishiyama.
+Chúng tôi hiện đang giữ lại chiếc laptop hãng A của chị để sửa chữa màn hình. Sau khi kiểm tra, chúng tôi phát hiện thêm vấn đề ở bộ phận nguồn, tình trạng kết nối đang không ổn định.
+Nếu tiếp tục sử dụng như vậy, máy có thể đột ngột không lên nguồn được. Vì thế, chúng tôi khuyến nghị nên thay thế linh kiện.
+Chi phí bổ sung: 20,000 yên
+Thời gian trả máy: Sau ngày 10/6
+Riêng việc sửa màn hình sẽ hoàn thành vào ngày 5/6. Nếu chị không muốn sửa nguồn, chúng tôi có thể trả máy đúng hẹn.
+Xin lỗi vì làm phiền lúc chị bận rộn, mong sớm nhận được hồi âm từ chị.
+Trân trọng,
+Goda Eiko
+Cửa hàng PC Forest Nishiyama
+Email: support_hm@peforest.co.jp
+55. Nhân viên cửa hàng đang muốn hỏi ý kiến khách hàng về điều gì?
+Liệu có tiếp tục sửa màn hình không khi nguồn điện có thể hỏng
+Liệu có đồng ý sửa nguồn không khi phát sinh thêm chi phí và thời gian
+Liệu có hoàn thành việc sửa nguồn trước 5/6 không dù tốn thêm phí
+Khi nào đến nhận máy sau khi hoàn thành cả sửa màn hình và nguồn vào 5/6
+--- Câu 55 ---
+Câu đề: このメールで店員が問い合わせていることは何か。
+  1. 電源の状態が悪くなる可能性があるが、画面の修理をするかどうか。
+  2. 追加で料金と時間がかかるが、電源の修理もするかどうか。
+  3. 追加で料金がかかるが、電源の修理を6月5日までに終えるかどうか。
+  4. 6月5日に画面と電源の修理は完了するが、いつ受け取りに来るか。
+ĐÁP ÁN CHÍNH THỨC: 2 (追加で料金と時間がかかるが、電源の修理もするかどうか。)
+Web dịch câu hỏi: Nhân viên cửa hàng hỏi: sẽ phát sinh thêm phí và thời gian, có sửa cả nguồn điện không?
+Web lời giải ngắn: Đáp án đúng là ②: 追加で料金と時間がかかるが、電源の修理もするかどうか。. Chọn 2: 追加で料金と時間がかかるが、電源の修理もするかどうか.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)
+弱い立場にあるという点で、未来の世代ほど弱いものはない。何しろ、どんなひどいことをされても、まだ生まれていない生命は、抗議の声を上げることもできないのだから。それをいいことに、今生きている世代は、未来の世代が生きていくための絶対条件となる環境を壊し、彼らが利用する分の資源まで使い果たそうとしている。いったいこれ以上、フェアの精神に反することがあるだろうか。
+(注1) 抗議:ここでは、反対や怒り
+(注2) それをいいことに:ここでは、それを自分に都合よく考えて
+(注3) 絶対条件:必要な条件
+--- Bản dịch tiếng Việt của web ---
+Xét về góc độ yếu thế, không ai yếu thế hơn các thế hệ tương lai. Bởi lẽ, dù bị đối xử tệ đến đâu, những sinh mệnh chưa được sinh ra cũng không thể nào cất lên tiếng nói phản kháng (chú thích 1). Lợi dụng điều này (chú thích 2), thế hệ hiện tại đang phá hủy môi trường - điều kiện sống còn (chú thích 3) cho tương lai, và tận dụng cạn kiệt cả phần tài nguyên lẽ ra thuộc về họ. Còn gì trái với tinh thần công bằng hơn thế?
+(Chú thích 1) Phản kháng: Ở đây chỉ sự phản đối hoặc phẫn nộ
+(Chú thích 2) Lợi dụng điều này: Hiểu theo nghĩa "tận dụng theo cách có lợi cho mình"
+(Chú thích 3) Điều kiện sống còn: Yếu tố bắt buộc phải có
+56. Điều tác giả muốn nhắn nhủ tới thế hệ hiện tại là gì?
+Nên lắng nghe tiếng nói phản đối và phẫn nộ của chính thế hệ hiện tại
+Cần thừa nhận rằng ngay trong thế hệ hiện tại cũng có người không thể lên tiếng
+Phải tìm kiếm nguồn tài nguyên cần thiết cho sự sinh tồn của thế hệ tương lai
+Cần suy nghĩ cho thế hệ tương lai không thể lên tiếng và thay đổi hành động
+Giải thích từ khó:
+抗議 (kōgi): "phản kháng" - dịch sát hơn "tiếng nói phản đối"
+フェアの精神 (fea no seishin): "tinh thần công bằng" (giữ nguyên khái niệm "fair")
+使い果たす (tsukaihatasu): "tận dụng cạn kiệt" - nhấn mạnh tính triệt để
+--- Câu 56 ---
+Câu đề: 今生きている世代に対して、筆者が言いたいことは何か。
+  1. 今生きている世代があげている反対や怒りの声を聞くべきだ。
+  2. 今生きている世代にも声があげられない人がいることを認めるべきだ。
+  3. 未来の世代が生きていくために、必要な資源を見つけるべきだ。
+  4. 声をあげられない未来の世代のことを考え、行動を改めるべきだ。
+ĐÁP ÁN CHÍNH THỨC: 4 (声をあげられない未来の世代のことを考え、行動を改めるべきだ。)
+Web dịch câu hỏi: Tác giả nói với thế hệ hiện tại: hãy nghĩ đến thế hệ tương lai không thể lên tiếng và thay đổi hành động.
+Web lời giải ngắn: Đáp án đúng là ④: 声をあげられない未来の世代のことを考え、行動を改めるべきだ。. Chọn 4: 声をあげられない未来の世代のことを考え、行動を改めるべきだ.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

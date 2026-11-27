@@ -1,0 +1,163 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2019 (n2-2019-12)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 43 ---
+Câu đề: 他社からの質問や問い合わせには、一度社内で ＿ ＿ ★ ＿ できないことになっています。
+  1. 検討
+  2. 回答
+  3. でないと
+  4. してから
+ĐÁP ÁN CHÍNH THỨC: 3 (でないと)
+Web dịch câu hỏi: Đối với các câu hỏi hay yêu cầu từ công ty khác, nếu không xem xét trong nội bộ công ty sẽ không thể phản hồi.
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 44 ---
+Câu đề: 昨日の夜は、11時までには ＿ ＿ ★ ＿ 、結局寝たのは1時だった。
+  1. つい
+  2. 寝ようと
+  3. 思いつつ
+  4. テレビを見続けてしまい
+ĐÁP ÁN CHÍNH THỨC: 1 (つい)
+Web dịch câu hỏi: Tôi hôm qua, vừa nghĩ sẽ ngủ trước 11h thì lại lỡ xem tiếp ti vi, kết quả là 1h mới đi ngủ.
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 45 ---
+Câu đề: 私は、新しいことにチャレンジするときでも悩まない。 ＿ ＿ ★ ＿ と思っているからだ。
+  1. まずやってみて
+  2. もう一度考えればいい
+  3. うまくいかなかったら
+  4. そのときにどうしたらいいか
+ĐÁP ÁN CHÍNH THỨC: 4 (そのときにどうしたらいいか)
+Web dịch câu hỏi: Tôi ngay cả khi thử thách với những điều mới mẻ cũng không trăn trở, phiền não. Vì tôi nghĩ đầu tiên sau khi thử làm, nếu không tiến triển thuận lợi thì vào lúc đó nên suy nghĩ thêm 1 lần nữa xem thế nào thì tốt.
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 46 ---
+Câu đề: 家の近くの本屋では ＿ ＿ ★ ＿ 少し遠いけど行ってみようと思う。
+  1. 買えなかった漫画の最新号が
+  2. まだ買えるらしいので
+  3. もう売り切れていて
+  4. 隣町の ABC 書店に行けば
+ĐÁP ÁN CHÍNH THỨC: 1 (買えなかった漫画の最新号が)
+Web dịch câu hỏi: Ở cửa hàng sách gần nhà cuốn, tập truyện tranh mới nhất mà tôi đã không thể mua vì đã bán hết sạch thì nếu đi đến cửa hàng sách ABC ở thành phố bên cạnh vì dường như vẫn có thể mua nên tôi nghĩ  sẽ thử đi tuy hơi xa một chút.
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 47 ---
+Câu đề: 話題のカレー屋さんを初訪問。野菜の ＿ ＿ ★ ＿ 「夏限定ベジタブルカレー」。評判どおりのおいしさだった。
+  1. 中で
+  2. 私が選んだのは、
+  3. 夏の野菜がたっぷり入った
+  4. カレーがいくつかある
+ĐÁP ÁN CHÍNH THỨC: 2 (私が選んだのは、)
+Web dịch câu hỏi: Lần đầu tiên đến một cửa hàng Cari nổi tiếng. Trong một vài loại cari rau đang có thì loại mà tôi lựa chọn là “Cari rau chỉ có trong mùa hè” với đầy ắp rau của mùa hè. Ngon đúng như danh tiếng.
+Web lời giải ngắn: Đáp án đúng là ②.
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、「（48）」から「（52）」の中に入る最もよいものを、1・2・3・4 から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+初めて正確な日本地図を作成した人物として知られる伊能忠敬は、1745 年、上総国(今の千葉県)に生まれた。優れた経営者だった忠敬だが、（50）歳を前に仕事をやめ、興味があった星や暦について高橋至時のもとで（48）。19 歳も年下の至時を忠敬は敬い、熱心に勉強した。
+当時の学者たちの関心は、地球の直径を知ることにあった。江戸(今の東京)から蝦夷地(今の北海道)までの距離は当時はまだわからなかったが、それが（49）正確に直径が計算できると知った忠敬は、蝦夷地へ行くことを願う。しかし、蝦夷地に行くには国の許可が必要だった。至時は、蝦夷地の地図作成を理由に国の許可をとり、忠敬を担当にする。 <u>（50）</u> 、忠敬55歳のとき、地図作りの旅が始まった。
+昼間は測って歩き、夜は星を観察して昼間測った数値を修正する日々が続いた。完成した蝦夷地の地図は国から高く評価され、忠敬は東日本の地図作成も（51）。地図作成の旅は順調に終わったが、完成前、忠敬を支え続けた至時が病気で亡くなってしまう。一番の理解者である至時を失い、忠敬はひどく落ち込んだ。だが、悲しみに耐え、さらに命じられた西日本の地図作成にも取り組む。旅を終え、完成に向けて作業の最終段階に入っていた 1818年、忠敬は 73 歳で人生の幕を閉じた。作業は弟子らが続け、1821 年、日本全国の地図が完成した。
+忠敬は自分に大きな仕事ができたのはすべて至時先生のおかげだと書き残している。歴史に残る（52）は、二人の信頼関係によって、誕生したのである。
+--- Bản dịch tiếng Việt của web ---
+Ino Tadataka, được biết đến là người đầu tiên tạo ra bản đồ Nhật Bản chính xác, sinh năm 1745 tại Kazusa no Kuni (nay là tỉnh Chiba). Tadataka là một nhà kinh doanh giỏi nhưng đã từ bỏ công việc trước 50 tuổi, và bắt đầu theo học Takahashi Yoshitoki về những ngôi sao, cái mà ông có hứng thú. Ông rất kính trọng Yoshitoki, người kém ông tận 19 tuổi và học hành chăm chỉ.
+Sự quan tâm của các nhà học giả lúc bấy giờ là việc biết đường kính của trái đất. Khoảng cách từ Edo (nay là Tokyo) đến Ezochi (nay là Hokkaido) đương thời vẫn chưa biết nhưng, Tadataka biết rằng nếu biết điều đó thì có thể tính chính xác được đường kính, mong muốn đi đến Ezochi. Tuy nhiên, để đi đến Ezochi thì cần giấy phép của đất nước. Yoshitoki sẽ phụ trách Tadataka sau khi lấy giấy được phép của đất nước, với lý do làm bản đồ Ezochi. Sau khi làm như vậy, khi Tadataka 55 tuổi, ông mới bắt đầu hành trình tạo ra bản đồ.
+Ngày ngày cứ tiếp diễn khi ban ngày thì sẽ đo và đi bộ, tối thì sẽ quan sát các vì sao cũng như hiệu chỉnh các giá trị đo vào ban ngày. Bản đồ Enzochi mà được hoàn thành đã được đất nước đánh giá cao, Tadataka cũng nhận được lệnh làm bản đồ phía Đông Nhật Bản cũng đã kết thúc suôn sẻ nhưng trước khi hoàn thành, Yoshitoki người mà hỗ trợ cho Tadataka đã lâm bệnh mà mất. Mất đi Yoshitoki, người nắm rõ nhất, Tadataka suy sụp khủng khiếp. Tuy nhiên, chịu đựng nỗi đau, ông đã cố gắng tạo ra bản đồ phía Tây Nhật Bản được chỉ thị thêm. Kết thúc hành trình, năm 1818, bước vào giai đoạn cuối cùng của công việc đi đến hoàn thiện, Tadataka đã kết thúc cuộc đời ở tuổi 73. Công việc được tiếp túc bởi các đệ tử, 1821, bản đồ toàn nước Nhật đã hoàn thành.
+Tadataka viết lại rằng nhờ toàn bộ người thầy Yoshitoki mà bản thân ông mới có thể làm được việc lớn lao. Bản đồ Nhật Bản trong lịch sử được sinh ra từ mối quan hệ tin cậy của hai người.
+1: vừa mới học
+2: nghĩ là sẽ học
+3: bắt đầu học
+4: suýt thì sẽ học
+1: sau khi hiểu
+2: nếu hiểu
+3: vì hiểu
+4: bằng sự hiểu biết
+1: ngoài ra
+2: tuy vậy mà
+3: chẳng những không
+4: sau khi làm vậy
+1: x
+2: được ra lệnh
+3: cũng có được ra lệnh
+4: việc được ra lệnh
+1: cái này
+2: một điều
+3: bản đồ Nhật Bản
+4: bản đồ như thế
+--- Câu 48 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 学んだばかりだ
+  2. 学ぼうと思っている
+  3. 学び始めた
+  4. 学ぶところだった
+ĐÁP ÁN CHÍNH THỨC: 3 (学び始めた)
+Web dịch câu hỏi: Ngay sau là "về những thứ như sao, lịch mà ông quan tâm, ông ... dưới sự hướng dẫn của Takahashi Yoshitoki". Nói về việc bắt đầu học.
+Web lời giải ngắn: Đáp án đúng là ③: 学び始めた. 学び始めた: đã bắt đầu học. Chọn 3.
+--- Câu 49 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. わかって
+  2. わかれば
+  3. わかるため
+  4. わかったことで
+ĐÁP ÁN CHÍNH THỨC: 2 (わかれば)
+Web dịch câu hỏi: "Nếu biết khoảng cách Edo – Ezo thì tính chính xác được đường kính" → dùng điều kiện.
+Web lời giải ngắn: Đáp án đúng là ②: わかれば. わかれば: nếu biết. Chọn 2.
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. また
+  2. しかも
+  3. ところが
+  4. こうして
+ĐÁP ÁN CHÍNH THỨC: 4 (こうして)
+Web dịch câu hỏi: Sau một chuỗi sự kiện nối tiếp, đến việc hành trình bắt đầu.
+Web lời giải ngắn: Đáp án đúng là ④: こうして. こうして: như vậy, thế là. Chọn 4.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 命じられることとなる
+  2. 命じられたことになる
+  3. 命じられることもある
+  4. 命じられたことである
+ĐÁP ÁN CHÍNH THỨC: 1 (命じられることとなる)
+Web dịch câu hỏi: "Được giao (nhiệm vụ) lập bản đồ miền Đông Nhật Bản" – dạng bị động chỉ việc xảy ra.
+Web lời giải ngắn: Đáp án đúng là ①: 命じられることとなる. 命じられることとなる: trở thành được giao. Chọn 1.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. これ
+  2. あるもの
+  3. 日本地図
+  4. そういう地図
+ĐÁP ÁN CHÍNH THỨC: 3 (日本地図)
+Web dịch câu hỏi: "Thứ để lại trong lịch sử" chỉ bản đồ Nhật Bản.
+Web lời giải ngắn: Đáp án đúng là ③: 日本地図. 日本地図: bản đồ Nhật Bản. Chọn 3.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

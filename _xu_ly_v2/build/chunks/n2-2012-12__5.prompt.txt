@@ -1,0 +1,156 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2012 (n2-2012-12)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 45 ---
+Câu đề: A「あ、飲み物がなくなってしまいましたね。」
+B「じゃあ、私がちょっとコンビニに_____ _____ __★__ _____いてください。」
+A「私もいっしょに買いに行きますよ。」
+  1. きますから
+  2. 行って
+  3. 待って
+  4. 買って
+ĐÁP ÁN CHÍNH THỨC: 1 (きますから)
+Web dịch câu hỏi: A: Em cũng đi cùng anh nữa.
+Web lời giải ngắn: 2 – 4 – 1 – 3
+--- Câu 46 ---
+Câu đề: 「この計画をこのまま_____ _____ __★__ _____だろう。
+  1. 必要がある
+  2. いずれにしても
+  3. 早急に結論を出す
+  4. 進めるかやめるか
+ĐÁP ÁN CHÍNH THỨC: 3 (早急に結論を出す)
+Web dịch câu hỏi: Chẳng phải dù thế nào chúng ta cũng cần thiết đưa ra kết luận một cách nhanh chóng xem là có nên tiếp tục hay dừng lại kế hoạch này.
+Web lời giải ngắn: 4 – 2 – 3 – 1
+--- Câu 47 ---
+Câu đề: 「来週の登山の持ち物について質問があります。配られたプリントに、ビニール袋を持参
+_____ _____ __★__ _____足りるのでしょうか。」
+  1. ありますが
+  2. だいたい何枚ぐらい
+  3. のことと
+  4. 用意すれば
+ĐÁP ÁN CHÍNH THỨC: 2 (だいたい何枚ぐらい)
+Web dịch câu hỏi: “Tôi có câu hỏi về đồ mang đi leo núi vào tuần sau. Trong bản in có ghi là phải mang theo túi bóng , nhưng mà nên chuẩn bị đại khái bao nhiêu chiếc thì đủ ạ?”
+Web lời giải ngắn: 3 – 1 – 2 – 4
+--- Câu 48 ---
+Câu đề: 何か目的があって_____ _____ __★__ _____ということがよくある。
+  1. 何をしにいったのか
+  2. 忘れてしまう
+  3. はずなのに
+  4. その場所に行った
+ĐÁP ÁN CHÍNH THỨC: 1 (何をしにいったのか)
+Web dịch câu hỏi: Mặc dù đã đến nơi đó vì có một ý định gì đấy ấy vậy mà có lại quên mất tiêu việc đến đó để làm cái gì.
+Web lời giải ngắn: 4 – 3 – 1 – 2
+--- Câu 49 ---
+Câu đề: 日本の食卓に_____ _____ __★__ _____大豆だが、日本国内で作られているものはわずかで、その多くを海外からの輸入頼っているという。
+  1. 欠かせない
+  2. 原料となる
+  3. 調味料の
+  4. みそやしょうゆといった
+ĐÁP ÁN CHÍNH THỨC: 3 (調味料の)
+Web dịch câu hỏi: Đậu tương là nguyên liệu không thể thiếu trong đồ gia vi như là nước canh miso hay xì dầu có trong bàn ăn của Nhật bản. Thế nhưng một số ít là được làm tại Nhật bản còn số lượng lớn được nhập khẩu từ nước ngoài về.
+Web lời giải ngắn: 1 – 4 – 3 – 2
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、「1」から「5」の中に入る最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+サクラが春に咲く不思議
+冬の寒さも緩み、春の陽気が感じられるようになってきました。春は花の季節。サクラをはじめ、ウメやモモなど多くの木々が花を咲かせます。
+ところで、これらの花は、なぜ春に一斉に咲くのでしょう。花なんて暖かくなれば咲
+くものだと(（50）)。確かに、気温の上昇も重要です。ただ、皆さんは、春に花を咲かせる木がいつその準備をしているかご存じですか。(（51）)、開花する前の年の夏には、すでに花となる芽(花芽)が作られ、花を咲かせる準備ができているのです。そう考えると、春まで待って一斉に咲くというのは不思議ではありませんか。一体どういう仕組みなのでしょう。
+サクラやウメなどの木は夏に、成長を抑える休眠物質を葉で作ります。それが花芽に
+たまると、葉が落ち、花芽は「休眠」という期間に入ります。(（52）)花芽は成長しません。休眠から目覚めるには、一定の低温期間を経験することが必要です。「一定の低温期間」とはどれくらいかというと、それは花によって違うことがわかっています。例えば、サクラのソメイヨシノでは、5度前後の気温が約900時間(（53）)。そして休眠から目覚めると、成長を抑えていた休眠物質が減り始めます。それがなくなると成長が再開し、春になって、1日の平均気温が12~13度になると開花するのです。
+春に一斉に咲く花の仕組み、(（54）)。冬の間、私たちは寒さが去るのを待つばかりで
+すが、春に咲く花のためには、その寒さは必要なものなのです。
+<u>読解</u>
+--- Bản dịch tiếng Việt của web ---
+Sự khó hiểu khi hoa anh đào lại nở vào mà xuân
+Cái lạnh của mùa đông cũng đã giảm, chúng ta đã cảm nhận được tiết trời ấm áp của mùa xuân. Mùa xuân là mùa của hoa. Có rất nhiều loại cây đua nhau nở hoa, đầu tiên là phải kể đến hoa anh đào sau đó là hoa mơ, hoa đào,...
+Thế nhưng, tại sao những loại hoa này lại đồng loại nở vào mùa xuân nhỉ? Hoa là thứ mà có thể người ta cho rằng sẽ nở khi thời tiết trở lên ấm áp. Chắc chắng việc tăng nhiệt độ là điều cần thiết. Tuy nhiên, các bạn có biết những cây sẽ cho hoa nở vào mùa xuân thì việc chuẩn bị đó bắt đầu từ khi nào?
+Thực tế, vào mùa hè của năm trước khi nở hoa, những nụ hoa đã được hình thành, và chuẩn bị cho việc đơm hoa. Nếu suy nghĩ như vậy thì việc đợi đến mùa xuân rồi đồng loạt nở không kỳ lạ hay sao? Thực ra nó là cấu trúc như thế nào?
+(3) 実は Thực tế là; Chuyện là, thực ra thì…
+また Vả lại, ngoài ra, hơn nữa
+一方 Mặt khác, trái lại…
+Những cây như hoa anh đào, cây mơ vào mùa hè sẽ tạo ra một chất gây ngủ từ lá có thể kiềm chế sự phát triển. Nếu chất đó ở lại trong nụ hoa thì lá sẽ rụng, nụ hoa sẽ rơi vào thời gian “ nằm im”. Thời gian này nụ hoa không phát triển. Từ lúc nằm im đến núc nở sẽ phải trải qua thời kỳ nhiệt độ thấp cố định. Như mọi người biết rằng “nhiệt độ thấp cố định” là ở mức bao nhiêu thì tùy vào từng loại hoa mà khác nhau. Chẳng hạn, loại hoa anh đào lấy quả sẽ cần khoảng 900 giờ trải qua mức nhiệt độ trên dưới 5 độ. Hơn nữa, từ lúc nằm im đến lúc nở hoa sẽ bắt đầu giảm chất gây ngủ đã kiềm chế sự phát triển. Khi hết chất gây ngủ đó cây sẽ lại phát triển, đến mùa xuân nếu nhiệt độ trung bình trong 1 ngày ở khoảng 12 -13 độ thì hoa sẽ nở.
+Các bạn đã hiểu được cái cấu trúc hoa nở đồng loại vào mùa xuân chưa? Trong mùa đông lạnh giá chúng ta chỉ đợi cho cái lạnh gia ấy qua đi, thế nhưng để hoa có thể nở được vào mùa đông thì cái lạnh đó lại là một yếu tố cần thiết.
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 思うせいです
+  2. 思うかもしれません
+  3. 思うほどです3実は
+  4. 思うことにしました
+ĐÁP ÁN CHÍNH THỨC: 2 (思うかもしれません)
+Web dịch câu hỏi: Chỗ trống 50: nhận định nhẹ của người viết.
+Web lời giải ngắn: Đáp án đúng là ②: 思うかもしれません. 思うかもしれません: có lẽ sẽ nghĩ. Chọn 2.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. また
+  2. こうして
+  3. 実は
+  4. 一方
+ĐÁP ÁN CHÍNH THỨC: 3 (実は)
+Web dịch câu hỏi: Chuyển sang ý mới: "thực ra".
+Web lời giải ngắn: Đáp án đúng là ③: 実は. 実は: thật ra. Chọn 3.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. この期間は
+  2. あの期間では
+  3. これくらいの期間では
+  4. あれくらいの期間は
+ĐÁP ÁN CHÍNH THỨC: 1 (この期間は)
+Web dịch câu hỏi: Chỉ khoảng thời gian vừa nêu: "khoảng thời gian này".
+Web lời giải ngắn: Đáp án đúng là ①: この期間は. この期間は. Chọn 1.
+--- Câu 53 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 必要かどうか調査されます
+  2. 必要かどうか明らかになります
+  3. 必要だとされています
+  4. 必要だと気づかされます
+ĐÁP ÁN CHÍNH THỨC: 3 (必要だとされています)
+Web dịch câu hỏi: Kết câu thông tin: "được cho là cần thiết".
+Web lời giải ngắn: Đáp án đúng là ③: 必要だとされています. 必要だとされています. Chọn 3.
+--- Câu 54 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. ご存じでしょうか
+  2. ご存じだったのですね
+  3. おわかりいただけるのですね
+  4. おわかりいただけましたか
+ĐÁP ÁN CHÍNH THỨC: 4 (おわかりいただけましたか)
+Web dịch câu hỏi: Câu hỏi hướng người đọc: "Quý vị đã hiểu chưa ạ?"
+Web lời giải ngắn: Đáp án đúng là ④: おわかりいただけましたか. おわかりいただけましたか. Chọn 4.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

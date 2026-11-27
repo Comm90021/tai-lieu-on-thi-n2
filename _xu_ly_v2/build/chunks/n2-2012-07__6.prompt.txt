@@ -1,0 +1,173 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2012 (n2-2012-07)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+人が「白い、皿、置く」と言いながら、白い皿を置いて見せると、「白い」「皿」
+「置く」ということばの意味を理解して、手足を動かして同じ動作をすることができる人工知能が入ったロボットが開発されたそうだ。
+今までも人工知能は使われていたが、人のことばや動きから、意味を理解して動く
+ロボットというのは世界で初めてだそうだ。初めに単語や文法を数えておく必要はないし、外国語の学習も可能ということだからまったく驚きだ。
+--- Bản dịch tiếng Việt của web ---
+Nghe nói con người đã phát minh ra Robot có trí thông minh nhân tạo, khi con người vừa nói “ trắng, bát, đặt” vừa thực hiện cho nó xem hành động đặt cái đĩa trắng xuống thì nó sẽ hiểu được ý nghĩa của các từ vựng “ trắng, đĩa, đặt”, rồi có thể vận động chân tay, thao tác giống như con người.
+Cho đến bây giờ thì trí tuệ nhân tạo đã được sử dụng, tuy nhiên Robot mà có thể lý giải và hoạt động theo ngôn ngữ, hành động của con người thì dường như đây là con Robot đầu tiên trên thế giới.
+Vì ngay từ ban đầu không cần thiết chỉ cho nó từ vựng hay ngữ pháp, nó còn có khả năng học tiếng ngoại ngữ nên khiến mọi người vô cùng ngạc nhiên.
+Robot này khác với những Robot từ trước đến nay ở điểm gì?
+Vừa nói “ trắng, đĩa, đặt” vừa dùng 2 tay đặt thực tế chiếc đĩa trắng xuống.
+Lý giải được lời nói, việc làm của con người và có thể hành động theo.
+Là con Robot sử dụng trí tuệ nhân tạo đầu tiên trên thế giới. (いる)
+Nếu cho nó ghi nhớ từ vựng ngữ pháp thì nó có thể hiểu được tiếng nước ngoài.
+--- Câu 55 ---
+Câu đề: このロポットが今までのものと違うのはどんな点か。
+  1. 「白い、皿、置く」と言いながら両手で実際に白い皿を置くこと。
+  2. 人が言ったり、したりすることを理解して同じように動けること。
+  3. 世界で初めて人工知能が用いられたロボットであるということ。
+  4. 単語や文法を覚えさせでおけば外国語もできるようになる。
+ĐÁP ÁN CHÍNH THỨC: 2 (人が言ったり、したりすることを理解して同じように動けること。)
+Web dịch câu hỏi: Điểm khác của robot này: hiểu được điều người nói, làm và có thể cử động giống như vậy.
+Web lời giải ngắn: Đáp án đúng là ②: 人が言ったり、したりすることを理解して同じように動けること。. Chọn 2: 人が言ったり、したりすることを理解して同じように動けること.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)
+岸本小学校バザー開催に向けてのお願い
+岸本小学校では以下のようにバザーを予定しています。
+日時 10月24日(日) 10:00〜14:00
+場所岸本小学校グラウンド
+つきましては、バザー開催にあたり地域の方々に品物を提供していただきたいと存じ
+ます。衣類・日用品・食料・台所用品・食器・かばんなどを受け付けておりますが、いずれも未使用のものに限らせていただきます。また、勝手ながら家具・電気製品・おもちゃは受け付けておりませんので、ご遠慮ください。
+また、ご近所でしたら、以下の番号までお電話いただければ、品物を取りにまいります。
+バザーの売り上げは国際協力団体へ寄付されます。ご協力をお願いいたします。
+電話:003-333-2211 (9:00~ 17:00)
+(岸本小学校バザー係:山田)
+(注):提供する:自分の持っている物を他の人のために出す
+--- Bản dịch tiếng Việt của web ---
+Lời thỉnh cầu về việc tổ chức hội chợ ( chợ bán hàng cũ, đồ rẻ tiền) tại trường tiểu học Kishimoto
+Tại trường tiểu học Kishimoto dự định tổ chức hội chợ bán hàng theo như dưới đây.
+Ngày giờ: Ngày 24/10 (chủ nhật) 10:00 – 14:00
+Địa điểm: tại sân bóng trường tiểu học Kishimono
+Nhân dịp hội chợ này chúng tôi mong muốn sẽ được các quý vị trong vùng cung cấp những vật phẩm. Chúng tôi xin nhận những thứ như quần áo, vật dụng hàng ngày, thực phẩm, dụng cụ nhà bếp, dụng cụ ăn uống, cặp sách,... nhưng chỉ giới hạn trong những thứ chưa sử dụng. Ngoài ra chúng tôi sẽ không nhận những đồ như dụng cụ gia đình, đồ điện, đồ chơi. Vì vậy rất mong quý vị thông cảm.
+Về địa chỉ thì nếu quý vị gọi đến số điện dưới đây cho chúng tôi sẽ có người đến lấy đồ. Doanh thu của buổi họp chợ này sẽ được quyên góp cho cơ quan hợp tác quốc tế. Rất mong nhận được sự hợp tác từ quý vị.
+Điện thoại: 003 – 333 – 2211 ( 9:00 – 17:00)
+(người phụ trách họp chợ trường tiểu học Kishimoto: Yamada)
+Những thứ có thể đem bán ở hội chợ là gì?
+Máy sấy tóc và bản hướng dẫn chưa sử dụng cho vào trong hộp.
+Ấm điện và cốc pha cafe mới dùng có 1 lần.
+Bộ đĩa giống hệt đồ mới mới dùng chỉ một lần.
+Bộ quần áo đã mua đại hạ giá, nhưng chưa mặc lần nào.
+--- Câu 56 ---
+Câu đề: バザーに出せるのはどれか。
+  1. 箱に入った未使用のヘアドライヤーと説明書
+  2. 電気ポットと一度だけ使用したコーヒーカップ
+  3. 一度しか使っていない新品同様のお皿のセット
+  4. バーゲンセールで買ったが一度も着なかった服
+ĐÁP ÁN CHÍNH THỨC: 4 (バーゲンセールで買ったが一度も着なかった服)
+Web dịch câu hỏi: Có thể đưa ra chợ từ thiện: quần áo mua giảm giá nhưng chưa từng mặc.
+Web lời giải ngắn: Đáp án đúng là ④: バーゲンセールで買ったが一度も着なかった服. Chọn 4: バーゲンセールで買ったが一度も着なかった服.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)
+言葉というものは、それが無意識のうちに使われれば使われるほど、何か秘された重
+要な意味を持っているものである。それだからこそ、精神分析学ではふと口をついて出る言葉を、精神分析の大切な手がかりにしているのだ。日本の古いことわざにも、「言葉は心の使い」とある。何気なく口にした言葉であっても、その言葉はその人の心のメッセージであり、正直に本心をつたえているのである。
+(森本哲郎『日本語表と裏」による)
+(注1)手がかり:ヒント
+(注2)心の使い:ここでは、心をつたえるもの
+(注3)何気なく:深く考えずに無意識に
+--- Bản dịch tiếng Việt của web ---
+Lời nói là thứ mà trong lúc chúng ta không để ý thì càng sử dụng càng mang ý nghĩa quan trọng và có gì đó được bí mật. Vì lý do này, ngành phân tích tâm lý họ cho rằng lời nói được nói ra sẽ trở thành sự gợi ý quan trọng của sự phân tích tâm lý. Ngay cả trong ca dao tục ngữ xưa của người Nhật cũng có câu “ lời nói là thứ có thể truyền đạt tâm hồn”. Ngay cả lời nói được nói ra trong lúc không suy nghĩ thì nó cũng là lời nhắn của tâm hồn người đó, và là thứ truyền đạt cảm xúc thật một cách chân thật.
+Theo tác giả, những lời nói được nói ra trong lúc không suy nghĩ là những thứ như thế nào?
+Là thứ có thể truyền tải đến tâm hồn của đối phương.
+Là thứ làm lay động trái tim của đối phương.
+Là thứ thể hiện tâm hồn thật sự.
+Là thứ giấu đi cảm xúc thật.
+--- Câu 57 ---
+Câu đề: 筆者によると、無意識のうちに使われる言葉はどのようなものか。
+  1. 相手の心につたわるもの
+  2. 相手の心を動かすもの
+  3. 本当の心を表すもの
+  4. 本当の心を秘すもの
+ĐÁP ÁN CHÍNH THỨC: 3 (本当の心を表すもの)
+Web dịch câu hỏi: Lời nói được dùng vô thức là lời thể hiện lòng thật.
+Web lời giải ngắn: Đáp án đúng là ③: 本当の心を表すもの. Chọn 3: 本当の心を表すもの.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)
+私が親と同居していた頃、既に引退した父が不機嫌になる種があった。それは父宛
+に届く郵便物の量が、息子である私宛に届く郵便物より少ないことであった。私宛の郵便物といっても大方がダイレクトメールで、開封もせずにゴミ箱行きになるものが多かったのだが、それでも父は不機嫌になった。
+届く郵便物の量は、確かにその人の社会的な活動の広さと関係している。たとえ
+読まれることのないダイレクトメールであっても、それが届くということは、その人が世の中に存在している証拠である。
+(外山知徳『家族の絆をつくる家一失敗しない住まいづくりのための30講』による)
+(注1)大方:大部分 (注2)ダイレクトメール:個人に直接送られてくる広告
+--- Bản dịch tiếng Việt của web ---
+Lúc tôi còn ở cùng với bố mẹ, chính là nguồn gốc của người bố đã nghỉ hưu cảm thấy không hài lòng. Điều đó là lượng bưu phẩm gửi đến cho bố tôi ít hơn bưu phẩm gửi cho tôi. Mặc dù nói là bưu phẩm ghi tên tôi nhưng phần lớn đều là quảng cáo được gửi trực tiếp đến cho cá nhân nên rất nhiều lần tôi không thèm mở phong thư ra mà quẳng luôn vào thùng rác. Nhưng đây chính là điều mà bố thấy không hài lòng.
+Lượng bưu phẩm gửi đến rõ ràng có liên quan đến sự rộng lớn của hoạt động mang tính xã hội của người đó. Chẳng hạn ngay cả những bưu phẩm không được đọc thì việc chúng được gửi đến cũng chính là bằng chứng rằng người đó có tồn tại trong cái xã hội này.
+có lẽ, đa phần
+Tác giả là “tôi” ở đây đã suy nghĩ tại sao ông bố lại cảm thấy không hài lòng?
+Vì từ khi nghỉ hưu bưu phẩm gửi đến cho bố ít hơn nên cảm giác mong chờ mở thư cũng giảm đi.
+Vì bưu phẩm gửi cho bố tôi ít hơn bưu phẩm gửi cho tôi nên bố tôi cảm thấy sự hiện diện của mình trong xã hội này bị giảm bớt đi.
+Vì tôi không đọc nội dung bưu phẩm gửi đến cho bố tôi mà tự ý vứt đi.
+Hầu hết những bưu phẩm gửi đến cho bố tôi là thứ không có ích.
+--- Câu 58 ---
+Câu đề: 筆者である「私」は、なぜ父が不機嫌になったと考えているか。
+  1. 父に届く郵便物が引退してから少なくなって、開封する楽しみが減ったから
+  2. 父に届く郵便物が私のより少なくて、存在感が薄れたと父が感じているから
+  3. 父に届く郵便物の中身を確認しないで私が勝手に捨ててしまったから
+  4. 父に届く郵便物のほとんどが役に立たないものばかりだったから
+ĐÁP ÁN CHÍNH THỨC: 2 (父に届く郵便物が私のより少なくて、存在感が薄れたと父が感じているから)
+Web dịch câu hỏi: Tác giả nghĩ bố khó chịu vì thư gửi bố ít hơn thư gửi mình nên bố cảm thấy sự hiện diện mờ nhạt.
+Web lời giải ngắn: Đáp án đúng là ②: 父に届く郵便物が私のより少なくて、存在感が薄れたと父が感じているから. Chọn 2: 父に届く郵便物が私のより少なくて、存在感が薄れたと父が感じているから.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)人材の評価や選抜の方式は、社会の根本的な活力を規定する最も重要なファクターである。しかもその人材の育成には時間がかかる。競争のない社会、公正な評価が
+通らない組織は、長い目で見れば必ず衰退する。だからこそ、いつの時代でも、どの組織でも、優秀な人材の獲得に躍起になり、人材の育成に多大の努力を注ぐとともに、いかに公正な評価のシステムを組み込むのかという点に強い関心を払ってきたのである。
+(猪木武徳『自由と秩序ー競争社会の二つの顔』による)
+(注1) ファクター:要素 (注2) 衰退する:衰える、弱くなる
+(注3) 躍起になる:必死になる
+--- Bản dịch tiếng Việt của web ---
+Phương pháp đánh giá và lựa chọn nhân tài chính là yếu tố quan trọng nhất để qui định sự tồn tại cơ bản của một xã hội. Hơn nữa, sẽ mất thời gian trong việc nuôi dưỡng nhân tài đó. Trong một xã hội không có sự cạnh tranh hay một tổ chức không được thông qua sự đánh giá công bằng nếu nhìn về lâu dài thì chắc chắn sẽ suy tàn. Chính vì lý do này, ở trong bất kỳ thời đại nào cũng vậy, tổ chức nào cũng thế phải quyết tâm giành được những nhân tài ưu tú, cùng với sự nỗ lực hết sức cho việc nuôi dưỡng nhân tài thì phải quan tâm đến việc dù thế nào cũng phải đan xen hệ thống đánh giá một cách công bằng.
+Tác giải bày tỏ thế nào về tổ chức mà nhân tài không được đánh giá một cách công bằng?
+Sẽ không thể nuôi dưỡng nhân tài trong 1 thời gian ngắn.
+Sẽ không giành được những nhân tài ưu tú.
+Không duy trì được sự tồn tại của tổ chức.
+Sự quan tâm đến tổ chức sẽ bị mờ nhạt dần.
+--- Câu 59 ---
+Câu đề: 筆者は、人材が公正に評価されないと組織はどうなると述べているか。
+  1. 短期間で人材を育てられなくなる。
+  2. 優秀な人材を獲得できなくなる。
+  3. 組織の活力を維持できなくなる。
+  4. 組織への関心が薄くなる。
+ĐÁP ÁN CHÍNH THỨC: 3 (組織の活力を維持できなくなる。)
+Web dịch câu hỏi: Nếu nhân tài không được đánh giá công bằng thì tổ chức không duy trì được sức sống.
+Web lời giải ngắn: Đáp án đúng là ③: 組織の活力を維持できなくなる。. Chọn 3: 組織の活力を維持できなくなる.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

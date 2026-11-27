@@ -1,0 +1,1165 @@
+{
+ "doc_index": {
+  "id": "du-doan-chot",
+  "label": "Đề dự đoán (Opus)",
+  "y": 2026,
+  "m": 12,
+  "total": 71,
+  "counts": {
+   "moji": 30,
+   "bunpou": 21,
+   "dokkai": 20
+  },
+  "mondai": {
+   "1": 5,
+   "2": 5,
+   "3": 3,
+   "4": 7,
+   "5": 5,
+   "6": 5,
+   "7": 12,
+   "8": 5,
+   "9": 4,
+   "10": 5,
+   "11": 8,
+   "12": 2,
+   "13": 3,
+   "14": 2
+  },
+  "ghi_chu": "1 đề do Opus tự chọn từ câu thật 32 kỳ theo quy luật đã chứng minh: từ vựng đã hỏi ≥ 2 lần nhưng KHÔNG ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) + đúng khuôn loại từ; ngữ pháp ra nhiều nhất, 問題7 xếp trợ từ ở câu 1, phó từ câu 2, kính ngữ câu 7; đáp án dàn đều; bài đọc đúng dạng phổ biến. Kỳ vọng thật: trúng ~1 điểm ngữ pháp, 0–1 từ vựng của đề thật — đây là đề luyện đúng trọng tâm.",
+  "du_doan": true
+ },
+ "nghe_index": {
+  "id": "du-doan-chot",
+  "label": "Đề dự đoán (Opus)",
+  "ky": "2026-12",
+  "ghi_chu": "1 đề do Opus tự chọn từ câu thật: 問題4 = biểu hiện ra nhiều nhất, bỏ biểu hiện vừa ra ở 12/2025 và 7/2026 (luật nhịp: gần như không lặp ở 1–2 kỳ), ưu tiên giữ biểu hiện của 7/2025 (cách 3 kỳ); 問題1–3, 5 = tình huống và kiểu câu hỏi phổ biến nhất; đáp án không trùng liền nhau.",
+  "counts": {
+   "1": 5,
+   "2": 6,
+   "3": 5,
+   "4": 11,
+   "5": 3
+  }
+ },
+ "tom_tat": {
+  "id": "du-doan-chot",
+  "label": "Đề dự đoán (Opus)",
+  "du_doan": true,
+  "doc": [
+   {
+    "no": 1,
+    "mondai": 1,
+    "khoa": "情景",
+    "loai": "",
+    "src": {
+     "label": "12/2021",
+     "no": 1
+    },
+    "ly_do": "情景 · đã hỏi 1 lần (12/2021) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: danh từ"
+   },
+   {
+    "no": 2,
+    "mondai": 1,
+    "khoa": "警備",
+    "loai": "",
+    "src": {
+     "label": "12/2022",
+     "no": 1
+    },
+    "ly_do": "警備 · đã hỏi 3 lần (7/2018, 12/2022, 12/2024) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: danh từ する"
+   },
+   {
+    "no": 3,
+    "mondai": 1,
+    "khoa": "油断",
+    "loai": "",
+    "src": {
+     "label": "7/2015",
+     "no": 3
+    },
+    "ly_do": "油断 · đã hỏi 3 lần (7/2015, 7/2019, 7/2023) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: danh từ する"
+   },
+   {
+    "no": 4,
+    "mondai": 1,
+    "khoa": "抱える",
+    "loai": "",
+    "src": {
+     "label": "12/2017",
+     "no": 4
+    },
+    "ly_do": "抱える · đã hỏi 3 lần (7/2012, 12/2017, 12/2023) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: động từ"
+   },
+   {
+    "no": 5,
+    "mondai": 1,
+    "khoa": "勇ましい",
+    "loai": "",
+    "src": {
+     "label": "12/2022",
+     "no": 5
+    },
+    "ly_do": "勇ましい · đã hỏi 2 lần (12/2019, 12/2022) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: tính từ い"
+   },
+   {
+    "no": 6,
+    "mondai": 2,
+    "khoa": "乱れる",
+    "loai": "",
+    "src": {
+     "label": "12/2010",
+     "no": 8
+    },
+    "ly_do": "乱れる · đã hỏi 3 lần (12/2010, 12/2017, 7/2023) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: động từ"
+   },
+   {
+    "no": 7,
+    "mondai": 2,
+    "khoa": "劣る",
+    "loai": "",
+    "src": {
+     "label": "7/2014",
+     "no": 10
+    },
+    "ly_do": "劣る · đã hỏi 3 lần (7/2014, 7/2016, 7/2022) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: động từ"
+   },
+   {
+    "no": 8,
+    "mondai": 2,
+    "khoa": "違反",
+    "loai": "",
+    "src": {
+     "label": "12/2019",
+     "no": 6
+    },
+    "ly_do": "違反 · đã hỏi 3 lần (12/2011, 12/2019, 12/2022) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: danh từ する"
+   },
+   {
+    "no": 9,
+    "mondai": 2,
+    "khoa": "福祉",
+    "loai": "",
+    "src": {
+     "label": "7/2023",
+     "no": 7
+    },
+    "ly_do": "福祉 · đã hỏi 3 lần (12/2011, 12/2017, 7/2023) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: danh từ"
+   },
+   {
+    "no": 10,
+    "mondai": 2,
+    "khoa": "好調",
+    "loai": "",
+    "src": {
+     "label": "7/2017",
+     "no": 9
+    },
+    "ly_do": "好調 · đã hỏi 2 lần (7/2017, 7/2023) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: tính từ な"
+   },
+   {
+    "no": 11,
+    "mondai": 3,
+    "khoa": "連れ",
+    "loai": "",
+    "src": {
+     "label": "12/2023",
+     "no": 13
+    },
+    "ly_do": "連れ · đã hỏi 4 lần (7/2013, 7/2015, 7/2017, 12/2023) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: hậu tố"
+   },
+   {
+    "no": 12,
+    "mondai": 3,
+    "khoa": "風",
+    "loai": "",
+    "src": {
+     "label": "7/2023",
+     "no": 12
+    },
+    "ly_do": "風 · đã hỏi 4 lần (7/2012, 12/2015, 12/2017, 7/2023) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: hậu tố"
+   },
+   {
+    "no": 13,
+    "mondai": 3,
+    "khoa": "諸",
+    "loai": "",
+    "src": {
+     "label": "12/2023",
+     "no": 12
+    },
+    "ly_do": "諸 · đã hỏi 5 lần (7/2010, 7/2012, 7/2014, 12/2017, 12/2023) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: tiền tố"
+   },
+   {
+    "no": 14,
+    "mondai": 4,
+    "khoa": "続出",
+    "loai": "",
+    "src": {
+     "label": "12/2018",
+     "no": 17
+    },
+    "ly_do": "続出 · đã hỏi 3 lần (7/2010, 12/2018, 7/2023) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: danh từ する"
+   },
+   {
+    "no": 15,
+    "mondai": 4,
+    "khoa": "普及",
+    "loai": "",
+    "src": {
+     "label": "7/2016",
+     "no": 19
+    },
+    "ly_do": "普及 · đã hỏi 3 lần (12/2010, 7/2016, 7/2022) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: danh từ する"
+   },
+   {
+    "no": 16,
+    "mondai": 4,
+    "khoa": "役目",
+    "loai": "",
+    "src": {
+     "label": "12/2024",
+     "no": 19
+    },
+    "ly_do": "役目 · đã hỏi 2 lần (7/2018, 12/2024) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: danh từ"
+   },
+   {
+    "no": 17,
+    "mondai": 4,
+    "khoa": "衰える",
+    "loai": "",
+    "src": {
+     "label": "12/2024",
+     "no": 15
+    },
+    "ly_do": "衰える · đã hỏi 2 lần (7/2019, 12/2024) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: động từ"
+   },
+   {
+    "no": 18,
+    "mondai": 4,
+    "khoa": "求人",
+    "loai": "",
+    "src": {
+     "label": "7/2023",
+     "no": 19
+    },
+    "ly_do": "求人 · đã hỏi 2 lần (12/2017, 7/2023) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: danh từ"
+   },
+   {
+    "no": 19,
+    "mondai": 4,
+    "khoa": "まれ",
+    "loai": "",
+    "src": {
+     "label": "12/2022",
+     "no": 17
+    },
+    "ly_do": "まれ · đã hỏi 3 lần (12/2017, 12/2020, 12/2022) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: tính từ な"
+   },
+   {
+    "no": 20,
+    "mondai": 4,
+    "khoa": "かさかさ",
+    "loai": "",
+    "src": {
+     "label": "12/2023",
+     "no": 18
+    },
+    "ly_do": "かさかさ · đã hỏi 2 lần (12/2012, 12/2023) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: tượng thanh/hình"
+   },
+   {
+    "no": 21,
+    "mondai": 5,
+    "khoa": "徐々に",
+    "loai": "",
+    "src": {
+     "label": "12/2024",
+     "no": 23
+    },
+    "ly_do": "徐々に · đã hỏi 2 lần (12/2010, 12/2024) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: phó từ"
+   },
+   {
+    "no": 22,
+    "mondai": 5,
+    "khoa": "うつむく",
+    "loai": "",
+    "src": {
+     "label": "12/2023",
+     "no": 25
+    },
+    "ly_do": "うつむく · đã hỏi 3 lần (12/2011, 12/2018, 12/2023) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: động từ"
+   },
+   {
+    "no": 23,
+    "mondai": 5,
+    "khoa": "ガイド",
+    "loai": "",
+    "src": {
+     "label": "12/2024",
+     "no": 21
+    },
+    "ly_do": "ガイド · đã hỏi 2 lần (12/2020, 12/2024) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: danh từ する"
+   },
+   {
+    "no": 24,
+    "mondai": 5,
+    "khoa": "あいまい",
+    "loai": "",
+    "src": {
+     "label": "7/2013",
+     "no": 24
+    },
+    "ly_do": "あいまい · đã hỏi 3 lần (7/2010, 7/2013, 7/2019) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: tính từ な"
+   },
+   {
+    "no": 25,
+    "mondai": 5,
+    "khoa": "ふもと",
+    "loai": "",
+    "src": {
+     "label": "12/2013",
+     "no": 27
+    },
+    "ly_do": "ふもと · đã hỏi 2 lần (12/2013, 12/2024) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: danh từ"
+   },
+   {
+    "no": 26,
+    "mondai": 6,
+    "khoa": "廃止",
+    "loai": "",
+    "src": {
+     "label": "12/2023",
+     "no": 26
+    },
+    "ly_do": "廃止 · đã hỏi 3 lần (12/2012, 7/2019, 12/2023) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: danh từ する"
+   },
+   {
+    "no": 27,
+    "mondai": 6,
+    "khoa": "中断",
+    "loai": "",
+    "src": {
+     "label": "12/2022",
+     "no": 28
+    },
+    "ly_do": "中断 · đã hỏi 2 lần (12/2015, 12/2022) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: danh từ する"
+   },
+   {
+    "no": 28,
+    "mondai": 6,
+    "khoa": "生じる",
+    "loai": "",
+    "src": {
+     "label": "7/2022",
+     "no": 30
+    },
+    "ly_do": "生じる · đã hỏi 2 lần (7/2016, 7/2022) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: động từ"
+   },
+   {
+    "no": 29,
+    "mondai": 6,
+    "khoa": "素材",
+    "loai": "",
+    "src": {
+     "label": "12/2019",
+     "no": 27
+    },
+    "ly_do": "素材 · đã hỏi 2 lần (12/2019, 7/2022) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: danh từ"
+   },
+   {
+    "no": 30,
+    "mondai": 6,
+    "khoa": "順調",
+    "loai": "",
+    "src": {
+     "label": "7/2016",
+     "no": 31
+    },
+    "ly_do": "順調 · đã hỏi 3 lần (12/2015, 7/2016, 12/2021) · không ra ở 3 kỳ gần nhất (luật nghỉ 3 kỳ) · khuôn loại từ: tính từ な"
+   },
+   {
+    "no": 31,
+    "mondai": 7,
+    "khoa": "〜すら",
+    "loai": "",
+    "src": {
+     "label": "7/2021",
+     "no": 31
+    },
+    "ly_do": "〜すら · ra 4 lần (12/2011, 12/2013, 7/2021, 7/2023) · ngữ pháp: chọn theo tần suất (cách duy nhất có ích, gấp đôi ngẫu nhiên)"
+   },
+   {
+    "no": 32,
+    "mondai": 7,
+    "khoa": "そのうち",
+    "loai": "",
+    "src": {
+     "label": "7/2022",
+     "no": 32
+    },
+    "ly_do": "そのうち · ra 2 lần (12/2016, 7/2022) · ngữ pháp: chọn theo tần suất (cách duy nhất có ích, gấp đôi ngẫu nhiên)"
+   },
+   {
+    "no": 33,
+    "mondai": 7,
+    "khoa": "〜によって",
+    "loai": "",
+    "src": {
+     "label": "7/2015",
+     "no": 33
+    },
+    "ly_do": "〜によって · ra 5 lần (7/2015, 12/2018, 12/2022, 7/2024, 7/2026) · ngữ pháp: chọn theo tần suất (cách duy nhất có ích, gấp đôi ngẫu nhiên)"
+   },
+   {
+    "no": 34,
+    "mondai": 7,
+    "khoa": "〜かもしれない",
+    "loai": "",
+    "src": {
+     "label": "7/2013",
+     "no": 44
+    },
+    "ly_do": "〜かもしれない · ra 5 lần (12/2012, 7/2013, 7/2014, 12/2014, 12/2025) · ngữ pháp: chọn theo tần suất (cách duy nhất có ích, gấp đôi ngẫu nhiên)"
+   },
+   {
+    "no": 35,
+    "mondai": 7,
+    "khoa": "〜てからでないと",
+    "loai": "",
+    "src": {
+     "label": "12/2024",
+     "no": 34
+    },
+    "ly_do": "〜てからでないと · ra 3 lần (7/2013, 12/2019, 12/2024) · ngữ pháp: chọn theo tần suất (cách duy nhất có ích, gấp đôi ngẫu nhiên)"
+   },
+   {
+    "no": 36,
+    "mondai": 7,
+    "khoa": "〜一方だ",
+    "loai": "",
+    "src": {
+     "label": "7/2025",
+     "no": 38
+    },
+    "ly_do": "〜一方だ · ra 5 lần (7/2010, 7/2013, 12/2015, 12/2018, 7/2025) · ngữ pháp: chọn theo tần suất (cách duy nhất có ích, gấp đôi ngẫu nhiên)"
+   },
+   {
+    "no": 37,
+    "mondai": 7,
+    "khoa": "お〜申し上げる",
+    "loai": "",
+    "src": {
+     "label": "12/2025",
+     "no": 41
+    },
+    "ly_do": "お〜申し上げる · ra 4 lần (12/2010, 7/2018, 12/2022, 12/2025) · ngữ pháp: chọn theo tần suất (cách duy nhất có ích, gấp đôi ngẫu nhiên)"
+   },
+   {
+    "no": 38,
+    "mondai": 7,
+    "khoa": "〜に欠かせない",
+    "loai": "",
+    "src": {
+     "label": "7/2024",
+     "no": 39
+    },
+    "ly_do": "〜に欠かせない · ra 5 lần (12/2012, 7/2013, 7/2015, 7/2018, 7/2024) · ngữ pháp: chọn theo tần suất (cách duy nhất có ích, gấp đôi ngẫu nhiên)"
+   },
+   {
+    "no": 39,
+    "mondai": 7,
+    "khoa": "〜に違いない",
+    "loai": "",
+    "src": {
+     "label": "12/2025",
+     "no": 40
+    },
+    "ly_do": "〜に違いない · ra 3 lần (12/2016, 12/2019, 12/2025) · ngữ pháp: chọn theo tần suất (cách duy nhất có ích, gấp đôi ngẫu nhiên)"
+   },
+   {
+    "no": 40,
+    "mondai": 7,
+    "khoa": "〜だけでなく",
+    "loai": "",
+    "src": {
+     "label": "7/2026",
+     "no": 37
+    },
+    "ly_do": "〜だけでなく · ra 3 lần (7/2016, 12/2023, 7/2026) · ngữ pháp: chọn theo tần suất (cách duy nhất có ích, gấp đôi ngẫu nhiên)"
+   },
+   {
+    "no": 41,
+    "mondai": 7,
+    "khoa": "〜らしい",
+    "loai": "",
+    "src": {
+     "label": "7/2023",
+     "no": 35
+    },
+    "ly_do": "〜らしい · ra 5 lần (12/2012, 7/2014, 7/2016, 12/2019, 7/2023) · ngữ pháp: chọn theo tần suất (cách duy nhất có ích, gấp đôi ngẫu nhiên)"
+   },
+   {
+    "no": 42,
+    "mondai": 7,
+    "khoa": "〜末に",
+    "loai": "",
+    "src": {
+     "label": "12/2019",
+     "no": 31
+    },
+    "ly_do": "〜末に · ra 4 lần (7/2011, 7/2013, 7/2016, 12/2019) · ngữ pháp: chọn theo tần suất (cách duy nhất có ích, gấp đôi ngẫu nhiên)"
+   },
+   {
+    "no": 43,
+    "mondai": 8,
+    "khoa": "〜たびに",
+    "loai": "",
+    "src": {
+     "label": "7/2022",
+     "no": 43
+    },
+    "ly_do": "〜たびに · ra 5 lần (7/2013, 12/2017, 7/2022, 12/2022, 12/2024) · ngữ pháp: chọn theo tần suất (cách duy nhất có ích, gấp đôi ngẫu nhiên)"
+   },
+   {
+    "no": 44,
+    "mondai": 8,
+    "khoa": "〜に対して",
+    "loai": "",
+    "src": {
+     "label": "12/2020",
+     "no": 44
+    },
+    "ly_do": "〜に対して · ra 3 lần (7/2016, 12/2020, 12/2024) · ngữ pháp: chọn theo tần suất (cách duy nhất có ích, gấp đôi ngẫu nhiên)"
+   },
+   {
+    "no": 45,
+    "mondai": 8,
+    "khoa": "〜ようにする",
+    "loai": "",
+    "src": {
+     "label": "12/2015",
+     "no": 45
+    },
+    "ly_do": "〜ようにする · ra 5 lần (12/2015, 7/2016, 12/2021, 12/2023, 7/2025) · ngữ pháp: chọn theo tần suất (cách duy nhất có ích, gấp đôi ngẫu nhiên)"
+   },
+   {
+    "no": 46,
+    "mondai": 8,
+    "khoa": "〜とは",
+    "loai": "",
+    "src": {
+     "label": "7/2021",
+     "no": 44
+    },
+    "ly_do": "〜とは · ra 3 lần (7/2014, 7/2021, 7/2026) · ngữ pháp: chọn theo tần suất (cách duy nhất có ích, gấp đôi ngẫu nhiên)"
+   },
+   {
+    "no": 47,
+    "mondai": 8,
+    "khoa": "〜うちに",
+    "loai": "",
+    "src": {
+     "label": "12/2018",
+     "no": 47
+    },
+    "ly_do": "〜うちに · ra 5 lần (12/2011, 7/2014, 7/2017, 12/2017, 12/2018) · ngữ pháp: chọn theo tần suất (cách duy nhất có ích, gấp đôi ngẫu nhiên)"
+   },
+   {
+    "no": 48,
+    "mondai": 9,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2025",
+     "no": 48
+    },
+    "ly_do": "Bài tieu_luan · xa_hoi_van_hoa — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題9 (12 kỳ gần nhất), ô trống hỏi các điểm ngữ pháp hay ra"
+   },
+   {
+    "no": 49,
+    "mondai": 9,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2025",
+     "no": 49
+    },
+    "ly_do": "Bài tieu_luan · xa_hoi_van_hoa — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題9 (12 kỳ gần nhất), ô trống hỏi các điểm ngữ pháp hay ra"
+   },
+   {
+    "no": 50,
+    "mondai": 9,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2025",
+     "no": 50
+    },
+    "ly_do": "Bài tieu_luan · xa_hoi_van_hoa — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題9 (12 kỳ gần nhất), ô trống hỏi các điểm ngữ pháp hay ra"
+   },
+   {
+    "no": 51,
+    "mondai": 9,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2025",
+     "no": 51
+    },
+    "ly_do": "Bài tieu_luan · xa_hoi_van_hoa — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題9 (12 kỳ gần nhất), ô trống hỏi các điểm ngữ pháp hay ra"
+   },
+   {
+    "no": 52,
+    "mondai": 10,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2026",
+     "no": 52
+    },
+    "ly_do": "Bài tieu_luan · ngon_ngu_giao_tiep — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題10 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 53,
+    "mondai": 10,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2025",
+     "no": 52
+    },
+    "ly_do": "Bài tieu_luan · quan_he_con_nguoi — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題10 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 54,
+    "mondai": 10,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2025",
+     "no": 53
+    },
+    "ly_do": "Bài thu_email · kinh_te_tieu_dung — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題10 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 55,
+    "mondai": 10,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2024",
+     "no": 52
+    },
+    "ly_do": "Bài tieu_luan · giao_duc_hoc_tap — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題10 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 56,
+    "mondai": 10,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2024",
+     "no": 53
+    },
+    "ly_do": "Bài thong_bao_huong_dan · cong_viec_kinh_doanh — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題10 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 57,
+    "mondai": 11,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2026",
+     "no": 57
+    },
+    "ly_do": "Bài tieu_luan · xa_hoi_van_hoa — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題11 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 58,
+    "mondai": 11,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2026",
+     "no": 58
+    },
+    "ly_do": "Bài tieu_luan · xa_hoi_van_hoa — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題11 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 59,
+    "mondai": 11,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2025",
+     "no": 57
+    },
+    "ly_do": "Bài tieu_luan · giao_duc_hoc_tap — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題11 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 60,
+    "mondai": 11,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2025",
+     "no": 58
+    },
+    "ly_do": "Bài tieu_luan · giao_duc_hoc_tap — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題11 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 61,
+    "mondai": 11,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2025",
+     "no": 59
+    },
+    "ly_do": "Bài tieu_luan · cong_viec_kinh_doanh — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題11 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 62,
+    "mondai": 11,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2025",
+     "no": 60
+    },
+    "ly_do": "Bài tieu_luan · cong_viec_kinh_doanh — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題11 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 63,
+    "mondai": 11,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2024",
+     "no": 57
+    },
+    "ly_do": "Bài tieu_luan · tam_ly_cam_xuc — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題11 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 64,
+    "mondai": 11,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2024",
+     "no": 58
+    },
+    "ly_do": "Bài tieu_luan · tam_ly_cam_xuc — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題11 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 65,
+    "mondai": 12,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2026",
+     "no": 65
+    },
+    "ly_do": "Bài tieu_luan · giao_duc_hoc_tap — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題12 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 66,
+    "mondai": 12,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2026",
+     "no": 66
+    },
+    "ly_do": "Bài tieu_luan · giao_duc_hoc_tap — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題12 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 67,
+    "mondai": 13,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2025",
+     "no": 67
+    },
+    "ly_do": "Bài tieu_luan · nghe_thuat_sang_tao — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題13 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 68,
+    "mondai": 13,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2025",
+     "no": 68
+    },
+    "ly_do": "Bài tieu_luan · nghe_thuat_sang_tao — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題13 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 69,
+    "mondai": 13,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2025",
+     "no": 69
+    },
+    "ly_do": "Bài tieu_luan · nghe_thuat_sang_tao — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題13 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 70,
+    "mondai": 14,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2025",
+     "no": 70
+    },
+    "ly_do": "Bài thong_bao_huong_dan · moi_truong_tu_nhien — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題14 (12 kỳ gần nhất)"
+   },
+   {
+    "no": 71,
+    "mondai": 14,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2025",
+     "no": 71
+    },
+    "ly_do": "Bài thong_bao_huong_dan · moi_truong_tu_nhien — bài đọc không bao giờ lặp nên chọn bài đúng dạng phổ biến nhất của 問題14 (12 kỳ gần nhất)"
+   }
+  ],
+  "nghe": [
+   {
+    "no": "1",
+    "mondai": 1,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2025",
+     "no": "問題1-5"
+    },
+    "ly_do": "Dạng phổ biến nhất của 問題1: bối cảnh trường học, hỏi làm gì trước"
+   },
+   {
+    "no": "2",
+    "mondai": 1,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2022",
+     "no": "問題1-2"
+    },
+    "ly_do": "Dạng phổ biến nhất của 問題1: bối cảnh công ty, hỏi làm gì trước"
+   },
+   {
+    "no": "3",
+    "mondai": 1,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2026",
+     "no": "問題1-2"
+    },
+    "ly_do": "Dạng phổ biến nhất của 問題1: bối cảnh trường học, hỏi làm gì sau"
+   },
+   {
+    "no": "4",
+    "mondai": 1,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2025",
+     "no": "問題1-5"
+    },
+    "ly_do": "Dạng phổ biến nhất của 問題1: bối cảnh công ty, hỏi làm gì sau"
+   },
+   {
+    "no": "5",
+    "mondai": 1,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2020",
+     "no": "問題1-5"
+    },
+    "ly_do": "Dạng phổ biến nhất của 問題1: bối cảnh cơ quan công, hỏi làm gì sau"
+   },
+   {
+    "no": "1",
+    "mondai": 2,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2024",
+     "no": "問題2-1"
+    },
+    "ly_do": "Dạng phổ biến nhất của 問題2: bối cảnh công ty, hỏi lý do"
+   },
+   {
+    "no": "2",
+    "mondai": 2,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2023",
+     "no": "問題2-3"
+    },
+    "ly_do": "Dạng phổ biến nhất của 問題2: bối cảnh trường học, hỏi lý do"
+   },
+   {
+    "no": "3",
+    "mondai": 2,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2026",
+     "no": "問題2-6"
+    },
+    "ly_do": "Dạng phổ biến nhất của 問題2: bối cảnh TV/radio/bài giảng, hỏi lý do"
+   },
+   {
+    "no": "4",
+    "mondai": 2,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2022",
+     "no": "問題2-4"
+    },
+    "ly_do": "Dạng phổ biến nhất của 問題2: bối cảnh TV/radio/bài giảng, hỏi điều quan trọng"
+   },
+   {
+    "no": "5",
+    "mondai": 2,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2023",
+     "no": "問題2-2"
+    },
+    "ly_do": "Dạng phổ biến nhất của 問題2: bối cảnh công ty, hỏi vấn đề"
+   },
+   {
+    "no": "6",
+    "mondai": 2,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2021",
+     "no": "問題2-1"
+    },
+    "ly_do": "Dạng phổ biến nhất của 問題2: bối cảnh nha, hỏi lý do"
+   },
+   {
+    "no": "1",
+    "mondai": 3,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2026",
+     "no": "問題3-1"
+    },
+    "ly_do": "Dạng phổ biến nhất của 問題3: bối cảnh TV/radio/bài giảng, hỏi nội dung chính"
+   },
+   {
+    "no": "2",
+    "mondai": 3,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2025",
+     "no": "問題3-1"
+    },
+    "ly_do": "Dạng phổ biến nhất của 問題3: bối cảnh TV/radio/bài giảng, hỏi nội dung chính"
+   },
+   {
+    "no": "3",
+    "mondai": 3,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2025",
+     "no": "問題3-3"
+    },
+    "ly_do": "Dạng phổ biến nhất của 問題3: bối cảnh TV/radio/bài giảng, hỏi nội dung chính"
+   },
+   {
+    "no": "4",
+    "mondai": 3,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2024",
+     "no": "問題3-1"
+    },
+    "ly_do": "Dạng phổ biến nhất của 問題3: bối cảnh TV/radio/bài giảng, hỏi nội dung chính"
+   },
+   {
+    "no": "5",
+    "mondai": 3,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2023",
+     "no": "問題3-1"
+    },
+    "ly_do": "Dạng phổ biến nhất của 問題3: bối cảnh trường học, hỏi nội dung chính"
+   },
+   {
+    "no": "1",
+    "mondai": 4,
+    "khoa": "〜ばよかったのに",
+    "loai": "",
+    "src": {
+     "label": "7/2025",
+     "no": "問題4-11"
+    },
+    "ly_do": "〜ばよかったのに · ra 10 lần (12/2010, 7/2011, 12/2013, 7/2014, 12/2014, 12/2015, 12/2018, 12/2020, 12/2022, 7/2025) · ra ở 7/2025 (cách 3 kỳ — nhịp 3 kỳ) · không ra ở 12/2025, 7/2026"
+   },
+   {
+    "no": "2",
+    "mondai": 4,
+    "khoa": "〜っぱなし",
+    "loai": "",
+    "src": {
+     "label": "12/2023",
+     "no": "問題4-5"
+    },
+    "ly_do": "〜っぱなし · ra 7 lần (7/2010, 7/2012, 7/2013, 12/2014, 12/2015, 7/2022, 12/2023) · không ra ở 12/2025, 7/2026"
+   },
+   {
+    "no": "3",
+    "mondai": 4,
+    "khoa": "〜ことない",
+    "loai": "",
+    "src": {
+     "label": "7/2023",
+     "no": "問題4-2"
+    },
+    "ly_do": "〜ことない · ra 5 lần (7/2015, 7/2016, 12/2019, 12/2021, 7/2023) · không ra ở 12/2025, 7/2026"
+   },
+   {
+    "no": "4",
+    "mondai": 4,
+    "khoa": "〜ざるを得ない",
+    "loai": "",
+    "src": {
+     "label": "7/2024",
+     "no": "問題4-8"
+    },
+    "ly_do": "〜ざるを得ない · ra 5 lần (12/2010, 12/2014, 7/2017, 12/2022, 7/2024) · không ra ở 12/2025, 7/2026"
+   },
+   {
+    "no": "5",
+    "mondai": 4,
+    "khoa": "〜ようがない",
+    "loai": "",
+    "src": {
+     "label": "12/2022",
+     "no": "問題4-3"
+    },
+    "ly_do": "〜ようがない · ra 5 lần (7/2016, 12/2017, 7/2019, 12/2020, 12/2022) · không ra ở 12/2025, 7/2026"
+   },
+   {
+    "no": "6",
+    "mondai": 4,
+    "khoa": "お呼びです",
+    "loai": "",
+    "src": {
+     "label": "7/2016",
+     "no": "問題4-1"
+    },
+    "ly_do": "お呼びです · ra 4 lần (12/2010, 12/2013, 7/2016, 7/2025) · ra ở 7/2025 (cách 3 kỳ — nhịp 3 kỳ) · không ra ở 12/2025, 7/2026"
+   },
+   {
+    "no": "7",
+    "mondai": 4,
+    "khoa": "お越しいただく",
+    "loai": "",
+    "src": {
+     "label": "12/2020",
+     "no": "問題4-4"
+    },
+    "ly_do": "お越しいただく · ra 4 lần (7/2014, 12/2019, 12/2020, 7/2025) · ra ở 7/2025 (cách 3 kỳ — nhịp 3 kỳ) · không ra ở 12/2025, 7/2026"
+   },
+   {
+    "no": "8",
+    "mondai": 4,
+    "khoa": "〜きれない",
+    "loai": "",
+    "src": {
+     "label": "7/2022",
+     "no": "問題4-1"
+    },
+    "ly_do": "〜きれない · ra 4 lần (12/2018, 7/2022, 12/2023, 7/2025) · ra ở 7/2025 (cách 3 kỳ — nhịp 3 kỳ) · không ra ở 12/2025, 7/2026"
+   },
+   {
+    "no": "9",
+    "mondai": 4,
+    "khoa": "〜がち",
+    "loai": "",
+    "src": {
+     "label": "12/2024",
+     "no": "問題4-3"
+    },
+    "ly_do": "〜がち · ra 4 lần (7/2016, 12/2020, 7/2023, 12/2024) · không ra ở 12/2025, 7/2026"
+   },
+   {
+    "no": "10",
+    "mondai": 4,
+    "khoa": "〜こともない",
+    "loai": "",
+    "src": {
+     "label": "12/2017",
+     "no": "問題4-9"
+    },
+    "ly_do": "〜こともない · ra 4 lần (7/2011, 12/2017, 7/2019, 7/2024) · không ra ở 12/2025, 7/2026"
+   },
+   {
+    "no": "11",
+    "mondai": 4,
+    "khoa": "〜てからでないと",
+    "loai": "",
+    "src": {
+     "label": "7/2019",
+     "no": "問題4-10"
+    },
+    "ly_do": "〜てからでないと · ra 4 lần (7/2012, 7/2016, 7/2019, 12/2024) · không ra ở 12/2025, 7/2026"
+   },
+   {
+    "no": "1",
+    "mondai": 5,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "12/2022",
+     "no": "問題5-1"
+    },
+    "ly_do": "Bài thảo luận nhiều người (dạng 1番 của 問題5)"
+   },
+   {
+    "no": "2-1",
+    "mondai": 5,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2026",
+     "no": "問題5-2-1"
+    },
+    "ly_do": "Bài 2 câu hỏi (dạng 2番 của 問題5)"
+   },
+   {
+    "no": "2-2",
+    "mondai": 5,
+    "khoa": "",
+    "loai": "",
+    "src": {
+     "label": "7/2026",
+     "no": "問題5-2-2"
+    },
+    "ly_do": "Bài 2 câu hỏi (dạng 2番 của 問題5)"
+   }
+  ]
+ }
+}

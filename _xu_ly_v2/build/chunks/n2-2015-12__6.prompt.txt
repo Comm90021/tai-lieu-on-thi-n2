@@ -1,0 +1,150 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2015 (n2-2015-12)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4 から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+今の子どもたちは、先生に問題を出され、先生から答えを教えてもらうことに慣れてしまい、
+答えばかりか疑問さえも見つけることをしなくなってしまったのではないか。知っていることが重要だと勘違いし、問題と答えを覚え、知識を得たことで満足してしまっている。それでは疑問を解く過程で味わう楽しみや、何日もかかって答えにたどり着いた時の喜びを味わうことができない。なんだか、かわいそうな気がする。
+(小菅正夫『文藝春秋』 2006年11月臨時増刊号による)
+--- Bản dịch tiếng Việt của web ---
+Trẻ con bây giờ khi bị giáo viên giao bài tập, lại quen với việc được giáo viên chỉ cho đáp án, chẳng phải không chỉ đáp án mà thậm chí chúng đã đánh mất đi việc tìm kiếm những thắc mắc, nghi vấn rồi hay sao. Chúng nhầm lẫn rằng việc biết là quan trọng, chúng thoả mãn với việc ghi nhớ đề bài và đáp án rồi có được kiến thức. Chính vì vậy, chúng không thể tận hưởng được niềm vui nếm trải trong quá trình giải quyết câu hỏi và niềm vui sướng khi đạt được câu trả lời sau rất nhiều lần mới tìm ra. Tôi cảm thấy chúng có gi đấy đáng thương.
+--- Câu 55 ---
+Câu đề: 今の子どもたちについて、筆者はどのように考えているか。
+  1. 知識を得るための努力をしない。
+  2. 知識が豊富なので疑問を感じにくい。
+  3. 疑問を解く楽しみや喜びを知らない。
+  4. 疑問があっても答えが見つけられない。
+ĐÁP ÁN CHÍNH THỨC: 3 (疑問を解く楽しみや喜びを知らない。)
+Web dịch câu hỏi: Tác giả nghĩ thế nào về bọn trẻ con bây giờ?
+Web lời giải ngắn: Đáp án đúng là ③: Chúng không biết niềm vui sướng, sự thú vị khi giải quyết câu hỏi
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)以下は、上司が部下の中島さんに工場見学の受け入れ準備について指示したものである。
+<工場見学受け入れ準備>
+見学日時: 12月18日 (金) 10時~12時見学者:池内日本語学校 (20名)
+• 12月10日 (木)までに見学当日使用の会議室Aの予約• 12月11日 (金) 池内日本語学校 (関口先生) との事前打ち合わせ
+時間:11時~12時場所:会議室B (予約不要)確認すること:
+・見学者の日本語レベル・会社案内パンフレットの言語 (日本語か英語か)
+• 12月17日 (木) までに会社案内パンフレットの準備 (20部)• 12月18日 (金) 9時半までに会議室Aの準備
+(テーブル、いす、会社案内パンフレット)
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là chỉ thị của cấp trên cho Takashima san là cấp dưới về việc chuẩn bị tiếp nhận việc kiểm tra thăm quan nhà xưởng.
+<Chuẩn bị tiếp đón thăm quan nhà xưởng>
+Thời gian thăm quan: 18 tháng 12 (thứ 6) từ 10h – 12h
+Người thăm quan: Trường tiếng nhật Ikeuchi (20 người)
+Trước ngày 10/12 (thứ 5): đặt trước phòng họp A để sử dụng vào hôm thăm quan
+Ngày 11/12 (thứ 6): Họp trước với giáo viên cô Sekiguchi của trường tiếng Nhật Ikeuchi.
+Thời gian : 11h -12h
+Địa điểm : Phòng họp B ( không cần đặt trước)
+Hạng mục xác nhận:
++ Trình độ tiếng nhật của người thăm quan
++ Ngôn ngữ của tờ rơi hướng dẫn tham quan công ty (tiếng anh hay tiếng nhật)
+Chuẩn bị 20 bộ tờ rơi hướng dẫn tham quan công ty trước ngày 17/12 ( thứ 5)
+Chuẩn bị phòng họp A trước 9h30 ngày 18/12 ( thứ 6)
+--- Câu 56 ---
+Câu đề: 中島さんが準備すべきこととして、合っているのはどれか。
+  1. 12月10日に見学者の日本語レベルを確認する。
+  2. 12月11日までに会議室Aを予約する。
+  3. 12月17日までに会社案内パンフレットを準備する。
+  4. 12月18日に会議室Bのテーブルやいすなどを準備する。
+ĐÁP ÁN CHÍNH THỨC: 3 (12月17日までに会社案内パンフレットを準備する。)
+Web dịch câu hỏi: Nội dung nào dưới đây đúng với nội dung mà Takashima san phải chuẩn bị?
+Web lời giải ngắn: Đáp án đúng là ③: Chuẩn bị tờ rơi hướng dẫn công ty trước ngày 17/12
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)
+動物は、ふつう常温のものを食べています。ところが、ヒトは冷めた料理はおいしくないというように、常温の料理を好みません。むしろ、熱くした料理や、冷たくした料理を好みます。ヒトは、辛い味、強烈なにおい、熱い、冷たいなど、あらゆる手段を使って、食欲を刺激する工夫をしてきたのです。こうした言い方は、ヒトと動物のちがいを強調したものですが、べつの言い方をすれば、<u>これ</u>が人の食文化をつくってきたのです。
+(栗原堅三『うま味って何だろう』による)
+(注) 強烈な:強い
+--- Bản dịch tiếng Việt của web ---
+Động vật thường thì sẽ ăn thức ăn ở nhiệt độ thông thường. Tuy nhiên con người lại không thích đồ ăn ở nhiệt độ thông thường vì nói thực phẩm nguội thì không ngon. Ngược lại, con người thích ăn đồ ăn nóng hoặc lạnh. Con người sử dụng tất cả các cách thức, dày công nghĩ ra những cách để kích thích sự thèm ăn của họ bằng những biện pháp như vị cay, mùi mạnh, làm đồ nóng hoặc lạnh. Cách nói như này này là nhấn mạnh về sự khác nhau giữa con người và động vật nhưng nếu nói theo cách khác thì điều này đã tạo ra văn hóa ẩm thực  của con người.
+--- Câu 57 ---
+Câu đề: <u>これ</u>とは何か。
+  1. 常温の料理を好んで食べたこと
+  2. 食べたいと思えるように工夫をしてきたこと
+  3. 一人一人の好みに合わせて料理してきたこと
+  4. ヒトと動物とのちがいを意識して料理してきたこと
+ĐÁP ÁN CHÍNH THỨC: 2 (食べたいと思えるように工夫をしてきたこと)
+Web dịch câu hỏi: これ ở đây là cái gì?
+Web lời giải ngắn: Đáp án đúng là ②: Việc dày công để có cảm giác mình muốn ăn
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)以下は、ある企業の経営者の考えである。
+会社を大きくしていくためには、私自身、やはり自分ができないことがたくさんあるのは分
+かっていますから、いろいろとスタッフに要求していかなければ達成できないんです。自分じゃ到底できないことも、「できるはずです」と要求していかないと、私の能力が組織の能力の天井
+になってしまいます。ですから、私がすべてのマネージャーに伝えているのは、「自分のこ
+とを棚に上げて、スタッフに要求すべきことは要求してください」ということです。
+(日本放送協会・日本放送出版協会 (NHK出版) 編『NHK 仕事学のすすめ2010年 10-11月号』による)
+(注1) 能力の天井:能力の限界
+(注2)自分のことを棚に上げて:ここでは、自分ができるかどうかに問係なく
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là suy nghĩ của một nhà kinh doanh một doanh nghiệp nọ
+Để công ty ngày càng to lớn hơn, thì tôi hiểu rằng quả thật bản thân tôi có nhiều việc không thể làm được, nên nếu không yêu cầu nhân viên làm nhiều việc thì những việc đó tôi ko thể hoàn thành được.
+Những việc mà bản thân tôi không thể làm triệt để được nếu tôi không yêu cầu nhân viên làm và nói: bạn chắc chắn làm được, thì năng lực của tôi sẽ trở thành giới hạn năng lực của tổ chức. Chính vì vậy, tôi muốn nói với tất cả các nhà quản lý rằng, hãy gác lại những chuyện của bản thân, những việc nên yêu cầu nhân viên làm thì hãy yêu cầu họ.
+--- Câu 58 ---
+Câu đề: 筆者がマネージャーに言いたいことは何か。
+  1. マネージャーの能力を超えている仕事もスタッフにさせるべきだ。
+  2. マネージャーより能力の高いスタッフを集めるべきだ。
+  3. スタッフの能力に合わせて達成できることを要求すべきだ。
+  4. スタッフの能力の限界まで仕事をさせるべきだ。
+ĐÁP ÁN CHÍNH THỨC: 1 (マネージャーの能力を超えている仕事もスタッフにさせるべきだ。)
+Web dịch câu hỏi: Tác giả muốn nói điều gì tới các nhà quản lý?
+Web lời giải ngắn: Đáp án đúng là ①: Các công việc vượt quá khả năng nhà quản lý cũng nên cho phép nhân viên làm.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)
+人を不愉快な気持ちにさせないように、反論もせず、自分の不快な気持ちも伝えないで黙って
+いると、相手はあなたを理解するチャンスを失い、互いに自分らしくつきあうことができなくなるでしょう。
+もちろん、相手も自分の気持ちや考えを表現してよいので、そこで葛藤が起こることもあり
+ます。
+ただ、葛藤や違いが明らかになることを避けて、親、上司、先生に意見を言わなかったり、支援
+を頼めなかったりすると、その場は何事もなく進むかもしれませんが、誤解のうえに人間関係がつくられていくことになります。
+(平木典子『アサーション入門一自分も相手も大切にする自己表現法』による)
+(注) 葛藤:ここでは、対立
+--- Bản dịch tiếng Việt của web ---
+Nếu bạn cứ im lặng ko tranh luận và cũng không truyền tải tâm trạng khó chịu của bản thân để ko làm đối phương khó chịu, thì đối phương sẽ mất đi cơ hội hiểu bạn, và cả hai cũng ko thể có mối quan hệ được là chính mình.
+Đương nhiên, đối phương mà cũng thể hiện suy nghĩ, tâm trạng của mình ra thì tốt nên đôi khi sẽ có xích mích xung đột ở đây.
+Có điều, để tránh những xung đột hay sự khác nhau trở nên rõ ràng nên không nói ý kiến với bố mẹ, cấp trên, giáo viên hay không nhờ cậy sự hỗ trợ, thì có lẽ mọi việc sẽ tiến triển mà ko gặp phải bất kỳ việc gì nhưng mối quan hệ giữa người với người sẽ hình thành dựa trên những sự hiểu lầm.
+--- Câu 59 ---
+Câu đề: 人間関係について、筆者が言いたいことは何か。
+  1. 人を不愉快にさせないような表現をするべきだ。
+  2. 相手の気持ちを理解しなくてはならない。
+  3. 自分の気持ちをきちんと伝えるべきだ。
+  4. 不満があっても我慢したほうがいい。
+ĐÁP ÁN CHÍNH THỨC: 3 (自分の気持ちをきちんと伝えるべきだ。)
+Web dịch câu hỏi: Tác giả muốn nói gì về mối quan hệ giữa người với người?
+Web lời giải ngắn: Đáp án đúng là ③: Nên truyền đạt rõ ràng tâm trạng của bản thân
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

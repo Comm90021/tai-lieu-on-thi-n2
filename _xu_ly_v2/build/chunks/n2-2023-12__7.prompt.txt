@@ -1,0 +1,220 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2023 (n2-2023-12)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(1) 以下は、ある将棋のプロが書いた文章である。
+将棋の世界には、「不調も三年続けば実力」という言葉があります。
+自分自身が「自分には実力があるが、今は調子が悪いだけだ」と考えていたとしても、三年も結果を出せなければ、それが本人の持っている実力である、という結構シビアな(注1)言葉です。
+仮に、不調の原因が現在の能力、実力であれば、自分の努力や練習が足りないということなので、頑張ってスキル(注2)や能力を上げ、実力をつければいいということになります。新しい戦法を勉強するなど懸命に努力をして、基本的な力を身につけるしかありません。
+しかし、どのような物事でも、今日一生懸命やったからといって、明日すぐに結果が出るということはありません。やっていることは間違っていないし、方向性も正しい。それでも成果が出ていないときこそが、「不調」ということになります。
+<u>そのようなとき</u>は、まず気分を変えることです。どうしてもモチベーション(注3)が下がりやすくなっているので、気分転換を図る(注4)。つまり、何かを変えてみればいいということになります。これは本当に何でもいいのです。
+ただし、調子は悪いので、いきなり大きなことではなく、小さなことから始めるのが良いでしょう。
+たとえば、今までの生活習慣を変えてみる。早起きをしてみる、新しい趣味を始めてみる。あるいは服装を変えて、気持ちを切り替える。何でも良いのですが、生活の中にメリハリ(注5)をつけて、気持ちが行き詰まらないように、落ちないようにするのです。
+(注1)シビアな:厳しい (注2)スキル:ここでは、技術
+(注3)モチベーション:やる気 (注4)図る:ここでは、する
+(注5)メリハリ:ここでは、変化
+--- Bản dịch tiếng Việt của web ---
+(1) Dưới đây là bài viết của một kỳ thủ shogi chuyên nghiệp. Trong thế giới shogi có câu "phong độ kém kéo dài ba năm thì chính là thực lực".
+Câu này khá khắc nghiệt (chú thích 1): dù bản thân nghĩ "mình có thực lực, chỉ là bây giờ phong độ kém", nhưng nếu ba năm không có kết quả thì đó chính là thực lực của người đó.
+Giả sử nguyên nhân của phong độ kém là năng lực, thực lực hiện tại, thì có nghĩa là nỗ lực và luyện tập của mình chưa đủ, nên chỉ cần cố gắng nâng cao kỹ năng (chú thích 2) và năng lực để có thực lực. Chỉ còn cách nỗ lực hết mình như học chiến thuật mới để có được sức mạnh cơ bản.
+Tuy nhiên, với bất kỳ việc gì, dù hôm nay đã cố gắng hết sức cũng không có chuyện ngày mai có kết quả ngay. Việc mình làm không sai, hướng đi cũng đúng, vậy mà vẫn chưa có thành quả, đó chính là lúc "phong độ kém".
+Những lúc như vậy, trước hết hãy thay đổi tâm trạng. Động lực (chú thích 3) dễ bị giảm xuống, nên hãy cố gắng đổi gió (chú thích 4). Tức là thử thay đổi điều gì đó. Điều này thật sự là gì cũng được.
+Có điều, vì phong độ đang xấu nên tốt hơn là bắt đầu từ việc nhỏ chứ không phải việc lớn đột ngột. Ví dụ thử thay đổi thói quen sinh hoạt từ trước đến giờ: thử dậy sớm, bắt đầu sở thích mới. Hoặc thay đổi trang phục để chuyển tâm trạng. Gì cũng được, nhưng hãy tạo sự lên xuống (chú thích 5) trong cuộc sống để tâm trạng không bế tắc, không sa sút.
+--- Câu 57 ---
+Câu đề: <u>そのようなとき</u>とはどのようなときか。
+  1. 努力や練習が不足して、結果が出ていないとき
+  2. どのような結果を出せばいいか分からないとき
+  3. 実力があっても、結果につながらないとき
+  4. やるべきことをやっても、結果につながらないとき
+ĐÁP ÁN CHÍNH THỨC: 4 (やるべきことをやっても、結果につながらないとき)
+Web dịch câu hỏi: そのようなとき: lúc việc mình làm không sai, hướng đi cũng đúng nhưng vẫn không có thành quả.
+Web lời giải ngắn: Đáp án đúng là ④: やるべきことをやっても、結果につながらないとき. Chọn 4: やるべきことをやっても、結果につながらないとき.
+--- Câu 58 ---
+Câu đề: 筆者によると、不調のときはどうすればいいか。
+  1. 原因を考えて新しいやり方を取り入れる。
+  2. 結果がすぐに出ることから始める。
+  3. 気分が変わるようなことをする。
+  4. 生活を大きく変化させる。
+ĐÁP ÁN CHÍNH THỨC: 3 (気分が変わるようなことをする。)
+Web dịch câu hỏi: Lúc phong độ kém, trước hết nên thay đổi tâm trạng (làm điều nhỏ để đổi gió).
+Web lời giải ngắn: Đáp án đúng là ③: 気分が変わるようなことをする。. Chọn 3: 気分が変わるようなことをする.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(2)
+ナスやトマトは人間が栽培するときも、何日間か水を与えず、そのあと、たっぷりの水を与える栽培方法がとられることがあります。水を断つ(注1)のですから、その時期と期間を間違えば、植物は枯れてしまいます。でもこれは、1<u>根の性質</u>を考えると、納得できる理論です。
+成長する芽生えは、毎日、水をたっぷりと与えられると、根をあまり発達させません。根を発達させなくても、水が十分に得られるからです。逆に、水が不足すると、植物は水を求めて根を張り(注2)めぐらせます。何日間も水が与えられないと、植物は根を強く長く張りめぐらせるのです。
+根を強く長く張りめぐらせた植物に、水が与えられると、この根が水をいっせいに吸収します。
+(中略)
+「多くの水が一気に吸収されて、果実が大きくなると、果実が水っぽくなって、甘みや旨みが少ない果実になるのではないか」との心配があるかもわかりません。
+しかし、2<u>心配はいりません</u>。根が水を吸収する力が強くなると、養分(注3)もよく吸収され、葉が大きく展開し、光合成(注4)が十分にできます。だから、甘みや旨みのもとになる物質も多くつくられるのです。
+(注1) 断つ:ここでは、与えるのをやめる
+(注2) 張りめぐらせる:広く張る
+(注3) 養分:栄養となる成分
+(注4) 光合成:ここでは、植物が光を使って栄養となる成分をつくり出すこと
+--- Bản dịch tiếng Việt của web ---
+(2) Với cà tím và cà chua, khi con người trồng cũng có lúc dùng phương pháp không tưới nước vài ngày rồi sau đó tưới thật nhiều nước. Vì cắt (chú thích 1) nước nên nếu sai thời điểm và khoảng thời gian thì cây sẽ chết. Nhưng đây là lý thuyết có thể hiểu được nếu xét đến tính chất của rễ.
+Mầm đang lớn nếu hằng ngày được tưới nhiều nước thì không phát triển rễ nhiều. Vì dù không phát triển rễ vẫn đủ nước. Ngược lại, nếu thiếu nước, cây sẽ giăng rễ (chú thích 2) khắp nơi để tìm nước. Nếu nhiều ngày không được tưới nước, cây giăng rễ mạnh và dài.
+Khi cây đã giăng rễ mạnh và dài được tưới nước, những rễ này sẽ hút nước đồng loạt. (Lược bỏ)
+Có thể có lo ngại rằng "nếu hút nhiều nước cùng lúc, quả to ra thì quả sẽ nhiều nước, ít ngọt và ít vị đậm". Nhưng không cần lo. Khi rễ hút nước mạnh thì dưỡng chất (chú thích 3) cũng được hút tốt, lá mở rộng to và có thể quang hợp (chú thích 4) đầy đủ. Vì vậy cũng tạo ra nhiều chất là nguồn của vị ngọt và vị đậm.
+--- Câu 59 ---
+Câu đề: 1<u>根の性質</u>について、筆者の説明に合うのはどれか。
+  1. 芽生えのとき何日も水を与えないでおくと、よく発達し水を吸収するようになる。
+  2. 芽生えのとき水が不足すると、そのあと水を与えても吸収しなくなる。
+  3. 水を毎日適度に与え続けていると、強く長く張り水を吸収しやすくなる。
+  4. 根が発達したあと水を与えない期間があると、さらに強く長くなる。
+ĐÁP ÁN CHÍNH THỨC: 1 (芽生えのとき何日も水を与えないでおくと、よく発達し水を吸収するようになる。)
+Web dịch câu hỏi: 根の性質: khi thiếu nước (không tưới nhiều ngày), cây giăng rễ mạnh và dài để tìm nước, sau đó hút nước tốt.
+Web lời giải ngắn: Đáp án đúng là ①: 芽生えのとき何日も水を与えないでおくと、よく発達し水を吸収するようになる。. Chọn 1: 芽生えのとき何日も水を与えないでおくと、よく発達し水を吸収するようになる.
+--- Câu 60 ---
+Câu đề: 2<u>心配はいりません</u>とあるが、なぜか。
+  1. 根から吸収された水で、果実が甘みや旨みのもとをつくるから。
+  2. 葉が水を吸収し、果実に甘みや旨みのもとを送るから
+  3. 果実が大きくなれば、甘みや旨みを蓄えることができるから。
+  4. 大きくなった葉が、光を使って甘みや旨みのもとをつくるから。
+ĐÁP ÁN CHÍNH THỨC: 4 (大きくなった葉が、光を使って甘みや旨みのもとをつくるから。)
+Web dịch câu hỏi: Rễ hút mạnh thì dưỡng chất cũng được hút tốt, lá mở rộng to, quang hợp đầy đủ nên tạo nhiều chất ngọt, đậm.
+Web lời giải ngắn: Đáp án đúng là ④: 大きくなった葉が、光を使って甘みや旨みのもとをつくるから。. Chọn 4: 大きくなった葉が、光を使って甘みや旨みのもとをつくるから.
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+(3) 以下は、今の若い人について書かれた文章である。
+大勢の前で意見を述べるのは誰でも緊張する。うまく伝えられるかどうかと思う不安はあるから気後れする(注1)人もいる。それは、いつの時代も変わらないと思う。ただ、私たちの場合は、うまく話せないからと尻込みする(注2)者はいたが、自分の考えを言うことを嫌がる者はあまりいなかった。というのは、仲間との議論はみんながやっていたからだろう。
+私は別に議論がいいと言っているわけではない。ただ、自分が感じることや考えることを言って、友だちの意見を聞くことは、自分の考えを確かなものにしていくためには欠かせないと思うので、議論という言い方をしているだけなのである。
+ところが、今は中高生に限らず若い人全体の中に、まったくと言っていいほど議論がない。違いを主張するのは相手に自分を理解してほしいと思うからで、仲のいい関係であればあるほど自然なことなのだが、それを主張しなくなっている。
+以前、若い人を取材して、なぜ言わないのかと訊いた(注3)ときの返事は、「人にはそれぞれ考え方があるのだから、とやかく(注4)言うことはできない」というものだった。これは、あたかも(注5)相手を尊重している「個人主義」のように聞こえるが、気のおけない(注6)はずの親しい友だちに対してもやっているのは不自然である。
+本当は、「自分の言うことに反対されて傷つくのがいやだから、相手の言うことにも反対しないわけ」で、<結局、友だちに合わせているのは、友だちのことを思っているからではない。自分がかわいいのであり、傷つきたくないからなのだ>ということだろう。
+(注1) 気後れする : 消極的になる
+(注2) 尻込みする : ここでは、不安になってやろうとしない
+(注3) 訊く: 尋ねる
+(注4) とやかく: 良いとか悪いとか
+(注5) あたかも : まるで
+(注6) 気のおけない:気をつかう必要がない
+--- Bản dịch tiếng Việt của web ---
+(3) Dưới đây là bài viết về giới trẻ hiện nay. Phát biểu ý kiến trước nhiều người thì ai cũng căng thẳng. Có lo lắng liệu mình có truyền đạt tốt không nên cũng có người e dè (chú thích 1). Tôi nghĩ điều đó thời nào cũng không đổi. Tuy nhiên, trong thế hệ chúng tôi, có người chùn bước (chú thích 2) vì nói không giỏi, nhưng ít ai ghét việc nói suy nghĩ của mình. Có lẽ vì ai cũng thường thảo luận với bạn bè.
+Tôi không nhất thiết nói thảo luận là tốt. Chỉ là tôi nghĩ nói ra điều mình cảm nhận, suy nghĩ và nghe ý kiến bạn bè là điều không thể thiếu để làm cho suy nghĩ của mình chắc chắn, nên chỉ dùng cách nói "thảo luận" mà thôi.
+Thế nhưng bây giờ, trong giới trẻ nói chung, không chỉ học sinh cấp 2, cấp 3, gần như hoàn toàn không có thảo luận. Việc chủ trương sự khác biệt là vì muốn đối phương hiểu mình, và càng thân thì càng tự nhiên, nhưng họ không còn chủ trương điều đó nữa.
+Trước đây, khi tôi phỏng vấn người trẻ và hỏi (chú thích 3) vì sao không nói, câu trả lời là "mỗi người có cách nghĩ riêng nên không thể nói này nọ (chú thích 4)". Nghe như thể (chú thích 5) "chủ nghĩa cá nhân" tôn trọng đối phương, nhưng làm điều đó với cả những người bạn thân đáng lẽ không cần e ngại (chú thích 6) thì không tự nhiên.
+Thực ra là "vì không muốn bị tổn thương khi ý kiến mình bị phản đối nên cũng không phản đối ý kiến người khác"; rốt cuộc hòa theo bạn bè không phải vì nghĩ cho bạn mà vì thương bản thân, không muốn bị tổn thương.
+--- Câu 61 ---
+Câu đề: 大勢の前で自分の意見を述べることについて、筆者たちの場合はどうだったか。
+  1. 仲間との議論より緊張するので、嫌いな人が多かった。
+  2. 仲間との議論に慣れていたので、発言を避ける人は少なかった。
+  3. 仲間との議論を多くしていたので、みんな積極的に意見を言った。
+  4. 仲間との議論をあまりしなかったので、うまく意見を言える人が少なかった。
+ĐÁP ÁN CHÍNH THỨC: 2 (仲間との議論に慣れていたので、発言を避ける人は少なかった。)
+Web dịch câu hỏi: Trong thế hệ của tác giả, ai cũng thảo luận với bạn nên ít người né tránh phát biểu ý kiến.
+Web lời giải ngắn: Đáp án đúng là ②: 仲間との議論に慣れていたので、発言を避ける人は少なかった。. Chọn 2: 仲間との議論に慣れていたので、発言を避ける人は少なかった.
+--- Câu 62 ---
+Câu đề: 今の若い人たちが議論をしない理由として、筆者の考えに合うのはどれか
+  1. 人の考えを聞いても、自分の考えは変わらないと思うから
+  2. 自分が何か言うことで相手を傷つけたくないから
+  3. 自分の考えに反対されて、いやな思いをしたくないから
+  4. 自分の考えを相手に理解してもらうことは難しいと思うから
+ĐÁP ÁN CHÍNH THỨC: 3 (自分の考えに反対されて、いやな思いをしたくないから)
+Web dịch câu hỏi: Lý do người trẻ không thảo luận: không muốn bị tổn thương khi ý kiến bị phản đối.
+Web lời giải ngắn: Đáp án đúng là ③: 自分の考えに反対されて、いやな思いをしたくないから. Chọn 3: 自分の考えに反対されて、いやな思いをしたくないから.
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+(4)
+何かを決定するときに、人はその決定を裏付けるような条件を求めたくなるものです。「確実に儲かるとわかった時点で商売をしよう」「独立が成功する目算(注 )が立った時点で会社を辞めよう」というように、成功するための条件が揃ったら決断しよう、動き出そう、と考えるものです。
+しかし、現実には自分が知りたいと思うことを全部知ることはできませんし、必要だと思う条件が完全に揃うことは絶対にありません。
+欲しいと思っている情報や必要だと思っている条件が整わないうちに、動き始めなければならないのが決断の常な(注2)のです。
+決断ができる人は<u>それ</u>をわきまえていて(注3)、条件が不足していることを自覚し(注4)ながらきちんと決めていきます。この「条件不足を自覚しながら決断する」というのが大事なところなのです。
+一方、決断のできない人に限って、条件が整わないことを言い訳にしたがる。たとえ十分な条件が揃っていても、まだあれこれと不足の条件を並べ立てようとします。
+常に条件が不足する中で決断するコツの一つは目標を持つことです。「自分が何をしたいのか」「どうなりたいのか」「どうありたいのか」というビジョン(注5)を持つのです。目標を設定し、そこに向かう方向性をいつも意識していれば、条件が不足していても決断ができるはずです。
+(注1) 目算が立つ: 見通しがつく
+(注2) 〜の常だ: ここでは、〜というものだ
+(注3) わきまえている: わかっている
+(注4) 自覚する: ここでは、自分で認める
+(注5) ビジョン: 将来のイメージ
+--- Bản dịch tiếng Việt của web ---
+(4) Khi quyết định điều gì, người ta muốn tìm những điều kiện làm cơ sở cho quyết định đó. Như "khi biết chắc chắn có lãi thì sẽ kinh doanh", "khi có dự tính (chú thích 1) thành công thì sẽ nghỉ việc ra riêng", người ta nghĩ khi điều kiện thành công đã đủ thì sẽ quyết định và hành động.
+Tuy nhiên, thực tế ta không thể biết hết những điều mình muốn biết, và điều kiện mình cho là cần thiết thì tuyệt đối không bao giờ đầy đủ hoàn toàn. Việc phải bắt đầu hành động khi thông tin muốn có hay điều kiện cần thiết chưa đủ chính là lẽ thường (chú thích 2) của quyết định.
+Người có thể quyết định thì hiểu rõ điều đó (chú thích 3), và quyết định đàng hoàng trong khi tự nhận thức (chú thích 4) rằng điều kiện còn thiếu. "Quyết định trong khi nhận thức điều kiện còn thiếu" là điểm quan trọng.
+Ngược lại, người không quyết định được thì chính họ lại hay lấy việc điều kiện chưa đủ làm cái cớ. Dù điều kiện đã đủ, họ vẫn cố liệt kê điều kiện còn thiếu này nọ.
+Một mẹo để quyết định trong tình trạng điều kiện luôn thiếu là có mục tiêu. Hãy có tầm nhìn (chú thích 5) về "mình muốn làm gì", "muốn trở thành thế nào", "muốn sống ra sao". Nếu đặt mục tiêu và luôn ý thức hướng đi về đó thì dù điều kiện thiếu vẫn có thể quyết định.
+--- Câu 63 ---
+Câu đề: <u>それ</u>とあるが、どういうことか。
+  1. 必要な条件が十分に揃ってから、動き始めたほうがいいこと
+  2. 必要な条件が何かわかってから、動き始めたほうがいいこと
+  3. 必要な条件が何かわからなくても、動き始めなければならないこと
+  4. 必要な条件が揃わなくても、動き始めなければならないこと
+ĐÁP ÁN CHÍNH THỨC: 4 (必要な条件が揃わなくても、動き始めなければならないこと)
+Web dịch câu hỏi: それ: việc phải bắt đầu hành động khi điều kiện mình cho là cần thiết chưa đủ.
+Web lời giải ngắn: Đáp án đúng là ④: 必要な条件が揃わなくても、動き始めなければならないこと. Chọn 4: 必要な条件が揃わなくても、動き始めなければならないこと.
+--- Câu 64 ---
+Câu đề: 筆者は決断するためには、何が必要だと述べているか。
+  1. 不足している条件は何か、考えること
+  2. 状況に応じて、目標を変えていくこと
+  3. 自分の目標を明確に定めて、忘れずにいること
+  4. 目標が自分に合っているか、常に意識すること
+ĐÁP ÁN CHÍNH THỨC: 3 (自分の目標を明確に定めて、忘れずにいること)
+Web dịch câu hỏi: Để quyết định cần có mục tiêu, tầm nhìn rõ ràng và luôn ý thức hướng đi.
+Web lời giải ngắn: Đáp án đúng là ③: 自分の目標を明確に定めて、忘れずにいること. Chọn 3: 自分の目標を明確に定めて、忘れずにいること.
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+A
+かつて私は仕事が忙しく、運動が続けられずに悩んでいた。自分に合った運動方法を探しているうちに、無理やり時間を確保するよりも、日常生活の中に取り入れたほうがいいと思うようになった。現在は通勤や買い物に行くとき、車を使わずに歩いたり、エレべーターではなく階段を利用したりするようにしている。また、歩くときは、ふだんより早足で歩くようにしている。そうすれば時間が取れなくても、毎日運動ができる。体を動かすことを習慣にすることが大事だと思う。
+運動には体の健康だけでなく、ストレスを解消するなど心の健康を保つ効果もある。これからもずっと無理せずに続けていきたい。B
+私は、運動を始めてもなかなか続けられなかった。そんなとき、仕事のあとで仲間と一緒にランニングを始めた。仲間と互いに成果を報告し合ったり、情報交換したりすることで、運動への関心を高めることができた。また、仕事で疲れて運動するのが面倒なときや運動するのがつらいと感じるときでも、話を聞いてもらうことで、気分転換ができた。
+確かに、一人で運動するほうが自分のペースでできるので気楽だという人もいる。しかし、一人では、やる気がしないときに続けることは難しい。仲間と一緒に楽しく運動すれば、頑張ろうという意欲がわいてくる。運動は続けていくことに意味があると思う。
+--- Bản dịch tiếng Việt của web ---
+A
+Trước đây tôi bận việc nên không duy trì được vận động và đã phiền não. Trong lúc tìm phương pháp vận động phù hợp, tôi nghĩ nên đưa vận động vào đời sống hằng ngày thay vì cố tạo thời gian. Hiện nay khi đi làm hay đi mua sắm, tôi không dùng ô tô mà đi bộ, hoặc dùng cầu thang thay thang máy. Ngoài ra khi đi bộ tôi cố đi nhanh hơn bình thường. Như vậy dù không có thời gian vẫn vận động được mỗi ngày. Tôi nghĩ biến việc vận động cơ thể thành thói quen là quan trọng.
+Vận động không chỉ tốt cho sức khỏe thể chất mà còn có tác dụng giữ sức khỏe tinh thần như giải tỏa căng thẳng. Tôi muốn tiếp tục lâu dài mà không gượng ép.
+B
+Tôi bắt đầu vận động nhưng mãi không duy trì được. Lúc đó tôi bắt đầu chạy bộ cùng đồng nghiệp sau giờ làm. Nhờ báo cáo thành quả cho nhau và trao đổi thông tin, tôi nâng cao được sự quan tâm đến vận động. Ngoài ra, những lúc mệt vì công việc, ngại vận động hay thấy vận động vất vả, nhờ được người khác lắng nghe mà tôi đổi gió được.
+Quả thật cũng có người nói tập một mình thì làm theo nhịp của mình nên thoải mái. Nhưng một mình thì khó duy trì khi không có hứng. Nếu vận động vui vẻ cùng bạn bè thì sẽ nảy ra ý chí cố gắng. Tôi nghĩ vận động có ý nghĩa ở chỗ tiếp tục lâu dài.
+--- Câu 65 ---
+Câu đề: AとBは、それぞれどのように運動していると述べているか。
+  1. AもBも、さまざまな運動に取り組んでいると述べている。
+  2. AもBも、簡単にできる運動をしていると述べている。
+  3. Aは生活の中でできるだけ長く運動していると述べ、Bは仲間と成果を競いながら運動していると述べている。
+  4. Aは生活の中で体を動かしていると述べ、Bは仲間と一緒に運動していると
+ĐÁP ÁN CHÍNH THỨC: 4 (Aは生活の中で体を動かしていると述べ、Bは仲間と一緒に運動していると)
+Web dịch câu hỏi: A: đưa vận động vào sinh hoạt hằng ngày (đi bộ, cầu thang). B: chạy bộ cùng đồng nghiệp.
+Web lời giải ngắn: Đáp án đúng là ④: Aは生活の中で体を動かしていると述べ、Bは仲間と一緒に運動していると. Chọn 4: Aは生活の中で体を動かしていると述べ、Bは仲間と一緒に運動している.
+--- Câu 66 ---
+Câu đề: AとBが共通して大切だと述べていることは何か。
+  1. 効果を理解したうえで運動すること。
+  2. 自分に合った運動を見つけること。
+  3. 楽しみながら運動すること。
+  4. 継続して運動すること。
+ĐÁP ÁN CHÍNH THỨC: 4 (継続して運動すること。)
+Web dịch câu hỏi: Cả hai đều nói vận động có ý nghĩa ở chỗ tiếp tục lâu dài (A: thói quen, B: ý nghĩa là tiếp tục).
+Web lời giải ngắn: Đáp án đúng là ④: 継続して運動すること。. Chọn 4: 継続して運動すること.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

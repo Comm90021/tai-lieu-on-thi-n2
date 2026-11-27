@@ -1,0 +1,142 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2020 (n2-2020-12)
+
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 13) tiếng Nhật ===
+以下は、カウンセラーに相談することについて書かれた文章である。人からよく相談される人というのは、じっくり相手の話に耳を傾けてくれる人であるはずだ。相談者は、答をすぐに出してほしいのではなく、まずはじっくり話を聞いてほしいのだ。語りたいのだ。相談に行って、親切にもこちらに代わって即座に答を出してくれる人がいたとして、それは助かったと素直にその回答を採用するほど、僕たちは単純素朴ではない。だいいち、本人がいくら考えてもわからない難問に対して、事情もよくわからない他人からそんなに簡単に答を出されてはたまらない。だからといって、人に話すことが役に立たないというのではない。いや、むしろ大いに役立つのである。あんなに悩んでいたのに、いろいろ迷うばかりでどうにも答が出なかったのに、人に話してみたら案外簡単に建設的な(注1)解決策が見つかった。そんなことも珍しくない。(中略)そうしたケースでは、悩みや迷いを話した相手が答を出してくれたわけではない。相手に事情がわかるように話して聞かせているうちに、これまでと違った視点からの回答がふと思い浮かんだのである。これまでいくら考えても思い浮かばかったことが、別の構図(注2)のもとに突然浮かび上がってくる。迷いが吹っ切れる(注3)瞬間というのも、そのようにして訪れるのだろう。では、そうした別の構図をもたらす (注4)新たな視点は、いったいどこからやってくるのか。それは、語り合いの中からというしかない。聞き手がいることで、聞き手にわかるように事情や自分の悩める思いを説明しようとする。聞き手がわかってくれないことには話が進まないので、聞き手に理解してもらうにはどう説明するのがよいかを工夫しながら話すことになる。
+そこで意識されるのが、聞き手の理解の枠組み(注5)、つまり聞き手がものごとを理解するのに主として用いている枠組みである。聞き手の理解の枠組みを意識しながら、事情を説明し、自分の悩める思いを説明しているうちに、自分の理解の枠組みと聞き手の理解その枠組みが交錯(注6)しつつ融合し(注7)、そこに自分ひとりで考えていたときとは違った視点がもたらされる。そんな感じなのではないだろうか。その新たな視点を採用してみると、これまで経験も違った意味をもってくる。目の前の現実の見え方も一変する。
+(注1)建設的に:ここでは、よりよい (注2) 構図:ここでは、とらえ方
+(注3)吹っ切れる:消えてなくなる (注4)もたらす:ここでは、生み出す
+(注5)枠組み:ここでは、方法 (注6) 交錯する: 交差する
+(注7)融合する:一つになる
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là bài viết về việc tư vấn với chuyên gia tâm lý. Người được nhiều người tìm đến tư vấn hẳn là người chăm chú lắng nghe đối phương. Người tư vấn không muốn có câu trả lời ngay mà trước hết muốn được lắng nghe kỹ. Muốn kể. Giả sử có ai đó tốt bụng đưa ngay câu trả lời thay mình, chúng ta cũng không đơn giản đến mức thẳng thừng chấp nhận. Trước hết, với câu hỏi khó mà bản thân nghĩ mãi không ra, nhận câu trả lời dễ dàng từ người lạ không rõ hoàn cảnh thì không chịu nổi. Nhưng không có nghĩa nói với người khác là vô ích. Trái lại rất có ích. Đã từng phiền muộn bao lâu, chỉ phân vân mà không ra đáp án, nhưng nói với người khác thì bất ngờ tìm được giải pháp mang tính xây dựng (chú thích 1). Điều đó không hiếm. (Lược bỏ)
+Trong những trường hợp đó, người nghe không đưa ra câu trả lời. Trong lúc giải thích cho đối phương hiểu hoàn cảnh, câu trả lời từ góc nhìn khác chợt nảy ra. Điều nghĩ mãi không ra bỗng hiện lên dưới một bố cục (chú thích 2) khác. Khoảnh khắc hết phân vân (chú thích 3) cũng đến như vậy. Vậy góc nhìn mới mang lại (chú thích 4) bố cục khác ấy đến từ đâu? Chỉ có thể nói là từ trong trò chuyện. Có người nghe nên mình cố giải thích hoàn cảnh và nỗi niềm sao cho người nghe hiểu. Vì nếu người nghe không hiểu thì câu chuyện không tiến triển, nên ta vừa nói vừa cân nhắc cách giải thích để người nghe hiểu.
+Khi đó ta ý thức khung hiểu (chú thích 5) của người nghe, tức khung mà người nghe chủ yếu dùng để hiểu sự việc. Trong lúc giải thích hoàn cảnh và nỗi niềm vừa ý thức khung hiểu của người nghe, khung hiểu của mình và của người nghe giao thoa (chú thích 6) rồi hòa nhập (chú thích 7), mang lại góc nhìn khác với khi nghĩ một mình. Tôi nghĩ là như vậy. Khi dùng góc nhìn mới đó, trải nghiệm đến nay cũng có ý nghĩa khác. Cách nhìn hiện thực trước mắt cũng đổi hẳn.
+--- Câu 68 ---
+Câu đề: 筆者によると、相談者が最初に聞き手に求めることは何か。
+  1. 時間をかけて、ただ話を聞いてくれること
+  2. 悩むような難問ではないと言ってくれること
+  3. 話しやすい雰囲気を作ってくれること
+  4. 話を聞いて、解決策を一緒に考えてくれること
+ĐÁP ÁN CHÍNH THỨC: 1 (時間をかけて、ただ話を聞いてくれること)
+Web dịch câu hỏi: Điều người nhờ tư vấn đầu tiên mong ở người nghe: dành thời gian chỉ lắng nghe.
+Web lời giải ngắn: Đáp án đúng là ①: 時間をかけて、ただ話を聞いてくれること. Chọn 1: 時間をかけて、ただ話を聞いてくれること.
+--- Câu 69 ---
+Câu đề: 筆者によると、語り合いの中で相談者はどのように話そうとするか。
+  1. 聞き手が関心を持つように、工夫しながら話す。
+  2. 聞き手が知りたいと思っていることを中心に話す。
+  3. 聞き手がわかるように、事情や悩みをできるだけ詳しく話す。
+  4. 聞き手が理解できるように、説明のしかたを考えながら話す。
+ĐÁP ÁN CHÍNH THỨC: 4 (聞き手が理解できるように、説明のしかたを考えながら話す。)
+Web dịch câu hỏi: Trong trò chuyện, người nhờ tư vấn nói và cân nhắc cách giải thích để người nghe hiểu.
+Web lời giải ngắn: Đáp án đúng là ④: 聞き手が理解できるように、説明のしかたを考えながら話す。. Chọn 4: 聞き手が理解できるように、説明のしかたを考えながら話す.
+--- Câu 70 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 語り合いによって、それまで気づかなかった視点が得られる。
+  2. 語り合っているうちに、聞き手の視点で考えられるようになる。
+  3. 違う経験をした人に相談すれば、現実の見え方も変わる。
+  4. 自分の視点を大切にして語ることで、悩みの解決につながる。
+ĐÁP ÁN CHÍNH THỨC: 1 (語り合いによって、それまで気づかなかった視点が得られる。)
+Web dịch câu hỏi: Tác giả: nhờ trò chuyện, có thể có được góc nhìn trước đó chưa nhận ra.
+Web lời giải ngắn: Đáp án đúng là ①: 語り合いによって、それまで気づかなかった視点が得られる。. Chọn 1: 語り合いによって、それまで気づかなかった視点が得られる.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 右のページは、あるテニススクールの入会案内である。下の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 14) tiếng Nhật ===
+トップ*サービスを調べる*平山空港配送サービス
+平山空港へ送る
+ご出発の3日前までにお荷物をお預けでください。(営業所への持ち込み、または自宅への出発預かり)。お荷物は、ご出発当日に空港内カウンターでお受け取りください。平山空港から送る。
+通常配送に加え、当日中にお届ける「当日便」や、壊れやすいものを安全にお運びする「安全便」、食品などを冷やしたまま運送する「クール便」がご利用になれます。ビンなどのグラス製品を送る場合は、必ず「安全便」をご利用ください。
+空港内カウンターご案内
+___
+カウンター名 営業時間 受取 配送サービスの種類
+____通常便 当日便 安全便 クール便
+______
+1ターミナル2階 06時〜22時 〇 〇 × 〇 〇
+______
+2ターミナル1階 10時〜22時 〇 〇 〇 〇 ×
+______
+3ターミナル2階南 06時〜20時 〇 〇 〇 〇 〇
+______
+• 空港までお荷物をお受け取りにある際、身分証明書が必要となります。• 当日便は、14時までにお荷物を預ける場合に限りご利用になれます。• 安全便とクール便は、専用ボックスの購入が必要です。
+料金・割引について
+• 配送料は「料金検索」のページでお調べください。• 空港への配送時、お近くの営業所へ直接の持ちになると100円の割引になり
+ます。
+• 往復でご利用の場合、配送料金の合計から200円の割引になります。
+料金検索結果【通常配送】(四国地方から平山空港へ)
+サイズ 大きさ(縦・横・高さの合計) 重さ 配送料
+___
+80サイズ 80cm以上 5kgまで 1700円
+___
+100サイズ 100cm以内 10kgまで 2000円
+___
+150サイズ 150cm以内 18kgまで 2400円
+___
+200サイズ 200cm以内 30kgまで 2800円
+___
+※大きさと重さが同じサイズに当てはまない場合、大きい方のサイズとして扱います。
+--- Bản dịch tiếng Việt của web ---
+Trang chủ > Tìm dịch vụ > Dịch vụ giao nhận Sân bay Hirayama. Gửi đến sân bay Hirayama: xin gửi hành lý trước ngày khởi hành 3 ngày (mang đến văn phòng hoặc nhờ nhận tại nhà). Hành lý nhận tại quầy trong sân bay vào ngày khởi hành. Gửi từ sân bay Hirayama.
+Ngoài giao thường còn có "giao trong ngày", "giao an toàn" chuyên chở đồ dễ vỡ, và "giao lạnh" cho thực phẩm. Khi gửi đồ thủy tinh như chai, nhất định dùng "giao an toàn".
+Hướng dẫn quầy trong sân bay: Quầy tầng 2 nhà ga 1, 6–22 giờ: nhận, thường, trong ngày ×, an toàn ○, lạnh ○ (theo bảng). Quầy tầng 1 nhà ga 2, 10–22 giờ. Quầy tầng 2 nhà ga 3 (phía Nam), 6–20 giờ: đủ mọi loại. Khi nhận hành lý ở sân bay cần giấy tờ tùy thân. Giao trong ngày chỉ khi gửi trước 14 giờ. Giao an toàn và giao lạnh cần mua hộp chuyên dụng.
+Phí và giảm giá: phí giao xem trang "Tìm giá". Khi gửi đến sân bay, mang trực tiếp tới văn phòng gần nhất được giảm 100 yên. Dùng khứ hồi được giảm 200 yên trên tổng phí. Kết quả tìm giá (giao thường, từ Shikoku đến sân bay Hirayama): cỡ 80 (từ 80cm, đến 5kg) 1700 yên; cỡ 100 (trong 100cm, đến 10kg) 2000 yên; cỡ 150 (trong 150cm, đến 18kg) 2400 yên; cỡ 200 (trong 200cm, đến 30kg) 2800 yên. Nếu kích thước và cân nặng không cùng cỡ, tính theo cỡ lớn hơn.
+--- Câu 71 ---
+Câu đề: 海外旅行から帰国した大原さんは、今、平山空港にいる。平山空港から友人の家に、
+ビン入りのジュースを送ることにした。今は朝の 6 時で、すぐにカウンターへ行っ
+て送りたいと思っている。どうすればいいか。
+  1. 1へ行き、身分証明書を見せ、安全便で送る。
+  2. 1へ行き、専用ボックスを購入し、クール便で送る
+  3. 1か2へ行き、専用ボックスを購入し、安全便で送る
+  4. 1か3へ行き、専用ボックスを購入し、安全便で送る
+ĐÁP ÁN CHÍNH THỨC: 4 (1か3へ行き、専用ボックスを購入し、安全便で送る)
+Web dịch câu hỏi: Ohara ở sân bay lúc 6 giờ sáng muốn gửi nước ép đóng chai ngay: theo đáp án, đến quầy 1 hoặc 3, mua hộp chuyên dụng và gửi bằng dịch vụ an toàn (đề gốc có bảng quầy giờ mở cửa).
+Web lời giải ngắn: Đáp án đúng là ④: 1か3へ行き、専用ボックスを購入し、安全便で送る. Chọn 4 theo đáp án đề; bảng thông tin của bài này chưa có trong dữ liệu số hóa nên chưa đối chiếu được từng bước.
+--- Câu 72 ---
+Câu đề: 加山さんは、旅行に行くため四国地方の自宅から平山空港に荷物を送ろうと思って
+いる。縦、横、高さの合計が90cmで重さが13kgのスーツケースを、配送会社の営
+業所に持っていって通常配送で送るつもりである。片道だけの利用の場合、料金は
+いくらになるか。
+  1. 2000円から100円割引された金額
+  2. 2000円から200円割引された金額
+  3. 2400円から200円割引された金額
+  4. 2400円から100円割引された金額
+ĐÁP ÁN CHÍNH THỨC: 4 (2400円から100円割引された金額)
+Web dịch câu hỏi: Kích thước tổng 90cm, nặng 13kg, gửi thường một chiều: giá 2400 yên, trừ giảm giá 100 yên.
+Web lời giải ngắn: Đáp án đúng là ④: 2400円から100円割引された金額. Chọn 4: 2400円から100円割引された金額 (theo đáp án đề; bảng giá chưa có trong dữ liệu số hóa).
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

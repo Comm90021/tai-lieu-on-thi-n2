@@ -1,0 +1,185 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2022 (n2-2022-07)
+
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+決断力がないと、いつも誰かの指示や命令に黙って従って生きていくしかない。そんな人
+生は誰も望まないだろう。若いうちは人の上に立つ機会は少ないが、決断力のある人をよく観察して、「なるほど、ああいうふうにすればいいのか」などと参考にしたほうがいい。とにかく早くから決断するクセをつけておくことだ。
+どうやって決断力を磨くか。これは難しい問題のようだが、実は簡単で、決断力とは「決
+断すればいい」だけのこと。要は(注1)決断の勇気があるかどうかなのである。たとえば、「行く」「行かない」「断る」など、すべてその場で決める勇気なのだ。
+このことを理解するためには、逆に1<u>なかなか決断できない人</u>を考えてみればいい。決断
+しなければならない場面で決断できない人は、何を考えているのだろうか。たとえば「行く」か「行かない」かという決断をするときに、その見通しをつけたいと思っているのだ。行けばどうなるか、行かないとどうか。つまり「正しい決断をしたい」と思っているのだ。だが、この気持ちこそが決断を遅らせる最大の原因である。(中略)
+わからないことをわかろうと無理する必要はない。エイヤッと(注2)決めてしまえばそれ
+ですむ。哲学者のアミエルという人が「決心する前に、完全な見通しをつけようとする者は、決心することができない」といっている。そのとおりなのだ。決断で大切なことは、さっさと自分で「決断する」ことのみである。自分が決断しなければ、人の決断に従うことになる。人の決断に従って、結果が悪ければ、自分ですればよかったと後悔する。あるいは人のせいにする。絶対にそんな人生を送ってはいけない。自分の人生ではないか。
+A 社から B 社かで悩んだ2<u>就活生</u>(注3)が B 社を選んだとする。だが、三年で退職する羽
+目になった(注4)すると「A 社にしておけばよかった」と思うかもしれない。だが、A 社を選んで同じ結果が出れば、「B 社にすればよかった」と思うに決まっている。
+これは、おかしくないか。どっちを選んでも後悔しているからだ。うまくいかなかった原
+因は決断にあったのではなく、その後の処し方(注5)が悪かったからだ。もし、うまくいっていれば、決断が正しかったと思うだろうが、そうではなく、処し方がよかったのだ。
+こう考えてくると、決断の正体(注6)がだんだん見えてくるだろう。決断ですべてが決ま
+るわけではない。決断した後の考え方や行動が大切。だが、決断しないことには何事も(注7)はじまらない。物事を前進させるためには決断が不可欠である。何がいけないといって、決断すべきときに決断しないのがいちばんいけない。
+(注1) 要は: 大事なことは
+(注2) エイヤッと: ここでは、思い切って
+(注3) 就活生: 就職のための活動をする学生
+(注4) ~羽目になる: ~という困った状況になる
+(注5) 処し方: ここでは、対応
+(注6) 正体: 本当の姿
+(注7) 何事も: どんなことも
+--- Bản dịch tiếng Việt của web ---
+Nếu không có khả năng quyết đoán, bạn sẽ chỉ có thể sống theo sự chỉ đạo của người khác. Chắc chắn không ai mong muốn một cuộc đời như vậy. Khi còn trẻ, cơ hội đứng đầu mọi người tuy ít, nhưng hãy quan sát những người quyết đoán và học hỏi từ họ: "À, mình nên làm như thế sao?". Dù gì đi nữa, hãy tập thói quen đưa ra quyết định sớm.
+Làm thế nào để rèn luyện sự quyết đoán? Nghe có vẻ phức tạp, nhưng thực ra rất đơn giản: quyết đoán chỉ là việc "đưa ra quyết định". Vấn đề cốt lõi là bạn có dũng khí để quyết định hay không. Ví dụ, dũng khí để ngay lập tức nói "Đi", "Không đi" hoặc "Từ chối".
+Để hiểu điều này, hãy thử nghĩ về ①những người khó quyết định. Khi đứng trước tình huống cần quyết định, họ đang nghĩ gì? Chẳng hạn, khi chọn giữa "Đi" hay "Không đi", họ muốn dự đoán kết quả trước. Đi thì sẽ thế nào? Không đi thì sao? Nghĩa là họ muốn "đưa ra quyết định đúng đắn". Nhưng chính suy nghĩ này lại là nguyên nhân lớn nhất khiến họ trì hoãn việc quyết định.
+Không cần ép mình hiểu những điều chưa rõ. Cứ "Ầy!" quyết định đại rồi để kệ. Triết gia Amiel từng nói: "Kẻ nào cố vẽ ra viễn cảnh hoàn hảo trước khi quyết định sẽ chẳng bao giờ quyết định được". Đúng vậy! Điều quan trọng nhất trong quyết định là nhanh chóng tự mình "quyết đoán". Nếu không tự quyết định, bạn sẽ phải theo quyết định của người khác. Nếu kết quả xấu, bạn sẽ hối hận: "Giá như mình tự quyết định!", hoặc đổ lỗi cho người khác. Đừng bao giờ sống một cuộc đời như thế. Đây là cuộc đời của bạn mà!
+Ví dụ, một ②sinh viên xin việc đắn đo giữa công ty A và B, cuối cùng chọn B. Nhưng sau 3 năm lại nghỉ việc, anh ta nghĩ: "Giá chọn A thì hơn". Nhưng nếu chọn A rồi cũng thất bại, chắc chắn anh ta sẽ tiếc: "Giá chọn B!".
+Chẳng phải rất vô lý không? Dù chọn gì cũng hối hận. Nguyên nhân thất bại không nằm ở quyết định ban đầu, mà ở cách xử lý sau đó. Nếu thành công, bạn sẽ nghĩ đó là nhờ quyết định đúng, nhưng thực ra là do cách bạn hành xử tốt.
+Từ đó, bản chất thực sự của quyết định dần lộ rõ. Quyết định không quyết định tất cả. Cách nghĩ và hành động sau khi quyết định mới quan trọng. Nhưng nếu không quyết định, mọi thứ sẽ chẳng bao giờ bắt đầu. Quyết định là cần thiết để tiến lên. Điều tệ nhất không phải là quyết định sai, mà là không dám quyết định khi cần.
+67 Những người ①khó đưa ra quyết định không thể quyết định vì lý do gì?
+Vì họ không tin mình có thể đưa ra quyết định đúng đắn
+Vì họ phân vân khi nghĩ rằng một khi đã quyết định thì không thể thay đổi
+Vì họ không biết liệu đó có phải là điều nên quyết định ngay lúc đó hay không
+Vì họ suy nghĩ quá nhiều do không muốn đưa ra quyết định sai lầm
+68 Qua ví dụ về ②sinh viên xin việc, tác giả chỉ ra vấn đề gì?
+Việc nghĩ rằng "nếu nghe theo ý kiến người khác thì đã tốt hơn"
+Việc không chịu thừa nhận khi kết quả trở nên tồi tệ
+Việc cho rằng kết quả xấu là do quyết định ban đầu sai lầm
+Việc hối hận dù quyết định ban đầu vốn dĩ đúng đắn
+69 Thông điệp chính mà tác giả muốn truyền tải trong bài viết này là gì?
+Việc đưa ra quyết định khi cần thiết rồi ứng phó sau đó mới là điều quan trọng.
+Nên suy nghĩ trước về cách ứng phó nếu quyết định không mang lại kết quả tốt.
+Để có thể đưa ra quyết định đúng đắn, cần tích lũy kinh nghiệm quyết định.
+Cần suy nghĩ kỹ trước khi quyết định để không hối hận dù kết quả thế nào.
+--- Câu 67 ---
+Câu đề: 1<u>なかなか決断できない人</u>とあるが、なぜ決断できないのか。
+  1. 自分が正しい決断ができるとは思えないから。
+  2. 一度決断したら変えられないと思って迷うから。
+  3. その場で決断すべきことかどうかわからないから。
+  4. 間違った決断をしたくないと思って考えすぎるから。
+ĐÁP ÁN CHÍNH THỨC: 4 (間違った決断をしたくないと思って考えすぎるから。)
+Web dịch câu hỏi: Người khó quyết định vì muốn có tầm nhìn đúng nên nghĩ quá nhiều, sợ quyết định sai.
+Web lời giải ngắn: Đáp án đúng là ④: 間違った決断をしたくないと思って考えすぎるから。. Chọn 4: 間違った決断をしたくないと思って考えすぎるから.
+--- Câu 68 ---
+Câu đề: 2<u>就活生</u>の例を挙げて、筆者が問題だと述べていることは何か。
+  1. 人の意見を出して決断すればよかったと思うこと。
+  2. 悪い結果になったとき、それを認めようとしないこと。
+  3. 決断を間違えたせいで悪い結果になったと思うこと。
+  4. 決断は正しかったにもかかわらず、後悔をしていること。
+ĐÁP ÁN CHÍNH THỨC: 3 (決断を間違えたせいで悪い結果になったと思うこと。)
+Web dịch câu hỏi: Ví dụ sinh viên xin việc: nghĩ rằng kết quả xấu là do quyết định sai (thực ra do cách xử lý sau đó).
+Web lời giải ngắn: Đáp án đúng là ③: 決断を間違えたせいで悪い結果になったと思うこと。. Chọn 3: 決断を間違えたせいで悪い結果になったと思うこと.
+--- Câu 69 ---
+Câu đề: この文章で筆者が言いたいことは何か。
+  1. 必要なときに決断したうえで、どのように対応するかが重要だ。
+  2. 決断する前に、うまくいかなかった場合の対応を考えておくべきだ。
+  3. 正しい決断ができるようになるには、決断するという経験を積むべきだ。
+  4. どんな結果になっても後悔しないように、よく考えて決断することが重要だ。
+ĐÁP ÁN CHÍNH THỨC: 1 (必要なときに決断したうえで、どのように対応するかが重要だ。)
+Web dịch câu hỏi: Tác giả: quan trọng là quyết định khi cần và cách ứng xử sau đó.
+Web lời giải ngắn: Đáp án đúng là ①: 必要なときに決断したうえで、どのように対応するかが重要だ。. Chọn 1: 必要なときに決断したうえで、どのように対応するかが重要だ.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 下はある大学の国際センターのポスターである。下の問いに対する答えとして、最もよいものを、1・2・3・ 4から一つ選びなさい。
+=== BÀI ĐỌC (mã 13) tiếng Nhật ===
+___
+団体名 証明書の有無 合計人数 利用予定日
+___
+1高下北小学校 なし 23名 7月の平日
+___
+2高下南小学校 あり 30名 8月の平日
+___
+3高下第二中学校 あり 18名 9月の日曜日
+___
+4高下学校 あり 45名 8月の土曜日
+___
+料金案内
+プールをご利用になる場合は、入場券とプール利用券がセットになった、
+一日パスまたはショットパスをご購入ください。
+一日パス: 入場券+プール利用料(9 時から 20 時まで利用可能)
+ショットパス: 入場券+プール利用料(14 時以降のみ利用可能)
+____
+チケット 利用日 大人 子供 幼児
+(13歳以上) (5-12歳) (0-4歳)
+____
+一日パス 通常 3000円 2400円 1300円
+____
+特別期間*1 3500円 2900円 1800円
+____
+ショットパス 通常 2300円 1700円 500円
+____
+特別期間*1 2800円 2200円 1000円
+____
+入場券*2 通常 1600円 1000円 200円
+____
+特別期間*1 2100円 1500円 7000円
+____
+* 1 特別期間: <u>7月1日~8月31日</u>
+* 2 入場券だけでは: プールはご利用になれません
+平日限定 割引サービス(特別期間も含める)
+一日パス・ショットパスの料金が 300円割引となります
+【団体割引について】
+・20名以上の団体の場合、団体割引が利用されます。ご利用料金から、一般団体は
+1割引、学校団体は 3 割引になります。
+・ 学校団体とは保育園、幼報園、小・中学校、高校の児生・生徒による団体を指し、
+学校が発行する、学校にかかわる活動としての証明がある場合に限り、割引を商用し
+ます。
+・ 特別期間中(7月1日~8月 31 日)の土日、祝日は、団体割引の対象外となります。
+一般団体、学校団体にかかわらず、お電話で事前のご予約 をお願いいたします。
+団体予約センター: 02-1236-4569 (10時~18時)
+--- Bản dịch tiếng Việt của web ---
+Tên đoàn thể, có/không giấy chứng nhận, tổng số người, ngày dự định dùng: 1 Tiểu học Takashimo Bắc – không – 23 người – ngày thường tháng 7. 2 Tiểu học Takashimo Nam – có – 30 người – ngày thường tháng 8. 3 Trung học cơ sở Takashimo số 2 – có – 18 người – Chủ nhật tháng 9. 4 Trường Takashimo – có – 45 người – thứ Bảy tháng 8.
+Hướng dẫn giá. Khi dùng hồ bơi, xin mua vé ngày hoặc vé buổi chiều, gồm vé vào cửa và vé dùng hồ bơi. Vé ngày: vé vào cửa + phí hồ bơi (dùng từ 9 giờ đến 20 giờ). Vé buổi chiều (shot pass): dùng chỉ từ 14 giờ trở đi. Vé ngày: ngày thường 3000 yên (người lớn 13 tuổi trở lên), 2400 yên (trẻ em 5–12), 1300 yên (trẻ nhỏ 0–4); thời kỳ đặc biệt 3500, 2900, 1800 yên. Vé buổi chiều: thường 2300, 1700, 500; đặc biệt 2800, 2200, 1000. Vé vào cửa: thường 1600, 1000, 200; đặc biệt 2100, 1500, 700. Thời kỳ đặc biệt: 1/7 – 31/8. Chỉ vé vào cửa thì không dùng được hồ bơi.
+Giảm giá ngày thường (kể cả thời kỳ đặc biệt): giá vé ngày và vé buổi chiều giảm 300 yên. Về giảm giá đoàn thể: đoàn từ 20 người trở lên được giảm giá đoàn thể; đoàn thông thường giảm 10%, đoàn trường học giảm 30%. Đoàn trường học là đoàn học sinh nhà trẻ, mẫu giáo, tiểu học, THCS, THPT, và chỉ áp dụng khi có giấy chứng nhận do trường cấp cho hoạt động liên quan đến trường. Thứ Bảy, Chủ nhật, ngày lễ trong thời kỳ đặc biệt (1/7–31/8) không áp dụng giảm giá đoàn thể. Dù đoàn thông thường hay trường học đều xin đặt trước bằng điện thoại. Trung tâm đặt đoàn: 02-1236-4569 (10:00–18:00).
+--- Câu 70 ---
+Câu đề: スマンさんは3歳の娘と一緒に8月の平日にプールに行き、10 時から 12 時まで
+遊ぶつもりである。スマンさんたちの料金はい くらになるか。
+  1. スマンさん2800円、娘1000円から、それぞれ300 円を引いた金額。
+  2. スマンさん3000円、娘1300 円から、それぞれ300 円を引いた金額。
+  3. スマンさん3500 円、娘1800円から、それぞれ300 円を引いた金額。
+  4. スマンさん3500 円、娘1800円。
+ĐÁP ÁN CHÍNH THỨC: 3 (スマンさん3500 円、娘1800円から、それぞれ300 円を引いた金額。)
+Web dịch câu hỏi: Suman (người lớn) và con 3 tuổi (trẻ nhỏ), ngày thường tháng 8 (thời kỳ đặc biệt), vé ngày 10–12 giờ: người lớn 3500, bé 1800, trừ giảm giá ngày thường 300 mỗi người.
+Web lời giải ngắn: Đáp án đúng là ③: スマンさん3500 円、娘1800円から、それぞれ300 円を引いた金額。. Chọn 3: スマンさん3500円、娘1800円から、それぞれ300円を引いた金額.
+--- Câu 71 ---
+Câu đề: 次の四つの団体は、一日パスを購入しようと思っている。この中 で学校団体として
+割引が通用されるのはどの団体か。
+  1. 
+  2. 
+  3. 
+  4. 
+ĐÁP ÁN CHÍNH THỨC: 2 ()
+Web dịch câu hỏi: Giảm giá đoàn trường học cần: từ 20 người, có giấy chứng nhận, và không rơi vào thứ Bảy/CN/lễ trong 1/7–31/8. 1: không có chứng nhận. 2: có, 30 người, ngày thường tháng 8 — đạt. 3: 18 người. 4: thứ Bảy tháng 8.
+Web lời giải ngắn: Chọn 2: 高下南小学校.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

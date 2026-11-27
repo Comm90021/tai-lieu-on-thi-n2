@@ -1,0 +1,220 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2010 (n2-2010-07)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4 から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)
+1<u>会話の技術は、運転技術とよく似ています</u>。ボーッと運転をしていると、事故を起こしかねません。たとえば、数人で楽しく盛り上がっているときに、いきなり入ってきて、自分の話を始める人がいます。あれは、高速道路に加速しないで進入してくる車のようなもので、本人は気づかなくても、入った途端にクラッシュして入るのです。
+グループに加わりたいときは、まず黙って話を聞くことです。2<u>うなずきながらエンジ</u>
+<u>ンを温め</u>、他の車と速度を同じくして会話に加わると、流れにうまく乗ることができます。
+そのうえで、自分の話ばかりしないように注意すること。人は誰でも、自分の話をした
+がっているのですから。会話は、ボールゲームのようなものです。サッカーでもバスケットボールでも、ひとりでボールを独占していたら、次からは遊んでもらえなくなります。
+みんなで話しているとき、自分がどれだけ話をしたのか、常に意識していることも必要
+です。特に、大勢で話しているときは、発言しない人により多くの意識を配ってください。おとなしい人は無視されがちですが、同じ場にいることに敬意を払って、その人にも話を振らないと。
+つくづく思いますけれど、会話ほど、個人のレベル差が大きいものはありません。充実
+した会話をしたいのであれば、それなりの準備や練習は必要なのです。私は練習することで得るものは大きいと思いますよ。その中に、人生を変える出会いや幸運が潜んでいるのではないでしょうか。
+(斎藤孝「できる人」の極意!による)
+(注1) クラッシュする:衝突事故を起こす
+(注2) 話を振る:話す機会を与える (注3)潜んでいる:隠れている
+--- Bản dịch tiếng Việt của web ---
+Kỹ thuật nói chuyện giống như kỹ thuật lái xe. Nếu lái xe kiểu thơ thơ thẩn thẩn, có thể sẽ gây tai nạn. Ví dụ, bất thình lình có người đi vào và bắt đầu kể chuyện bản thân trong lúc một vài người đang hứng khởi vui vẻ,. Điều này giống như ô tô đi vào đường cao tốc mà không tăng tốc, vì vậy nếu người đó không nhận ra, ngay lúc vừa vào sẽ gây tai nạn va chạm ngay. Khi muốn tham gia một group, trước tiên phải im lặng nghe chuyện. ② Vừa gật đầu tán thành vừa làm nóng động cơ, khi giống với tốc độ của các xe khác hễ nói thêm vào câu chuyện, sẽ có thể leo vào dòng câu chuyện một cách trôi chảy.
+Bên cạnh đó, phải chú ý sao cho không được nói mỗi chuyện bản thân. Vì con người dù là ai cũng muốn nói chuyện của mình. Kể chuyện cũng giống như chơi bóng. Bóng đá, bóng rổ, nếu độc chiếm quả bóng thì lần tới sẽ không được cho chơi.
+Khi nói chuyện với mọi người, việc bản thân luôn ý thức xem mình đã nói được nhiều bao nhiêu rất cần thiết. Đặc biệt, khi nói chuyện chỗ đông người, hãy chú ý nhiều hơn tới người không nói gì. Người trầm tính thường không được để ý, nhưng hãy thể hiện ý tôn trọng những ng đó trong trường hợp như vậy, và phải chủ động bắt chuyện vs cả họ nữa.
+Nếu nghĩ tỉ mỉ, thì ko có gì chênh lệch trong trình đô cá nhân bằng việc nói chuyện. Nếu muốn nói chuyện chính xác đầy đủ, cần có sự chuẩn bị và luyện tập tương xứng. Tôi nghĩ qua việc luyện tập ta sẽ thu được lợi ích rất lớn. Trong đó, chẳng phải tiềm ẩn những may mắn và những cuộc gặp gỡ làm thay đổi cuộc đời chúng ta hay sao?
+Kỹ thuật nói chuyện giống với kỹ thuật lái xe, trong câu nào thuật lại giống ở điểm nào?
+Người nhận được chú ý từ ô tô khác trong lái xe, thì trong nói chuyện sẽ nhận được thành ý từ người khác
+Dù nói chuyện hay lái xe, nếu nâng cao được kỹ thuật, sẽ trải qua thời gian vui vẻ với bạn bè.
+Dù là nói chuyện cũng được yêu cầu ăn khớp nền tảng với người khác giống như lái xe.
+Người không gây tai nạn được có thể đi xe một cách cẩn trọng giống như nói chuyện.
+Gật đầu tán thành và làm nóng động cơ thì giống với việc nào?
+Vừa trả lời đơn giản câu chuyện người khác vừa làm nóng động cơ xe ô tô
+Việc vừa được người khác nghe chuyện vừa nghe chuyện của nhóm
+Trước tiên vừa nghe chuyện người khác, vừa chuẩn bị nói thêm vào câu chuyện
+Vừa nói chuyện yên tĩnh vừa chuyển sang chủ đề khác.
+Khi đang nói chuyện chỗ đông người, tác giả nói cần chú ý như nào?
+Vừa chú ý lượng phát ngôn của bản thân, vừa nghe người trầm tính nói
+Hỏi chuyện nhiều với người ít nói và người trầm tính, rồi trả lời câu hỏi đó
+Người ít nói cũng phải hỏi nhiều chuyện của mọi người và tham gia vào câu chuyện
+Khi nói chuyện chỗ đông người, người trầm tính cần chú ý và bắt chuyện với người khách
+--- Câu 60 ---
+Câu đề: 1<u>会話の技術は、運転技術とよく似ています</u>とあるが、この文章ではどんなところが似ていると述べているか。
+  1. 運転で他の車に注意が払える人は会話でも他者に敬意が払えるところ
+  2. 会話も車の運転も技術が高ければ仲間と楽しい時間を過ごせるところ
+  3. 会話も車の運転のように他者とペースを合わせることが求められるところ
+  4. 車の運転で事故を起こさない人は会話も同じように慎重に進められるところ
+ĐÁP ÁN CHÍNH THỨC: 3 (会話も車の運転のように他者とペースを合わせることが求められるところ)
+Web dịch câu hỏi: Kỹ thuật hội thoại giống lái xe ở chỗ phải hòa nhịp với người khác.
+Web lời giải ngắn: Đáp án đúng là ③: 会話も車の運転のように他者とペースを合わせることが求められるところ. Chọn 3: 会話も車の運転のように他者とペースを合わせることが求められるところ.
+--- Câu 61 ---
+Câu đề: 2<u>うなずきながらエンジンを温め</u>とあるが、ここではどういうことか。
+  1. 人の話に軽く返事をしながら車のエンジンを温めること
+  2. 自分の話を聞いてもらいながらグループの話も聞くこと
+  3. まずは人の話を聞きながら会話に加わる準備をすること
+  4. 静かに自分の話しをしながら次の話題に移るのを待つこと
+ĐÁP ÁN CHÍNH THỨC: 3 (まずは人の話を聞きながら会話に加わる準備をすること)
+Web dịch câu hỏi: "Gật đầu để làm nóng máy" là vừa nghe người khác vừa chuẩn bị tham gia cuộc trò chuyện.
+Web lời giải ngắn: Đáp án đúng là ③: まずは人の話を聞きながら会話に加わる準備をすること. Chọn 3: まずは人の話を聞きながら会話に加わる準備をすること.
+--- Câu 62 ---
+Câu đề: みんなで会話をしているときには、どのような注意が必要だと述べているか。
+  1. 自分の発言量を意識しながら、おとなしい人にも話してもらうようにすること
+  2. 発言が少ない人やおとなしい人の話をよく聞き、それに答えるようにすること
+  3. ふだん発言しない人も、みんなの話をよく聞いて会話に参加するようにすること
+  4. おとなしい人も、大勢で話すときは意識して他の人に話しかけるようにすること
+ĐÁP ÁN CHÍNH THỨC: 1 (自分の発言量を意識しながら、おとなしい人にも話してもらうようにすること)
+Web dịch câu hỏi: Khi nói chuyện nhóm: ý thức lượng phát biểu của mình và để người ít nói cũng được nói.
+Web lời giải ngắn: Đáp án đúng là ①: 自分の発言量を意識しながら、おとなしい人にも話してもらうようにすること. Chọn 1: 自分の発言量を意識しながら、おとなしい人にも話してもらうようにすること.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+2000年から2001年にかけて、全国紙として有名な新聞が、基本の活字を少し大きなものに変えました。地方紙も同じだったと思います。高齢者人口の増加が原因でしょうが、新聞を読む人の総数の中で、老眼鏡を必要とする人の割合が増えたからです。
+新聞だって「お客様は神様」でしょうから、その「神様」のニーズに沿って紙面を変え
+るということは、当然のことです。その案内の記事では、これまでの活字と新しい活字を比較して、いかに見やすくなったかがしめされていて、わかりやすく納得できるものでした。そして、各社ほとんど同じことを書いていたと思いますが、紙面の大きさは変えないわけだから、「文字が大きくなった分、文字数を減らさねばなりません。そこで、記事は要点をおさえ簡略化して適切化をはかる」というような説明になっていました。なるほどと思う一方、1<u>これまではそうでなかった</u>のかなとも思いました。
+大きな活字の本も出まわるようになってきました。とくに辞書は同じ内容で同じデザイ
+ンで大きな版のものが出て、老眼鏡なしでも利用できるとありがたがられています。ただサイズが大きくなった分、大きく重いという欠点もありますが、その快適さに換えられないという人には<u>2問題になりません</u>。
+(光野有次『みんなでつくるバリアフリー』による)
+(注1)老眼鏡:年をとって近くが見えにくくなった人のための眼鏡
+(注2)要点をおさえる:要点をつかむ
+(注3)適切化をはかる:適切になるようにする (注4)版:ここでは、サイズ
+--- Bản dịch tiếng Việt của web ---
+Từ năm 2000 đến năm 2001, tờ báo nổi tiếng được coi là tờ báo toàn quốc, đã thay đổi chữ in tiêu chuẩn thành chữ to hơn một chút. Tôi nghĩ các tờ báo địa phương cũng giống như vậy. Nguyên nhân là do sự gia tăng số lượng người cao tuổi, nhưng trong tổng số người đọc báo thì tỷ lệ người cần đeo kính lão đã tăng lên.
+Báo chí thì phải coi “khách hàng là thượng đế”, vì vậy việc thay đổi mặt giấy theo nhu cầu của thượng đế là điều đương nhiên. Trong một bài báo có giải thích về điều này, họ đã so sánh chữ in trước đây và chữ in mới, đã chỉ ra chữ in mới trở nên dễ nhìn đến như nào, nên rất dễ hiểu và thuyết phục. Và tôi nghĩ hầu hết các tòa soạn báo đều viết những điều giống nhau, nhưng vì độ to của giấy không đổi, nên bài báo đã giải thích là “cái phần mà chữ to lên, thì số lượng chữ phải giảm đi. Vì thế, bài báo sẽ nắm ý chính, giản lược hóa và tính toán hợp lý”. Một mặt tôi nghĩ hóa ra là vậy, một mặt thì đã nghĩ từ trước đến giờ phải chăng họ đã không làm như vậy sao. (đã ko thế sao)
+Cuốn sách chữ in to đã trở nên thịnh hành. Đặc biệt, từ điển với cùng nội dung và cùng thiết kế nhưng bản chữ to hơn đã xuất hiện, phải biết ơn vì không cần kính lão cũng có thể sử dụng được. Có điều, cái phần mà kích cỡ chữ lớn hơn ấy, lại cũng có khuyết điểm đấy là nó sẽ to và nặng hơn nhưng đối với những người mà cho rằng ko thể thay thế dc sự tiện nghi thoải mái đó thì không có vấn đề gì cả (sự tiện nghi thoải mái của việc ko cần đeo kính lão vẫn đọc dc từ điển)
+63. Lý do chữ in trên báo đã to hơn là gì?
+Việc làm chữ to hơn thì làm ý chính dễ hiểu hơn.
+Vì người đọc cao tuổi khó đọc chữ nhỏ nhiều lên.
+Việc đã giản lược diễn đạt của bài báo sao cho có thể dư thừa trên mặt giấy.
+Vì đã có ý kiến từ người cao tuổi là nên tập trung vào thông tin.
+64. “Cho đến bây giờ đã ko như vậy” có ý nghĩa gì?
+Mặt giấy trước đây đã không chú trọng vào độ lớn chữ in bằng nội dung.
+Mặt giấy trước đây đã không đáp ứng được nhu cầu của độc giả người cao tuổi.
+Mặt giấy trước đây đã không được viết súc tích, tóm lược thông tin quan trọng.
+Mặt giấy trước đây đã không giải thích chi tiết để sao cho có thể thuyết phục độc giả.
+65. Trong câu “Không có vấn đề gì”, thì điều gì ko phải là vấn đề?
+Việc chữ in đã trở nên nhỏ hơn để sách nhẹ hơn.
+Việc nếu người già không cầm được sẽ khó đọc.
+Nếu chữ in to hơn thông tin đã giảm ít đi.
+Chữ in được phóng to, từ điển đã trở nên nặng hơn so với trước.
+--- Câu 63 ---
+Câu đề: 新聞の文字が大きくなった理由は何か。
+  1. 文字を大きくすることで要点がわかりやすくなること
+  2. 小さい文字が読みにくい高齢の読者が多くなったこと
+  3. 紙面に余裕ができるように記事の表現を簡略化したこと
+  4. 高齢者から情報を絞ったほうがよいという意見があったこと
+ĐÁP ÁN CHÍNH THỨC: 2 (小さい文字が読みにくい高齢の読者が多くなったこと)
+Web dịch câu hỏi: Chữ báo to hơn vì độc giả lớn tuổi khó đọc chữ nhỏ ngày càng nhiều.
+Web lời giải ngắn: Đáp án đúng là ②: 小さい文字が読みにくい高齢の読者が多くなったこと. Chọn 2: 小さい文字が読みにくい高齢の読者が多くなったこと.
+--- Câu 64 ---
+Câu đề: <u>これまではそうでなかった</u>とは、どういう意味か。
+  1. 以前の紙面は活字の大きさを内容ほど重視していなかった。
+  2. 以前の紙面は高齢の読者のニーズに十分こたえていなかった。
+  3. 以前の紙面は重要な情報が簡潔にまとめて書かれていなかった。
+  4. 以前の紙面は読者が納得できるほど詳しく説明していなかった。
+ĐÁP ÁN CHÍNH THỨC: 3 (以前の紙面は重要な情報が簡潔にまとめて書かれていなかった。)
+Web dịch câu hỏi: "Trước đây không như vậy": tờ báo trước chưa tóm gọn thông tin quan trọng một cách ngắn gọn.
+Web lời giải ngắn: Đáp án đúng là ③: 以前の紙面は重要な情報が簡潔にまとめて書かれていなかった。. Chọn 3: 以前の紙面は重要な情報が簡潔にまとめて書かれていなかった.
+--- Câu 65 ---
+Câu đề: 2<u>問題になりません</u>とあるが、何が問題にならないのか。
+  1. 本を軽くするために活字が小さくなったこと
+  2. 老眼鏡を持っていないと少し読みにくいこと
+  3. 活字が大きくなって情報が少しだけ減ったこと
+  4. 文字が拡大されて辞書が以前より重くなったこと
+ĐÁP ÁN CHÍNH THỨC: 4 (文字が拡大されて辞書が以前より重くなったこと)
+Web dịch câu hỏi: Cái "không thành vấn đề" là việc từ điển nặng hơn trước vì chữ to.
+Web lời giải ngắn: Đáp án đúng là ④: 文字が拡大されて辞書が以前より重くなったこと. Chọn 4: 文字が拡大されて辞書が以前より重くなったこと.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)
+転職を考えることがときどきある。とはいっても、1<u>それほど本気ではない</u>。ただ、もし
+別の仕事を選んでいたら、自分はどんな人生だったのかを想像してしまう。想像するだけでもけっこう楽しい。いまの仕事に大きな不満はないが、そうかといって格別面白いというわけでもない。もしこの仕事をしてみたら、自分はもっと充実するのかも、とついつい考えてしまうのだ。
+まあ、隣の芝生はよく見えると言われてしまえばそれまでだが、自分にピッタリの洋服が
+なかなかないように、誰しも自分だけの仕事を探しているのだろう。洋服は試着できるが、仕事に関しては、試しにちょっと、というわけにはいかない。もっとも多少働いたとしても、仕事の本質はわからないだろうが。
+昔に比べれば、われわれの職業選択の幅ははるかに拡がっている。だけど、これが2<u>自分</u>
+<u>の仕事</u>だと胸を張って言える人は意外と少ないのではないだろうか。
+才能があれば、と思う人がいるかもしれない。子供の頃に憧れていた野球選手とか、大学
+時代に憧れた映画監督になっていたら、たしかに楽しいだろう。でも、現在、私が思うのは、そんな憧れの世界ではない。たとえ平凡な才能でも、自分にピッタリの仕事を探せればよいと思っている。誰しも、自由な職業選択における自分だけの「必然」を求めているのではないだろうか。
+(梅崎修『マンガに教わる仕事学』による)
+(注1) 誰しも:誰でも
+(注2) 胸を張って:自信を持って
+(注3) 必然:そうなって当然のこと
+--- Bản dịch tiếng Việt của web ---
+Thỉnh thoảng tôi có nghĩ đến chuyện chuyển việc. Dù nói vậy nhưng ko phải trong lòng thực sự muốn đến mức ấy. Có điều, nếu chọn một công việc khác, tôi tưởng tượng liệu bản thân đã có cuộc sống như nào. Dù chỉ là tưởng tượng thôi cũng thấy thật là thích thú. Tôi không có bất mãn gì lớn với công việc hiện tại, mặc dù nói vậy nhưng cũng ko hẳn là công việc hiện tại có thú vị đặc biệt gì. Tôi cứ bị cái suy nghĩ là nếu mà mình làm thử công việc đó biết đâu bản thân sẽ trở nên mãn nguyện hơn.
+Thực sự mà nói, nếu có bị bảo là đứng núi này trông núi nọ thì tôi cũng chấp nhận, đành chịu nhưng có lẽ ai cũng đang tìm kiếm công việc phù hợp vs bản thân mình, giống như việc mãi chưa có bộ quần áo nào vừa vặn với mình. Quần áo thì có thể thử mặc xem có vừa ko,  nhưng công việc thì không thể nào thử một chút được. Thế nhưng dù đã làm việc một chút rồi, thì cũng chưa chắc hiểu được bản chất công việc.
+So với ngày xưa, thì lựa chọn công việc của chúng ta đang mở rộng hơn. Nhưng, người mà có thể tự tin nói đó là công việc của bản thân thì chẳng phải ít một cách bất ngờ hay sao.
+Có lẽ có người nghĩ rằng “nếu mình có tài thì…”. Chẳng hạn nếu trở thành một cầu thủ bóng chày như hồi bé ao ước, hay trở thành đạo diễn phim mình ước ao hồi sinh viên, thì chắc hẳn vui lắm. Thế nhưng, tôi nghĩ bây giờ không phải là thế giới của những giấc mơ như vậy. Cho dù bạn có tài năng tầm thường nhưng nếu bạn có thể chọn một công việc phù hợp vs mình thì tốt rồi. Chẳng phải bất cứ ai cũng mong muốn tìm điều đương nhiên  của bản thân khi tự do lựa chọn công việc hay sao. ( ý muốn nói là vì bất cứ ai cũng có thể tự do lựa chon nghề nghiệp nên tôi nghĩ là muốn tìm một được một công việc phù hợp vs bản thân trong sự tất nhiên ko phải trong sự ngẫu nhiên )
+Đối với lý do “không phải thực sự muốn đến vậy”, điều nào được suy nghĩ từ đoạn văn trên?
+Không phải ghét công việc hiện tại
+Việc chuyển việc từ bây giờ sẽ khó
+Công việc hiện tại rất sung túc
+Việc chưa từng làm công việc khác cho đến bây giờ
+“Công việc của bản thân” là công việc như nào?
+Công việc cần tài năng đặc biệt
+Công việc người khác ganh tỵ
+Công việc phù hợp nhất với bản thân
+Công việc đã mơ ước từ hồi bé
+Việc tác giả muốn nói trong đoạn văn là gì?
+Sẽ tự do lựa chọn nghề nghiệp, so với ngày xưa dễ tìm được công việc phù hợp với bản thân
+Vì chọn công việc tự do, số người nghĩ rằng muốn hiểu bản chất công việc đang tăng.
+Trong môi trường chọn công việc tự do, ai cũng muốn chọn công việc thích hợp với bản thân.
+Vì cơ hội chọn nghề nghiệp mở rộng, bây giờ ai cũng trở nên có thể chuyển việc tự do.
+--- Câu 66 ---
+Câu đề: 1<u>それほど本気ではない</u>理由として、本文から考えられることはどれか。
+  1. いまの仕事が嫌なわけではないこと
+  2. いまから転職をするのは難しいこと
+  3. いまの仕事がとても充実していること
+  4. いままで別の仕事をしたことがないこと
+ĐÁP ÁN CHÍNH THỨC: 1 (いまの仕事が嫌なわけではないこと)
+Web dịch câu hỏi: "Không nghiêm túc đến thế" vì không ghét công việc hiện tại.
+Web lời giải ngắn: Đáp án đúng là ①: いまの仕事が嫌なわけではないこと. Chọn 1: いまの仕事が嫌なわけではないこと.
+--- Câu 67 ---
+Câu đề: 2<u>自分の仕事</u>とはどのような仕事か。
+  1. 特別な才能が必要な仕事
+  2. 他人がうらやましがる仕事
+  3. 自分に最も合っている仕事
+  4. 子供の頃から憧れていた仕事
+ĐÁP ÁN CHÍNH THỨC: 3 (自分に最も合っている仕事)
+Web dịch câu hỏi: "Công việc của mình" là công việc hợp với mình nhất.
+Web lời giải ngắn: Đáp án đúng là ③: 自分に最も合っている仕事. Chọn 3: 自分に最も合っている仕事.
+--- Câu 68 ---
+Câu đề: この文章で筆者が言いたいことは何か。
+  1. 職業の選択が自由になり、昔よりも自分に合った仕事を探しやすくなった
+  2. 自由に仕事を選べるので、仕事の本質を理解したいと考える人が増えている
+  3. 自由に仕事を選べる環境で、だれもが自分に適した仕事をしたいと考えている
+  4. 職業の選択の幅が拡がったため、いまではだれでも自由に転職できるようになった
+ĐÁP ÁN CHÍNH THỨC: 3 (自由に仕事を選べる環境で、だれもが自分に適した仕事をしたいと考えている)
+Web dịch câu hỏi: Ý chính: được tự do chọn nghề, ai cũng muốn làm việc hợp với mình.
+Web lời giải ngắn: Đáp án đúng là ③: 自由に仕事を選べる環境で、だれもが自分に適した仕事をしたいと考えている. Chọn 3: 自由に仕事を選べる環境で、だれもが自分に適した仕事をしたいと考えている.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

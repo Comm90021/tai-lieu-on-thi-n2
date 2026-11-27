@@ -1,0 +1,152 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2022 (n2-2022-12)
+
+##### Mondai 4: 文脈規定 / Điền từ theo ngữ cảnh
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 14 ---
+Câu đề: 規則に( )した場合は、罰金を払わなければならない。
+  1. 相違
+  2. 対決
+  3. 違反
+  4. 対抗
+ĐÁP ÁN CHÍNH THỨC: 3 (違反)
+Web dịch câu hỏi: Nếu vi phạm quy định thì phải nộp tiền phạt.
+Web lời giải ngắn: Đáp án đúng là ③: 違反. 違反（いはん）: vi phạm. 相違: khác biệt; 対決: đối đầu; 対抗: đối kháng.
+--- Câu 15 ---
+Câu đề: この体育館は、ロッカーやシャワーなどの( )がそろっている。
+  1. 用具
+  2. 物体
+  3. 設備
+  4. 容器
+ĐÁP ÁN CHÍNH THỨC: 3 (設備)
+Web dịch câu hỏi: Phòng tập thể dục này có đầy đủ thiết bị như tủ khóa và vòi sen.
+Web lời giải ngắn: Đáp án đúng là ③: 設備. 設備（せつび）: trang thiết bị. 用具: dụng cụ; 物体: vật thể; 容器: bình chứa.
+--- Câu 16 ---
+Câu đề: 化粧品メーカーが健康食品の分野に( )して成功した例もある。
+  1. 到達
+  2. 転勤
+  3. 直行
+  4. 進出
+ĐÁP ÁN CHÍNH THỨC: 4 (進出)
+Web dịch câu hỏi: Cũng có ví dụ nhà sản xuất mỹ phẩm thành công khi tiến vào lĩnh vực thực phẩm chức năng.
+Web lời giải ngắn: Đáp án đúng là ④: 進出. 進出（しんしゅつ）する: tiến ra, thâm nhập (thị trường).
+--- Câu 17 ---
+Câu đề: この時期に雪が降ることはあるが、積もることは( )だ。
+  1. まれ
+  2. なだらか
+  3. ささやか
+  4. かすか
+ĐÁP ÁN CHÍNH THỨC: 1 (まれ)
+Web dịch câu hỏi: Vào thời kỳ này tuyết cũng có lúc rơi nhưng hiếm khi đọng lại.
+Web lời giải ngắn: Đáp án đúng là ①: まれ. まれ: hiếm. なだらか: thoai thoải; ささやか: nhỏ nhoi; かすか: mờ nhạt.
+--- Câu 18 ---
+Câu đề: 家の隣で夜遅くまでマンション建設工事が行われてうるさいので、建設会社に
+( )の電話をした。
+  1. 悪口
+  2. 苦情
+  3. 反論
+  4. 皮肉
+ĐÁP ÁN CHÍNH THỨC: 2 (苦情)
+Web dịch câu hỏi: Bên cạnh nhà thi công xây chung cư đến khuya, ồn nên tôi đã gọi điện phàn nàn cho công ty xây dựng.
+Web lời giải ngắn: Đáp án đúng là ②: 苦情. 苦情（くじょう）: lời phàn nàn, khiếu nại.
+--- Câu 19 ---
+Câu đề: 箱の中には、隙間なく( )お菓子が詰まっていた。
+  1. どしどし
+  2. どっしり
+  3. うじゃうじゃ
+  4. ぎっしり
+ĐÁP ÁN CHÍNH THỨC: 4 (ぎっしり)
+Web dịch câu hỏi: Trong hộp, kẹo được nhét chật cứng không còn kẽ hở.
+Web lời giải ngắn: Đáp án đúng là ④: ぎっしり. ぎっしり: chật ních, kín mít.
+--- Câu 20 ---
+Câu đề: 私は前回の実験の結果にずっと疑問を( )いる。
+  1. いだいて
+  2. にぎって
+  3. たもって
+  4. そなえて
+ĐÁP ÁN CHÍNH THỨC: 1 (いだいて)
+Web dịch câu hỏi: Tôi luôn nghi ngờ kết quả thí nghiệm lần trước.
+Web lời giải ngắn: Đáp án đúng là ①: いだいて. 疑問をいだく: nảy sinh, ôm mối nghi vấn.
+##### Mondai 5: 言い換え類義 / Từ đồng nghĩa
+Lời dẫn: の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。
+--- Câu 21 ---
+Câu đề: あの選手には<u>テクニック</u>がある。
+  1. 自信
+  2. 技術
+  3. 経験
+  4. 体力
+ĐÁP ÁN CHÍNH THỨC: 2 (技術)
+Web dịch câu hỏi: Tuyển thủ đó có kỹ thuật.
+Web lời giải ngắn: Đáp án đúng là ②: 技術. テクニック = 技術 (kỹ thuật).
+--- Câu 22 ---
+Câu đề: ここには大量の<u>書籍</u>が収められている。
+  1. 新聞
+  2. 絵
+  3. 本
+  4. 手紙
+ĐÁP ÁN CHÍNH THỨC: 3 (本)
+Web dịch câu hỏi: Ở đây cất giữ lượng lớn sách vở.
+Web lời giải ngắn: Đáp án đúng là ③: 本. 書籍（しょせき） = 本 (sách).
+--- Câu 23 ---
+Câu đề: 今年になって国の方針が<u>一転した</u>。
+  1. すっかり変わった
+  2. 少し変わった
+  3. やっと決まった
+  4. すぐに決まった
+ĐÁP ÁN CHÍNH THỨC: 1 (すっかり変わった)
+Web dịch câu hỏi: Từ năm nay đường lối của quốc gia đã thay đổi hoàn toàn.
+Web lời giải ngắn: Đáp án đúng là ①: すっかり変わった. 一転（いってん）する = すっかり変わる (thay đổi hoàn toàn).
+--- Câu 24 ---
+Câu đề: この道具は先が<u>とがって</u>いる。
+  1. 柔らかくなって
+  2. 細くなって
+  3. 硬くなって
+  4. 太くなって
+ĐÁP ÁN CHÍNH THỨC: 2 (細くなって)
+Web dịch câu hỏi: Dụng cụ này đầu bị nhọn.
+Web lời giải ngắn: Đáp án đúng là ②: 細くなって. とがる = 細くなる (nhọn, nhỏ lại).
+--- Câu 25 ---
+Câu đề: 彼がしていることは<u>くだらない</u>。
+  1. 効果がない
+  2. 目的がない
+  3. 変化がない
+  4. 価値がない
+ĐÁP ÁN CHÍNH THỨC: 4 (価値がない)
+Web dịch câu hỏi: Việc anh ấy đang làm thật vô bổ.
+Web lời giải ngắn: Đáp án đúng là ④: 価値がない. くだらない = 価値がない (vô giá trị).
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

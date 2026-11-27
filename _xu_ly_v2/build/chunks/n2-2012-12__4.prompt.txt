@@ -1,0 +1,190 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2012 (n2-2012-12)
+
+##### Mondai 7: 文の文法1 / Ngữ pháp: chọn hình thức đúng
+Lời dẫn: 次の文の( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 33 ---
+Câu đề: 電子メールが普及している今の時代であるから( )、手書きの手紙に温かい気持ちを感じる。
+  1. こそ
+  2. さえ
+  3. すら
+  4. だけ
+ĐÁP ÁN CHÍNH THỨC: 1 (こそ)
+Web dịch câu hỏi: Chính bởi vì thời đại bây giờ đang thông dụng Email điện tử nên tôi cảm nhận được tình cảm nồng ấm ở những bức thư viết tay.
+Web lời giải ngắn: こそ Biểu thị nguyên nhân, 1 lý do duy nhất chính bởi vì
+さえ Ngay cả, thậm chí. Mẫu câu dùng để nhấn mạnh điều gì đó là dĩ nhiên. 「でさえ」 mang nghĩa nhấn mạnh hơn 「さえ」
+すら Dùng khi muốn nói rằng 1 sự việc đã như vậy thì huống chi nói tới những việc khác.Thường nêu lên một ví dụ cực đoan. Có ý nghĩa tương tự như 『さえ』nhưng mang tính văn viết hơn.
+Ngay cả/đến cả/thậm chí…
+だけ Chỉ, thôi
+Mẹ: “ Lại ngủ nữa à? Thật là tiếc hôm nay là ngày nghỉ đừng có ngủ suốt vậy hãy thử ra ngoài xem sao?
+--- Câu 34 ---
+Câu đề: 母「また寝てるの?せっかくの休みなんだから、寝て( )いないで、外に出かけたら?
+息子「わかったよ。」
+  1. しか
+  2. でも
+  3. ぐらい
+  4. ばかり
+ĐÁP ÁN CHÍNH THỨC: 4 (ばかり)
+Web dịch câu hỏi: Con: “ Con biết rồi”
+Web lời giải ngắn: ばかり Toàn, chỉ, lúc nào cũng
+しか～ないChỉ - Luôn đi cùng với động từ ở thể phủ định. Nó nhấn mạnh phần đứng trước, giới hạn phần đó và phủ định những nội dung khác còn lại.
+--- Câu 35 ---
+Câu đề: 人は通勤に多くの時間を使っている。( )通勤に往復2時間かけるとすると、1年間~
+480時間も通勤に使っている計算になる。
+  1. させた
+  2. かりに
+  3. ようやく
+  4. かえって
+ĐÁP ÁN CHÍNH THỨC: 2 (かりに)
+Web dịch câu hỏi: Con người đang sử dụng khá nhiều thời gian cho việc đi làm. Giả sử 1 ngày mất 2 tiếng cả đi lẫn về thì tính 1 năm cũng mất 480 tiếng sử dụng cho việc đi làm.
+Web lời giải ngắn: かりに Nếu, giả sử. Dùng chung với những mệnh đề chỉ điều kiện và trạng huống, như「たら」、「ば」、「場合は」để nói lên ý nghĩa “Giả sử một chuyện như thế xảy ra, lúc đó thì”. Nghĩa giống với「もし(も)」, nhưng cho dù hiện thực có như thế nào thì ý nghĩa giả thiết tạm của「かりに」vẫn mạnh hơn.
+かえって Trái lại/ngược lại…Mẫu câu này được sử dụng khi muốn diễn tả một kết quả trái ngược lại với dự đoán, mong đợi của người nói. Theo người nói thì nếu thực hiện hành động đó thì sẽ có kết quả như thế này nhưng thực tế lại hoàn toàn ngược lại.
+ようやく cuối cùng / たとえ Ví dụ, dù…
+--- Câu 36 ---
+Câu đề: 先月電子レンジを買ったが、いくらも( )壊れてしまった。
+  1. 使っていると
+  2. 使っているうちに
+  3. 使わないと
+  4. 使わないうちに
+ĐÁP ÁN CHÍNH THỨC: 4 (使わないうちに)
+Web dịch câu hỏi: Mặc dù mới mua cái lò vi sóng từ tháng trước nhưng trong lúc không hề sử dụng nhiều lại bị hỏng mất.
+Web lời giải ngắn: 使わないうちに trong lúc….Dùng trong trường hợp thực hiện một hành động nào đó trong khoảng thời gian không xác định. Khoảng thời gian không xác định này là khoảng thời gian mà một sự việc, tình trạng nào đó vẫn còn tiếp diễn.
+--- Câu 37 ---
+Câu đề: 彼は小説家になってから、1年に1冊のペースで長編小説を( )、来月出る小説で10冊目となる。
+  1. 発表しつつ
+  2. 発表しており
+  3. 発表するにつれ
+  4. 発表したところだ
+ĐÁP ÁN CHÍNH THỨC: 2 (発表しており)
+Web dịch câu hỏi: Sau khi trở thành một nhà tiểu thuyết gia, cô ấy đã phát hành các cuốn tiểu thuyết dài tập với tốc độ 1 năm 1 cuốn và cuốn tiểu thuyết sẽ ra mắt vào tháng tới là cuốn thứ 10.
+Web lời giải ngắn: 発表しており
+つつCó 2 nghĩa: a. Miêu tả 2 vế đối lập, tương phản và được hiểu theo nghĩa “Mặc dù…nhưng/tuy…nhưng”.
+b. Miêu tả 2 sự việc được thực hiện song song, đồng thời và được hiểu theo nghĩa là “Vừa…vừa”.
+につれ Cùng với, kéo theo - Là cách nói diễn tả mối quan hệ rằng ” khi một trường hợp nào đó thay đổi thì một trường hợp khác cũng thay đổi theo
+たところで “Dù có thử/ trở thành …  thì cũng không có ý nghĩa gì/ cũng phí”.  Vế sau là câu đánh giá mang tính phủ định. Không dùng với các câu thể hiện kì vọng, ý chí, động cơ và không dùng với thì quá khứ. Hay đi cùng các phó từ như  いくら、どんなに、今さら
+--- Câu 38 ---
+Câu đề: 駅前に新しくできたラーメン屋はいつも込んでいる。昨日も大雨( )行列ができていた。
+  1. にしても
+  2. にしたって
+  3. にかぎらず
+  4. にもかかわらず
+ĐÁP ÁN CHÍNH THỨC: 4 (にもかかわらず)
+Web dịch câu hỏi: Quán mỳ mới mở ở phía trước nhà ga lúc nào cũng đông khách. Ngày hôm qua cũng vậy dẫu cho trời mưa khách cũng vẫn xếp hàng dài.
+Web lời giải ngắn: にもかかわらず  Mặc dù
+にしても Cho dù…Dùng để cường điệu hóa sự việc rằng dù ở mức độ thấp/cao hơn thì cũng không chấp nhận được.
+にしたって Thậm chí, dù là ….
+にかぎらず Không chỉ….mà cả / phía sau thường đi với trợ từ も
+Kawamura: “ bé Aoki, hôm nay nghỉ à?”
+Yamada: “Ừ, vừa có liên lạc đến nói là cậu bé ăn nhiều kem quá nên bị đau bụng”
+--- Câu 39 ---
+Câu đề: 川村「青木くんは、今日お休み?」。
+山田「うん。アイスの食べ過ぎでおなかが痛くなったって連絡あったよ。」
+川村「青木くん( )ね。」
+  1. らしい
+  2. みたいだ
+  3. のようだ
+  4. のことだ
+ĐÁP ÁN CHÍNH THỨC: 1 (らしい)
+Web dịch câu hỏi: Kawamura: “ Quả đúng là Aoki nhỉ!”
+Web lời giải ngắn: らしい Cảm thấy như là…/giống như là…Diễn tả sự so sánh với 1 vật/người đặc trưng nào đó( tức là vật/người đó có những tính chất riêng biệt mà vật mang ra so sánh làm cho mình có cảm giác gần giống như thế.
+のようだ Giống như / Dùng để so sánh trạng thái, tính chất của sự vật, sự việc với một trường hợp khác vốn dĩ không phải như thế. Có thể sử dụng để so sánh hai trường hợp cùng loại lẫn khác loại. Đây là cách nói trang trọng, hay dùng trong văn viết. Trong văn nói thường sử dụng「みたいだ」.
+--- Câu 40 ---
+Câu đề: 最近は夜遅くまで開いているスーパーが多くなってきた。スーパーに( )、24時間営業のところもある。
+  1. よっては
+  2. とっても
+  3. ついても
+  4. おいては
+ĐÁP ÁN CHÍNH THỨC: 1 (よっては)
+Web dịch câu hỏi: Gần đây có rất nhiều siêu thị mở cửa đến đêm muộn. Tùy vào từng siêu thị mà cũng có những nơi mở cửa cả 24 tiếng.
+Web lời giải ngắn: によっては Tuỳ vào …. Chỉ sự thay đổi/ khác biệt khi đối tượng nói đến khác nhau: “Phụ thuộc vào/ thay đổi theo”
+にとっても Đối với…Được sử dụng đi sau một cá nhân hoặc tổ chức để diễn tả ý “nếu nhìn từ lập trường của người đó hoặc tổ chức đó thì…”
+においては Ở/tại/trong…Diễn tả sự việc, sự kiện nào đó xảy ra tại/ở/trong một địa điểm, bối cảnh, tình huống nào đó.
+について Về…Sử dụng để diễn tả ý nghĩa ” liên quan đến/về điều đó…” .Thường sử dụng trong văn nói.
+Senpai: “ Đã quyết định trường đại học để thi chưa?”
+--- Câu 41 ---
+Câu đề: 先輩「受験する大学は決まった?」
+後輩「いえ、僕は海外の大学に行きたいんですけど、両親は僕を自宅から通える大学に
+( )」。
+  1. 行かせてほしいんです
+  2. 行こうとしてほしいんです
+  3. 行かせたがっているんです
+  4. 行こうとしたがっているんです
+ĐÁP ÁN CHÍNH THỨC: 3 (行かせたがっているんです)
+Web dịch câu hỏi: Kohai: “ Em chưa, em muốn đi học trường đại học bên nước ngoài nhưng bố mẹ lại muốn em học trường mà có thể đi đi về về được.
+Web lời giải ngắn: Vますたがる。Muốn; 子供というものは何でも知りたがる。Trẻ con thì thường chuyện gì cũng muốn biết.
+--- Câu 42 ---
+Câu đề: 最近は毎月決まった金額でかけ放題の国際電話サービスがある。私が留学していたときにもそんなサービスがあったら( )。
+  1. どれだけよかった
+  2. どれだけよかったか
+  3. どうしてもよかった
+  4. どうしてもよかったか
+ĐÁP ÁN CHÍNH THỨC: 2 (どれだけよかったか)
+Web dịch câu hỏi: Gần đây có dịch vụ gọi điện thoại quốc tế trọn gói với khoản tiền đã được cố định hàng tháng. Kể mà khi tôi còn đang đi du học mà có dịch vụ như thế này thì tốt biết bao.
+Web lời giải ngắn: どれだけよかったか
+どうしてもMẫu câu này được dùng để biểu đạt ý “người nói sẵn sàng làm việc gì đó để đạt được mục đích, mong muốn”. Đây là cách nói thể hiện quyết tâm, tinh thần của người nói.
+Nhân viên: “Chiếc xe này có được không ạ? Mặc dù là xe cũ nhưng cũng giống như quý khách nhìn thì nó vẫn còn đẹp không khác gì so với xe mới cả.”
+--- Câu 43 ---
+Câu đề: (店で)
+店員「こちらの車はいかがですか。中古車ですが、( )。新車と変わらないくらいきれいですよ。」
+客「そうですね。きれいですね。」
+  1. ご覧のように
+  2. ご覧いただくために
+  3. 拝見したとおり
+  4. 拝見したきり
+ĐÁP ÁN CHÍNH THỨC: 1 (ご覧のように)
+Web dịch câu hỏi: Khách: “ Đúng thế nhỉ. Đẹp nhỉ.”
+Web lời giải ngắn: ご覧のように
+ご覧いただくために Vì quý khách đã xem giúp
+拝見したとおり Giống như tôi đã xem
+拝見したきり Kể từ khi tôi xem
+Q: Nếu như đang chơi game mà màn hình tối sầm lại thì phải làm thế nào ?
+--- Câu 44 ---
+Câu đề: (ホームページで)
+Q:ゲームをしていたら、急に画面が暗くなってしまいました。どうしたらいいですか。
+A:一度電源を切り、1分くらい経ってからまたつけてみてください。ただし、同じことが何度も( )故障です、修理を依頼してください。
+  1. 繰り返させるようならば
+  2. 繰り返せるようになれば
+  3. 繰り返されるようならば
+  4. 繰り返させられるようになれば
+ĐÁP ÁN CHÍNH THỨC: 3 (繰り返されるようならば)
+Web dịch câu hỏi: A: Trước tiên sập nguồn, sau khoảng hơn 1 phút thì thử bật lại. Tuy nhiên, nếu cùng một hiện tượng giống nhau mà lặp đi lặp lại nhiều lần thì là bị hỏng. Lúc đó hãy yêu cầu sửa chữa.
+Web lời giải ngắn: 繰り返されるようならば nếu bị lặp đi lặp lại
+繰り返させるようならば Nếu muốn lặp đi lặp lại
+繰り返せるようになれば Nếu có thể lặp đi lặp lại
+繰り返させられるようになれば Nếu bị làm cho lặp đi lặp lại
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

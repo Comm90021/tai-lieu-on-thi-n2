@@ -1,0 +1,127 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2023 (n2-2023-12)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(1)
+インタビューでは準備も重要だが、実際のインタビューの場面になったら、いったん
+その準備で得たものをすべて捨てなくてはならない。そして、相手の話を真剣に深く聞き、その人が何を言わんとしている(注1)のか、丸ごと(注2)捉えて、そこで出てきた素晴らしい言葉、豊かな言葉、言葉に込められた大事なメッセージをしっかりとつかむことこそが必要なのだ。そこから良い対話が生まれてくる。良いインタビューは、次の質問を忘れて相手の話を聞けたときに初めて行えるものなのだ。
+(注1) 言わんとしている:言おうとしている
+(注2) 丸ごと:そのまま全部
+--- Bản dịch tiếng Việt của web ---
+(1) Trong phỏng vấn, chuẩn bị cũng quan trọng, nhưng khi đến cảnh phỏng vấn thực tế thì phải tạm bỏ hết những gì thu được từ chuẩn bị. Rồi lắng nghe câu chuyện của đối phương một cách nghiêm túc và sâu sắc, nắm bắt trọn vẹn (chú thích 2) điều người đó muốn nói (chú thích 1), và nắm chắc những lời tuyệt vời, phong phú, thông điệp quan trọng chứa trong lời nói, chính là điều cần thiết. Từ đó cuộc đối thoại hay mới sinh ra. Một cuộc phỏng vấn hay chỉ có thể thực hiện khi ta quên câu hỏi tiếp theo và lắng nghe câu chuyện của đối phương.
+--- Câu 52 ---
+Câu đề: インタビューについて、筆者の考えに合うのはどれか。
+  1. 準備したものから離れて、相手の話をよく聞くことが重要だ。
+  2. 準備した質問に沿って、相手から大事なメッセージを引き出すことが重要だ。
+  3. 相手の話をしっかり聞くことが大切なので、準備をする必要はない。
+  4. 相手から素晴らしい言葉を引き出すには、準備しすぎないほうがいい。
+ĐÁP ÁN CHÍNH THỨC: 1 (準備したものから離れて、相手の話をよく聞くことが重要だ。)
+Web dịch câu hỏi: Tác giả nói khi phỏng vấn thật phải bỏ hết những gì đã chuẩn bị và lắng nghe đối phương.
+Web lời giải ngắn: Đáp án đúng là ①: 準備したものから離れて、相手の話をよく聞くことが重要だ。. Chọn 1: 準備したものから離れて、相手の話をよく聞くことが重要だ.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(2)以下は、ある会社で全社員に送られたメールである。社員各位
+わが社の人気商品「緑山牧場チーズ詰め合わせ」を、定価の30%引き(割引後3,500円)で社員向けに特別販売します。
+購入希望者は、添付の申込書にお名前と購入数をご記入のうえ、3月9日までに営業課までメールでお申し込みください。通常、社内販売の支払いと商品のお渡しは経理課で行っていますが、今回は営業課で行います。代金と引き換えに、その場で商品をお渡しします。お渡し期間は3月16日から19日の間です。
+以上、よろしくお願いします。
+添付ファイル:3月1日「緑山牧場チーズ詰め合わせ」申込書営業課安井
+--- Bản dịch tiếng Việt của web ---
+(2) Dưới đây là email gửi đến toàn bộ nhân viên của một công ty. Gửi các nhân viên. Sản phẩm được ưa chuộng của công ty chúng ta, "Bộ pho mát tổng hợp trang trại Midoriyama", sẽ được bán đặc biệt cho nhân viên với giá giảm 30% so với giá niêm yết (sau giảm 3.500 yên).
+Người muốn mua xin điền tên và số lượng mua vào đơn đính kèm rồi đăng ký qua email gửi phòng Kinh doanh trước ngày 9/3. Thông thường việc thanh toán và giao hàng bán nội bộ do phòng Kế toán xử lý, nhưng lần này sẽ do phòng Kinh doanh làm. Hàng sẽ được giao ngay tại chỗ khi trả tiền. Thời gian giao hàng từ 16/3 đến 19/3. Xin cảm ơn. File đính kèm: Đơn đăng ký "Bộ pho mát tổng hợp trang trại Midoriyama" ngày 1/3. Yasui, phòng Kinh doanh.
+--- Câu 53 ---
+Câu đề: 「緑山牧場チーズ詰め合わせ」を社内販売で購入したい社員は、期日までに営業課にメールで申し込んだあと、どうすればいいか。
+  1. 経理課で支払いをして受け取る。
+  2. 経理課で支払いをして、営業課で受け取る。
+  3. 営業課で支払いをして受け取る。
+  4. 営業課で支払いをして、経理課で受け取る。
+ĐÁP ÁN CHÍNH THỨC: 3 (営業課で支払いをして受け取る。)
+Web dịch câu hỏi: Mua nội bộ: đăng ký qua email cho phòng Kinh doanh, sau đó thanh toán và nhận hàng tại phòng Kinh doanh (lần này không phải phòng Kế toán).
+Web lời giải ngắn: Đáp án đúng là ③: 営業課で支払いをして受け取る。. Chọn 3: 営業課で支払いをして受け取る.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(3)
+鳥は日常的に目であたりを観察し、自身の生活にとって重要なものかどうかを見分け、必要なものを優先的に記憶しながら暮らしています。野生(注1)と飼育(注2)下では、そこに存在するものがちがっているため、重要と判断されるものも大きく変わってきますが、判断のしかた自体は変化しません。重要なものは詳細に、そうでないものはさっと流すくらいの注意で見る、というやりかたです。そして、重要と判断されなかったものは、どんどん記憶のなかから消えていきます。
+(注1) 野生:自然のなかで生きている状態
+(注2) 飼育下:飼われている状態
+--- Bản dịch tiếng Việt của web ---
+(3) Chim thường ngày quan sát xung quanh bằng mắt, phân biệt cái gì quan trọng với đời sống của mình, và sống trong khi ưu tiên ghi nhớ những thứ cần thiết. Ở môi trường hoang dã (chú thích 1) và trong điều kiện nuôi nhốt (chú thích 2), những thứ tồn tại ở đó khác nhau nên thứ được coi là quan trọng cũng thay đổi nhiều, nhưng cách phán đoán thì không thay đổi. Đó là cách nhìn chi tiết với thứ quan trọng, còn thứ không quan trọng thì chỉ lướt qua với mức chú ý nhẹ. Và những thứ không được coi là quan trọng sẽ dần dần biến mất khỏi trí nhớ.
+--- Câu 54 ---
+Câu đề: 鳥の記憶について、筆者の説明に合うのはどれか。
+  1. 何度も見たものを重要だと判断して記憶していく。
+  2. 生活する場がちがっても、同じものを記憶していく。
+  3. 生活に重要なものを選んで記憶していく。
+  4. 生活に重要なものでも、次第に記憶から消えていく。
+ĐÁP ÁN CHÍNH THỨC: 3 (生活に重要なものを選んで記憶していく。)
+Web dịch câu hỏi: Chim chọn những thứ quan trọng với đời sống để ghi nhớ; thứ không quan trọng thì quên dần.
+Web lời giải ngắn: Đáp án đúng là ③: 生活に重要なものを選んで記憶していく。. Chọn 3: 生活に重要なものを選んで記憶していく.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(4)以下は、ある町の掲示板に貼られていた文書である。
+10月5日
+住民の皆様へ
+ごみに関するお願い
+最近、「可燃ごみ」の回収日に衣類・布類が多く出されています。しかし、市の規則では、衣類・布類は毎週火曜日の「資源ごみ」の回収日に出すことになっています。資源を有効に活用するため、決められた回収日に出してください。
+衣類・布類は、市内8か所の公共施設に設置してある回収ボックスでも回収しています。回収後は、中古の衣類として再使用したり、工場で再生利用したりします。ご協力をよろしくお願いします。
+竹川市役所市民生活課
+--- Bản dịch tiếng Việt của web ---
+(4) Dưới đây là văn bản dán trên bảng thông báo của một thị trấn. Ngày 5/10. Gửi toàn thể cư dân. Đề nghị về rác thải. Gần đây vào ngày thu gom "rác cháy được" có nhiều quần áo, vải được vứt ra. Tuy nhiên theo quy định của thành phố, quần áo và vải phải được vứt vào ngày thu gom "rác tái chế" vào thứ Ba hằng tuần. Để tận dụng hiệu quả tài nguyên, xin hãy vứt vào đúng ngày quy định.
+Quần áo, vải còn được thu tại các thùng thu gom đặt ở 8 cơ sở công cộng trong thành phố. Sau khi thu gom, chúng được tái sử dụng làm quần áo cũ hoặc tái chế tại nhà máy. Rất mong quý vị hợp tác. Phòng Đời sống người dân, tòa thị chính thành phố Takekawa.
+--- Câu 55 ---
+Câu đề: この文書で最も伝えたいことは何か。
+  1. 「資源ごみ」として出す衣類・布類の量を減らしてほしい。
+  2. 「資源ごみ」の回収日に「可燃ごみ」を出さないでほしい。
+  3. 衣類・布類は、「資源ごみ」の回収日に出してほしい。
+  4. 衣類・布類は、新しく設置した回収ボックスに出してほしい。
+ĐÁP ÁN CHÍNH THỨC: 3 (衣類・布類は、「資源ごみ」の回収日に出してほしい。)
+Web dịch câu hỏi: Văn bản nhắc quần áo, vải phải vứt vào ngày thu gom "rác tái chế", không phải rác cháy được.
+Web lời giải ngắn: Đáp án đúng là ③: 衣類・布類は、「資源ごみ」の回収日に出してほしい。. Chọn 3: 衣類・布類は、「資源ごみ」の回収日に出してほしい.
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(5)
+自分が常識と思っていたこと、そうして見えない枠として自分をしばっていたこと、それを共有しない<u>ひと</u>が現われる。最初、それは非常識なひと、変なひとに思えるかもしれない。だけど、それが変だと感じることで、はじめて、自分があたりまえだと思っていたことを自覚する(注)ようになる。見えない枠が見えるようになる。
+(注)自覚する:意識する
+--- Bản dịch tiếng Việt của web ---
+(5) Những điều mình cho là lẽ thường, và là khuôn khổ vô hình trói buộc mình, thì xuất hiện một người không chia sẻ nó. Ban đầu, có thể họ trông như người vô lý, người kỳ lạ. Nhưng chính nhờ cảm thấy điều đó kỳ lạ mà lần đầu tiên ta nhận ra (chú thích) điều mình cho là hiển nhiên. Khuôn khổ vô hình trở nên nhìn thấy được.
+--- Câu 56 ---
+Câu đề: 筆者は、<u>ひと</u>と出会うことによってどうなると述べているか。
+  1. 見えない枠が変なものだと気づく。
+  2. 自分をしばっていた考え方に気づく。
+  3. 自分の常識が間違いだったと気づく。
+  4. ほかのひとの常識は理解できないと気づく。
+ĐÁP ÁN CHÍNH THỨC: 2 (自分をしばっていた考え方に気づく。)
+Web dịch câu hỏi: Gặp người không chia sẻ lẽ thường của mình, ta nhận ra khuôn khổ vô hình đã trói buộc mình.
+Web lời giải ngắn: Đáp án đúng là ②: 自分をしばっていた考え方に気づく。. Chọn 2: 自分をしばっていた考え方に気づく.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

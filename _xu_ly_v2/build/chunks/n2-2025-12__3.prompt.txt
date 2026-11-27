@@ -1,0 +1,86 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2025 (n2-2025-12)
+
+##### Mondai 6: 用法 / Cách dùng từ
+Lời dẫn: 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 26 ---
+Câu đề: 休憩
+  1. 仕事の途中だったが、少し疲れたので<u>休憩</u>を取った。
+  2. 今週は日曜日に仕事がありますが、月曜日は<u>休憩</u>です。
+  3. 夏の<u>休憩</u>を使って、家族と海外旅行に行きました。
+  4. 手術のため、病院で1週間、<u>休憩</u>をすることになった。
+ĐÁP ÁN CHÍNH THỨC: 1 (仕事の途中だったが、少し疲れたので<u>休憩</u>を取った。)
+Web dịch câu hỏi: Đang giữa chừng công việc nhưng hơi mệt nên tôi đã nghỉ giải lao một lúc.
+Web lời giải ngắn: Đáp án đúng là ①: 仕事の途中だったが、少し疲れたので休憩を取った。. 休憩（きゅうけい）: nghỉ giải lao ngắn. Nghỉ cả ngày dùng 休み, nghỉ dưỡng bệnh dùng 休養.
+--- Câu 27 ---
+Câu đề: 進める
+  1. 一度試合に勝って自信を<u>進めれば</u>、チームの成績は必ずよくなるだろう。
+  2. 朝にトレーニングを行うことで、運動の効果を<u>進める</u>ことができるそうです。
+  3. 市では現在、防災対策として、道路整備の検討を<u>進めて</u>います。
+  4. ユーキさんが仕事で同じ失敗を繰り返すのは、その失敗の反省を<u>進めて</u>いないからだ。
+ĐÁP ÁN CHÍNH THỨC: 3 (市では現在、防災対策として、道路整備の検討を<u>進めて</u>います。)
+Web dịch câu hỏi: Thành phố hiện đang tiến hành xem xét việc chỉnh trang đường sá như một biện pháp phòng chống thiên tai.
+Web lời giải ngắn: Đáp án đúng là ③: 市では現在、防災対策として、道路整備の検討を進めています。. 検討を進める: đẩy mạnh/tiến hành xem xét. Các câu khác nên dùng 高める, 上げる, 活かす...
+--- Câu 28 ---
+Câu đề: 貢献
+  1. 高校時代の先生の一言が、私の人生に大きく<u>貢献</u>した。
+  2. この薬は、痛みを抑えるのに大きく<u>貢献</u>するのでよく売れるらしい。
+  3. 鈴木氏が長い間行ってきた活動は、地域の安全に大きく<u>貢献</u>した。
+  4. 海外での経験が就職に大きく<u>貢献</u>し、希望の会社に入社できた。
+ĐÁP ÁN CHÍNH THỨC: 3 (鈴木氏が長い間行ってきた活動は、地域の安全に大きく<u>貢献</u>した。)
+Web dịch câu hỏi: Hoạt động ông Suzuki làm trong thời gian dài đã đóng góp lớn cho an toàn của khu vực.
+Web lời giải ngắn: Đáp án đúng là ③: 鈴木氏が長い間行ってきた活動は、地域の安全に大きく貢献した。. 貢献（こうけん）する: đóng góp (cho xã hội, tập thể). Câu 1, 2, 4 nên dùng 影響, 効く, 役立つ.
+--- Câu 29 ---
+Câu đề: 早急
+  1. 原さんは素質があるので、<u>早急</u>に強くなって、試合にも勝てるだろう。
+  2. 薬がよく効いたようで、痛みは<u>早急</u>に治まった。
+  3. 二つの液体を混ぜると、<u>早急</u>に反応して気体が発生する。
+  4. この問題については<u>早急</u>に対策を検討する必要がある。
+ĐÁP ÁN CHÍNH THỨC: 4 (この問題については<u>早急</u>に対策を検討する必要がある。)
+Web dịch câu hỏi: Cần phải xem xét biện pháp cho vấn đề này một cách khẩn cấp.
+Web lời giải ngắn: Đáp án đúng là ④: この問題については早急に対策を検討する必要がある。. 早急（さっきゅう）: khẩn cấp, gấp. 早急に対策を検討する: xem xét ngay biện pháp.
+--- Câu 30 ---
+Câu đề: 区切り
+  1. 雨が降っている間、<u>区切り</u>がついていた試合が、やっと再開された。
+  2. この仕事は今日中には終わりそうもないので、<u>区切り</u>をつけて帰ります。
+  3. 今が成功か失敗かの<u>区切り</u>なので、諦めずに頑張りましょう。
+  4. 次のバスまで<u>区切り</u>が2時間あるので、食事をしながら待つことにした。
+ĐÁP ÁN CHÍNH THỨC: 2 (この仕事は今日中には終わりそうもないので、<u>区切り</u>をつけて帰ります。)
+Web dịch câu hỏi: Công việc này có vẻ hôm nay không xong nên tôi dừng lại cho xong một mốc rồi về.
+Web lời giải ngắn: Đáp án đúng là ②: この仕事は今日中には終わりそうもないので、区切りをつけて帰ります。. 区切りをつける: dừng lại ở một mốc, chấm dứt một giai đoạn.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

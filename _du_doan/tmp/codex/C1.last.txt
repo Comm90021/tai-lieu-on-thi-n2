@@ -1,0 +1,41 @@
+Đã phân tích **32 kỳ JLPT N2**, gồm **2.347 câu đọc và 986 item nghe**, rồi tạo **4 đề đọc × 71 câu** và **4 đề nghe × 30 item**. Lượt chạy đầy đủ mất **5 phút 53 giây**. Tất cả đề đã qua tự kiểm và đối chiếu với nguồn. Chưa chạy `--xuat`.
+
+Độ phủ nhãn đạt 100% ở cả sáu nhóm. Từ vựng 994/994, ngữ pháp 692/692, nghe m4 364/364, chủ đề nghe 622/622, bài đọc 392/392 và câu hỏi đọc 661/661. Có **0 lỗi enum**.
+
+### Kết luận kiểm định
+
+**64/363 phép có p-value đạt tiêu chí công nhận** sau hiệu chỉnh BH. Trên 20 bộ xáo lịch, **0/1.380 phép Q2–Q5** được công nhận nhầm.
+
+| Giả thuyết | Kết luận |
+|---|---|
+| Q2.V, Q2.L4 | Tỉ lệ lặp trong 2 kỳ thấp hơn null lần lượt **15,0 và 12,4 điểm %**. q = 0,0048 |
+| Q5.V, Q5.L4 | Khoảng cách giữa các lần lặp đều hơn null. CV giảm **0,205 và 0,169**. q = 0,0048 |
+| Q3.L03.L4 | Hai kỳ cách nhau 3 lượt có thêm trung bình **0,52 khóa L4 chung**. q = 0,0048 |
+| T, P, A | Qua ngưỡng **6 xu hướng**, **14 hạn ngạch**, **1 hiệu ứng vị trí ở ngữ pháp m7** và **38 phép về quỹ tích đáp án** |
+| Q2.G, Q5.G, Q4 | Chưa đủ bằng chứng về tránh lặp gần hoặc chu kỳ đều của G, hay hiệu ứng cùng mùa ở cả ba loại khóa |
+
+### Kiểm chứng ngược
+
+| Khóa | Chiến lược được chọn | Hit@4n thẩm định | Hit@4n giữ lại · CI 95% |
+|---|---|---:|---:|
+| V | S3 · hạ hạng khóa đã ra trong 3 kỳ gần nhất | 17,3% | 9,3% · 5,6–15,1% |
+| G | S1 · tần suất | 12,4% | 18,1% · 11,9–26,5% |
+| L4 | S1 · tần suất | 34,5% | 40,0% · 28,1–53,2% |
+
+**Tỉ lệ trúng khóa khi ghép đề trên 5 kỳ giữ lại**, theo thứ tự V / G:
+
+| Phương án | Đề chốt | Cả 4 đề |
+|---|---:|---:|
+| Chiến lược đã chọn | 2,0% / 4,8% | **7,3% / 19,0%** |
+| S1 | 0,0% / 4,8% | 4,7% / 19,0% |
+| Ghép ngẫu nhiên | 1,5% / 2,4% | 5,8% / 10,0% |
+
+V giảm từ **17,3% xuống 9,3%** giữa thẩm định và giữ lại. Khi ghép cả bốn đề, V chỉ hơn ghép ngẫu nhiên **1,5 điểm %**. Đây là độ phủ **khóa**, nên chưa thể suy ra tỉ lệ trúng nguyên câu. Riêng mô phỏng 7/2024 dùng lại một bộ m11 vì kho quá khứ chỉ có 15/16 bộ đủ cấu trúc. m11 không tính vào điểm V/G và bộ đề cuối có đủ các bộ khác nhau.
+
+**Đầu ra** · [Tóm tắt và bảng kiểm định đầy đủ](D:/N2/_du_doan/ket_qua/tom_tat.txt) · [Dữ liệu phân tích](D:/N2/_du_doan/ket_qua/phan_tich.json) · [Schema](D:/N2/_du_doan/ket_qua/SCHEMA.md) · [Danh sách ôn](D:/N2/_du_doan/ket_qua/danh_sach_on.json) · [Nguồn từng câu trong 8 đề](D:/N2/_du_doan/ket_qua/de_tom_tat.json)
+
+Lệnh đã chạy trong sandbox:
+
+```powershell
+& 'C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -I -X utf8 D:\N2\_du_doan\scripts\chay.py
+```

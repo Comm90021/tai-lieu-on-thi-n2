@@ -1,0 +1,180 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2019 (n2-2019-07)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 43 ---
+Câu đề: 料理の面白いところは、安い材料でも ＿ ＿ ★ ＿ ができるところです。
+  1. ごちそう
+  2. 工夫
+  3. 豪華な
+  4. 次第で
+ĐÁP ÁN CHÍNH THỨC: 1 (ごちそう)
+Web dịch câu hỏi: Cái điểm thú vị của nấu ăn là điểm có thể dù là nguyên liệu rẻ tiền thì tùy vào sự tâm huyết vẫn có thể làm những bữa ăn sang trọng
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 44 ---
+Câu đề: 田中「昨日は、息子の高校の入学式だったんですよ。」
+山田「田中さんの ＿ ＿ ★ ＿ ですか。早いですね。」
+  1. もう
+  2. 息子さん
+  3. 高校生
+  4. も
+ĐÁP ÁN CHÍNH THỨC: 1 (もう)
+Web dịch câu hỏi: Tanaka: “Ngay hôm qua là lễ nhập học cấp 3 của con trai tôi”
+Yamada: “Con trai của Tanaka đã là học sinh cấp 3 rồi hả? Nhanh nhỉ.”
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 45 ---
+Câu đề: 世界各国の国会議員選挙における投票率を世代ごとに見ると、若い世代の ___ ___
+＿ ＿ ★ ＿ ことがわかる。
+  1. 我が国に限らず
+  2. 傾向がある
+  3. 投票率は
+  4. 相当的に低い
+ĐÁP ÁN CHÍNH THỨC: 4 (相当的に低い)
+Web dịch câu hỏi: Nếu nhìn vào tỷ lệ bỏ phiếu tại cuộc bầu cử đại biểu quốc hội của các nước trên thế giới phân theo thế hệ, thì sẽ hiểu là tỷ lệ bầu cử của thế hệ trẻ không chỉ ở mỗi nước tôi đều có khuynh hướng thấp.
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 46 ---
+Câu đề: 5歳の娘は、私と同じ警察官になりたいと言っている。本当に将来___ ___
+＿ ＿ ★ ＿ 感激した。
+  1. 別として
+  2. そんなことを
+  3. 言ってくれたんことに
+  4. なるかどうかは
+ĐÁP ÁN CHÍNH THỨC: 2 (そんなことを)
+Web dịch câu hỏi: Đứa con gái 5 tuổi của tôi đã nói là muốn trở thành cách sát giống như tôi. Thực sự tương lai có trở nên như vậy không thì tôi không biết nhưng tôi đã rất cảm kích nó đã nói việc như thế với tôi.
+Web lời giải ngắn: Đáp án đúng là ②.
+--- Câu 47 ---
+Câu đề: 試合に負けて本当は ＿ ＿ ★ ＿ 表情だったのは、「つらいときこそ明るく」
+というのが監督の方針だからだそうだ。
+  1. 悔しいはずの
+  2. 明るい
+  3. なぜか
+  4. 選手たちが
+ĐÁP ÁN CHÍNH THỨC: 1 (悔しいはずの)
+Web dịch câu hỏi: Sau khi thua trận, thực sự thì những vận động viên mà chắc chắn hối hận thì tại sao lại có biểu cảm vui vẻ, là bởi vì phương châm của huấn luyện viên là “rạng rỡ chính những khi đau khổ”
+Web lời giải ngắn: Đáp án đúng là ①.
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、 <u>（48）</u> から <u>（52）</u> の中に入る最もよいものを、1・2・3・4 から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+以下は、留学生の作文である。
+打ち水
+ロバーツアレン
+夏休みに、友達に誘われて打ち水のイベントに参加しました。私はそのとき初めて打ち水とい
+うものを知りました。打ち水は、暑さ対策として道路や庭、玄関先などに水をまくという、日本に昔から伝わる生活の知恵です。もともとは各家庭で行うものでしたが、節電や地球温暖化対策として打ち水のイベントを企画する自治体なども（48）。
+打ち水をすると、確かに涼しく感じました。 <u>（49）</u> 、気分の問題ではないかとも思いました。打
+ち水によって実際に気温は下がるのでしょうか。
+調べてみたら、打ち水の効果を調べた実際結果を紹介している記事がありました。その記事に
+よると、水をまいたところの気温が 2 度下がったということでした。これは水の性質によるものです。水は気体になるときに、周囲の熱を吸収します。水をまいたところの地面の熱は気体と一緒に逃げていき、気温が <u>（50）</u> 。しかも、地面の温度は、水が蒸発しきった後も1時間は下がったままだったとも書かれていました。
+打ち水の効果を十分に得るには、朝か夕方に日陰にまくこともポイントのようです。そうすること
+で水がすぐに蒸発せず、温度の下がった状態が持続します。私が参加したイベントも夕方からだったので、なぜだろうと思っていましたが、 <u>（51）</u> あったのだと知って、なるほどと思いました。
+打ち水の効果は、科学的に説明できるものでした。だから昔から今まで打ち水の文化が続いて
+いるのだと <u>（52）</u> 。
+<u>読解</u>
+--- Bản dịch tiếng Việt của web ---
+TÁT NƯỚC
+Vào kỳ nghỉ hè, tôi đã tham gia một sự kiện tát nước được bạn bè mời rủ. Khi đó tôi đã biết đến tát nước lần đầu tiên. Tát nước là một sự thông thái, không ngoan trong cuộc sống được truyền từ xa xưa của Nhật, là việc tưới nước vào lối ra vào, vườn hay đường xá như là đối sách của cái nóng. Ban đầu, nó được thực hiện tại các gia đình nhưng cũng tăng lên chính quyền địa phương lập kế hoạch cho sự kiện tát nước như đối sách để tiết kiệm điện và sự nóng lên toàn cầu.
+Khi tát nước, quả thật là cảm giác mát mẻ. Thêm đó, tôi nghĩ chắc hẳn là vấn đề tâm trạng. Nhờ vào việc tát nước thì thực tế nhiệt độ sẽ giảm phải không.
+Nếu thử tìm hiểu, từng có bài báo giới thiệu kết quả thực tế mà đã tìm hiểu thực tế hiệu quả của tát nước. Dựa theo bài báo đó thì nhiệt độ ở các nơi đã tát nước đã giảm đi 2 độ. Điều này là nhờ vào tính chất chất của nước. Nếu nước trở thành dạng khí, nó sẽ hấp thụ nhiết độ xung quanh. Nhiệt độ mặt đất ở những nơi đã được tưới nước sẽ thoát đi cùng với chất khí nên đã có việc nhiệt độ giảm. Tuy nhiên, được viết rằng nhiệt độ ở mặt đất vẫn sẽ giảm 1 giờ đồng hồ sau khi nước đã bay hơi hết.
+Để phát huy hết được tác dụng của việc tưới nước thì dường như việc tưới trong bóng dâm buổi sáng hay tối cũng là điểm mấu chốt. Nhờ làm như vậy mà nước sẽ không bay hơi ngay và trạng thái nhiệt độ giảm vẫn được duy trì. Sự kiện tôi tham gia cũng từ chiều tối, tôi cũng đã nghĩ là tại sao nhưng sau khi biết lý do như nào thì tôi đã nghĩ thì ra là vậy.
+Hiệu quả của tát nước có thể giải thích mang tính khoa học. Vì vậy, văn hóa tát nước duy trì từ xưa đến nay luộn được chấp nhận
+1: giả sử nó tăng
+2: vì đã tăng
+3: đang tăng
+4: nghe nói đang tăng
+1: chỉ
+2: thêm vào đó
+3: nói tóm lại
+4: không chỉ thế, trái lại, ngược lại
+1: nơi sẽ giảm
+2: ngày càng giảm
+3: thành ra là giảm
+4: có việc giảm
+1: một lý do là
+2: lý do như thế là
+3: lý do nào cũng
+4: lý do như thế cũng
+1: (bị bắt) chấp nhận /đồng ý
+2: có lẽ đã chấp nhận
+3: muốn bắt mọi người chấp thuận
+4: đã được chấp thuận
+--- Câu 48 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 増えたとします
+  2. 増えたためです
+  3. 増えてしまいます
+  4. 増えているそうです
+ĐÁP ÁN CHÍNH THỨC: 4 (増えているそうです)
+Web dịch câu hỏi: Cuối câu thuật lại thông tin nghe được về xu hướng tăng.
+Web lời giải ngắn: Đáp án đúng là ④: 増えているそうです. 増えているそうです: nghe nói đang tăng. Chọn 4.
+--- Câu 49 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. ただ
+  2. それに
+  3. つまり
+  4. それどころか
+ĐÁP ÁN CHÍNH THỨC: 1 (ただ)
+Web dịch câu hỏi: Nối ý tương phản nhẹ, chuyển sang vấn đề phải lưu ý.
+Web lời giải ngắn: Đáp án đúng là ①: ただ. ただ: tuy nhiên, có điều. Chọn 1.
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 下がるところです
+  2. 下がる一方でした
+  3. 下がるというわけです
+  4. 下がることがありました
+ĐÁP ÁN CHÍNH THỨC: 3 (下がるというわけです)
+Web dịch câu hỏi: Kết câu giải thích: "nghĩa là sẽ giảm".
+Web lời giải ngắn: Đáp án đúng là ③: 下がるというわけです. 下がるというわけです: tức là giảm xuống. Chọn 3.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. ある理由が
+  2. そのような理由が
+  3. どの理由も
+  4. あんな理由も
+ĐÁP ÁN CHÍNH THỨC: 2 (そのような理由が)
+Web dịch câu hỏi: Chỉ lý do vừa nêu ở câu trước.
+Web lời giải ngắn: Đáp án đúng là ②: そのような理由が. そのような理由が: lý do như vậy. Chọn 2.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 納得させられました
+  2. 納得したのでしょう
+  3. 納得させてほしかったです
+  4. 納得してもらえました
+ĐÁP ÁN CHÍNH THỨC: 1 (納得させられました)
+Web dịch câu hỏi: Câu nói mình đã bị thuyết phục.
+Web lời giải ngắn: Đáp án đúng là ①: 納得させられました. 納得させられました: bị thuyết phục (bị động sai khiến). Chọn 1.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

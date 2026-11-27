@@ -1,0 +1,21 @@
+# Đẩy gần như toàn bộ thư mục (kể cả mp3/wav/PDF gốc). Chỉ loại:
+
+# 1) File > 100 MB (GitHub không nhận): model whisper ggml-small.bin 465 MB.
+#    Tải lại: https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin
+_cong_cu/whisper_I/models/
+
+# 2) Hồ sơ trình duyệt tạm (Edge/Chrome headless dùng khi chụp màn hình) — có dữ liệu máy cá nhân.
+_chung/.n2-*/
+_du_doan/tmp/h7/ud*/
+**/edge_profile*/
+**/chrome_profile*/
+**/user-data-dir*/
+
+# 3) Trang nghe cũ — đã gộp vào "JLPT N2 - 32 đề web" (bản trùng, chờ xóa)
+Luyen nghe N2/
+
+# 4) Rác Python / hệ thống
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini

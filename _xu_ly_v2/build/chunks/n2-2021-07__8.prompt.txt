@@ -1,0 +1,168 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2021 (n2-2021-07)
+
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から 1つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A子供に特定のスポーツを習わせる家庭は多い。早くから一つのスポーツを集中的に練習
+させることで、子供の才能を伸ばしたいという親の気持ちは理解できるが、子供の体への負担が大きいことが心配だ。同じ動きを繰り返し練習することになり、けがをしやすくなるからだ。まだ成長の途中の子供にとってまず必要なのは、さまざまなスポーツを通して、多様な動きを身につけることではないだろうか。得意な動きも苦手な動きも行うことによって、全身の運動能力をバランスよく向上させられる。専門的な技術の習得は、そのあとでも遅くはないのだ。
+B
+体力をつけるために、子供にスポーツを習わせるのはいいことだ。ただ、幼いうちから特
+定のスポーツだけを習わせることには問題があると思う。幼い子供は、何が好きか、何がしたいのか、分からないことが多いので、親の決めたスポーツを習い始めることになる。その結果、興味が持てなくてすぐにやめたり、いやいや練習を続けることになって、スポーツが嫌いになってしまったりすることがあるのだ。そのため、幼いうちは、一つのスポーツに絞るのではなく、多くのスポーツを経験させて、スポーツの楽しさを教えることが大切だ。さらに、いろいろなスポーツをすることで、全身を動かし、基礎的な運動能力を身につけることができる。これは、将来本格的にスポーツをしようと思ったときに必ず役立つはずだ。
+--- Bản dịch tiếng Việt của web ---
+A
+Nhiều gia đình cho con học một môn thể thao cụ thể. Tôi hiểu tâm trạng cha mẹ muốn phát triển tài năng của con bằng cách tập trung luyện một môn từ sớm, nhưng lo cho gánh nặng lên cơ thể trẻ. Vì phải lặp đi lặp lại cùng một động tác nên dễ chấn thương. Điều trẻ đang trong giai đoạn phát triển cần trước hết là học nhiều động tác đa dạng qua nhiều môn thể thao. Nhờ làm cả động tác giỏi lẫn động tác kém mà năng lực vận động toàn thân được nâng lên cân bằng. Học kỹ thuật chuyên môn sau đó cũng không muộn.
+B
+Cho trẻ chơi thể thao để có thể lực là điều tốt. Nhưng tôi nghĩ cho trẻ nhỏ học riêng một môn là có vấn đề. Trẻ nhỏ thường không biết mình thích gì, muốn làm gì nên bắt đầu học môn thể thao do cha mẹ quyết. Kết quả là không hứng thú nên bỏ ngay, hoặc phải tập một cách miễn cưỡng và trở nên ghét thể thao. Vì vậy khi còn nhỏ, không nên giới hạn ở một môn mà cho trải nghiệm nhiều môn, dạy sự vui thích của thể thao là quan trọng. Hơn nữa, chơi nhiều môn giúp vận động toàn thân và có được năng lực vận động cơ bản. Điều này chắc chắn có ích khi sau này muốn chơi thể thao nghiêm túc.
+--- Câu 66 ---
+Câu đề: 幼い子供に特定のスポーツを習わせることについて、 AとBはどのように述べているか。
+  1. AもBも、子供の才能を伸ばすことができるので賛成だと述べている。
+  2. AもBも、子供の希望ではないことが多いので反対だと述べている。
+  3. Aは子供の健康に悪影響を与えるので反対だと述べ,Bは体力が向上するので賛成だと述べている。
+  4. Aはけがにつながる恐れがあるので反対だと述べ,Bはスポーツが嫌いになる可能性
+ĐÁP ÁN CHÍNH THỨC: 4 (Aはけがにつながる恐れがあるので反対だと述べ,Bはスポーツが嫌いになる可能性)
+Web dịch câu hỏi: A: phản đối vì có thể chấn thương. B: có thể trở nên ghét thể thao.
+Web lời giải ngắn: Đáp án đúng là ④: Aはけがにつながる恐れがあるので反対だと述べ,Bはスポーツが嫌いになる可能 性. Chọn 4: Aはけがにつながる恐れがあるので反対だと述べ、Bはスポーツが嫌いになる可能性があるので反対だと述べている.
+--- Câu 67 ---
+Câu đề: 子供にスポーツを習わせるときに、 AとBが共通して大切だと述べていることは何か。
+  1. 成長に合ったスポーツをさせること
+  2. 子供の好きなスポーツをさせること
+  3. 全身の運動能力を高めさせること
+  4. 苦手意識を持たせないこと
+ĐÁP ÁN CHÍNH THỨC: 3 (全身の運動能力を高めさせること)
+Web dịch câu hỏi: A và B cùng nói: nâng cao năng lực vận động toàn thân.
+Web lời giải ngắn: Đáp án đúng là ③: 全身の運動能力を高めさせること. Chọn 3: 全身の運動能力を高めさせること.
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+かつては学校を卒業したら、それから30年か40年の人生を考えればよかったのです。
+今は学校を出ても、これからあと 80 年近い人生を考えなければいけないかもしれません。わたしたちを待ち伏せしている人生の時間が、とんでもなく長くなっています。うかつに、歳もとれなくなっているのです。
+100年前、人生50年と言われた時代には、どんなことをするのにもとんでもない時間が
+もったいないぐらいかかっていました。自動車がなかった。飛行機がなかった。どこへゆくのにも、今から考えればとんでもない時間がかかっています。それがあっという間に、どんどん速くなった。新幹線ができた。かつては動くことだけではなくて、何をするのにも、どこへ行くのにも時間を考えなければならなかったのです。いろいろなことをするというのは、時間のかかることをあえてすることでした。漬物には、季節が一つ必要でした。人生は短かったときに、何かするのに、それだけ長い時間が必要でした。ですから、1<u>退</u><u>屈する前に、時間は過ぎた</u>のです。
+昔なら一泊か二泊を要したところへ、今は日帰りで行って帰ってくるということをして
+いる。そんなに時間を惜しんで、物事を急いでして、しかも昔の人の生きたのよりもその二倍に近いような、長い長い人生を送らなければいけないとしたら、2<u>時間がむしろ負担</u><u>になってくる</u>かもしれません。便利になって、時間がどんどん節約されてきた。ところが、一生の時間の方はどんどんと長くなった。そうすると、どういうことになるでしょうか。使わない時間、もてあます時間、何もしない時間、極端に言うと、何をしていいのかわからない時間がどんどんふえてくる、ということです。
+わたしたちの人生は、先に途方もない時間が待っている人生です。そうしたことを考える
+ときに、ますます重要になってくるのが、わたしの考えでは読書です。わたしたちの人生に否応なく割り込んできてしまう、この途方もない長さの時間に、じゅうぶんに耐えられるだけのソフトウェアをもっている、それどころかどんなに一生ぜんぶを使っても絶対に使い切れないほどソフトウェアをもっているのは、本しかないからです。なにしろ本というソフトウェアは、10年や30年の産物ではないのです。すくなく見積もっても、2,3000年かけてつくられつづけているのです。
+(注1)待ち伏せする: かくれて待つ
+(注2)うかつに:うっかり
+(注3)ソフトウェア:ここでは知識などの内容を指す
+--- Bản dịch tiếng Việt của web ---
+Ngày xưa, tốt nghiệp trường xong chỉ cần nghĩ về 30 hay 40 năm cuộc đời. Giờ ra trường có thể phải nghĩ đến cuộc đời gần 80 năm nữa. Thời gian cuộc đời đang rình chờ chúng ta dài ra khủng khiếp. Chúng ta thậm chí không thể già đi một cách bất cẩn.
+100 năm trước, thời nói cuộc đời 50 năm, làm gì cũng tốn thời gian kinh khủng đến mức đáng tiếc. Không có ô tô, không có máy bay. Đi đâu cũng mất thời gian mà ngày nay nghĩ thật phi lý. Rồi mọi thứ nhanh hơn chóng mặt. Có tàu Shinkansen. Ngày xưa không chỉ di chuyển mà làm gì, đi đâu cũng phải tính thời gian. Làm nhiều việc nghĩa là cố ý làm những việc tốn thời gian. Muối dưa cần cả một mùa. Khi cuộc đời ngắn, làm gì cũng cần thời gian dài như vậy. Vì thế, thời gian trôi qua trước khi kịp chán.
+Nơi ngày xưa cần ở một hai đêm nay đi về trong ngày. Tiếc thời gian, vội vàng làm mọi thứ như vậy, mà lại phải sống một cuộc đời dài gần gấp đôi người xưa, thì thời gian có thể trái lại trở thành gánh nặng. Mọi thứ tiện lợi, thời gian được tiết kiệm. Nhưng thời gian cả đời lại dài ra. Vậy thì sao? Thời gian không dùng, thời gian dư thừa, thời gian không làm gì, nói cực đoan là thời gian không biết làm gì, ngày càng tăng.
+Cuộc đời chúng ta có thời gian dài bất tận chờ phía trước. Khi nghĩ đến điều đó, theo tôi thứ ngày càng quan trọng là đọc sách. Vì thứ có đủ "phần mềm" chịu đựng được khoảng thời gian dài vô tận xen vào cuộc đời, thậm chí dùng cả đời cũng không hết, chỉ có sách. Dù sao "phần mềm" là sách không phải sản phẩm của 10 hay 30 năm. Ít nhất cũng được tạo ra liên tục trong 2.000–3.000 năm.
+(Chú thích) 1 待ち伏せする: nấp chờ. 2 うかつに: bất cẩn. 3 ソフトウェア: ở đây chỉ nội dung như tri thức.
+--- Câu 68 ---
+Câu đề: 1<u>退屈する前に、時間は過ぎた</u>とはどういうことか。
+  1. 漬物を漬ける季節はその準備がとても忙しかったので、退屈するような暇はなかったということ。
+  2. 自動車や飛行機がなかった頃に比べると、今は退屈する前に目的地につくことができるということ。
+  3. 100年前は何をするにも非常に長い時間が必要だったので、人生で退屈する時間はなかったということ。
+  4. かつて人々は時間のかかることをあえてしていたから、退屈するのは当たり前のこと
+ĐÁP ÁN CHÍNH THỨC: 3 (100年前は何をするにも非常に長い時間が必要だったので、人生で退屈する時間はなかったということ。)
+Web dịch câu hỏi: Ngày xưa làm gì cũng cần thời gian rất dài nên người ta không có thời gian để chán trong cuộc đời.
+Web lời giải ngắn: Đáp án đúng là ③: 100年前は何をするにも非常に長い時間が必要だったので、 人生で退屈する時間は なかったということ。. Chọn 3: 100年前は何をするにも非常に長い時間が必要だったので、人生で退屈する時間はなかったということ.
+--- Câu 69 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 物事が便利になり、寿命も延びて、使い方がわからない時間が増えるから。 2 若いうちから30年も40年も先の人生の過ごし方を考えなければならないから。
+  2. <u>時間がむしろ負担になってくる</u>のはなぜか。
+  3. 時間のかかることをあえてすることで、結果としてあわただしい人生になるから。
+  4. ひとつのことを済ませるのに時間がかからなくなった分、することが増えるから。
+ĐÁP ÁN CHÍNH THỨC: 1 (物事が便利になり、寿命も延びて、使い方がわからない時間が増えるから。 2 若いうちから30年も40年も先の人生の過ごし方を考えなければならないから。)
+Web dịch câu hỏi: Mọi thứ tiện lợi, tuổi thọ dài ra nên thời gian không biết dùng vào việc gì tăng lên.
+Web lời giải ngắn: Đáp án đúng là ①: 物事が便利になり、寿命も延びて、 使い方がわからない時間が増えるから。 2 若いうちから30年も40年も先の人生の過ごし方を考えなければならないから。. Chọn 1: 物事が便利になり、寿命も延びて、使い方がわからない時間が増えるから.
+--- Câu 70 ---
+Câu đề: この文章で筆者が一番主張したいことは何か。
+  1. 昔と比べて現在は何をするにも時間がかからなくなり、人生の時間が余って人々の負担になっている。
+  2. 現在は人生そのものも長くなり、物事をするのにかかる時間も節約されている。これは素晴らしいことだ。
+  3. 現代の長い人生を過ごす上で読書の果たす役割は大きく、本だけがそのような長い時間に耐えられる。
+  4. 科学の進歩も素晴らしいが、そんなに急いで物事をしても、人生において何の意味も
+ĐÁP ÁN CHÍNH THỨC: 3 (現代の長い人生を過ごす上で読書の果たす役割は大きく、本だけがそのような長い時間に耐えられる。)
+Web dịch câu hỏi: Ý chính: chỉ có sách mới chịu đựng được quãng thời gian dài của cuộc đời hiện đại.
+Web lời giải ngắn: Đáp án đúng là ③: 現代の長い人生を過ごす上で読書の果たす役割は大きく、本だけがそのような長い 時間に耐えられる。. Chọn 3: 現代の長い人生を過ごす上で読書の果たす役割は大きく、本だけがそのような長い時間に耐えられる.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 下はある大学の国際センターのポスターである。下の問いに対する答えとして、最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 14) tiếng Nhật ===
+地形・地質学講座
+講座名 岩波市の地形・地質内容 岩波市には魅力的な景色が見られる場所が数多くあります。これらを
+生み出している岩波市の多様な地形・地質について学びます。
+__
+開催日時 4月17日 (土)10時~15時 5月1日 (土)10時~15時
+__
+申し込み締め切り日 4月2日(金) 4月16日(金)
+__
+場所 岩波市立博物館 実習実験室対象 高校生以上定員 各回30人参加費 無料
+【申し込み方法】
+往復はがきに、以下の4点を明記し、岩波市立博物館イベント係宛てにお送りください (申し込み締め切り日必着)。グループで参加をご希望の場合、代表の方が全員分を記入し、1枚のはがきで申し込んでください。
+1 講座名・開催日 2 氏名
+3 住所・電話番号 4 キャンセル待ちの希望の有無
+【注意】
+・2回の講座の内容は同じです両方に申し込みはできますが、参加できるのはどちらか
+一方のみです。両方に申し込む場合は、1枚のはがきに開催日を二つ書き、第1希望の開催日に丸をつけてください。
+・応募多数の場合は抽選となります。結果は返信はがきでお送りします。
+・締め切り日から 7 日たっても結果連絡の返信はがきが届かない場合は、博物館まで
+お電話でご連絡ください。
+・キャンセルする場合は、講座当日の5日前までにお電話でご連絡ください。
+講座当日の 5 日前までにキャンセルが出た場合には、キャンセル待ちを希望した方を対象に、再度、抽選を行います。再度の抽選で当選された方には、講座当日の4日 前までに電話で当選の連絡をいたします。落選された方には連絡いたしません。
+岩波市立博物館 イベント係
+〒008-6325 岩波市北川 222 電話: 005-258-7411
+--- Bản dịch tiếng Việt của web ---
+Khóa học địa hình – địa chất. Tên khóa: Địa hình, địa chất thành phố Iwanami. Nội dung: Thành phố Iwanami có nhiều nơi ngắm cảnh đẹp. Bạn sẽ học về các địa hình, địa chất đa dạng tạo nên những cảnh đó.
+Ngày giờ: Thứ Bảy 17/4, 10–15 giờ; Thứ Bảy 1/5, 10–15 giờ. Hạn đăng ký: Thứ Sáu 2/4; Thứ Sáu 16/4. Địa điểm: phòng thực hành thí nghiệm Bảo tàng thành phố Iwanami. Đối tượng: từ học sinh THPT. Sĩ số mỗi buổi 30 người. Phí: miễn phí.
+Cách đăng ký: gửi bưu thiếp có phản hồi ghi 4 mục: 1 Tên khóa, ngày; 2 Họ tên; 3 Địa chỉ, số điện thoại; 4 Có muốn vào danh sách chờ hay không, gửi tới Bộ phận sự kiện Bảo tàng (phải đến nơi trước hạn). Nếu đăng ký nhóm, người đại diện ghi cho cả nhóm trên một bưu thiếp.
+Lưu ý: Nội dung 2 buổi giống nhau. Có thể đăng ký cả hai nhưng chỉ tham gia được một. Nếu đăng ký cả hai, ghi hai ngày trên một bưu thiếp và khoanh ngày ưu tiên số một. Nếu quá đông sẽ bốc thăm; kết quả gửi bằng bưu thiếp phản hồi. Nếu sau hạn 7 ngày vẫn chưa nhận được bưu thiếp, xin gọi điện cho bảo tàng. Khi hủy, xin gọi điện trước ngày diễn ra 5 ngày. Nếu có hủy trước 5 ngày, sẽ bốc thăm lại đối với người đăng ký danh sách chờ. Người trúng lần bốc lại sẽ được báo bằng điện thoại trước 4 ngày. Người không trúng không được liên lạc. Bảo tàng thành phố Iwanami, Bộ phận sự kiện, điện thoại 005-258-7411.
+--- Câu 71 ---
+Câu đề: ソンミンさんは地形・地質学講座に参加したいと考えている。申し込みの際に気を
+つけなければならないことはどれか。
+  1. 申し込みは、はがきまたは電話でする。
+  2. 2回の講座のうち、どちらか一方にしか参加できない。
+  3. 受付は先着順のため、できるだけ早く申し込む。
+  4. 申し込みの結果の問い合わせは、締め切り日から7日以内にする。
+ĐÁP ÁN CHÍNH THỨC: 2 (2回の講座のうち、どちらか一方にしか参加できない。)
+Web dịch câu hỏi: Hai buổi có nội dung giống nhau, đăng ký cả hai nhưng chỉ tham gia được một.
+Web lời giải ngắn: Đáp án đúng là ②: 2回の講座のうち、どちらか一方にしか参加できない。. Chọn 2: 2回の講座のうち、どちらか一方にしか参加できない.
+--- Câu 72 ---
+Câu đề: イーサさんは4月17日の講座に申し込んだ。キャンセル待ちになった場合、結果
+の連絡はいつまで待たなければならないか。
+  1. 4月2日
+  2. 4 月9 日
+  3. 4月13日
+  4. 4月16日
+ĐÁP ÁN CHÍNH THỨC: 3 (4月13日)
+Web dịch câu hỏi: Nếu vào danh sách chờ: hủy trước 5 ngày (12/4), bốc thăm lại, người trúng được báo điện thoại trước 4 ngày, tức 13/4.
+Web lời giải ngắn: Đáp án đúng là ③: 4月13日. Chọn 3: 4月13日.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

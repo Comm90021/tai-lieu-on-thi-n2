@@ -1,0 +1,41 @@
+Đã vá 24 câu có cờ OCR và sửa các đáp án xác định được từ ảnh. Tuy nhiên, công việc **chưa hoàn tất hoàn toàn**: dữ liệu 2011-12 thiếu riêng câu m4-7 và 2018-12 thiếu câu hỏi nữ của m5-3; `validate` hiện không phát hiện hai câu bị thiếu này. Đoạn cuối audio 2019-07 cũng còn cảnh báo độ tin cậy thấp.
+
+Bảng dưới ghi thay đổi chính; chữ Nhật đầy đủ và nguồn của từng câu nằm trong `overrides.json` của từng kỳ tại [build](D:/N2/_xu_ly_nghe/build).
+
+| Item | Trường: cũ → mới | Ảnh script |
+|---|---|---|
+| 2019-12 m4-5 | Câu hỏi, phương án, script: chữ gộp/lỗi → chữ đã chép | tr. 9 |
+| 2018-12 m3-1 | Phương án, script: chữ gộp/lỗi → chữ đã chép | tr. 6–7 |
+| 2018-12 m5-3 | Đáp án **4 → 2** cho câu hỏi nam | tr. 13; đáp án tổng tr. 19 |
+| 2018-07 m3-4 | Câu hỏi, phương án, script: OCR lỗi → chữ đã chép | tr. 8–9 |
+| 2011-12 m3-1 | Phương án, script: 3–4 bị gộp → tách đúng | tr. 6 |
+| 2011-12 m3-2 | Phương án, script: 3–4 bị gộp → tách đúng | tr. 7 |
+| 2011-12 m4-6 | Đáp án **3 → 2**; bỏ phần câu 7 bị gộp vào phương án 3 | tr. 9–10 |
+| 2013-12 m4-4 | Giữ chỗ → 3 phương án; sửa script | tr. 9 |
+| 2013-12 m4-5 | Giữ chỗ → 3 phương án; sửa script | tr. 9 |
+| 2013-12 m4-6 | Giữ chỗ → 3 phương án; sửa script | tr. 9 |
+| 2013-12 m4-7 | Giữ chỗ → 3 phương án; sửa script | tr. 9 |
+| 2013-12 m4-8 | Giữ chỗ → 3 phương án; sửa script | tr. 9–10 |
+| 2013-12 m4-9 | Giữ chỗ → 3 phương án; sửa câu hỏi và script | tr. 10 |
+| 2013-12 m4-10 | Giữ chỗ → 3 phương án; sửa script | tr. 10 |
+| 2013-12 m4-11 | Giữ chỗ → 3 phương án; sửa câu hỏi và script | tr. 10 |
+| 2013-12 m4-12 | Giữ chỗ → 3 phương án; sửa câu hỏi và script | tr. 10 |
+| 2012-12 m4-4 | Chữ gộp/giữ chỗ → 3 phương án; sửa script | tr. 8 |
+| 2012-12 m4-5 | Câu hỏi và phương án lỗi → chữ đã chép; sửa script | tr. 8 |
+| 2012-12 m4-6 | Câu hỏi gộp và giữ chỗ → chữ đã chép; sửa script | tr. 8 |
+| 2012-12 m4-7 | Giữ chỗ → 3 phương án; sửa câu hỏi và script | tr. 9 |
+| 2012-12 m4-8 | Câu hỏi gộp và giữ chỗ → chữ đã chép; sửa script | tr. 9 |
+| 2012-12 m4-9 | Giữ chỗ → 3 phương án; sửa câu hỏi và script | tr. 9 |
+| 2012-12 m4-10 | Câu hỏi gộp và giữ chỗ → chữ đã chép; sửa script | tr. 9 |
+| 2012-12 m4-11 | Chữ gộp/giữ chỗ → 3 phương án; sửa câu hỏi và script | tr. 10 |
+| 2012-12 m4-12 | Giữ chỗ → 3 phương án; sửa câu hỏi và script | tr. 10 |
+| 2010-12 m5-2 | Đáp án **2 → 4** | tr. 10–11 |
+| 2010-12 m5-3-1 | Câu hỏi bị tráo → câu hỏi ăn trưa; đáp án **3 → 2**; sửa script | tr. 11 |
+| 2010-12 m5-3-2 | Câu hỏi giữ chỗ → câu hỏi sau bữa trưa; sửa script | tr. 11 |
+| 2023-07 m1-5 | Đáp án **4 → 3** | tr. 3 |
+
+Bốn trường hợp lệch đáp án: **2010-12 m5-2 = 4** và **m5-3-1 = 2**; ảnh script và bảng tổng tr. 3 thống nhất, lỗi nằm ở dữ liệu đã đọc. **2018-07 m4-10 = 2** theo lời thoại và script, dù bảng tổng tr. 18 ghi 1. **2023-07 m1-5 = 3**: hôm nay đặt phong bì, còn hướng dẫn khách là ngày mai; bảng tổng tr. 27 ghi 3, script tô 4.
+
+Đã thêm [apply_overrides.py](D:/N2/_xu_ly_nghe/scripts/apply_overrides.py) và sửa [segment_audio.py](D:/N2/_xu_ly_nghe/scripts/segment_audio.py). Kỳ 2019-07 chạy xong và validate 0 lỗi, nhưng `m5-3.mp3` còn cảnh báo **low confidence**, cần kiểm tra nghe thực tế trước khi coi điểm cắt là chắc chắn.
+
+`validate_nghe.py` trả **0 errors** cho 2019-12, 2018-12, 2018-07, 2011-12, 2013-12, 2012-12, 2010-12, 2023-07, 2019-07 và ba kỳ đối chứng 2026-07, 2015-07, 2010-07. Kết quả này chỉ kiểm tra cấu trúc hiện có: 2011-12 m4-7 vẫn thiếu item và 2018-12 m5-3 vẫn thiếu item cho câu hỏi nữ.

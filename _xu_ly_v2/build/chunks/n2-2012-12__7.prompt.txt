@@ -1,0 +1,211 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2012 (n2-2012-12)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4 から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)
+従来(注1)の会議では、一番地位の高い人が自動的に司会ないし(注2)議長の役もする傾向があった。(中略)「いい会議」をもつためには十分な準備が必要である。トップにそんな時間があるはずはない。したがって、自分で準備をして会議を運営するよりも、他の人に任せる選択をすべきである。トップは、あまりたくさんのことをやりすぎてはいけない。全部をやろうとすることは、すべてがうまく運べないことにつながりかねないから。しかし、自分が一番情報をもっている場合が多いので、最初の段階で他の出席者に必要な情報を伝える義務はある。また、決定されたことを受け入れるためには、自分も積極的に参加して言うべきことは言っておく必要がある。トップの姿勢次第で、他の出席者は積極的に参加することもあれば、本音(注3)を言えずにただそこに座っているだけで、かつ(注4)不満を心の中にしまい込んでおく参加の仕方になってしまう場合もある。その意味でトップがどのように参加するかは、会議の成否(注5)を決める決定的な(注6)要因の一つである。
+あとは、進行役に任せることが大切で、基本的には、トップの存在感が薄いほど他の出席者は積
+極的に参加する。その方が普段は聞けないたくさんの意見やアイディアを聞くチャンスを得られることにもなるし、会議に参加して本当によかったと誰もが思えるようになるのである。
+(吉田新一郎『会議の技法』による)
+(注1)従来:今まで (注2)ないし:または
+(注3)本音:本当に思っていること (注4)かつ:そのうえ
+(注5)成否:うまくいくかいかないか (注6)決定的な:ここでは、重要な
+--- Bản dịch tiếng Việt của web ---
+Trong cuộc họp từ trước đến nay, người có địa vị cao nhất thường có khuynh hướng chủ động điều khiển cuộc họp hoặc làm chủ tọa cuộc họp.
+Để có được “buổi họp hiệu quả” thì cần phải chuẩn bị đầy đủ. Cấp trên không chắc có nhiều thời gian đến như vậy. Theo đó, thay vì một mình chuẩn bị, điều khiển cuộc họp thì nên lựa chọn cách giao phó cho người khác. Cấp trên không thể làm quá nhiều việc. Vì việc cố gắng làm tất cả mọi thứ sẽ có thể dẫn đến tất cả mọi thứ đều không thể tiến hành một cách trôi chảy được. Tuy nhiên, vì có nhiều trường hợp bản thân nắm giữ thông tin nhiều nhất nên bước đầu tiên là có nghĩa vụ truyền đạt những thông tin quan trọng đó đến những người tham gia cuộc họp. Để chấp thuận những điều đã được quyết định thì cần phải nói những điều nên nói bằng cách bản thân mình cũng phải tham gia một cách tích cực. Nếu có sự việc những người tham gia cuộc họp có tham gia một cách tích cực hay không sẽ tùy thuộc vào tư thế thái độ của người cấp trên thì cũng có những trường hợp vì chỉ đơn thuần ngồi ở đó thôi mà không nói ra những điều suy nghĩ thật sự của mình nên đã trở thành sự tham gia mà những bất mãn đã bị giấu kín trong lòng. Chính vì ý nghĩa đó, việc cấp trên tham gia cuộc họp như thế nào là một trong những yếu tố quan trọng quyết định sự thành bại của cuộc họp.
+Sau đó là việc giao phó cho người hỗ trợ dẫn dắt cuộc họp cũng rất quan trọng, về cơ bản những người tham gia cuộc họp khác sẽ tham gia một cách tích cực như là không có hiện diện của cấp trên. Cách làm này cũng giúp cuộc họp có cơ hội được nghe nhiều những ý kiến, sáng kiến mà thông thường không được nghe, và ai cũng có thể nghĩ rằng thật may mắn khi đã được tham gia cuộc họp.
+Tác giả suy nghĩ thế nào về việc người có địa vị cao nhất sẽ có nhiệm vụ làm chủ tọa trong buổi họp?
+Để cho những người tham gia khác cũng có thể trải nghiệm nhiệm vụ chủ tọa nên bản thân mình không nên làm sẽ tốt hơn.
+Để truyền đạt những thông tin cần thiết cho những người tham gia cuộc họp thì bản thân mình nên làm sẽ tốt hơn.
+Vì là người nắm giữ thông tin nhiều nhất trong số những người tham gia nên bản thân mình nên làm sẽ tốt hơn.
+Để lãnh đạo cuộc họp một cách trơn chu thì bản thân mình nên làm sẽ tốt hơn.
+Trong cuộc họp việc phải làm của người cấp trên là gì?
+Truyền đạt những thông tin cần thiết trước sau đó mới bày tỏ suy nghĩ của cá nhân.
+Truyền đạt đầy đủ thông tin sao cho những người tham gia không có những bất mãn.
+Đưa ra nhiều sáng kiến và trưng cầu ý kiến của những người tham gia.
+Tránh phát ngôn để những người tham gia khác có thể tham gia một cách tích cực.
+Những người tham gia cuộc họp ngoài cấp trên họ sẽ cảm thấy thật may mắn là khi nào?
+Khi sự dẫn dắt của người được giao phó dẫn chương trình khéo léo và bản thân dễ bày tỏ.
+Khi có nhiều cơ hội được bày tỏ và ý kiến của từng người được coi trọng.
+Khi tăng số người phát biểu, có thể nghe rất nhiều ý kiến khác nhau.
+Khi cấp trên im lặng và tiếp nhận ý kiến của những người tham gia khác.
+--- Câu 60 ---
+Câu đề: 一番地位の高い人が会議で議長役をすることについて、筆者はどのように考えているか。
+  1. 他の出席者にも議長役を経験させるために、自分ではしない方がよい。
+  2. 会議の出席者に必要な情報を伝えるためには、自分でした方がよい。
+  3. 出席者の中で一番情報をもっているため、自分でした方がよい。
+  4. 会議のスムーズな運営のためには、自分ではしない方がよい。
+ĐÁP ÁN CHÍNH THỨC: 4 (会議のスムーズな運営のためには、自分ではしない方がよい。)
+Web dịch câu hỏi: Người có địa vị cao nhất không nên làm chủ tọa để cuộc họp vận hành suôn sẻ.
+Web lời giải ngắn: Đáp án đúng là ④: 会議のスムーズな運営のためには、自分ではしない方がよい。. Chọn 4: 会議のスムーズな運営のためには、自分ではしない方がよい.
+--- Câu 61 ---
+Câu đề: 会議中にトップがしなければならないことは何か。
+  1. 必要な情報を先に伝えて、自分の考えを述べること。
+  2. 参加者が不満をもたないよう、十分情報を伝えること。
+  3. 多くのアイディアを提案して、参加者の意見を求めるこ。
+  4. 他の出席者が積極的に参加できるよう、発言を避けること。
+ĐÁP ÁN CHÍNH THỨC: 1 (必要な情報を先に伝えて、自分の考えを述べること。)
+Web dịch câu hỏi: Trong cuộc họp, người đứng đầu phải truyền đạt trước thông tin cần thiết rồi nêu ý kiến mình.
+Web lời giải ngắn: Đáp án đúng là ①: 必要な情報を先に伝えて、自分の考えを述べること。. Chọn 1: 必要な情報を先に伝えて、自分の考えを述べること.
+--- Câu 62 ---
+Câu đề: トップ以外の会議の出席者が本当によかったと思えるのは、どのようなときか。
+  1. 進行役の運営が上手で発言しやすかったとき。
+  2. 発言の機会が多く、各自の意見が認められたとき。
+  3. 発言する人が増え、さまざまな意見が聞けたとき。
+  4. トップが黙って出席者の意見を受け入れてくれたとき。
+ĐÁP ÁN CHÍNH THỨC: 3 (発言する人が増え、さまざまな意見が聞けたとき。)
+Web dịch câu hỏi: Người dự họp thật sự thấy tốt khi có nhiều người phát biểu và nghe được nhiều ý kiến.
+Web lời giải ngắn: Đáp án đúng là ③: 発言する人が増え、さまざまな意見が聞けたとき。. Chọn 3: 発言する人が増え、さまざまな意見が聞けたとき.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+1959年は板ガラス製造において記念すべき年である。この年、ある画期的(注1)な板ガラス製造法の実用化に成功した。この製造法の発明から実用化までは、苦難の道であり7年の年月がかかったが、この方法によって、表面に輝きがあり、平らでゆがみのない(注2)板ガラスを連続的に低コストで作ることができるようになったのである。
+ガラスが窓に使われ始めたのは今から 2000 年以上前のことで、初期の板ガラスは、分厚く、泡を多く含み、表面に傷がたくさんある粗末な品質のものだった。4 世紀ごろになると、表面に輝きがある薄い板ガラスの製造法が発明されたが、作れる板ガラスの大きさには限りがあった。その後、より大きな板ガラスの製造法も発明されたが、この製造法においてもゆがみをなくすことはできなかった。それだけでなく<u>1後戻りをしてしまった点</u>もある。溶かしたガラスを手作業で平らにしたため、表面に輝きがなかったのである。磨くことで輝きを出すことは可能だったが、特別な技術が必要で、手間も費用もかかった。
+このように、板ガラスの歴史を通じて多くの製造法が発明されたが、いずれもどこかに問題点を抱えていた。それらが一気に解決され、高品質の板ガラスを大量生産することが可能になったのが1959年なのである。1960年代の日本は自動車の普及が進み、同時に安全性の向上が求められていた時期である。2<u>この成功</u>があって初めて、これらの需要にこたえることが可能だったと言えるだろう。
+(注1) 画期的:今までと大きく異なる、新しい
+(注2) ゆがみのない:ここでは、凸凹のない
+--- Bản dịch tiếng Việt của web ---
+Năm 1959 là năm nên kỷ niệm về việc chế tạo ra tấm kính thủy tinh. Đây là năm đã thành công trong việc áp dụng phương pháp chế tạo tấm kính thủy tinh mới và hiện đại nhất vào thực tế. Từ lúc phát minh phương pháp chế tạo này cho đến lúc đem áp dụng vào thực tế là cả một chặng đường gian nan vất vả, trải qua 7 năm trời. Nhưng nhờ vào phương pháp này đã có thể liên tục làm ra những tấm kính thủy tinh óng ánh ở mặt trước, bằng phẳng và không bị cong vênh với mức chi phí thấp.
+Kính thủy tinh bắt đầu sử dụng làm cửa đến thời điểm bây giờ là được trên 2000 năm. Tấm kính thủy tinh của thời kỳ đầu tiên đó là thứ có chất liệu thô sơ, dày, bên trong có nhiều bóng khí, bề mặt có nhiều vết xước. Khi bước sang thế kỷ thứ 4, phương pháp chế tạo tấm kính mỏng có óng ánh ở mặt trước đã được phát minh, nhưng nó có hạn chế về độ to của tấm thủy tinh có thể làm. Sau đó, phương pháp chế tạo ra tấm kính thủy tinh to hơn nữa cũng đã được phát minh. Nhưng cho dù phương pháp này cũng không thể làm mất đi sự cong vênh của kính. Không chỉ vậy nó còn có điểm quay trở lại lúc ban đầu. Vì thao tác bằng tay để làm phẳng miếng thủy tinh đã tan chảy nên sẽ không có độ óng ánh ở bề mặt trước. Nhờ vào việc mài giũa đã có khả năng tạo ra sự óng ánh nhưng cần thiết phải có kỹ thuật đặc biệt, mất thời gian, công sức và chi phí.
+Theo cách này, thông qua lịch sử tấm kính thủy tinh đã có rất nhiều phương pháp chế tạo được phát minh ra. Nhưng tất cả đều có điểm vấn đề ở chỗ nào đó. Những điểm vấn đề này đã được giải quyết trong 1 lần và có thể sản xuất tấm thủy tinh chất lượng tốt với số lượng lớn đó chính là năm 1959. Nhật Bản năm 1960 là thời kỳ xe hơi trở nên thông dụng, đồng thời sự nâng cao về tính an toàn đã được đề cập. Chẳng phải có thể nói thành công này là lần đầu tiên, đã có thế đáp ứng cho các nhu cầu này.
+Trong bài có nói điểm quay trở lại lúc ban đầu đó là điểm nào?
+Điểm độ to của tấm kính thủy tinh bị hạn chế.
+Điểm mất độ óng ánh ở bề mặt tấm kính thủy tinh.
+Điểm không thể sản xuất ra tấm kính thủy tinh mỏng.
+Điểm trở thành tấm thủy tinh dễ vỡ.
+Thành công này nhắm đến điều gì?
+Có thể sản xuất tấm kính thủy tinh chất lượng tốt với số lượng lớn.
+Phương pháp sử dụng nâng cao chất lượng kính đã trở nên đa dạng.
+Có thể sản xuất tấm kính thủy tinh với số lượng lớn và đã trở lên thông dụng.
+Đã phát minh ra phương pháp chế tạo kính thủy tinh có tính an toàn cao.
+Tại sao tác giả lại nói là năm 1959 là năm nên kỷ niệm?
+Vì phương pháp chế tạo tấm kính thủy tinh có thể sử dụng làm cửa lần đầu tiên đem áp dụng vào thực tế.
+Vì đã thành công trong việc phát triển kỹ thuật đánh bóng bề mặt tấm kính thủy tinh tạo ra sự óng ánh.
+Lần đầu tiên thành công trong việc chế tạo tấm thủy tinh, giải quyết các vấn đề từ trước đến thời điểm đó.
+Phương pháp chế tạo tấm kính thủy tinh có thể giải quyết tất cả các vấn đề từ trước đến thời điểm đó đã được đem áp dụng vào thực tế.
+--- Câu 63 ---
+Câu đề: 1<u>後戻りをしてしまった点</u>とあるが、それはどんな点か。
+  1. 板ガラスの大きさが限られるようになった点。
+  2. 板ガラスの表面の輝きがなくなった点。
+  3. 薄い板ガラスが作れなくなった点。
+  4. 割れやすい板ガラスになった点。
+ĐÁP ÁN CHÍNH THỨC: 2 (板ガラスの表面の輝きがなくなった点。)
+Web dịch câu hỏi: "Điểm đi lùi" là bề mặt kính tấm mất độ bóng.
+Web lời giải ngắn: Đáp án đúng là ②: 板ガラスの表面の輝きがなくなった点。. Chọn 2: 板ガラスの表面の輝きがなくなった点.
+--- Câu 64 ---
+Câu đề: 2<u>この成功</u>は何を指すか。
+  1. 質の良い板ガラスの大量生産が可能になったこと
+  2. 板ガラスの質が高まり利用法が多様になったこと
+  3. 板ガラスの大量生産が可能になって普及が進んだこと
+  4. 安全性の高い板ガラスを製造する方法が発明されたこと
+ĐÁP ÁN CHÍNH THỨC: 1 (質の良い板ガラスの大量生産が可能になったこと)
+Web dịch câu hỏi: "Thành công này" là việc có thể sản xuất hàng loạt kính tấm chất lượng tốt.
+Web lời giải ngắn: Đáp án đúng là ①: 質の良い板ガラスの大量生産が可能になったこと. Chọn 1: 質の良い板ガラスの大量生産が可能になったこと.
+--- Câu 65 ---
+Câu đề: 1959年を記念すべき年と、筆者が述べているのはなぜか。
+  1. 窓に使用できる板ガラスの製造法が初めて実用化されたから。
+  2. 板ガラスの表面を磨いて輝きを出す技術の開発に成功したから。
+  3. それまでの問題を解決し、板ガラスの製造に初めて成功したから。
+  4. それまでの問題をすべて解決する板ガラスの製造法が実用化されたから。
+ĐÁP ÁN CHÍNH THỨC: 4 (それまでの問題をすべて解決する板ガラスの製造法が実用化されたから。)
+Web dịch câu hỏi: Năm 1959 đáng nhớ vì phương pháp sản xuất kính tấm giải quyết mọi vấn đề trước đó được đưa vào thực tế.
+Web lời giải ngắn: Đáp án đúng là ④: それまでの問題をすべて解決する板ガラスの製造法が実用化されたから。. Chọn 4: それまでの問題をすべて解決する板ガラスの製造法が実用化されたから.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)
+数年前、家を引っ越した。50年住み慣れた小さな家だったが、いざ引っ越しとなると、使っていない道具がごろごろ出てきて、あらためてものの多さにびっくりした。道具にしろ、本にしろずいぶん多量に所有していて、これを使いこなし、読みつくすには多量の時間がかかる。あと何年生きられるだろうと人生を逆算してみて、1<u>この物量はムダだなぁ</u>?と引っ越しのトラックの助手席で考えた。
+私は世間の人よりはものの所有欲が強いとは思っていない。むしろものをもたないほうと
+思っているが、それでもものが多過ぎるのである。
+昔、「預かりものの思想」と言った人がいる。人はぽつんと生まれて、ぷつんと消えてい
+く。家や土地、道具にしても、いくら自分の所有だと力んでみても、死んでしまえばもっていけない。いずれは世の中に返していかなければならない。このわずかな人生の時間の中で、2<u>それ</u>を楽しむしかないのだ。空気や水と同じように、土地も家も道具も、あらゆる諸物は世の中から預かって、生きている間だけ借りているのだという考えだった。
+たしかに、私たちはものへの所有欲が強い。車をもつ、家をもつ、高級ブランド品をも
+つ、携帯電話をもつ、コンピューターをもつ、所有することで満足感を得ている。しかし、所有欲をふくらませるには、どこかで限界があるだろう。
+「預かりものの思想」は、そういう物欲にかられる私たちに冷水をかける思想だった。
+(野外活動研究会『目からウロコの日常物観察一一無用物から転用物まで』による)
+(注1) 使いこなす:ここでは、すべて使う
+(注2) 読みつくす:すべて読む
+(注3)物欲にかられる:物欲を抑えられなくなる
+--- Bản dịch tiếng Việt của web ---
+Tôi đã chuyển nhà từ mấy năm về trước. Đó là một ngôi nhà nhỏ nhưng tôi đã quen sống ở đó được 50 năm rồi. Đến lúc quyết định chuyển nhà, những đồ đạc không dùng đến thì loảng xoảng xuất hiện, tôi đã giật mình vì quá nhiều đồ dùng cũ. Nào là đồ đạc, nào là sách vở có quá nhiều, phải mất nhiều thời gian mới có thể sử dụng hết chúng hay đọc được hết chúng. Tôi ngồi ở chiếc ghế phụ của chiếc xe tải chở đồ và suy nghĩ về việc thử đếm ngược lại xem liệu đời người có thể sống thêm được bao nhiêu năm? Chắc số lượng đồ này sẽ trở lên lãng phí quá.
+Tôi không nghĩ rằng bản thân mình có mong muốn sở hữu đồ nhiều hơn người khác. Tôi nghĩ thà không có sẽ hơn. Thế nhưng chúng đã quá nhiều.
+Trước kia đã có người nói với tôi là “tư tưởng của người giữ đồ”. Con người sinh ra trong đơn độc và biến mất một cách đơn độc. Nhà cửa, đất đai, đồ đạc cho dù bản thân mình có sở hữu nhiều đến đâu đi nữa nếu chết đi rồi cũng không mang theo được. Một ngày nào đó sẽ phải qua lại thế giới. Trong quãng thời gian của đời người ít ỏi này chỉ còn biết cách tận hưởng chúng thôi. Tôi có suy nghĩ rằng là đất đai, nhà cửa, đồ đạc cũng giống như không khí và nước, tất cả đều được lấy từ thế giới và chỉ mượn trong lúc chúng ta đang còn sống.
+Chắc chắn là, chúng ta có mong muốn sở hữu đồ vật một cách mạnh mẽ. Việc sở hữu như xe hơi, nhà, đồ hàng hiệu cao cấp, điện thoại di dộng, máy tính giúp chúng ta đạt được sự thỏa mãn. Tuy nhiên, có lẽ sẽ có giới hạn ở một mức nào đó trong việc làm tăng ham muốn sở hữu.
+“Tư tưởng của người giữ đồ” là tư tưởng dội gáo nước lạnh vào chúng ta, những người không thể kiểm soát được sự ham muốn vật chất đó.
+Trong đoạn văn có viết Chắc số lượng đồ này sẽ trở lên lãng phí quá., tại sao tác giả lại nghĩ như vậy?
+Vì trong khoảng thời gian còn lại không thể sử dụng tất cả.
+Vì phải vận chuyển cả những đồ đạc không sử dụng đến.
+Vì để sắp xếp lại chúng thì thời gian quý báu của đời người sẽ bị cướp đoạt.
+Vì có rất nhiều thứ không sử dụng nữa.
+Chúng ở đây nói đến cái gì?
+Thế giới
+Việc cho vay và cho mượn đồ
+Đồ đang sở hữu
+Thời gian ít ỏi của đời người.
+Trong câu “ Tư tưởng của người giữ đồ”, tác giả nghĩ đồ ở đây như thế nào?
+Tất cả phải trả trong lúc còn sống.
+Là đồ lấy từ thế giới chỉ trong lúc còn sống.
+Cho dù có sở hữu thì một lúc nào đó cũng sẽ biến mất.
+Nên mượn hơn là sở hữu.
+--- Câu 66 ---
+Câu đề: 1<u>この物量はムダだなぁ</u>とあるが、筆者はなぜそう考えたのか。
+  1. 残された時間ですべてを利用することができないから。
+  2. 整理のために人生の貴重な時間が奪われるから。
+  3. 使っていない道具も一緒に運ばなければならないから。
+  4. 使わなくなったものがたくさんあるから。
+ĐÁP ÁN CHÍNH THỨC: 1 (残された時間ですべてを利用することができないから。)
+Web dịch câu hỏi: "Lượng đồ này lãng phí" vì thời gian còn lại không đủ để dùng hết.
+Web lời giải ngắn: Đáp án đúng là ①: 残された時間ですべてを利用することができないから。. Chọn 1: 残された時間ですべてを利用することができないから.
+--- Câu 67 ---
+Câu đề: 2<u>それ</u>とは何を指すか。
+  1. 世の中
+  2. ものの貸し借り
+  3. 所有しているもの
+  4. わずかな人生の時間
+ĐÁP ÁN CHÍNH THỨC: 3 (所有しているもの)
+Web dịch câu hỏi: それ chỉ những thứ mình sở hữu.
+Web lời giải ngắn: Đáp án đúng là ③: 所有しているもの. Chọn 3: 所有しているもの.
+--- Câu 68 ---
+Câu đề: 「預かりものの思想」では、ものをどのように考えているか。
+  1. 生きている間にすべて返さなければならない。
+  2. 生きている間だけ世の中から借りている。
+  3. 所有していてもいつかは消えてしまう。
+  4. 所有するより借りたほうがいい。
+ĐÁP ÁN CHÍNH THỨC: 2 (生きている間だけ世の中から借りている。)
+Web dịch câu hỏi: "Tư tưởng đồ nhờ giữ": chỉ mượn từ thế gian trong lúc còn sống.
+Web lời giải ngắn: Đáp án đúng là ②: 生きている間だけ世の中から借りている。. Chọn 2: 生きている間だけ世の中から借りている.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

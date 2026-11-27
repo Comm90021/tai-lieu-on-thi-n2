@@ -1,0 +1,137 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2022 (n2-2022-12)
+
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から 1つ選びなさい。
+=== BÀI ĐỌC (mã 13) tiếng Nhật ===
+A
+面接や発表などで、緊張を恐れるあまり、ますます緊張してしまう人がいる。適度に緊張している状態は、集中力を高める効果があるので、緊張をなくそうとする必要はない。それより、緊張している状態でも自分の力を出せるようにしたほうがいい。
+緊張しているときに大事なのは、うまくできた状況を思い描くことだ。りゅうちょうに話している自分の姿を具体的にイメージするのだ。繰り返しイメージすることで、実際にうまくできるように思えてくる。失敗したときのことを考えるのは、緊張が増すだけだからやめたほうがいい。緊張は誰にでも起こり得ることなので、うまく付き合っていくことが大切だ。
+B
+面接や発表などの際は、なぜ緊張するのだろうか。それは「能力があるように見られたい」という思いが強すぎることが大きな原因だ。他人によい姿を見せたいと思っていると、失敗するのが怖くなり緊張してしまう。できるだけ緊張しないようにするには、他人を意識しないことが大事だ。自分をよく見せることではなく、伝えたいことをきちんと伝えることに意識を向ければ、気持ちが落ちついてくるはずだ。
+また、よく緊張してはいけないと思う人がいるが、緊張している姿から真剣さが伝わり、逆に好印象を与えることがある。だから、緊張を恐れなくてもいいと思う。
+のをやめたほうがいいと述べている。
+--- Bản dịch tiếng Việt của web ---
+Ngay cả khi bạn truyền đạt cùng một nội dung, hiệu quả sẽ thay đổi tùy theo thời điểm. Có nhiều loại thời điểm khác nhau, nhưng trước tiên, hãy chú ý đến ấn tượng mà bạn tạo ra với người đối diện khi gặp lần đầu tiên. Cơ hội để tạo ấn tượng đầu tiên với người khác chỉ có duy nhất một lần. Dù bạn đang nói chuyện với ai đi nữa (chú thích 1), thì một phút đầu tiên trong thông điệp của bạn là phần quan trọng nhất. Khi bạn biết rằng mình sắp gặp một người tham gia mới lần đầu để hướng dẫn, việc suy nghĩ kỹ và lên kế hoạch trước sẽ nói gì trong lần gặp đầu tiên là điều rất hiệu quả.
+Tuy nhiên, khi có vấn đề xảy ra, nếu bạn cảm thấy mình đang bị cuốn theo cảm xúc và không thể truyền đạt thông điệp một cách hiệu quả, thì nên chờ đợi một chút.
+Trong tình huống đó, việc cảm nhận được cảm xúc của đối phương (chú thích 3) là điều rất quan trọng. Ngay sau khi để thua một trận đấu quan trọng, vận động viên sẽ bị chi phối bởi nhiều cảm xúc như phấn khích, thất vọng (chú thích 4), v.v... nên việc trao đổi liên quan đến hiệu suất thi đấu (chú thích 5) sẽ không thể diễn ra hiệu quả. Trong trường hợp này, tốt hơn hết là hãy để sang hôm sau (chú thích 6) rồi mới nói chuyện.
+Vì trong những lúc như vậy, con người không ở trong trạng thái có thể lắng nghe hay tiếp nhận lời chỉ trích, nên dù bạn có chuẩn bị một thông điệp xây dựng đến đâu thì cũng sẽ hoàn toàn không có hiệu quả.
+Tôi không có ý khoe khoang, nhưng hồi tiểu học và trung học cơ sở, tôi nghĩ mình là một người đọc sách khá chăm chỉ. Tôi cũng thuộc nhóm đứng đầu trong lớp về khoản đọc sách.
+Tuy nhiên, mỗi khi bị yêu cầu viết bài cảm tưởng sau khi đọc sách, tôi hoàn toàn không viết được. Ngay cả bản thân tôi cũng thấy kỳ lạ. Tôi không hiểu vì sao mình đọc nhiều sách đến thế mà lại không thể viết được cảm tưởng.
+Chỉ mới gần đây thôi, thắc mắc kéo dài bao năm ấy của tôi cuối cùng đã được giải tỏa (chú thích 1). Thì ra tôi đã không đọc những cuốn sách mà có thể viết được bài cảm tưởng. Tuy nhiên, điều đó không có nghĩa là tôi chỉ toàn đọc những cuốn sách khó dành cho người lớn. Những thứ tôi thường đọc là: lịch trình tàu hỏa, tập bản đồ, từ điển tiểu sử, cẩm nang du lịch, bách khoa toàn thư, tập ảnh mỹ thuật, sách tra cứu thực vật v.v...
+Chúng là những loại sách không phù hợp để viết cảm tưởng sau khi đọc (chú thích 2).
+Trên đời có hai loại sách: sách để đọc và sách để tra cứu. Sách để đọc thì phải đọc từ đầu đến cuối. Thường thì một con người viết liền mạch từ đầu tới cuối. Nếu cảm thấy chán thì chỉ còn cách bỏ cuộc (chú thích 3). Tiểu thuyết hay truyện đọc là như vậy. Và đó cũng là loại sách điển hình để viết bài cảm tưởng sau khi đọc. Còn những cuốn sách mà tôi đọc thường chỉ lật ra khi có điều gì đó muốn tìm hiểu, và chỉ đọc đúng phần cần thiết. Không có thời gian để cảm thấy chán.
+Hiện nay có rất nhiều trẻ em bị gọi là “ghét đọc sách”. Cha mẹ thì cố gắng mua cho con những loại được gọi là “truyện đọc” (chú thích 4). Nếu trẻ thấy hứng thú thì không sao, nhưng cũng không có gì lạ nếu có trẻ nói “những cuốn đó chán lắm”. Thế nhưng, có thể chúng lại thích cuốn sách về khủng long. Biết đâu, chúng lại chịu đọc sách về các bài hát. Phải chăng, điều quan trọng là để trẻ trở nên thân thuộc với những thứ mang hình dáng của một cuốn sách? (chú thích 5)
+Trong các tác phẩm hình ảnh, những điều tác giả nhận thức hoặc ý thức (chú thích 1) không phải lúc nào cũng được truyền đạt (chú thích 2) nguyên vẹn đến người xem. Nếu là giao tiếp hai chiều như trò chuyện, khi đối phương không hiểu điều mình muốn nói, họ sẽ đặt câu hỏi ngược lại. Tuy nhiên, biểu đạt bằng hình ảnh cũng giống như ấn phẩm in ấn, về cơ bản là truyền đạt một chiều. Do đó (chú thích 3), tác giả của tác phẩm hình ảnh cần suy nghĩ về cách khán giả vắng mặt sẽ tiếp nhận để sáng tạo.
+Tác giả chỉnh sửa (chú thích 4) tác phẩm dựa trên tư duy và ý chí của mình, nhưng vì bản thân đã quá hiểu nội dung xử lý, đôi khi họ không nhận ra sự thiếu sót trong diễn giải hoặc sắp xếp chưa hợp lý. Một tác phẩm khó hiểu hoặc rối rắm chỉ khiến người xem cảm thấy khó chịu, nhàm chán, cản trở việc thấu hiểu ý đồ tác giả, hiếm khi mang lại tác dụng tích cực (chú thích 5). Để giải quyết vấn đề này, tác giả cần nhận thức rằng người xem tiếp cận tác phẩm với kiến thức nền bằng không.
+Tuy nhiên, dù đối phương không biết gì, không có nghĩa là phải giải thích mọi thứ. (…lược dẫn…) Giống như bản đồ quá chi tiết chưa chắc đã dễ đọc, chỉ nên truyền đạt thông tin được chắt lọc. Cần chú ý sắp xếp thông tin trong tác phẩm hình ảnh—ví dụ: ý nghĩa, bối cảnh ẩn chứa hoặc cần có trong một cảnh quay (chú thích 6)—điều này tương tự việc chọn từ ngữ và sắp xếp trình tự khi kể chuyện sao cho khéo léo.
+Từ vựng khó / Thuật ngữ:
+認識 (にんしき) - nhận thức: Hiểu biết thông qua trải nghiệm hoặc phân tích.
+加工 (かこう) - chỉnh sửa/gia công: Điều chỉnh tác phẩm (nghĩa rộng: cả nội dung lẫn kỹ thuật).
+ショット (shot) - cảnh quay: Đơn vị hình ảnh liên tục trong điện ảnh.
+Vốn dĩ (chú thích 1), khi người lớn hỏi trẻ em về "ước mơ", có cảm giác họ đang áp đặt kỳ vọng "Hãy tiến thẳng đến mục tiêu cao và nhất định phải thành công". "Ước mơ" bị biến thành "phải thành công". Trẻ em nhạy cảm nhận ra (chú thích 2) ý đồ này của người lớn. Hướng đến mục tiêu cao là điều tốt, nhưng nếu chỉ tập trung vào đó, trẻ sẽ kiệt sức. (…lược dẫn…)
+Về bản chất, từ "ước mơ" nên mang ý nghĩa rộng hơn thế. Không chỉ là "nghề nghiệp", mà còn bao gồm cả mong muốn "muốn trở thành người như thế nào" hay "muốn sống cuộc đời ra sao". Những ước mơ như "trở thành người không phản bội bạn bè" hay "được sống giữa thiên nhiên" cũng đều đáng trân trọng. Chúng thậm chí còn cụ thể hơn, phản ánh suy nghĩ, nguyện vọng, và đôi khi cả nỗi băn khoăn (chú thích 3) hiện tại của trẻ.
+Hãy lắng nghe sâu hơn và cùng trò chuyện thấu đáo về câu trả lời của trẻ khi được hỏi "Ước mơ của con là gì?". Đừng bỏ qua những lời thì thầm nhỏ bé (chú thích 4) hay mong ước khó giãi bày trong "ước mơ" của trẻ. Ví dụ, ước mơ "sinh con và xây dựng gia đình hạnh phúc" có thể ẩn chứa bất mãn với gia đình hiện tại hoặc lo lắng về tương lai. Khi cha mẹ và con cái cùng trao đổi sâu về ước mơ, họ sẽ hiểu rõ hơn tâm tư của trẻ. Hãy thử đọc giữa những dòng trả lời (chú thích 5) để thấu hiểu những suy nghĩ, khát khao hay hoài bão đằng sau chúng.
+Từ vựng khó / Thuật ngữ:
+そもそも - vốn dĩ: Từ chỉ nguyên nhân sâu xa/nền tảng, thường dùng để đặt vấn đề.
+つぶやき - lời thì thầm: Âm thanh nhỏ, tự nói một mình, mang sắc thái chân thành.
+背景 (はいけい) - bối cảnh/đằng sau: Yếu tố ẩn sau câu trả lời (nghĩa bóng).
+--- Câu 65 ---
+Câu đề: 緊張することについて、AとBが共通して述べていることは何か。
+  1. 緊張するのは悪いことではない。
+  2. 緊張しない方法を考えても意味がない。
+  3. 緊張しているほうが自分の力が出せる。
+  4. 失敗を防ぐには、できるだけ緊張しないほうがいい。
+ĐÁP ÁN CHÍNH THỨC: 1 (緊張するのは悪いことではない。)
+Web dịch câu hỏi: A và B cùng nói: việc căng thẳng không phải là điều xấu.
+Web lời giải ngắn: Đáp án đúng là ①: 緊張するのは悪いことではない。. Chọn 1: 緊張するのは悪いことではない.
+--- Câu 66 ---
+Câu đề: AとBは、緊張していると感じたときに、どうしたらいいと述べているか。
+  1. AもBも、できるだけ結果のことを考えないようにしたほうがいいと述べている。
+  2. AもBも、必要以上に格好をつけようと思うのをやめたほうがいいと述べている。
+  3. Aは失敗した状況をイメージしないほうがいいと述べ、Bは自分がなぜ緊張しているのか考えたほうがいいと述べている。
+  4. Aは成功した自分を想像したほうがいいと述べ、Bは自分をよく見せようと考える
+ĐÁP ÁN CHÍNH THỨC: 4 (Aは成功した自分を想像したほうがいいと述べ、Bは自分をよく見せようと考える)
+Web dịch câu hỏi: A: nên tưởng tượng mình thành công; B: nên bớt nghĩ đến việc làm mình trông tốt.
+Web lời giải ngắn: Đáp án đúng là ④: Aは成功した自分を想像したほうがいいと述べ、Bは自分をよく見せようと考える. Chọn 4: Aは成功した自分を想像したほうがいいと述べ、Bは自分をよく見せようと考えるのをやめたほうがいいと述べている.
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 14) tiếng Nhật ===
+以下は、ある大学の教員が書いた文章である。
+勉強とは加工業のようなものではないかと思います。部品や素材を加工して自動車をつくるのと同じように、いろいろな知識や情報という材料を取り入れて、それを自分の中で加工して違った形、違ったアイディアにする。そして、それをほかの人たちに伝えたり、自分の日々の生活や仕事の決定に活かしたりする。私の場合で言えば、論文の形になるか、学生に教える話になるかで、出てくる形は自動車とはだいぶ違いますが、でも加工をして何かを生み出しています。
+(中略)
+学者に限らずどんな人でも、日々、情報を選んだり、編集したりという形で、情報を加工しています。直接的に何かを発信しなくても、自分の選択や判断、行動というのは、自分の中に取り入れた情報や知識や理論を加工した結果、出てきているのです。
+その加工をする際、大切なのは、自分の中で「熟成させる」という過程です。ここで「熟成させる」というのは、自分の中でしっかりその情報を吟味して、その意味を考え、自分のものにする作業です。それには多少の時間がかかりますが、私はこれが、学ぶことにおける一番大事なプロセスだと思っています。
+とりわけ今は、新しい知識や情報というのは、ほうっておいても入ってくる時代です。あまりにいろいろな情報や知識が押し寄せてくるので、つい情報や知識を収集することに力を入れすぎて、「熱成」させることが(私自身も含めて)、おろそかになりがちです。
+また、学んだことをすぐ活かせないといけないとか、すぐに行動を起こせないといけないとか、何か、社会全般が即席生産、促成栽培のようになっている気がするのです。
+こういう時代だからこそ、相対的に大事になってくるのは、得られた情報や知識を自分の中でどう加工するかをじっくり考え熟成させることです。入ってきた情報を使って、じっくり時間をかけて考えたうえで、自分なりの考えを生み出し、行動に移すこと、それが大事ではないかと思うのです。
+--- Bản dịch tiếng Việt của web ---
+Trong các tình huống như phỏng vấn hay thuyết trình, có người vì quá sợ căng thẳng nên lại càng trở nên lo lắng hơn. Trạng thái căng thẳng ở mức độ vừa phải thực ra có tác dụng tăng khả năng tập trung, vì vậy không cần phải cố gắng loại bỏ nó hoàn toàn. Thay vào đó, hãy tập cách phát huy khả năng của bản thân ngay cả khi đang căng thẳng.
+Điều quan trọng khi căng thẳng là hãy hình dung ra những tình huống mình đã làm tốt. Hãy tưởng tượng thật cụ thể hình ảnh bản thân đang nói chuyện một cách trôi chảy. Việc lặp lại hình ảnh này nhiều lần sẽ giúp bạn cảm thấy mình thực sự có thể làm được. Ngược lại, việc nghĩ đến những lần thất bại chỉ khiến căng thẳng tăng lên, nên tốt nhất hãy tránh suy nghĩ đó. Căng thẳng là điều ai cũng có thể gặp, vì vậy, học cách chung sống hòa hợp với nó mới là điều quan trọng.
+Ngoài ra, một số người cho rằng không nên để lộ sự căng thẳng, nhưng thực tế, việc thể hiện sự lo lắng đôi khi lại truyền tải được sự nghiêm túc và thậm chí tạo ấn tượng tốt. Vì vậy, bạn không cần phải sợ căng thẳng.
+Từ vựng khó / Thuật ngữ:
+イメージする - hình dung/tưởng tượng: Tạo ra hình ảnh trong tâm trí.
+付き合う (つきあう) - chung sống hòa hợp: Ở đây mang nghĩa "chấp nhận và kiểm soát" (căng thẳng).
+--- Câu 67 ---
+Câu đề: 筆者によると、情報を加工するとはどうすることか。
+  1. 新しいアイディアを得るために、情報を加える。
+  2. 選んだ情報を自分の目的に合った形にする。
+  3. 情報を編集して、どんな人にでもはっきり伝わる形にする。
+  4. 自分の持っていた情報を活かして、新しいアイディアを生み出す。
+ĐÁP ÁN CHÍNH THỨC: 4 (自分の持っていた情報を活かして、新しいアイディアを生み出す。)
+Web dịch câu hỏi: Gia công thông tin là tạo ý tưởng mới bằng cách vận dụng thông tin mình có.
+Web lời giải ngắn: Đáp án đúng là ④: 自分の持っていた情報を活かして、新しいアイディアを生み出す。. Chọn 4: 自分の持っていた情報を活かして、新しいアイディアを生み出す.
+--- Câu 68 ---
+Câu đề: 情報や知識の扱い方の問題点について、筆者はどのように述べているか。
+  1. 情報や知識の意味を考えすぎる。
+  2. 情報や知識を収集することだけに重点を置く。
+  3. 情報や知識が多くて、必要なものが見えなくなる。
+  4. 情報や知識に手を加えることに時間をかけすぎる。
+ĐÁP ÁN CHÍNH THỨC: 2 (情報や知識を収集することだけに重点を置く。)
+Web dịch câu hỏi: Vấn đề trong cách xử lý thông tin, tri thức: chỉ chú trọng thu thập.
+Web lời giải ngắn: Đáp án đúng là ②: 情報や知識を収集することだけに重点を置く。. Chọn 2: 情報や知識を収集することだけに重点を置く.
+--- Câu 69 ---
+Câu đề: 筆者が言いたいことは何か。
+  1. 自分が考えたことを、日々の行動にすぐに役立てるべきだ。
+  2. 自分の行動に活かせる知識や情報をじっくり選ぶことが大切だ。
+  3. 自分で選択し、判断して行動するプロセスを学ぶことが大切だ。
+  4. 知識や情報をじっくり考え自分のものにしてから、行動するべきだ。
+ĐÁP ÁN CHÍNH THỨC: 4 (知識や情報をじっくり考え自分のものにしてから、行動するべきだ。)
+Web dịch câu hỏi: Tác giả muốn nói: cần suy nghĩ kỹ rồi biến thông tin thành của mình trước khi hành động.
+Web lời giải ngắn: Đáp án đúng là ④: 知識や情報をじっくり考え自分のものにしてから、行動するべきだ。. Chọn 4: 知識や情報をじっくり考え自分のものにしてから、行動するべきだ.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

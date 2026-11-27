@@ -1,0 +1,168 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2016 (n2-2016-12)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 45 ---
+Câu đề: 結婚生活を送る ＿ ＿ ★ ＿ 、相手への思いやりの気持ちを持つことだと思う。
+  1. うえで
+  2. といえば
+  3. 大切か
+  4. 何が
+ĐÁP ÁN CHÍNH THỨC: 3 (大切か)
+Web dịch câu hỏi: Nói đến việc điều gì là quan trọng trong quá trình sống cuộc sống hôn nhân thì tôi nghĩ rằng đó chính là việc có tình cảm quan tâm ân cần đến đối phương.
+Web lời giải ngắn: 1 – 4 – 3 – 2
+といえば:Nói đến
+--- Câu 46 ---
+Câu đề: 就職したときに ＿ ＿ ★ ＿ とうとう壊れたので、買い換えることにした。
+  1. ずっと
+  2. 買って以来
+  3. かばんが
+  4. 使っていた
+ĐÁP ÁN CHÍNH THỨC: 4 (使っていた)
+Web dịch câu hỏi: Chiếc cặp mà tôi sử dụng suốt kể từ khi mua lúc tôi tìm được việc làm cuối cùng nó cũng đã hỏng nên tôi phải mua cái mới.
+Web lời giải ngắn: 2 – 1 – 4 – 3
+買い換える:mua thay thế
+Vて以来:suốt từ sau khi
+--- Câu 47 ---
+Câu đề: 登山には不思議な魅力がある。登っているときはこんなに ＿ ＿ ★ ＿ なぜかまた登りたくなる。
+  1. 思うのに
+  2. 二度としたくないと
+  3. 苦しいことは
+  4. 山を下りて何日かすると
+ĐÁP ÁN CHÍNH THỨC: 1 (思うのに)
+Web dịch câu hỏi: Có sức hút kỳ lạ trong việc leo núi. Khi đang leo núi mặc dù tôi đã nghĩ là nhọc như thế này thì không muốn leo lần hai, ấy thế mà khi xuống núi được vài hôm không hiểu sao lại muốn đi leo núi tiếp.
+Web lời giải ngắn: 3 – 2 – 1 – 4
+--- Câu 48 ---
+Câu đề: 彫刻家川村たけるが作る動物の彫刻作品は、形はシンプル ＿ ＿ ★ ＿ 生命力にあふれている。
+  1. 動き出し
+  2. そうな
+  3. ながら
+  4. 今にも
+ĐÁP ÁN CHÍNH THỨC: 1 (動き出し)
+Web dịch câu hỏi: Tác phẩm điêu khắc động vật của nhà điêu khắc Kawamura Takeru làm thì mặc dù hình dạng rất đơn giản nhưng tràn đầy sự sống động như thể các con vât chuẩn bị cử động đến nơi.
+Web lời giải ngắn: 3 – 4 – 1 – 2
+あふれる:ngập tràn, tràn đầy
+自信にあふれる:tràn đầy sự tự tin
+大雨で川があふれた。:do mưa to nên sông bị ngập
+--- Câu 49 ---
+Câu đề: ビジネスで成功できる人とできない人の違いは、どんなに大変な状況でもあきらめずに
+＿ ＿ ★ ＿ と思う。
+  1. かどうか
+  2. 取り組める
+  3. にある
+  4. 最後まで
+ĐÁP ÁN CHÍNH THỨC: 1 (かどうか)
+Web dịch câu hỏi: Tôi nghĩ rằng sự khác nhau giữa người thành công trong kinh doanh và người không thành công nó nằm ở chỗ là trong bất cứ hoàn cảnh khó khăn như thế nào, có thể không từ bỏ mà cố gắng đến cùng được hay không?
+Web lời giải ngắn: 4 – 2 – 1 – 3
+取り組む:Nỗ lực, cố gắng
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、(（50）)から(（54）)の中に入る最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+以下は、雑誌のコラムである。
+日本発のトイレマーク
+公衆トイレの入り口に描かれている男女の絵のマーク。そのマークがあれば、文字で「トイレ」と
+書かれていなくても、そこがトイレであることがわかる。世界のあちこちで使われているこのトイレマークが実は日本で生まれたものだということを（50）。
+トイレマークが生まれたのは、1964 年の東京オリンピックがきっかけだ。この東京オリンピック
+は、アルファベットを使わない国での初めての開催であったため、特に問題になったのが、言葉の壁だった。当時、日本国内の案内板は「お手洗い」などと日本語で書かれているものがほとんどだった。
+（51）、それでは世界90数か国から来日する選手たちに理解してもらえない。かといって、参加国すべ
+ての国の言葉で書くわけにもいかない。そこで、案内板作成者たちは、あらゆる国の選手が理解できるよう、絵で表すことを考えた。（52）、トイレマークなのだ。
+そのほかにも、食堂、シャワー、公衆電話等の施設や設備を表すマークや、水泳、バレーボール等
+の競技を表すマークも作られた。競技を表すマークは、この東京オリンピックで初めて全面的に導入され、高い評価を受けた。そして、その後のオリンピックでもデザインを変えながら毎回（53）。トイレマークに代表されるように、東京オリンピックをきっかけに日本で生まれたマークが、言葉の壁を越え、今や新たなコミュニケーション手段として、世界に広がっている。それは、あらゆる人にわかりやすくという思いが世界に届いた（54）。
+<u>読解</u>
+--- Bản dịch tiếng Việt của web ---
+Những ký hiệu ở nhà vệ sinh có nguồn gốc ở Nhật Bản, bắt nguồn từ Nhật Bản.
+Biển ký hiệu hình ảnh nam và nữ được vẽ ở cửa vào của nhà vệ sinh công cộng, nếu có biển hiệu này thì không cần ghi bằng chữ “ Toilet” người ta vẫn biết ở đó là nhà vệ sinh. Những ký hiệu Toilet đang được sử dụng ở nhiều nơi trên thế giới này thực ra đó là những biển hiệu được phát minh tại Nhật đầu tiên thì các bạn có biết chuyện này hay ko?
+(50) – 2
+Việc ra đời của biển hiệu Toilet này là nhờ có sự kiện Olympic tổ chức tại Tokyo vào năm 1964. Do đại hội Olympic Tokyo lần này lần đầu tiên đăng cai tại quốc gia không sử dụng bảng chữ cái hệ la tinh, nên rào cản ngôn ngữ đã trở thành vấn đề đặc biệt. Thời ấy, những biển hướng dẫn trong nước Nhật hầu hết được viết bằng tiếng Nhật chẳng hạn như 「お手洗い」.
+Tuy nhiên, với những biển ký hiệu như vậy không thể làm cho các tuyển thủ từ 90 quốc gia trên thế giới đến Nhật có thể hiểu được. Mặt khác, cũng không thể viết bằng tất cả các ngôn ngữ của tất cả các quốc gia tham dự. Bởi thế, những người làm các tấm biển hiệu họ đã nghĩ ra cách thể hiện bằng tranh để các tuyển thủ của các quốc gia khác nhau có thể hiểu được. Thứ được phát minh ra do họ nghĩ như vậy chính là ký hiệu nhà vệ sinh.
+Mặc dù muốn nhưng ko thể thực hiện dc vì có ly do nao đó
+Hoặc ko thể thực hiện dc nếu xét từ nhận thức thông thường, từ quan niệm chung cua xã hội, về mặt tâm lý đạo đức, hoặc từ kinh nghiệm trong quá khứ…có nghĩa là ko thể
+(51) – 2
+(52) – 4
+Ngoài ra cũng có những biển ký hiệu hiển thị các tòa nhà và thiết bị như nhà ăn, phòng tắm, điện thoại công cộng, hoạc những biển ký hiệu hiển thị cuộc thi đấu thể thao như là bơi lội, bóng chuyền cũng được tạo ra. Những biển ký hiệu thi đấu thể thao thì tại kỳ Olympic lần này được đưa vào một cách toàn diện đồng bộ nên đã nhận được sự đánh giá cao.
+Những kỳ Olympic tiếp theo cũng vậy vừa thay đổi thiết kế vừa đưa vào sử dụng.
+(53) – 1
+Biển ký hiệu được tạo ra ở Nhật nhân dịp kỳ Olympic tại Tokyo tiêu biểu như là biển ký hiệu nhà vệ sinh đã lan rộng ra thế giới hiện nay như là một phương tiện giao tiếp mới vượt qua rào cản về ngôn ngữ. Đây chính là, chắc chán là kết quả của ý tưởng, mong muốn, suy nghĩ làm cho dễ hiểu vs tất cả mọi người đã đến được với thế giới.
+(54) – 3
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. ご存じなわけだ
+  2. ご存じだろうか
+  3. ご存じのようだ
+  4. ご存じだからだろう
+ĐÁP ÁN CHÍNH THỨC: 2 (ご存じだろうか)
+Web dịch câu hỏi: Chỗ trống 50 là câu hỏi người đọc: "Quý vị có biết không?"
+Web lời giải ngắn: Đáp án đúng là ②: ご存じだろうか. ご存じだろうか: không biết quý vị có biết không. Chọn 2.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. それに
+  2. しかし
+  3. または
+  4. それどころか
+ĐÁP ÁN CHÍNH THỨC: 2 (しかし)
+Web dịch câu hỏi: Nối thêm một ý bổ sung vào ý trước.
+Web lời giải ngắn: Đáp án đúng là ②: しかし. それに: hơn nữa. Chọn 2.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 作成者が理解したのは
+  2. 日本で考えられたのが
+  3. ここに生み出したのは
+  4. こうして生まれたのが
+ĐÁP ÁN CHÍNH THỨC: 4 (こうして生まれたのが)
+Web dịch câu hỏi: Đoạn nói về nguồn gốc ra đời của đối tượng (sau khi giải thích).
+Web lời giải ngắn: Đáp án đúng là ④: こうして生まれたのが. こうして生まれたのが: thứ được sinh ra như vậy là... Chọn 4.
+--- Câu 53 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 使用されている
+  2. 使用した点だ
+  3. 使用していける
+  4. 使用したいものだ
+ĐÁP ÁN CHÍNH THỨC: 1 (使用されている)
+Web dịch câu hỏi: Dùng dạng bị động tiếp diễn chỉ việc đang được sử dụng rộng rãi.
+Web lời giải ngắn: Đáp án đúng là ①: 使用されている. 使用されている: đang được sử dụng. Chọn 1.
+--- Câu 54 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 結果として表れるかもしれない
+  2. 結果のはずだった
+  3. 結果に違いない
+  4. 結果でなければならなかった
+ĐÁP ÁN CHÍNH THỨC: 3 (結果に違いない)
+Web dịch câu hỏi: Kết câu phỏng đoán về kết quả có thể xuất hiện.
+Web lời giải ngắn: Đáp án đúng là ③: 結果に違いない. 結果として表れるかもしれない: có thể xuất hiện như một kết quả. Chọn 3.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

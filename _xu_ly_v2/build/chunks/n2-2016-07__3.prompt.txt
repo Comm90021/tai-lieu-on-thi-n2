@@ -1,0 +1,159 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2016 (n2-2016-07)
+
+##### Mondai 5: 言い換え類義 / Từ đồng nghĩa
+Lời dẫn: ____の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。
+--- Câu 23 ---
+Câu đề: 佐藤氏は、<u>たびたび</u>この店を訪れた。
+  1. 必ず
+  2. ようやく
+  3. 偶然
+  4. 何度も
+ĐÁP ÁN CHÍNH THỨC: 4 (何度も)
+Web dịch câu hỏi: Anh Sato thường hay ghé thăm quán
+Web lời giải ngắn: 偶然＝たまたま
+秋の京都を訪ねる・訪れる、帰宅途中に彼女の家を訪ねた・訪れた。彼女を訪ねたが留守だった。(を訪れる)
+私は昨日その会社を訪問した。明日私は名古屋のおばを訪問します。
+を訪れる＝を訪ねる＝を訪問する
+--- Câu 24 ---
+Câu đề: 今日の林氏の発言に皆が<u>注目</u>した。
+  1. 関心を持った
+  2. 疑問を持った
+  3. 感動した
+  4. 驚いた
+ĐÁP ÁN CHÍNH THỨC: 1 (関心を持った)
+Web dịch câu hỏi: Mọi người chú ý đến phát biểu của ngài Hayashi ngày hôm nay.
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 25 ---
+Câu đề: このことは本人に<u>じかに</u>伝えてください。
+  1. 直接
+  2. あとで
+  3. すべて
+  4. 確実に
+ĐÁP ÁN CHÍNH THỨC: 1 (直接)
+Web dịch câu hỏi: Vấn đề này hãy nói trực tiếp với đương sự.
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 26 ---
+Câu đề: もう少しで<u>衝突する</u>ところだった。
+  1. 倒れる
+  2. 壊れる
+  3. ぶつかる
+  4. 破れる
+ĐÁP ÁN CHÍNH THỨC: 3 (ぶつかる)
+Web dịch câu hỏi: Suýt chút nữa thì va chạm
+Web lời giải ngắn: 車のに遭った。トラックとの衝突で車がひどく壊れた。警官隊とデモ隊の衝突。激しい意見の衝突。利害の衝突。彼女は結婚のことで父親と衝突した。
+車が塀に衝突した。(にぶつかった)
+--- Câu 27 ---
+Câu đề: 高橋さんは、そんな<u>ひきょう</u>なやり方はしませんよ。
+  1. 危ない
+  2. ずるい
+  3. 厳しい
+  4. しつこい
+ĐÁP ÁN CHÍNH THỨC: 2 (ずるい)
+Web dịch câu hỏi: Anh Takahashi ko bao giờ có cách làm gian xảo, ranh mãnh quỷ quyệt láu cá như thế đâu.
+Web lời giải ngắn: な (TI KHIẾP)＝ずるいchơi không đẹp, gian xảo
+: đồ chơi bẩn
+ずるがしこい:khôn lỏi
+##### Mondai 6: 用法 / Cách dùng từ
+Lời dẫn: 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 28 ---
+Câu đề: 発達
+  1. 息子は中学生になって急に身長が<u>発達</u>し、すぐに私を追い越した。
+  2. 交通が<u>発達</u>したことにより、人々の生活が便利になった。
+  3. この店は昨年度からサービスの<u>発達</u>に努め、客数を増やした。
+  4. 庭に植えたトマトの<u>発達</u>がよく、おいしそうな赤い実がたくさんとれた。
+ĐÁP ÁN CHÍNH THỨC: 2 (交通が<u>発達</u>したことにより、人々の生活が便利になった。)
+Web dịch câu hỏi: Do giao thông phát triển nên cuộc sống của mọi người trở nên thuận tiện
+Web lời giải ngắn: 発達する:より進んだ段階へと成長する。(知能の発達、技術の発達、)
+発展する:勢いや力が増し、広がっていくこと。「都市の発展」「論争に発展する」
+上達する:ある技術が上手になること。「楽器の演奏が上達する」
+1．伸びる
+3．向上
+4．成長
+--- Câu 29 ---
+Câu đề: きっかけ
+  1. 今回は都合が悪いのですが、次の<u>きっかけ</u>にはぜひ出席したいと思います。
+  2. 大学では言語学を専攻し、漢字の<u>きっかけ</u>について研究している。
+  3. 今回の事件<u>をきっかけに</u>、市民の防犯に対する意識が高まった。
+  4. この事業に反対する<u>きっかけ</u>は、環境への悪影響が予想されるからだ。
+ĐÁP ÁN CHÍNH THỨC: 3 (今回の事件<u>をきっかけに</u>、市民の防犯に対する意識が高まった。)
+Web dịch câu hỏi: Vì sự việc lần này mà nhận thức về việc phòng chống tội phạm của người dân thành phố được nâng cao
+Web lời giải ngắn: 1．機会
+2．起源: nguồn gốc
+4．原因
+--- Câu 30 ---
+Câu đề: 引退
+  1. ひどい風邪を引いてしまい、明日のスピーチ大会は<u>引退</u>するしかない。
+  2. 試験が近いのでアルバイトを<u>引退</u>し、勉強に専念することにした。
+  3. 鈴木選手は去年<u>引退</u>し、家族で海外に移住したそうだ。
+  4. A社の面接に合格したが、<u>引退</u>して別の会社に入社した。
+ĐÁP ÁN CHÍNH THỨC: 3 (鈴木選手は去年<u>引退</u>し、家族で海外に移住したそうだ。)
+Web dịch câu hỏi: Cầu thủ Suzuki nghe nói năm ngoái đã giải nghệ và chuyển sang nước ngoài sống cùng gia đình
+Web lời giải ngắn: = 移り住む ＝ 引っ越しする
+勉強にする:Tập trung vào việc học
+1．欠席
+2．やめ
+4．見逃して:Bỏ qua, làm ngơ ( tội trạng, lỗi lầm....)
+--- Câu 31 ---
+Câu đề: 順調
+  1. 佐藤先生はどんな質問に対しても<u>順調</u>に答えてくれる。
+  2. 今日は朝からのどが痛くて、食べ物を<u>順調</u>に飲み込めない。
+  3. 雨で道路が滑りやすくなっていたので、<u>順調</u>に転んでしまった。
+  4. このパソコンは発売以来、<u>順調</u>に売り上げを伸ばし、人気商品になった。
+ĐÁP ÁN CHÍNH THỨC: 4 (このパソコンは発売以来、<u>順調</u>に売り上げを伸ばし、人気商品になった。)
+Web dịch câu hỏi: Máy tính này sau khi mở bán doanh thu tăng một cách thuận lợi và trở thành sản phẩm được yêu thích.
+Web lời giải ngắn: しわを伸ばす／手を伸ばす／能力を伸ばす
+会議を延ばす／写真を延ばす
+1．すらすら:trôi chảy. dùng trong câu có sự đọc hiểu hoặc suy nghĩ. như: trả lời câu hỏi trôi chảy, đọc tạp chí trôi chảy.
+ぺらぺら thường để diễn tả nói 1 cách trôi chảy. ぺらぺら話している
+3．うっかり:lơ đễnh
+--- Câu 32 ---
+Câu đề: 生じる
+  1. 海外の生活では、習慣の違いから誤解が<u>生じる</u>ことがる。
+  2. この果物は温暖な気候の地域を中心に<u>生じている</u>。
+  3. 新しい技術が<u>生じた</u>おかげで、生産量が大幅に増加した。
+  4. この大学からは有名な研究者が多く<u>生じている</u>。
+ĐÁP ÁN CHÍNH THỨC: 1 (海外の生活では、習慣の違いから誤解が<u>生じる</u>ことがる。)
+Web dịch câu hỏi: Cuộc sống ở nước ngoài vì có sự khác nhau về tập quán nên có sự hiểu lầm xảy ra
+Web lời giải ngắn: じる
+2．成長
+3，できた。
+4．:sự sản sinh, bồi dưỡng ra
+この地は音楽家を多数輩出したことでも知られています。
+NGỮ PHÁP
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

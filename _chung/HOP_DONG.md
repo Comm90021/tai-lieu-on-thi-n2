@@ -1,0 +1,81 @@
+# Hợp đồng chung — JLPT N2 · 32 đề web (gộp 27/11/2026)
+
+Áp dụng cho mọi thợ (Sonnet, Haiku, Gemini, Codex). Giữ tên trường, token và thư mục. Ghi đề xuất thay đổi vào báo cáo.
+
+## 1. Thư mục và quyền ghi
+
+| Vùng | Ai ghi |
+|---|---|
+| `d:\N2\_chung\base.css` | Opus (khóa) |
+| `d:\N2\_chung\player.js`, `player.css` | Sonnet A |
+| `d:\N2\_chung\xuat_pdf.ps1` | Sonnet B |
+| `d:\N2\Luyen nghe N2\` | Lưu nguyên bản cũ để Opus duyệt |
+| `d:\N2\_xu_ly_nghe\scripts\build_web.py` | Sonnet A |
+| `d:\N2\_xu_ly_nghe\scripts\` (còn lại), `build\` | Sonnet C / Haiku |
+| `d:\N2\_xu_ly_nghe\raw\` | Haiku |
+| `d:\N2\_xu_ly_v2\scripts\render_web.py` | Sonnet B |
+| `d:\N2\JLPT N2 - 32 đề web\` | Trang gộp. `render_web.py` sinh dữ liệu đọc, `build_web.py` sinh `data\nghe\`. |
+
+Trang gộp mở trực tiếp bằng `file://`:
+
+```
+index.html
+assets\base.css, player.js, player.css (chép từ _chung khi build)
+assets\core.js, doc.js, nghe.js, lam.js, app.js, app.css
+data\index.js, <id>.js, du_doan.js    (đọc)
+data\nghe\index.js, <id>.js          (nghe)
+audio\…, pdf\…
+```
+
+## 2. Quy ước kỹ thuật
+
+- JS thuần ES2020, chạy offline bằng script thường. Không fetch/XHR, CDN, thư viện hoặc ES module.
+- Đọc dùng `window.N2DATA`, nghe dùng `window.N2NGHE`. Mỗi index gán `__index`, mỗi file kỳ gán `[exam_id]`. Nạp chậm bằng thẻ script. Mã dùng chung qua `N2APP`, trình phát qua `N2Player`.
+- Hash đọc `#/de/<id>/<sec>[/<no>]` (gồm tab `choukai`), `#/dang/<kind>`, `#/tim?q=...`, `#/sao`. Hash nghe `#/ky/<id>/m<n>/<no>`, `#/dang/m<n>`, `#/thi/<id>`. `#/ky/<id>` chuyển sang tab nghe, giữ route cũ khi in.
+- Hash chung `#/`, `#/sai`, `#/boc`, `#/lam/<set>[/doc|/nghe]`. Mã bốc `b~<14 mục đọc>~<5 mục nghe>` dùng YYMM hoặc x, phân cách bằng dấu chấm.
+- Bọc mọi thao tác localStorage trong try/catch. Giữ các khóa `n2de:` và `n2nghe:` cũ. Chủ đề dùng `n2de:theme`, đọc khóa nghe cũ khi cần.
+- Khóa mới `n2de:boc:opt`, `n2de:boc:list` (30 bộ), `n2de:lam:<set>:doc|nghe` (bài dở), `n2de:kq:<set>` (các lần nộp), `n2de:ans:<qid>` (lịch sử câu đọc, cùng định dạng với nghe).
+- `exam_id` dạng `n2-YYYY-MM` (trùng Super Shiken). Kỳ hiển thị “7/2026”. Giao diện tiếng Việt, nội dung đề giữ tiếng Nhật.
+- In/PDF qua `xuat_pdf.ps1` và Edge headless. Dùng `?print=1#/de/<id>` cho đọc và `?print=1#/ky/<id>` cho nghe. Hiện toàn bộ đề, mở hết lời giải, ẩn điều hướng và ngắt trang theo phần đọc hoặc 問題 nghe.
+
+## 3. Giao diện (token trong `base.css` — dùng biến, không viết mã màu cứng)
+- Màu: `--bg --surface --surface-2 --text --muted --border --accent --accent-soft --ok --ok-soft --bad --bad-soft --warn --warn-soft --mark` (nền tô từ khóa).
+- Chữ: `--font-ui` (Segoe UI/hệ thống, cho tiếng Việt), `--font-ja` (Yu Gothic/Meiryo, cho tiếng Nhật), cỡ `--fs-ja` (lớn hơn chữ Việt), `--fs-small`.
+- Khác: `--radius`, `--gap`, `--shadow`, `--maxw`.
+- Sáng/tối theo hệ thống; nút đổi chủ đề gán `document.documentElement.dataset.theme = "light"|"dark"` và lưu `localStorage`.
+- Lớp dùng chung có sẵn trong `base.css`: `.wrap` (khung giữa trang), `.card`, `.btn`, `.btn.primary`, `.btn.ghost`, `.chip`, `.chip.on`, `.ja` (chữ Nhật), `.vi` (dịch), `.muted`, `.ok`, `.bad`, `.grid`, `.row`, `.stack`, `.topbar`, `.sidebar`, `.kbd`, `details.fold` (khối gấp/mở).
+- Nguyên tắc: thoáng, ít viền, nội dung là chính; đáp án đúng nổi bật bằng `--ok`; phần giải thích gấp lại mặc định; bố cục 1 cột trên điện thoại (< 760px), có thanh bên trên màn rộng.
+
+## 4. Dữ liệu trang nghe (`_xu_ly_nghe\build\items\<exam_id>.json` → `JLPT N2 - 32 đề web\data\nghe\<exam_id>.js`)
+```json
+{
+  "id": "n2-2026-07", "ky": "2026-07", "label": "7/2026",
+  "status": {"audio": true, "script": true, "answers": true, "vi": false},
+  "mondai": [
+    {"n": 1, "kind": "課題理解", "kind_vi": "Hiểu vấn đề",
+     "intro_audio": "audio/2026-07/m1-intro.mp3",
+     "instr_ja": "問題1では、まず質問を聞いてください。…",
+     "items": [
+       {"id": "n2-2026-07-m1-1", "no": "1",
+        "audio": "audio/2026-07/m1-1.mp3", "dur": 95.2, "answer_gap": 12.0,
+        "question_ja": "女の人はこのあと何をしなければなりませんか。",
+        "options": [{"so": 1, "text": "…", "vi": "…", "img": null}],
+        "answer": 3,
+        "script": [{"sp": "ナ", "ja": "会社で男の人と女の人が話しています。…", "vi": "…"},
+                   {"sp": "男", "ja": "…", "vi": "…"}],
+        "explain_vi": "…", "traps_vi": "…",
+        "vocab": [{"w": "締め切り", "r": "しめきり", "vi": "hạn chót"}]}
+     ]}
+  ]
+}
+```
+- `sp`: `ナ` (người dẫn), `男`, `女`, hoặc tên/nhãn khác đúng như script (`男1`, `女2`…).
+- `answer_gap`: số giây khoảng lặng làm bài ở cuối file (để nút "bỏ qua khoảng lặng").
+- 問題4 (即時応答): `options` lấy từ script (3 phương án đọc trong audio), `question_ja` là câu nói đầu. 問題3/問題4 thường không in phương án trong đề — phương án nằm trong audio/script.
+- 問題5 câu 3 có 2 câu hỏi dùng chung 1 audio: `no` = `"3-1"`, `"3-2"`, cùng `audio`.
+- Trường `vi`, `explain_vi`, `traps_vi`, `vocab` có thể rỗng khi chưa làm (`status.vi=false`) — giao diện phải hiển thị được.
+- `data/nghe/index.js`: `{exams: [{id, ky, label, counts: {m1:5, m2:6, ...}, status}], kinds: [{n, kind, kind_vi}]}`.
+- **Bản dịch/giải thích của Gemini** nằm riêng ở `d:\N2\_xu_ly_nghe\build\gemini\<exam_id>.vi.json` dạng `{item_id: {script_vi: [...], options_vi: [...], explain_vi, traps_vi, vocab: [...]}}`. `build_web.py` trộn vào items khi dựng (khớp theo `item_id`, `script_vi[i]` → `script[i].vi`, `options_vi[i]` → `options[i].vi`), rồi đặt `status.vi = true` nếu mọi item có `explain_vi`.
+
+## 5. Dữ liệu trang 32 đề
+Nguồn `d:\N2\_xu_ly_v2\build\final\<exam_id>.json` (sections → mondai → qs → phuong_an). `render_web.py` giữ nguyên nội dung, chỉ chuyển định dạng + sửa lỗi đã biết; sinh thêm `data/index.js` (danh sách đề, danh sách dạng bài, chỉ mục tìm kiếm gọn).

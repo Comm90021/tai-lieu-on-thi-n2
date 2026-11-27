@@ -1,0 +1,207 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2019 (n2-2019-07)
+
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+正しい仕事の任せ方というのは、一体どのようなものだろうか。理想的なのは、部下の実力よりも少し上のレベルの仕事——部下が何とか自分の力で判断・実行
+することができ、ときには小さな失敗を招くであろうレベルの仕事を任せることだ。
+<u>そういう仕事</u>を、段階的にレベルを上げながら与えていくことで、部下は着実には仕事力を磨い
+ていくのだ。
+ところが、そのような仕事を部下に与えたとしても、日本の会社では、「ホウ・レン・ソウ」
+(報告・連絡・相談)などといって、上司がいちいち部下の仕事に干渉しがちだ。そして結局は、部下に自分の力でハードルを乗り超えさせないことが多い。
+たとえば、あるプレゼン資料を部下につくらせるとする。日本の会社の多くの上司は、全体像を
+示さず、ただ「こういうものをつくれ」と部下に曖昧に命じ、持ってこさせる。
+そして「ここをこう直せ」と要求し、部下はその意図がわからないまま上司の指示通りに修正を
+する。そんなことを何度も繰り返す。その結果、部下に身につくのは、エクセルやらパワーポイントの操作法だけ、ということになる。これでは、レベルの高いプレゼン資料を自分で考え、つり上げる力はつかないだろう。
+そうではなく、「この資料は、こういう目的で、こういう相手に対して、このように説得するた
+めに使用するものだ」という全体像を事前に明確に説明すべきだ。
+その上で、見本を見せて、あとは部下の創意工夫に任せ、部下に最善だと思う資料ができ
+るまで口出しはしないことだ。
+結果的に出来上がるものが、上司の想定するものと違うこともあるだろう。しかし、その資料を
+つくる意図、全体像がつかめていれば、なぜいけないのか、どこが悪いのか、どう修正すればよくなるのかがわかるし、上司からの修正指示に納得もできるし、学ぶこともできる。
+部下は、「いや、そういう目的なら、自分だったらこうするけどな...」と思うかもしれない。
+それならそれでいいのだ。そういうことを積み重ねながら、最終的には、部下は自分なりの仕事のやり方を確立していくはずだ。上司では考えられなかったようなレベルの高い資料を作ることも、いずれはあるかもしれない。
+繰り返すが「部下を教育するのが上司の役目」というのは間違っている。部下を育てるのは「仕
+事」そのものであり、その仕事をするための「場を与える」のが上司の役目なのである。
+(注1)ときには:場合によっては (注2)平渉する:ここでは、必要以上に関わる
+(注3)ハードル:障害 (注4)エクセルやらパワーポイント:コンピュータのソフト
+(注5)創意工夫:あたらしいアイデアや工夫 (注6)口出しはしない:ここでは、何も言わない
+(注7)確立する:ここでは、しっかり身につける
+--- Bản dịch tiếng Việt của web ---
+Đọc sách chính là lắng nghe ngôn từ của những người ưu tú đã từng sống. Về bản chất, đọc cũng giống như việc lắng nghe người khác nói.
+Hành động cơ bản của việc học chính là "lắng nghe".
+Hơn nữa, nếu xem việc đọc sách như việc lắng nghe những người đang sống trong cộng đồng nhân loại, thì việc đọc sẽ trở nên chân thực (chú thích 1) hơn. Ví dụ, khi đọc tác phẩm của Motoori Norinaga hay Goethe, nếu ta đọc với cảm giác như họ vẫn đang sống, thì giọng nói của họ sẽ vang lên chân thực hơn.
+Vì vậy, người có "tư thế lắng nghe" (chú thích 2) sẽ học hỏi tốt hơn.
+Ngược lại, nếu không có tư thế lắng nghe, bạn sẽ bị xem là người không có khả năng phát triển. Nói cách khác, nếu bị cho là "không có ý định lắng nghe", dù ở công ty hay trường học, người ta sẽ nghĩ rằng "người này không có triển vọng" (chú thích 3).
+Như vậy, thái độ học tập có liên quan mật thiết đến đánh giá cơ bản về chúng ta trong cuộc sống thực tế.
+Học là quá trình lắng nghe những người ưu tú để điều chỉnh bản thân, hoặc nuôi dưỡng lòng ngưỡng mộ đối với họ, từ đó nhìn thấy mục tiêu mới và xác định phương hướng cần đi. Đồng thời, từ sách vở và lời nói của người khác, ta nhận được những lời khuyên cụ thể để xây dựng thói quen học tập trong cuộc sống. Chính vì vậy, việc lấy đọc sách làm nền tảng cho học tập là điều quan trọng.
+Không đọc sách đồng nghĩa với việc bạn đã bị vô số bậc hiền triết (chú thích 4) từ bỏ (chú thích 5) ngay từ đầu.
+Chú thích:
+リアル: Chân thực, gần gũi với hiện thực.
+Giấy là thứ có mặt ở khắp nơi xung quanh chúng ta. Ở Nhật Bản, ngoài loại "giấy Tây" (洋紙) được sử dụng phổ biến, còn có loại "giấy Nhật" (和紙) đã được dùng từ xa xưa.
+Giấy Tây được làm từ phần thân cây (đã bỏ vỏ) của các loại cây lá kim và lá rộng, với ưu điểm là giá rẻ và có thể sản xuất số lượng lớn. Trong khi đó, giấy Nhật chủ yếu sử dụng phần vỏ của các loại cây như cây dâu giấy (楮), cây Mitsumata (三椏) và cây Ganpi (雁皮).
+Một điểm khác biệt nữa là giấy Tây có bề mặt ít gồ ghề, thích hợp cho in ấn, còn giấy Nhật thì bề mặt không được mịn nên không phù hợp để in. Tuy nhiên, giấy Nhật lại có ưu điểm là rất bền chắc, khó bị hư hỏng theo thời gian nên có thể bảo quản được lâu dài.
+Ở Nhật Bản, giấy Nhật đã được sử dụng từ khoảng thế kỷ thứ 6. Đến thời Minh Trị, khi giấy Tây bắt đầu được nhập khẩu vào thì nó đã nhanh chóng trở nên phổ biến. Lý do là trong khi giấy Nhật được sản xuất thủ công thì giấy Tây đã sớm được cơ giới hóa trong quá trình sản xuất, cho phép sản xuất hàng loạt với giá thành rẻ và nguồn cung ổn định. Kết quả là giấy Nhật không thể cạnh tranh được với giấy Tây, và ngành sản xuất giấy Nhật đã suy yếu đi. Tuy nhiên, chính điều này đã thúc đẩy quá trình cơ giới hóa trong sản xuất giấy Nhật.
+Hiện nay ở Nhật Bản, giấy Tây được sử dụng rộng rãi, nhưng giấy Nhật vẫn được dùng trong những lĩnh vực đòi hỏi phải có giấy Nhật. Không chỉ trong thư pháp và hội họa, vẻ đẹp của giấy Nhật còn được đánh giá cao khi được dùng làm giấy dán tường, giấy viết thư, phong bì, và giá trị của nó cũng được công nhận ở nước ngoài. Ngoài ra, nhờ ưu điểm bền chắc và khó hư hỏng, giấy Nhật còn được sử dụng trong việc sửa chữa và bảo quản các tác phẩm nghệ thuật. Đây là một nét văn hóa truyền thống cần được gìn giữ cho mai sau.
+Giới trẻ ngày nay kỳ vọng rằng ngay cả "hơi ấm" cũng sẽ được người khác trao cho mình. Họ tin rằng mọi thứ đều sẽ tự động đến với bản thân. Vì vậy, khi những điều đó không đến, họ đổ lỗi cho người khác, cho môi trường xung quanh, cho xã hội, đất nước, nền kinh tế, vận may, hay thời đại. ① Những phân tích như vậy cũng có lý, nhưng dù có tìm ra nguyên nhân hợp lý đến đâu, họ cũng không thể tìm được giải pháp. Bởi vì bản thân họ có thể thay đổi, nhưng người khác, môi trường xung quanh, xã hội, đất nước, nền kinh tế, vận may hay thời đại thì không thể thay đổi bằng nỗ lực cá nhân.
+Thế nhưng, họ vẫn tiếp tục ② "tìm kiếm" xem liệu có giải pháp nào đó ở đâu không. Họ không nhận ra rằng nếu vấn đề có thể giải quyết bằng cách tìm kiếm, thì đó không còn là "vấn đề" nữa.
+Trong xã hội thông tin, con người thường diễn giải rằng việc mọi thứ không diễn ra như ý muốn là do bản thân "không biết" một số thông tin nào đó. Việc họ cố gắng tìm kiếm trên mạng một cách tuyệt vọng, hay dễ dàng tin vào lời bạn bè hoặc những điều ngẫu nhiên nghe được, đều xuất phát từ niềm tin rằng "biết" sẽ giúp giải quyết vấn đề.
+Những gì có thể tìm kiếm chỉ là thông tin đã tồn tại trong quá khứ. Những gì có thể biết chỉ là tri thức đã có sẵn. Tuy nhiên, phương pháp giải quyết vấn đề của bản thân phải do chính mình suy nghĩ, không dựa vào tìm kiếm, và phải được sáng tạo mới.
+Những vấn đề liên quan đến cách sống của bản thân không thể nào đã được viết sẵn ở đâu đó. Dù có tìm kiếm cũng không thể thấy. Dù con đường có trông giống nhau đến đâu, lời nói của người đi trước cũng không thể áp dụng hoàn toàn. Chỉ có cách tự mình sống và tự mình khám phá mà thôi.
+Giải thích từ khó:
+Ngữ pháp quan trọng:
+～せいだ: do, tại vì (mang nghĩa tiêu cực)
+～しかない: chỉ còn cách, không có lựa chọn nào khác
+--- Câu 69 ---
+Câu đề: <u>そういう仕事</u>とはどのような仕事か。
+  1. 上司の助けがあれば、大きな失敗をしないような仕事
+  2. 部下が自身の力で問題なくできるような仕事
+  3. 失敗する可能性があっても、部下自身がしたいと思うような仕事
+  4. 実力を超えているが、部下自身で最後までできるような仕事
+ĐÁP ÁN CHÍNH THỨC: 4 (実力を超えているが、部下自身で最後までできるような仕事)
+Web dịch câu hỏi: "Công việc như vậy" là công việc vượt quá thực lực nhưng cấp dưới có thể tự làm đến cùng.
+Web lời giải ngắn: Đáp án đúng là ④: 実力を超えているが、部下自身で最後までできるような仕事. Chọn 4: 実力を超えているが、部下自身で最後までできるような仕事.
+--- Câu 70 ---
+Câu đề: 筆者によると、上司が部下にプレゼン資料を作成させるときに大切なことは何か。
+  1. 事前に見本を見せて、部下のわからない部分を教えること
+  2. 事前に全体像を示したら、あとは部下に任せること
+  3. 部下のアイデアを取り入れた上で、最善の方法を指示すること
+  4. 最初から完成まで何も言わず、自分のやり方でさせること
+ĐÁP ÁN CHÍNH THỨC: 2 (事前に全体像を示したら、あとは部下に任せること)
+Web dịch câu hỏi: Khi giao làm tài liệu thuyết trình: cho thấy toàn cảnh trước rồi giao cho cấp dưới.
+Web lời giải ngắn: Đáp án đúng là ②: 事前に全体像を示したら、あとは部下に任せること. Chọn 2: 事前に全体像を示したら、あとは部下に任せること.
+--- Câu 71 ---
+Câu đề: 筆者によると、上司としてするべきことは何か。
+  1. 部下が仕事を通して成長できるような状況をつくること
+  2. 部下が最終的に自分の力で仕事ができるように教育すること
+  3. 部下が上司を追い越せるようなレベルになるまで育てること
+  4. 部下が上司の仕事のやり方を学べるような環境を整えること
+ĐÁP ÁN CHÍNH THỨC: 1 (部下が仕事を通して成長できるような状況をつくること)
+Web dịch câu hỏi: Việc cần làm của cấp trên: tạo hoàn cảnh để cấp dưới trưởng thành qua công việc.
+Web lời giải ngắn: Đáp án đúng là ①: 部下が仕事を通して成長できるような状 況をつくること. Chọn 1: 部下が仕事を通して成長できるような状況をつくること.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 右のページは、ある大学の国際センターのポスターである。下の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びない。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+2020年度竹本駅周辺駐輪場(自転車)の定期利用のご案内
+2020年4月から2021年3月まで竹本駅周辺駐輪場の定期利用の申請を受け付けます。
+__
+年間定期利用料金
+__
+設備
+駐輪場 市民*の方 市民*以外の方
+____
+一般 高校生以下 一般 高校生以上
+______
+屋根あり
+A 竹本駅東駐輪場 6000円 4000円 8000円 5000円
+管理人なし
+______
+屋根あり
+B 竹本駅西駐輪場 5500円 3500円 7500円 4500円
+管理人なし
+______
+屋根あり
+C 谷山通り駐輪場 7000円 5000円 9000円 6000円
+管理人あり
+______
+屋根あり
+D 東町駐輪場 7000円 5000円 5000円 6000円
+管理人あり
+______
+屋根なし
+E 池中駐輪場 5500円 3500円 7500円 4500円
+管理人あり
+______
+**市民は以下の1~3のいずれかに当てはまる方です。1竹本市にお住まいの方 2竹本市に通勤されている方 3竹本市に通学されている方
+【申し込み期間】 継続して利用される方:2020年1月6日から1月31日まで
+初めて利用される方:2020年2月3日から2月28日まで
+【申し込み窓口】 A、B:駐輪場センター[竹本駅前](受付:午前8時~午後6時)
+C~E:各駐輪場の管理人室(受付:午前7時~午後9時)
+【申し込み方法】
+ 指定の申し込み窓口で申請書をご提出ください。ご提出の際には、身分証明証(高校生以下の方は学生証)をご提示ください。 現在、定期利用中で来年度も継続して申請をされる方は、登録証を更新しますので現在利用中の登録証をお持ちください。
+【支払い】3月13日までに指定の金融機関で利用料金をお支払いください。
+竹本市役所 交通課 電話:041-551-8754
+<u>http://www.city.takemoto.lg.jp/kurashi/churin</u>
+--- Bản dịch tiếng Việt của web ---
+Đoạn A
+Hành trình bắt đầu từ khi chuẩn bị. Bạn tìm hiểu về khí hậu, lịch sử, văn hóa của điểm đến, lập kế hoạch cho những việc sẽ làm và chuẩn bị những vật dụng cần thiết. Hơn nữa, để có thể trải nghiệm nhiều điều trong chuyến đi, bạn sắp xếp lịch trình hợp lý, đặt trước tàu xe và chỗ ở. Nhờ vậy, bạn có thể tận hưởng chuyến đi mà không lãng phí thời gian vào những việc không cần thiết.
+Niềm vui của du lịch là được tham quan danh lam thắng cảnh, thưởng thức đặc sản địa phương, và trải nghiệm những điều khác biệt so với cuộc sống thường ngày. Dù đôi khi gặp phải những tình huống bất ngờ, nhưng nếu chuẩn bị kỹ lưỡng, bạn sẽ có một chuyến đi vui vẻ mà không lãng phí thời gian hay tiền bạc.
+Đoạn B
+Tôi thích đi du lịch ngay khi có ý định. Tôi đến ga, lên chuyến tàu đầu tiên có thể, xuống ở bất kỳ trạm nào tôi muốn, và ở tại nhà nghỉ hoặc khách sạn do người địa phương giới thiệu. Việc ăn gì, làm gì vào ngày hôm sau, hay đi đâu, tôi đều hỏi ý kiến người dân địa phương. Ở đó, tôi khám phá ra những điều mới mẻ mà trước khi khởi hành không hề biết. Nếu hợp tính với những người mới quen, tôi cũng có thể cùng họ hành động. Trong một chuyến đi, bạn không thể biết trước điều gì sẽ xảy ra, vì vậy cứ tùy theo tình huống mà quyết định kế hoạch theo ý thích. Nhờ vậy, tôi có những khoảng thời gian tự do không thể trải nghiệm trong cuộc sống thường ngày và có một chuyến đi thú vị.
+Giải thích từ khó & ngữ pháp:
+気が合う (きがあう): hợp tính, tâm đầu ý hợp
+→ Thành ngữ thường dùng khi diễn tả sự hòa hợp giữa người với người.
+普段 (ふだん): thường ngày ↔ 旅先 (たびさき): nơi du lịch
+→ Thể hiện sự tương phản giữa cuộc sống thường nhật và trải nghiệm du lịch.
+So sánh hai phong cách du lịch:
+Đoạn A: Chú trọng kế hoạch chi tiết, phù hợp với người thích an toàn và tối ưu hóa trải nghiệm.
+Đoạn B: Đề cao sự tự do, phù hợp với người ưa phiêu lưu và khám phá ngẫu hứng.
+→ Cả hai đều có điểm mạnh riêng, tùy vào tính cách và mục đích chuyến đi để lựa chọn!
+67. Về chuyến du lịch, A và B bày tỏ như thế nào?
+1: A cũng như B bày tỏ việc chuẩn bị kỹ càng là quan trọng
+2: A cũng như B, bày tỏ sau khi chuẩn bị, nên thay đổi kế hoạch để phù hợp với hoàn cảnh
+3: A bày tỏ nên chuẩn bị đầy đủ, B bày tỏ không nên chuẩn bị
+4: A bày tỏ không nên thay đổi kế hoạch đã chuẩn bị, B bày tỏ không cần thiết phải chuẩn bị
+68. Về niềm vui của chuyến du lịch, A và B bày tỏ như thế nào?
+1: A cũng như B bày tỏ là việc nghe những câu chuyện từ người dân địa phương
+2: A cũng như B bày tỏ là việc trải nghiệm những điều không thể trọng cuộc sống thường ngày
+3: A bày tỏ là việc trải qua khoảng thời gian không hề lãng phí, B bày tỏ là việc thay đổi được tâm trạng
+4: A bày tỏ là những trải nghiệm ở địa phương đó, B bày tỏ là việc có những người bạn mới
+--- Câu 72 ---
+Câu đề: 竹本市にある会社に勤めているヨランダさんは、駐輪場の定期利用を申請したいと思って
+いる。屋根があって、管理人がいる駐輪場がいい。ヨランダさんの希望に合う駐輪場はどれで、
+払うことになる料金はいくらか。
+  1. Bの5500円か、CかDの7000円
+  2. CかDの7000円
+  3. CかDの9000円
+  4. CかDの9000円か、Eの7500円
+ĐÁP ÁN CHÍNH THỨC: 2 (CかDの7000円)
+Web dịch câu hỏi: Yolanda làm ở công ty tại thành phố Takemoto, cần bãi có mái và có người quản lý: bãi C hoặc D, phí 7000 yên.
+Web lời giải ngắn: Đáp án đúng là ②: CかDの7000円. Chọn 2: CかDの7000円 (theo bảng bãi đỗ trong đề).
+--- Câu 73 ---
+Câu đề: タンさんは、現在、「竹本駅東駐輪場」を定期利用している。2020年4月から、
+継続して利用したい場合は、どのように申し込まなければならないか。
+  1. 1月6日から1月31日の間に竹本駅東駐輪場の管理人室に行き、申請書を提出し、身分証明証を提示する。
+  2. 1月6日から1月31日の間に竹本駅東駐輪場の管理人室に行き、申請書、登録証を提出し、身分証明証を提示する。
+  3. 1月6日から1月31日の間に駐輪場センターに行き、申請書、登録証を提出し、身分証明証を提示する。
+  4. 2月3日から2月28日の間に駐輪場センターに行き、申請書、登録証を提出し、身分証明証を提示する。
+ĐÁP ÁN CHÍNH THỨC: 3 (1月6日から1月31日の間に駐輪場センターに行き、申請書、登録証を提出し、身分証明証を提示する。)
+Web dịch câu hỏi: Tan gia hạn từ tháng 4/2020: trong 6/1–31/1 đến Trung tâm bãi đỗ xe, nộp đơn, thẻ đăng ký và xuất trình giấy tờ tùy thân.
+Web lời giải ngắn: Đáp án đúng là ③: 1月6日から1月31日の間に駐輪場センターに行き、申請書、登録証を提出し、 身分証明証を提示する。. Chọn 3.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

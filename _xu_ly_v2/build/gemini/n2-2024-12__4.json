@@ -1,0 +1,376 @@
+{
+ "q": [
+  {
+   "no": 31,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "nếu là...",
+     "dung": false,
+     "ly_do": "Mẫu なら mang ý nghĩa giả định, không dùng để nhấn mạnh mức độ tối thiểu đi với thể phủ định."
+    },
+    {
+     "so": 2,
+     "nghia": "đến mức...",
+     "dung": false,
+     "ly_do": "Mẫu ほど dùng để chỉ mức độ hoặc so sánh, không dùng để nhấn mạnh việc ngay cả hành động tối thiểu cũng không làm được."
+    },
+    {
+     "so": 3,
+     "nghia": "ngay cả, thậm chí...",
+     "dung": true,
+     "ly_do": "Mẫu さえ kết hợp với thể phủ định để nhấn mạnh việc cơ bản hoặc tối thiểu nhất cũng không thể làm được."
+    },
+    {
+     "so": 4,
+     "nghia": "toàn là, chỉ...",
+     "dung": false,
+     "ly_do": "Mẫu ばかり diễn tả sự lặp lại nhiều lần hoặc chiếm đa số, không dùng để nhấn mạnh mức tối thiểu đi với phủ định."
+    }
+   ],
+   "cau_dung": "水泳教室に通い始めたころは、怖くて水に顔をつけることさえできなかったが、今は泳ぐのが大好きだ。",
+   "ghi_nho": "〜さえ〜ない: ngay cả/thậm chí... cũng không (nhấn mạnh mức độ tối thiểu)."
+  },
+  {
+   "no": 32,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "lỡ, vô tình...",
+     "dung": false,
+     "ly_do": "Phó từ つい diễn tả hành động lỡ làm do sơ ý, không đi với phán đoán suy đoán như 無理だろう（むりだろう）."
+    },
+    {
+     "so": 2,
+     "nghia": "hầu như chắc chắn...",
+     "dung": true,
+     "ly_do": "Phó từ まず khi đi cùng suy đoán phủ định hoặc tiêu cực như 無理だろう（むりだろう） biểu thị khả năng xảy ra gần như bằng không."
+    },
+    {
+     "so": 3,
+     "nghia": "cho dù, giả sử...",
+     "dung": false,
+     "ly_do": "Phó từ たとえ thường đi kèm cấu trúc たとえ〜ても để chỉ sự nhượng bộ, không đi trực tiếp với 無理だろう（むりだろう）."
+    },
+    {
+     "so": 4,
+     "nghia": "chẳng mấy chốc, sớm muộn gì...",
+     "dung": false,
+     "ly_do": "Cụm 今に（いまに） dùng để dự báo một sự việc sắp xảy ra trong tương lai gần, không hợp để đánh giá mức độ bất khả thi của công việc."
+    }
+   ],
+   "cau_dung": "この作業はかなり大変なので、一日で終わらせるのはまず無理だろう。",
+   "ghi_nho": "まず〜だろう／無理だ（むりだ）: hầu như chắc chắn là không thể / khó mà..."
+  },
+  {
+   "no": 33,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "ứng với, so với...",
+     "dung": true,
+     "ly_do": "Mẫu に対して（にたいして） được dùng để biểu thị tỷ lệ tương ứng giữa hai đại lượng, ở đây là cứ 100 gam dâu thì cần 80 gam đường."
+    },
+    {
+     "so": 2,
+     "nghia": "liên quan đến, về...",
+     "dung": false,
+     "ly_do": "Mẫu に関して（にかんして） dùng để chỉ chủ đề, nội dung cần bàn luận hoặc nghiên cứu, không dùng để biểu thị tỷ lệ nguyên liệu."
+    },
+    {
+     "so": 3,
+     "nghia": "tùy thuộc vào, do...",
+     "dung": false,
+     "ly_do": "Mẫu によって biểu thị phương tiện, nguyên nhân hoặc sự phân loại tương ứng theo trường hợp, không dùng để nêu tỷ lệ số lượng."
+    },
+    {
+     "so": 4,
+     "nghia": "nhân dịp, khi...",
+     "dung": false,
+     "ly_do": "Mẫu にあたって biểu thị thời điểm bắt đầu một sự kiện đặc biệt hoặc quan trọng, không dùng để chỉ tỷ lệ phối trộn."
+    }
+   ],
+   "cau_dung": "母はいちごジャムを作るとき、いちご100グラムに対して80グラムの砂糖を使う。",
+   "ghi_nho": "〜に対（たい）して: ứng với (tỷ lệ); đối với / trái ngược với."
+  },
+  {
+   "no": 34,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "sau một hồi trả...",
+     "dung": false,
+     "ly_do": "Mẫu 返した末に（かえしたすえに） biểu thị kết quả đạt được sau một quá trình dài, không đi với câu quy định mang tính điều kiện tiên quyết."
+    },
+    {
+     "so": 2,
+     "nghia": "dù nói là đã trả...",
+     "dung": false,
+     "ly_do": "Mẫu 返したとはいえ（かえしたとはいえ） mang ý nghĩa nhượng bộ, không phù hợp để làm vế điều kiện ràng buộc trong quy định."
+    },
+    {
+     "so": 3,
+     "nghia": "chỉ sau khi trả mới...",
+     "dung": false,
+     "ly_do": "Mẫu 返してはじめて（かえしてはじめて） nhấn mạnh sự nhận thức hoặc trạng thái mới chỉ xuất hiện sau khi làm gì, không dùng với vế sau mang nghĩa không thể."
+    },
+    {
+     "so": 4,
+     "nghia": "nếu chưa trả xong thì...",
+     "dung": true,
+     "ly_do": "Cấu trúc 返してからでないと（かえしてからでないと） đi với phủ định ở vế sau để diễn tả điều kiện bắt buộc, nếu chưa hoàn thành việc trả sách thì không thể mượn sách khác."
+    }
+   ],
+   "cau_dung": "この図書館には、借りている本を全部返してからでないと、ほかの本が借りられないという規則がある。",
+   "ghi_nho": "〜てからでないと〜ない: nếu chưa... thì không thể (điều kiện bắt buộc)."
+  },
+  {
+   "no": 35,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "để nhận / như nhận...",
+     "dung": false,
+     "ly_do": "Dạng 〜よう không phù hợp về mặt ngữ pháp để nối với vế sau diễn tả cảm xúc lặp đi lặp lại."
+    },
+    {
+     "so": 2,
+     "nghia": "để trao tặng / như trao tặng...",
+     "dung": false,
+     "ly_do": "Vừa sai chiều hướng hành vi do người nói là người nhận lời cảm ơn, vừa không phù hợp về ngữ pháp liên kết câu."
+    },
+    {
+     "so": 3,
+     "nghia": "mỗi khi nhận được...",
+     "dung": true,
+     "ly_do": "Động từ いただく là khiêm nhường ngữ của もらう（nhận）, kết hợp với 〜たび để diễn tả mỗi lần nhận được lời cảm ơn từ khách hàng thì lại thấy hạnh phúc."
+    },
+    {
+     "so": 4,
+     "nghia": "mỗi khi trao tặng...",
+     "dung": false,
+     "ly_do": "Động từ さしあげる là khiêm nhường ngữ của あげる（cho, tặng）, sai hướng hành động vì khách hàng mới là người trao lời cảm ơn."
+    }
+   ],
+   "cau_dung": "タクシー会社を経営する青山氏は、インタビューで「お客様から感謝の言葉をいただくたび、人の役に立つ喜びを感じます。」と語った。",
+   "ghi_nho": "〜たび（に）: mỗi lần / mỗi khi; いただく: khiêm nhường ngữ của もらう."
+  },
+  {
+   "no": 36,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "nếu không bị bắt làm...",
+     "dung": false,
+     "ly_do": "Dạng bị động やらされる không diễn tả đúng ý muốn chủ quan của đứa con, mà ở đây người cha muốn tôn trọng nguyện vọng tự thân của con."
+    },
+    {
+     "so": 2,
+     "nghia": "nếu con không muốn làm...",
+     "dung": true,
+     "ly_do": "Hậu tố 〜たがる dùng để nói về mong muốn của người thứ ba, kết hợp のなら để tạo vế điều kiện nếu con không muốn học thì không cần ép."
+    },
+    {
+     "so": 3,
+     "nghia": "mặc dù không muốn con làm...",
+     "dung": false,
+     "ly_do": "Mẫu 〜てほしくない biểu thị mong muốn người khác không làm điều gì, đồng thời liên từ のに mang nghĩa đối lập không phù hợp với vế sau."
+    },
+    {
+     "so": 4,
+     "nghia": "mặc dù làm cũng vô ích...",
+     "dung": false,
+     "ly_do": "Cụm やっても始まらない（はじまらない） mang ý nghĩa làm cũng chẳng giải quyết được gì, hoàn toàn lạc mạch ý so với việc tôn trọng ý muốn của con."
+    }
+   ],
+   "cau_dung": "妻は息子にどうしてもピアノを習わせたいと言っているが、私は本人がやりたがらないのなら無理にさせなくてもいいと思っている。",
+   "ghi_nho": "〜たがる／たがらない: (ngôi thứ ba) muốn / không muốn làm; 〜のなら: nếu như..."
+  },
+  {
+   "no": 37,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "kiểu như cho rằng có...",
+     "dung": false,
+     "ly_do": "Cụm あるという mang nghĩa khẳng định là có ý nghĩa, trái ngược với ngữ cảnh ý kiến mang tính phê phán ở vế sau."
+    },
+    {
+     "so": 2,
+     "nghia": "kiểu như hỏi liệu có... không",
+     "dung": true,
+     "ly_do": "Cấu trúc nghi vấn 〜のか kết hợp với というような dùng để trích dẫn kiểu câu hỏi tu từ mang tính hoài nghi, chất vấn ý nghĩa của nghiên cứu."
+    },
+    {
+     "so": 3,
+     "nghia": "của việc có...",
+     "dung": false,
+     "ly_do": "Cụm ということ mang nghĩa khẳng định sự việc, đồng thời trợ từ の không kết hợp tự nhiên để bổ nghĩa cho ý kiến phê phán."
+    },
+    {
+     "so": 4,
+     "nghia": "của việc liệu có...",
+     "dung": false,
+     "ly_do": "Cụm ということの không dùng để dẫn chứng nội dung ý kiến hoặc quan điểm để bổ nghĩa trực tiếp cho danh từ phê phán."
+    }
+   ],
+   "cau_dung": "この研究を始めたころは、そんなことを研究して意味があるのかというような批判的な意も多かったが、最近少しずつ認めてもらえるようになってきた。",
+   "ghi_nho": "〜のかというような: kiểu như (nghi vấn/chất vấn)... dùng để trích dẫn nội dung ý kiến, đánh giá."
+  },
+  {
+   "no": 38,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "không có cách nào chữa khỏi...",
+     "dung": false,
+     "ly_do": "Mẫu 〜ようがない biểu thị việc không thể tìm ra cách làm, sai hoàn toàn với ngữ cảnh vết thương đang hồi phục tốt trong sinh hoạt."
+    },
+    {
+     "so": 2,
+     "nghia": "không phải là không khỏi...",
+     "dung": false,
+     "ly_do": "Dạng phủ định kép 〜ないでもない mang nghĩa khẳng định dè dặt, không đi cùng phó từ まだ完全に（まだかんぜんに） để nói về việc chưa lành hẳn."
+    },
+    {
+     "so": 3,
+     "nghia": "chỉ là đã khỏi mà thôi...",
+     "dung": false,
+     "ly_do": "Mẫu 〜にすぎない biểu thị mức độ không đáng kể hoặc tầm thường, không diễn đạt đúng ý đối lập giữa việc chưa khỏi hẳn và sinh hoạt bình thường."
+    },
+    {
+     "so": 4,
+     "nghia": "không hẳn là đã khỏi hẳn...",
+     "dung": true,
+     "ly_do": "Mẫu 〜わけではない biểu thị sự phủ định một phần, khi kết hợp với まだ完全に（まだかんぜんに） diễn tả ý chưa hẳn đã lành hoàn toàn nhưng sinh hoạt đã không còn cản trở."
+    }
+   ],
+   "cau_dung": "腕のけがはまだ完全に治ったわけではないが、日常生活には困らなくなった。",
+   "ghi_nho": "完全（かんぜん）に〜わけではない: không hẳn là hoàn toàn... (phủ định một phần)."
+  },
+  {
+   "no": 39,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "khó mà quên được...",
+     "dung": true,
+     "ly_do": "Mẫu V-がたい đi với động từ 忘れる（わすれる） diễn tả cảm xúc sâu đậm trong lòng khiến bản thân khó có thể quên được."
+    },
+    {
+     "so": 2,
+     "nghia": "đang dần quên mất...",
+     "dung": false,
+     "ly_do": "Mẫu 〜かける chỉ hành động đang diễn ra dở dang, trái ngược hoàn toàn với mạch cảm xúc ca ngợi kỷ niệm sâu đậm khi đứng trên đỉnh núi."
+    },
+    {
+     "so": 3,
+     "nghia": "mong là không quên...",
+     "dung": false,
+     "ly_do": "Mẫu 〜といい biểu thị hy vọng cho tương lai, không dùng để miêu tả cảm xúc xúc động vẫn còn vẹn nguyên suốt hai mươi năm qua."
+    },
+    {
+     "so": 4,
+     "nghia": "có nguy cơ quên mất...",
+     "dung": false,
+     "ly_do": "Mẫu 〜おそれがある dùng để cảnh báo rủi ro xấu mang tính khách quan, không dùng cho hồi tưởng cảm xúc cá nhân."
+    }
+   ],
+   "cau_dung": "私は20年前に初めて富士山に登った。山頂に立ったときの感動は今でも忘れがたい。",
+   "ghi_nho": "V-がたい: khó lòng mà... (về mặt tâm lý, cảm xúc khó thực hiện)."
+  },
+  {
+   "no": 40,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "dường như đã giặt...",
+     "dung": false,
+     "ly_do": "Mẫu 〜ようだ biểu thị phán đoán dựa trên quan sát, sai sự thật vì người nói đã kịp thời phát hiện và chưa giặt."
+    },
+    {
+     "so": 2,
+     "nghia": "đã định giặt...",
+     "dung": false,
+     "ly_do": "Mẫu 〜つもりだった biểu thị dự định từ trước, trong khi việc để quên hóa đơn trong túi là sơ suất ngoài ý muốn chứ không phải chủ đích."
+    },
+    {
+     "so": 3,
+     "nghia": "tại vì đã giặt...",
+     "dung": false,
+     "ly_do": "Mẫu 〜せいだ biểu thị nguyên nhân dẫn tới hậu quả xấu, sai vì trên thực tế tờ hóa đơn chưa bị đem đi giặt."
+    },
+    {
+     "so": 4,
+     "nghia": "suýt nữa thì giặt...",
+     "dung": true,
+     "ly_do": "Cấu trúc もう少しで（もうすこしで） kết hợp với 〜ところだった diễn tả một sự việc xấu suýt chút nữa đã xảy ra nhưng may mắn không xảy ra."
+    }
+   ],
+   "cau_dung": "洗濯機に入れるときに気づいたからよかったが、もう少しで大事な領収書をズボンのポケットに入れたまま洗濯するところだった。",
+   "ghi_nho": "もう少（すこ）しで〜ところだった: suýt chút nữa thì..."
+  },
+  {
+   "no": 41,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "có lúc ngủ thiếp đi mất...",
+     "dung": true,
+     "ly_do": "Cấu trúc 〜てしまう biểu thị hành động lỡ xảy ra ngoài ý muốn, kết hợp với 〜ことがある để chỉ sự việc thỉnh thoảng lại xảy ra."
+    },
+    {
+     "so": 2,
+     "nghia": "có lúc ngủ sẵn trước...",
+     "dung": false,
+     "ly_do": "Mẫu 〜ておく biểu thị hành động có chuẩn bị trước, không phù hợp với việc ngủ thiếp đi một cách vô thức khi đang đọc sách."
+    },
+    {
+     "so": 3,
+     "nghia": "quyết định sẽ ngủ mất...",
+     "dung": false,
+     "ly_do": "Mẫu 〜ことにする biểu thị quyết định chủ quan của bản thân, mâu thuẫn với việc lỡ ngủ quên ngoài ý muốn."
+    },
+    {
+     "so": 4,
+     "nghia": "quyết định ngủ trước...",
+     "dung": false,
+     "ly_do": "Mẫu 〜ことにする biểu thị ý định chủ động, không phù hợp với mạch văn đang đọc truyện cho con thì tự dưng ngủ quên."
+    }
+   ],
+   "cau_dung": "毎晩私は、5歳の娘が寝る前にベッドで本を読んでやるのだが、読んでいるうちに自分のほうが寝てしまうことがある。",
+   "ghi_nho": "V-てしまうことがある: thỉnh thoảng lỡ... (hành động vô tình, ngoài ý muốn xảy ra)."
+  },
+  {
+   "no": 42,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "chắc chắn chỉ là...",
+     "dung": false,
+     "ly_do": "Mẫu 〜はずだ khẳng định điều tất yếu, mâu thuẫn hoàn toàn với lời phản bác phủ định ở ngay câu tiếp theo."
+    },
+    {
+     "so": 2,
+     "nghia": "chắc chắn phải là...",
+     "dung": false,
+     "ly_do": "Vừa sai về mặt ý nghĩa, vừa không phù hợp với logic phủ định và phản bác ở câu kế tiếp."
+    },
+    {
+     "so": 3,
+     "nghia": "chẳng lẽ chỉ là... thôi sao?",
+     "dung": true,
+     "ly_do": "Cấu trúc 〜でしかない kết hợp với câu hỏi tu từ 〜のだろうか để đặt ra nghi vấn liệu đó chỉ là lý tưởng suông hay không, làm tiền đề để lập tức khẳng định niềm tin ở câu tiếp theo."
+    },
+    {
+     "so": 4,
+     "nghia": "chẳng lẽ phải là... hay sao?",
+     "dung": false,
+     "ly_do": "Nội dung câu hỏi không phù hợp với văn cảnh đối chiếu giữa việc chỉ là lý tưởng viển vông và việc có thể hiện thực hóa được."
+    }
+   ],
+   "cau_dung": "社長として、社員全員が仕事に満足できる環境を整えたい。それは単なる理想でしかないのだろうか。いや、私は理想ではなく必ず実現できると信じている。",
+   "ghi_nho": "〜でしかない: chỉ là...; 〜のだろうか: liệu có phải là... hay sao (câu hỏi tu từ)."
+  }
+ ]
+}

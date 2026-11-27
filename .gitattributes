@@ -1,0 +1,34 @@
+# Ẩn danh tính trong các file chữ khi commit (xem _chung/an_danh.py)
+*.py filter=andanh
+*.ps1 filter=andanh
+*.js filter=andanh
+*.json filter=andanh
+*.md filter=andanh
+*.txt filter=andanh
+*.log filter=andanh
+*.csv filter=andanh
+*.tsv filter=andanh
+*.html filter=andanh
+*.css filter=andanh
+*.bat filter=andanh
+*.cmd filter=andanh
+*.yaml filter=andanh
+*.yml filter=andanh
+*.toml filter=andanh
+*.ini filter=andanh
+*.srt filter=andanh
+*.vtt filter=andanh
+*.bak filter=andanh
+*.bak_* filter=andanh
+
+# File nhị phân: không lọc, không đổi xuống dòng
+*.mp3 binary
+*.wav binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.bin binary
+*.exe binary
+*.dll binary

@@ -1,0 +1,194 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2014 (n2-2014-07)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)以前、高校の教え子たちと話していて <u>1ふと気づいたこと</u>がある。疑問に感じることの幅の広さ、疑
+問の大きさの違いだ。「とうして?」「なぜ?」という問いは、人間にとって、だれもが持ち合わせるごく当たり前の心のはたらきだと思っていた。しかし実際には、その広がり、対象範囲が人によってまったく異なるのだ。
+(中略)疑問とは、「興味の現れ」にほかならない。なにごとにも無関心な生徒は、会話もじつに淡白
+である。他者とのコミュニケーションにも興味がない。興味がないから、疑問も起きてこない。
+私はというと、物心ついたときから好奇心旺盛な子どもであった。「このおもちゃの内部は
+どうなっているんだろう?」そう思ってばらばらに分解しては、元に戻せなくて泣いていたものである。
+自分を取り巻く(注5) 社会で起きるあらゆること、たとえば学校の授業で先生が教えたり、指導する
+内容にだって「なんで?」と思っていいのだ。会社の上司の指示にも「なんで?」と思っていい。親の躾にも「なんで?」と思っていい。
+問題は、「なんで?」だけで思考が終わってしまうことだ。<u>2それではダメだ</u>。というのは、「なん
+で?」だけで終わってしまうと、その後に「反抗」「反感」の感情が心に渦巻いてしまうだけだからである。「なんで?」に始まり、そこから「どうしてそうなるの?」「本当にそうなの?」と、自分なりに考えを極めていく作業が大切であり、そこに成長の鍵がある。
+(山本博『持続力』による)
+(注1) ~にほかならない:ここでは、~と同じだ (注2) 淡白:「淡泊」とも書く
+(注3) 物心ついたとき: 世の中のことが何となく分かってきたとき
+(注4) 好奇心旺盛な:いろいろなことに興味を持つ (注5) 自分を取り巻く:自分の周りの
+(注6) 感情が心に渦巻く:ここでは、感情で心が乱れる (注7) 考えを極める:ここでは、徹底的に考える
+--- Bản dịch tiếng Việt của web ---
+Có những điều tôi đã chợt nhận ra sau khi nói chuyện với những học sinh học cấp 3 tôi dạy trước đây. Tôi nhận ra các học sinh có sự khác nhau về độ rộng phạm vi trong việc cảm thấy thắc mắc và khác nhau về độ lớn của câu hỏi. Tôi đã nghĩ rằng những câu hỏi kiểu “Tại sao”, “vì sao” nó là hoạt động của con tim mang tính rất là đương nhiên đối với con người mà ai cũng có sẵn trong người. Tuy nhiên, trên thực tế, độ rộng và phạm vi đối tượng đó sẽ hoàn toàn khác nhau tùy thuộc mỗi người.
+(Lược bỏ)
+Thắc mắc không gì khác chính là “biểu hiện của sự hứng thú”. Những học sinh thờ ơ với tất cả mọi thứ thì nói chuyện cũng sẽ thực sự nhạt nhẽo. Ngay cả với việc giao tiếp với người khác họ cũng sẽ không có hứng thú. Vì không có hứng thú nên tuyệt đối không có chút gì thắc mắc.
+Nếu nói về tôi thì tôi là một đứa trẻ rất ham học hỏi kể từ khi bắt đầu biết nhận thức. “Bên trong món đồ chơi này là như nào nhỉ?”, tôi đã từng nghĩ vậy và tháo rời món đồ chơi ra, và khi không thể lắp ghép món đồ lại như cũ tôi đã khóc.
+Tất cả mọi chuyện xảy ra trong xã hội xung quanh mình, ví dụ khi thầy cô giảng bài trong tiết học, việc mình thắc mắc “tại sao” ngay kể cả đối với những nội dụng mà mình đã được hướng dẫn thì như vậy là một điều tốt. Đối với những chỉ thị của cấp trên trong công ty bạn cũng nên suy nghĩ đặt câu hỏi “tại sao”. Đối với sự dạy dỗ của cha mẹ, bạn cũng có thể đặt câu hỏi “tại sao”.
+Vấn đề nằm ở đây là bạn chỉ đặt câu hỏi ”tại sao” rồi kết thúc suy nghĩ của mình ở đó (không chịu suy nghĩ tiếp) . Nếu như vậy thì không được. Đó là bởi vi nếu bạn kết thúc chỉ ở chỗ đặt câu hỏi “tại sao” thì sau đó cái cảm giác “chống đối” hay “ác cảm” sẽ chỉ xoáy sâu vào trái tim bạn mà thôi. Việc suy nghĩ triệt để theo cách riêng của mình, bắt đầu với “tại sao”, và sau đó là “Tại sao lại trở nên như thế?”, “Thực sự như vậy không?” là rất quan trọng và chìa khóa của sự trưởng thành nó nằm ở chỗ đó (nằm ở việc suy nghĩ một cách triệt để).
+--- Câu 60 ---
+Câu đề: 1<u>ふと気づいたこと</u>とは、どんなことか。
+  1. どんなことにも疑問を持たない高校生が増えている。
+  2. 高校生の疑問の範囲が狭くなっている。
+  3. 疑問の対象は世代によって異なる。
+  4. 疑問の範囲は人によって異なる。
+ĐÁP ÁN CHÍNH THỨC: 4 (疑問の範囲は人によって異なる。)
+Web dịch câu hỏi: Việc bất chợt nhận ra là việc như thế nào?
+Web lời giải ngắn: Đáp án đúng là ④: phạm vi thắc mắc khác nhau tùy vào mỗi người.
+Web dịch phương án: 1. học sinh không có nghi vấn về bất cứ việc gì đang tăng | 2. phạm vi nghi vấn của học sinh cấp ba thì đang thu hepj dần | 3. đối tượng nghi vấn khác nhau tuy vào thời đại | 4. phạm vi thắc mắc khác nhau tùy vào mỗi người
+--- Câu 61 ---
+Câu đề: 2<u>それではダメだ</u>とあるが、なぜか。
+  1. 反発する気持ちを表現しなくなるから。
+  2. 反発する気持ちが生まれるだけだから。
+  3. 疑問が大きくなってしまうだけだから。
+  4. 疑問を持たなくなってしまうから。
+ĐÁP ÁN CHÍNH THỨC: 2 (反発する気持ちが生まれるだけだから。)
+Web dịch câu hỏi: “Điều đó là không được” là tại sao?
+Web lời giải ngắn: Đáp án đúng là ②: Vì chỉ sinh ra cảm xúc chống đối.
+Web dịch phương án: 1. Vì ngưng thể hiện cảm xúc chống đối | 2. Vì chỉ sinh ra cảm xúc chống đối | 3. Vì nghi vấn sẽ trở nên lớn hơn | 4. Vì trở nên không có nghi vấn
+--- Câu 62 ---
+Câu đề: この文章で筆者が最も言いたいことは何か。
+  1. 疑問に感じたことを深く考えることが成長につながる。
+  2. あらゆることに疑問を持つことが考えを広げる。
+  3. 疑問を探し続けることが成長の鍵である。
+  4. 疑問を持つことは「興味の現れ」である。
+ĐÁP ÁN CHÍNH THỨC: 1 (疑問に感じたことを深く考えることが成長につながる。)
+Web dịch câu hỏi: Theo đoạn văn này thì điều tác giả muốn nói nhất là gì?
+Web lời giải ngắn: Đáp án đúng là ①: Việc suy nghĩ sâu sắc về những điều bản thân thắc mắc nghi vấn sẽ dẫn đến sự trưởng thành.
+Web dịch phương án: 1. Việc suy nghĩ sâu sắc về những điều bản thân thắc mắc nghi vấn sẽ dẫn đến sự trưởng thành | 2. Việc có nghi vấn với tất cả mọi việc giúp mở rộng suy nghĩ | 3. Việc tiếp tục tìm kiếm nghi vấn là chìa khóa trưởng thành | 4. Việc có nghi vấn là “biểu hiện của hứng thú”
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+私たちはなぜ観光をしたくなるのでしょうか。細かい条件にこだわらないで大胆に述べるな
+らば、それは「変化」を求めるということです。私たちの感覚は同じ刺激を受け続けていると、その強さ、性質、明瞭性などはしだいに弱まります。著しい場合には刺激の感覚が消失することもあり、1<u>こうしたこと</u>を感覚の順応といいます。風呂の湯の熱い温度や腕時計を付けたときの違和感など、初めは鮮明な感覚であっても数分もしないうちに減衰してしまいます。同様のことが日々の体験についてもいえるでしょう。
+(中略)よく言えば慣れてくる、悪く言えば飽きてくるのです。そこで人は新たな刺激、つまり日常に存
+在しない感覚や感動を求めるのです。そのために新しい刺激をもたらすための「変化」が必要になります。変わった珍しいコトやモノを手に入れても、日常生活がベースになっていたのでは「変化」は日常の一部分にしかなりません。より劇的な「変化」を求めるには自らが「変化」の中へ入る、すなわち日常と離れた場所へ移動することでそれは達成されます。自分の家の近所へ移動した程度ではそれほどの変化は得られません。遠くへ離れれば離れるほと、見知らぬ町並みや自然の風景、聞き慣れない言葉や音楽、初めての味や香りなどが立ち表れてくるのです。外国で異文化に接するとき、この「変化」は最大になり、自分自身を除く周囲のすべてが「変化」した状態となるのです。
+(堀川紀年・石川雄二・前田弘編『国際観光学を学ぶ人のために』による)
+(注1) 大胆に:思い切って (注2) 違和感:いつもと違う感じ
+(注3) 減衰する:ここでは、少しずつ弱くなっていく (注4) もたらす:ここでは、生み出す
+(注5) ベース:土台 (注6) 見知らぬ:見たことがない
+--- Bản dịch tiếng Việt của web ---
+Tại sao chúng ta muốn đi tham quan? Nếu bỏ qua các điều kiện nhỏ thì nói một cách táo bạo, là vì chúng ta mong muốn “sự thay đổi”. Khi các giác quan của chúng ta liên tục nhận những kích thích giống nhau thì những thứ như sức mạnh đó, tính chất, tính rõ ràng đó, … sẽ dần dần suy yếu. Trong trường hợp nghiệm trọng, cảm giác kích thích cũng có thể biến mất. Có thể gọi việc như vậy là sự thích nghi của cảm giác. Chẳng hạn như cảm giác sai sai khi đeo đồng hồ đeo tay hay nhiệt độ của nước nóng trong bồn, dù lúc đầu là một cảm rõ ràng, thì nó cũng sẽ suy giảm trong vòng vài phút. Có thể nói rằng những việc tương tự chúng ta cũng có những trải nghiệm trong cuộc sống hàng ngày.
+(Tóm tắt)
+Nếu nói hay thì thành quen, nói dở thì thành chán. Do đó, con người sẽ tìm kiếm những kích thích mới, tức là những cảm giác hay cảm xúc không tồn tại trong cuộc sống hàng ngày. Do đó, để mang lại những kích thích mới thì cần phải “thay đổi”. Ngay cả khi bạn sở hữu được những điều hoặc những thứ kỳ lạ khác biệt, thì vì cuộc sống thường nhật sẽ trở thành nền móng nên rồi thì những “thay đổi” cũng sẽ trở thành một phần của cuộc sống thường ngày. Để tìm kiếm sự thay đổi mạnh mẽ hơn, bạn có thể đạt được điều đó bằng cách chính bản thân sẽ vào trong “sự thay đổi”, tức là chuyển đến những nơi khác xa cuộc sống thường ngày. Di chuyển đến khu vực lân cận với ngôi nhà của mình không thể tạo ra khác biệt mấy. Bạn càng đi xa, sẽ lại càng có những thứ xuất hiện, như khu phố biết hay cảnh sắc tự nhiên chưa từng biết tới, những từ ngữ hay âm thanh xa lạ, những mùi vị và mùi hương. Khi tiếp xúc với những nền văn hóa khác nhau ở nước ngoài, sự thay đổi này là lớn nhất, toàn bộ mọi thứ bao quanh bạn ngoài trừ bản thân bạn đều ở trạng thái “thay đổi”
+--- Câu 63 ---
+Câu đề: 1<u>こうしたこと</u>とは、どのようなことか。
+  1. 与えられる刺激が弱まると、その感じ方も弱まること
+  2. 刺激を受ける回数が減ると、その刺激に反応しなくなること
+  3. 同一の刺激を受けていると、その刺激を感じにくくなること
+  4. 強弱の違う刺激を受けていると、その違いを感じなくなること
+ĐÁP ÁN CHÍNH THỨC: 3 (同一の刺激を受けていると、その刺激を感じにくくなること)
+Web dịch câu hỏi: Việc này là việc như nào?
+Web lời giải ngắn: Đáp án đúng là ③: Nếu nhận được cùng một sự kích thích, sẽ khó mà cảm nhận được sự kích thích đó.
+Web dịch phương án: 1. khi sự kích thích được gây ra yêu đi, cách cảm nhận điều đó cũng kém đi | 2. Nếu số lần nhận được sự kích thích giảm đi sẽ trở nên không phản ứng với những kích thích đó | 3. Nếu nhận được cùng một sự kích thích, sẽ khó mà cảm nhận được sự kích thích đó | 4. Việc nhận được kích thích khác nhau mạnh nhẹ sẽ cảm nhận được sự khác nhau đó
+--- Câu 64 ---
+Câu đề: 筆者によると、なぜ人々は観光したいと思うのか。
+  1. 日常生活の中に「変化」を取り入れたいから
+  2. 日常生活では感じられない「変化」を求めるから
+  3. 新しい自分に生まれ変わるために「変化」が必要だから
+  4. 日常生活の良さを再確認するために「変化」がほしいから
+ĐÁP ÁN CHÍNH THỨC: 2 (日常生活では感じられない「変化」を求めるから)
+Web dịch câu hỏi: Theo tác giả, tại sao mọi người lại suy nghĩ muốn tham quan?
+Web lời giải ngắn: Đáp án đúng là ②: Vì tìm kiếm sự “thay đổi”, cái mà không thể cảm nhận trong cuộc sống thường ngày.
+Web dịch phương án: 1. Muốn đưa sự thay đổi vào trong cuộc sống thường nhật | 2. Vì tìm kiếm sự “thay đổi”, cái mà không thể cảm nhận trong cuộc sống thường ngày | 3. vì cần “sự thay đổi” để lột xác mới bản thân | 4. muốn “thay đổi” để xác nhận lại chất lượng của cuộc sống hàng ngày
+--- Câu 65 ---
+Câu đề: 以下の例のうち、旅行者にとって「変化」が最大になるのはどれか。
+  1. 文化の異なる国へ、知人と旅行したとき
+  2. 文化の異なる国へ、一人で初めて旅行したとき
+  3. 文化の異なる国へ旅行してから、日常へ戻ってきたとき
+  4. 文化の異なる国へ旅行することが、自身の日常になったとき
+ĐÁP ÁN CHÍNH THỨC: 2 (文化の異なる国へ、一人で初めて旅行したとき)
+Web dịch câu hỏi: Trong những ví dụ dưới đây, đối với khách du lịch, “sự thay đổi” lớn nhất là cái nào?
+Web lời giải ngắn: Đáp án đúng là ②: khi đi du lịch lần đầu tiên một mình đến đất nước khác biệt về văn hóa.
+Web dịch phương án: 1. khi đi du lịch với người quen đến với đất nước khác biệt về văn hóa | 2. khi đi du lịch lần đầu tiên một mình đến đất nước khác biệt về văn hóa | 3. Sau khi đi du lịch đến đất nước khác nhau về văn hóa và trở lại thường ngày | 4. việc đi du lịch đến đất nước khác biệt về văn hóa trở thành điều thường ngày của bản thân
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)
+「自分を出せない」と言う人が多い。本当はこんなことを思っているのに、それを口に出せない、
+表現できないのが不満なのである。
+1<u>こういう人</u>が強く惹かれるのが、「ありのままの自分」という言葉である。心のことや人間関係
+に関する本などを読んでみても、「ありのまま」でふるまうこと、生きることがどれほどすばらしいかと書かれているので、ますますそれに憧れてしまうようである。
+けれども、人は、他の人との関係を生きる限り、つまりこの社会の中で生きる限り、「ありの
+ままの自分」でいることを制限されるのはやむを得ないことなのである。
+(中略)好むと好まざるにかかわらず、社会を維持するために秩序が必要であり、その結果、そこ
+に生きる個々人がさまざまに制約を受けるのは当たり前のことと考えなければならない。
+私たちは小さい頃から<u>2「社会的な自己」</u>というものを形成していく。こういう場面ではこのよう
+にふるまわなければならない、といったことを学習させられる。校長先生の前ではこのようにしていなさい、初対面の人の前ではこのようにふるまいなさい、と。このようなことを学習していないと、つまり「ありのまま」でいると、社会に適応できない仕組みになっているのだ。
+しかし、その社会的な自己、さまざまな場面でいろいろな自分を出すことが、何か嘘の自分である
+かのように思ってしまう人もいるわけだ。そこには何かしら勘違いがある。人と人との関係には必ず役割というものがあって、その役割を学び、生きることこそが必要不可欠なのである。
+(すがのたいぞう『こころがホッとする考え方』による)
+(注1) ふるまう:行動する (注2) 生きる限り:生きている間は
+(注3) 好むと好まざるにかかわらず:好むか好まないかに関係なく (注4) 秩序:決まり
+(注5) 制約を受ける:制限される (注6) 適応する:合う
+--- Bản dịch tiếng Việt của web ---
+Có nhiều người nói rằng “tôi không thể thể hiện bản thân mình ra ngoài”. Họ bất mãn khi bản thân luôn nghĩ như thế này ấy vậy mà lại không thể thốt nó ra miệng, không thể diễn đạt nó ra được.
+Điều thu hút mạnh mẽ kiểu người như này là cụm từ “Bản thân vốn có”. Dù  chúng ta có thử đọc những cuốn sách liên quan đến tâm hồn hay quan hệ con người, thì sách luôn viết rằng việc cư xử  và sống “như bản tính vốn có/sống thật là chính mình” thì sẽ tuyệt vời biết bao nhiêu nên có vẻ như là họ ngày càng khát khao điều đó. (khát khao được sống là chính mình, cư xử bằng bản chất thật, suy nghĩ thật của mình)
+Tuy nhiên, chừng nào con người còn sống trong mối quan hệ với người khác, nghĩa là chừng nào còn sống trong xã hội này, thì việc bị hạn chế sống  “theo con người thật” là điều khó tránh khỏi/dù không thích cũng đành làm phải.
+(Tóm tắt)
+Cho dù thích hay không thì trật tự là cần thiết để duy trì xã hội, kết quả là cá nhân mỗi người sống ở đó phải suy nghĩ rằng việc mình chịu vô số những hạn chế quy tắc là chuyện đương nhiên.
+Chúng ta từ bé đã hình thành lên thứ gọi là “bản thân mang tính xã hôi”. Bạn bị bắt phải học những thứ kiểu như là phải cư xử như thế này trong những tình huống như thế này. Hãy  làm như thế này trước mặt hiệu trưởng, hãy cư xử như thế này trước mặt những người bạn gặp lần đầu. Nếu bạn không học những điều này, tức là bạn sống với “cái tôi vốn có/bản thân vốn có của mình” thì bạn sẽ không thể thích ứng với xã hội.
+Tuy nhiên, thành ra cũng có những người cho rằng việc thể hiện “bản thân mang tính xã hội” , thể hiện bản thân theo vô số phiên bản trong các trường hơp khác nhau thì có gì đó là một “cái tôi dối trá”. Có một số hiểu lầm này nọ ở đó. Trong mối quan hệ giữa người với người luôn có cái gọi là vai trò, nên điều cần thiết không thể thiếu được là phải học và sống trong vai trò đó. (đoạn này có nghĩa là nếu không sống với cái tôi mang tính xã hội thì ko thể hoàn thành vai trò của bản thân)
+--- Câu 66 ---
+Câu đề: 1<u>こういう人</u>とはどのような人か。
+  1. 個性的な表現ができないことが不満な人
+  2. 言いたいことを伝えられないことが不満な人
+  3. 言いたいことを理解してもらえないことが不満な人
+  4. 思いを表現しなければならないことが不満な人
+ĐÁP ÁN CHÍNH THỨC: 2 (言いたいことを伝えられないことが不満な人)
+Web dịch câu hỏi: Người như này là người như nào?
+Web lời giải ngắn: Đáp án đúng là ②: người bất mãn với việc không thể truyền tải điều bản thân muốn nói.
+Web dịch phương án: 1. người bất mãn với việc không thể diễn đạt mang tính cá tính | 2. người bất mãn với việc không thể truyền tải điều bản thân muốn nói | 3. người bất mãn với việc không được hiểu những điều muốn nói | 4. người bất mãn với việc phải thể hiện suy nghĩ
+--- Câu 67 ---
+Câu đề: 2<u>「社会的な自己」</u>とはどういうものか。
+  1. 自分より他人の人を思いを尊重する自分
+  2. 社会のために役立つことができる自分
+  3. どんな場面でも自分らしさが出せる自分
+  4. 場面に応じて適切な態度をとれる自分
+ĐÁP ÁN CHÍNH THỨC: 4 (場面に応じて適切な態度をとれる自分)
+Web dịch câu hỏi: Về “Bản thân mang tính xã hội” là thế nào?
+Web lời giải ngắn: Đáp án đúng là ④: bản thân mà có thể bày tỏ thái độ phù hợp ứng với mỗi tình huống.
+Web dịch phương án: 1. bản thân suy nghĩ và tôn trọng người khác hơn là bản thân mình | 2. bản thân có thể giúp ích cho xã hội | 3. bản thân mà có thể thể hiện cái chất riêng của mình trong bất cứ tình huống nào | 4. bản thân mà có thể bày tỏ thái độ phù hợp ứng với mỗi tình huống
+--- Câu 68 ---
+Câu đề: 「ありのままの自分」について、筆者はどのように考えているか。
+  1. 嘘の自分を演じるよりは「ありのままの自分」でいたほうがいい。
+  2. 人との関係を保てるなら、「ありのままの自分」でいることが許される。
+  3. 「ありのままの自分」でいては、社会の中で役割を果たすことができない。
+  4. 「ありのままの自分」を知らなければ、社会の中での自分の役割も分からない。
+ĐÁP ÁN CHÍNH THỨC: 3 (「ありのままの自分」でいては、社会の中で役割を果たすことができない。)
+Web dịch câu hỏi: Về “bản thân vốn có”, tác giả suy nghĩ như nào?
+Web lời giải ngắn: Đáp án đúng là ③: “Sống với cái tôi vốn có/sống thật với chính mình” thì ko thể hoàn thành vai trò của mình trong xã hội.
+Web dịch phương án: 1. Nên sống là chính mình thay vì phải diễn một cái tôi dối trá | 2. Được phép sống là chính mình nếu có thể duy trì quan hê với người khác | 3. “Sống với cái tôi vốn có/sống thật với chính mình” thì ko thể hoàn thành vai trò của mình trong xã hội | 4. nếu không biết về “mình sống bản năng” cũng sẽ không hiểu được vai trò của bản thân trong xã hội
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

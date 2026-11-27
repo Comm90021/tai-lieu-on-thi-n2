@@ -1,0 +1,163 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2019 (n2-2019-12)
+
+##### Mondai 4: 文脈規定 / Điền từ theo ngữ cảnh
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 14 ---
+Câu đề: 今日は残業で疲れていて夕食を作るのが( )だから、外で食べて帰ろうと思う。
+  1. 余計
+  2. 面倒
+  3. 過剰
+  4. 無力
+ĐÁP ÁN CHÍNH THỨC: 2 (面倒)
+Web dịch câu hỏi: Hôm nay mệt mỏi vì làm thêm, việc làm bữa tối thật khó khăn nên tôi nghĩ sẽ ăn bên ngoài xong mới trở về nhà
+Web lời giải ngắn: Đáp án đúng là ②: phiền phức, phức tạp.
+Web dịch phương án: 1. dư thừa | 2. phiền phức, phức tạp | 3. thái quá, quá độ | 4. bất lực, không có thể lực
+--- Câu 15 ---
+Câu đề: この犬のロボットは動きが自然で、まるで( )の犬のようだ。
+  1. 本物
+  2. 現状
+  3. 事実
+  4. 正式
+ĐÁP ÁN CHÍNH THỨC: 1 (本物)
+Web dịch câu hỏi: Robot chú chó này hoạt động tự nhiên, giống hệt như chú chó thật
+Web lời giải ngắn: Đáp án đúng là ①: hàng thật, vật thật.
+Web dịch phương án: 1. hàng thật, vật thật | 2. tình trạng hiện tại | 3. sự thật, có thật | 4. chính thức
+--- Câu 16 ---
+Câu đề: 山下先輩は私の( )で、いつか山下先輩のようになりたいと思っている。
+  1. あこがれ
+  2. 望み
+  3. 願い
+  4. 夢
+ĐÁP ÁN CHÍNH THỨC: 1 (あこがれ)
+Web dịch câu hỏi: Vì tiền bối Yamashita là thần tượng của tôi nên tôi luôn nghĩ muốn trở thành như tiền bối Yamashita
+Web lời giải ngắn: Đáp án đúng là ①: thần tượng, ngưỡng mộ.
+Web dịch phương án: 1. thần tượng, ngưỡng mộ | 2. hy vọng | 3. ước nguyện | 4. ước mơ
+--- Câu 17 ---
+Câu đề: 今日会社で京都支社から東京本社への( )を命じられ、今月末に東京へ引っ越すことになった。
+  1. 移行
+  2. 転職
+  3. 転勤
+  4. 移住
+ĐÁP ÁN CHÍNH THỨC: 3 (転勤)
+Web dịch câu hỏi: Hôm nay được chỉ thị ở công ty chuyển việc đến trụ sở Tokyo từ chi nhánh Kyoto, đã quyết định sẽ chuyển nhà đến Tokyo vào cuối tháng này
+Web lời giải ngắn: Đáp án đúng là ③: chuyển việc.
+Web dịch phương án: 1. chuyển đổi | 2. chuyển việc (chuyển hẳn sang việc khác, công ty khác) | 3. chuyển việc | 4. di cư
+--- Câu 18 ---
+Câu đề: この辺りの農家は、無農薬で野菜を( )しています。
+  1. 制作
+  2. 栽培
+  3. 養成
+  4. 製造
+ĐÁP ÁN CHÍNH THỨC: 2 (栽培)
+Web dịch câu hỏi: Nhà nông của khu vực này đang trồn rau không có thuốc trừ sâu
+Web lời giải ngắn: Đáp án đúng là ②: trông trọt.
+Web dịch phương án: 1. chế tác, sáng tạo, tạo ra | 2. trông trọt | 3. đào tạo (chuyên môn) | 4. chế tạo, sản xuất
+--- Câu 19 ---
+Câu đề: 彼は私の意見に対して何も言わなかったが、( ) ことで同意を示してくれた。
+  1. ふりむく
+  2. にらむ
+  3. かがむ
+  4. うなずく
+ĐÁP ÁN CHÍNH THỨC: 4 (うなずく)
+Web dịch câu hỏi: Anh ấy không nói gì với ý kiến của tôi, đã thể hiện sự đồng tình bằng việc gật đầu
+Web lời giải ngắn: Đáp án đúng là ④: gật đầu.
+Web dịch phương án: 1. quay lại, ngoảnh lại | 2. lườm, liếc | 3. khom, cúi, cong (lưng) | 4. gật đầu
+--- Câu 20 ---
+Câu đề: 机の上がいろいろな物で( )しているから、早くきれいに片付けよう。
+  1. きちんと
+  2. ぼんやり
+  3. ごちゃごちゃ
+  4. きょろきょろ
+ĐÁP ÁN CHÍNH THỨC: 3 (ごちゃごちゃ)
+Web dịch câu hỏi: Trên ghế vì đang bừa bộn nhiều đồ nên hãy dọn dẹp nhanh gọn lại
+Web lời giải ngắn: Đáp án đúng là ③: lải nhải, lộn xộn.
+Web dịch phương án: 1. cẩn thận | 2. mờ mờ, không rõ, mung lung | 3. lải nhải, lộn xộn | 4. ngơ ngác, đảo mắt lia lịa, nhìn ngang nhìn dọc
+##### Mondai 5: 言い換え類義 / Từ đồng nghĩa
+Lời dẫn: ____の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。
+--- Câu 21 ---
+Câu đề: この仕事はとても<u>ハード</u>だ。
+  1. 楽しい
+  2. 簡単だ
+  3. 大変だ
+  4. 新しい
+ĐÁP ÁN CHÍNH THỨC: 3 (大変だ)
+Web dịch câu hỏi: Công việc này rất vất vả
+Web lời giải ngắn: Đáp án đúng là ③: vất vả.
+Web dịch phương án: 1. vui vẻ | 2. đơn giản | 3. vất vả | 4. mới
+--- Câu 22 ---
+Câu đề: その話を聞いて<u>動揺</u>した。
+  1. うれしくなった
+  2. 不安になった
+  3. 不満に思った
+  4. 面白いと思った
+ĐÁP ÁN CHÍNH THỨC: 2 (不安になった)
+Web dịch câu hỏi: Sau khi nghe câu chuyện đó tôi đã bất an
+Web lời giải ngắn: Đáp án đúng là ②: đã trở nên bất an.
+Web dịch phương án: 1. đã trở nên vui | 2. đã trở nên bất an | 3. đã nghĩ một cách bất mãn | 4. đã nghĩ là thú vị
+--- Câu 23 ---
+Câu đề: 早く<u>引き返した</u>ほうがいい。
+  1. 払った
+  2. 直した
+  3. 戻った
+  4. 答えた
+ĐÁP ÁN CHÍNH THỨC: 3 (戻った)
+Web dịch câu hỏi: Nên quay trở lại sớm
+Web lời giải ngắn: Đáp án đúng là ③: trở lại.
+Web dịch phương án: 1. trả | 2. sửa chữa | 3. trở lại | 4. đã trả lời
+--- Câu 24 ---
+Câu đề: 機能を<u>一層</u>強化したい。
+  1. すぐに
+  2. 少し
+  3. できるだけ
+  4. もっと
+ĐÁP ÁN CHÍNH THỨC: 4 (もっと)
+Web dịch câu hỏi: Muốn tăng cường tính năng hơn nữa
+Web lời giải ngắn: Đáp án đúng là ④: hơn.
+Web dịch phương án: 1. ngay | 2. một chút | 3. nhiều nhất có thể | 4. hơn
+--- Câu 25 ---
+Câu đề: 急にひどい頭痛がしてきたので、<u>かかりつけ</u>の病院に行った。
+  1. いつも行く
+  2. 休日も開いている
+  3. 近くの
+  4. 専門の
+ĐÁP ÁN CHÍNH THỨC: 1 (いつも行く)
+Web dịch câu hỏi: Vì đột nhiên đau đầu dữ dội nên đã đi đến bệnh viện quen
+Web lời giải ngắn: Đáp án đúng là ①: hay đi.
+Web dịch phương án: 1. hay đi | 2. ngày nghỉ cũng mở | 3. gần | 4. chuyên môn
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

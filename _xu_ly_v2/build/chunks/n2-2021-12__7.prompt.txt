@@ -1,0 +1,204 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2021 (n2-2021-12)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4 から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)次の文章は、ある小学校の先生が自分のクラスについて書いたものである。
+5 年生を受け持った時の 5 月、T 男はつぶやいた。「僕はやりたくないなあ。
+だって、どうせ僕にはいいところなんてないもん」。クラスの友達の「いいところ探し」をしようと提案した時のことだ。
+クラス替えをしたばかりで、まだ子ども同士の関係が深まっていない時期である。友
+達のことを知ってほしい、長所を見つける目を持ってほしい、という意図で提案した。T男のつぶやきを聞き、自信をつけさせるチャンスになるかもしれない、と考えた。
+「その人のいいところや、良さを見つけた場面などを書きましよう」と全員の名前を
+書いたプリントを配布した。プリントを前に、ニコニコしながら書く子、友達の顔をちらちらと見て書く子、難しい顔で考え込む子など様々だ。それでも表情を見ているだけで、子どもたちが一生懸命友達の良さを見つけようとしている様子が伝わってきた。
+T男を見ると、全く書けていない。小声で伝えた。「T男くんの良いところを書いて
+くれている人がたくさんいるよ」「うそだー」「うそじゃないよ。習字がうまいとか、係の仕事をちゃんとやっているとか」。聞いてまんざらでもないといった表情である。続きを翌週までに仕上げておくことにした。T男も全員分の長所の記入ができた。
+提出されたものをまとめ、冊子にして配布した。自分の長所について書かれたもの
+を読んでいる子供たちは、T 男を含め誰もが、照れくさいけれどうれしい、といった表情だった。
+(注1)つぶやく:小さな声でひとりごとを言う
+(注2)まんざらでもない:必ずしも嫌ではない
+--- Bản dịch tiếng Việt của web ---
+Đoạn văn sau đây được viết bởi một giáo viên tiểu học về lớp của mình.
+Tháng Năm khi tôi nhận lớp Năm, cậu bé T đã lẩm bẩm: "Em không muốn làm đâu, đằng nào em cũng chẳng có điểm tốt gì." Đó là khi tôi đề nghị cả lớp cùng nhau "tìm điểm tốt của bạn bè".
+Đó là thời điểm vừa mới chuyển lớp, mối quan hệ giữa các em vẫn chưa sâu sắc. Tôi đề nghị như vậy với ý muốn các em hiểu nhau hơn, rèn luyện khả năng nhìn ra ưu điểm của người khác. Tôi nghĩ rằng "lắng nghe lời lẩm bẩm của T có thể là cơ hội để em ấy có thêm tự tin".
+Tôi phát cho mỗi em một tờ giấy in tên tất cả mọi người và dặn: "Hãy viết ra những điểm tốt và những khoảnh khắc các em thấy bạn mình tốt bụng." Trước tờ giấy, có em vừa cười vừa viết, có em liếc nhìn mặt bạn bè rồi viết, có em lại cau mày suy nghĩ. Dù vậy, chỉ cần nhìn biểu cảm của các em, tôi cũng cảm nhận được sự cố gắng hết mình của các em để tìm ra những điểm tốt của bạn bè.
+Nhìn sang T, em hoàn toàn không viết gì. "Có rất nhiều bạn viết về điểm tốt của em đấy." "Xạo đó!" "Không phải đâu. Ví dụ như bạn khen em viết chữ đẹp này, hay làm việc được giao rất nghiêm túc này." Dù nghe vậy, vẻ mặt em vẫn không hẳn là vui. Chúng tôi quyết định sẽ cùng nhau hoàn thành trước tuần sau. Cuối cùng, T cũng đã viết được những điểm tốt của tất cả các bạn.
+Tôi tập hợp những bài đã nộp lại và đóng thành một cuốn sách nhỏ phát cho các em. Những đứa trẻ đọc những điều được viết về điểm tốt của mình, bao gồm cả T, tất cả đều có vẻ ngại ngùng nhưng đâu đó lại ánh lên niềm vui.
+(Chú thích 1) つぶやく (tsubuyaku): Lẩm bẩm, nói nhỏ một mình
+57) Tại sao cậu bé T lại không muốn tham gia trò chơi "tìm điểm tốt", như câu "Em không muốn làm đâu" đã thể hiện?
+Vì em không thể tìm thấy điểm tốt của chính mình.
+Vì em ngại viết về những điểm tốt của bản thân.
+Vì em thấy khó khăn trong việc tìm ra điểm tốt của bạn bè.
+Vì em vẫn chưa hiểu rõ về bạn bè.
+58) Trò chơi "tìm điểm tốt" được thực hiện như thế nào?
+Viết tên những người bạn có điểm tốt vào tờ giấy thầy cô phát và nộp lại.
+Viết tên tất cả các bạn trong lớp và những điểm tốt của họ vào tờ giấy thầy cô phát và nộp lại.
+Viết điểm tốt của từng người vào tờ giấy có tên tất cả các bạn trong lớp và nộp lại cho thầy cô.
+Viết về những người bạn có điểm tốt vào tờ giấy có tên tất cả các bạn trong lớp và nộp lại cho thầy cô.
+59) Mục đích của trò chơi "tìm điểm tốt" là gì?
+Để mọi người biết về những điểm tốt của T và giúp T hòa nhập vào lớp mới.
+Để tất cả các bạn trong lớp hiểu nhau hơn và học cách công nhận những điểm tốt của nhau.
+Để tìm ra những điểm tốt của bạn bè mà trước đây không ai nhận ra, viết ra và kể trước lớp.
+Bằng cách tìm kiếm và viết ra những điểm tốt của bạn bè, để nhận ra những điều mình còn thiếu sót.
+--- Câu 57 ---
+Câu đề: 「<u>僕はやりたくないなあ</u>」とあるが、T男はなぜ「いいところ探し」をやりたくないと言ったのか。
+  1. 自分自身の長所が見つけられないから。
+  2. 自分の良さを書くのが恥ずかしいから。
+  3. 友達の長所を見つけるのは難しいから。
+  4. 友達のことがまだよくわからないから。
+ĐÁP ÁN CHÍNH THỨC: 1 (自分自身の長所が見つけられないから。)
+Web dịch câu hỏi: T-o không muốn làm "tìm điểm tốt" vì không tìm được điểm tốt của chính mình.
+Web lời giải ngắn: Đáp án đúng là ①: 自分自身の長所が見つけられないから。. Chọn 1: 自分自身の長所が見つけられないから.
+--- Câu 58 ---
+Câu đề: 「いいところ探し」は、どのようにするのか。
+  1. 先生からもらった紙に、いいところのある友達の名前を書いて提出する。
+  2. 先生からもらった紙に、クラス全員の名前といいところを書いて提出する。
+  3. クラス全員の名前のある紙に、一人ひとりの長所を書いて、先生に提出する。
+  4. クラス全員の名前のある紙に、長所がある友達について書いて、先生に提出する。
+ĐÁP ÁN CHÍNH THỨC: 3 (クラス全員の名前のある紙に、一人ひとりの長所を書いて、先生に提出する。)
+Web dịch câu hỏi: "Tìm điểm tốt": viết điểm tốt của từng bạn lên tờ giấy có tên cả lớp rồi nộp cho cô.
+Web lời giải ngắn: Đáp án đúng là ③: クラス全員の名前のある紙に、一人ひとりの長所を書いて、先生に提出する。. Chọn 3: クラス全員の名前のある紙に、一人ひとりの長所を書いて、先生に提出する.
+--- Câu 59 ---
+Câu đề: 「いいところ探し」の目的は何か。
+  1. T男のいいところをみんなに知ってもらい、T男が新しいクラスに馴染むようにすること
+  2. クラスのみんなが互いに他の友達のことを知り、いいところを認め合うようにすること
+  3. 誰も気づいていなかった友達の長所を見つけて書き、クラスの前で話せるようにすること
+  4. 友達のいいところを探して書くことで、自分に足りなかったことに気づくようにすること
+ĐÁP ÁN CHÍNH THỨC: 2 (クラスのみんなが互いに他の友達のことを知り、いいところを認め合うようにすること)
+Web dịch câu hỏi: Mục đích: để cả lớp biết về nhau và công nhận điểm tốt của nhau.
+Web lời giải ngắn: Đáp án đúng là ②: クラスのみんなが互いに他の友達のことを知り、いいところを認め合うようにする こと. Chọn 2: クラスのみんなが互いに他の友達のことを知り、いいところを認め合うようにすること.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+作り声は「本当の自分の姿を出したくない」という思いの表れでもあります。(中略)日本には、話す人が違ってもまるで同じ人であるかのような「職業声」があります。そ
+の仕事に就く人は「自分はこんな声にならないといけない」と思い込んでいるかのようです。特に接客業や営業職に多く見られる職業声は、まるで声をマニュアルや制服と同じように扱っているように感じます。自分の本来の声を職業声で覆ってしまうことで、「仕事を言われたとおりにやっていますよ」「自分はこの仕事をする人になりきっていますよ」と暗に示しているのです。自分の個性を消してうわべの職業声で話すことは、厳しい見方をすれば、人間対人間の場面で、個人を放棄しているとも言えますね。個人の
+放棄は責任の放棄ともたやすく繋がります。
+制服を着てしまうと組織の一員となって個人は消える。職業声も同じです。仕事に個性
+などいらないということでしょうか。しかし一日の三分の一は仕事をしているわけですから、その時間を制服のような借り物の声で話すことは、気楽ではあるかもしれないけれど、心身には大きな負担であろうと思います。
+(注1) 接客業: 飲食店やホテルなどで客に接する職業
+(注2) うわべの: 表面的な (注3) 放棄する: 捨てる
+--- Bản dịch tiếng Việt của web ---
+Đoạn văn sau đây là một phần của bài báo.
+Ở Nhật Bản, có một thứ gọi là "giọng nghề" mà dù người nói là ai thì nghe cũng gần như giống hệt nhau. Những người làm công việc đó dường như tự nhủ rằng "mình phải có giọng nói như thế này".
+Đặc biệt, giọng nghề thường thấy ở những người làm trong ngành dịch vụ khách hàng và kinh doanh giống như là một cuốn sổ tay giọng nói hay một bộ đồng phục vậy. Bằng cách che đậy giọng nói vốn có của mình bằng giọng nghề, họ ngầm thể hiện rằng "tôi đang làm việc đúng như những gì được yêu cầu" hay "tôi đang hóa thân thành một người yêu thích công việc này". Nếu nhìn nhận một cách nghiêm khắc, việc đánh mất cá tính của bản thân và nói bằng giọng nghề giả tạo có thể được xem là sự từ bỏ bản thân trong mối quan hệ giữa người với người. Sự từ bỏ cá nhân dễ dàng dẫn đến sự từ bỏ trách nhiệm.
+Khi mặc đồng phục, người ta trở thành một thành viên của tổ chức và cá nhân sẽ biến mất. Giọng nghề cũng tương tự. Có lẽ người ta nghĩ rằng công việc không cần đến cá tính. Tuy nhiên, vì một ngày có đến một phần ba thời gian là dành cho công việc, việc nói bằng một giọng điệu vay mượn như đồng phục có lẽ có thể thoải mái, nhưng tôi nghĩ nó sẽ là một gánh nặng lớn cho cả tinh thần và thể chất.
+(Chú thích 1) 接客業: Ngành dịch vụ khách hàng, nghề tiếp xúc với khách hàng (như nhà hàng, khách sạn)
+(Chú thích 2) うわべの: Bề ngoài, nông cạn, hời hợt
+60) Theo tác giả, tại sao mọi người lại sử dụng "giọng nghề"?
+Vì họ nghĩ rằng mình sẽ được khen nếu làm việc giỏi.
+Vì họ muốn người khác nghĩ rằng họ đã quen với công việc.
+Vì họ không muốn bị cho là không phù hợp với công việc đó.
+Vì họ nghĩ rằng có thể hình dung rõ ràng hơn về công việc trong tâm trí.
+61) Tác giả nghĩ như thế nào về việc nói bằng "giọng nghề"?
+Mối liên kết giữa người với người sẽ trở nên mạnh mẽ hơn.
+Họ sẽ mất lòng tin ở người khác.
+Họ sẽ mất tự tin vào công việc.
+Họ sẽ đánh mất bản thân mình như một cá nhân.
+--- Câu 60 ---
+Câu đề: 筆者は、人々がなぜ「職業声」を使うと思っているか。
+  1. 自分が仕事をするうえで求められていると思っているから。
+  2. 自分が仕事に向いていると思われたいから。
+  3. 自分がその仕事に合わないと思われたくないから。
+  4. 自分の中で仕事のイメージを明確にできると思っているから。
+ĐÁP ÁN CHÍNH THỨC: 1 (自分が仕事をするうえで求められていると思っているから。)
+Web dịch câu hỏi: Tác giả cho rằng người ta dùng "giọng nghề nghiệp" vì nghĩ mình được yêu cầu như vậy khi làm việc.
+Web lời giải ngắn: Đáp án đúng là ①: 自分が仕事をするうえで求められていると思っているから。. Chọn 1: 自分が仕事をするうえで求められていると思っているから.
+--- Câu 61 ---
+Câu đề: 「職業声」で話すことについて、筆者はどのように考えているか。
+  1. 人との繋がりがなくなってしまう。
+  2. 人に信用されなくなってしまう。
+  3. 仕事に対する自身を失ってしまう。
+  4. 個人としての自分を消してしまう。
+ĐÁP ÁN CHÍNH THỨC: 4 (個人としての自分を消してしまう。)
+Web dịch câu hỏi: Nói bằng "giọng nghề nghiệp" làm mất bản thân với tư cách cá nhân.
+Web lời giải ngắn: Đáp án đúng là ④: 個人としての自分を消してしまう。. Chọn 4: 個人としての自分を消してしまう.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)
+数年前、家を引っ越した。50 年住み慣れた小さな家だったが、いざ引っ越しとなると、使っていない道具がごろごろ出てきて、あらためてものの多さにびっくりした。道具にしろ、本にしろずいぶん多量に所有していて、これを使いこなし、読みつくすには多量の時間がかかる。あと何年生きられるだろうと人生を逆算してみて、1<u>この物量はムダだな</u><u>あ</u>と引っ越しのトラックの助手席で考えた。
+私は世間の人よりはものの所有欲が強いとは思っていない。むしろものをもたないほうと思っているが、それでもものが多過ぎるのである。
+昔、「預かりものの思想」と言った人がいる。人はぽつんと生まれて、ぷつんと消えていく。家や土地、道具にしても、いくら自分の所有だと励んでみても、死んでしまえばもっていけない。いずれは世の中に返していかなければならない。このわずかな人生の時間の中で、2<u>それ</u>を楽しむしかないのだ。空気や水と同じように、土地も家も道具も、あらゆる諸物は世の中から預かって、生きている間だけ借りているのだ、という考えだった。たしかに、私たちはものへの所有欲が強い。車をもつ、家をもつ、高級プランド品をもつ、携帯電話をもつ、コンビューターをもつ、所有することで満足感を得ている。しかし、所有欲をふくらませるには、どこかで限界があるだろう。「預かりものの思想」は、そういう物欲にかられる私たちに冷水をかける思想だった。
+(注1)使いこなす:ここでは、すべて使う
+(注2)読みつくす:すべて読む
+(注3)物欲にかられる:物欲を抑えられなくなる
+--- Bản dịch tiếng Việt của web ---
+Một vài năm trước, tôi đã chuyển nhà. Đó là một ngôi nhà nhỏ mà tôi đã sống trong 50 năm, nhưng khi chuyển nhà, tôi bất ngờ khi thấy vô số đồ đạc không dùng đến chất đống, và lại một lần nữa giật mình trước số lượng đồ mình tích trữ. Dụng cụ cũng như sách, tôi sở hữu quá nhiều đến mức sẽ tốn cả đời mới dùng hết và đọc hết chúng. Ngồi trên ghế phụ xe tải chuyển nhà, tôi tính ngược lại xem mình còn sống được bao nhiêu năm nữa rồi chợt nghĩ: "①Đống đồ này thật lãng phí!".
+Tôi không nghĩ mình tham lam hơn người khác trong việc sở hữu đồ đạc. Thậm chí tôi luôn nghĩ mình là người sống tối giản, vậy mà đồ đạc vẫn nhiều quá mức cần thiết.
+Ngày trước có người đề xướng "Tư tưởng đồ vật giữ hộ". Con người sinh ra đơn độc và cũng ra đi đột ngột. Dù có cố gắng khăng khăng rằng mình sở hữu nhà cửa, đất đai hay đồ dùng, khi chết đi cũng chẳng mang theo được. Tất cả rồi sẽ phải trả lại cho thế gian. Trong quãng đời ngắn ngủi này, ②chúng ta chỉ có cách tận hưởng chúng mà thôi. Giống như không khí hay nước, đất đai, nhà cửa, đồ dùng - tất cả đều chỉ là tạm nhận từ thế gian, chỉ mượn trong khoảng đời ta sống mà thôi. Quả thực, chúng ta luôn khao khát sở hữu: xe hơi, nhà cửa, hàng hiệu, điện thoại, máy tính... Sở hữu chúng mang lại cho ta cảm giác thỏa mãn. Nhưng ham muốn chiếm hữu ắt sẽ có giới hạn.
+"Tư tưởng đồ vật giữ hộ" chính là liều thuốc hạ nhiệt cho lòng tham vật chất của chúng ta.
+いざ - khi bắt đầu thực sự
+62) Tại sao tác giả nghĩ "①đống đồ thật phí hoài"?
+Vì thời gian còn lại không đủ để dùng hết mọi thứ
+Vì phải mang theo cả đồ không dùng đến khi chuyển nhà
+Vì mất thời gian quý giá để dọn dẹp
+Vì có quá nhiều đồ không dùng nữa
+Thế giới
+Việc vay mượn đồ (vay và cho vay)
+Những thứ đang sở hữu
+Quãng đời ngắn ngủi
+Triết lý "Đồ vật giữ hộ" quan niệm thế nào?
+Phải trả lại tất cả khi còn sống
+Chỉ mượn tạm từ xã hội trong lúc sống
+Dù sở hữu rồi cũng biến mất
+Nên mượn thay vì sở hữu
+--- Câu 62 ---
+Câu đề: 1<u>この物量はムダだなあ</u>とあるが、筆者はなぜそう考えたのか。
+  1. 残された時間ですべてを利用することができないから。
+  2. 使っていない道具も一緒に運ばなければならないから。
+  3. 整理のために人生の貴重な時間がなわれるから。
+  4. 使わなくなったものがたくさんあるから。
+ĐÁP ÁN CHÍNH THỨC: 1 (残された時間ですべてを利用することができないから。)
+Web dịch câu hỏi: "Số lượng này lãng phí" vì thời gian còn lại không đủ để dùng hết.
+Web lời giải ngắn: Đáp án đúng là ①: 残された時間ですべてを利用することができないから。. Chọn 1: 残された時間ですべてを利用することができないから.
+--- Câu 63 ---
+Câu đề: 2<u>それ</u>とは何を指すか。
+  1. 世の中。
+  2. ものの貸し借り。
+  3. 所有しているもの。
+  4. わずかな人生の時間。
+ĐÁP ÁN CHÍNH THỨC: 3 (所有しているもの。)
+Web dịch câu hỏi: それ chỉ những thứ mình sở hữu.
+Web lời giải ngắn: Đáp án đúng là ③: 所有しているもの。. Chọn 3: 所有しているもの.
+--- Câu 64 ---
+Câu đề: 「預かりものの思想」では、ものをどのように考えているか。
+  1. 生きている間にすべて返さなければならない。
+  2. 生きている間だけ世の中から借りている。
+  3. 所有していてもいつかは削えてしまう。
+  4. 所有するより借りたほうがいい。
+ĐÁP ÁN CHÍNH THỨC: 2 (生きている間だけ世の中から借りている。)
+Web dịch câu hỏi: "Tư tưởng đồ nhờ giữ": chỉ mượn từ thế gian trong lúc còn sống.
+Web lời giải ngắn: Đáp án đúng là ②: 生きている間だけ世の中から借りている。. Chọn 2: 生きている間だけ世の中から借りている.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

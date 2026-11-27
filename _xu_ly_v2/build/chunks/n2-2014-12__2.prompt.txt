@@ -1,0 +1,158 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2014 (n2-2014-12)
+
+##### Mondai 3: 語形成 / Tạo từ ghép
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4・から一つ選びなさい。
+--- Câu 11 ---
+Câu đề: この器具は使い方を間違えると、けがをする危険( )がある。
+  1. 素
+  2. 態
+  3. 状
+  4. 性
+ĐÁP ÁN CHÍNH THỨC: 4 (性)
+Web dịch câu hỏi: Dụng cụ này nếu dùng sai cách thì có nguy cơ bị thương.
+Web lời giải ngắn: Đáp án đúng là ④: 性. 危険性（きけんせい）: tính nguy hiểm; 性 là hậu tố.
+--- Câu 12 ---
+Câu đề: この作業は( )経験の人でも簡単にできます。
+  1. 未
+  2. 不
+  3. 少
+  4. 低
+ĐÁP ÁN CHÍNH THỨC: 1 (未)
+Web dịch câu hỏi: Công việc này người chưa có kinh nghiệm cũng làm được dễ dàng.
+Web lời giải ngắn: Đáp án đúng là ①: 未. 未経験（みけいけん）: chưa có kinh nghiệm; 未 là tiền tố.
+--- Câu 13 ---
+Câu đề: このカードは期限( )なので、使うことができません。
+  1. 越え
+  2. 折れ
+  3. 切れ
+  4. 終え
+ĐÁP ÁN CHÍNH THỨC: 3 (切れ)
+Web dịch câu hỏi: Thẻ này đã hết hạn nên không dùng được.
+Web lời giải ngắn: Đáp án đúng là ③: 切れ. 期限切れ（きげんぎれ）: hết hạn.
+--- Câu 14 ---
+Câu đề: これは( )性能のカメラで撮られた映像です。
+  1. 優
+  2. 高
+  3. 良
+  4. 上
+ĐÁP ÁN CHÍNH THỨC: 2 (高)
+Web dịch câu hỏi: Đây là hình ảnh chụp bằng máy ảnh hiệu năng cao.
+Web lời giải ngắn: Đáp án đúng là ②: 高. 高性能（こうせいのう）: hiệu năng cao.
+--- Câu 15 ---
+Câu đề: 森さんは毎日掃除をするらしいが、私は忙しいので一日( )にしている。
+  1. あき
+  2. とり
+  3. おき
+  4. とび
+ĐÁP ÁN CHÍNH THỨC: 3 (おき)
+Web dịch câu hỏi: Nghe nói anh Mori ngày nào cũng dọn dẹp, nhưng tôi bận nên cách một ngày mới làm.
+Web lời giải ngắn: Đáp án đúng là ③: おき. 一日おき: cách một ngày.
+##### Mondai 4: 文脈規定 / Điền từ theo ngữ cảnh
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 16 ---
+Câu đề: 誰にも言えずにずっと悩んでいたが、昨日親友に( )相談してみた。
+  1. 思いきって
+  2. うっかり
+  3. せっかく
+  4. 知らず知らず
+ĐÁP ÁN CHÍNH THỨC: 1 (思いきって)
+Web dịch câu hỏi: Tôi đã phiền não suốt mà không nói với ai nhưng ngày hôm qua tôi thử mạnh dạn bàn bạc với người bạn thân.
+Web lời giải ngắn: Đáp án đúng là ①: mạnh dạn, dứt khoát.
+Web dịch phương án: 1. mạnh dạn, dứt khoát | 2. (quên) khuấy, béng đi mất / sơ ý | 3. mất công, cất công, chẳng mấy khi | 4. bất giác, vô tình
+--- Câu 17 ---
+Câu đề: 原稿に漢字の誤りがあったので、赤のペンで( )した。
+  1. 交換
+  2. 改訂
+  3. 変換
+  4. 訂正
+ĐÁP ÁN CHÍNH THỨC: 4 (訂正)
+Web dịch câu hỏi: Vì nhầm lẫn Kanji trong bản thảo nên tôi đã sửa lại bằng bút đỏ. り
+Web lời giải ngắn: Đáp án đúng là ④: sửa lại.
+Web dịch phương án: 1. trao đổi, thay thế | 2. sửa đổi, thay đổi | 3. chuyển đổi | 4. sửa lại
+--- Câu 18 ---
+Câu đề: 選手たちは、次の大会での優勝を( )、毎日遅くまで練習している。
+  1. とらえて
+  2. めざして
+  3. みはって
+  4. にぎって
+ĐÁP ÁN CHÍNH THỨC: 2 (めざして)
+Web dịch câu hỏi: Các tuyển thủ vì nhắm đến mục tiêu vô địch ở đại hội lần tới nên mỗi ngày mỗi ngày đều luyện tập đến tối muộn
+Web lời giải ngắn: Đáp án đúng là ②: nhắm đến mục tiêu.
+Web dịch phương án: 1. nắm được, xem như là | 2. nhắm đến mục tiêu | 3. coi chừng, canh chừng (KIẾN – TRƯƠNG) 見張る | 4. nắm
+--- Câu 19 ---
+Câu đề: この小説はとてもおもしろかったので、最後まで( )読んでしまった。
+  1. 一気に
+  2. 一時的に
+  3. 一斉に
+  4. 一方的に
+ĐÁP ÁN CHÍNH THỨC: 1 (一気に)
+Web dịch câu hỏi: Tiểu thuyết này vì rất thú vị nên tôi đã đọc một mạch đến cuối cùng.
+Web lời giải ngắn: Đáp án đúng là ①: một hơi, một mạch.
+Web dịch phương án: 1. một hơi, một mạch | 2. tạm thời, mang tính nhất thời | 3. cùng một lúc, đồng thanh, đồng  loạt (NHẤT – TẾ) に | 4. phiến diện, một chiều
+--- Câu 20 ---
+Câu đề: 希望の職に就きたいのなら、情報を集めて、必要な知識を( )おくことが大切だ。
+  1. 蓄えて
+  2. 招いて
+  3. 抱えて
+  4. 結んで
+ĐÁP ÁN CHÍNH THỨC: 1 (蓄えて)
+Web dịch câu hỏi: Nếu muốn đảm nhận chức vụ mong muốn, việc thu thập thông tin, việc tích lũy kiến thức là điều quan trọng.
+Web lời giải ngắn: Đáp án đúng là ①: tích lũy, tích trữ, dự trữ (SÚC) える.
+Web dịch phương án: 1. tích lũy, tích trữ, dự trữ (SÚC) える | 2. gây ra, dẫn đến (CHIÊU) える | 3. mang, ôm, vướng phải | 4. kí kết (hợp đồng), ràng buộc, buộc cái gì đó lại
+--- Câu 21 ---
+Câu đề: 今週は仕事が忙しかったので、週末は家で好きな音楽でも聞いて( )したい。
+  1. ダウン
+  2. キャンセル
+  3. クリア
+  4. リラックス
+ĐÁP ÁN CHÍNH THỨC: 4 (リラックス)
+Web dịch câu hỏi: Tuần này vì công việc bận rộn nên cuối tuần thư giãn bằng việc lắng nghe những bản nhạc yêu thích ở nhà.
+Web lời giải ngắn: Đáp án đúng là ④: (relax) thư giãn.
+Web dịch phương án: 1. (down) xuống | 2. (cancel) xóa bỏ, hủy bỏ | 3. (clear) xóa, rõ ràng, vượt qua | 4. (relax) thư giãn
+--- Câu 22 ---
+Câu đề: 昨日徹夜したせいで、今日は眠くて、本を読みながらつい( )してしまった。
+  1. ぎっしり
+  2. いきいき
+  3. うとうと
+  4. さっぱり
+ĐÁP ÁN CHÍNH THỨC: 3 (うとうと)
+Web dịch câu hỏi: Hôm qua chỉ tại thức suốt đêm nên hôm nay buồn ngủ, vừa đọc sách mà lỡ ngủ gà ngủ gật.
+Web lời giải ngắn: Đáp án đúng là ③: mơ màng, mắt nhắm mắt mở.
+Web dịch phương án: 1. đầy chặt, sin sít, chật kín | 2. phấn khích, sống động | 3. mơ màng, mắt nhắm mắt mở | 4. sáng khoái/ thẳng tính/ hoàn toàn … không
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

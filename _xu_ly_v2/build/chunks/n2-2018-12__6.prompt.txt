@@ -1,0 +1,148 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2018 (n2-2018-12)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+情報が容易に入手できると、必要な情報を探索する努力が必要なくなるかのように思わ
+れる。自分で集めるよりも、情報機器の提供する情報のほうが客観的で信頼できると勘違いする。
+しかし、だれにでも役に立つ完璧な情報など存在しない。情報化時代を生きるためには個々人が
+他者の提供する情報を評価し、比較検討し、その中から自分にとって、自分の目標にとって有益な情報を選別する能力と知識を持たなければならないのである。
+(注1)入手する:手に入れる
+(注2)探索する:探す
+(注3)有益な:役に立つ
+--- Bản dịch tiếng Việt của web ---
+Khi thông tin có thể nắm bắt một cách dễ dàng thì dường như mọi người sẽ cho rằng việc nỗ lực tìm kiếm những thông tin quan trọng là không cần thiết. Sẽ có sự ngộ nhận rằng những thông tin mà được cung cấp từ các thiết bị thông tin thì sẽ đáng tin cậy và khách quan hơn là tự mình đi thu thập.
+Tuy nhiên, sẽ không tồn tại thông tin chuẩn tuyệt đối và hữu ích với tất cả mọi người. Để sống trong thời đại thông tin, mỗi cá nhân phải có kiến thức và năng lực đánh giá thông tin được cung cấp từ người khác, so sánh cân nhắc, để có thể chọn lọc thông tin hữu ích cho mục đích của mình, cho bản thân mình từ trong những thông tin đó.
+--- Câu 53 ---
+Câu đề: 情報化時代を生きるために必要なことについて、筆者はどのように考えているか。
+  1. 情報機器が提供してくれる情報を活用すべきだ。
+  2. 自分にとって必要な情報を選び出す力が大切だ。
+  3. 自分の目標に合った情報を多く集めたほうがいい。
+  4. 自分で選別した情報を他者の情報と比較検討すべきだ。
+ĐÁP ÁN CHÍNH THỨC: 2 (自分にとって必要な情報を選び出す力が大切だ。)
+Web dịch câu hỏi: 53. Về những việc cần thiết để sống trong thời đại thông tin, tác giả suy nghĩ như thế nào?
+Web lời giải ngắn: Đáp án đúng là ②: khả năng chọn ra những thông tin cần thiết đối với bản thân là quan trọng.
+Web dịch phương án: 1. nên tận dụng những thông tin mà các phương tiện truyền thông cung cấp | 2. khả năng chọn ra những thông tin cần thiết đối với bản thân là quan trọng | 3. nên tập hợp nhiều những thông tin phù hợp với mục tiêu của bản thân | 4. nên so sánh, cân nhắc những thông tin mà bản thân đã chọn lọc với những thông tin của người khác
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)以下は、ある時計メーカーのお客様サポートセンターに届いたメールである。
+マルオデジタルお客様サポートセンター
+ご担当者様
+1か月前に貴社の修理センターで腕時計を修理していただきました(受付番号 46955841)。しかし、先日また同じように画面の一部が暗くなり数字が読みづらくなったので、完全に直っていなかったのではないかと思います。再修理をお願いしたいのですが、現在は保証期間が過ぎています。前回は保証期間内だったので無料でしたが、今回は修理費を支払わなければなりませんか。
+確認の上、なるべく早くお返事をいただけないでしょうか。
+よろしくお願いします。
+本山由香
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là mail đã gửi đến trung tâm hỗ trợ khách hàng của hãng đồng họ nọ.
+Trung tâm hỗ trợ khách hàng Maruo Digital
+Người phụ trách
+Tôi đã được sửa chiếc đồng hồ đeo tay ở Trung tâm sửa chữa của Công ty bạn cách đây 1 tháng trước (Số tiếp tân 46955841). Tuy nhiên, vì một phần của màn hình lại trở nên tối và các chữ số trở nên khó đọc giống như những ngày trước nên tôi nghĩ chắc là nó chưa được sửa hoàn toàn.  Tôi mong muốn sửa chữa lại nhưng hiện tại đã quá thời hạn bảo hành. Lần trước vì vẫn trong thời gian bảo hành nên miễn phí nhưng lần này tôi có phải trả phí sửa chữa hay không?
+Sau khi xác nhận, vui lòng trả lời tôi càng sớm càng tốt nhé.
+Cảm ơn, Yuka Motoyama
+--- Câu 54 ---
+Câu đề: このメールの用件は何か。
+  1. 再修理なので、修理費が安くなるかどうか教えてほしい。
+  2. 無料でなくてもいいので、修理できるかどうか教えてほしい。
+  3. 保証期間内なので、無料で修理できるかどうか教えてほしい。
+  4. 保証期間が過ぎているが、修理費が必要かどうか教えてほしい。
+ĐÁP ÁN CHÍNH THỨC: 4 (保証期間が過ぎているが、修理費が必要かどうか教えてほしい。)
+Web dịch câu hỏi: 54. Lời nhắn trong tin nhắn này là gì?
+Web lời giải ngắn: Đáp án đúng là ④: quá thời hạn bảo hành nhưng muốn biết có cần phí sửa chữa hay không.
+Web dịch phương án: 1. Vì sửa lại nên muốn biết phí sửa chữa có rẻ hay không | 2. Vì không miễn phí cũng được nên muốn biết có thể sửa được hay không | 3. vì trong thời hạn bảo hành nên muốn biết có thể được sửa miễn phí hay không | 4. quá thời hạn bảo hành nhưng muốn biết có cần phí sửa chữa hay không
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)
+文化項目の価値評価は人類共通のものではありません。ある国のある地域では優れているとされるものでも、他の国のある地域に行ったならば、それは妙な事物であったり、社会としては認め難い事物でしかない場合も普通にあるということです。同じことは時代というものに関しても言えることです。現在、同じ集団の人々が素晴らしいと信じて行っていることも、わずか百年前ならば、その社会ではとても認められないことだったという例も沢山あるはずです。
+--- Bản dịch tiếng Việt của web ---
+Sự đánh giá giá trị các hạng mục văn hóa vốn không phải là thứ chung của nhân loại. Ngay cả những điều được xem là tốt ở một vùng ở đất nước nọ, nhưng nếu bạn đi đến một vùng ở một đất nước khác, thì ngay cả trường hợp nó được coi là một sự việc kì lạ và chẳng qua chỉ là điều gì đó khó được xã hội chấp nhận thì cũng là điều bình thường. Có thể nói những việc tương tự cũng có liên quan đến cái gọi là thời đại. Chắc chắn sẽ có nhiều ví dụ mà hiện tại, việc những người trong cùng một tập thể tin tưởng là tuyệt vời và đi theo thì nếu chỉ 100 năm về trước thôi, đã là những việc không thể nào chấp nhận ở xã hội đó rồi.
+--- Câu 55 ---
+Câu đề: 文化項目の価値評価について、筆者の考えに合うのはどれか。
+  1. 地域や時代によって異なる。
+  2. 地域差より時代差のほうが大きい。
+  3. 同じ集団なら時代差はない。
+  4. 地域や時代に関係なく変化する。
+ĐÁP ÁN CHÍNH THỨC: 1 (地域や時代によって異なる。)
+Web dịch câu hỏi: 55.  Về việc đánh giá các hạng mục văn hóa, cái nào đúng với suy nghĩ của tác giả?
+Web lời giải ngắn: Đáp án đúng là ①: khác nhau tùy thuộc vào thời đại hay khu vực.
+Web dịch phương án: 1. khác nhau tùy thuộc vào thời đại hay khu vực | 2. sự khác biệt về thời đại lớn hơn sự khác biệt về khu vực | 3. nếu tập thể giống nhau thì sự khác biệt về thời đại là không có | 4. sẽ thay đổi mà không liên quan đến thời đại hay khu vực
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)以下は、あるかばん店がホームページに掲載したお知らせである。
+手作りかばんの店「アズレ」のお知らせ
+2018年11月15日インターネット販売につきまして
+9月よりインターネットでの商品の販売を行ってまいりましたが、予想以上のご注文をいただき、現在、製造が追いつかない状況です。そのため、大変申し訳ございませんが、インターネットでの販売は11月30日までとし、しばらくの間中止させていただきます。なお、店での販売は12月1日以降も続けてまいります。インターネットでの販売の再開につきましては、製造体制が整い次第お知らせいたします。
+ご不便をおかけしますが、どうぞよろしくお願い申し上げます。
+手作りかばんの店「アズレ」
+店長鈴本洋一
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là thông báo mà một cửa hàng túi xách đã đăng tải lên trang chủ.
+Thông báo của cửa hàng túi handmade “Azure”
+Ngày 15/11/2018
+Về việc bán hàng Online
+Chúng tôi đã tiến hành kinh doanh sản phẩm trên mạng Internet từ tháng 9 nhưng chúng tôi đã nhận được nhiều đơn đặt hàng hơn dự tính, hiện tại là tình trạng không thể bắt kịp sản xuất. Do đó, chúng tôi rất xin lỗi, việc kinh doanh trên Internet sẽ được tạm ngừng trong một khoảng thời gian đến ngày 30/11. Ngoài ra, việc kinh doanh ở tại cửa hàng kể từ ngày 1/12 trở đi sẽ tiếp tục. Về việc mở lại kinh doanh ở trên Internet sẽ thông báo ngay sau khi hệ thống sản xuất sẵn sàng.
+Chúng tôi xin lỗi vì sự bất tiện và cảm ơn vì sự hợp tác của các bạn
+Quản lý của cửa hàng túi handmade “Azure” – Yoichi Suzumoto
+--- Câu 56 ---
+Câu đề: このお知らせで伝えたいことは何か。
+  1. インターネット販売は11月30日で中止し、製造体制が整うまで店での販売のみ行う。
+  2. インターネット販売は11月30日で中止し、12月1日からは店での販売を始める。
+  3. インターネット販売も店での販売も11月30日で中止するが、製造体制が整ったらども再開する。
+  4. インターネット販売も店での販売も11月30日で中止するが、製造体制が整ったら店での販売のみ再開する。
+ĐÁP ÁN CHÍNH THỨC: 1 (インターネット販売は11月30日で中止し、製造体制が整うまで店での販売のみ行う。)
+Web dịch câu hỏi: 56. Việc muốn truyền đạt ở trong thông báo này là gì?
+Web lời giải ngắn: Đáp án đúng là ①: Việc kinh doanh trên mạng sẽ tạm ngừng vào ngày 30/11 và sẽ chỉ tiến hành kinh doanh ở cửa tiệm cho đến khi hệ thống sản xuất sẵn sàng.
+Web dịch phương án: 1. Việc kinh doanh trên mạng sẽ tạm ngừng vào ngày 30/11 và sẽ chỉ tiến hành kinh doanh ở cửa tiệm cho đến khi hệ thống sản xuất sẵn sàng | 2. Việc kinh doanh trên mạng sẽ tạm ngừng vào ngày 30/11 và sẽ bắt đầu kinh doanh tại cửa hàng từ ngày 1/12 | 3. Việc kinh doanh trên mạng cũng như tại cửa hàng sẽ tạm ngừng vào ngày 30/11 nhưng nếu hệ thống sản xuất sẵn sàng sẽ mở lại | 4. Việc kinh doanh trên mạng cũng như tại cửa hàng sẽ tạm ngừng vào ngày 30/11 nhưng sau khi hê thống sản xuất sẵn sàng sẽ chỉ mở lại việc kinh doanh tại cửa hàng
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)
+以下は、スポーツ選手が書いた文章である。
+よく、過去は変えられないというが、正確に言えば過去に起きた出来事は変えられないが、意
+味は変えられるというべきだろう。なぜならば、人生で起きた最悪の出来事も、その後の生き方によっては、自分の人生の転機(注)になったと捉え直すときがあるからだ。「人間は現実ではなく、物語を生きている」というのが、私の競技人生で学んだことだ。現実に起きた事は変えられないが、物語はいくらでも変えられる。そして物語が変われば、過去も未来も、風景が違って見える。
+(注)人生の転機:人生が変わるきっかけ
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là đoạn văn mà các cầu thủ bóng đá đã viết
+Người ta thường nói rằng quá khứ không thể thay đổi, nếu mà nói chính xác thì những sự việc đã xảy ra trong quá khứ sẽ không thể thay đổi nhưng có lẽ nên nói là ý nghĩa thì có thể thay đổi được. Nó là bởi vì có những khi nhìn nhận lại rằng những sự việc xấu nhất đã xảy ra trong đời người sẽ tùy thuộc vào cách sống sau đó mà nó cũng đã trở thành bước ngoặt của cuộc đời. Điều tôi học được ở cuộc sống cạnh tranh của tôi là “con người đang sống trong những câu chuyện chứ không phải là trong thực tế”. Việc đã xảy ra thực tế thì không thể thay đổi được nhưng những câu chuyện thì có thể thay đổi tùy thích. Nếu những câu chuyện được thay đổi thì trong quá khứ cũng như trong tương lai chúng ta đều có thể nhìn thấy những khung cảnh khác nhau.
+--- Câu 57 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 過去に起きた出来事の意味を理解すれば、未来を変えられる。
+  2. 現実に起きた出来事によって、人生という物語が決まる。
+  3. 同じ出来事でも、捉え方によってその意味が変えられる。
+  4. どんな出来事でも、肯定的に捉えたほうがいい。
+ĐÁP ÁN CHÍNH THỨC: 3 (同じ出来事でも、捉え方によってその意味が変えられる。)
+Web dịch câu hỏi: 57. Cái nào hợp với suy nghĩ của tác giả?
+Web lời giải ngắn: Đáp án đúng là ③: ngay cả những sự việc đã xảy ra giống nhau, tùy thuộc vào cách nắm bắt mà ý nghĩa đó sẽ được thay đổi.
+Web dịch phương án: 1. nếu hiểu được ý nghĩa của những sự việc đã xảy ra trong quá khứ thì có thể thay đổi được tương lai | 2. tùy thuộc vào sự việc đã xảy ra trong thực tế mà sẽ quyết định câu chuyện có tên “cuộc đời” | 3. ngay cả những sự việc đã xảy ra giống nhau, tùy thuộc vào cách nắm bắt mà ý nghĩa đó sẽ được thay đổi | 4. dù những sự việc đã xảy ra như thế nào thì cũng nên xem là tích cực
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

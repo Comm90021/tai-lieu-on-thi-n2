@@ -1,0 +1,133 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2015 (n2-2015-07)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+学習者は真剣に外国語に取り組んでいるのに、どうしても間違ってしまう。間違えるのは仕方の
+ないことだけれど、せっかく規則を覚えてそれを応用したつもりなのに、「それは例外」とかいわれると、何だかやる気がなくなってしまう。
+このような誤用をきちんと分析すれば、その成果としてすばらしい教科書ができるはずだ。
+本来教科書とはその対象である学習者のことをよく考え、難しそうなところ、間違えそうなところをきちんと分かりやすく説明する必要があるのだ。
+(黒田龍之助『外国語の水曜日一学習法としての言語学入門』による)
+(注)誤用:間違った使い方
+--- Bản dịch tiếng Việt của web ---
+Người học nỗ lực chuyên tâm vào ngoại ngữ một cách nghiêm túc nhưng dù thế nào cũng sẽ mắc lỗi. Việc mắc lỗi là khó tránh khỏi nhưng dù đã mất công sức ghi nhớ các quy tắc rồi ứng dụng chúng nhưng lại bị nói “Đó là ngoại lệ”, thì dù thế nào động lực cũng sẽ vơi đi.
+Nếu phân tích cẩn thận cách dùng sai này thì nhất định sẽ có thể hoàn thành được một sách giáo khoa tuyệt vời được coi như thành quả của nó. Vốn dĩ, sách giáo khoa là cái cần phải suy nghĩ kỹ về người học vốn là đối tượng của sách, cần giải thích dễ hiểu và cẩn thận những điểm trông có vẻ khó, điểm có thể sai.
+--- Câu 55 ---
+Câu đề: 外国語の教科書について、筆者はどのように述べているか。
+  1. 学習者が成果を実感できるものを作成するべきだ。
+  2. 学習者が真剣に取り組めるように工夫をするベきだ。
+  3. 学習者が間違えやすいところを丁寧に説明するべきだ。
+  4. 学習者のやる気が出るようにすべての規則を説明するべきだ。
+ĐÁP ÁN CHÍNH THỨC: 3 (学習者が間違えやすいところを丁寧に説明するべきだ。)
+Web dịch câu hỏi: Về sách giáo khoa ngoại ngữ, tác giả bày tỏ như thế nào?
+Web lời giải ngắn: Đáp án đúng là ③: Nên giải thích cẩn thẩn những điểm người học dễ nhầm lẫn.
+Web dịch phương án: 1. Nên soạn ra những thứ người học có thể trải nghiệm được thành quả | 2. Tìm tòi nghiên cứu để người học nỗ lực, chuyên tâm một cách nghiêm túc | 3. Nên giải thích cẩn thẩn những điểm người học dễ nhầm lẫn | 4. Nên giải thích tất cả các quy tắc để tạo ra động lực cho người học.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2) 以下は、あるイベント会場で来場者に配られたものである。
+プレゼントをもらおう!本日は「第7回河上町・花と木の祭り」にご来場くださり、ありがとうございます。会場内の8か所のスタンプ台に種類の異なるスタンプが置かれていますので、スタンプカードに
+押してください。スタンプカードは各スタンプ台のところに置いてあります。5 種類以上のスタンプを押したら、会場入口の総合受付にお持ちください。花の種と交換いたします。また、全種類のスタンプを押してから総合受付でアンケートにご協力いただいた方には、鉢植えの花もご用意しております。
+何かご不明な点がございましたら、お気軽に会場スタッフにお声をおかけください。
+--- Bản dịch tiếng Việt của web ---
+Đây là quà được phát cho các khách đến tham dự tại một địa điểm tổ chức sự kiện.
+Hãy nhận quà!
+Hôm nay là được mọi người đến tham dự “Lễ hội cây và hoa Kawakamicho lần thứ 7”, rất cảm ơn.
+Các các loại nhãn khác nhau được đặt trong 8 đế tem trong hội trường, hãy đóng lên thẻ tích điểm. Thẻ tích điểm đặt trên các điểm đế tem. Sau khi đóng từ 5 loại trở lên, vui lòng mang ra quầy lễ tân ở cổng ra vào của địa điểm. Sẽ đổi lấy hạt giống hoa. Ngoài ra, các quý vị trả lời bảng câu hỏi ở quầy lễ tân sau khi đóng dấu toàn bộ các tem, chúng tôi cũng có chuẩn bị hoa chậu.
+Nếu bạn có điểm gì chưa rõ ràng, vui lòng hỏi nhân viên tại địa điểm.
+--- Câu 56 ---
+Câu đề: 鉢植えの花をもらいたい場合は、どうすればいいか。
+  1. 総合受付でアンケートに協力し、8種類の異なるスタンプを押してから再び総合受付へ行く。
+  2. 最初のスタンプ台のところでアンケートに協力し、5種類の異なるスタンプを押してから総合受付へ行く。
+  3. 5種類の異なるスタンプを押してから、最後のスタンプ台のところでアンケートに協力する。
+  4. 8種類の異なるスタンプを押してから、総合受付へ行ってアンケートに協力する。
+ĐÁP ÁN CHÍNH THỨC: 4 (8種類の異なるスタンプを押してから、総合受付へ行ってアンケートに協力する。)
+Web dịch câu hỏi: Trường hợp muốn nhận hoa chậu, phải làm như nào?
+Web lời giải ngắn: Đáp án đúng là ④: sau khi đóng 8 loại nhãn khác nhau, đến quầy lễ tân và trả lời bảng câu hỏi.
+Web dịch phương án: 1. trả lời bảng câu hỏi ở quầy lễ tân , sau khi đóng 8 loại nhãn dán khác nhau thì quay lại lần nữa quầy lễ tân | 2. trả lời bảng câu hỏi ở điểm đóng nhãn đầu tiên, sau khi đóng 5 loại nhãn dán khác nhau rồi đi đến quầy lễ tân | 3. sau khi đóng 5 loại nhãn khác nhau, trả lời bảng câu hỏi ở điểm đóng dấu cuối cùng | 4. sau khi đóng 8 loại nhãn khác nhau, đến quầy lễ tân và trả lời bảng câu hỏi
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)
+ある楽器メーカーによって、新しい木材を古い木材のように変化させる技術が開発された。長い年月をかけて木材に起こる変化を、短期間に人工的に起こさせるのだそうだ。バイオリンなどの木製楽器では製造後数百年たったものが素晴らしい音を出すとされている。名器といわれるようなものは数も少なく非常に高価で、手に入れることが難しい。この技術を利用することで、名器並みの優れた楽器が入手しやすくなるだろう。そんな楽器がそろったオーケストラの演奏が聴ける日もそう違くはないかもしれない。
+(注)~並みの:~と同じような
+--- Bản dịch tiếng Việt của web ---
+Một nhà máy sản xuất nhạc cụ nọ đã phát triển một công nghệ biến vật liệu gỗ mới trông giống như vật liệu gỗ cũ. Nghe nói rằng những thay đổi xảy ra trong gỗ trong một thời gian dài có thể làm cho nó xảy ra trong một thời gian ngắn mang tính nhân tạo. Ở những nhạc cụ bằng gỗ chẳng hạn như violin có tuổi đời hàng trăm năm tạo ra những âm thanh tuyệt vời. Số lượng các nhạc cụ tinh xảo thì ít và giá cũng rất đắt nên việc có được chúng là rất khó. Bằng việc sử dụng công nghệ này, có thể sẽ dễ dàng có được những nhạc cụ xuất sắc sánh ngang với các loại nhạc cụ tinh xảo. Có thể ngày mà chúng ta có thể nghe những màn trình diễn của một dàn nhạc với tập hợp những dụng cụ như vậy sẽ không còn xa nữa.
+--- Câu 57 ---
+Câu đề: そんな楽器とは、どのようなものか。
+  1. 新しい技術で作られていて、名器よりも素晴らしい音が出せるもの
+  2. 古い木材で作られていて、名器よりも素晴らしい音が出せるもの
+  3. 長い年月をかけて作られていて、名器のような音が出せるもの
+  4. 新しい木材で作られていて、名器のような音が出せるもの
+ĐÁP ÁN CHÍNH THỨC: 4 (新しい木材で作られていて、名器のような音が出せるもの)
+Web dịch câu hỏi: Nhạc cụ như vậy là loại nhạc cụ như nào?
+Web lời giải ngắn: Đáp án đúng là ④: được làm ra bằng gỗ mới, nó có thể cho ra âm thành như các loại nhạc cụ nổi tiếng.
+Web dịch phương án: 1. được tạo ra bằng công nghệ mới, nó có thể cho ra âm thanh tuyệt vời hơn ca các loại nhạc cụ nổi tiếng | 2. được tạo ra bằng gỗ cụ, nó có thể cho ra âm thanh tuyệt vời hơn những loại nhạc cụ nổi tiếng | 3. được làm sau nhưng năm tháng dài, có thể cho ra âm thành giống như các loại nhạc cụ nổi tiếng | 4. được làm ra bằng gỗ mới, nó có thể cho ra âm thành như các loại nhạc cụ nổi tiếng
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)
+子育てでは「褒める」ことが大事とよくいわれますが、私はそれは少し違うと考えています。
+褒めるということは一つの価値判断であり、親が褒めるのは、より強化したい子どもの行為であり、子どもは親のその価値観を刷り込まれながら育っていきます。つまり、「褒める」ということは、親から子どもへの「命令」を含んでいるのです。その意味においては、その行為をするなという「叱る」行為と同じと捉えることができます。
+(小池龍之介『平常心のレッスン』による)
+(注)刷り込まれる:ここでは、身につけさせられる
+--- Bản dịch tiếng Việt của web ---
+Mọi người thường nói trong việc giao dục trẻ, việc “khen” là rất quan trọng nhưng tôi thì lại suy nghĩ khác. Khen ngợi là một đánh giá về giá trị, cái mà cha mẹ khen ngợi con chính là hành vi của trẻ mà họ muốn củng cố hơn, và họ sẽ nuôi dạy những khiến lũ trẻ in sâu những giá trị quan đó của cha mẹ. Nói cách khác, việc “khen ngợi” là việc bao gồm mệnh lệnh từ cha mẹ đến đứa trẻ. Theo ý nghĩa đó, có thể coi đó là giống hành vi “mắng mỏ” là cấm thực hiện hành vi đó.
+--- Câu 58 ---
+Câu đề: 筆者によると、「褒める」とは親が何をすることなのか。
+  1. 子どもに親自身の価値観を押しつけること
+  2. 子どもにさまざまな価値観を示すこと
+  3. 子どもを常識的な価値観に従わせること
+  4. 子ども自身が持つ価値観を認めること
+ĐÁP ÁN CHÍNH THỨC: 1 (子どもに親自身の価値観を押しつけること)
+Web dịch câu hỏi: Theo như tác giả, “khen ngợi” là việc cha mẹ làm gì?
+Web lời giải ngắn: Đáp án đúng là ①: việc áp đặt những giá trị quan của bản thân phụ huynh lên con cái.
+Web dịch phương án: 1. việc áp đặt những giá trị quan của bản thân phụ huynh lên con cái | 2. việc chỉ ra những giá trị quan khác nhau cho trẻ | 3. việc bắt trẻ tuân theo những giá trị quan mang tính thường thức | 4. việc bản thân trẻ thừa nhận những giá trị quan đang có
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)
+市場競争は、誰にとっても厳しいものである。市場で生き残るためには、市場競争という規律付けに従っていく必要がある。競争が大好きという人もいるかもしれないが、競争させられるのは嫌だ、という人も多いだろう。競争から逃れて、安心できる生活をしたいという人も多いはずだ。それでも市場競争という仕組みを私たちが使っていくのは、市場競争のメリットがデメリットよりも大きいからである。より豊かになれること、誰にでも豊かになるチャンスがあることが大きなメリットである。
+(大竹文雄『競争と公平感』による)
+--- Bản dịch tiếng Việt của web ---
+Cạnh tranh thị trường là cái gì đó thực sự khốc liết đối với tất cả mọi người. Để tồn tại được trên thị trường, cần thiết phải tuân theo kỷ luật gọi là cạnh tranh thị trường. Có thể cũng có những người rất thích cạnh tranh, nhưng cũng có những người không thích việc bị bắt cạnh tranh. Nhất định cũng có nhiều người muốn chạy trốn khỏi sự cạnh tranh, muốn sống một cuộc sống an bình. Tuy nhiên chúng ta đang sử dụng tổ chức gọi là cạnh tranh thị trường là vì những lợi ích của cạnh tranh thị trường lớn hơn những bất lợi. Việc trở nên giàu có hơn, có cơ hội trở nên giàu có đối với bất cứ ai cũng đều là một lợi ích to lớn.
+--- Câu 59 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 市場競争によって安心できる生活が保証される。
+  2. 市場競争によって豊かになる機会が与えられる。
+  3. 市場競争がなければ豊かな生活は送れない。
+  4. 市場競争に参加しないで生きることはできない。
+ĐÁP ÁN CHÍNH THỨC: 2 (市場競争によって豊かになる機会が与えられる。)
+Web dịch câu hỏi: Cái mà hợp với suy nghĩ của tác giả là cái nào?
+Web lời giải ngắn: Đáp án đúng là ②: nhờ có cạnh tranh thị trường nên có thể mang lại những cơ hội trở nên giàu có.
+Web dịch phương án: 1. cuộc sống ổn định được bảo đảm là nhờ cạnh tranh thị trường | 2. nhờ có cạnh tranh thị trường nên có thể mang lại những cơ hội trở nên giàu có | 3. nếu không có cạnh tranh thị trường thì không thể sống một cuộc sống giàu có được | 4. không thể sống mà không tham gia vào cạnh tranh thị trường
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

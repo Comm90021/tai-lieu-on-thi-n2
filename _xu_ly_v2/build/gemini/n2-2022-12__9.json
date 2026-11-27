@@ -1,0 +1,66 @@
+{
+ "q": [
+  {
+   "no": 70,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "Tiền nhập học, phí thường niên, học phí đã giảm 10%.",
+     "dung": false,
+     "ly_do": "Nếu áp dụng 学生割引（がくせいわりびき） thì chỉ được giảm 10% 受講料（じゅこうりょう） và vẫn phải đóng 入会金（にゅうかいきん）, bất lợi hơn 家族割引（かぞくわりびき） nên theo quy định không được chọn."
+    },
+    {
+     "so": 2,
+     "nghia": "Tiền nhập học, phí thường niên, học phí đã giảm 15%.",
+     "dung": false,
+     "ly_do": "Khi áp dụng 家族割引（かぞくわりびき）, người học được miễn phí hoàn toàn tiền nhập học 入会金（にゅうかいきん） nên không phải thanh toán khoản này."
+    },
+    {
+     "so": 3,
+     "nghia": "Phí thường niên, học phí đã giảm 15%.",
+     "dung": true,
+     "ly_do": "Do có chị gái đang theo học nên Murata được hưởng 家族割引（かぞくわりびき） (chế độ tốt nhất): miễn phí 入会金（にゅうかいきん） và giảm 15% 受講料（じゅこうりょう）, vì vậy lúc nhập học chỉ cần đóng 年会費（ねんかいひ） cùng học phí tháng đầu đã giảm 15%."
+    },
+    {
+     "so": 4,
+     "nghia": "Phí thường niên, học phí đã giảm 50%.",
+     "dung": false,
+     "ly_do": "Mức giảm 50% chỉ áp dụng khi một người tự đăng ký từ khóa học thứ hai trở lên (二（ふた）つ目（め）以降（いこう）), không áp dụng cho trường hợp có người thân theo học."
+    }
+   ],
+   "can_cu": "家族割引 ご家族に本スクールの受講生がいる方 入会金無料、毎月の受講料を15%割引",
+   "ghi_nho": "家族割引（かぞくわりびき: giảm giá gia đình）, 入会金（にゅうかいきん: phí nhập học）, 年会費（ねんかいひ: phí thường niên）"
+  },
+  {
+   "no": 71,
+   "pa": [
+    {
+     "so": 1,
+     "nghia": "Làm thủ tục và trả lệ phí 550 yên trước ngày 10 tháng 4.",
+     "dung": false,
+     "ly_do": "Thời hạn ngày 10 tháng 4 là đúng, nhưng Rina mới vào học 1 tháng nên vẫn thuộc diện trong vòng 3 tháng sau nhập học (入会後（にゅうかいご） 3 ヶ月以内（かげついない）), được miễn 手数料（てすうりょう） 550 円（えん）."
+    },
+    {
+     "so": 2,
+     "nghia": "Làm thủ tục trước ngày 10 tháng 4, không cần trả lệ phí.",
+     "dung": true,
+     "ly_do": "Muốn đổi khóa học từ tháng 5 thì phải làm thủ tục trước ngày 10 của tháng trước (4 月（がつ） 10 日（とおか）); đồng thời vì Rina mới vào học 1 tháng (trong hạn 3 ヶ月以内（かげついない）) nên được miễn phí thủ tục 手数料（てすうりょう）."
+    },
+    {
+     "so": 3,
+     "nghia": "Làm thủ tục và trả lệ phí 550 yên trước ngày 20 tháng 4.",
+     "dung": false,
+     "ly_do": "Hạn ngày 20 là của thủ tục nghỉ học tạm thời 休会（きゅうかい）, còn đổi khóa học phải làm trước ngày 10 của tháng trước; ngoài ra Rina cũng không phải nộp 手数料（てすうりょう）."
+    },
+    {
+     "so": 4,
+     "nghia": "Làm thủ tục trước ngày 20 tháng 4, không cần trả lệ phí.",
+     "dung": false,
+     "ly_do": "Thời hạn ngày 20 của tháng trước là quy định dành riêng cho thủ tục 休会（きゅうかい）, còn đổi khóa học bắt buộc phải thực hiện trước ngày 10 tháng 4 (4 月（がつ） 10 日（とおか）)."
+    }
+   ],
+   "can_cu": "変更(コースを変更したり、同じコース内で曜日・時間を変更する場合) 変更したい月の前月10日まで",
+   "ghi_nho": "変更（へんこう: thay đổi）, 前月（ぜんげつ: tháng trước）, 手数料（てすうりょう: lệ phí, hoa hồng）"
+  }
+ ]
+}

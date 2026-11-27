@@ -1,0 +1,167 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2018 (n2-2018-12)
+
+##### Mondai 7: 文の文法1 / Ngữ pháp: chọn hình thức đúng
+Lời dẫn: 次の文の( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 31 ---
+Câu đề: あの人は、人の意見を聞き( )しないで、自分の主張ばかりする。
+  1. まで
+  2. も
+  3. と
+  4. を
+ĐÁP ÁN CHÍNH THỨC: 2 (も)
+Web dịch câu hỏi: Người đó chẳng nghe gì ý kiến của mọi người mà chỉ toàn quan điểm bản thân
+Web lời giải ngắn: Đáp án đúng là ②: phủ định hoàn toàn.
+Web dịch phương án: 1. — | 2. phủ định hoàn toàn | 3. — | 4. —
+--- Câu 32 ---
+Câu đề: さっき、買い物( )、コンビニに寄ってATMでお金を下ろしてきた。
+  1. の場合
+  2. にしては
+  3. のついでに
+  4. というのは
+ĐÁP ÁN CHÍNH THỨC: 3 (のついでに)
+Web dịch câu hỏi: Vừa nãy, nhân tiện mua đồ, tôi đã rút tiền ở ATM sau khi ghé qua cửa hàng tiện lợi
+Web lời giải ngắn: Đáp án đúng là ③: nhân tiện.
+Web dịch phương án: 1. trường hợp | 2. vậy mà, tuy nhiên | 3. nhân tiện | 4. nói như vậy là vì, sở dĩ như vậy là vì
+--- Câu 33 ---
+Câu đề: (テレビ番組で)
+私たちが住んでいる地球は、( )どうやってできたのでしょうか。地球誕生の秘密を見てみましょう。
+  1. とうとう
+  2. おそらく
+  3. まもなく
+  4. いったい
+ĐÁP ÁN CHÍNH THỨC: 4 (いったい)
+Web dịch câu hỏi: Trái đất mà chúng ta đang sống, rốt cuộc là đã được tạo nên như nào? Thử xem bí mật sự ra đời của trái đất nhé.
+Web lời giải ngắn: Đáp án đúng là ④: tóm tắt, tóm lại là, rốt cuộc là.
+Web dịch phương án: 1. cuối cùng thì, sau tất cả | 2. có lẽ, sợ rằng, sợ là | 3. sắp sửa, sắp | 4. tóm tắt, tóm lại là, rốt cuộc là
+--- Câu 34 ---
+Câu đề: X社の調査によると、共働き夫婦における夫の家事負担の割合は、夫の年齢が
+( )にしたがって増加しているという。
+  1. 下がる
+  2. 下がっている
+  3. 下がった
+  4. 下がっていた
+ĐÁP ÁN CHÍNH THỨC: 1 (下がる)
+Web dịch câu hỏi: Theo điều tra của công ty X, tỷ lệ người chồng làm việc nhà trong các cặp vợ chồng cùng đi làm thì thấy rằng tuổi chồng càng giảm thì tỷ lệ càng tăng.
+Web lời giải ngắn: Đáp án đúng là ①: giảm (HẠ) – Ⅴる／N＋にって.
+Web dịch phương án: 1. giảm (HẠ) – Ⅴる／N＋にって | 2. — | 3. — | 4. —
+--- Câu 35 ---
+Câu đề: 12月に入り、インフルエンザの患者数は増える( )。
+  1. ほどだ
+  2. までだ
+  3. 一方だ
+  4. 次第だ
+ĐÁP ÁN CHÍNH THỨC: 3 (一方だ)
+Web dịch câu hỏi: Bước vào tháng 12, số lượng bệnh nhân cảm cúm ngày càng tăng
+Web lời giải ngắn: Đáp án đúng là ③: ngày càng.
+Web dịch phương án: 1. đến mức | 2. đến | 3. ngày càng | 4. tùy thuộc ở
+--- Câu 36 ---
+Câu đề: わが国は、石油や石炭などのエネルギー資源がほとんどないため、多くを海外からの輸入に( )。
+  1. 頼らざるを得ない
+  2. 頼るわけにはいかない
+  3. 頼らないに違いない
+  4. 頼ることにほかならない
+ĐÁP ÁN CHÍNH THỨC: 1 (頼らざるを得ない)
+Web dịch câu hỏi: 石油・石炭
+Web lời giải ngắn: Đáp án đúng là ①: buộc phải phụ thuộc, nhờ vậy, dựa vào.
+Web dịch phương án: 1. buộc phải phụ thuộc, nhờ vậy, dựa vào | 2. không thể phụ thuộc vào | 3. chắc chắn là không phụ thuộc vào | 4. chính là phụ thuộc vào, không gì khác là phụ thuộc vào
+--- Câu 37 ---
+Câu đề: (会社で)
+受付「A社の山下様が受付で( )。」
+田中「あ、わかりました。すぐ行きます。」
+  1. お待ちです
+  2. 待っております
+  3. お待ちください
+  4. 待っていただけますか
+ĐÁP ÁN CHÍNH THỨC: 1 (お待ちです)
+Web dịch câu hỏi: Tanaka: “A, tôi biết rồi. Tôi sẽ đi ngay đây”
+Web lời giải ngắn: Đáp án đúng là ①: đợi.
+Web dịch phương án: 1. đợi | 2. đợi | 3. — | 4. có thể đợi được không
+--- Câu 38 ---
+Câu đề: レストランハヤマのランチは、AランチかBランチの2種類( )選べないけどとてもおいしい。
+  1. にしか
+  2. にだけ
+  3. からしか
+  4. からだけ
+ĐÁP ÁN CHÍNH THỨC: 3 (からしか)
+Web dịch câu hỏi: Bữa trưa của nhà hàng Hayama chỉ có thể chọn 2 loại Bữa trưa A hay Bữa trưa B nhưng rất ngon
+Web lời giải ngắn: Đáp án đúng là ③: chỉ từ.
+Web dịch phương án: 1. chỉ trong | 2. — | 3. chỉ từ | 4. —
+--- Câu 39 ---
+Câu đề: 昨日私が乗った飛行機は、今まで乗ったどの( )小さかった。
+  1. 飛行機のわりに
+  2. 飛行機よリも
+  3. 飛行機がいちばん
+  4. 飛行機のほうが
+ĐÁP ÁN CHÍNH THỨC: 2 (飛行機よリも)
+Web dịch câu hỏi: Máy bay mà hôm qua tôi đi nhỏ hơn những chiếc máy bay mà tôi đã đi từ trước đến nay
+Web lời giải ngắn: Đáp án đúng là ②: hơn là những chiếc máy bay.
+Web dịch phương án: 1. so với máy bay | 2. hơn là những chiếc máy bay | 3. máy bay là … nhất | 4. hơn những chiếc máy bay
+--- Câu 40 ---
+Câu đề: 髪が傷んでしまうので髪を洗った後は、濡れた( )、しっかり乾かしましょう。
+  1. ままにせず
+  2. ようになっても
+  3. だけにすれば
+  4. ことにならなくて
+ĐÁP ÁN CHÍNH THỨC: 1 (ままにせず)
+Web dịch câu hỏi: む；く
+Web lời giải ngắn: Đáp án đúng là ①: không thể cứ.
+Web dịch phương án: 1. không thể cứ | 2. dù bắt đầu | 3. nếu chỉ | 4. sẽ không được
+--- Câu 41 ---
+Câu đề: A「最近元気ないみたいだけど、どうしたの?」
+B「別れた彼のことがなかなか忘れられなくて...
+A「忘れられないなら、そんなに無理に ( )と思うよ。」
+  1. 忘れてしまいたくない
+  2. 忘れようとしているんだ
+  3. 忘れてしまうんだろう
+  4. 忘れようとしなくてもいい
+ĐÁP ÁN CHÍNH THỨC: 4 (忘れようとしなくてもいい)
+Web dịch câu hỏi: A: “Nếu không thể quên được, thì tôi nghĩ cũng không cần phải cố gắng gượng ép quên  như thế làm gì.”
+Web lời giải ngắn: Đáp án đúng là ④: không nên quên.
+Web dịch phương án: 1. không muốn quên hết | 2. đang định quên hết | 3. có lẽ sẽ quên hết | 4. không nên quên
+--- Câu 42 ---
+Câu đề: 私は両親に子供のころから自分がやりたいことを自由に ( )。
+  1. やらせてもらってくる
+  2. やらせてくれている
+  3. やらせてもらってきた
+  4. やらせてくれていた
+ĐÁP ÁN CHÍNH THỨC: 3 (やらせてもらってきた)
+Web dịch câu hỏi: Tôi được bố mẹ cho tự do làm những việc bản thân muốn làm từ lúc nhỏ
+Web lời giải ngắn: Đáp án đúng là ③: đã được cho làm.
+Web dịch phương án: 1. được cho làm | 2. cho tôi làm | 3. đã được cho làm | 4. đã cho tôi được làm
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

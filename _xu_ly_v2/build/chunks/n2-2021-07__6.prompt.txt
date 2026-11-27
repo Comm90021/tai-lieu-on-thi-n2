@@ -1,0 +1,173 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2021 (n2-2021-07)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)以下は、保護者に向けて書かれた文章である。最初に知っておきたいのは、保護者が嫌いなものは、子どもも好きになれないというこ
+とです。普段から「まずい、嫌い」と聞かされているものを美味しいと思えないのは当然です。また、嫌がるものを無理に食べさせても、嫌な思い出が残るばかりで、良い結果は出ません。
+それに対して、最初は苦手だった食べ物でも、周囲の大人たちが「美味しい」と笑顔で
+食べている姿を見て興味が湧き、食べられるようになることがあります。つまり、偏食を無くすには「親子で一緒に楽しみながら」がコツなのです。
+--- Bản dịch tiếng Việt của web ---
+Đây là tài liệu viết cho các bậc phụ huynh.
+Điều đầu tiên cần biết là trẻ con không thể thích những món mà chính phụ huynh ghét. Việc trẻ không thể thấy ngon với những món thường xuyên bị nghe "dở ẹc, ghét lắm" là lẽ đương nhiên. Ép trẻ ăn những món chúng ghét cũng chỉ để lại ký ức khó chịu chứ không mang lại kết quả tốt.
+Ngược lại, với những món ban đầu trẻ không thích, nếu thấy người lớn xung quanh vui vẻ ăn và nói "Ngon quá!", trẻ có thể hứng thú và dần ăn được. Nói cách khác, bí quyết trị biếng ăn là "cùng con vui vẻ thưởng thức".
+Từ vựng:
+Người lớn không nên quan tâm quá nhiều đến sở thích món ăn của trẻ
+Thái độ của người lớn đối với món ăn ảnh hưởng đến sở thích của trẻ
+Sở thích ăn uống từ khi còn nhỏ sẽ không thay đổi ngay cả khi đã trưởng thành
+Thưởng thức bữa ăn quan trọng hơn là loại bỏ những điều trẻ thích và không thích
+--- Câu 52 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 大人は子供の好き嫌いを気にしすぎない方が良い。
+  2. 大人の食べ物に対する態度が、子供の好き嫌いに影響する。
+  3. 子供のころの好き嫌いは、大人になってからも変わらない。
+  4. 子供の好き嫌いを無くすより、食事を楽しむことの方が大切だ。
+ĐÁP ÁN CHÍNH THỨC: 2 (大人の食べ物に対する態度が、子供の好き嫌いに影響する。)
+Web dịch câu hỏi: Tác giả: thái độ của người lớn đối với thức ăn ảnh hưởng đến việc trẻ kén ăn.
+Web lời giải ngắn: Đáp án đúng là ②: 大人の食べ物に対する態度が、子供の好き嫌いに影響する。. Chọn 2: 大人の食べ物に対する態度が、子供の好き嫌いに影響する.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)以下は、ある市に届いたメールである。
+花丸市道路交通部ご担当者様花丸駅前の有料駐輪場を利用している者です。最近、利用許可のシールが貼られていない自転車を多く見ます。この駐輪場は、利用料
+金を払った際にもらう利用許可シールを貼らなければ利用できないはずなので、これらは無断で止められているのではないでしょうか。止めるスペースがない日もあり、とても迷惑しています。管理人が見回って、これらの自転車を片付けたり、無断で止めている人に注意したりするべきだと思います。料金を払って利用している人がきちんと止められるように適切な対応をお願いします。
+ご検討をよろしくお願いいたします。北山進一
+--- Bản dịch tiếng Việt của web ---
+Email gửi đến thành phố
+Kính gửi: Phòng Quản lý Giao thông Đô thị Hanamaru
+Tôi là người thường xuyên sử dụng bãi đậu xe có trả phí trước ga Hanamaru.
+Gần đây, tôi thấy nhiều xe đạp không dán tem xác nhận đã thanh toán. Theo quy định, bãi đỗ này yêu cầu phải dán tem xác nhận (phát khi thanh toán) mới được sử dụng, vì vậy những xe này có lẽ đã đỗ trái phép. Có ngày không còn chỗ trống, thực sự rất phiền phức. Tôi đề nghị nhân viên quản lý nên tuần tra, dọn dẹp những xe này và nhắc nhở người đỗ trái phép. Mong quý vị có biện pháp thích hợp để những người đã trả phí có thể đỗ xe đúng quy định.
+Trân trọng cảm ơn sự xem xét của quý vị.
+Kitayama Shinichi
+Muốn ai cũng có thể sử dụng bãi đổ xe đạp
+Muốn mở rộng không gian đỗ xe đạp
+Muốn quản lý bãi đỗ xe chặt chẽ, nghiêm túc hơn
+Muốn tăng số lượng người quản lý
+--- Câu 53 ---
+Câu đề: このメールで伝えたいことは何か。
+  1. 誰でも駐輪場を利用できるようにしてほしい。
+  2. 自転車を止めるスペースを広げてほしい。
+  3. 駐輪場をしっかり管理してほしい。
+  4. 管理人の人数を増やしてほしい。
+ĐÁP ÁN CHÍNH THỨC: 3 (駐輪場をしっかり管理してほしい。)
+Web dịch câu hỏi: Nội dung mail: mong bãi đỗ xe đạp được quản lý chặt chẽ.
+Web lời giải ngắn: Đáp án đúng là ③: 駐輪場をしっかり管理してほしい。. Chọn 3: 駐輪場をしっかり管理してほしい.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)
+私は毎日、自宅の周りを散歩する。運動、気分転換など色々理由はあるが、コンビニに立ち寄ることも目的の一つだ。
+そこでいろいろな売り物を見て、雑誌を眺めて、飲み物を買う。この飲み物一つとっても、世の中の様々な流れが凝縮されている。
+例えば、大きさ。ペットボトルと言えば500ccと思い込んでいるかもしれないが、昨年
+辺りから変化がある。400cc前後に減量しているものがあるのだ。でも、値段は同じだ。割高なようだが、結構人気がある。理由は簡単。女性がバッグに入れやすいのだ。
+(注1) 凝縮されている:たくさんのものが一つのところにぎゅっと詰まっている。
+(注2) 割高:分量に対して値段が高いこと。
+--- Bản dịch tiếng Việt của web ---
+Hàng ngày tôi đi dạo quanh khu nhà. Có nhiều lý do như tập thể dục, thay đổi tâm trạng, nhưng một mục đích nữa là ghé vào cửa hàng tiện lợi.
+Ở đó, tôi xem các mặt hàng đa dạng, lướt qua tạp chí và mua đồ uống. Chỉ riêng một chai nước uống thôi cũng phản ánh xu hướng của xã hội.
+Ví dụ như kích thước. Bạn có thể nghĩ chai nhựa luôn là 500cc, nhưng từ khoảng năm ngoái đã có thay đổi. Xuất hiện những chai giảm dung tích xuống khoảng 400cc nhưng giá vẫn giữ nguyên.
+Tuy có vẻ đắt hơn nhưng lại khá được ưa chuộng. Lý do rất đơn giản: Phụ nữ dễ dàng bỏ vào túi xách hơn.
+Từ vựng:
+Người này nhận thấy điều gì khi nhìn thấy đồ uống được bày bán ở cửa hàng tiện lợi?
+Lý do của việc đồ uống bán chạy cũng liên quan đến việc chúng có dễ mang theo hay không.
+Dù dung tích ít nhưng cái nào rẻ sẽ bán chạy hơn
+Số lượng phụ nữ giảm cân bằng đồ uống từ chai nhựa đã tăng lên gần đây
+Một số loại đồ uống trở nên phổ biến nhờ sức ảnh hưởng của tạp chí nổi tiếng
+--- Câu 54 ---
+Câu đề: この人がコンビニで売られている飲み物を見て気づいたことは何か。
+  1. 飲み物が売れる理由には、持ち運びしやすいかどうかも関係すること。
+  2. 量が少なくなっても値段の安い物の方が売れるようになったこと。
+  3. ペットボトルの飲み物で減量する女性が昨年辺りから増えていること。
+  4. どのような飲み物が流行るかは、人気のある雑誌の影響を受けること。
+ĐÁP ÁN CHÍNH THỨC: 1 (飲み物が売れる理由には、持ち運びしやすいかどうかも関係すること。)
+Web dịch câu hỏi: Người này nhận ra khi nhìn đồ uống ở cửa hàng tiện lợi: lý do đồ uống bán chạy còn liên quan việc có dễ mang theo hay không.
+Web lời giải ngắn: Đáp án đúng là ①: 飲み物が売れる理由には、持ち運びしやすいかどうかも関係すること。. Chọn 1: 飲み物が売れる理由には、持ち運びしやすいかどうかも関係すること.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)以下は商品を注文した会社がメーカーに送ったメールである。
+株式会社カケイ電機販売部西山光一様お世話になっております。ヒラノ商会の本田です。今朝メールを確認いたしました。納品が予定より遅れるということですが、注文の際にご説明したとおり、今回注文し
+た商品は今月 20日から始まるセールで販売を予定しているものです。
+そのため、セールが始まる前日までに、少なくとも10台は納品していただけないでしょ
+うか。
+間に合わない場合は、全ての注文をキャンセルすることも考えております。至急ご回答頂きたく宜しくお願い致します。ヒラノ商会営業部本田美知子Michiko_honda@hirano.co.jp
+--- Bản dịch tiếng Việt của web ---
+Đây là email công ty đặt hàng gửi cho nhà sản xuất.
+Kính gửi: Ông Nishiyama Koichi - Phòng Kinh doanh
+Công ty TNHH Kakei Denki
+Tôi là Honda từ Công ty Serano, rất cảm ơn sự hỗ trợ của quý công ty.
+Sáng nay tôi đã xác nhận email.
+Dù được thông báo hàng sẽ giao chậm hơn dự kiến, nhưng như đã trình bày khi đặt hàng, lô hàng này dự kiến bán trong chương trình khuyến mãi bắt đầu từ ngày 20 tháng này.
+Vì vậy, mong quý công ty có thể giao ít nhất 10 chiếc trước ngày khuyến mãi được không?
+Nếu không kịp, chúng tôi buộc phải hủy toàn bộ đơn hàng.
+Mong nhận được phản hồi khẩn từ phía quý công ty.
+Trân trọng,
+Honda Michiko
+Phòng Kinh doanh - Công ty Hirano
+Michiko_honda@hiranoteikyo.co.jp
+Từ vựng:
+Hãy cho tôi biết có thể thay đổi số lượng sản phẩm đã đặt thành 10 chiếc được không?
+Hãy cho tôi biết có thể giao trước một phần lượng sản phẩm đã đặt trước ngày 19 được không?
+Hãy cho tôi biết có thể giao tất cả các sản phẩm đã đặt trước ngày 19 được không?
+Hãy cho tôi biết có thể hủy được tất cả các sản phẩm đã đặt được không?
+--- Câu 55 ---
+Câu đề: このメールの用件は何か。
+  1. 注文した商品の数を、10台に変更できるかどうか教えてほしい。
+  2. 注文した商品の一部を、19日までに納品できるかどうか教えてほしい。
+  3. 注文した商品のすべてを、19日までに納品できるかどうか教えてほしい。
+  4. 注文した商品の全てを、キャンセルできるかどうか教えてほしい。
+ĐÁP ÁN CHÍNH THỨC: 2 (注文した商品の一部を、19日までに納品できるかどうか教えてほしい。)
+Web dịch câu hỏi: Mail hỏi: một phần hàng đã đặt có thể giao trước ngày 19 được không.
+Web lời giải ngắn: Đáp án đúng là ②: 注文した商品の一部を、19日までに納品できるかどうか教えてほしい。. Chọn 2: 注文した商品の一部を、19日までに納品できるかどうか教えてほしい.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)以下の文章は就職に対する学生の意識調査の結果について書かれたものである。
+今回の調査では入社する企業を決めるうえで重視する点を最大三つ挙げてもらった。
+企業の規模や将来性、希望職種に就ける可能性などを抑えてトップになったのは「社員の魅力や社内の雰囲気」 (54,3%)。「勤務地や転勤の有無」も 22,1%あった。良好な人間関係や居心地の良さを求める学生が増えているようだ。
+--- Bản dịch tiếng Việt của web ---
+Đây là bài viết về kết quả khảo sát nhận thức của sinh viên về việc làm.
+Trong khảo sát này, sinh viên được yêu cầu chọn tối đa 3 tiêu chí quan trọng khi quyết định công ty. Vượt qua các yếu tố như quy mô công ty, triển vọng phát triển hay khả năng được làm vị trí mong muốn, tiêu chí dẫn đầu là "Sức hấp dẫn của nhân viên và bầu không khí trong công ty" (54.3%). "Địa điểm làm việc và khả năng luân chuyển công tác" cũng chiếm 22.1%. Có vẻ ngày càng nhiều sinh viên đề cao mối quan hệ tốt đẹp và môi trường làm việc thoải mái.
+Theo kết quả cuộc khảo sát lần này, điểm quan trọng nhất đối với hầu hết các học sinh khi quyết định nơi làm việc là gì?
+Ấn tượng tốt về đồng nghiệp tương lai và nơi làm việc
+Có thể được làm công việc bản thân mong muốn
+Công ty đó có tiềm năng phát triển trong tương lai
+Có thể được chọn nơi làm việc và ít có khả năng phải thuyên chuyển công tác
+--- Câu 56 ---
+Câu đề: この調査結果では、就職先を決めるとき最も多くの学生が重視していた点は何か。
+  1. 働いている人たちやその職場の印象がいいこと。
+  2. 自分が希望している職種に就くことができること。
+  3. 将来その企業が発展する可能性を持っていること。
+  4. 勤務地が選択でき、転勤の可能性が少ないこと。
+ĐÁP ÁN CHÍNH THỨC: 1 (働いている人たちやその職場の印象がいいこと。)
+Web dịch câu hỏi: Kết quả điều tra: khi chọn nơi làm việc, nhiều sinh viên coi trọng nhất ấn tượng tốt về những người làm việc và nơi làm việc.
+Web lời giải ngắn: Đáp án đúng là ①: 働いている人たちやその職場の印象がいいこと。. Chọn 1: 働いている人たちやその職場の印象がいいこと.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

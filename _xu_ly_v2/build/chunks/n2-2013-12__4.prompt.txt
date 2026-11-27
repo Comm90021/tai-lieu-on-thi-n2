@@ -1,0 +1,169 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2013 (n2-2013-12)
+
+##### Mondai 7: 文の文法1 / Ngữ pháp: chọn hình thức đúng
+Lời dẫn: 次の文の( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 33 ---
+Câu đề: この料理はとても簡単で、鶏肉と卵( )あればすぐに作れます。
+  1. にも
+  2. こそ
+  3. とも
+  4. さえ
+ĐÁP ÁN CHÍNH THỨC: 4 (さえ)
+Web dịch câu hỏi: Món này rất đơn giản, chỉ cần có thịt gà và trứng là có thể chế biến được ngay.
+Web lời giải ngắn: Đáp án đúng là ④.
+Web dịch phương án: 1. cũng 		2: chính là		3: cùng với việc		4: chỉ cần / ngay cả | 2. — | 3. — | 4. —
+--- Câu 34 ---
+Câu đề: このメーカーのヘルメットは安全性( )、他のどのメーカーの製品よりも優れている
+  1. に沿って
+  2. に向けて
+  3. のわたって
+  4. において
+ĐÁP ÁN CHÍNH THỨC: 4 (において)
+Web dịch câu hỏi: Mũ bảo hiểm của của nhà sản xuất này về tính an toàn thì tốt hơn sản phẩm của bất kỳ nhà sản xuất mũ nào.
+Web lời giải ngắn: Đáp án đúng là ④: về mặt, xét trên.
+Web dịch phương án: 1. dọc theo, theo | 2. dành cho | 3. trong suốt, trên toàn | 4. về mặt, xét trên
+--- Câu 35 ---
+Câu đề: 山田「今度の連休、木村さんは温泉にいくみたいだよ。森さんはどこかいかないの?」
+森「( )ものなら行きたいけど、今度の連休は仕事が入っちゃったんだよね。」
+  1. 行き
+  2. 行こう
+  3. 行ける
+  4. 行きたい
+ĐÁP ÁN CHÍNH THỨC: 3 (行ける)
+Web dịch câu hỏi: Mori: “Nếu có thể đi thì tôi cũng muốn đi nhưng mà kỳ nghỉ lần này tôi đã có công việc mất rồi”
+Web lời giải ngắn: Đáp án đúng là ③: Vれる＋ものならnếu có thể.
+Web dịch phương án: 1. — | 2. — | 3. Vれる＋ものならnếu có thể | 4. —
+--- Câu 36 ---
+Câu đề: (セミナーの案内で)
+受講料は、無料です。( )、資料代500円をいただきます。
+  1. ただし
+  2. および
+  3. すなわち
+  4. あるいは
+ĐÁP ÁN CHÍNH THỨC: 1 (ただし)
+Web dịch câu hỏi: Phí khóa học là miễn phí. Tuy nhiên, chúng tôi sẽ thu 500 yên tiền tài liệu.
+Web lời giải ngắn: Đáp án đúng là ①: tuy nhiên.
+Web dịch phương án: 1. tuy nhiên | 2. và, cũng như | 3. nói cách khác, có nghĩa là | 4. hay là
+--- Câu 37 ---
+Câu đề: 今年の映画祭の来場者は、開幕から3日で10万人に達した。八日間の開催期間で最終的には昨年の20万人を大幅に上回る( )。
+  1. までだ
+  2. 次第だ
+  3. 勢いだ
+  4. 最中だ
+ĐÁP ÁN CHÍNH THỨC: 3 (勢いだ)
+Web dịch câu hỏi: Khách đến hội trường của liên hoan phim năm nay kể từ khi khai mạc đã đạt đến 100.000 trong 3 ngày.  Cuối cùng thì trong thời gian tổ chức 8 ngày đã vượt qua đáng kể số lượng 200.000 người của năm ngoái.
+Web lời giải ngắn: Đáp án đúng là ③: tinh thần, khí thế, diễn biến.
+Web dịch phương án: 1. — | 2. kết quả là, lý do là, chuyện là | 3. tinh thần, khí thế, diễn biến | 4. đang trong lúc
+--- Câu 38 ---
+Câu đề: 大西病院では、現在事務職員を募集しています。詳細は、ホームページを( )か、直接お電話でお問い合わせください。
+  1. 拝見する
+  2. ご覧いただく
+  3. ご覧に入れる
+  4. 見せてくださる
+ĐÁP ÁN CHÍNH THỨC: 2 (ご覧いただく)
+Web dịch câu hỏi: Ở bệnh viên Onishi hiện tại đang tuyển dụng nhân viên văn phòng. Chi tiết mời các bạn xem trên trang chủ hoặc hỏi đáp trực tiếp bằng điện thoại.
+Web lời giải ngắn: Đáp án đúng là ②: mời bạn xem.
+Web dịch phương án: 1. nhìn | 2. mời bạn xem | 3. — | 4. hãy để tôi xem
+--- Câu 39 ---
+Câu đề: 北川市は、かつては人口5千人の小さな村( )が、今では人口50万人の大都市だ。43
+  1. でもなかった
+  2. よりほかなかった
+  3. にすぎなかった
+  4. ばかりではなかった
+ĐÁP ÁN CHÍNH THỨC: 3 (にすぎなかった)
+Web dịch câu hỏi: Thành phố Kitagawa ngày xưa chỉ là một ngôi làng nhỏ với 5000 người dân nhưng bây giờ đã là một đô thị lớn với 500.000 dân.
+Web lời giải ngắn: Đáp án đúng là ③: chỉ là.
+Web dịch phương án: 1. cũng không phải là | 2. chỉ còn cách là | 3. chỉ là | 4. không chỉ toàn
+--- Câu 40 ---
+Câu đề: (店で)
+A「このシャツ、かわいい。でも、会社に着ていくには派手かな。」
+B「うん。デートで着る( )、仕事には派手すぎるよ。」
+  1. にしては
+  2. としたら
+  3. ならともかく
+  4. からとはいえ
+ĐÁP ÁN CHÍNH THỨC: 3 (ならともかく)
+Web dịch câu hỏi: B: “Ừ. Nếu mặc ở tiệm tạp hóa thì không sao nhưng trong công việc thì quá lòe loẹt luôn đấy.
+Web lời giải ngắn: Đáp án đúng là ③: thì không sao, cũng được.
+Web dịch phương án: 1. vậy mà, tuy nhiên | 2. giả sử, nếu cho rằng | 3. thì không sao, cũng được | 4. —
+--- Câu 41 ---
+Câu đề: 悩んでいる時は、誰かに話を( )気持ちが楽になる場合もある。
+  1. 聞いてあげることは
+  2. 聞いてもらうことで
+  3. 聞いてくれることに
+  4. 聞いてやることが
+ĐÁP ÁN CHÍNH THỨC: 2 (聞いてもらうことで)
+Web dịch câu hỏi: 41: Khi phiền não, cũng có những lúc tâm trạng trở nên thoải mái khi được một ai đó lắng nghe câu chuyện của mình.
+Web lời giải ngắn: Đáp án đúng là ②: được lắng nghe.
+Web dịch phương án: 1. — | 2. được lắng nghe | 3. — | 4. nghe
+--- Câu 42 ---
+Câu đề: (駅)
+A「まだ切符買ってないの?もう電車来ちゃうよ。はやくはやく」
+B「まだ5分もあるでしょう。そんなに( )。」
+  1. 急がせないでよ
+  2. 急がせられないのかな
+  3. 急がなくちゃね
+  4. 急がされるんだから
+ĐÁP ÁN CHÍNH THỨC: 1 (急がせないでよ)
+Web dịch câu hỏi: B: "Vẫn còn 5 phút nữa phải không. Không cần phải hối thúc lên như vậy đâu.”
+Web lời giải ngắn: Đáp án đúng là ①: không phải hối thúc đâu.
+Web dịch phương án: 1. không phải hối thúc đâu | 2. không thể / bị hối thúc | 3. phải vội | 4. —
+--- Câu 43 ---
+Câu đề: (電話で)
+A「営業部の山下さんをお願いしたいのですが。」
+B「申し訳ありません、山下はただいま会議で席を外しております。戻りましたらこちらからお電話( )。」
+  1. いたしましょうか
+  2. 申しましょうか
+  3. くださいませんか
+  4. いただきませんか
+ĐÁP ÁN CHÍNH THỨC: 1 (いたしましょうか)
+Web dịch câu hỏi: A: “Vâng, phiền bạn”
+Web lời giải ngắn: Đáp án đúng là ①: sẽ làm.
+Web dịch phương án: 1. sẽ làm | 2. nói, gọi | 3. cho tôi | 4. nhận
+--- Câu 44 ---
+Câu đề: 「自分がされてうれしいことは相手もうれしい」とつい( )だが、相手が嫌がる場合もあるので、気を付けようと思う。
+  1. 思っているところ
+  2. 思ってしまいがち
+  3. 思ったがるおそれ
+  4. 思うしかなさいため
+ĐÁP ÁN CHÍNH THỨC: 2 (思ってしまいがち)
+Web dịch câu hỏi: Tôi luôn thường vô thức nghĩ rằng “Việc cứ làm bản thân mình vui thì đối phương cũng sẽ vui”, nhưng đôi lúc đối phương cũng sẽ khó chịu nên nên tôi nghĩ sẽ chú ý.
+Web lời giải ngắn: Đáp án đúng là ②: thường nghĩ.
+Web dịch phương án: 1. trong lúc đang nghĩ | 2. thường nghĩ | 3. e ngại người khác muốn nghĩ | 4. vì chỉ nghĩ
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

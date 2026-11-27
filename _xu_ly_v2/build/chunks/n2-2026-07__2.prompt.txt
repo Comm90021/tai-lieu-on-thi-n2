@@ -1,0 +1,151 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2026 (n2-2026-07)
+
+##### Mondai 4: 文脈規定 / Điền từ theo ngữ cảnh
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 14 ---
+Câu đề: 明日の天気によって、イベントを行うかどうか( )する予定です。
+  1. 判断
+  2. 確信
+  3. 特定
+  4. 評価
+ĐÁP ÁN CHÍNH THỨC: 1 (判断)
+Web dịch câu hỏi: Tùy thời tiết ngày mai mà chúng tôi dự định sẽ quyết định có tổ chức sự kiện hay không.
+Web lời giải ngắn: Đáp án đúng là ①: 判断. 判断（はんだん）する: phán đoán, quyết định. 確信: tin chắc; 特定: xác định; 評価: đánh giá.
+--- Câu 15 ---
+Câu đề: 山本氏は、今は作家として有名だが、( )は俳優をしていたのだそうだ。
+  1. もともと
+  2. 生まれつき
+  3. 先ほど
+  4. あらかじめ
+ĐÁP ÁN CHÍNH THỨC: 1 (もともと)
+Web dịch câu hỏi: Ông Yamamoto giờ nổi tiếng là nhà văn, nhưng nghe nói trước đây vốn là diễn viên.
+Web lời giải ngắn: Đáp án đúng là ①: もともと. もともと: vốn dĩ, ban đầu. 生まれつき không hợp vì đi với tính chất bẩm sinh, không đi với nghề.
+--- Câu 16 ---
+Câu đề: 会議に参加するメンバーの都合を聞いて、日程の( )を行った。
+  1. 改定
+  2. 整備
+  3. 改正
+  4. 調整
+ĐÁP ÁN CHÍNH THỨC: 4 (調整)
+Web dịch câu hỏi: Sau khi hỏi lịch của các thành viên tham dự họp, tôi đã điều chỉnh lại lịch trình.
+Web lời giải ngắn: Đáp án đúng là ④: 調整. 調整（ちょうせい）: điều chỉnh, phối hợp. 改定/改正: sửa đổi quy định; 整備: chỉnh bị.
+--- Câu 17 ---
+Câu đề: お金をかけて開発した商品が売れず、A社は今年、大きな( )を出した。
+  1. 不良
+  2. 赤字
+  3. 消失
+  4. 欠点
+ĐÁP ÁN CHÍNH THỨC: 2 (赤字)
+Web dịch câu hỏi: Sản phẩm đầu tư nhiều tiền phát triển nhưng không bán được, công ty A năm nay bị thâm hụt lớn.
+Web lời giải ngắn: Đáp án đúng là ②: 赤字. 赤字（あかじ）を出す: bị lỗ, thâm hụt.
+--- Câu 18 ---
+Câu đề: 中村さんは( )性格だから、そういう細かいことは気にしないだろう。
+  1. なまいきな
+  2. おおざっぱ
+  3. わがままな
+  4. いじわるな
+ĐÁP ÁN CHÍNH THỨC: 2 (おおざっぱ)
+Web dịch câu hỏi: Anh Nakamura tính tình xuề xòa nên chắc sẽ không để ý mấy chuyện vụn vặt như thế đâu.
+Web lời giải ngắn: Đáp án đúng là ②: おおざっぱ. おおざっぱ: qua loa, đại khái. なまいき: xấc xược; わがまま: ích kỷ; いじわる: xấu bụng.
+--- Câu 19 ---
+Câu đề: 彼は今までどんな苦労にも負けずに、一人で( )生きてきた。
+  1. いちじるしく
+  2. 痛ましく
+  3. たくましく
+  4. 恐ろしく
+ĐÁP ÁN CHÍNH THỨC: 3 (たくましく)
+Web dịch câu hỏi: Anh ấy cho đến nay không khuất phục trước bất kỳ khó khăn nào và một mình sống mạnh mẽ.
+Web lời giải ngắn: Đáp án đúng là ③: たくましく. たくましく生きる: sống mạnh mẽ, kiên cường.
+--- Câu 20 ---
+Câu đề: 仕事の話をしていたのに、いつのまにか話が( )、家族の話をしていた。
+  1. 反して
+  2. 狂って
+  3. それて
+  4. 偏って
+ĐÁP ÁN CHÍNH THỨC: 3 (それて)
+Web dịch câu hỏi: Đang nói chuyện công việc mà không biết từ lúc nào câu chuyện đã lạc sang chuyện gia đình.
+Web lời giải ngắn: Đáp án đúng là ③: それて. 話がそれる: câu chuyện chệch hướng, lạc đề.
+##### Mondai 5: 言い換え類義 / Từ đồng nghĩa
+Lời dẫn: の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。
+--- Câu 21 ---
+Câu đề: 質問があったので、<u>メーカー</u>に問い合わせた。
+  1. 製品を輸入した会社
+  2. 製品を売った店
+  3. 製品を修理した店
+  4. 製品を作った会社
+ĐÁP ÁN CHÍNH THỨC: 4 (製品を作った会社)
+Web dịch câu hỏi: Vì có câu hỏi nên tôi đã liên hệ hỏi nhà sản xuất.
+Web lời giải ngắn: Đáp án đúng là ④: 製品を作った会社. メーカー = 製品を作った会社 (công ty sản xuất sản phẩm).
+--- Câu 22 ---
+Câu đề: 今あなたの国で、<u>はやって</u>いるものは何ですか。
+  1. 制限して
+  2. 増加して
+  3. 流行して
+  4. 発展して
+ĐÁP ÁN CHÍNH THỨC: 3 (流行して)
+Web dịch câu hỏi: Hiện nay ở nước bạn đang có thứ gì thịnh hành?
+Web lời giải ngắn: Đáp án đúng là ③: 流行して. はやる = 流行する (thịnh hành, phổ biến).
+--- Câu 23 ---
+Câu đề: ここでは、商品を<u>一括</u>して管理している。
+  1. 細かく分けて
+  2. 箱に入れて
+  3. しばらくの間
+  4. 全部いっしょにして
+ĐÁP ÁN CHÍNH THỨC: 4 (全部いっしょにして)
+Web dịch câu hỏi: Ở đây, hàng hóa được quản lý gộp chung một lượt.
+Web lời giải ngắn: Đáp án đúng là ④: 全部いっしょにして. 一括（いっかつ）して = 全部いっしょにして (gộp tất cả lại).
+--- Câu 24 ---
+Câu đề: 先週、<u>思いがけない</u>出来事があった。
+  1. 信じられない
+  2. 予想していなかった
+  3. 忘れられない
+  4. 経験したことがない
+ĐÁP ÁN CHÍNH THỨC: 2 (予想していなかった)
+Web dịch câu hỏi: Tuần trước đã xảy ra một sự việc bất ngờ.
+Web lời giải ngắn: Đáp án đúng là ②: 予想していなかった. 思いがけない = 予想していなかった (không lường trước).
+--- Câu 25 ---
+Câu đề: 次の目標に向かって、これから<u>いっそう</u>努力しようと思います。
+  1. もっと
+  2. できるだけ
+  3. しっかり
+  4. いつも
+ĐÁP ÁN CHÍNH THỨC: 1 (もっと)
+Web dịch câu hỏi: Hướng tới mục tiêu tiếp theo, từ giờ tôi định sẽ nỗ lực hơn nữa.
+Web lời giải ngắn: Đáp án đúng là ①: もっと. いっそう = もっと (hơn nữa).
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

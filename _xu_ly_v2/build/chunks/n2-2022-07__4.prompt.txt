@@ -1,0 +1,155 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2022 (n2-2022-07)
+
+##### Mondai 7: 文の文法1 / Ngữ pháp: chọn hình thức đúng
+Lời dẫn: 次の文の( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 31 ---
+Câu đề: このカレーは15分 ( )あればできるので、よく作る。
+  1. を
+  2. も
+  3. に
+  4. が
+ĐÁP ÁN CHÍNH THỨC: 2 (も)
+Web dịch câu hỏi: Món cà ri này chỉ cần 15 phút là xong nên tôi hay nấu.
+Web lời giải ngắn: Đáp án đúng là ②: も. 時間 + も + あれば: chỉ cần ~ (ít) là đủ. 15分もあれば.
+--- Câu 32 ---
+Câu đề: A: 「新しい携帯電話、ちょっと使いづらいだよね。」
+B:「使っていれば ( )、慣れるよ。」
+  1. いまにも
+  2. ようやく
+  3. そのうち
+  4. いつのまに
+ĐÁP ÁN CHÍNH THỨC: 3 (そのうち)
+Web dịch câu hỏi: A: Điện thoại mới hơi khó dùng nhỉ. B: Dùng một thời gian rồi sẽ quen thôi.
+Web lời giải ngắn: Đáp án đúng là ③: そのうち. そのうち: rồi sẽ, một lúc nào đó.
+--- Câu 33 ---
+Câu đề: 今朝は寝坊してしまい、食事をする時間( )顔を洗う時間もなかった。
+  1. すら
+  2. しか
+  3. とはいえ
+  4. どころか
+ĐÁP ÁN CHÍNH THỨC: 4 (どころか)
+Web dịch câu hỏi: Sáng nay tôi ngủ dậy muộn, đừng nói thời gian ăn, đến thời gian rửa mặt cũng không có.
+Web lời giải ngắn: Đáp án đúng là ④: どころか. N どころか: đừng nói là N, ngay cả cũng không.
+--- Câu 34 ---
+Câu đề: A: 「ねぇ、経済学のレポート書けた? 」
+B:「うん、難しかったけど、( )書いたよ。」
+  1. 書けば
+  2. 書いてでも
+  3. 書くだけは
+  4. 書いたわりに
+ĐÁP ÁN CHÍNH THỨC: 3 (書くだけは)
+Web dịch câu hỏi: A: Này, cậu viết xong báo cáo kinh tế chưa? B: Ừ, khó nhưng tớ đã viết xong phần mình đoạn (ít nhất) rồi.
+Web lời giải ngắn: Đáp án đúng là ③: 書くだけは. V-るだけは: ít nhất cũng đã làm (hết sức).
+--- Câu 35 ---
+Câu đề: 情報技術の発展( )、コミュニケーションの手段は多様化している。
+  1. において
+  2. にこたえて
+  3. にあたって
+  4. にともなって
+ĐÁP ÁN CHÍNH THỨC: 4 (にともなって)
+Web dịch câu hỏi: Cùng với sự phát triển của công nghệ thông tin, phương tiện giao tiếp đa dạng hóa.
+Web lời giải ngắn: Đáp án đúng là ④: にともなって. Nにともなって: cùng với, kéo theo.
+--- Câu 36 ---
+Câu đề: (歯医者のホームページで)
+虫歯が小さい( )、簡単な治療で済みます。虫歯かもしれないと思ったら、早めに受診するようにしましょう。
+  1. うちなら
+  2. うちでも
+  3. だけなら
+  4. だけでも
+ĐÁP ÁN CHÍNH THỨC: 1 (うちなら)
+Web dịch câu hỏi: (Trang web nha sĩ) Nếu sâu răng còn nhỏ thì chỉ cần điều trị đơn giản là xong.
+Web lời giải ngắn: Đáp án đúng là ①: うちなら. V-うちなら: nếu còn trong lúc, khi còn (nhỏ).
+--- Câu 37 ---
+Câu đề: A水族館では、二か月前にイルカの赤ちゃんが生まれてから来場者が増え、非常に混雑する( )、開館時間を早めることを検討している。
+  1. ようにしたとしても
+  2. ようにしたことから
+  3. ようになったとしても
+  4. ようになったことから
+ĐÁP ÁN CHÍNH THỨC: 4 (ようになったことから)
+Web dịch câu hỏi: Ở thủy cung A, kể từ khi cá heo con được sinh ra 2 tháng trước, lượng khách tăng, nên vì trở nên đông đúc, họ đang xem xét mở cửa sớm.
+Web lời giải ngắn: Đáp án đúng là ④: ようになったことから. ようになったことから: vì trở nên như vậy nên.
+--- Câu 38 ---
+Câu đề: (ホテルで)
+客「これから西森町に行くんですが、どこかおいしい和食のお店はありませんか。」
+フロント「西森町に( )、「さくら」はいかがでしょうか。大変人気のあるお店です。」
+  1. 伺うんでしたら
+  2. 伺いますと
+  3. いらっしゃるんでしたら
+  4. いらっしゃいますと
+ĐÁP ÁN CHÍNH THỨC: 3 (いらっしゃるんでしたら)
+Web dịch câu hỏi: (Khách sạn) Khách: Tôi sắp đến Nishimori, có quán Nhật nào ngon không? Lễ tân: Nếu quý khách đi Nishimori thì xin giới thiệu "Sakura".
+Web lời giải ngắn: Đáp án đúng là ③: いらっしゃるんでしたら. いらっしゃるんでしたら: nếu quý khách đi (kính ngữ, chủ ngữ là khách).
+--- Câu 39 ---
+Câu đề: 田中さんは仕事が忙しいらしく、最近テニスクラブの練習を ( )だ。
+  1. 休みかねない
+  2. 休みがち
+  3. とのことだ
+  4. 休むに違いない
+ĐÁP ÁN CHÍNH THỨC: 2 (休みがち)
+Web dịch câu hỏi: Anh Tanaka có vẻ bận việc nên gần đây hay nghỉ buổi tập của câu lạc bộ tennis.
+Web lời giải ngắn: Đáp án đúng là ②: 休みがち. V-がち: hay, có khuynh hướng. 休みがち.
+--- Câu 40 ---
+Câu đề: 飼っている犬が最近よくしゃっくりをする。心配になって病院で聞いてみたら、一時間以上続く場合は検査したほうがいいが、すぐに止まるなら( )と言われた。
+  1. 心配しなければならない
+  2. 心配しないでもない
+  3. 心配するわけではない
+  4. 心配することはない
+ĐÁP ÁN CHÍNH THỨC: 4 (心配することはない)
+Web dịch câu hỏi: Con chó nhà tôi gần đây hay nấc cụt. Lo nên tôi hỏi bệnh viện, họ bảo nếu kéo dài hơn một tiếng thì nên khám, còn dừng ngay thì không cần lo.
+Web lời giải ngắn: Đáp án đúng là ④: 心配することはない. 心配することはない: không cần lo.
+--- Câu 41 ---
+Câu đề: 私が教えている経営学の講義では、去年から、毎回学生に講義の感想や質問を書いて( )。そこから気づかされることもも多いからだ。
+  1. 出してもらうことにしている
+  2. 出してもらうことがある
+  3. 出してあげることにしている
+  4. 出してあげることがある
+ĐÁP ÁN CHÍNH THỨC: 1 (出してもらうことにしている)
+Web dịch câu hỏi: Trong bài giảng quản trị kinh doanh tôi dạy, từ năm ngoái mỗi buổi tôi cho sinh viên viết cảm tưởng và câu hỏi nộp lại. Vì từ đó cũng có nhiều điều tôi nhận ra.
+Web lời giải ngắn: Đáp án đúng là ①: 出してもらうことにしている. V-てもらうことにしている: đã quyết định (thói quen) nhờ ai làm.
+--- Câu 42 ---
+Câu đề: A: 「ねぇ、大変。これから行くお寺、見学するには( )だよ、ガイドブックのここに書いてある」
+B:「本当だ。今から予約できるか電話して聞いてみようか」
+  1. 予約しないといけないみたい
+  2. 予約しないといけないはず
+  3. 予約したくなるみたい
+  4. 予約したくなるはず
+ĐÁP ÁN CHÍNH THỨC: 1 (予約しないといけないみたい)
+Web dịch câu hỏi: A: Ôi chết rồi. Ngôi chùa sắp đi tham quan, theo sách hướng dẫn ở đây hình như phải đặt trước. B: Đúng thật. Gọi điện hỏi xem còn đặt được không.
+Web lời giải ngắn: Đáp án đúng là ①: 予約しないといけないみたい. 〜ないといけないみたい: có vẻ là phải (dựa trên thông tin đọc được).
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

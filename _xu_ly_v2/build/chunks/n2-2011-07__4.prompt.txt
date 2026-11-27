@@ -1,0 +1,152 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2011 (n2-2011-07)
+
+##### Mondai 7: 文の文法1 / Ngữ pháp: chọn hình thức đúng
+Lời dẫn: 次の文の( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 33 ---
+Câu đề: A 「もう無理だよ、私には5キロなんて走れないよ。」
+B 「まだ500メートルだよ。なんでそうやってすぐ、もうだめ( )言うの。」
+  1. を
+  2. は
+  3. とか
+  4. とは
+ĐÁP ÁN CHÍNH THỨC: 3 (とか)
+Web dịch câu hỏi: "Mới 500m mà sao hay nói là đã hết nổi (bị...)" – trích dẫn lời nói liên tục.
+Web lời giải ngắn: Đáp án đúng là ③: とか. だめとか言う: nói kiểu "hết nổi" này nọ. Chọn 3 とか.
+--- Câu 34 ---
+Câu đề: あれこれ悩んだ( )、ABC 大学を志望校に決めた。
+  1. さきに
+  2. すえに
+  3. ところに
+  4. とおりに
+ĐÁP ÁN CHÍNH THỨC: 2 (すえに)
+Web dịch câu hỏi: "Suy nghĩ này nọ rất lâu, rốt cuộc chọn đại học ABC."
+Web lời giải ngắn: Đáp án đúng là ②: すえに. 悩んだ末に: sau cùng. Chọn 2 すえに.
+--- Câu 35 ---
+Câu đề: プリンターの調子が悪くなり、製造会社に電話で問い合わせたら、向こうの担当者に、あれこれ質問に答え( )あげく、対応できないと言われた。
+  1. させた
+  2. させられる
+  3. させる
+  4. させられた
+ĐÁP ÁN CHÍNH THỨC: 4 (させられた)
+Web dịch câu hỏi: "Bị hỏi cái này cái nọ trả lời mãi rồi cuối cùng bị bảo không xử lý được."
+Web lời giải ngắn: Đáp án đúng là ④: させられた. Động từ bị sai khiến + あげく: させられたあげく. Chọn 4.
+--- Câu 36 ---
+Câu đề: 面倒だが、やはりこの仕事は断れない。引き受ける( )。
+  1. までもあるまい
+  2. こともない
+  3. はずもない
+  4. しかあるまい
+ĐÁP ÁN CHÍNH THỨC: 4 (しかあるまい)
+Web dịch câu hỏi: "Phiền nhưng việc này vẫn không từ chối được. Chỉ còn cách nhận."
+Web lời giải ngắn: Đáp án đúng là ④: しかあるまい. 引き受けるしかあるまい: chỉ còn cách nhận. Chọn 4.
+--- Câu 37 ---
+Câu đề: 山田監督の、「私、山田は、50年ぶりにふるさとに戻って( )。」というあいさつに、会場からは大きな拍手が起こった。
+  1. まいりました
+  2. いらっしゃいました
+  3. うかがいました
+  4. おいでになりました
+ĐÁP ÁN CHÍNH THỨC: 1 (まいりました)
+Web dịch câu hỏi: Đạo diễn Yamada nói về mình: dùng khiêm nhường ngữ.
+Web lời giải ngắn: Đáp án đúng là ①: まいりました. 戻ってまいりました: khiêm nhường ngữ. Chọn 1.
+--- Câu 38 ---
+Câu đề: 彼女の絵は、国内より( )海外での評価が高い。
+  1. まさか
+  2. たとえ
+  3. むしろ
+  4. かりに
+ĐÁP ÁN CHÍNH THỨC: 3 (むしろ)
+Web dịch câu hỏi: "Tranh cô ấy ở nước ngoài được đánh giá cao hơn trong nước" – ngược với dự kiến.
+Web lời giải ngắn: Đáp án đúng là ③: むしろ. むしろ: ngược lại, thà rằng. Chọn 3.
+--- Câu 39 ---
+Câu đề: 今年も卒業生を送り出した。次に会うときには、彼らも立派な大人に( )。
+  1. なるだろう
+  2. なっただろう
+  3. なっているだろう
+  4. なっていただろう
+ĐÁP ÁN CHÍNH THỨC: 3 (なっているだろう)
+Web dịch câu hỏi: "Lần sau gặp thì họ chắc đã thành người lớn đàng hoàng rồi."
+Web lời giải ngắn: Đáp án đúng là ③: なっているだろう. なっているだろう: chắc là đã trở thành. Chọn 3.
+--- Câu 40 ---
+Câu đề: 毎日( )どちらでもいいことばかりを日記に書いているのだが、それがストレス解消になっている。
+  1. 書くとも書かないとも
+  2. 書いたか書かなかったか
+  3. 書いても書かなくても
+  4. 書くとか書かないとか
+ĐÁP ÁN CHÍNH THỨC: 3 (書いても書かなくても)
+Web dịch câu hỏi: "Mỗi ngày tôi viết nhật ký những chuyện viết hay không đều được."
+Web lời giải ngắn: Đáp án đúng là ③: 書いても書かなくても. 書いても書かなくても: viết hay không viết đều. Chọn 3.
+--- Câu 41 ---
+Câu đề: 顔を洗うときには、せっけんを( )、さっと洗うのが肌にはよい。
+  1. 使いすぎずに
+  2. 使うにすぎず
+  3. 使うにすぎなく
+  4. 使いすぎもなくて
+ĐÁP ÁN CHÍNH THỨC: 1 (使いすぎずに)
+Web dịch câu hỏi: "Khi rửa mặt, không dùng xà phòng quá nhiều mà rửa nhanh thì tốt cho da."
+Web lời giải ngắn: Đáp án đúng là ①: 使いすぎずに. 使いすぎずに: không dùng quá mức. Chọn 1.
+--- Câu 42 ---
+Câu đề: 留学するまで、私は自分が見ている世界がすべてだと思っていた。実はそれが世界のほんの小さな一部分( )気付いていなかった。
+  1. でないことにしか
+  2. でしかないことに
+  3. にないことでしか
+  4. にしかないことで
+ĐÁP ÁN CHÍNH THỨC: 2 (でしかないことに)
+Web dịch câu hỏi: "Thế giới mình thấy chỉ là một phần nhỏ xíu của thế giới."
+Web lời giải ngắn: Đáp án đúng là ②: でしかないことに. 一部分でしかないことに気付いていなかった. Chọn 2.
+--- Câu 43 ---
+Câu đề: (会社で)A「あれ?あそこにいるの、山田さんかな。」
+B「山田さんは出張中だよ。今ここに( )。」
+  1. いないわけじゃないよ
+  2. いるわけないじゃない
+  3. いたわけじゃないよ
+  4. いなかったわけじゃない
+ĐÁP ÁN CHÍNH THỨC: 2 (いるわけないじゃない)
+Web dịch câu hỏi: Yamada đang đi công tác nên "không thể nào có ở đây được".
+Web lời giải ngắn: Đáp án đúng là ②: いるわけないじゃない. いるわけないじゃない: làm gì có chuyện đang ở đây. Chọn 2.
+--- Câu 44 ---
+Câu đề: A 「このタレント、最近よくテレビで見るね。」
+B 「ほんと。この人を見ない日はない( )よね。」
+  1. と言ってもいいぐらいだ
+  2. と言ったらいいだけだ
+  3. と言ってもいいからだ
+  4. と言ったらいいことだ
+ĐÁP ÁN CHÍNH THỨC: 1 (と言ってもいいぐらいだ)
+Web dịch câu hỏi: "Có thể nói là ngày nào cũng thấy người này."
+Web lời giải ngắn: Đáp án đúng là ①: と言ってもいいぐらいだ. と言ってもいいぐらいだ: có thể nói là. Chọn 1.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

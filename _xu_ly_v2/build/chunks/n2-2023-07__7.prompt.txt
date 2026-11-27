@@ -1,0 +1,210 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2023 (n2-2023-07)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(4)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1) 以下は、図書館で司書が子どもたちに本を読んで聞かせることについて書かれた文章である。
+<u>読み聞かせ</u>の時には、まず子どもたちに表紙を見せます。そして、ゆっくりと書名と筆者や画家の名前を読み上げます。表紙をめくると、見返し紙が出てきて、それは無地の色紙であったり、または本の中身とかかわる絵があったりするのですが、それもゆっくりと見せます。ここは、その本の中身に入る前の気持ちの準備のためのページなのです。それから扉のページがあって、開けるとその本の世界が広がります。
+つまり、すぐに本の中身に飛び込んでゆくのではなく、じっくりと本を見せて、そのお話の世界に子どもたちを案内する。ただ子どもたちがおもしろがればいいのではなく、一人ひとりがその世界に入っていく、そうして自分で何かを感じ取る、それが図書館でのお話し会なのです。
+その時、語り手が主役ではありません。筆者が読者に伝えたいことを、その代わりになって伝える仕事ですから、大げさな身振りや声色よりも、ごく自然な話し方と、それに伴う控えめな身振りで、筆者の思いを伝えようとします。
+(中略)
+そこで、司書は、読み聞かせやお話をする前に、その本を何度も読みこんで、この筆者
+が何をいおうとするのかを考え、どこに間を入れたらよいのかを考えます。それから練習に入ります。読み聞かせの場合も、本文をほとんど暗記するほどに読みこむことが必要とされています。子どもと本とを結びつけるのには、そういう配慮と厳しい訓練が必要なのです。
+(注1)司書:図書館の専門的な仕事をする職員 (注2)声色:声の調子
+(注3)ごく:非常に (注4)控えめな:大げさでない
+(注5)配慮:ここでは、気持ち
+--- Bản dịch tiếng Việt của web ---
+(1) Dưới đây là bài viết về việc nhân viên thư viện đọc sách cho trẻ nghe.
+Khi đọc sách cho trẻ nghe (読み聞かせ), trước hết cho trẻ xem bìa sách. Rồi đọc chậm tên sách, tên tác giả và họa sĩ. Khi lật bìa thì ra tờ lót, có khi là tờ giấy màu trơn, có khi là tranh liên quan nội dung sách, cũng cho xem chậm rãi. Đây là trang để chuẩn bị tâm trạng trước khi vào nội dung sách. Sau đó có trang tựa, mở ra thì thế giới của cuốn sách trải rộng.
+Tức là không lao ngay vào nội dung sách mà cho xem sách thật kỹ, dẫn trẻ vào thế giới câu chuyện. Không chỉ cần trẻ thấy vui, mà từng em bước vào thế giới đó, tự mình cảm nhận điều gì đó, đó chính là buổi kể chuyện ở thư viện.
+Lúc đó người kể không phải là nhân vật chính. Vì công việc là thay mặt truyền đạt điều tác giả muốn nói với độc giả, nên thay vì cử chỉ phóng đại hay giọng điệu giả, người kể truyền tải tâm tình của tác giả bằng cách nói rất tự nhiên và cử chỉ kín đáo đi kèm.
+(Lược bỏ) Do đó, trước khi đọc sách hay kể chuyện, nhân viên thư viện đọc kỹ cuốn sách nhiều lần, nghĩ xem tác giả muốn nói điều gì và nên ngắt nghỉ ở đâu. Rồi mới bắt đầu luyện tập. Với đọc sách cho trẻ, cũng cần đọc kỹ gần như thuộc lòng nội dung. Để kết nối trẻ với sách cần sự quan tâm và luyện tập nghiêm khắc như vậy.
+(Chú thích) 1 Nhân viên thư viện: người làm công việc chuyên môn của thư viện. 2 Giọng điệu: sắc thái giọng. 3 Rất. 4 Kín đáo: không phóng đại. 5 Sự quan tâm: ở đây là tấm lòng.
+--- Câu 57 ---
+Câu đề: <u>読み聞かせ</u>の前に、語り手は子どもたちに対してどんな工夫をしているか。
+  1. 本の世界に入れるように、時間をかけて表紙から見せていく。
+  2. 本の中身に飛び込めるように、表紙と絵の多いぺージを見せる。
+  3. 関心を高めるために、表紙を見せながら多くの情報を伝える。
+  4. 自分で何かを感じ取れるように、表紙から自由にめくらせる。
+ĐÁP ÁN CHÍNH THỨC: 1 (本の世界に入れるように、時間をかけて表紙から見せていく。)
+Web dịch câu hỏi: Trước khi đọc, người kể cho trẻ xem bìa, đọc chậm tên sách... để vào thế giới sách từ từ.
+Web lời giải ngắn: Đáp án đúng là ①: 本の世界に入れるように、時間をかけて表紙から見せていく。. Chọn 1: 本の世界に入れるように、時間をかけて表紙から見せていく.
+--- Câu 58 ---
+Câu đề: 筆者によると、本を読み聞かせるために語り手はどんな準備をしているか。
+  1. 子どもが楽しみながら聞けるように、子どもの興味を知る。
+  2. 著者の思いが伝わるように、声の強弱をつけて読む練習をする。
+  3. 著者の思いを届けるために、何度も読みこんで内容を理解し練習する。
+  4. 著者が何をいおうとしているのかを考え、内容をいい換えられるようにする。
+ĐÁP ÁN CHÍNH THỨC: 3 (著者の思いを届けるために、何度も読みこんで内容を理解し練習する。)
+Web dịch câu hỏi: Người kể đọc kỹ sách nhiều lần, hiểu nội dung và luyện tập để truyền đạt tâm tình tác giả.
+Web lời giải ngắn: Đáp án đúng là ③: 著者の思いを届けるために、何度も読みこんで内容を理解し練習する。. Chọn 3: 著者の思いを届けるために、何度も読みこんで内容を理解し練習する.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+いま、ハーバードや MIT(マサチューセッツ工科大学)、あるいは日本の京都大学でも、授業内容のインターネットでの公開を始めている。せっかく大学に入って授業料も支払っているのに、その内容がインターネットで見られるというのは、どういうことだろう。
+要するに、もはや、そこで得られる知識や情報=コンテンツは世界共有になってしまったのだ。かつては、東京に行かなければ得られない知識、あるいはパリやニューヨークまで行かなければ得られない情報というものが確かにあった。しかし、いまや、どんな情報も知識も、インターネットで簡単に手に入れることができる。そのことを大前提にしつつ、それても「ここで、共に、学ぶ」ことが重要な時代になってきたのだ。もはや、学校の、少なくとも大学以上の高等教育機開の存在価値は、新しい知識や情報を得る場所としてではなく、共に学び、議論し、共同作業を行うという点だけになった。
+だとするならば、大学側も、どのような学びの共同体をそこに実現するかを、きちんと公表していかなければならない。どんな学生に来て欲しいのかを示すと共に、どんな教職員がそこにいて、そこにどのような「学び」が実現するのかを、はっきりと示していかなければならない。
+(注1) もはや:すでに (注2) いまや:いまでは
+--- Bản dịch tiếng Việt của web ---
+(2) Hiện nay Harvard, MIT, hay cả Đại học Kyoto của Nhật cũng bắt đầu công khai nội dung bài giảng trên Internet. Đã vào đại học, đã đóng học phí mà nội dung lại xem được trên Internet, như vậy là sao?
+Nói tóm lại, tri thức và thông tin (nội dung) thu được ở đó giờ đã trở thành thứ chia sẻ toàn thế giới. Ngày xưa quả thật có tri thức không đến Tokyo thì không có, hoặc thông tin không đến Paris, New York thì không có. Nhưng nay, thông tin và tri thức nào cũng dễ dàng lấy được trên Internet. Lấy đó làm tiền đề lớn, vẫn là thời đại mà "cùng nhau học ở đây" trở nên quan trọng. Giá trị tồn tại của trường học, ít nhất là các cơ sở giáo dục cao như đại học trở lên, không còn là nơi thu nhận tri thức, thông tin mới mà chỉ còn ở điểm cùng học, thảo luận và cộng tác.
+Nếu vậy thì phía đại học cũng phải công bố rõ sẽ hiện thực hóa cộng đồng học tập như thế nào ở đó. Phải cho thấy muốn sinh viên thế nào, có những giảng viên nhân viên thế nào, và "việc học" nào được thực hiện ở đó.
+(Chú thích) 1 もはや: đã. 2 いまや: bây giờ.
+--- Câu 59 ---
+Câu đề: いまの大学について、筆者の考えに合うのはどれか。
+  1. 授業内の公開によって、授業料を支払う意味がなくなった。
+  2. どこにいても学べるようになって、大学を選ぶ必要がなくなった。
+  3. インターネットの発達で、世界で同じレベルの教育ができるようになった。
+  4. インターネットの普及で、知識や情報を得る場所としての価値はなくなった。
+ĐÁP ÁN CHÍNH THỨC: 4 (インターネットの普及で、知識や情報を得る場所としての価値はなくなった。)
+Web dịch câu hỏi: Tác giả nói: nay mọi thông tin đều lấy được trên Internet, nên giá trị của đại học với tư cách nơi nhận tri thức, thông tin đã mất.
+Web lời giải ngắn: Đáp án đúng là ④: インターネットの普及で、知識や情報を得る場所としての価値はなくなった。. Chọn 4: 知識や情報を得る場所としての価値はなくなった.
+--- Câu 60 ---
+Câu đề: 大学について、筆者が言いたいことは何か。
+  1. 学生が求めている学びの共同体を実現するべきだ。
+  2. ほかでは得られない情報や知識を提供する必要がある。
+  3. 学びの共同体として、何ができるかを具体的に示す必要がある。
+  4. どのような学びの共同体を作るかを、学生自身にも考えさせるべきだ。
+ĐÁP ÁN CHÍNH THỨC: 3 (学びの共同体として、何ができるかを具体的に示す必要がある。)
+Web dịch câu hỏi: Tác giả muốn nói: đại học phải cho thấy cụ thể có thể làm gì với tư cách cộng đồng học tập.
+Web lời giải ngắn: Đáp án đúng là ③: 学びの共同体として、何ができるかを具体的に示す必要がある。. Chọn 3: 学びの共同体として、何ができるかを具体的に示す必要がある.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)
+自分を見失わないためのコツとして、ぼくは「何でも正直に話をする」ようにしています。
+その場で波風を立てずに、開き心地がいいことだけを他人に言っていたら、同じようなことを心の中で自分に対しても言うようになってしまいます。長期的に見て、「本心を口にしない」ことの悪影警は、非常に大きいのです。自分についたウソは、気付かないうちにそれがウソか本当かもわからなくなる。自分を慰めるために言っているのか、現実がそうなのか、区別がつかなくなります。これが怖いのです。(中略)
+自分にウソをつかないことのメリットはもう一つあります。「記憶のコスト」が低くなるということです。
+その場の空気で調子を合わせていると、「自分がどこで何を言ったか」を記憶しておかなければいけません。たくさんの案件を同時進行で動かしていると、自分がどのような基準で、どう判断したかを記憶することは、すごく大変な作業になります。
+ただ正直ということを最優先していれば、忘れてしまっている案件でも、ほぼ同じ決断に辿り着くことができます。まわりに合わせて自分にウソをついていたりすると、まったく逆のことを言ってしまったりして、判断がぶれるのです。
+(注1)~見失う:~がわからなくなる
+(注2)波風を立てずに:ここでは、雰囲気を悪くしないで
+(注3)開き心地:聞いたときの感じ (注4)本心:本当の気持ち
+(注5)案件:ことがら (注6)ぶれる:ここでは、同じではなくなる
+--- Bản dịch tiếng Việt của web ---
+(3) Bí quyết để không đánh mất bản thân, tôi "nói thật mọi chuyện".
+Nếu để không gây sóng gió tại chỗ mà chỉ nói điều dễ nghe với người khác thì sẽ dần nói những điều tương tự với chính mình trong lòng. Về lâu dài, tác hại của việc "không nói ra lòng thật" rất lớn. Lời dối chính mình sẽ khiến lúc nào không hay không biết đó là dối hay thật. Không phân biệt được là đang an ủi bản thân hay hiện thực là như vậy. Đó là điều đáng sợ. (Lược bỏ)
+Không nói dối chính mình còn có một lợi ích nữa. Đó là "chi phí ghi nhớ" thấp đi.
+Nếu cứ phụ họa theo không khí lúc đó thì phải ghi nhớ "mình đã nói gì ở đâu". Khi vận hành đồng thời nhiều dự án, việc nhớ mình đã phán đoán thế nào theo tiêu chuẩn gì là công việc rất vất vả.
+Chỉ cần ưu tiên số một là thành thật thì ngay cả với dự án đã quên vẫn đi đến quyết định gần như giống nhau. Nếu nói dối bản thân để theo người xung quanh thì có thể nói điều hoàn toàn ngược lại và phán đoán bị chao đảo.
+(Chú thích) 1 見失う: không còn biết. 2 波風を立てずに: không làm xấu bầu không khí. 3 聞き心地: cảm giác khi nghe. 4 本心: lòng thật. 5 案件: sự việc. 6 ぶれる: không còn như nhau.
+--- Câu 61 ---
+Câu đề: 筆者によると、自分の本当の気持ちを言わないでいるとどうなるか。
+  1. 自分が本当だと思っていることがわからなくなる。
+  2. 自分の本当の気持ちを常に隠すようになる。
+  3. 他人と自分の気持ちの区別がつきにくくなる。
+  4. 他人との関係がうまくいかなくなる。
+ĐÁP ÁN CHÍNH THỨC: 1 (自分が本当だと思っていることがわからなくなる。)
+Web dịch câu hỏi: Nếu không nói lòng thật, dần dần sẽ không biết điều mình thật sự nghĩ là gì.
+Web lời giải ngắn: Đáp án đúng là ①: 自分が本当だと思っていることがわからなくなる。. Chọn 1: 自分が本当だと思っていることがわからなくなる.
+--- Câu 62 ---
+Câu đề: 「記憶のコスト」が低くなるとはどういうことか。
+  1. 判断の基準を覚えていなくても、その場の空気に合わせて判断ができる。
+  2. 判断の基準だけ覚えていれば、正しい決断ができる。
+  3. 自分が言ったことを覚えていなくても、同じ決断ができる。
+  4. 正直に話したことだけを思い出せば、同じ決断ができる。
+ĐÁP ÁN CHÍNH THỨC: 3 (自分が言ったことを覚えていなくても、同じ決断ができる。)
+Web dịch câu hỏi: "Chi phí ghi nhớ thấp" là dù không nhớ mình đã nói gì, nếu dựa vào thành thật vẫn đi đến cùng quyết định.
+Web lời giải ngắn: Đáp án đúng là ③: 自分が言ったことを覚えていなくても、同じ決断ができる。. Chọn 3: 自分が言ったことを覚えていなくても、同じ決断ができる.
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+(4) 以下は、いい写真を撮りたいと思っている人に向けて書かれた文章である。
+ポートフォリオを作ることには大きく二つの意味がある。まず自分のため、そしてもう一つは他者に見せる(プレゼンテーションする)ためだ。写真を撮り続けるうちに、だんだん自分が何をしようとしているのかが見えてくる。被写体について漠然とした認識しか持てなかったのが、はっきりと焦点が絞られてきて、このやり方でいいのだという自信が芽生えてくる。そうなったらポートフォリオを作ってみるといい。
+よく「形にしてみないとわからない」というが、これは本当だと思う。作品をまとめることで、自信が確信に変わることがよくあるからだ。逆にポートフォリオにしてみると、自分の写真の弱点もよく見えてくる。撮影中には見過ごしていたことが、後で冷静に見直すとくっきりと浮かび上がってくるのだ。欠けていたものを修整することで、作品をさらによくすることができるだろう。
+他人に見せるというのも大事なことだ。写真をどこかで発表したいとか、写真家として仕事をしたいという人は当然だが、そこまで考えていなくてもポートフォリオを人に見せるのはとても有意義だと思う。自分の作品がどれくらいのレベルにあるのか、どの程度のインパクトを持っているのか客観的に判断するきっかけになるからだ。(中略)
+作品は他者にきちんと届いて初めて価値を持つ。自己完結した小さな世界が、受け手とのキャッチボールでより大きなものになっていく。その第一歩としてポートフォリオを誰かに見せてみよう。
+(注1) ポートフォリオ: ここでは、自分が撮った写真をまとめたもの
+(注2) 被写体: 写真に撮られる対象 (注3) 漠然とした : ぼんやりとした
+(注4) 認識: ここでは、捉え方 (注5)見過ごしている : ここでは、気づいていない
+(注6) 修整する: ここでは、補う (注7)自己完結した:ここでは、自分だけで出来上がった
+--- Bản dịch tiếng Việt của web ---
+(4) Dưới đây là bài viết dành cho người muốn chụp ảnh đẹp.
+Làm portfolio (bộ sưu tập ảnh) có hai ý nghĩa lớn. Trước hết là cho bản thân, và thứ hai là để cho người khác xem (thuyết trình). Trong khi tiếp tục chụp ảnh, dần dần ta thấy mình đang định làm gì. Từ chỗ chỉ có nhận thức mơ hồ về đối tượng chụp, tiêu điểm dần rõ nét và tự tin nảy sinh rằng cách làm này là được. Khi đó, hãy thử làm portfolio.
+Người ta thường nói "không làm thành hình thì không hiểu", tôi nghĩ điều này đúng. Vì tổng hợp tác phẩm thường biến sự tự tin thành sự xác tín. Ngược lại, khi làm portfolio cũng thấy rõ điểm yếu trong ảnh của mình. Những điều bỏ sót khi chụp, nếu xem lại bình tĩnh sau đó sẽ hiện lên rõ ràng. Bằng cách bổ sung cái còn thiếu, có thể làm tác phẩm tốt hơn nữa.
+Cho người khác xem cũng quan trọng. Người muốn công bố ảnh ở đâu đó hay muốn làm nhiếp ảnh gia thì tất nhiên, nhưng cả người chưa nghĩ đến mức đó, việc cho người khác xem portfolio cũng rất có ý nghĩa. Vì đó là cơ hội để đánh giá khách quan tác phẩm của mình ở mức nào, có sức tác động đến đâu. (Lược bỏ)
+Tác phẩm chỉ có giá trị khi đến được với người khác một cách đúng đắn. Thế giới nhỏ tự khép kín sẽ lớn hơn nhờ "chuyền bóng" với người tiếp nhận. Hãy cho ai đó xem portfolio như bước đầu tiên.
+(Chú thích) 1 Portfolio: ở đây là tập hợp ảnh mình chụp. 2 Đối tượng chụp. 3 Mơ hồ. 4 Nhận thức: ở đây là cách nắm bắt. 5 Bỏ sót: ở đây là không nhận ra. 6 Sửa chữa: ở đây là bổ sung. 7 Tự khép kín: ở đây là tự hoàn thành một mình.
+--- Câu 63 ---
+Câu đề: 筆者によると、いつポートフォリオを作ってみるのがいいか。
+  1. 自分の写真を他人に見てもらって、自信を持ちたいと思ったとき。
+  2. 自分の撮りたい写真が明確になって、自信がついてきたとき。
+  3. 対象をさまざまな捉え方で撮れるようになったとき。
+  4. いい写真が撮れて、人に見せたいと思ったとき。
+ĐÁP ÁN CHÍNH THỨC: 2 (自分の撮りたい写真が明確になって、自信がついてきたとき。)
+Web dịch câu hỏi: Khi dần thấy rõ mình muốn chụp gì và đã có tự tin thì nên thử làm portfolio.
+Web lời giải ngắn: Đáp án đúng là ②: 自分の撮りたい写真が明確になって、自信がついてきたとき。. Chọn 2: 自分の撮りたい写真が明確になって、自信がついてきたとき.
+--- Câu 64 ---
+Câu đề: 筆者によると、ポートフォリオを他人に見せるといいのはなぜか。
+  1. 自分が写真家になれるレベルかどうかがわかるから。
+  2. 作品を他人が正しく理解したかどうかがわかるから。
+  3. 作品の欠点がわかり、新しい撮り方ができるから。
+  4. 作品に対する他人の評価を知ることができるから。
+ĐÁP ÁN CHÍNH THỨC: 4 (作品に対する他人の評価を知ることができるから。)
+Web dịch câu hỏi: Cho người khác xem để biết mức độ và sức tác động tác phẩm mình khách quan, tức biết đánh giá của người khác.
+Web lời giải ngắn: Đáp án đúng là ④: 作品に対する他人の評価を知ることができるから。. Chọn 4: 作品に対する他人の評価を知ることができるから.
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+A
+会社で働いていれば、部下に仕事を教える立場になることがあるだろう。そんなとき、私はできるだけ社内用語や専門用語を使わずに、誰が聞いても分かる言葉で説明するようにしている。教える側と教えられる側の知識や経験には大きな差があるからだ。
+いずれ覚えなければならないからと思って最初から難しい言葉を使って説明すると、仕事自体が難しいという印象を与え、部下が仕事を理解しようという意欲を失ってしまう。大切なのは、部下の能力に応じた教え方をすることではないだろうか。部下にとって分かりやすい言葉で仕事をしっかり理解させ、やる気を引き出すことは、上司の大事な役目だ。B
+部下に仕事を教えるとき、多くの仕事を一気に教え込もうとする人がいる。早く仕事を覚えてほしいという気持ちは理解できるが、仕事を覚える側の負担を考えていないのは問題だ。仕事を正確に覚えてもらうには、部下がどんな知識や経験を持ち、何ができるのかを考えて教えることが大切だ。
+私が実践しているのは、仕事を一度に教えようとしないで、すぐに担当してもらう仕事に絞って教えることだ。教える内容を限定すれば、部下が難しいと感じることは時間をかけて説明したり、部下が得意なことは一人でやらせてみたりして、部下のレベルに合わせた内容やスピードで教えることができる。部下の立場に立って教えることが、確実に仕事を覚えてもらうための近道だ。
+--- Bản dịch tiếng Việt của web ---
+A
+Nếu làm việc ở công ty thì sẽ có lúc ở vị trí dạy việc cho cấp dưới. Lúc đó, tôi cố gắng không dùng từ nội bộ công ty hay thuật ngữ chuyên môn, mà giải thích bằng từ ngữ ai nghe cũng hiểu. Vì giữa người dạy và người được dạy có chênh lệch lớn về kiến thức và kinh nghiệm.
+Nếu nghĩ sớm muộn gì cũng phải nhớ mà dùng từ khó ngay từ đầu thì sẽ tạo ấn tượng bản thân công việc khó, và cấp dưới mất ý chí hiểu công việc. Điều quan trọng là dạy theo cách phù hợp năng lực của cấp dưới. Giúp cấp dưới hiểu kỹ công việc bằng từ dễ hiểu và khơi dậy động lực là vai trò quan trọng của cấp trên.
+B
+Khi dạy việc cho cấp dưới, có người cố nhồi nhiều việc cùng lúc. Hiểu tâm trạng muốn họ nhớ việc nhanh, nhưng không nghĩ đến gánh nặng của người học là vấn đề. Để họ nhớ chính xác, điều quan trọng là nghĩ xem cấp dưới có kiến thức, kinh nghiệm gì và làm được gì rồi mới dạy.
+Điều tôi thực hành là không dạy việc một lần, mà thu hẹp vào công việc họ sẽ đảm nhiệm ngay. Nếu giới hạn nội dung dạy, thì những gì cấp dưới thấy khó có thể giải thích dành thời gian, những gì họ giỏi thì thử cho làm một mình, có thể dạy với nội dung và tốc độ phù hợp trình độ. Đứng ở vị trí cấp dưới mà dạy là đường tắt để họ nhớ chắc việc.
+--- Câu 65 ---
+Câu đề: AとBは、それぞれ仕事をどのように教えていると述べているか。
+  1. AもBも、難しい言葉を使わずに簡単な言葉で教えていると述べている。
+  2. AもBも、部下が担当する仕事と一緒に、関連する仕事も教えていると述べている。
+  3. Aは部下がすぐに覚えられる仕事を先に教えていると述べ、Bは仕事の内容を絞って教えていると述べている。
+  4. Aは部下が理解しやすい言葉を使って教えていると述べ、Bは部下が担当する仕事に限定して教えていると述べている。
+ĐÁP ÁN CHÍNH THỨC: 4 (Aは部下が理解しやすい言葉を使って教えていると述べ、Bは部下が担当する仕事に限定して教えていると述べている。)
+Web dịch câu hỏi: A dùng từ dễ hiểu cho cấp dưới; B thu hẹp vào công việc cấp dưới đảm nhiệm.
+Web lời giải ngắn: Đáp án đúng là ④: Aは部下が理解しやすい言葉を使って教えていると述べ、Bは部下が担当する 仕事に限定して教えていると述べている。. Chọn 4: Aは部下が理解しやすい言葉を使って教え、Bは担当する仕事に限定して教えている.
+--- Câu 66 ---
+Câu đề: 仕事を教える際に重要なこととして、AとBが共通して述べていることは何か。
+  1. 部下のやる気を引き出すこと
+  2. 部下の長所を見つけて伸ばすこと
+  3. 部下の能力に合わせて指導すること
+  4. 部下とのよい関係を維持すること
+ĐÁP ÁN CHÍNH THỨC: 3 (部下の能力に合わせて指導すること)
+Web dịch câu hỏi: A: dạy theo cách phù hợp năng lực cấp dưới; B: dạy theo nội dung, tốc độ phù hợp trình độ.
+Web lời giải ngắn: Đáp án đúng là ③: 部下の能力に合わせて指導すること. Chọn 3: 部下の能力に合わせて指導すること.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

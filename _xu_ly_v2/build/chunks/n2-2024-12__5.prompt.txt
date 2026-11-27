@@ -1,0 +1,143 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2024 (n2-2024-12)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 43 ---
+Câu đề: 長く使っている電子レンジが壊れてしまった。古いものだし、修理に
+＿ ＿ ★ ＿ 買い替えたほうがいいかもしれない。
+  1. もう
+  2. 考えると
+  3. かかる
+  4. 費用を
+ĐÁP ÁN CHÍNH THỨC: 2 (考えると)
+Web dịch câu hỏi: Chiếc lò vi sóng dùng lâu đã hỏng. Vì cũ rồi, nếu nghĩ đến chi phí sửa chữa thì có lẽ nên mua cái mới.
+Web lời giải ngắn: Đáp án đúng là ②: 考えると. Thứ tự đúng: かかる → 費用を → 考えると → もう. Ô ★ là 考えると.
+--- Câu 44 ---
+Câu đề: 娘「今度のスピーチコンテスト、参加しようかなあ。でも、自信ないなあ。」
+母「チャレンジ ＿ ＿ ★ ＿ ?いい経験になると思うよ。」
+  1. だけ
+  2. みたら
+  3. する
+  4. して
+ĐÁP ÁN CHÍNH THỨC: 4 (して)
+Web dịch câu hỏi: Con gái: Cuộc thi hùng biện lần này con có nên tham gia không nhỉ. Nhưng con không tự tin. Mẹ: Cứ thử thách một lần xem sao? Mẹ nghĩ sẽ là trải nghiệm tốt đấy.
+Web lời giải ngắn: Đáp án đúng là ④: して. Thứ tự đúng: する → だけ → して → みたら. する+だけ+して+みたら (cứ làm thử xem). Ô ★ là して.
+--- Câu 45 ---
+Câu đề: このドレスを着ると、 ＿ ＿ ★ ＿ 気分になる。
+  1. 映画か何かに
+  2. なったような
+  3. 出てくる
+  4. お姫様にでも
+ĐÁP ÁN CHÍNH THỨC: 4 (お姫様にでも)
+Web dịch câu hỏi: Khi mặc chiếc váy này, tôi có cảm giác như mình trở thành công chúa trong phim hay đại loại thế.
+Web lời giải ngắn: Đáp án đúng là ④: お姫様にでも. Thứ tự đúng: 映画か何かに → 出てくる → お姫様にでも → なったような. Ô ★ là お姫様にでも.
+--- Câu 46 ---
+Câu đề: 昨日は「母の日」だったので、いつもおいしいお弁当を
+＿ ＿ ★ ＿ 母が欲しがっていたアクセサリーをプレゼントした。
+  1. 感謝の
+  2. 作ってくれて
+  3. ありがとうという
+  4. 気持ちを込めて
+ĐÁP ÁN CHÍNH THỨC: 1 (感謝の)
+Web dịch câu hỏi: Hôm qua là Ngày của Mẹ nên tôi đã tặng mẹ món phụ kiện mà mẹ muốn, gửi gắm tấm lòng cảm ơn vì mẹ luôn làm cơm hộp ngon cho tôi.
+Web lời giải ngắn: Đáp án đúng là ①: 感謝の. Thứ tự đúng: 作ってくれて → ありがとうという → 感謝の → 気持ちを込めて. Ô ★ là 感謝の.
+--- Câu 47 ---
+Câu đề: 学生時代は、周りの人から、 ＿ ＿ ★ ＿ 無理して人に合わせようとすることが多かった。
+  1. 言えずに
+  2. 気にするあまり
+  3. 自分の本当の気持ちを
+  4. 自分がどう思われているかを
+ĐÁP ÁN CHÍNH THỨC: 3 (自分の本当の気持ちを)
+Web dịch câu hỏi: Thời sinh viên, tôi thường vì quá để ý xem người xung quanh nghĩ gì về mình mà không nói được cảm xúc thật của bản thân, cố ép mình hòa theo người khác.
+Web lời giải ngắn: Đáp án đúng là ③: 自分の本当の気持ちを. Thứ tự đúng: 自分がどう思われているかを → 気にするあまり → 自分の本当の気持ちを → 言えずに. Ô ★ là 自分の本当の気持ちを.
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、（48）から（51）の中に入る最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+以下は、留学生の作文である。
+農業ボランティア
+ゴメスフランシスコ
+半年前、私は友達に誘われて、働き手が足りない農家を手伝う「農業ボランティア」を始めた。過去にごみ拾いなどのボランティアはしたことがあったが、農業ボランティアのことは友達に聞くまで知らなかった。私は日本でいろいろな経験をしたいと思っていたので、参加することにした。
+私が手伝っているのは南さんという農家だ。40代の夫婦がトマトやキャベツなど、いろいろな野菜を作っている。農作業は初めての経験だったが、農業は想像していた以上に知識や経験が必要だと感じた。（48）、収穫のタイミングは、成長の具合や天気予報をもとに、いつかいいかを判断しなければならない。また、トマトなどは成長の段階に応じて与える水の量を変えないとしっかり育たない。体力（49）必要で、農業は本当に大変な仕事だ。
+収穫したばかりのトマトを初めて食べさせてもらったときはあまりにおいしくて50 。収穫したときの達成感や大切に育てた野菜を味わう喜びは、このボランティアに参加しなければ感じられなかっただろう。
+農業ボランティアとして役に立てたことが嬉しかったし、多くの貴重な経験をするこ
+とができた。 51 本当に良かったと思う。
+___
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là bài văn của một du học sinh. Tình nguyện nông nghiệp. Gomez Francisco
+Nửa năm trước, tôi được bạn rủ và bắt đầu làm "tình nguyện nông nghiệp", giúp đỡ các hộ nông dân thiếu nhân lực. Trước đây tôi từng làm tình nguyện như nhặt rác, nhưng cho đến khi nghe bạn nói thì tôi chưa biết về tình nguyện nông nghiệp. Tôi muốn trải nghiệm nhiều thứ ở Nhật nên đã quyết định tham gia.
+Hộ nông dân tôi giúp là nhà anh chị Minami. Đôi vợ chồng ngoài 40 tuổi trồng nhiều loại rau như cà chua, bắp cải. Làm nông là lần đầu của tôi, nhưng tôi cảm thấy nông nghiệp cần nhiều kiến thức và kinh nghiệm hơn tôi tưởng. Ví dụ, thời điểm thu hoạch phải dựa vào mức độ sinh trưởng và dự báo thời tiết để phán đoán lúc nào là tốt. Ngoài ra, cà chua phải thay đổi lượng nước tưới theo từng giai đoạn phát triển thì mới lớn tốt. Sức khỏe cũng cần thiết, nông nghiệp thật sự là công việc vất vả.
+Lần đầu được cho ăn quả cà chua vừa thu hoạch, nó ngon đến mức tôi xúc động mất. Cảm giác thành tựu khi thu hoạch và niềm vui thưởng thức rau được chăm sóc cẩn thận, nếu không tham gia tình nguyện này thì có lẽ tôi đã không cảm nhận được.
+Tôi vui vì đã giúp ích được với tư cách tình nguyện viên nông nghiệp và đã có nhiều trải nghiệm quý giá. Tôi nghĩ thử làm thật là tốt.
+--- Câu 48 ---
+Câu đề: 。
+  1. 一方
+  2. そして
+  3. 例えば
+  4. ただし
+ĐÁP ÁN CHÍNH THỨC: 3 (例えば)
+Web dịch câu hỏi: Chỗ trống đứng sau câu nói nông nghiệp cần nhiều kiến thức và kinh nghiệm, trước ví dụ cụ thể về thời điểm thu hoạch nên dùng 例えば.
+Web lời giải ngắn: Đáp án đúng là ③: 例えば. 例えば: ví dụ. 一方 (mặt khác), そして (và), ただし (tuy nhiên) không hợp.
+--- Câu 49 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. だけ
+  2. も
+  3. は
+  4. こそ
+ĐÁP ÁN CHÍNH THỨC: 2 (も)
+Web dịch câu hỏi: "Sức khỏe cũng cần thiết": ngoài kiến thức, kinh nghiệm thì sức khỏe cũng cần. Dùng も để thêm vào.
+Web lời giải ngắn: Đáp án đúng là ②: も. 体力も必要だ: cũng cần sức khỏe (thêm vào các yếu tố trước).
+--- Câu 50 ---
+Câu đề: 。
+  1. 感動したことだ
+  2. 感動していた
+  3. 感動したはずだ
+  4. 感動してしまった
+ĐÁP ÁN CHÍNH THỨC: 4 (感動してしまった)
+Web dịch câu hỏi: Câu "ngon đến mức tôi suýt..." rồi biểu thị cảm xúc ở quá khứ, hoàn tất nên dùng 〜してしまった.
+Web lời giải ngắn: Đáp án đúng là ④: 感動してしまった. あまりにおいしくて感動してしまった: ngon quá nên đã xúc động mất rồi (cảm xúc không kiềm chế được).
+--- Câu 51 ---
+Câu đề: 。
+  1. やってみて
+  2. やってみても
+  3. やってみたら
+  4. やってみたから
+ĐÁP ÁN CHÍNH THỨC: 1 (やってみて)
+Web dịch câu hỏi: Câu cuối nói cảm nghĩ: thử làm thật là tốt. Dùng V-てみて + よかった.
+Web lời giải ngắn: Đáp án đúng là ①: やってみて. やってみて本当に良かった: thử làm thì thấy thật sự tốt.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

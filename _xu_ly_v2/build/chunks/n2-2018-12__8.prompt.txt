@@ -1,0 +1,202 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2018 (n2-2018-12)
+
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+人類進化学の研究によると、現在生きて地球環境問題をおこしている人類は、現代人、すなわち学名をホモ・サピエンスという種類である。
+ホモ・サピエンスは今から約20万年から30万年前、アフリカに現れ、それから広く世界に拡散していって、現在ではほぼ全地球上に住んでいる。
+その間には人口も増えた。
+人口が増えれば、必要とされる食物や生活物資の量も増える。自然界には自ずからその限界というものが存在しているはずであるが、自然を支配して生きようとした動物である人間は、食物の栽培や物資の生産を始めた。そして、その生産(農業生産や工業生産)の拡大によって、自然界の限界を乗り越え、人口を拡大していった。ふつうの動物であれば、一つの土地にいるその動物の個体数が増えれば、ある時点で集団の分裂がおこる。
+しかし、体に武器というものを持たない動物であった人間は、どうやら 100 人、200 人を超える大集団を作って生活し、それによって敵から身を守り、食物も獲得していたように思われる。そして、そのような大集団をなんとか維持する個体間関係を保つことが可能でもあった。
+当然ながら、子どもたちもその大集団の中で育ち、年齢もキャラクターもさまざまなたくさんの他人たちの中で、その人々のしていることから、言語や概念も含めて多種多様なことを急速に学びとって成長していったと考えられる。
+つまり、大集団で生活すること、そしてそれが可能であったということが、人間という動物の特徴であったのである。
+したがって集団の人口増加も「都市」の拡大も、人間にとって有利なことであった。こうして人間の人口は、有史以来ひたすら増えつづけてきた。そしてもはやかなり前から警告されているとおり、今や地球環境の限界を超えてしまっているのである。
+(中略)
+だとすれば私たちは今何をしたらよいのだろうか?
+自然を支配して生きていこうという人間の生きかたを、今さら変えることは無理だろう。それはライオンに草を食え、ウマやウシにネズミを食えというようなものである。体の作りからいってもそれは無理である。
+ではどうしたらよいのか?
+それには人間が自然というものをもっとよく知り、環境とは何か、それぞれの生きものにとっての環世界というものは何かをもっと深く知るほかはあるまい。
+(注1)拡散する:広がる (注2)自ずから:もともと
+(注3)分裂:いくつかに分かれること (注4)キャラクター:性格
+(注5)概念:ここでは、意味内容 (注6)もはや:すでに
+(注7)環世界:ここでは、自然環境
+--- Bản dịch tiếng Việt của web ---
+Theo nghiên cứu về quá trình tiến hóa nhân loại, con người hiện đang sống và gây ra các vấn đề môi trường trên trái đất là người hiện đại, nói cách khác là chủng loại tên khoa học là Homo Sapiens.
+Homo Sapien xuất hiện ở châu Phi khoảng 200.000 đến 300.000 năm trước so với ngày nay và từ đó đã phổ biến rộng rãi trên toàn thế giới, hiện tại đang sống gần như trên toàn trái đất.
+Trong khi đó dân số đã tăng lên.
+Nếu như dân số cũng đã tăng lên.
+Nếu dân số tăng lên thì lượng lương thực và các nhu yếu phẩm sinh hoạt được cho là cần thiết cũng tăng lên. Trong giới tự nhiên nhất định phải tồn tại một thứ gọi là giới hạn đó nhưng con người là loài động vật cố gắng sống bằng việc kiểm soát tự nhiên đã bắt đầu trồn trọt cây lương thực và sản xuất thực phẩm. Và bởi vì sự mở rộng sản xuất đó (sản xuất công nghiệp hay sản xuất nông nghiệp) mà vượt quá giới hạn của giới tự nhiên cũng như tăng lên dân số. Nếu là 2 loài động vật thông thường, nếu tăng lượng cá thể của động vật đó trên một vùng đất thì tại thời điểm đó sẽ xảy ra sự phân chia dân cư tại thời điểm đó.
+Tuy nhiên, con người vốn là loài động vật không có vũ khí trên cơ thể, dường như sinh sống sau khi tạo thành những nhóm người hơn 100, 200 người, nhờ đó bảo vệ bản thân khỏi kẻ địch và kiếm thức ăn. Sau đó, cũng có khả năng giữ được mối quan hệ giữa những cá thể mà duy trì một nhóm lớn như vậy.
+Đương nhiên, những đứa trẻ lớn lên trong tập thể lớn đó, được cho rằng trưởng thành sau khi học nhanh chóng những việc phong phú đa dạng bao gồm cả ngôn từ hay khai niệm, trong rất nhiều những người khác nhau về tuổi tác hay tính cách, từ những việc những người đó làm.
+Nói cách khác, việc sinh hoạt ở trong một tập thể lớn là khả nawngm là đặc tính của con người.
+Do đó, sự gia tăng dân số của tập thể cũng như sự mở rộng của “đô thị”, đều là việc có lợi đối với con người. Bằng cách này, dân số loài người vẫn tiếp tục tăng lên kể từ buổi từ những buổi đầu lịch sử. Và bây giờ, như đã được cảnh báo từ khá lâu, bây giờ chúng ta đang vượt qua mọi giới hạn của môi trường toàn cầu.
+(BỎ QUA)
+Nếu vậy thì chúng ta bây giờ nên làm gì?
+Việc bây giờ thay đổi cách sống của con người sống bằng cách kiểm soát tự nhiên là không thể. Nó giống như cho con sư tử ăn cỏ hay cho con ngựa, con bỏ ăn một con chuột. Đó là điều không thể dù nói là kết cấu của cơ thể.
+Vậy thì nên làm gì?
+Hơn nữa, để con người hiểu biết rõ hơn về tự nhiên, mội trường là gì, cái mà gọi là thế giới quan đối với mỗi sinh vật phải chăng chính là biết sâu sắc hơn cái gì đó.
+69. Về sự gia tăng dân số, tác giả bày tỏ như thế nào?
+1: tiêu thụ thực phẩm của thế giới tự nhiên đến một giới hạn và tăng dân số
+2: nhờ vượt qua thảm họa tự nhiên nên gia tăng dân số
+3: vừa đấu tranh với các loài động vật khác để tìm kiếm thức ăn, vừa gia tăng dân số
+4: do tạo ra được nguồn nhu yêu phẩm và thực phẩm nên đã gia tăng dân số
+70. Theo như tác giả, điểm con người khác với các loài động vật thông thường là gì?
+1: học hỏi lẫn nhau trong cùng một tập thể để duy trì quan hệ
+2: vừa giữ gìn quan hệ giữa các cá thể, vừa duy trì một tập thể lớn
+3: vừa bảo vệ bản thân nhờ chế tạo vũ khí, vừa xây dựng lên một tập thể lớn
+4: vì không có vũ khi nên đã sống mà tránh sự cạnh tranh giữa mọi người trong một tập thể
+71. Tác giả đang suy nghĩ nên làm gì để bảo vệ môi trường toàn cầu?
+1: suy nghĩ hơn nữa về vai trò của con người đối với sinh vật sống khác
+2: thay đổi quan điểm của con người sống mà kiểm soát tự nhiên
+3: hiểu rõ môi trường đối với từng sinh vật sống hay tự nhiên
+4: hiểu về giới hạn của môi trường, nỗ lực thay đổi cách sống của con người
+--- Câu 69 ---
+Câu đề: 人口の増加について、筆者はどのように述べているか。
+  1. 自然界の食物を限界まで消費し、人口を増やしていった。
+  2. 自然災害を乗り越えることによって、人口を増やしていった。
+  3. 食物を求めて他の動物と争いながら、人口を増やしていった。
+  4. 食物や生活物資を作り出すことによって、人口を増やしていった。
+ĐÁP ÁN CHÍNH THỨC: 4 (食物や生活物資を作り出すことによって、人口を増やしていった。)
+Web dịch câu hỏi: Tác giả: con người tăng dân số bằng cách tạo ra thực phẩm và vật dụng sinh hoạt.
+Web lời giải ngắn: Đáp án đúng là ④: 食物や生活物資を作り出すことによって、人口を増やしていった。. Chọn 4: 食物や生活物資を作り出すことによって、人口を増やしていった.
+--- Câu 70 ---
+Câu đề: 筆者によると、人間がふつうの動物と違うのはどのような点か。
+  1. 大集団同士が学び合って、関係を維持していった点。
+  2. 個体間関係を保ちながら、大集団を維持していった点。
+  3. 武器を作って身を守りながら、大集団を作っていった点。
+  4. 武器を持たないため、大集団同士の戦いを避けて生きていた点。
+ĐÁP ÁN CHÍNH THỨC: 2 (個体間関係を保ちながら、大集団を維持していった点。)
+Web dịch câu hỏi: Con người khác động vật thường ở chỗ duy trì quan hệ giữa các cá thể và tạo nên tập thể lớn.
+Web lời giải ngắn: Đáp án đúng là ②: 個体間関係を保ちながら、大集団を維持していった点。. Chọn 2: 個体間関係を保ちながら、大集団を維持していった点.
+--- Câu 71 ---
+Câu đề: 筆者は、地球環境を守るためにどうすればいと考えているか。
+  1. 他の生きものに対しての人間の役割をもっと考える。
+  2. 人間が自然を支配して生きていくという姿勢を改める。
+  3. 自然や個々の生きものにとっての環境をよく理解する。
+  4. 環境の限界を理解して、人間の生きかたを変える努力をする。
+ĐÁP ÁN CHÍNH THỨC: 3 (自然や個々の生きものにとっての環境をよく理解する。)
+Web dịch câu hỏi: Tác giả cho rằng cần hiểu rõ môi trường đối với thiên nhiên và từng sinh vật.
+Web lời giải ngắn: Đáp án đúng là ③: 自然や個々の生きものにとっての環境をよく理解する。. Chọn 3: 自然や個々の生きものにとっての環境をよく理解する.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 次のページは、あるレンタル専門店のホームページである。下の問いに対する答えとして最も良いものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 13) tiếng Nhật ===
+<u>スーツケースレンタル専門店エイト</u>
+エイトでは、様々なタイプ、大きさのスーツケースを取り扱っております。ご旅行先や日数に合わせて、お好きなスーツケースをお選びください。【エイトのレンタルシステム】ご出発日の3日前にお届けし、ご帰宅日の翌日に運送会社が回収に伺います。料金が発生するのはご旅行期間中のみで、往復送料も無料です。
+例)4月4日―8日のご旅行(5日間)の場合:4月1日にお届け、9日に回収。
+→お支払いいただく料金は、5日間のレンタル料金のみとなります。【レンタル料金】
+丈夫で安全性の高いフレームタイプ
+___
+ご旅行期間 S サイズ M サイズ L サイズ
+___
+7日間まで 3200円 3600円 4100円
+___
+15日間まで 4800円 5200円 5600円
+___
+30日間まで 6000円 6400円 6800円
+___
+フレームタイプより軽く、使いやすいファスナータイプ
+___
+ご旅行期間 S サイズ M サイズ L サイズ
+___
+7日間まで 2400円 2800円 3200円
+___
+15日間まで 3600円 4000円 4400円
+___
+30日間まで 4500円 4900円 5300円
+___
+*1 容量 S:50リットル M:64リットル L:81リットル【お申し込み方法】a. インターネット受付 ご出発日の2か月前から7日前まで(24 時間受付)
+ご希望のレンタルスーツケース商品ページよりお申し込みください。
+b. 電話受付 ご出発日の2か月前から3日前 まで
+下記営業時間内に、041-369―2500にお電話ください。
+*2 ただし、直前(ご出発日の4日前、3日前)のお申し込みの場合、お届けはご出発日の
+前日になります。ご出発日の3日前までのお届けをご希望の方は、ご出発日の5日前の午後1時までにお電話ください。
+スーツケースレンタル専門店エイト
+営業時間 午前10時午後6時(月~土曜日)
+--- Bản dịch tiếng Việt của web ---
+Eight – Cửa hàng chuyên cho thuê Vali
+Ở Eight, lấy Vali theo độ lớn, đa dạng về loại
+Hãy lựa chọn Vali
+“Hệ thống cho thuê của Eight”
+Được giao 3 ngày trước ngày khởi hành và công ty vận chuyển sẽ đến lấy nó vào ngày hôm sau khi bạn trở về nhà. Phí chỉ phát sinh thêm trong thời hạn đi du lịch còn phí vận chuyển trở lại sẽ miễn phí.
+Ví du: trường hợp du lịch (5 ngày) ngày 4/4 – 8/4: sẽ gửi đến vào ngày 1/4, lấy lại vào ngày 9
+----> Chi phí thanh toán sẽ chỉ là tiền thuê trong 5 ngày
+“Phí thuê”
+Loại khung bền, có tính an toàn cao
+Loại thời trang dễ sử dụng, nhẹ hơn loại khung
+*1 Dung lượng S: 50 lít    M: 64 lít     L:81 lít
+“Cách thứ đăng ký”
+Tiếp nhận qua mạng trước ngày khởi hành từ 2 tháng đến 7 ngày (24/24)
+Hãy đăng ký từ trang sản phẩm Vali mà bạn mong muốn thuê
+Tiếp nhận qua điện thoại: trước ngày khởi hành từ 2 tháng đến 3 ngày
+Trong thời gian kinh doanh ghi dưới đây, hãy gọi điện đến số 041.369.2500
+*2 Tuy nhiên, trường hợp đăng ký ngay trước đó (3 hoặc 4 ngày trước ngày khởi hành) thì thời gian hàng có thể đến là trước ngày khởi hành 1 ngày. Nếu bạn mong muốn sản phẩm được giao trước ngày khởi hành 3 ngày, vui lòng gọi cho chúng tôi trước 1h chiều 5 ngày trước ngày xuất phát.
+Cửa hàng chuyên cho thuê Vali Eight
+Thời gian kinh doanh: 10h sáng đến 6h chiều (Thứ 2 đến Thứ 6)
+72. ワンさんđang muốn thuê Vali nhẹ nhất có thể để sử dụng đi du lịch. Dung lượng là 60 lit. Thời gian du lịch của ワンさん là 10 ngày nhưng trường hợp thuê vali phù hợp nhất với nguyện vọng thì chí phí sẽ là bao nhiêu?
+1: 2800 yên
+2: 3600 yên
+3: 4000 yên
+4: 5200 yên
+73. Tanya quyết định thuê vali sử dụng đi công tác. Hôm nay là trước hôm khởi hành 6 ngày. Để được nhận Vali trước 3 ngày với hôm khởi hành thì phải làm thế nào?
+1: đăng ký qua mạng trong hôm nay (tức là trước 6 ngày so với hôm xuất phát)
+2: đăng ký qua mạng trước 1h chiều ngày mai (tức là trước 5 hôm so với hôm xuất phát)
+3: đăng ký trước 1h chiều ngày mai bằng điện thoại (tức là 5 ngày so với ngày khởi hành)
+4: đăng ký trước 6h chiều ngày kia (tức là 3 hôm so với ngày xuất phát) bằng điện thoại
+--- Câu 72 ---
+Câu đề: ワンさんは旅行用にできるだけ軽いスーツケースを借りたいと考えている。容量は60リッ
+トルあればいい。ワンさんの旅行期間は10日間だが、ワンさんの希望に最も合うスーツケースを
+借りる場合、料金はいくらになるか。
+  1. 2,800円
+  2. 3,600円
+  3. 4,000円
+  4. 5,200円
+ĐÁP ÁN CHÍNH THỨC: 3 (4,000円)
+Web dịch câu hỏi: Wang thuê vali nhẹ nhất, dung tích 60 lít, 10 ngày: theo bảng giá là 4.000 yên.
+Web lời giải ngắn: Đáp án đúng là ③: 4,000円. Chọn 3: 4,000円 (theo bảng giá trong đề).
+--- Câu 73 ---
+Câu đề: タンヤさんは出張用にスーツケースを借りることにした。今日は出発日の6日前である。出
+発日の3日前にスーツケースを届けてもらうためには、どうしなければならないか。
+  1. インターネットで、今日中(出発日の6日前)に申し込む。
+  2. インターネットで、明日(出発日の5日前)の午後1時までに申し込む。
+  3. 電話で、明日(出発日の5日前)の午後1時までに申し込む。
+  4. 電話で、しあさって(出発日の3日前)の午後6時までに申し込む。
+ĐÁP ÁN CHÍNH THỨC: 3 (電話で、明日(出発日の5日前)の午後1時までに申し込む。)
+Web dịch câu hỏi: Còn 6 ngày trước khởi hành, muốn nhận vali 3 ngày trước khi đi: đăng ký qua điện thoại trước 1 giờ chiều ngày mai (5 ngày trước).
+Web lời giải ngắn: Đáp án đúng là ③: 電話で、明日(出発日の5日前)の午後1時までに申し込む。. Chọn 3: 電話で、明日(出発日の5日前)の午後1時までに申し込む.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

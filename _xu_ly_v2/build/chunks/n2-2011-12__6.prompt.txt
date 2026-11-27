@@ -1,0 +1,171 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2011 (n2-2011-12)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+冷水で顔を洗う方法は、頭をさえさせる(注1)のにいいばかりではない。寒さに強い体に鍛えるうまい方法でもある。「寒さに強い」と言う場合、寒さに耐える強さと寒さの変化に早く適応(注2)できるという強さとがあるが、この方法は後者を鍛えることになる。毎日決まった時刻に温度変化を刺激としてあたえ、それにうまく適応する条件反射(注3)をつくりあげるのである。
+(正木健雄『新・いきいき体調―トレーニング』による
+(注1)頭をさえさせる:頭をすっきりさせる (注2)適応:(ある状況に)合うこと
+(注3)条件反射:ある条件を与えられるといつも同じ反応をすること
+--- Bản dịch tiếng Việt của web ---
+Phương pháp dùng nước lạnh để rửa mặt nó không phải chỉ toàn làm cho đầu óc mình sảng khoái. Mà nó còn là phương pháp hữu hiệu tôi luyện cho cơ thể chống chọi được với sự lạnh giá. “chống chọi với sự lạnh giá” ở đây có nghĩa là sức mạnh có thể chịu đựng được cái lạnh và là sức mạnh có thể nhanh chóng thích ứng với sự thay đổi của cái lạnh. Tuy nhiên phương pháp này trở thành việc rèn luyện cho cái nhắc đến sau. Nó tạo ra một sự biến đổi về nhiệt độ như một sự kích thích vào thời điểm đã được định trước vào mỗi ngày, vì vậy phương pháp rửa mặt bằng nước lạnh sẽ tạo cho chúng ta có một phản xạ có điều kiện đó là nhanh chóng thích ứng với sự thay đổi nhiệt độ này.
+:kích thích
+--- Câu 55 ---
+Câu đề: 冷水で顔を洗う方法は、頭をすっきりさせるほかにどのような効果があるか。
+  1. 気温の低下に対応できるようになる。
+  2. 気温の変化を感じなくなる。
+  3. 寒さが敏感にわかるようになる。
+  4. 寒さに耐える強さが身につく。
+ĐÁP ÁN CHÍNH THỨC: 1 (気温の低下に対応できるようになる。)
+Web dịch câu hỏi: Ngoài làm đầu óc tỉnh táo, rửa mặt nước lạnh còn giúp thích ứng với khí lạnh.
+Web lời giải ngắn: Đáp án đúng là ①: 気温の低下に対応できるようになる。. Chọn 1: 気温の低下に対応できるようになる.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)
+以下は、ある会社が製品を注文してきた相手に出した文書である。
+平成23年9月20日
+町屋株式会社仕入部石川勇次様
+六谷工業株式会社
+営業部田山洋
+拝啓
+初秋の候、貴社(注)ますますご発展のこととお慶び申し上げます。平素は、格別のお引き立てを賜りまして、厚く御礼申し上げます。さて、9月15日付でご注文いただいた「ゲームズワールド3」の件でございますが、
+100台のうち90台は今月末に発送を予定しております。残り10台につきましては誠に申し訳ございませんが、製造が注文に追い付かず来月以降になる予定です。ただいまできるだけ早い発送を目指しておりますが、もうしばらくお待ちいただけますでしょうか。
+ご迷惑をおかけすることになり大変申し訳ございませんが、どうかご理解くださいま
+すようお願い申し上げます。
+敬具
+(注)貴社:相手の会社
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là một văn bản của một công ty viết cho khách đã đặt mua hàng.
+Ngày 20/9/2011
+Kính gửi ngài Ishikawa Yuji phòng mua hàng của công ty TNHH Machiya
+Công ty TNHH công nghiệp Rokutani
+Yamada Hiroshi phòng kinh doanh
+Mùa thu đã chớm đến rồi, kính chúc Quý công ty ngày càng phát triển.
+Như thương ngày, nhận được sự chiếu cố đặc cách của Quý khách hàng chúng tôi vô cùng biết ơn sâu sắc.
+Sau đây, tôi xin được đề cập đến đơn hàng “Games world” đã được Quý khách đặt mua vào ngày 15 tháng 9. Trong 100 chiếc Quý khách đã đặt thì 90 chiếc chúng tôi dự định phát hành vào cuối tháng này. Còn 10 chiếc còn lại, chúng tôi thành thật xin lỗi do không sản xuất kịp nên dự định phát hành vào cuối tháng sau. Chúng tôi đang cố gắng gửi hàng một cách sớm nhất có thể. Vì vậy mong Quý khách vui lòng chờ đợi thêm một chút nữa.
+Chúng tôi thành thật xin lỗi về sự phiền hà này. Rất mong nhận được sự cảm thông từ Quý khách.
+Văn bản này muốn truyền đạt điều gì?
+Vì việc giao hàng của một phần đơn đặt hàng bị trễ nên muốn khách hàng đợi.
+Do việc sản xuất 1 phần đơn đặt hàng không kịp nên muốn khách hàng thay đổi số lượng đơn đặt hàng.
+Cố gắng giao toàn bộ hàng cùng một lúc.
+Do việc sản xuất tất cả số lượng hàng không kịp nên sẽ giao hàng từ tháng sau.
+--- Câu 56 ---
+Câu đề: この文書は最も伝えたいことは何か。
+  1. 一部の商品の発送が遅れるので待ってほしい。
+  2. 一部の商品の製造が追いつかないので注文の数量を変更してほしい。
+  3. すべての商品を同時に発送できるように努力している。
+  4. すべての商品の製造が間に合わないので来月以降の発送になる。
+ĐÁP ÁN CHÍNH THỨC: 1 (一部の商品の発送が遅れるので待ってほしい。)
+Web dịch câu hỏi: Văn bản muốn nói: một số sản phẩm giao chậm, mong chờ.
+Web lời giải ngắn: Đáp án đúng là ①: 一部の商品の発送が遅れるので待ってほしい。. Chọn 1: 一部の商品の発送が遅れるので待ってほしい.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)以下はある日本語学校が出版社に出したメールである
+株式会社すみれ出版
+ご担当者様
+いつもお世話になっております。
+本日貴社から教科書40冊が届きました。さっそく開封しましたところこちらが
+注文した「日本語の友・中級」ではなく、「日本語の友・初級」が入っておりました。納品書にはたしかに「日本語の友・中級」とありました。どこかで手違いが生じたのではないかと思いますが、再度ご確認のうえ、至急注文した品をお送り下さるようにお願いいたします。
+なお、本日届きました「日本語の友・初級」は、ご連絡があるまでお預かりします。
+よろしくお願いいたします。
+FY日本語学校
+川中よう子
+(注1) 貴社:相手の会社
+(注2)納品書:届けた商品の内容や金額が記入してある書類
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là một thư của một trường Nhật ngữ gửi cho nhà xuất bản.
+Kính gửi anh/ chị phụ trách Công ty TNHH nhà xuất bản SUMIRE
+Chúng tôi cảm ơn vì luôn nhận được sự giúp đỡ từ Quý công ty.
+Hôm nay chúng tôi nhận được 40 cuốn sách giáo khoa mà Quý công ty đã gửi. Chúng tôi đã nhanh chóng mở thư, nhưng đó không phải là sách “Tiếng Nhật xã giao – trình độ trung cấp” mà chúng tôi đã đặt mà bên trong là sách “ Tiếng Nhật xã giao – trình độ sơ cấp”. Trên phiếu giao hàng thì quả đúng là ghi “Tiếng Nhật xã giao – trình độ trung cấp”. Chúng tôi nghĩ là đã bị sai sót ở chỗ nào đó, nên rất mong Quý công ty xác nhận lại và nhanh chóng giao hàng mà chúng tôi đã đặt.
+Ngoài ra, sách “Tiếng Nhật xã giao – trình độ sơ cấp” đã giao ngày hôm nay chúng tôi xin phép được giữ lại cho đến khi có liên lạc từ phía Quý công ty. Rất mong nhận được sự giúp đỡ.
+Trường Nhật Ngữ FY
+Kawanaka Youshi
+--- Câu 57 ---
+Câu đề: この文章は最も伝えたいことは何か。
+  1. 商品到着の連絡。
+  2. 「日本語の友・初級」を預かる。
+  3. 日本語の友・初級」を急いで送ってほしい。
+  4. 「日本語の友・中級」を急いで送ってほしい。
+ĐÁP ÁN CHÍNH THỨC: 4 (「日本語の友・中級」を急いで送ってほしい。)
+Web dịch câu hỏi: Văn bản muốn nói: nhờ gửi gấp "Nihongo no Tomo trung cấp".
+Web lời giải ngắn: Đáp án đúng là ④: 「日本語の友・中級 」を急いで送ってほしい。. Chọn 4: 「日本語の友・中級」を急いで送ってほしい.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)
+ゾウの世話を複数で行う場合、ゾウは人に序列をつけます。ゾウとのかかわりの深い経験者を順位は高く、新しく係に入ってきた人の順位は、ゾウから見れば最低です。高順位の人の言いつけはよく聞きます。しかし、下位だと思っている人が一人でゾウに命令したりすると、反発して鼻や体で押されたりして事故となってしまうのです。ですから、ゾウの経験の乏しい新しい人に、特に一人で任せてはいけません。ゾウが新しい人を十分認めるまでは、経験者との共同作業が必要なのです。
+(増井光子「動物の赤ちゃんは、なぜ可愛い」による)
+(注1) 序列をつける:順番をつける
+(注2) 反発して:ここでは、反抗して
+--- Bản dịch tiếng Việt của web ---
+Trường hợp tiến hành chăm sóc voi với số lượng nhiều thì voi sẽ được sắp xếp theo thứ tự giống người. Từ góc nhìn của con voi thì người đã có kinh nghiệm quản lý thì là thứ tự cao, còn người mới thì là thứ tự thấp. Vì vậy voi sẽ nghe theo mệnh lệnh của người có thứ tự cao. Tuy nhiên, người mà voi cho là thứ tự thấp nếu ra lệnh cho voi một mình sẽ bị voi phản kháng lại và bị vòi hay cơ thể của chúng đè xuống dẫn đến tai nạn. Chính vì vậy những người mới không có kinh nghiệm về voi tuyệt đối không được giao cho làm một mình. Phải thao tác cùng với người có kinh nghiệm cho đến khi voi chấp nhận người mới.
+Lý do tại sao không được giao cho người mới không có kinh nghiệm chăm sóc voi làm 1 mình?
+Vì voi nghĩ rằng người mới có thứ tự thấp nên sẽ có sự phản kháng.
+Vì sợ voi sẽ nghĩ người mới là người thợ kỳ cựu nên sẽ không nghe mệnh nệnh của người có kinh nghiệm nữa.
+Người mới chưa quen việc chăm sóc voi sẽ chỉ toàn ra lệnh cho voi.
+Vì voi không hiểu thứ tự của người mới nên sẽ phản kháng và gây bạo lực.
+--- Câu 58 ---
+Câu đề: ゾウの世話を経験の乏しい新人一人に任せられない理由はなぜか。
+  1. ゾウが新人の順位が低いと思っている間は反抗することがあるから
+  2. ゾウが新人をベテランだと思いこみ経験者の命令を聞かなくなるから
+  3. 世話に慣れていない新人がゾウに対して命令ばかりしてしまうから
+  4. 新人に順位がわからずゾウが反発して暴れ出すから
+ĐÁP ÁN CHÍNH THỨC: 1 (ゾウが新人の順位が低いと思っている間は反抗することがあるから)
+Web dịch câu hỏi: Không giao voi cho người mới ít kinh nghiệm vì voi có lúc chống đối khi coi thứ bậc của người đó thấp.
+Web lời giải ngắn: Đáp án đúng là ①: ゾウが新人の順位が低いと思っている間は反抗することがあるから. Chọn 1: ゾウが新人の順位が低いと思っている間は反抗することがあるから.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)写真家の北井一夫さんから教えてもらったことでもあるのだが、僕は写真は50:50の表現
+物だと思っている。カメラを間に置いた向こう側とぼくとの表現性が、フィフティ:フィフティの割合で成り立っている。つまり100パーセント僕の表現だと恐れ多くていえないのだ。向こう側が表現しているものをカメラでサッと横取りしているにすぎない。でも一方で、その表現だと認めてカメラを向ける僕がいるからこそ、向こう側の表現が生かされて像に結実するわけだ。
+(注1) フィフティ:フィフティ:50対50、半分ずつ
+(注2) 横取りして:奪う
+(注3)〜に結実する:〜として完成する。
+--- Bản dịch tiếng Việt của web ---
+Mặc dù tôi là người đã được  một nhiếp ảnh gia chỉ dạy rồi nhưng theo tôi nghĩ bức ảnh chỉ là thứ thể hiện được 50:50 tính hiện thực thôi. Ngoài ra một nửa nữa được hình thành bởi góc đặt máy ảnh và mục đích thể hiện của tôi. Tóm lại tôi không thể nói rằng bức ảnh tôi chụp sẽ thể hiện được 100%. Chắc chắn tôi chỉ dùng máy ảnh để chụp lấy thứ đang hiện diện trước mặt, chính vì tôi hướng máy sao sao cho nó nhận thấy được thứ hiện diện trước mặt nên nó làm cho cảnh phía đối diện trở nên sinh động và tạo ra được một bức ảnh.
+Theo tác giả bức ảnh được chụp như thế nào?
+Đó là ảnh thể hiện khi người chụp tác động vào phía được chụp.
+Nó là thứ thể hiện khi người chụp ảnh chọn đối tượng có chủ định.
+Đó là ảnh được người chụp ảnh chọn đối tượng ngẫu nhiên.
+Đó là ảnh người chụp đã thể hiện cùng với phía được chụp.
+--- Câu 59 ---
+Câu đề: 筆者は写真をどのようにとらえているか。
+  1. 写真家が写される側に刺激されて表現したもの
+  2. 写真家が主体的に対象を選んで表現したもの
+  3. 写真家が対象を偶然にとらえて表現したもの
+  4. 写真家が写される側と共に表現したもの
+ĐÁP ÁN CHÍNH THỨC: 4 (写真家が写される側と共に表現したもの)
+Web dịch câu hỏi: Tác giả coi ảnh là thứ nhiếp ảnh gia biểu đạt cùng người được chụp.
+Web lời giải ngắn: Đáp án đúng là ④: 写真家が写される側と共に表現したもの. Chọn 4: 写真家が写される側と共に表現したもの.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

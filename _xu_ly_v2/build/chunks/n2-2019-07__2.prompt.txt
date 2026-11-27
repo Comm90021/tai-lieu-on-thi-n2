@@ -1,0 +1,163 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2019 (n2-2019-07)
+
+##### Mondai 4: 文脈規定 / Điền từ theo ngữ cảnh
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 14 ---
+Câu đề: 予算もスタッフも希望通りにしたんだから成果を期待しているよと、上司に( )をかけられた。
+  1. ショック
+  2. プレッシャー
+  3. ダメージ
+  4. コンプレックス
+ĐÁP ÁN CHÍNH THỨC: 2 (プレッシャー)
+Web dịch câu hỏi: Tôi đã bị áp lực từ sếp của tôi khi đang mong đợi thành quả vì ngân sách cũng như nhân viên đều đã theo kỳ vọng
+Web lời giải ngắn: Đáp án đúng là ②: áp lực.
+Web dịch phương án: 1. cửa hàng | 2. áp lực | 3. sự phá hủy, tổn thất | 4. mặc cảm, tự ti, phức tạp
+--- Câu 15 ---
+Câu đề: アルバイトの仕事は勤務が多い月と少ない月があって、毎月の収入が( )だ。
+  1. 不安定
+  2. 不理由
+  3. 不都合
+  4. 不公平
+ĐÁP ÁN CHÍNH THỨC: 1 (不安定)
+Web dịch câu hỏi: Công việc làm thêm có tháng công việc ít, tháng công việc nhiều, thu nhập của mỗi tháng là không ổn định
+Web lời giải ngắn: Đáp án đúng là ①: không ổn định.
+Web dịch phương án: 1. không ổn định | 2. mất tự do | 3. không thuận tiện | 4. không công bằng
+--- Câu 16 ---
+Câu đề: 彼は( )返事をしていたから、パーティーに来るかどうかわからない。
+  1. 地味な
+  2. かすかな
+  3. あいまいな
+  4. 鈍感な
+ĐÁP ÁN CHÍNH THỨC: 3 (あいまいな)
+Web dịch câu hỏi: Anh ấy vì đang trả lời không rõ ràng nên cũng không biết là có đến buổi tiệc hay không
+Web lời giải ngắn: Đáp án đúng là ③: mung lung, không rõ ràng.
+Web dịch phương án: 1. đơn điệu, màu tối, giản dị, đơn giản | 2. thoảng thoảng, mờ mờ | 3. mung lung, không rõ ràng | 4. kém nhạy cảm, thản nhiên
+--- Câu 17 ---
+Câu đề: 新しいことがなかなか覚えられないのは記憶力が( )からだろうか。
+  1. 傷んだ
+  2. 散った
+  3. かれた
+  4. おとろえた
+ĐÁP ÁN CHÍNH THỨC: 4 (おとろえた)
+Web dịch câu hỏi: Việc khó mà nhớ được những việc mới có thể là do suy giảm trí nhớ
+Web lời giải ngắn: Đáp án đúng là ④: sa sút, yếu dần đi.
+Web dịch phương án: 1. (thức ăn) hỏng, ôi; đau, tổn thương; (tóc) hư tổn | 2. (hoa) rơi, rụng; phân tán, mất tập trung | 3. héo úa, héo tàn, cạn khô, khan (giọng), cạn kiệt (ý tưởng) | 4. sa sút, yếu dần đi
+--- Câu 18 ---
+Câu đề: 相手が弱いと思って( )したら、負けてしまった。
+  1. 納得
+  2. 油断
+  3. 失望
+  4. 覚悟
+ĐÁP ÁN CHÍNH THỨC: 2 (油断)
+Web dịch câu hỏi: Sau khi chủ quan lơ là nghĩ đối phương yếu nên đã thua
+Web lời giải ngắn: Đáp án đúng là ②: chủ quan, lơ là.
+Web dịch phương án: 1. tiếp thu, lĩnh hội, nắm bắt | 2. chủ quan, lơ là | 3. thất vọng | 4. chuẩn bị tinh thần sẵn sàng làm gì
+--- Câu 19 ---
+Câu đề: 二人とも働いているので、家事や育児は夫婦で( )している。
+  1. 分別
+  2. 区別
+  3. 区分
+  4. 分担
+ĐÁP ÁN CHÍNH THỨC: 4 (分担)
+Web dịch câu hỏi: Vì hai người đang cùng làm việc nên những việc nhà hay chăm con cả hai vợ chồng đều san sẻ
+Web lời giải ngắn: Đáp án đúng là ④: chia sẻ gánh vác, phân công công việc, chia nhiệm vụ.
+Web dịch phương án: 1. phân biệt, phân loại | 2. phân biệt | 3. phân loại | 4. chia sẻ gánh vác, phân công công việc, chia nhiệm vụ
+--- Câu 20 ---
+Câu đề: 次の社長に最も( )人は、経験豊富な鈴木さんでしょう。
+  1. ふさわしい
+  2. 等しい
+  3. ありがちな
+  4. 当たり前
+ĐÁP ÁN CHÍNH THỨC: 1 (ふさわしい)
+Web dịch câu hỏi: Người mà thích hợp nhất với giám đốc đợt tới có lẽ là Suzuki giàu kinh nghiệm
+Web lời giải ngắn: Đáp án đúng là ①: thích hợp.
+Web dịch phương án: 1. thích hợp | 2. bình đẳng; (vận tốc) đều, không đổi | 3. hay xảy ra, hay có | 4. đương nhiên
+##### Mondai 5: 言い換え類義 / Từ đồng nghĩa
+Lời dẫn: ____の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。
+--- Câu 21 ---
+Câu đề: この辺りも<u>物騒になってきた</u>気がする。
+  1. きれいじゃなくなってきた
+  2. うるさくなってきた
+  3. 安全じゃなくなってきた
+  4. さびしくなってきた
+ĐÁP ÁN CHÍNH THỨC: 3 (安全じゃなくなってきた)
+Web dịch câu hỏi: Khu vực này có cảm giác loạn lạc
+Web lời giải ngắn: Đáp án đúng là ③: trở nên không an toàn.
+Web dịch phương án: 1. trở nên không đẹp | 2. trở nên ồn ào | 3. trở nên không an toàn | 4. trở nên buồn chán
+--- Câu 22 ---
+Câu đề: その話を聞いて<u>落ち込んだ</u>。
+  1. 緊張した
+  2. びっくりした
+  3. がっかりした
+  4. 心配した
+ĐÁP ÁN CHÍNH THỨC: 3 (がっかりした)
+Web dịch câu hỏi: Sau khi nghe câu chuyện đó thì tôi đã suy sụp
+Web lời giải ngắn: Đáp án đúng là ③: thất vọng.
+Web dịch phương án: 1. lo lắng | 2. giật mình, bất ngờ | 3. thất vọng | 4. lo lắng
+--- Câu 23 ---
+Câu đề: <u>精いっぱい</u>やったのに、あまり評価されなかった。
+  1. せっかく
+  2. 一生懸命
+  3. いろいろ
+  4. 何度も
+ĐÁP ÁN CHÍNH THỨC: 2 (一生懸命)
+Web dịch câu hỏi: Đã làm hết sức mình rồi ấy vậy mà không được đánh giá tốt lắm
+Web lời giải ngắn: Đáp án đúng là ②: hết sức mình.
+Web dịch phương án: 1. cất công | 2. hết sức mình | 3. nhiều | 4. nhiều lần
+--- Câu 24 ---
+Câu đề: その話を聞いて、みんな<u>同情した</u>。
+  1. しかたがないと思った
+  2. うらやましいと思った
+  3. なつかしいと思った
+  4. かわいそうだと思った
+ĐÁP ÁN CHÍNH THỨC: 4 (かわいそうだと思った)
+Web dịch câu hỏi: Sau khi nghe câu chuyện đó, tất cả đều đã đồng cảm
+Web lời giải ngắn: Đáp án đúng là ④: đã nghĩ đáng thương.
+Web dịch phương án: 1. đã nghĩ không còn cách nào | 2. đã nghĩ ghen tỵ | 3. đã nghĩ nhớ nhung | 4. đã nghĩ đáng thương
+--- Câu 25 ---
+Câu đề: 条件を<u>定める</u>必要がある。
+  1. 決める
+  2. 伝える
+  3. 調べる
+  4. 合わせる
+ĐÁP ÁN CHÍNH THỨC: 1 (決める)
+Web dịch câu hỏi: Cần xác định các điều kiện
+Web lời giải ngắn: Đáp án đúng là ①: quyết định.
+Web dịch phương án: 1. quyết định | 2. truyền đạt | 3. tìm hiểu | 4. điều chỉnh, phù hợp với
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

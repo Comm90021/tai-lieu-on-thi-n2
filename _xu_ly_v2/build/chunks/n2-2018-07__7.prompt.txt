@@ -1,0 +1,208 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2018 (n2-2018-07)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)
+大学の先生のイメージとは、一般的にはどのようなものだろうか。理系だと白衣を着て難し
+い話ばかりする人、文系だと研究室に閉じこもって文学作品を読んでいる人、という声が周囲から聞こえてきた。確かにそれに近い人はいるのだが、もちろんそうでない人も多い。これは政治家、警察官、医者などにも当てはまることであり、私たちはどうしても先入観を持ってしまうため、それが誤解を生む原因になるのだ。
+誤解は相手の先入観だけでなく、自分が原因であることも多い。その大きなものが、<u>話す際</u>
+<u>の省略</u>である。時間がないときなど、どうしても内容を一部省略して報告する必要がでてくる。時間があっても全ての情報をきちんと伝えるのは無理であろう。そうなると相手は自分の意図とは異なる形で補うために誤解につながっていくのだ。
+(中略)省略が多くなるメールは特に注意が必要で、込み入った内容を伝える場合はできるだけ
+直接会った方がよい。会うのは時間をとられて面倒だと感じるかもしれないが、その方が結局、問題が早く片付くこともあるのだ。
+また、誤解のプラスといえる面にも気が付いた。それは誤解によって人々の考えに自然に多
+様性が生まれるということだ。様々な意見があることは、健全な社会のための重要な要素である。誤解は一般的には悪者扱いであるが、多様性をつくる仕掛けだと思えば少し見方も変わってくるのではないだろうか。
+(注1)閉じこもって:入ったまま (注2)先入観:思い込み
+(注3)込み入って:複雑な (注4)健全な:正常な (注5)仕掛け:仕組み
+--- Bản dịch tiếng Việt của web ---
+(1) Hình ảnh chung về giảng viên đại học là gì? Xung quanh có lời cho rằng ngành tự nhiên thì mặc áo blouse trắng và chỉ nói chuyện khó, ngành xã hội thì ở lì trong phòng nghiên cứu đọc tác phẩm văn học. Quả thật có người gần như vậy, nhưng tất nhiên cũng có nhiều người không phải. Điều này cũng đúng với chính trị gia, cảnh sát, bác sĩ; vì chúng ta khó tránh có định kiến nên đó là nguyên nhân gây hiểu lầm.
+Hiểu lầm không chỉ do định kiến của đối phương mà nhiều khi do chính mình. Nguyên nhân lớn là việc lược bỏ khi nói. Khi không có thời gian chẳng hạn, buộc phải lược bớt một phần nội dung khi báo cáo. Ngay cả có thời gian cũng khó truyền hết thông tin. Khi đó đối phương bổ sung theo hình thức khác với ý định của mình nên dẫn đến hiểu lầm.
+(Lược bỏ) Email dễ lược bỏ nên đặc biệt cần chú ý; khi truyền đạt nội dung phức tạp thì nên gặp trực tiếp nếu có thể. Gặp có thể thấy mất thời gian và phiền, nhưng rốt cuộc đôi khi vấn đề được giải quyết nhanh hơn.
+Tôi cũng nhận ra mặt tích cực của hiểu lầm. Đó là nhờ hiểu lầm mà cách nghĩ của mọi người tự nhiên có sự đa dạng. Có nhiều ý kiến là yếu tố quan trọng của xã hội lành mạnh. Hiểu lầm nói chung bị coi là kẻ xấu, nhưng nếu coi nó là cơ chế tạo ra sự đa dạng thì cách nhìn cũng thay đổi đôi chút.
+(Chú thích) 1 閉じこもって: ở lì. 2 先入観: định kiến. 3 込み入って: phức tạp. 4 健全な: lành mạnh. 5 仕掛け: cơ chế.
+--- Câu 60 ---
+Câu đề: 大学の先生の例を挙げて、筆者が述べていることは何か。
+  1. 職業の一般的なイメージは実態と合っている。
+  2. 周囲と違うイメージを持つと誤解が生まれる。
+  3. 思い込みから誤解が生まれる。
+  4. 誰でも誤解をしてしまうことがある。
+ĐÁP ÁN CHÍNH THỨC: 3 (思い込みから誤解が生まれる。)
+Web dịch câu hỏi: Ví dụ giảng viên đại học: hiểu lầm sinh ra từ định kiến.
+Web lời giải ngắn: Đáp án đúng là ③: 思い込みから誤解が生まれる。. Chọn 3: 思い込みから誤解が生まれる.
+--- Câu 61 ---
+Câu đề: <u>話す際の省略</u>が誤解を生むのはなぜか。
+  1. 聞いた人の思い込みが強くなりすぎるから
+  2. 聞いた人が省略された内容を補おうとしないから
+  3. 聞いた人が省略された内容があることに気が付かないから
+  4. 聞いた人が省略された内容とは違うことを補って理解するから
+ĐÁP ÁN CHÍNH THỨC: 4 (聞いた人が省略された内容とは違うことを補って理解するから)
+Web dịch câu hỏi: Lược bỏ khi nói gây hiểu lầm vì người nghe bổ sung bằng điều khác với ý mình.
+Web lời giải ngắn: Đáp án đúng là ④: 聞いた人が省略された内容とは違うことを補って理解するから. Chọn 4: 聞いた人が省略された内容とは違うことを補って理解するから.
+--- Câu 62 ---
+Câu đề: 筆者によると、誤解の良い点はどのようなことか。
+  1. いろいろな考えが生まれることになる。
+  2. 自分の考えの誤りに気付くことができる。
+  3. 人に対する間違った見方が変えられる。
+  4. 多様な考えを自然に受け入れられるようになる。
+ĐÁP ÁN CHÍNH THỨC: 1 (いろいろな考えが生まれることになる。)
+Web dịch câu hỏi: Mặt tốt của hiểu lầm: tạo ra nhiều cách nghĩ khác nhau.
+Web lời giải ngắn: Đáp án đúng là ①: いろいろな考えが生まれることになる。. Chọn 1: いろいろな考えが生まれることになる.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+昔の小中学生は、遠足や修学旅行のとき、車窓の風景を真剣に眺めていたものだ。見知らぬ土地の
+風物に、興味をかきたてられていたのである。
+ところが、最近の小中学生は、乗り物の窓の外を眺めようとはせず、バスの中ではマイクをにぎって歌
+に夢中になっているらしい。あるいはクイズやゲームを楽しんでいるという。そんな話を、諏訪に講演に行ったとき、小学校の校長先生からうかがった。
+わたしは、それを「目的地主義」と名づけようと思う。最近の人々の考えでは、旅は目的地に着いてか
+らはじまる。目的地に到着するまでの移動の時間は、どうも無駄な時間に感じられている。それをなんとか工夫して楽しくしようというのが、車内におけるカラオケやゲームである。(中略)
+かつての旅は、道中が楽しかった。弥次喜多の東海道中も、水戸黄門の漫遊も、むしろ道中その
+ものに意義があった。ところが、新幹線や空の旅になると、旅の途中は退屈に感じられる。とくに空の旅は、途中はなんにもない。それで、わたしたちの旅の意識が、目的地主義になってしまったようだ。
+旅の意識が変わるだけならまだいい。恐ろしいのは、わたしたちの人生に対する態度が、目的地主義に
+なってはいないか...という心配である。人生は「道中」が大事だ。高校生であれば、高校の三年間の毎日を大切にせねばならない。目的地は大学だから、大学に入ってから人生をはじめる――といった考え方はおかしい。サラリーマンが、課長や部長を目的地にして、そこに至る「道中」を軽視するなら、その人の人生は寂しいものだ。
+(注1)見知らぬ:見たことがない (注2)風物:自然の景色や人々の暮らしの様子
+(注3)興味をかきたてられる:ここでは、興味がわいてくる
+(注4)弥次喜多の東海道中も、水戸黄門の漫遊も:旅行を題材にした昔の二つの物語のどちらも
+(注5)そのもの:それ自体
+--- Bản dịch tiếng Việt của web ---
+(2) Học sinh tiểu học, THCS ngày xưa khi đi dã ngoại, du lịch tốt nghiệp thường nghiêm túc ngắm phong cảnh ngoài cửa xe. Họ bị khơi dậy hứng thú bởi cảnh vật vùng đất chưa từng thấy.
+Nhưng học sinh gần đây dường như không ngắm ngoài cửa sổ, mà trên xe buýt cầm micro say sưa hát. Hoặc chơi đố vui, trò chơi. Tôi nghe câu chuyện đó từ hiệu trưởng một trường tiểu học khi đi diễn thuyết ở Suwa.
+Tôi muốn gọi đó là "chủ nghĩa đích đến". Theo suy nghĩ của người gần đây, chuyến đi bắt đầu khi tới đích. Thời gian di chuyển cho đến khi tới đích bị cảm thấy là thời gian lãng phí. Hát karaoke, chơi game trên xe là cách xoay xở để làm nó vui. (Lược bỏ)
+Chuyến đi ngày xưa thì quãng đường vui. Cả chuyến đi Tokaido của Yaji-Kita lẫn chuyến du ngoạn của Mito Komon, ý nghĩa nằm ở chính quãng đường. Nhưng với Shinkansen hay máy bay, giữa chuyến đi chán. Đặc biệt đi máy bay giữa đường chẳng có gì. Vì thế ý thức về du lịch của chúng ta thành chủ nghĩa đích đến.
+Nếu chỉ ý thức về du lịch thay đổi thì còn đỡ. Điều đáng sợ là liệu thái độ của chúng ta đối với cuộc đời có thành chủ nghĩa đích đến không. Cuộc đời quan trọng ở "quãng đường". Nếu là học sinh THPT thì phải trân trọng mỗi ngày trong ba năm THPT. Nghĩ rằng đích là đại học nên bắt đầu cuộc đời sau khi vào đại học là kỳ lạ. Nếu nhân viên công ty lấy chức trưởng phòng, giám đốc làm đích và coi nhẹ "quãng đường" tới đó thì cuộc đời người ấy buồn.
+--- Câu 63 ---
+Câu đề: 遠足や修学旅行の移動のときの小中学生の様子について、筆者はどのように述べているか。
+  1. 昔も今も、歌やゲームを楽しんでいる。
+  2. 昔も今も、窓の外の風景に興味を示す。
+  3. 昔は歌やゲームを楽しんだが、今は楽しもうとしない。
+  4. 昔は窓の外の風景に興味を持ったが、今は興味を示さない。
+ĐÁP ÁN CHÍNH THỨC: 4 (昔は窓の外の風景に興味を持ったが、今は興味を示さない。)
+Web dịch câu hỏi: Ngày xưa trẻ ngắm cảnh ngoài cửa sổ, nay không còn hứng thú.
+Web lời giải ngắn: Đáp án đúng là ④: 昔は窓の外の風景に興味を持ったが、今は興味を示さない。. Chọn 4: 昔は窓の外の風景に興味を持ったが、今は興味を示さない.
+--- Câu 64 ---
+Câu đề: 「目的地主義」とはどのようなことか。
+  1. 旅は早く目的地に着くことが大事だと考える。
+  2. 目的地に着いてからの時間が旅だと考える。
+  3. 目的地に着くまでの旅の時間を楽しもうと考える。
+  4. 目的地を決めることから旅ははじまると考える。
+ĐÁP ÁN CHÍNH THỨC: 2 (目的地に着いてからの時間が旅だと考える。)
+Web dịch câu hỏi: "Chủ nghĩa đích đến": coi chuyến đi bắt đầu từ khi đến đích.
+Web lời giải ngắn: Đáp án đúng là ②: 目的地に着いてからの時間が旅だと考える。. Chọn 2: 目的地に着いてからの時間が旅だと考える.
+--- Câu 65 ---
+Câu đề: 筆者が言いたいことは何か。
+  1. 人生は目標に至る過程を大切にしなければいけない。
+  2. 人生は目標を達成した後に、どうするかが大事だ。
+  3. 人生は目標を持たずに、今ここで何をするかが大事だ。
+  4. 人生は目標を明確に決めてしまうと寂しいものになる。
+ĐÁP ÁN CHÍNH THỨC: 1 (人生は目標に至る過程を大切にしなければいけない。)
+Web dịch câu hỏi: Tác giả: trong cuộc đời phải trân trọng quá trình đi tới mục tiêu.
+Web lời giải ngắn: Đáp án đúng là ①: 人生は目標に至る過程を大切にしなければいけない。. Chọn 1: 人生は目標に至る過程を大切にしなければいけない.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)
+人工物は人間がある意図のもとにつくり出されたものであるのにも関わらず、その社会に与える
+影響は設計者の予想を越える場合があり、人工物が人間社会の舵とりを行なう現象が起きている。たとえばコンピュータは「計算機」という日本語が示すように、当初は計算を行う機器として製作されてきたが、現在ではデータベースやコミュニケーションなど、さまざまな用途に用いられ、生活環境を大きく変えてきている。
+このように現代における人工物の大きな影響力を考慮する時、設計者はこれまで以上に人工物の
+もつ社会的意味を頭に入れ、積極的に設計者の意図を人工物にもたせていくことが必要だと思われる。これからの科学技術、そしてモノ作りにとって何より必要なのは、いったい、これからわたしたち一人一人がどんな生活を送り、どのような社会を作り上げたいのかというビジョン(世界観・価値観)であり、設計者は常にこのビジョンがどのようなものであるか考え、人工物にその価値観をもたせることが必要だと思われる。
+しかし、設計する人々は、一方では、自分の考えとは別に社会の欲する製品を設計することが要
+求される。マーケットニーズのない製品は売れないからである。こうした場合に設計者が自分の価値観をマーケットニーズとうまく調和させるために、設計者の価値観が購買者の価値観とのなんらかの共通性をもつ必要がある。そのために設計者は社会の状勢をよく理解し、将来の社会についての予測をたて、人々の価値観を調査したうえで、設計者としてのビジョンをもつことが求められるだろう。
+(注1)舵とりを行なう:進む方向を決める
+(注2)データベース:ある目的に合わせて決めた大量の情報 (注3)調和させる:合わせる
+(注4)購買者:ここでは、消費者 (注5)状勢:状況
+--- Bản dịch tiếng Việt của web ---
+(3) Mặc dù đồ vật nhân tạo được con người tạo ra theo một ý đồ nào đó, tác động của nó lên xã hội đôi khi vượt dự đoán của người thiết kế, và đã xuất hiện hiện tượng đồ nhân tạo cầm lái xã hội loài người. Ví dụ máy tính như tên tiếng Nhật "máy tính toán" cho thấy ban đầu được chế tạo làm thiết bị tính toán, nhưng nay được dùng cho nhiều mục đích như cơ sở dữ liệu, giao tiếp và thay đổi lớn môi trường sống.
+Khi cân nhắc ảnh hưởng lớn của đồ nhân tạo hiện đại như vậy, người thiết kế cần ghi nhớ ý nghĩa xã hội của đồ nhân tạo hơn trước và chủ động đưa ý đồ của mình vào đồ nhân tạo. Điều cần nhất cho khoa học kỹ thuật và chế tạo sau này chính là tầm nhìn (thế giới quan, giá trị quan) về mỗi người sẽ sống thế nào và muốn xây dựng xã hội ra sao; người thiết kế cần luôn nghĩ tầm nhìn này là gì và cho đồ nhân tạo mang giá trị quan đó.
+Tuy nhiên, người thiết kế mặt khác bị yêu cầu thiết kế sản phẩm xã hội cần chứ không theo suy nghĩ riêng. Vì sản phẩm không có nhu cầu thị trường thì không bán được. Trong trường hợp này, để khéo hài hòa giá trị quan của mình với nhu cầu thị trường, giá trị quan của người thiết kế cần có điểm chung nào đó với người mua. Vì vậy người thiết kế cần hiểu rõ tình hình xã hội, dự đoán xã hội tương lai, điều tra giá trị quan của mọi người rồi mới có tầm nhìn của người thiết kế.
+--- Câu 66 ---
+Câu đề: コンピュータの例を挙げて、筆者が述べていることは何か。
+  1. 人工物が設計者の意図に反した使われ方をされている。
+  2. 人工物が設計者の予想以上に社会に影響を与えている。
+  3. 人工物が人間を補助することで社会が成り立っている。
+  4. 人工物の製作に社会が大きな影響を与えている。
+ĐÁP ÁN CHÍNH THỨC: 2 (人工物が設計者の予想以上に社会に影響を与えている。)
+Web dịch câu hỏi: Ví dụ máy tính: đồ nhân tạo ảnh hưởng xã hội vượt dự đoán của người thiết kế.
+Web lời giải ngắn: Đáp án đúng là ②: 人工物が設計者の予想以上に社会に影響を与えている。. Chọn 2: 人工物が設計者の予想以上に社会に影響を与えている.
+--- Câu 67 ---
+Câu đề: 筆者によると、設計者が人工物を設計する時に必要なことは何か。
+  1. 将来の生活や社会に望むことを人工物に反映させること
+  2. 人々の価値観を変えるような人工物を考えること
+  3. 一つの人工物にさまざまな用途をもたせること
+  4. 現代の最も進んだ科学技術を取り入れること
+ĐÁP ÁN CHÍNH THỨC: 1 (将来の生活や社会に望むことを人工物に反映させること)
+Web dịch câu hỏi: Người thiết kế cần đưa mong muốn của mình về cuộc sống và xã hội tương lai vào đồ nhân tạo.
+Web lời giải ngắn: Đáp án đúng là ①: 将来の生活や社会に望むことを人工物に反映させること. Chọn 1: 将来の生活や社会に望むことを人工物に反映させること.
+--- Câu 68 ---
+Câu đề: 売れる製品を作るために、設計者はどうすればいいか。
+  1. 自身の価値観を捨てて、消費者に共通する価値観を優先する。
+  2. 社会の状況を調べて、自身の価値観が正しいことを確認する。
+  3. 消費者のニーズを調べて、消費者と自身の価値観に共通性をもたせる。
+  4. マーケットニーズの変化を考慮しながらも、自身の価値観を優先させる。
+ĐÁP ÁN CHÍNH THỨC: 3 (消費者のニーズを調べて、消費者と自身の価値観に共通性をもたせる。)
+Web dịch câu hỏi: Để làm sản phẩm bán được: điều tra nhu cầu người tiêu dùng, làm cho giá trị quan của mình có điểm chung với họ.
+Web lời giải ngắn: Đáp án đúng là ③: 消費者のニーズを調べて、消費者と自身の価値観に共通性をもたせる。. Chọn 3: 消費者のニーズを調べて、消費者と自身の価値観に共通性をもたせる.
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から1つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A
+自分は歌がうまくないとか、自信がないから人前で歌を歌いたくないと思っている人は多いと思
+う。実は、そういう人たちはテレビや CD で聞いて何となく覚えた歌を、自分の勝手なイメージで歌ってしまっていることが多い。自信を持って歌を歌うには、まず歌詞を理解して曲を覚えることが必要だ。歌詞は何度もよく読むことで、伝えたいメッセージが理解できる。曲も繰り返し聞けば、細かい部分まで聞き取れるようになり、正確に覚えることができる。このようにして歌詞と曲をしっかり覚えたら、あとは歌手のまねをするような気持ちで、自信を持って歌うことだ。いきなり自分らしく歌おうとするのは、失敗のもとなのでやめたほうがいい。
+B
+どうしたら人の心に響くような歌が歌えるようになるのだろうか。よく歌手のようにうまく歌
+いたいと思って歌手のまねをして歌っている人がいるが、私はそのような歌を聞いても感動することは少ない。私にとって上手な歌というのは、何よりも歌う人の気持ちが伝わってくる歌だからだ。
+ではどうすれば人を感動させる歌が歌えるのか。それには歌詞を深く理解することが大切だ。単語
+の意味はもちろん、描かれている状況や感情を丁寧に読み込んでいけば、どこが大切か、どこを強調して歌えばいいかが分かってくるはずだ。歌詞の理解さえ十分にできていれば、多少音を間違えたとしても、メッセージは必ず聞き手に伝えられると思う。
+--- Bản dịch tiếng Việt của web ---
+Đáp án 3. Hiểu lầm được sinh ra từ những định kiến, suy nghĩ áp đặt.
+--- Câu 69 ---
+Câu đề: 歌を歌う前に歌詞を理解することについて、AとBはどのように考えているか。
+  1. AもBも、必要だと述べている。
+  2. AもBも、あまり必要ではないと述べている。
+  3. Aは必要だと述べ、Bはあまり必要ではないと述べている。
+  4. Aはあまり必要ではないと述べ、Bは必要だと述べている。
+ĐÁP ÁN CHÍNH THỨC: 1 (AもBも、必要だと述べている。)
+Web dịch câu hỏi: A và B đều cho rằng cần hiểu lời bài hát trước khi hát (đáp án đề).
+Web lời giải ngắn: Đáp án đúng là ①: AもBも、必要だと述べている。. Chọn 1: AもBも、必要だと述べている.
+--- Câu 70 ---
+Câu đề: AとBは、歌を上手に歌うために、どのようなことが重要だと述べているか。
+  1. AもBも、歌手のまねをするような気持ちで歌うことだと述べている。
+  2. AもBも、歌の強調したいところを意識して歌うことだと述べている。
+  3. Aは歌を正確に覚えてから歌うことだと述べ、Bは気持ちを伝えるように歌うことだと述べている。
+  4. Aは自分らしく歌おうとしないことだと述べ、Bは自信を持って歌うことだと述べている。
+ĐÁP ÁN CHÍNH THỨC: 3 (Aは歌を正確に覚えてから歌うことだと述べ、Bは気持ちを伝えるように歌うことだと述べている。)
+Web dịch câu hỏi: A: nhớ chính xác bài hát rồi hát; B: hát sao cho truyền đạt cảm xúc.
+Web lời giải ngắn: Đáp án đúng là ③: Aは歌を正確に覚えてから歌うことだと述べ、Bは気持ちを伝えるように歌うことだと述べている。. Chọn 3: Aは歌を正確に覚えてから歌うことだと述べ、Bは気持ちを伝えるように歌うことだと述べている.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

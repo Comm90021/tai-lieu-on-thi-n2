@@ -1,0 +1,159 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2012 (n2-2012-12)
+
+##### Mondai 5: 言い換え類義 / Từ đồng nghĩa
+Lời dẫn: ____の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。
+--- Câu 23 ---
+Câu đề: ちょっと<u>追加したい</u>データがあります。
+  1. たしたい
+  2. なおしたい
+  3. のせたい
+  4. しらべたい
+ĐÁP ÁN CHÍNH THỨC: 1 (たしたい)
+Web dịch câu hỏi: Tôi có dữ liệu muốn bổ sung thêm.
+Web lời giải ngắn: 追加したい = たしたい = Thêm vào, bổ sung
+追加 ついか「TRUY GIA」/ 足す たす「TÚC」
+--- Câu 24 ---
+Câu đề: その国も今の時期は<u>そうとう</u>暑いだろう。
+  1. たぶん
+  2. どうせ
+  3. やはり
+  4. かなり
+ĐÁP ÁN CHÍNH THỨC: 4 (かなり)
+Web dịch câu hỏi: Ở đất nước đó vào thời gian này cũng vậy chẳng phải khá nóng đó sao.
+Web lời giải ngắn: そうとう = かなり = Khá, tương đối
+たぶん có lẽ, chắc là…/ どうせ Đằng nào thì; nếu mà thế thì; tiện thể; Dù gì
+やはり Quả thật, như tôi đã nghĩ
+--- Câu 25 ---
+Câu đề: 少しの間、<u>じっとしていて</u>ください。
+  1. 見ないで
+  2. 話さないで
+  3. 使わないで
+  4. 動かないで
+ĐÁP ÁN CHÍNH THỨC: 4 (動かないで)
+Web dịch câu hỏi: Hãy lặng yên một chút đi. (không cử động)
+Web lời giải ngắn: じっとしていて = 動かないで = ở yên, không cử động
+--- Câu 26 ---
+Câu đề: <u>あやまった</u>情報が流れてしまったようだ。
+  1. 古い
+  2. 正しくない
+  3. 秘密の
+  4. 必要のない
+ĐÁP ÁN CHÍNH THỨC: 2 (正しくない)
+Web dịch câu hỏi: Hình như thông tin sai lệch đã bị lan truyền mất rồi.
+Web lời giải ngắn: あやまった = 正しくない = không chính xác, sai lệch
+誤る あやまる「NGỘ」Nhầm; gây ra lỗi; mắc lỗi; sai lầm
+古い ふるい「CỔ」 Cũ; cổ; già / 必要のない Không cần thiết /
+秘密 ひみつ「BÍ MẬT」
+--- Câu 27 ---
+Câu đề: ちょっと手がか<u>さかさしている</u>。
+  1. 汚れている
+  2. 冷えている
+  3. しびれている
+  4. 乾燥している
+ĐÁP ÁN CHÍNH THỨC: 4 (乾燥している)
+Web dịch câu hỏi: Tay tôi hơi bị khô ráp.
+Web lời giải ngắn: かさかさしている = 乾燥している =  khô ráp
+乾燥 かんそう「KIỀN TÁO」Sự khô; sự khô hạn;
+しびれている Tê, tê liệt / 冷えている Lạnh đi; nguội đi; lạnh; cảm thấy lạnh
+汚れている là sự làm dơ bẩn bên ngoài, có thể lau chùi sạch sẽ, trở về trạng thái ban đầu được
+##### Mondai 6: 用法 / Cách dùng từ
+Lời dẫn: 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 28 ---
+Câu đề: 廃止
+  1. 両国が互いに主張を譲らず、会議は予定より早く<u>廃止</u>された。
+  2. 時間も遅くなったので、区切りのいいところで作業を<u>廃止</u>した。
+  3. その制度は現状に合わなくなったので、先月で<u>廃止</u>された。
+  4. 健康のために、たばこを<u>廃止</u>するよう家族に言われた。
+ĐÁP ÁN CHÍNH THỨC: 3 (その制度は現状に合わなくなったので、先月で<u>廃止</u>された。)
+WEB CHƯA CÓ BẢN DỊCH câu đề: BẮT BUỘC thêm trường "dich" cho câu này.
+Web lời giải ngắn: 廃止 はいし「PHẾ CHỈ」Sự hủy bỏ; sự hủy đi; sự bãi bỏ; sự đình chỉ ( những thứ như là chế độ , luật lệ chung hay là tập quán )
+Chế độ đó không còn phù hợp với tình hình hiện tại nên đã được hủy bỏ vào tháng trước.
+1. Cuộc họp đã bị huỷ bỏ trước thời hạn bởi 2 nước không chịu nhượng bộ nhau
+2. Cũng đã trễ thời gian nên tôi huỷ bỏ công việc đúng vào lúc kết thúc
+--- Câu 29 ---
+Câu đề: 心強い
+  1. 姉は<u>心強くて</u>、どんなにつらいことがあっても涙を見せない。
+  2. 初めてのプレゼンで不安だったが、先輩が一緒だったので<u>心強かった</u>。
+  3. アメリカに10年住んでいたので、英語はわりと<u>心強い</u>です。
+  4. やると決めたことは最後まであきらめずにやる<u>心強い</u>人間になりたい。
+ĐÁP ÁN CHÍNH THỨC: 2 (初めてのプレゼンで不安だったが、先輩が一緒だったので<u>心強かった</u>。)
+Web dịch câu hỏi: 4. Gia đình khuyên tôi bỏ thuốc là vì lý do sức khoẻ
+Web lời giải ngắn: 心強い こころづよい「TÂM CƯỜNG」Cổ vũ; khích lệ; khuyến khích; vững tâm; vững lòng.
+Vì là lần đầu tiên trình bày tôi hơi lo lắng nhưng do được làm cùng với đàn anh đàn chị nên tôi đã mạnh dạn hơn.
+1. Em gái tôi rất vững lòng, dù khó khăn đến đâu nó cũng không rơi nước mắt
+3. Tiếng Anh khá yên tâm do đã sống được 10 năm ở bên Mỹ
+--- Câu 30 ---
+Câu đề: さっさと
+  1. いつまでもテレビを見てないで、<u>さっさと</u>宿題をしなさい。
+  2. 雷が鳴り出したと思ったら、<u>さっさと</u>雨が降り出した。
+  3. <u>さっさと</u>着くので、もう少しそこで待っていてください。
+  4. 買ってまだ一週間なのに、<u>さっさと</u>壊れた。
+ĐÁP ÁN CHÍNH THỨC: 1 (いつまでもテレビを見てないで、<u>さっさと</u>宿題をしなさい。)
+Web dịch câu hỏi: 4. Tôi muốn trở thành một người vững tâm, luôn kiên định và cố gắng đến cùng với những việc đã quyết định làm
+Web lời giải ngắn: さっさと Nhanh chóng, khẩn trương
+Đừng có lúc nào cũng xem tivi như thế, nhanh chóng làm bài tập đi.
+2. Vừa mới nghe thấy sấm sét thì trời đã nhanh chóng bắt đầu mưa
+3. Sẽ đến nhanh chóng vì vậy vui lòng hãy đợi ở đó một chút
+--- Câu 31 ---
+Câu đề: ふさぐ
+  1. 種をまいたら、土で<u>ふさいで</u>水をやってください。
+  2. 鍋をふたで<u>ふさぐ</u>と、中の肉に熱が通りやすくなります。
+  3. 紙袋に穴があいていたので、セロテープで<u>ふさい</u>だ。
+  4. 電子レンジで温めるときは、皿をラップで<u>ふさい</u>でください。
+ĐÁP ÁN CHÍNH THỨC: 3 (紙袋に穴があいていたので、セロテープで<u>ふさい</u>だ。)
+Web dịch câu hỏi: 4. Dù mới mua được 1 tuần thôi mà nó đã nhanh hỏng rồi
+Web lời giải ngắn: 塞ぐ ふさぐ「TẮC」Bịt, bít chịt, chặn, chiếm
+Vì có cái lỗ ở túi giấy nên tôi dùng băng keo bịt lại.
+1. Sau khi gieo hạt thì hãy bịt bằng đất và tưới nước lên
+2. Nếu bịt nắp chảo thì hơi nóng sẽ dễ dàng làm chín thịt từ bên trong
+--- Câu 32 ---
+Câu đề: 冷静
+  1. 不安定だったわが国の経済状態が、ようやく<u>冷静</u>になってきた。
+  2. トラブルが発生したときでも、森さんは慌てずに<u>冷静</u>に対応していた。
+  3. 熱が下がるまで、<u>冷静</u>にしていたほうがいい。
+  4. 台風で波が高かった海も、今日はすっかり<u>冷静</u>になった。
+ĐÁP ÁN CHÍNH THỨC: 2 (トラブルが発生したときでも、森さんは慌てずに<u>冷静</u>に対応していた。)
+Web dịch câu hỏi: 4. Khi hâm nóng bằng lò vi sóng, hãy bịt đĩa lại bằng màng bọc thực phẩm
+Web lời giải ngắn: 冷静 れいせい「LÃNH TĨNH」Sự bình tĩnh; sự điềm tĩnh
+Ngay cả khi phát sinh sự cố thì anh Mori cũng không hấp tấp mà điềm tĩnh đối ứng.
+1. Tình hình kinh tế bất ổn của nước ta cuối cùng đã dần trở nên bình tĩnh
+3. Bạn nên bình tĩnh cho đến khi hạ sốt
+4. Khu vực biển có sóng lớn do cơn bão gây ra thì hôm nay đã hoàn toàn điềm tĩnh
+NGỮ PHÁP
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

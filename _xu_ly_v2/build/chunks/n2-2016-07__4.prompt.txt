@@ -1,0 +1,215 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2016 (n2-2016-07)
+
+##### Mondai 7: 文の文法1 / Ngữ pháp: chọn hình thức đúng
+Lời dẫn: 次の文の( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 33 ---
+Câu đề: この国で、卵、牛乳( )3番目に多い食物アレルギーは、小麦アレルギーだ。
+  1. についで
+  2. に沿って
+  3. に代わって
+  4. にしたがって
+ĐÁP ÁN CHÍNH THỨC: 1 (についで)
+Web dịch câu hỏi: Ở đất nước này cùng với trứng, sữa thì dị ứng đồ ăn nhiều thứ 3 là dị ứng lúa mì
+Web lời giải ngắn: 副社長は社長に次いで会社の高い役職である。
+筆記試験に次いで面接試験が行われる。
+インドは中国に次いで人口の多い国である。
+--- Câu 34 ---
+Câu đề: 弟はスケートをするのが初めてだったので何度か転んでいたが、初めてにしては( )上手だった。
+  1. ついに
+  2. まさか
+  3. なかなか
+  4. まもなく
+ĐÁP ÁN CHÍNH THỨC: 3 (なかなか)
+Web dịch câu hỏi: Em trai tôi trượt băng lần đầu, mặc dù có ngã mấy lần nhưng lần đầu như thế là giỏi rồi.
+Web lời giải ngắn: ①時間、回数を表す名詞＋にして Nhấn mạnh về giai đoạn và mức độ...
+②名詞＋にして＋名詞
+40歳にしてようやく父親になった。
+この難関試験に、3回目にしてようやく合格した。
+この歳にして初めて人生とは何かが分かった。
+V(普) + にしては ＝ わりに(は)
+N + にしては
+彼は新入社員にしては、電話応対が上手だ。
+彼って35歳なの？35歳にしては、ちょっと服装が子供っぽくない？
+勉強しなかったにしては、いい点が取れた。
+有名な監督がとった映画にしては、あまりおもしろくないね。
+〇 彼は18歳にしては、老けて見える。
+× 彼は年齢にしては、老けて見える。＝年齢のわりには
+「～にしては」は具体的な内容や数値を示すものと一緒に使われる。
+V(普通形) + わりに
+イA(普通形) + わりに
+ナA(普通形) + わりに ※ナAなわりに
+N + のわりに ※Nのわりに
+彼は勉強していなかったわりに、テストの点が良かった。
+本当にスキーしたことのないの？初めてのわりに、上手に滑れているよ。
+× 毎日、10時間も勉強したわりには、不合格だった。
+〇 毎日、10時間も勉強したわりには、成績があまりよくなかった。
+上の文のように、「～わりには」の後件には制限があります。誤用例では、合格か不合格か2つしか結果がなく、その間の幅がありません。
+このように幅がないものには「～わりには」が使えません。
+1．ついに
+2．まさか: chả có nhẽ, không thể tin được.
+4．まもなく: sắp
+--- Câu 35 ---
+Câu đề: 私は漫画ばかり読んでいると思われているようだが、そんなことはない。たまには小説を読むこと
+( )ある。
+  1. なんて
+  2. だって
+  3. のほかにも
+  4. のほうが
+ĐÁP ÁN CHÍNH THỨC: 2 (だって)
+Web dịch câu hỏi: Tôi bị cho là chỉ đọc truyện tranh, không hẳn là thế. Thỉnh thoảng tôi cũng đọc tiểu thuyết
+Web lời giải ngắn: だって＝でも
+--- Câu 36 ---
+Câu đề: 私は、進学するか就職するか迷ったが、家族や先生と何日も( )、進学を選んだ。
+  1. 話し合った末に
+  2. 話し合って以来
+  3. 話し合ったきり
+  4. 話し合って初めて
+ĐÁP ÁN CHÍNH THỨC: 1 (話し合った末に)
+Web dịch câu hỏi: Tôi phân vân không biết nên học tiếp hay đi làm, nhưng sau nhiều ngày nói chuyện với bố mẹ và thầy cô tôi đã chọn học tiếp
+Web lời giải ngắn: Vたすえに
+Tại công ty: ( 4)
+Trưởng phòng: Yamashita san, Nếu anh Kimura của công ty A đến thì hãy đưa đến phòng tiếp khách
+Yamashita: Vâng, tôi biết rồi ạ
+おいでになる＝ おこしになる(尊敬語)
+1 「行く」「来る」「居る」の尊敬語。いらっしゃる。「日曜日は教会へ―・るそうです」「もう―・るころだろうとお待ちしておりました」「明日はお宅に―・りますか」
+--- Câu 37 ---
+Câu đề: (会社で)課長「山下さん、A社の木村様が( ) 、応接室に案内してください。」
+山下「はい、わかりました。」
+  1. 参ったら
+  2. 伺ったら
+  3. おありだったら
+  4. おいでになったら
+ĐÁP ÁN CHÍNH THỨC: 4 (おいでになったら)
+Web dịch câu hỏi: (Công ty) Trưởng phòng: Anh Yamashita, khi ông Kimura của công ty A đến, xin dẫn vào phòng tiếp khách. Yamashita: Vâng.
+Web lời giải ngắn: Đáp án đúng là ④: おいでになったら. おいでになったら: khi (ông ấy) đến (kính ngữ). Chọn 4.
+--- Câu 38 ---
+Câu đề: 実家の押し入れを片付けていたら、祖父母の結婚式の写真が出てきた。よくこんな昔の写真が今まで残っていた( )。
+  1. わけだ
+  2. ものだ
+  3. だろうか
+  4. のではないか
+ĐÁP ÁN CHÍNH THỨC: 2 (ものだ)
+Web dịch câu hỏi: Sau khi dọn dẹp tủ nhà mẹ đẻ, tôi đã tìm thấy bức ảnh cưới của ông bà, thật là bức ảnh xa xưa còn sót lại
+Web lời giải ngắn: - diễn tả sự ngạc nhiên....
+よく＋動た形＋ものだ
+よく＋動ていた形＋ものだ
+よくも＋こんな／そんな／あんな  (「よくも＋動詞」にするとやや不自然となります。)
+口語では「よくもまあ～もんだ」などということも多いです。
+Nó thể hiện sự ngac nhiên, khen ngợi hoặc chỉ trích cho một hành động.
+しばらく会わないうちに、よくもまあこんなに大きくなったものだ。
+人前でよく歌えるものだ。私には恥ずかしくて到底できない。
+そんなこと、根拠もなくよく言えたものだ。
+こんなに小さい子供がよくこんなに上手に英語を話せるものだ。
+お世話になった先生によくこんな失礼なことが言えたものだ。
+自分が失敗したのによくもそんな無責任な行動ができたものだ。
+--- Câu 39 ---
+Câu đề: 今回の戦略が有効であったかどうかは、まだ結果が出ていない現時点では( )。
+  1. 判断すべきだ
+  2. 判断しかねる
+  3. 判断したにすぎない
+  4. 判断せざるを得ない
+ĐÁP ÁN CHÍNH THỨC: 2 (判断しかねる)
+Web dịch câu hỏi: Chiến lược lần này có hiệu quả hay không, thì không thể phán đoán được tại thời điểm chưa có kết quả
+Web lời giải ngắn: :chiến lược bán hàng
+:thời điểm
+Vợ: Này, nếu trả lời phiếu thăm dò của tạp chí này, sẽ trúng thưởng tivi cho một người được bốc thăm đấy. Em đang định thử đây.
+--- Câu 40 ---
+Câu đề: 妻「ねえ、この雑誌のアンケートに答えると、抽選で一人にテレビが当たるんだって。応募してみようよ。」
+夫「抽選で一人じゃ、( )。」
+  1. 当たりますように
+  2. 当たらないくせに
+  3. 当たるといいなあ
+  4. 当たりっこないよ
+ĐÁP ÁN CHÍNH THỨC: 4 (当たりっこないよ)
+Web dịch câu hỏi: Chồng: Bốc thăm mà chọn có 1 người thì không trúng nổi đâu
+Web lời giải ngắn: V(ます形)ます + っこない
+「見ます」、「います」、「寝ます」など「ます」の前が1文字しかない動詞には使えない。
+[意味]
+絶対に～ない / 〜はずがない
+強い否定の表現で、話し言葉。
+親しい間柄の人に対して使う。
+毎日、8時間勉強なんてできっこないよ。
+明日までに漢字を100個なんて、覚えられっこないよ。
+宝くじなんか買ってもどうせ当たりっこないし、お金の無駄だよ。
+あー寝坊しちゃった！もうどんなに急いでも間に合いっこない。
+トムは嘘つきだし、彼に聞いても本当のことなんか言いっこないよ。
+--- Câu 41 ---
+Câu đề: どんな人が相手でも厳しく接する森先輩だが、なぜか私( )そうではない。
+  1. のためにしか
+  2. のことだけで
+  3. についてしか
+  4. に対してだけは
+ĐÁP ÁN CHÍNH THỨC: 4 (に対してだけは)
+Web dịch câu hỏi: Tiền bối Mori đối xử nghiêm khắc bất kể là ai đi nữa, tại sao chỉ đối với tôi lại không thế.
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 42 ---
+Câu đề: 自分のアドバイスが相手の人生を大きく変える( )、誰でも慎重になるだろう。
+  1. かもしれない一方で
+  2. しかない一方で
+  3. かもしれないとしたら
+  4. しかないとしたら
+ĐÁP ÁN CHÍNH THỨC: 3 (かもしれないとしたら)
+Web dịch câu hỏi: Nếu lời khuyên của bản thân mình có thể làm thay đổi lớn cuộc đời của người khác thì có lẽ ai cũng sẽ trở nên thận trọng.
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 43 ---
+Câu đề: 近所の図書館によく行くが、人気の本が貸し出し中で読めないことが多いので、もっと数を増やして、たくさんの人が読める( )。
+  1. ようにしてほしい
+  2. ようになりたい
+  3. ようにすることができる
+  4. ようになろうとしている
+ĐÁP ÁN CHÍNH THỨC: 1 (ようにしてほしい)
+Web dịch câu hỏi: Tôi hay đi đến thư viện gần nhà, vì nhiều quyển sách yêu thích chưa đọc được do thư viện đang cho người khác mượn, nên tôi muốn họ tăng số lượng thêm nữa để nhiều người có thể được đọc.
+Web lời giải ngắn: この小説は近年若者で大変な	人気を得た。
+Tại cửa hàng,  (3)
+Khách hàng: Xin lỗi, tôi muốn thanh lý hợp đồng chiếc điện thoại di động này
+Nhân viên:: Vâng, tôi hiểu rồi ạ. Nếu không bất tiện, thì xin có thể cho tôi hỏi lí do hủy hợp đồng được không ạ?
+解約: chấm dứt hợp đồng, thanh lý hợp đồng
+差し支える: gây cản trở
+--- Câu 44 ---
+Câu đề: (店で)
+客「すみません、この携帯電話を解約したいんですが。」
+店員「かしこまりました。差し支えなければ、解約の理由を( )。」
+  1. お聞きしませんか
+  2. お聞きになりますか
+  3. お聞きしてもよろしいでしょうか
+  4. お聞きになったらいかがですか
+ĐÁP ÁN CHÍNH THỨC: 3 (お聞きしてもよろしいでしょうか)
+Web dịch câu hỏi: (Cửa hàng) Khách: Tôi muốn hủy điện thoại này. Nhân viên: Vâng ạ. Nếu không phiền, tôi xin phép hỏi lý do hủy được không ạ?
+Web lời giải ngắn: Đáp án đúng là ③: お聞きしてもよろしいでしょうか. お聞きしてもよろしいでしょうか: xin phép hỏi (khiêm nhường, lịch sự). Chọn 3.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

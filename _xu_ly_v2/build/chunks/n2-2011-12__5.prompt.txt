@@ -1,0 +1,161 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2011 (n2-2011-12)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 45 ---
+Câu đề: もう秋になるのに、今日の暑さは_____ _____ __★__ _____エアコンをつけた家も多かったらしい。
+  1. 真夏
+  2. のようで
+  3. まるで
+  4. に戻ったか
+ĐÁP ÁN CHÍNH THỨC: 4 (に戻ったか)
+Web dịch câu hỏi: Mặc dù trời đã trở sang thu, nhưng do cái nóng hôm nay hệt như quay trở lại thời tiết giữa hè hay sao ý, dường như nhiều nhà đã phải bật điều hòa.
+Web lời giải ngắn: 3 – 1 – 4 – 2
+Người quản lý: “ Hình như anh đã dẫn khách vào nhầm phòng phải không?”
+--- Câu 46 ---
+Câu đề: (ホテルで)
+支配人「お客様を間違った部屋に案内してしまったそうだね」。
+従業員「はい。事前にリストをしっかり_____ _____ __★__ _____のに申し訳ありません。」
+  1. しておけば
+  2. 確認さえ
+  3. ミスでした
+  4. 防げる
+ĐÁP ÁN CHÍNH THỨC: 4 (防げる)
+Web dịch câu hỏi: Nhân viên: “Vâng. Nếu mà tôi kiểm tra danh sách trước một cách kỹ lưỡng thì đó là cái lỗi có thể tránh được, vậy mà... Tôi rất lấy làm xin lỗi.”
+Web lời giải ngắn: 2 – 1 – 4 – 3
+--- Câu 47 ---
+Câu đề: 今回失敗した_____ _____ __★__ _____必ずこの経験を生かしてほしい。
+  1. としても
+  2. 今後
+  3. ことは
+  4. 仕方ない
+ĐÁP ÁN CHÍNH THỨC: 1 (としても)
+Web dịch câu hỏi: Việc thất bại lần này cho dù không cứu vẫn được nữa, nhưng từ nay về sau tôi muốn cậu nhất định phải vận dụng kinh nghiệm này.
+Web lời giải ngắn: 3 – 4 – 1 – 2
+--- Câu 48 ---
+Câu đề: 試合に負けて本当に悔しかったので、もっと強くなるため_____ _____ __★__ ___
+耐えようと思います。
+  1. だって
+  2. なら
+  3. 厳しい練習に
+  4. どんな
+ĐÁP ÁN CHÍNH THỨC: 3 (厳しい練習に)
+Web dịch câu hỏi: Vì tôi đã cảm thấy thật sự hối hận khi bị thua trận, nên nếu có thể trở nên giỏi hơn thì ngay cả sự luyện tập hà khắc đến đâu đi nữa tôi nghĩ rằng mình cũng phải cố gắng chịu đựng.
+Web lời giải ngắn: 2 – 4 – 3 – 1
+～だって:ngay cả... cũng; 彼の事が嫌いので、話し合いにだってしたくない。Vì tôi ghét con người anh ta nên ngày cả việc ngồi bàn chuyện tôi cũng không muốn.
+--- Câu 49 ---
+Câu đề: 母「風邪をひかないのは、_____ _____ __★__ _____」とよく言っている。
+  1. ジョギングの
+  2. している
+  3. おかげだ
+  4. 毎朝
+ĐÁP ÁN CHÍNH THỨC: 1 (ジョギングの)
+Web dịch câu hỏi: Mẹ tôi hay nói là “không bị cảm là nhờ vào việc đi bộ mỗi sáng”.
+Web lời giải ngắn: 4 – 2 – 1 – 3
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、「（50）」から「（54）」の中に入る最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+以下は、雑誌のコラムである。
+日本の家の寿命
+もし家を建てるなら、どんな家がいいですか。もちろん長く住める家がいいですよね。日本で町を見渡してみると、頑丈そうな建物が並んでいます。ところが、ある調査によると日本の家の平均寿命は、英国77年、米国55年に比べて短く30年ほどだそうです。(（50）)結果になったのでしょうか。
+原因の一つに、戦後の日本の特殊な住宅事情があるようです。第二次世界大戦後、日本
+では、家不足が深刻だったため、質より量を優先させて家が作られました。しかし、経済が成長して生活に余裕が生まれると、人々はより質の高い家を求めるようになります。そこで、それまでの家は次々に(（51）)そうです。その結果、町には、今のような頑丈そうな質の高い住宅が立ち並ぶことになったのです。
+また、日本人の住宅観も原因として(（52）)。日本には、家はそこに住む家族に合わせて建て
+るという考え方があります。たとえば、将来子供が生まれ、家族が増えることを考えて建てた家も、子供が成人して独立してしまうと、夫婦二人だけの生活には合わなくなります。そのため、年をとった夫婦のために住むのに適した家へと建て替えるのです。そんなふうに家族の形が変わったとき、今まで住んでいた家を建て替えることも少なくないそうです。
+(（53）)、日本では家を建て替えることが多いために、家の平均寿命が短いという調査結
+果になったのだと思います。平均寿命30年というのは、30年で壊れてしまうという意味ではないのです。もし皆さんが、自分のために、家族のために、日本で家を建てるなら...。どんな(（54）)
+<u>読解</u>
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là một mục của cuốn tạp chí.
+Tuổi thọ ngôi nhà của Nhật
+Nếu xây nhà thì ngôi nhà như thế nào là được? Tất nhiên phải là những ngôi nhà có thể sống lâu dài đúng không ạ? Khi quan sát những khu phố ở Nhật, những tòa nhà trông có vẻ chắc chắn được xếp thành hàng. Tuy nhiên, từ một cuộc điều tra tuổi thọ trung bình những ngôi nhà ở Nhật cho thấy so với những ngôi nhà ở nước Anh được 77 năm tuổi thọ, nhà ở Mỹ được 55 năm tuổi thọ, thì những ngôi nhà ở Nhật ngắn hơn chỉ khoảng 30 năm. Tại sao lại có kết quả như vậy?
+(1)
+Một trong những nguyên nhân đó chính là trạng thái nhà ở đặc thù của Nhật sau chiến tranh. Sau chiến tranh thế giới thứ 2, vì vấn đề thiếu nhà ở tại Nhật trở nên trầm trọng, nên họ đã xây nhà ưu tiên số lượng hơn chất lượng. Tuy nhiên, khi kinh tế phát triển, cuộc sống dư giả hơn người ta lại mong muốn ngôi nhà có chất lượng tốt hơn. Vì thế, nghe nói những ngôi nhà đó lần lượt được xây mới lại. Kết quả là những ngôi nhà chất lượng cao trông có vẻ chắc chắn như bây giờ xếp hàng dài trên những con phố.
+(4)
+Ngoài ra, người ta cho rằng quan điểm về nhà ở của người Nhật cũng là một nguyên nhân. Ở Nhật người ta có suy nghĩ là xây nhà phải phù hợp với một gia đình sống ở đó. Ví dụ, họ suy nghĩ rằng trong tương lai sẽ sinh con, số lượng thành viên trong gia đình sẽ tăng lên nhưng khi những đứa trẻ trưởng thành chúng sẽ tự lập vì thế ngôi nhà đã xây đó sẽ không phù hợp với cuộc sống chỉ có hai vợ chồng. Chính vì thế họ xây lại ngôi nhà sao cho phù hợp với cuộc sống của hai vợ chồng khi về già. Khi hình thái gia đình thay đổi như thế thì dường như không ít những ngôi nhà cũ cũng được xây mới lại.
+(3)
+Tóm lại, ở Nhật do nhiều nhà được xây mới như vậy nên người ta nghĩ rằng tuổi thọ bình quân của những ngôi nhà ngắn là kết quả của cuộc điều tra. Tuổi thọ bình quân 30 năm không có nghĩa là 30 năm nhà sẽ bị hỏng. Nếu các bạn xây nhà ở Nhật cho bản thân, cho gia đình thì sẽ xây nhà như thế nào?
+(2)
+(3)
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. なぜこのような
+  2. なぜあのような
+  3. 果してどのような
+  4. はたしてそのような
+ĐÁP ÁN CHÍNH THỨC: 1 (なぜこのような)
+Web dịch câu hỏi: Câu hỏi tu từ về nguyên nhân kết quả vừa nêu: "Vì sao lại ra kết quả như thế này".
+Web lời giải ngắn: Đáp án đúng là ①: なぜこのような. なぜこのような: vì sao lại như thế này. Chọn 1.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 建て替えていく
+  2. 建て替えさせていた
+  3. 建て替えさせられてい
+  4. 建て替えられていった
+ĐÁP ÁN CHÍNH THỨC: 4 (建て替えられていった)
+Web dịch câu hỏi: Những ngôi nhà cũ bị người ta tháo dỡ xây lại, dạng bị động.
+Web lời giải ngắn: Đáp án đúng là ④: 建て替えられていった. 建て替えられていった: lần lượt bị xây lại. Chọn 4.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 思われます
+  2. わかります
+  3. 考えられます
+  4. 調べられます
+ĐÁP ÁN CHÍNH THỨC: 3 (考えられます)
+Web dịch câu hỏi: Câu nêu "có thể nghĩ đến" nguyên nhân.
+Web lời giải ngắn: Đáp án đúng là ③: 考えられます. 考えられます: có thể nghĩ đến. Chọn 3.
+--- Câu 53 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. ところで
+  2. つまり
+  3. なぜなら
+  4. もちろん
+ĐÁP ÁN CHÍNH THỨC: 2 (つまり)
+Web dịch câu hỏi: Nối tóm lại ý.
+Web lời giải ngắn: Đáp án đúng là ②: つまり. つまり: nói cách khác. Chọn 2.
+--- Câu 54 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 家を建てたのですか
+  2. 家に住めたのですか
+  3. 家を建てますか
+  4. 家に住めますか
+ĐÁP ÁN CHÍNH THỨC: 3 (家を建てますか)
+Web dịch câu hỏi: Câu hỏi hướng người đọc: "bạn sẽ xây ngôi nhà thế nào".
+Web lời giải ngắn: Đáp án đúng là ③: 家を建てますか. 家を建てますか. Chọn 3.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

@@ -1,0 +1,143 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2011 (n2-2011-07)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+マスコミで毎日のように環境問題が取り上げられているが、本当に「環境問題」と言っていいのだろうか。地球温暖化にしろ、森林破壊にしろ、エネルギー資源の不足にしろ、これらはどれも人類によって起こされた問題である。しかし、このような問題を環境問題と呼ぶことで、人は無意識のうちにその問題から目をそらしているのではないか。むしろ「人間問題」と呼ぶことで自分の問題としてとらえることになり、未来の環境を変えることができるのではないだろうか。
+(注)森林破壊:森林が壊されて少なくなったりすること
+--- Bản dịch tiếng Việt của web ---
+Các vấn đề môi trường đang được bàn luận hàng ngày trên các phương tiện truyền thông, nhưng có thực sự  thể nói "vấn đề môi trường" không? Nào là sự nóng lên toàn cầu, nạn phá rừng hay thiếu nguồn năng lượng, tất cả những vấn đề này đều do con người gây ra. Mặc dù  gọi những vấn đề như vậy là vấn đề môi trường, nhưng dường như con người lại  quay lưng lại với nó một cách vô thức. Thay vào đó, bằng cách gọi nó là "vấn đề của con người", nó có thể được coi là vấn đề của chính họ, và có thể thay đổi được  môi trường trong tương lai.
+55. Tại sao tác giả lại nghĩ nên gọi vấn đề môi trường là vấn đề của con người? (3)
+Vì là vấn đề con người cần có trách nhiệm và suy nghĩ
+--- Câu 55 ---
+Câu đề: 筆者は、なぜ環境問題を「人間問題」と呼んだほうがよいと考えているか。
+  1. 環境は人間にしか変えられないから。
+  2. 良い環境を必要としているのは人間だから。
+  3. 人間が責任を持って考えるべき問題だから。
+  4. 人間の生活に多大な影響を与えている問題だから。
+ĐÁP ÁN CHÍNH THỨC: 3 (人間が責任を持って考えるべき問題だから。)
+Web dịch câu hỏi: Gọi là "vấn đề con người" vì đó là vấn đề con người phải có trách nhiệm suy nghĩ.
+Web lời giải ngắn: Đáp án đúng là ③: 人間が責任を持って考えるべき問題だから。. Chọn 3: 人間が責任を持って考えるべき問題だから.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)
+以下は、ある会社が出したメールの内容である。お客様各位
+いつも「ジミック」のプリンターをご愛用いただき、ありがとうございます。
+さて、弊社では、お客様がプリンター用インクを追加購入なさる際に、定価の 5%引きでお求めいただいておりますが、この7、8月中に購入のお申し込みをされたお客様には、さらにお得な特別割引価格でお届けいたします。この機会にご利用いただければ幸いです。詳しくはホームページをご覧ください。<u>http://www.jimmickjp.com</u>
+今後とも「ジミック」の製品をご愛用くださいますようお願い申し上げます。
+(注)購入する:買う
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là nội dung email được gửi đi ở công ty nọ
+Kính gửi các khách hàng
+Cám ơn vì luôn yêu thích sản phẩm máy in “Jimic” của chúng tôi
+Chúng tôi nhận được yêu cầu giảm giá 5% trên giá niêm yết khi khách hàng đặt thêm mực in cho máy in của công ty chúng tôi. Đối với những khách hàng đăng ký mua hàng trong tháng 7 hoặc tháng 8 này, chúng tôi sẽ gửi một mức giá chiết khấu đặc biệt hơn.
+Chúng tôi hy vọng các bạn có thể sử dụng cơ hội này.
+Thông tin chi tiết xin tham khảo tại home page http://www.jimicckjp.com
+Chúng tôi mong tiếp tục nhận được sự ưu ái của quý khách trong thời gian tới
+--- Câu 56 ---
+Câu đề: この会社の割引サービスについて正しいものはどれか。
+  1. 「ジミック」のプリンターを使っている人は、7、8月中だけインクを5%引きで買うことができる。
+  2. 「ジミック」のプリンターを使っている人が7、 8月中にインクを注文すれば、 5%、引きより安く買うことができる。
+  3. 「ジミック」のプリンターを7、8月中に買う人は、インクを5%引きより安く買うことができる。
+  4. 「ジミック」のプリンターを7、8月中に買う人がインクを一緒に注文すれば、どちらも 5%引きで買うことができる。
+ĐÁP ÁN CHÍNH THỨC: 2 (「ジミック」のプリンターを使っている人が7、 8月中にインクを注文すれば、 5%、引きより安く買うことができる。)
+Web dịch câu hỏi: Dịch vụ giảm giá: người dùng máy in "Jimic" đặt mực trong tháng 7, 8 mua được rẻ hơn mức giảm 5% thông thường.
+Web lời giải ngắn: Đáp án đúng là ②: 「ジミック」 のプリンターを使っている人が7、 8月中にインクを注文すれば、 5%、引 きより安く買うことができる。. Chọn 2 theo thông báo trong đề.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)
+恐れてはいけないとか、不安を持ってはいけないとか言われることがあるかもしれない。しかし、恐怖や不安は、車にたとえればブレーキである。車の安全にとって重要なのはアクセルではなく、ブレーキなのだ。アクセルをふかしてスピードを出すことより、危険を察知してブレーキをかけて止まったり、スピードを落としたりすることで事故は防げる。その意味で、ブレーキのない車を走らせることはできないのだ。われわれ人間も恐怖や不安という名のブレーキを使って、自分たちの安全に役立てることが大切だ。
+(広藤「人はなぜ危険に近づくのか」による)
+(注1) アクセルをふかす:アクセルを強く踏んでエンジンを速く回転させる
+(注2)~を察知する:~に気がつく
+--- Bản dịch tiếng Việt của web ---
+Có lẽ đôi khi bạn bị nói rằng “không nên sợ hãi” hoặc không nên có bất kỳ lo lắng nào. Tuy nhiên, nỗi sợ hãi, sự lo lắng, nếu ví von với xe hơi thì nó như cái phanh của một chiếc xe hơi. Điều quan trọng đối với sự an toàn của xe đó là phanh chứ không phải chân ga. Tai nạn có thể được ngăn chặn bằng cách khi thấy nguy hiểm sẽ dừng lại bằng cách phanh, hoặc bằng cách giảm tốc độ thay vì vít ga tăng tốc. Chính vì ý nghĩa đó, bạn không thể chạy xe mà không phanh. Điều quan trọng đối với con người chúng ta là sử dụng phanh, cái chúng ta gọi là sợ hãi và lo lắng sao cho có thể có ích giúp chúng ta an toàn.
+57. Tác giả hiểu sự sợ hãi hay lo lắng như nào? ( 2)
+Cảm nhận được sự sợ hãi lo lắng sẽ dẫn đến sự an toàn
+(sử dụng cái phanh chứ ko phải loại bỏ cái phanh, sợ hãi và lo lắng nó như cái phanh)
+--- Câu 57 ---
+Câu đề: 筆者は、恐怖や不安をどうとらえているか。
+  1. 恐怖や不安は、安全性の向上を妨げる。
+  2. 恐怖や不安を感じることが、安全につながる。
+  3. 恐怖や不安を取り除くことが、安全に役立つ。
+  4. 恐怖や不安があるうちは、安全とは言えない。
+ĐÁP ÁN CHÍNH THỨC: 2 (恐怖や不安を感じることが、安全につながる。)
+Web dịch câu hỏi: Tác giả coi sợ hãi, lo lắng là điều dẫn đến an toàn.
+Web lời giải ngắn: Đáp án đúng là ②: 恐怖や不安を感じることが、 安全につながる。. Chọn 2: 恐怖や不安を感じることが、安全につながる.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)<u>人に強い影響を与えるのは大部</u>_<u>からなる作品とは限りません。</u>何気なく読ん
+だ、たった一言に心打たれることもあります。そして、書物を越えて、私たちは世の中のあらゆるできごとについても同じように、そのときどきに応じた深度で読んでいるのです。
+つまり、読みとろうと思えばどんなできごとからでも「自分にとって意味あること」を読みとれるということではないでしょうか。学ぼうとする姿勢があれば何からでも価値あることが学びとれるのだとつくづく私は思うのです。
+(村田夏子『読書の心理学—読書で開く心の世界への扉』による)
+(注1)大部:書物の冊数やページ数が多いこと
+(注2)何気なく:はっきりとした目的や理由を持たないで
+--- Bản dịch tiếng Việt của web ---
+Không phải cứ cái gì gây ra ảnh hưởng mạnh mẽ tới con người thì nó sẽ là một tác phẩm lớn. Đôi khi chúng ta bị lay động trái tim chỉ bởi một câu mà mình đã đọc vu vơ, đọc bâng quơ. Và vượt ra khỏi phạm vi những cuốn sách, chúng ta đều đang đọc về tất cả những sự kiện trên thế gian này giống như vậy với độ sâu mỗi lúc như thế. Nói cách khác, nếu bạn định đọc một cái gì đó thì có lẽ là bạn có thể đọc và hiểu được "những điều có ý nghĩa đối với bạn", cho dù là từ bất kì sự kiện nào đi nữa. Chỉ cần bạn có tâm thế sẵn sàng học hỏi, bạn sẽ có thể học được một điều gì đó có giá trị từ bất cứ điều gì, đây là điều mà tôi cảm thấy thấm thía.
+--- Câu 58 ---
+Câu đề: <u>人に強い影響を与えるのは大部からなる作品とは限りません</u>とあるが、なぜか。
+  1. 強い影響を与えるかどうかは、読み手の姿勢で決まるものであるから
+  2. どのような作品でも、読めば読むほど強い影響を受けるものであるから
+  3. 人々にどのような影響を与えるかは、書物によってそれぞれ異なるから
+  4. 書物だけでなく、世の中のできごとからもさまざまな影響を受けているから
+ĐÁP ÁN CHÍNH THỨC: 1 (強い影響を与えるかどうかは、読み手の姿勢で決まるものであるから)
+Web dịch câu hỏi: Tác phẩm gây ảnh hưởng mạnh không nhất thiết đồ sộ vì điều đó do thái độ người đọc quyết định.
+Web lời giải ngắn: Đáp án đúng là ①: 強い影響を与えるかどうかは、読み手の姿勢で決まるものであるから. Chọn 1: 強い影響を与えるかどうかは、読み手の姿勢で決まるものであるから.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)
+ぼくはいつも思うのだが、視覚にとらえたものをただ単に描いても、決して絵画には
+ならない。視覚のかなたにかくされているものをとらえて、それを画面に定着させたとき、はじめて絵画が誕生する。絵画とは目の前の自然を心のなかに消化し、それをもう一度吐きだす作業によって生まれるのだ。そうすることによってはじめて普遍的な
+美の世界が出現するのだと思う。だから芸術というものは、理屈では解決でき
+ないものなのだ。理屈を超えたところに本当の美がある。
+(石本正『絵をかくよろこび』による)
+(注1)かなた:向こう (注2)普遍的な:広くすべてのものに共通して見られる
+(注3)理屈:論理的な説明
+--- Bản dịch tiếng Việt của web ---
+Tôi luôn nghĩ rằng, vẽ một cái gì đó đơn thuần bằng cảm nhận của thị giác thì chắc chắn đó không thể trở thành một bức tranh được. Một bức tranh chỉ được sinh ra khi bạn nắm được những điều bị che giấu bởi phía sau, bởi phía bên kia của thị giác và định hình nó trên màn ảnh (màn hình). Một bức tranh được tạo ra bằng cách thu hết thiên nhiên trước mắt vào tâm trí (tiêu hóa bằng trái tim) và nhả nó ra một lần nữa. Bằng cách đó, tôi nghĩ rằng thế giới của cái đẹp đang hiện diện khắp nơi mới xuất hiện. Do đó, nghệ thuật không thể được giải quyết bằng những lý lẽ logic. Vượt ra ngoài lý lẽ logic đó mới là vẻ đẹp thực sự.
+59. Bức tranh mà tác giả nghĩ là bức tranh thế nào? (2)
+Là bức tranh được vẽ và thể hiện bằng cách cảm nhận những gì bằng trái tim những gì đã thấy bằng mắt.
+かなた:đằng sau, phía sau, bên kia...
+--- Câu 59 ---
+Câu đề: 筆者が考える絵画とはどのようなものか。
+  1. 目で見たものを想像力で補い美しく描き表したもの
+  2. 目で見たものを心のなかに感じ取って描き表したもの
+  3. 目の前に存在しないものを想像しながら描き表したもの
+  4. 目の前にあるものをできるだけ現実に近づけて描き表したもの
+ĐÁP ÁN CHÍNH THỨC: 2 (目で見たものを心のなかに感じ取って描き表したもの)
+Web dịch câu hỏi: Tác giả coi hội họa là việc cảm nhận điều mắt thấy trong lòng rồi vẽ ra.
+Web lời giải ngắn: Đáp án đúng là ②: 目で見たものを心のなかに感じ取って描き表したもの. Chọn 2: 目で見たものを心のなかに感じ取って描き表したもの.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

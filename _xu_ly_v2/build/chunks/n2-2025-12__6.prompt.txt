@@ -1,0 +1,146 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2025 (n2-2025-12)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+「他人は自分を映す鏡」といいます。こちらが気がね(注1)をして本音(注2)を話さなければ、相手も本心(注3)を口にしてくれることはありません。そんなふうにお互いの本音がわからないままでは、コミュニケーションもギクシャクした(注4)ものになってしまいます。
+「嫌われてしまうかも」と自分を抑えるのではなく、「私の本心を話してみよう」「どんな言い方をしたらわかってもらえるかな」と考えてみてください。
+そんな自分への問いかけが小さな勇気となり、よりよい人間関係をつくる力になっていくと思います。
+(注1) 気がね:遠慮
+(注2) 本音:ありのままの気持ち
+(注3) 本心:本当の気持ち
+(注4) ギクシャクした:スムーズにいかない
+--- Câu then chốt (gợi ý của web) ---
+* こちらが気がね(注1)をして本音(注2)を話さなければ、相手も本心(注3)を口にしてくれることはありません。
+* 「嫌われてしまうかも」と自分を抑えるのではなく、「私の本心を話してみよう」「どんな言い方をしたらわかってもらえるかな」と考えてみてください。
+* そんな自分への問いかけが小さな勇気となり、よりよい人間関係をつくる力になっていくと思います。
+--- Câu 52 ---
+Câu đề: 自分と他者との関係について、筆者はどのように考えているか。
+  1. 本当の気持ちを理解し合おうとすれば、より深い関係が築ける。
+  2. 自分から本当の気持ちを伝える努力をすれば、相手とよい関係が築ける。
+  3. 相手の本当の気持ちを理解しようとすれば、自分の気持ちも理解してもらえる。
+  4. よい関係ができていれば、自分の本当の気持ちを伝えても嫌われることはない。
+ĐÁP ÁN CHÍNH THỨC: 2 (自分から本当の気持ちを伝える努力をすれば、相手とよい関係が築ける。)
+Web dịch câu hỏi: Về mối quan hệ giữa mình và người khác, tác giả nghĩ như thế nào?
+Web lời giải ngắn: Câu then chốt là câu 2 và câu 5. Tác giả nói: nếu mình giấu lòng thật thì đối phương cũng không mở lòng (câu 2), vì vậy hãy thử nói ra tâm tư thật của mình; lòng can đảm nhỏ ấy sẽ tạo nên quan hệ tốt đẹp hơn (câu 5). Đó là hành động “chủ động bày tỏ từ phía mình”, nên chọn 2.
+Đáp án 1 sai: tác giả không nói đến việc “hiểu nhau” mà nhấn mạnh việc mình bày tỏ trước. Đáp án 3 sai vì đảo ngược trình tự (hiểu đối phương trước). Đáp án 4 sai vì tác giả không khẳng định “chắc chắn không bị ghét”, chỉ khuyên đừng sợ bị ghét mà kìm nén.
+Web dịch phương án: 1. Nếu cố gắng hiểu lòng thật của nhau thì có thể xây dựng mối quan hệ sâu sắc hơn. | 2. Nếu mình nỗ lực nói ra lòng thật của mình thì có thể xây dựng quan hệ tốt với đối phương. | 3. Nếu cố gắng hiểu lòng thật của đối phương thì cảm xúc của mình cũng sẽ được hiểu. | 4. Nếu đã có quan hệ tốt thì dù nói lòng thật của mình cũng không bị ghét.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)以下は、マンションの駐車輪に貼られていたお知らせである。
+9月1日
+マンション森村ご入居の皆様
+マンション森村管理会社
+自転車の移動について
+現在、長期間使われていない自転車が多く、駐輪場が使いにくくなっております。そのため、これらの自転車を市の不要自転車置き場に移動することにします。
+9月8日から駐輪場のすべての自転車に目印の紙をつけておきますので、ご使用中のものは、30日までにご自身でその紙を外してください。10月1日以降に紙が残っているものは、移動します。
+移動後の自転車の返却には対応できません。ご理解をお願いいたします。
+どうぞよろしくお願いいたします。
+問い合わせ先:038-359-8688(担当:黒田)
+島本洋太
+--- Câu then chốt (gợi ý của web) ---
+* 9月8日から駐輪場のすべての自転車に目印の紙をつけておきますので、ご使用中のものは、30日までにご自身でその紙を外してください。
+* 10月1日以降に紙が残っているものは、移動します。
+--- Câu 53 ---
+Câu đề: このお知らせで伝えたいことは何か。
+  1. 自転車がまだ使用中であれば、9月30日までに紙の印を外してほしい。
+  2. 自転車がまだ使用中であれば、10月1日以降に紙の印を外してほしい。
+  3. 捨ててもいい自転車であれば、9月30日までに紙の印をつけてほしい。
+  4. 捨ててもいい自転車であれば、9月30日までに紙の印を外してほしい。
+ĐÁP ÁN CHÍNH THỨC: 1 (自転車がまだ使用中であれば、9月30日までに紙の印を外してほしい。)
+Web dịch câu hỏi: Điều mà thông báo này muốn truyền đạt là gì?
+Web lời giải ngắn: Câu then chốt: “ご使用中のものは、30日までにご自身でその紙を外してください” (xe đang dùng thì tự gỡ giấy trước ngày 30) và “10月1日以降に紙が残っているものは、移動します” (xe còn giấy từ 1/10 sẽ bị di dời). Vậy người dùng xe cần gỡ giấy trước 30/9, chọn 1. Đáp án 2 sai về thời hạn. Đáp án 3, 4 sai vì xe không dùng thì cứ để giấy, không phải dán hay gỡ.
+Web dịch phương án: 1. Nếu xe đạp vẫn đang sử dụng thì xin gỡ tờ giấy đánh dấu trước ngày 30 tháng 9. | 2. Nếu xe đạp vẫn đang sử dụng thì xin gỡ tờ giấy đánh dấu từ ngày 1 tháng 10 trở đi. | 3. Nếu là xe đạp có thể vứt bỏ thì xin dán giấy đánh dấu trước ngày 30 tháng 9. | 4. Nếu là xe đạp có thể vứt bỏ thì xin gỡ tờ giấy đánh dấu trước ngày 30 tháng 9.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)
+市場は、モノのつくり手と買い手がただ集まる場ではない。そこでは、単にモノの売り買いだけでなく、つくり手と買い手の間でいろいろな情報の交流がある。何よりもそこに惹かれて(注)、人々は市場に集まるのである。つくり手は、モノの出来・不出来、つまり品質への客の評価を直接聞ける。つくったモノがよかったのかどうか、振り返る機会になる。
+また、どんなものが欲しいのかといった、それぞれの客の好みもわかってくる。
+(注)惹かれる:魅力を感じる
+--- Câu then chốt (gợi ý của web) ---
+* そこでは、単にモノの売り買いだけでなく、つくり手と買い手の間でいろいろな情報の交流がある。
+* 何よりもそこに惹かれて(注)、人々は市場に集まるのである。
+--- Câu 54 ---
+Câu đề: 筆者によると、人々はなぜ市場に集まるか。
+  1. 好きなモノの売り買いができるから
+  2. 情報のやり取りができるから
+  3. いろいろな人に会える場だから
+  4. 場の楽しい雰囲気が好きだから
+ĐÁP ÁN CHÍNH THỨC: 2 (情報のやり取りができるから)
+Web dịch câu hỏi: Theo tác giả, vì sao mọi người tụ tập về chợ?
+Web lời giải ngắn: Tác giả viết chợ không chỉ là nơi mua bán mà còn có sự trao đổi nhiều thông tin (câu 2), và “chính vì bị thu hút bởi điều đó mà mọi người tụ tập” (câu 3). “Điều đó” chính là sự trao đổi thông tin, nên chọn 2.
+Web dịch phương án: 1. Vì có thể mua bán những món đồ mình thích. | 2. Vì có thể trao đổi thông tin. | 3. Vì đó là nơi có thể gặp nhiều người khác nhau. | 4. Vì thích không khí vui vẻ của nơi đó.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)以下は、ある会社の販売担当者に届いたメールである。
+セカノ株式会社販売課若村健次様いつもお世話になっております。11月10日に納品していただくコピー機の見積もり書を受け取りました。内容を確認しましたところ、商品代金とは別に設置費用が含まれています。11 月中は設置費用が無料となるサービス期間のため、支払いは必要なかったのではないでしょうか。ご確認のうえ電話かメールで至急ご連絡いただきたく、お願いいたします。コピー機の納品は予定どおりお願いいたします。春下商事営業課月島良子<u>ryoko_tsukishima@harushita.co.jp</u>
+--- Câu then chốt (gợi ý của web) ---
+* 内容を確認しましたところ、商品代金とは別に設置費用が含まれています。
+* 11 月中は設置費用が無料となるサービス期間のため、支払いは必要なかったのではないでしょうか。
+* ご確認のうえ電話かメールで至急ご連絡いただきたく、お願いいたします。
+--- Câu 55 ---
+Câu đề: このメールで問い合わせていることは何か。
+  1. 11月10日にコピー機を納品できるかどうか。
+  2. サービス期間はいつ終了するのか。
+  3. 設置費用を支払う必要があるかどうか。
+  4. 商品代金について、いつ連絡をもらえるのか。
+ĐÁP ÁN CHÍNH THỨC: 3 (設置費用を支払う必要があるかどうか。)
+Web dịch câu hỏi: Email này đang hỏi về điều gì?
+Web lời giải ngắn: Người viết chỉ ra bản báo giá có phí lắp đặt (câu 3), nhưng tháng 11 được miễn phí nên “chẳng phải không cần trả sao?” (câu 4) và yêu cầu kiểm tra, liên lạc lại (câu 5). Vậy điều hỏi là có cần trả phí lắp đặt hay không, chọn 3. Việc giao hàng thì nhờ giữ nguyên (câu 6) nên 1 sai.
+Web dịch phương án: 1. Có thể giao máy photocopy vào ngày 10 tháng 11 hay không. | 2. Thời gian khuyến mãi kết thúc khi nào. | 3. Có cần thanh toán phí lắp đặt hay không. | 4. Khi nào sẽ nhận được liên lạc về tiền hàng.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)
+誰かの才能というものを人はふつうどういうときに感じるだろうか。何かすばらしい作品、何かすぐれた仕事や処理を見たときだ。才能がある人物を目にしたときに、オーラ(注1)のようなものが見えてその人に才能があると確信するわけではない。
+だから、現実の成果や行動を見て、そのすばらしい結果の前提として才能があったはずだと類推して(注2)いるわけだ。したがって、前もって(注3)才能があるとかないとか決して言うことはできない。
+(注1) オーラ:ここでは、独特な雰囲気
+(注2) 類推する:ここでは、判断する
+(注3) 前もって:事前に
+--- Câu then chốt (gợi ý của web) ---
+* 才能がある人物を目にしたときに、オーラ(注1)のようなものが見えてその人に才能があると確信するわけではない。
+* だから、現実の成果や行動を見て、そのすばらしい結果の前提として才能があったはずだと類推して(注2)いるわけだ。
+* したがって、前もって(注3)才能があるとかないとか決して言うことはできない。
+--- Câu 56 ---
+Câu đề: 才能について、筆者の考えに合うのはどれか。
+  1. 結果にかかわらず、才能のある人は雰囲気から感じ取れる。
+  2. 独特な雰囲気があって結果も出していれば、才能があると言える。
+  3. 人の才能の有無は結果だけでは判断できない。
+  4. 人の才能の有無は結果を見なければ判断できない。
+ĐÁP ÁN CHÍNH THỨC: 4 (人の才能の有無は結果を見なければ判断できない。)
+Web dịch câu hỏi: Về tài năng, điều nào phù hợp với suy nghĩ của tác giả?
+Web lời giải ngắn: Tác giả phủ định việc cảm nhận tài năng qua “hào quang” (câu 3), nói rằng ta suy ra tài năng từ thành quả thực tế (câu 4), vì vậy không thể nói trước có tài hay không (câu 5). Tức là phải nhìn kết quả mới phán đoán được, chọn 4. Đáp án 1 và 2 dựa vào “bầu không khí” nên sai. Đáp án 3 sai vì tác giả coi kết quả chính là căn cứ để phán đoán.
+Web dịch phương án: 1. Bất kể kết quả, người có tài có thể được cảm nhận qua bầu không khí. | 2. Nếu có bầu không khí đặc biệt và cũng tạo ra kết quả thì có thể nói là có tài. | 3. Chỉ nhìn kết quả thì không thể phán đoán người đó có tài hay không. | 4. Nếu không nhìn kết quả thì không thể phán đoán người đó có tài hay không.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

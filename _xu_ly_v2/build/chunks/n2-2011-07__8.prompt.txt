@@ -1,0 +1,221 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2011 (n2-2011-07)
+
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+私は食べ物については好き嫌いが多いが、研究テーマや人間関係についてはあまり好
+き嫌いがない。ところが、いろいろな人と話をしていると、意外に好き嫌いがあるという人が多い。この研究は嫌いとか、この人は好きじゃないとかよく耳にする。しかし、どんな研究にも視点を変えれば学ぶところは必ずあるし、人間も同様に、悪い面もあればいい面もある。やって損をするという研究は非常にまれであるし、つきあって損をするという人間も非常に少ない。
+科学者や技術者であるなら、発見につながるあらゆる可能性にアンテナを伸ばすべき
+で、そのためには、<u>好き嫌いがあってはいけない</u>ように思う。研究の幅や、発見につながる可能性を大きく狭めてしまう。
+ところで、そもそも好き嫌いとは何だろうか?自分の研究分野は、理系であることには間違いない。しかし自分でも、理由があって
+理系の道を選んだとは思えない。単なる偶然の積み重なりの結果なのだ。
+「自分の好みや得手不得手で選んだ」とあとから言うのは、その偶然の選択に
+何らかの理由を与えないと、あとで悔やむことになるからだと思う。たとえば、理系の道を選んで思ったような成果を上げられなかったとき、「なぜ文系の道を選ばなかったのか」と思うような後悔である。遠い過去にさかのぼっていちいち後悔していては、その時点の目の前の問題に力を注げず、前向きに生きていくことはできない。
+そう考えると、好き嫌いや感情というものは、偶然の積み重なりで進んでいく人生を
+自分なりに納得するためにあるようなものと言えるのではないか。好き嫌いや感情は、無意識のうちに、自分を守るために、自分を納得させるために、都合よく持つものなのだろう。
+感情や好き嫌いは元来人間に備わっているものであるというのは間違いないが、人間は、十分な理由がないまま行った自らの行動を、納得し、正当化するためにも、感情や好き嫌いを用いる。人間は、他の動物にはない、そんな感情や好き嫌いの利用方法を身につけているのかもしれない。
+(石黒浩『ロボットとは何か―人の心を映す鏡』による)
+(注1)狭める:狭くする (注2)そもそも:もともと
+(注3)得手不得手:得意不得意 (注4)元来:初めから
+(注5)正当化する:ここでは、間違っていなかったと思う
+--- Bản dịch tiếng Việt của web ---
+Tôi về thức ăn thì rất kén chọn, nhưng về các chủ đề nghiên cứu hay mối quan hệ con người thì không có kén chọn. Tuy nhiên, khi nói chuyện với nhiều người khác nhau thì số người kén chọn nhiều ngoài sức tưởng tượng. Tôi rất hay nghe người ta bảo là “tôi không thích nghiên cứu này”, hoặc “tôi không thích người này”. Tuy nhiên, trong bất kỳ nghiên cứu nào, nếu thay đổi góc nhìn, góc quan sát thì chắc chắn sẽ có những điểm có thể học hỏi dc, và con người cũng giống như vậy,  có những mặt xấu thì cũng có những mặt tốt. Những nghiên cứu làm và bị thiệt, bị lỗ thì rất hiếm, và cũng rất ít người bị thiệt thòi khi quan hệ vs ng khác.
+Nếu là một nhà khoa học hay là một kỹ sư, thì họ nên nghe ngóng thật nhiều về tất cả các khả năng có thể dẫn họ đến phát minh sáng kiến, chính vì thế tôi nghĩ họ không nên nghĩ đến việc thích hay không thích, ko nên kén cá chọn canh. Nó sẽ thu hẹp đáng kể phạm vi nghiên cứu và khả năng đưa họ đến sáng kiến.
+Nhân tiện cho tôi hỏi, vốn dĩ thích và ghét nó là cái gì?
+Lĩnh vực nghiên cứu của tôi chắc chắn là khoa học tự nhiên. Tuy nhiên, ngay cả bản thân tôi cũng không nghĩ rằng tôi đã chọn  con đường khoa học tự nhiên vì có lý do. Nó đơn thuần chỉ là kết quả của hàng loạt sự tình cờ ngẫu nhiên mà thôi.
+Lý do tôi nói sau đó là  "Tôi đã chọn nó theo sở thích và điểm mạnh và điểm yếu của riêng mình" là vì tôi nghĩ rằng tôi sẽ hối hận về sau nếu tôi không đưa ra một số lý do cho sự lựa chọn tình cờ đó.
+Ví dụ, tôi chọn khoa học tự nhiên và không đạt được kết quả như mong muốn khi đó tôi sẽ hối hận tự hỏi tại sao tôi không chọn khoa học xã hội. Nếu bạn  lần ngược lại quá khứ và hối tiếc từng li từng tí, bạn không thể tập trung sức lực vào vấn đề trước mắt ở hiện tại ở thời điểm đó và không thể sống tích cực.
+Nghĩ theo cách đó, tôi có thể nói rằng sự thích hay không thích và tình cảm nó là những thứ tồn tại để thuyết phục cuộc sống của một người tiến triển bằng hàng loạt tình cờ theo cách riêng của mình. Sự thích hay không thích và những cảm xúc có lẽ là những thứ mà chúng ta có để có lợi cho chúng ta để bảo vệ chính mình và thuyết phục chính mình một cách vô thức mà chúng ta ko hề hay biết.
+Chắc chắn là cảm xúc và sự thích hay không thích có sẵn ở trong con người ngay từ đầu, nhưng con người sử dụng cảm xúc và sự yêu ghét để hợp lý hóa, thuyết phục và biện minh cho hành động của bản thân khi đã thực hiện mà không có lý do đầy đủ. Có lẽ con người đã trang bị lĩnh hội được phương pháp lợi dụng những cảm xúc và sự thích hay không thích như thế, cái mà những động vật khác không có.
+Phân biệt:
+- 本来: vốn dĩ bản chất như vậy nhưng hiện tại có thể đã thay đổi không còn như ban đầu
+- 元来: bản chất vốn dĩ là vậy và vẫn duy trì cho đến hiện tại
+--- Câu 71 ---
+Câu đề: <u>好き嫌いがあってはいけない</u>と筆者が考えているのはなぜか。
+  1. どんな研究であっても、役に立つ新しい発見につなげられるから
+  2. どんなことでも、自分の研究に役立つものがあるかもしれないから
+  3. 好き嫌いで判断することによって、悪い面に気づきにくくなるから
+  4. 嫌いなことには、自分が気づかない重要なことが隠されているから
+ĐÁP ÁN CHÍNH THỨC: 1 (どんな研究であっても、役に立つ新しい発見につなげられるから)
+Web dịch câu hỏi: 71. Tác giả nghĩ rằng ( 好き嫌いがあってはいけない: không nên thích hay không thích) là vì sao?
+Web lời giải ngắn: Đáp án đúng là ①: Có tác dụng trong việc phám khá những cái mới cho bất kì sự nghiên cứu nào
+--- Câu 72 ---
+Câu đề: 筆者は、どうして理系に進んだのか。
+  1. 文系が得意ではなかったから
+  2. 自分の気持ちに従ったから
+  3. 特に嫌いではなかったから
+  4. たまたまそうなったから
+ĐÁP ÁN CHÍNH THỨC: 4 (たまたまそうなったから)
+Web dịch câu hỏi: 72. Tác giả tại sao lại chọn khoa học tự nhiên?
+Web lời giải ngắn: Đáp án đúng là ④: Tại vì tình cờ như vậy
+--- Câu 73 ---
+Câu đề: 筆者は、好き嫌いとは人間にとってどのようなものだと考えているか。
+  1. 自分がこれからとる行動を決める時のきっかけになるもの
+  2. 自分が前向きに生きていくために意識的に利用しているもの
+  3. 自分の研究や仕事がうまくいくように普段は抑えているもの
+  4. 自分の行動や選択が間違っていなかったと思うために用いるもの
+ĐÁP ÁN CHÍNH THỨC: 4 (自分の行動や選択が間違っていなかったと思うために用いるもの)
+Web dịch câu hỏi: 73. Tác giả nghĩ thế nào về thích hay không thích của con người?
+Web lời giải ngắn: Đáp án đúng là ④: Sử dụng để suy nghĩ rằng sự hành động và lựa chọn của bản thân không nhầm lẫn
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 下は、A社とB社の海外引越サービスの案内である。下の問いに対する答えとして最もよいものを、1・2・3・4から1つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+A社 海外引越サービス プラン比較
+__
+プラン 1 プラン2
+__・荷物が多い方 ・荷物が少ない方
+こんな方に
+・手間をかけたくない方 ・手間をかけたくない方__
+荷造り 当社スタッフが行います 当社スタッフが行います
+__
+荷物量 Mサイズ10箱以上 Mサイズ10箱未満
+__
+料金 1箱12,000円~ 1箱 15,000円~
+____
+プラン 3 プラン4
+__・予算を抑えたい方 ・荷物が少ない方
+こんな方に
+・必要なサービスだけ利用したい方 ・早く荷物を受け取りたい方__
+荷造り お客様ご自身で行ってください お客様ご自身で行ってください
+__
+荷物量 Mサイズ5箱以上 Mサイズ5箱まで
+__
+料金 1箱10,000円~ 1箱15,000円~
+__
+・料金には、荷物の日本でのお引き取り、輸出入税関手続き、海外でのお届け費用を含みます。・プラン1 は、海外での荷物のお届けの際に日本語がわかるスタッフがうかがうので安心です。・プラン4のみ、他のプランに追加してのご利用が可能です。
+B社 海外引越サービス プラン診断
+お客様の状況やご希望に合わせて、最適なプランをお選びします。
+(以下はすべて、当社のスタッフが荷造りからお手伝いする 「らくらくプラン」になります。)
+a 単身でのお引越 b ご家族でのお引越
+a b
+a 海外生活はベテラン b 海外生活ははじめて
+a b
+プラン I 海外で荷物を受け取るときは
+a日本語ができるスタッフ b日本語ができる
+プラン II でなくてもかまわない。 スタッフに来てほしい。
+a b
+プラン III プラン IV
+・以上の診断結果だけではなく、各プランの詳しい内容をご確認のうえ、お申し込みください。・プランIII、IVをお申し込みのお客様は、当社主催「海外生活情報セミナー」にご招待いたします。
+<u>聴解</u>
+問題1 では、まず質問を聞いてください。それから話を聞いて、問題用紙の(1)から(4)の中
+から、最もよいものを一つ選んでください。
+1 番
+1 しりょうをじゅんびする 2 パンフレットを用意する
+3 めいしを注文する 4 電子じしょを買う2 番
+1 先生の都合を聞く 2 ろんぶんをコピーする3 勉強会の日を決める 4 教室を予約する
+3 番
+1 げんこうに自分の経験を入れる 2 早く話す練習をする3 げんこうを短くする 4 げんこうの表現をやさしくする
+4 番
+1 2500円 2 3000円 3 3500円 4 4000円
+5 番
+1 しりょうをかくにんする 2 メールでしりょうを送る
+3 けいたい電話にれんらくする 4 会議に出席する問題2 では、まず質問を聞いてください。そのあと、問題用紙のせんたくしを読んでください。読む時間があります。それから話を聞いて、問題用紙の(1)から(4)の中から、最もよいものを一つ選んでください。1 番
+1 音楽がうるさかったから 2 ドアの音が大きかったから3 話し声がうるさかったから 4 テレビの音が大きかったから
+2 番
+1 店が便利な場所にあるから 2 店員が話し上手だから3 店員がうるさく話しかけないから 4 店員がかみを切るのがうまいから
+3 番
+1 料理の味がよくないから 2 ふんいきがよくないから3 料金が高いから 4 会場がせまいから
+4 番
+1 熱が高い 2 せきが出る3 頭が痛い 4 はきけがする
+5 番
+1 一人でゆっくり食べられること 2 おいしい料理が食べられること3 他の客と話しながら食べられること 4 仕事の情報が得られること
+6 番
+1 4時ごろ 2 5時ごろ3 6時ごろ 4 明日の朝
+問題3 では、問題用紙に何も印刷されていません。この問題は、全体としてどんな内容かを聞く問題です。話の前に質問はありません。まず話を聞いてください。それから、質問とせんたくしを聞いて、
+(1)から(4)の中から、最もよいものを一つ選んでください。
+―メモ―
+____
+1 2 3 4 5
+________
+問題4 では、問題用紙に何も印刷されていません。まず文を聞いてください。それから、それに対する返事を聞いて、(1)から(3)の中から、最もよいものを一つ選んでください。
+―メモ―
+_____
+1 2 3 4 5 6
+__________
+7 8 9 10 11
+__________
+問題5 では長めの話を聞きます。メモをとってもかまいません。1 番、2 番問題用紙に何も印刷されていません。まず話を聞いてください。それから、質問とせんたくしを聞いて、(1)から(4)の中から、最もよいものを一つ選んでください。
+―メモ―
+1 2
+3 番まず話を聞いてください。それから、二つの質問を聞いて、それぞれ問題用紙の(1)から(4)の中から、最もよいものを一つ選んでください。質問1
+1 1番のCD 2 2番のCD3 3番のCD 4 4番のCD
+質問2
+1 1番のCD 2 2番のCD3 3番のCD 4 4番のCD
+--- Bản dịch tiếng Việt của web ---
+Bản so sánh kế hoạch  dịch vụ chuyển nhà ra nước ngoài của công ty A
+Tiền phí bao gồm chi phí nhận hành lí tại nhật, thủ tục hải quan xuất nhập khẩu, và chi phí gửi hành lí ra nước ngoài.
+Kế hoạch 1: Khi gửi hành lí đến nước ngoài, nhân viên biết tiếng nhật sẽ đến nên yên tâm
+Kế hoạch 4: Chỉ kế hoạch 4 có thể dùng thêm kế hoạch khác
+Bản đánh giá kế hoạch dịch vụ chuyển nhà ra nước ngoài của công ty B
+Quý khách hàng hãy chọn kế hoạch phù hợp với mong muốn và tình hình của mình
+Tất cả các việc từ khâu đóng gói sẽ do nhân viên công ty giúp đỡ nên các kế hoạch khá dễ dàng
+a                                                                                                      b
+a
+Kế hoạch 1
+Kế hoạch 2                                                                        b
+Kế hoạch 3                 a               Kế hoạch 4                          b
+Bên trên không chỉ là kết quả đánh giá quý khách hãy đăng kí sau khi xác nhận chi tiết các kế hoạch
+Khách hàng đăng kí kế hoạch 3,4 chúng tôi xin mời tới dự buổi hội thảo về thông tin cuộc sống ở nước ngoài do công ty chúng tôi tổ chức
+74. Chan san tháng sau về nước ông ấy dự định thuê công ty A để chuyển nhà vì hành lí có trên 10 thùng và muốn dùng gói cước rẻ nhất có thể. Trong đó sau khi về nước có 5 thùng chứa hành lí cần dùng ngay nên chi phí đắt rẻ không quan trọng, muốn gửi hành lí để đến sớm. Vậy ông ấy nên làm thế nào?
+(4) Những thùng cần dùng thì gửi bằng kế hoạch 4, những thùng còn lại gửi bằng kế hoạch 3
+75. Arita san là nhân viên công ty, 3 tháng sau sẽ chuyển việc đến chi nhánh ở nước ngoài, vì gia đình đi cùng anh là lần đầu tiên sống ở nước ngoài nên muốn đối ứng bằng tiếng nhật và muốn sử dụng kế hoạch đơn giản nhất có thể. Vậy Arita san nên xem xét những kế hoạch nào của cả 2 công ty A và B?
+(2) Kế hoạch 1 của công ty A và kế hoạch 4 của công ty B
+--- Câu 74 ---
+Câu đề: チャンさんは来月帰国する際に、A 社を利用して引越する予定である。荷物が10箱以
+上あるのでなるべく安い料金で送りたいが、そのうち帰国後すぐに使うものが入った5箱は
+料金が少し高くてもいいので早く着くように送りたい。チャンさんはどうしたらいいか。
+  1. 急ぐものはプラン1で、その他のものはプラン2で送る。
+  2. 急ぐものはプラン1で、その他のものはプラン
+  3. で送る。 3 急ぐものはプラン4で、その他のものはプラン2で送る。
+  4. 急ぐものはプラン4で、その他のものはプラン3で送る。
+ĐÁP ÁN CHÍNH THỨC: 4 (急ぐものはプラン4で、その他のものはプラン3で送る。)
+Web dịch câu hỏi: Chang có từ 10 thùng; đồ dùng gấp sau khi về nước gửi bằng plan 4, còn lại plan 3 của công ty A để rẻ nhất.
+Web lời giải ngắn: Đáp án đúng là ④: 急ぐものはプラン4で、 その他のものはプラン3で送る。. Chọn 4: 急ぐものはプラン4で、その他のものはプラン3で送る.
+--- Câu 75 ---
+Câu đề: 会社員の有田さんは3ヶ月後に海外支店に転勤することになった。一緒に行く家族は
+外国での生活が初めてなので、日本語で対応してもらえて、なるべく楽なプランを利用した
+いと思っている。有田さんはA 、B 両社のどのプランを検討したらいいか。
+  1. A社のプラン1とB社のプランIII
+  2. A社のプラン1とB社のプランIV
+  3. A社のプラン2とB社のプランIII
+  4. A社のプラン2とB社のプランIV
+ĐÁP ÁN CHÍNH THỨC: 1 (A社のプラン1とB社のプランIII)
+Web dịch câu hỏi: Arita đi cùng gia đình lần đầu ra nước ngoài, cần gói hỗ trợ tiếng Nhật và nhẹ nhàng: A plan 1 và B plan III.
+Web lời giải ngắn: Đáp án đúng là ①: A社のプラン1とB社のプランIII. Chọn 1: A社のプラン1とB社のプランIII (đối chiếu bảng trong đề gốc).
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

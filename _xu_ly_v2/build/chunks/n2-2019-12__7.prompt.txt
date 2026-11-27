@@ -1,0 +1,207 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2019 (n2-2019-12)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)豊かな時代に育った<u>若い人たち</u>は、子供時代から学生を卒業するまで、「情の世界」の物差し
+を使って世の中を見る時代が続く。情の世界の物差しとは「好き」「嫌い」「感じる」「感じない」という物差しで、「イヤだったらやめる」ということが許される時代でもある。
+しかし社会に出ると、これはまったく許されない。社会や会社は「論理の世界」だからだ。「八
+時に始まる」というのであれば、一分遅れて来てもそれは許されない。なぜなら「論理の世界」では、その規則や約束をきちんと守っていかなければ、仕事が先に進まない。たとえば一台のクルマをつくるのに必要な部品は、数千あるいは数万個あるだろう。しかしたとえその一つでも納品の時間が守られなければ、クルマは完成しないのである。
+論理が先、情が後。その順番を間違えない人が、会社や組織においてスムーズに仕事を進めることのできる優れた人
+材といえるだろう。だから「情の世界」で過ごしてきた若い人たちは、自分たちがその世界を卒業して「論理の世界」に入ったのだということを自覚してほしい。
+さらには、ぜひ次のことも知っておいてほしい。「好き」「嫌い」「感じる」「感じない」という
+感性の物差しだけで生きてしまうとすれば、決して人間的な向上を図ることはできない。一方で理性を働かせ、「正しい」か「正しくない」か、さらには「正しいことをしよう」「いいことをしよう」という努力をしていく過程の中で、自己向上が図られていくのである。
+(注1) 物差し: ここでは、評価の基準 (注2) 自覚する: 意識する
+(注3) 図る: ここでは、目指す
+(注4) 理性を働かせる: ここでは、感情に左右されることなく思考する
+--- Bản dịch tiếng Việt của web ---
+Những người trẻ lớn lên trong thời đại phồn thịnh thường sử dụng "thước đo của thế giới tình cảm" để nhìn nhận xã hội từ thời thơ ấu cho đến khi tốt nghiệp. Thước đo của thế giới tình cảm là thước đo dựa trên "thích/ghét/cảm nhận/không cảm nhận", và đó cũng là thời đại mà việc "nếu không thích thì có thể bỏ qua" được chấp nhận.
+Tuy nhiên, khi bước vào xã hội, điều này hoàn toàn không được chấp nhận. Bởi vì xã hội và công ty là "thế giới của logic". Nếu quy định bắt đầu lúc 8 giờ, thì dù chỉ trễ một phút cũng không được chấp nhận. Trong "thế giới logic", nếu không tuân thủ đúng các quy tắc và cam kết, công việc sẽ không thể tiến triển. Ví dụ, để sản xuất một chiếc xe hơi cần hàng ngàn hoặc thậm chí hàng vạn linh kiện. Chỉ cần một linh kiện không được giao đúng hẹn, chiếc xe sẽ không thể hoàn thành.
+Logic trước, tình cảm sau.
+Những người không nhầm lẫn thứ tự này là những nhân tài xuất sắc có thể làm việc trôi chảy trong công ty hoặc tổ chức. Vì vậy, những người trẻ đã sống trong "thế giới tình cảm" cần nhận thức rằng họ đã tốt nghiệp khỏi thế giới đó và bước vào "thế giới logic".
+Hơn nữa, tác giả mong muốn họ hiểu thêm điều này: Nếu chỉ sống bằng thước đo cảm tính như "thích/ghét/cảm nhận/không cảm nhận", họ sẽ không bao giờ có thể phát triển bản thân một cách nhân văn. Ngược lại, bằng cách vận dụng lý trí, xem xét việc gì là "đúng" hay "không đúng", và nỗ lực thực hiện những điều đúng đắn, tốt đẹp, quá trình tự hoàn thiện bản thân mới được thúc đẩy.
+Giải thích từ khó:
+Câu hỏi và đáp án:
+58. Tác giả nhận định thế nào về những người trẻ chưa bước vào xã hội?
+Đánh giá sự việc bằng cảm tính.
+Không muốn nhìn nhận thế giới xung quanh.
+Ít khi hành động theo cảm xúc.
+Có tiêu chuẩn rõ ràng về "thích/ghét".
+→ Đáp án đúng: 1 (Phù hợp với mô tả về "thước đo tình cảm" trong đoạn đầu)
+59. Theo tác giả, khi bước vào xã hội, con người phải làm gì?
+Tôn trọng cảm xúc của người khác.
+Ưu tiên tuân thủ quy tắc và cam kết.
+Tự suy nghĩ về việc nên ưu tiên điều gì.
+Từ bỏ cảm xúc để làm việc vì công ty/tổ chức.
+→ Đáp án đúng: 2 (Đoạn 2 nhấn mạnh "thế giới logic" cần tuân thủ quy tắc)
+60. Ý nào phù hợp với quan điểm của tác giả?
+Chỉ cần làm điều đúng là có thể hướng tới sự phát triển nhân văn.
+Nếu kiềm chế được cảm xúc thì có thể coi là đã phát triển nhân văn.
+Hành động dựa trên tiêu chuẩn đúng đắn sẽ dẫn đến sự phát triển nhân văn.
+Cảm tính "thích/ghét" cản trở sự phát triển nhân văn.
+→ Đáp án đúng: 3 (Đoạn cuối nói về việc kết hợp lý trí và nỗ lực làm điều đúng)
+Giai đoạn chuyển tiếp: Từ sinh viên sang người đi làm cần thay đổi tư duy từ "cảm tính" sang "logic".
+Cân bằng: Không phủ nhận cảm xúc nhưng phải ưu tiên trách nhiệm (câu 60 loại trừ đáp án 4 vì tác giả không cực đoan).
+Phát triển bản thân: Quá trình này đòi hỏi cả lý trí và nỗ lực hành động (đáp án 3 đúng hơn 1).
+--- Câu 58 ---
+Câu đề: まだ社会に出ていない<u>若い人たち</u>について、筆者はどのように述べているか。
+  1. 物事を感性で判断する。
+  2. 世の中のことを見ようとしない。
+  3. 感情的に行動することは少ない。
+  4. 「好き」「嫌い」の基準が明確だ。
+ĐÁP ÁN CHÍNH THỨC: 1 (物事を感性で判断する。)
+Web dịch câu hỏi: Người trẻ chưa đi làm: phán đoán sự việc bằng cảm tính.
+Web lời giải ngắn: Đáp án đúng là ①: 物事を感性で判断する。. Chọn 1: 物事を感性で判断する.
+--- Câu 59 ---
+Câu đề: 筆者によると、人は社会に出たらどうしなければならないか。
+  1. 自分以外の人の感情を尊重する。
+  2. 規則や約束を守ることを優先する。
+  3. 優先するべきことを自分で考える。
+  4. 感情を捨てて会社や組織のために働く。
+ĐÁP ÁN CHÍNH THỨC: 2 (規則や約束を守ることを優先する。)
+Web dịch câu hỏi: Khi ra xã hội, ưu tiên giữ quy tắc và lời hứa.
+Web lời giải ngắn: Đáp án đúng là ②: 規則や約束を守ることを優先する。. Chọn 2: 規則や約束を守ることを優先する.
+--- Câu 60 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 人間的な向上を目指すには、正しいことだけをしていけばいい。
+  2. 自身の感情を抑えられるようになれば、人間的に向上したといえる。
+  3. 正しさを基準に行動しようとしていくことが、人間的な向上につながる。
+  4. 「好き」「嫌い」「感じる」「感じない」という感性は、人間的な向上を妨げる。
+ĐÁP ÁN CHÍNH THỨC: 3 (正しさを基準に行動しようとしていくことが、人間的な向上につながる。)
+Web dịch câu hỏi: Cố gắng lấy "đúng" làm tiêu chuẩn hành động dẫn đến sự hoàn thiện bản thân.
+Web lời giải ngắn: Đáp án đúng là ③: 正しさを基準に行動しようとしていくことが、人間的な向上につながる。. Chọn 3: 正しさを基準に行動しようとしていくことが、人間的な向上につながる.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)以下は、幼児の心の発達について述べた文章である。
+2、3 歳ごろになると、「自分でやりたい」という思いが強くなり、何に対しても「イヤ!」、「○○ちゃんがやるの! 」というように、養育者に対する反抗が顕著になる(第一反抗期)。それまでは養育者の意図に従って行動していたのに対して、自我が芽生えて自分のやりたいことが生じ、養育者の意図とは異なる自分の意思を養育者に表明することで起こる。この時期には、だめなことはだめと伝えたり、ひととかかわる時にはルールがあることを根気強く教えていく必要がある。そのことにより、幼児は自分の気持ちをコントロールする力を身につける。
+このころの幼児は、他者の立場に立ってものごとを考えることが難しく、自分の考えと相手の考えが同じであるととらえている。このとらえ方を<u>自己中心的思考</u>とよぶ。例えば、自分が楽しいときには、相手も同じように楽しいと感じているととらえていたり、自分の見た夢のことを相手も知っていると思っている状態である。(中略)
+目の前にない物やできごとを思い浮かべることを象徴的思考と言う。乳児期には、「目の前にないも
+のは存在しない」という考え方をする。そのため、母親が乳児の目の前からいなくなると母親が存在しなくなったと思い、不安になって泣く。しかし、幼児期になり、象徴的思考ができるようになると、目の前に母親がいなくても、母親がこの世からいなくなったわけではないと考えられるようになるため不安を訴えて泣くことはなくなる。
+(注1) ○○ちゃん:ここでは、自分 (注2) 養育者:ここでは、親など子供を育てる人
+(注3) 顕著になる:ここでは、多く見られるようになる (注4) 自我が芽生える:ここでは、自分の考えが生まれる
+(注5) 表明する:はっきり表す (注6) 乳児:1歳ごろまでの子供 (注7) この世:現実の世界
+--- Bản dịch tiếng Việt của web ---
+Phát triển tâm lý trẻ nhỏ
+Khoảng 2-3 tuổi, trẻ bắt đầu có mong muốn mạnh mẽ "muốn tự mình làm" và thường phản kháng người chăm sóc bằng cách nói "Không!", "Con muốn tự làm!" (Giai đoạn phản kháng đầu tiên). Trước đó, trẻ hành động theo ý muốn của người chăm sóc, nhưng khi bắt đầu hình thành ý thức cá nhân, trẻ xuất hiện mong muốn riêng và bày tỏ ý chí khác với người chăm sóc. Ở giai đoạn này, cần kiên nhẫn dạy trẻ hiểu những điều không được phép và các quy tắc khi tương tác với người khác. Nhờ đó, trẻ học cách kiểm soát cảm xúc của bản thân.
+Trẻ ở độ tuổi này khó đặt mình vào vị trí người khác, thường nghĩ người khác cũng có suy nghĩ giống mình. Cách nhận thức này được gọi là tư duy tự trung tâm. Ví dụ, khi trẻ vui thì nghĩ người khác cũng vui, hoặc nghĩ người khác biết về giấc mơ của mình. (Lược)
+Khả năng hình dung về sự vật/sự việc không hiện diện trước mắt được gọi là tư duy biểu tượng. Ở giai đoạn sơ sinh, trẻ nghĩ "những gì không thấy trước mắt là không tồn tại". Vì vậy, khi mẹ đi khỏi tầm mắt, trẻ nghĩ mẹ đã biến mất và khóc vì lo lắng. Nhưng khi bước vào giai đoạn mầm non và phát triển tư duy biểu tượng, trẻ hiểu rằng dù không thấy mẹ trước mắt nhưng mẹ vẫn tồn tại trên đời, nên không còn khóc vì lo lắng nữa.
+Giải thích từ khó:
+Câu hỏi và đáp án:
+61. Theo tác giả, tại sao trẻ 2-3 tuổi bắt đầu phản kháng người chăm sóc?
+Vì trẻ có ý chí riêng khác với người khác và muốn bày tỏ điều đó
+Vì trẻ không muốn chấp nhận mọi ý định của người khác
+Vì trẻ có việc muốn làm nhưng không thể diễn đạt
+Vì trẻ không hiểu được ý định của người khác khác với mình
+62. Tư duy tự trung tâm là gì?
+Nghĩ rằng người khác phải phù hợp với cảm xúc của mình
+Nghĩ rằng người khác có suy nghĩ giống mình
+Nghĩ rằng người khác luôn vui khi ở cùng mình
+Nghĩ rằng mình biết mọi thứ
+63. Theo tác giả, khi trẻ hình thành tư duy biểu tượng thì điều gì xảy ra?
+Hiểu rằng sự vật vẫn tồn tại dù không nhìn thấy
+Bắt đầu nghĩ những thứ tốt đẹp trước mắt là không tồn tại
+Có thể hiểu về sự tồn tại của những thứ khác ngoài mẹ
+Không còn cảm thấy bất an về mọi thứ
+→ Đáp án đúng: 1 (Phù hợp với ví dụ về việc trẻ hiểu mẹ vẫn tồn tại dù vắng mặt)
+--- Câu 61 ---
+Câu đề: 筆者によると、2、3歳の幼児が親などに反抗するようになるのはなぜか。
+  1. 相手とは異なる自分の意思を持ち、それを伝えようとするから
+  2. 相手の意図はすべて受け入れたくないと思うから
+  3. 自分のやりたいことがあるのに、それを伝えられないから
+  4. 自分とは異なる相手の意図が理解できないから
+ĐÁP ÁN CHÍNH THỨC: 1 (相手とは異なる自分の意思を持ち、それを伝えようとするから)
+Web dịch câu hỏi: Trẻ 2–3 tuổi phản kháng vì có ý muốn riêng khác đối phương và muốn truyền đạt.
+Web lời giải ngắn: Đáp án đúng là ①: 相手とは異なる自分の意思を持ち、それを伝えようとするから. Chọn 1: 相手とは異なる自分の意思を持ち、それを伝えようとするから.
+--- Câu 62 ---
+Câu đề: <u>自己中心的思考</u>とはどのようなものか。
+  1. 相手が自分の気持ちに合わせるべきだと思う。
+  2. 相手も自分と同じ考えだと思う。
+  3. 自分といれば相手はいつも楽しいと感じると思う。
+  4. 自分はあらゆるものごとを知っていると思う。
+ĐÁP ÁN CHÍNH THỨC: 2 (相手も自分と同じ考えだと思う。)
+Web dịch câu hỏi: Tư duy lấy mình làm trung tâm: nghĩ người khác cũng có suy nghĩ giống mình.
+Web lời giải ngắn: Đáp án đúng là ②: 相手も自分と同じ考えだと思う。. Chọn 2: 相手も自分と同じ考えだと思う.
+--- Câu 63 ---
+Câu đề: 筆者によると、幼児が象徴的思考を身につけるとどうなるか。
+  1. 目の前に存在していなくても、存在していると分かる。
+  2. 目の前にないものは、存在しないと考えるようになる。
+  3. 母親以外の存在も理解できるようになる。
+  4. ものごとに不安を感じることがなくなる。
+ĐÁP ÁN CHÍNH THỨC: 1 (目の前に存在していなくても、存在していると分かる。)
+Web dịch câu hỏi: Khi có tư duy biểu tượng, dù vật không có trước mắt, trẻ vẫn biết nó tồn tại.
+Web lời giải ngắn: Đáp án đúng là ①: 目の前に存在していなくても、存在していると分かる。. Chọn 1: 目の前に存在していなくても、存在していると分かる.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)未熟な(注1)人たちを育てることは、強い組織を創りあげる鉄則である。短期的な成果ばかりに
+目が行く上司は、能力の高い特定の人間だけを重用し、能力が低い人間には目が行かない。出来る人間は仕事が速く確かだし、任せていれば安心で自分がラクなのである。
+一方、能力の低い部下は、細かく指示を出さなければならず、仕事は遅いし失敗することも多い。
+何かあったときに責任を問われるのは、上司である自分だ。できればそうした「落ちこぼれ」は、早く別の部署に異動させて、代わって優秀な社員を獲得したいだろう。
+しかし、<u>それ</u>では強い組織は出来上がらない。なぜなら、よくできる社員はすでによくがんばって
+いるので、いま以上の伸びしろはそれほど大きくないからだ。
+上司が重点的に気をかけなければいけないのは、少し遅れ気味の部下、外れ者の部下、苦労してい
+る部下である。そういう部下は、手間はかかるかもしれないが、少し手を差し伸べれば、2~3割は容易に伸びる。そうすることで組織を構成するメンバー全体の力を伸ばし、組織の底上げができる。結果として、与えられた業務目標を、組織として達成することができるのである。これぞ上司の本懐である。組織の中で大きく伸びていく人材の多くは、新入社員時代にどんな部署の誰が上司であったかとい
+うことが大きく影響するといわれる。まだ仕事というものがよくわかっていないとき「会社というのは...」「仕事とはこうするのだ」と的確に教えてもらえたかどうかが、その人の仕事人生を大きく左右するということだ。
+(注1) 未熟な: 能力や経験が不十分な (注2) 鉄則: ここでは、絶対に必要なこと
+(注3) ~を重用する: ~に重要な役割を与える (注4) 別の部署に異動させる: 別の部に移す
+(注5) 伸びしろ: 伸びる可能性 (注6) 底上げ: 全体のレベルを高めること
+(注7) 本懐: 一番の願い
+--- Bản dịch tiếng Việt của web ---
+Việc đào tạo những nhân viên còn non kinh nghiệm là nguyên tắc vàng để xây dựng tổ chức vững mạnh. Những cấp trên chỉ chú trọng vào thành tích ngắn hạn thường chỉ trọng dụng một số cá nhân có năng lực cao và bỏ qua những người kém năng lực hơn. Nhân viên giỏi thì hoàn thành công việc nhanh chóng và đáng tin cậy, giao việc cho họ khiến cấp trên cảm thấy an tâm và nhàn hạ.
+Ngược lại, với những nhân viên kém năng lực hơn, cấp trên phải đưa ra chỉ dẫn chi tiết, công việc thường chậm trễ và dễ mắc sai lầm. Khi xảy ra sự cố, chính cấp trên là người phải chịu trách nhiệm. Vì vậy, họ thường muốn nhanh chóng chuyển những "cá nhân kém cỏi" này sang bộ phận khác và thay thế bằng những nhân viên xuất sắc hơn.
+Tuy nhiên, làm như vậy sẽ không thể xây dựng được một tổ chức vững mạnh. Bởi lẽ, những nhân viên giỏi vốn đã rất nỗ lực nên không còn nhiều dư địa để phát triển hơn nữa.
+Đối tượng mà cấp trên cần tập trung quan tâm chính là những nhân viên có phần chậm chạp, những cá nhân lập dị hay những người đang gặp khó khăn. Dù có thể tốn nhiều công sức, nhưng chỉ cần một chút hỗ trợ đúng lúc, những nhân viên này có thể dễ dàng cải thiện 20-30%. Bằng cách này, năng lực của toàn bộ thành viên trong tổ chức sẽ được nâng cao, từ đó cải thiện chất lượng chung của tổ chức. Kết quả là tổ chức có thể đạt được các mục tiêu nghiệp vụ được giao. Đây mới chính là sứ mệnh thực sự của người lãnh đạo.
+Người ta thường nói rằng sự phát triển vượt bậc của nhân tài trong tổ chức chịu ảnh hưởng lớn từ việc họ từng thuộc bộ phận nào và ai là cấp trên trong thời kỳ mới vào công ty. Khi còn chưa thực sự hiểu rõ về công việc, việc được dạy dỗ đúng đắn rằng "Công ty là...", "Công việc nên được thực hiện như thế này" sẽ quyết định lớn đến sự nghiệp của họ sau này.
+Từ vựng khó kèm phiên âm:
+--- Câu 64 ---
+Câu đề: <u>それ</u>とはどういうことか。
+  1. 能力の低い部下にも責任のある仕事を任せること
+  2. 能力の低い部下には能力に合った仕事を与えること
+  3. 能力の高い部下にも細かく指示を出すこと
+  4. 能力が高い部下だけを使って成果を上げようとすること
+ĐÁP ÁN CHÍNH THỨC: 4 (能力が高い部下だけを使って成果を上げようとすること)
+Web dịch câu hỏi: "Điều đó" là chỉ dùng toàn bộ cấp dưới có năng lực cao để đạt thành quả.
+Web lời giải ngắn: Đáp án đúng là ④: 能力が高い部下だけを使って成果を上げようとすること. Chọn 4: 能力が高い部下だけを使って成果を上げようとすること.
+--- Câu 65 ---
+Câu đề: 組織を強くしていくために、上司はどうしなければならないか。
+  1. 目標を高く設定し、メンバー全体で協力させる。
+  2. 能力の低い部下を適切に指導し、組織全体の力を伸ばす。
+  3. 部下がまだ仕事がよくわからないときでも、まずは仕事をやらせてみる。
+  4. 仕事ができる部下にもそうでない部下にも、能力を伸ばすように指導する。
+ĐÁP ÁN CHÍNH THỨC: 2 (能力の低い部下を適切に指導し、組織全体の力を伸ばす。)
+Web dịch câu hỏi: Để tổ chức mạnh, cấp trên phải hướng dẫn thích hợp cấp dưới năng lực thấp và nâng sức mạnh cả tổ chức.
+Web lời giải ngắn: Đáp án đúng là ②: 能力の低い部下を適切に指導し、組織全体の力を伸ばす。. Chọn 2: 能力の低い部下を適切に指導し、組織全体の力を伸ばす.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

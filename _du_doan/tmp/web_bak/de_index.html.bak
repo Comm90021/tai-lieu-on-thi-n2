@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JLPT N2 · 32 đề</title>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>
+try { var t = localStorage.getItem('n2de:theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+if (/[?&]print=1/.test(location.search)) document.documentElement.classList.add('is-print');
+</script>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="wrap">
+    <a class="brand" href="#/">JLPT N2<span> · 32 đề</span></a>
+    <form id="searchForm" class="search" role="search">
+      <input id="searchInput" type="search" placeholder="Tìm câu hỏi, từ vựng, bản dịch…" autocomplete="off">
+    </form>
+    <a class="btn ghost" href="#/sao" title="Câu đã đánh dấu">⭐<span class="hide-sm"> Đã đánh dấu</span></a>
+    <button id="themeBtn" class="btn ghost" type="button" title="Đổi sáng/tối">◐</button>
+  </div>
+</header>
+<main id="app" class="wrap"></main>
+<noscript><p class="wrap">Cần bật JavaScript để xem trang này.</p></noscript>
+<script src="data/index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

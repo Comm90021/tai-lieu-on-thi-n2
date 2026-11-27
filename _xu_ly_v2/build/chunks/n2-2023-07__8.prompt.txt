@@ -1,0 +1,162 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2023 (n2-2023-07)
+
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+大きな感動をあたえてくれた場所には、またいきたくなる。できれば、その場所にいつまでも居つづけたい。そう思うのは、人の自然な感情だ。
+宇宙飛行士の毛利衛さんにとっては、「宇宙」が、その場所だった。
+スペース・シャトルでの初めての宇宙飛行から帰還してからは、しばらくは講演活動やマネージメントの仕事をしていたらしいが、そんな生活が、物足りなくてしょうがない。ひとつの夢を果たし終えて、自分の人生まで終わってしまったように思えてくる。「もう一度、宇宙へいきたい」という気持ちがわいてくるのも自然な感情だろう。
+張り詰めた緊張感のある生活を、もう一度送りたい。宇宙から地球を見たときの、その感動を、もう一度味わいたい...。
+二度目の宇宙飛行への挑戦を決心したとき、毛利さんはすでに四十八歳になっていた。すでに若くはない人間にとってはつらい訓練でもあったが、どうにか乗り越えて、ふたたび宇宙へ旅立った。
+毛利さんばかりではないように思う。プロ野球選手は、いつまでもグラウンドに立ちつづけたいと思うだろうし、サラリーマンは定年になっても、職場から離れがたく思うものだろう。その場所を去らなければならない「とき」がやってくる。毛利さんも、じつはそのことは、二度目の訓練を受けているときから薄々感じていた。体力も反射神経も、もう若い人にはかなわない。
+宇宙飛行は、希望すればだれでもいけるというものではない。スペース・シャトルには「定員」があるし、選ばれなければ宇宙へはいけない。
+「三度目」はないかもしれない。後ろ髪を引かれるような寂しさはあるが、しかし、いまの毛利さんには、「なにがなんでも、もう一度」という強いこだわりはないのだという。
+それは、新しい「生きがい」を見つけることができたからだそうだ。自分には経験がある。知識もある。いつまでも若い人と競うのではなく、自分が得てきたものを若い人たちに伝えてゆく「喜び」もあるのではないか。
+自分の夢を追い求める人生から、次の世代の人たちの夢を応援する人生へ。たしかに、そのような発想の転換ができれば、新しい「生きがい」を見つけるのも早そうだ。
+次の世代に夢をつなげていくのは、「老兵」の重要な仕事なのである。
+(注1) 挑戦: チャレンジ (注2) どうにか:なんとか
+(注3)薄々: なんとなく (注4) 反射神経: ここでは、反応する速さ
+(注5) かなわない: 勝てない
+(注6) 後ろ髪を引かれる: ここでは、なかなか諦められない
+(注7) なにがなんでも :どうしても
+--- Bản dịch tiếng Việt của web ---
+Nơi đã cho ta cảm động lớn thì ta lại muốn quay lại. Nếu được, muốn ở mãi nơi đó. Nghĩ như vậy là tình cảm tự nhiên của con người.
+Với phi hành gia Mohri Mamoru, "vũ trụ" là nơi như thế.
+Sau khi trở về từ chuyến bay vũ trụ đầu tiên bằng tàu con thoi, ông có một thời gian làm hoạt động diễn thuyết và công việc quản lý, nhưng cuộc sống đó khiến ông thấy thiếu thốn không chịu nổi. Hoàn thành một giấc mơ xong, ông cảm thấy dường như cuộc đời mình cũng đã kết thúc. Nảy ra ý muốn "muốn lên vũ trụ một lần nữa" cũng là tình cảm tự nhiên.
+Muốn lại sống cuộc sống căng thẳng đầy căng thẳng. Muốn lại nếm trải cảm động khi nhìn Trái Đất từ vũ trụ...
+Khi quyết tâm thử thách chuyến bay vũ trụ thứ hai, ông đã 48 tuổi. Việc huấn luyện đối với người không còn trẻ là vất vả, nhưng ông đã vượt qua bằng cách nào đó và lại lên vũ trụ.
+Tôi nghĩ không chỉ riêng ông Mohri. Cầu thủ bóng chày chuyên nghiệp chắc muốn mãi đứng trên sân, nhân viên công ty đến tuổi nghỉ hưu cũng khó rời nơi làm việc. Rồi "lúc" phải rời nơi đó sẽ đến. Thực ra ông Mohri cũng mơ hồ cảm thấy điều đó từ khi huấn luyện lần hai. Thể lực, phản xạ đều không thể bằng người trẻ.
+Chuyến bay vũ trụ không phải ai muốn là đi được. Tàu con thoi có "định mức", không được chọn thì không thể lên vũ trụ.
+Có thể không có "lần thứ ba". Có nỗi buồn khó dứt, nhưng nghe nói hiện giờ ông Mohri không còn cố chấp mạnh mẽ kiểu "bằng mọi giá phải một lần nữa".
+Đó là vì ông đã tìm thấy "lẽ sống" mới. Mình có kinh nghiệm. Có kiến thức. Không phải cạnh tranh mãi với người trẻ mà còn có "niềm vui" truyền lại những gì mình đã có cho người trẻ.
+Từ cuộc đời theo đuổi giấc mơ của mình sang cuộc đời cổ vũ giấc mơ của thế hệ sau. Quả thật nếu chuyển được tư duy như vậy thì tìm thấy "lẽ sống" mới cũng nhanh. Nối giấc mơ cho thế hệ sau là công việc quan trọng của "lão binh".
+(Chú thích) 1 Thử thách. 2 Bằng cách nào đó. 3 Mơ hồ. 4 Phản xạ: ở đây là tốc độ phản ứng. 5 Không thể bằng: không thắng được. 6 Khó dứt: ở đây là khó từ bỏ. 7 Bằng mọi giá.
+--- Câu 67 ---
+Câu đề: 筆者によると、初めての宇宙飛行から帰ってきたあと、毛利さんはどのように感じていたか。
+  1. 宇宙飛行のような大きな夢を持って生活を送りたい。
+  2. 宇宙でやり残したもうひとつの夢を果たしたい。
+  3. 経験したことを生かすために、また宇宙へいきたい。
+  4. 緊張感や感動を得るために、また宇宙へいきたい。
+ĐÁP ÁN CHÍNH THỨC: 4 (緊張感や感動を得るために、また宇宙へいきたい。)
+Web dịch câu hỏi: Sau chuyến bay đầu, ông thấy thiếu thốn, muốn lại có căng thẳng và cảm động từ vũ trụ.
+Web lời giải ngắn: Đáp án đúng là ④: 緊張感や感動を得るために、 また宇宙へいきたい。. Chọn 4: 緊張感や感動を得るために、また宇宙へいきたい.
+--- Câu 68 ---
+Câu đề: 筆者によると、二度目の訓練を受けているとき、毛利さんはどのように感じていたか。
+  1. 自分が輝ける場所をふたたび見つけられないかもしれない。
+  2. いつかは活躍していた場所から離れなくてはならない。
+  3. 人は自分の体力に合ったことをしなければならない。
+  4. 訓練がつらくて、乗り越えられないかもしれない。
+ĐÁP ÁN CHÍNH THỨC: 2 (いつかは活躍していた場所から離れなくてはならない。)
+Web dịch câu hỏi: Khi huấn luyện lần hai, ông mơ hồ nhận ra sẽ có lúc phải rời nơi mình từng hoạt động.
+Web lời giải ngắn: Đáp án đúng là ②: いつかは活躍していた場所から離れなくてはならない。. Chọn 2: いつかは活躍していた場所から離れなくてはならない.
+--- Câu 69 ---
+Câu đề: 筆者が言いたいことは何か。
+  1. 自分の夢を追い求めたあとは、若い人の夢を応援することが大切だ。
+  2. 夢はひとつだけではないことを若い人に伝えて、応援するべきだ。
+  3. 若い人の夢を応援しながら、自分の夢も追い求めつづけたほうがいい。
+  4. 若い人の夢を応援するには、さまざまな経験や知識が必要だ。
+ĐÁP ÁN CHÍNH THỨC: 1 (自分の夢を追い求めたあとは、若い人の夢を応援することが大切だ。)
+Web dịch câu hỏi: Tác giả: chuyển từ cuộc đời theo đuổi giấc mơ riêng sang cổ vũ giấc mơ thế hệ sau.
+Web lời giải ngắn: Đáp án đúng là ①: 自分の夢を追い求めたあとは、若い人の夢を応援することが大切だ。. Chọn 1: 自分の夢を追い求めたあとは、若い人の夢を応援することが大切だ.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 次のページは、ある公園のホームページに載っている案内である。下の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 右のページは、ある公園のハイキングコースとガイドツアーの案内である。下の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 13) tiếng Nhật ===
+<u>青水湖自然公園</u>
+ハイキングのお勧めコース・ガイドツアーのご案内
+♦ お勧めコース (合計時間は休憩等を含めた大体の時間です)
+__
+コース名 コース内容 合計時間
+__
+らくらく 北口から登山鉄道で山頂へ → 徒歩で植物園へ
+1時間
+コース → 植物園前からボートで北口前へ → 徒歩で北口へ
+__北口から登山鉄道で山頂へ → 徒歩で植物園へ
+花を楽しむ
+→ 植物園前からボートで公園案内所前へ 1.5時間
+コース
+→ 徒歩で南口へ__
+半周 南口から徒歩で植物園へ → 徒歩で山頂へ
+1.5時間
+コース → 徒歩で北口へ
+__南口から徒歩で公園案内所へ
+一周 → 公園案内所前からボートで北口前へ
+3時間
+コース → 登山鉄道で山頂へ → 徒歩で植物園へ
+→ 徒歩で南口へ__
+※ 登山鉄道やボートの詳細については、本ホームページ内の「園内の移動手段」のページをご覧ください。
+ガイドツアーのご案内
+♦
+• 「お勧めコース」をガイドが一緒に回って、公園内をご案内します。お申し込み
+は、ツアーを希望される日の10日前の午後6時まで、電話で受け付けています。ツアーをご希望の日、出発時間、人数、コースをお知らせください。
+• どのコースでも、ガイド料金は参加者1名につき500円です(登山鉄道代、
+ボート代は別にかかります)。当日の集合時に、ガイドにお支払いください。
+• 1グループの定員は10名です。11名以上でお申し込みの場合、当日複数のグル
+ープに分かれていただきます。
+• 出発時間は開園(4月~9月:午前8時30分、10月~3月:午前9時)から午
+前11時までの間で指定してください。
+• キャンセルは3日前の午後6時までに電話でお願いいたします。天候不良により、
+ツアーが中止になる場合は、前日の午後7時までにご連絡いたします。
+ガイドツアーのご予約:029-123-4568
+--- Bản dịch tiếng Việt của web ---
+Công viên thiên nhiên Aomizu-ko. Giới thiệu các tuyến đi bộ đường dài được đề xuất và tour có hướng dẫn viên.
+Các tuyến đề xuất (tổng thời gian là thời gian ước tính gồm cả nghỉ). Tuyến Thong thả: từ cổng Bắc đi tàu leo núi lên đỉnh → đi bộ tới vườn thực vật → từ trước vườn thực vật đi thuyền đến trước cổng Bắc → đi bộ về cổng Bắc; 1 giờ. Tuyến Ngắm hoa: từ cổng Bắc đi tàu leo núi lên đỉnh → đi bộ tới vườn thực vật → đi thuyền đến trước quầy thông tin công viên → đi bộ đến cổng Nam; 1,5 giờ. Tuyến Nửa vòng: từ cổng Nam đi bộ tới vườn thực vật → đi bộ lên đỉnh → đi bộ về cổng Bắc; 1,5 giờ. Tuyến Một vòng: từ cổng Nam đi bộ tới quầy thông tin công viên → đi thuyền đến trước cổng Bắc → đi tàu leo núi lên đỉnh → đi bộ tới vườn thực vật → đi bộ đến cổng Nam; 3 giờ. Chi tiết về tàu leo núi và thuyền xem trang "Phương tiện di chuyển trong công viên" trên trang web này.
+Giới thiệu tour có hướng dẫn viên. Hướng dẫn viên cùng đi các "tuyến đề xuất" và giới thiệu công viên. Đăng ký nhận qua điện thoại đến 6 giờ chiều 10 ngày trước ngày muốn tham gia. Hãy cho biết ngày, giờ xuất phát, số người và tuyến.
+Tuyến nào cũng có phí hướng dẫn 500 yên/người (chưa gồm tàu leo núi và thuyền), trả cho hướng dẫn viên khi tập trung. Mỗi nhóm tối đa 10 người; nếu đăng ký từ 11 người trở lên sẽ chia thành nhiều nhóm trong ngày. Giờ xuất phát chỉ định từ giờ mở cửa (tháng 4–9: 8:30; tháng 10–3: 9:00) đến 11:00. Hủy bằng điện thoại trước 6 giờ chiều 3 ngày trước. Nếu hủy tour vì thời tiết xấu sẽ liên lạc trước 7 giờ tối hôm trước. Đặt tour: 029-123-4568.
+--- Câu 70 ---
+Câu đề: アニカさんは友達と3人で一緒に、ハイキングに行くことにした。ハイキングのコースは、「お勧めコース」から選びたいと思っている。アニカさんは3人の希望をメモに書いた。3人の希望に最も合うコースはどれか。
+[メモ] ティエ…登山鉄道に乗りたい。 サナ…「合計時間」が、2時間までのものがいい。 アニカ…スタートとゴールは違う場所にしたい。
+  1. らくらくコース
+  2. 花を楽しむコース
+  3. 半周コース
+  4. 一周コース
+ĐÁP ÁN CHÍNH THỨC: 2 (花を楽しむコース)
+Web dịch câu hỏi: Tie: muốn đi tàu leo núi; Sana: tổng không quá 2 giờ; Anika: điểm xuất phát và kết thúc khác nhau. Tuyến Thong thả bắt đầu và kết thúc ở cổng Bắc (loại). Tuyến Nửa vòng không có tàu leo núi (loại). Một vòng 3 giờ (loại). Tuyến Ngắm hoa: có tàu leo núi, 1,5 giờ, từ cổng Bắc đến cổng Nam.
+Web lời giải ngắn: Đáp án đúng là ②: 花を楽しむコース. Chọn 2: 花を楽しむコース.
+--- Câu 71 ---
+Câu đề: ダンさんは、10月に会社の同僚15人とガイドツアーを利用したいと思っている。申し込みにあたり気をつけなければならないこととして、合っているのはどれか。
+  1. 申し込みはツアーを希望する日の3日前の午後6時までに電話でする必要がある。
+  2. ガイド料金は、どの「お勧めコース」を選ぶかによって変わる。
+  3. 申し込みはまとめてできるが、当日は複数のグループに分かれなければならない。
+  4. 出発時間は、午前8時30分から午前11時までの間で指定する必要がある。
+ĐÁP ÁN CHÍNH THỨC: 3 (申し込みはまとめてできるが、当日は複数のグループに分かれなければならない。)
+Web dịch câu hỏi: Tour: đăng ký trước 10 ngày (không phải 3 ngày), phí hướng dẫn như nhau mọi tuyến, mỗi nhóm tối đa 10 người nên 15 người sẽ bị chia nhóm; tháng 10 giờ mở cửa 9:00 nên 8:30 không đúng.
+Web lời giải ngắn: Đáp án đúng là ③: 申し込みはまとめてできるが、当日は複数のグループに分かれなければならない。. Chọn 3: 申し込みはまとめてできるが、当日は複数のグループに分かれなければならない.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

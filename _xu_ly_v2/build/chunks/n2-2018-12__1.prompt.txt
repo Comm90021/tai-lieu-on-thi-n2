@@ -1,0 +1,143 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2018 (n2-2018-12)
+
+##### Mondai 1: 漢字読み / Cách đọc Kanji
+Lời dẫn: ____の読み方として最もよいものを1・2・3・4から一つ選びなさい。
+--- Câu 1 ---
+Câu đề: 二人は<u>離れて</u>座った。
+  1. はなれて
+  2. わかれて
+  3. かくれて
+  4. はずれて
+ĐÁP ÁN CHÍNH THỨC: 1 (はなれて)
+Web dịch câu hỏi: Hai người ngồi cách xa nhau
+Web lời giải ngắn: Đáp án đúng là ①: cách xa, rời xa.
+Web dịch phương án: 1. cách xa, rời xa | 2. chia tay, ly biệt | 3. tiềm ẩn, bị che mất / nén, vụng trộm | 4. ra khỏi (chỗ ngồi), bung, rời, sai lệch
+--- Câu 2 ---
+Câu đề: 何か良い<u>企画</u>はありますか。
+  1. しかく
+  2. きかく
+  3. きが
+  4. しが
+ĐÁP ÁN CHÍNH THỨC: 2 (きかく)
+Web dịch câu hỏi: Bạn có cái kế hoạch chi tiết tốt hay gì không?
+Web lời giải ngắn: Đáp án đúng là ②: kế hoạch cụ thể, chi tiết.
+Web dịch phương án: 1. bằng cấp, chứng chỉ, chứng nhận | 2. kế hoạch cụ thể, chi tiết | 3. — | 4. —
+--- Câu 3 ---
+Câu đề: <u>再度</u>確認をお願いします。
+  1. さいどう
+  2. さいど
+  3. ざいど
+  4. ざいどう
+ĐÁP ÁN CHÍNH THỨC: 2 (さいど)
+Web dịch câu hỏi: Mong bạn xác nhận lại lần nữa.
+Web lời giải ngắn: Đáp án đúng là ②: lần nữa, thêm/lại lần nữa.
+Web dịch phương án: 1. cử động nhỏ 細動 | 2. lần nữa, thêm/lại lần nữa | 3. — | 4. —
+--- Câu 4 ---
+Câu đề: とても<u>和やか</u>なパティーだった。
+  1. おだやか
+  2. さわやか
+  3. なごやか
+  4. にぎやか
+ĐÁP ÁN CHÍNH THỨC: 3 (なごやか)
+Web dịch câu hỏi: Bữa tiệc rất thân mật.
+Web lời giải ngắn: Đáp án đúng là ③: thân mật, hòa nhã.
+Web dịch phương án: 1. yên ả, ôn hòa, bình yên | 2. tươi tắn, thoáng, ráo, sảng khoái, dễ chịu | 3. thân mật, hòa nhã | 4. sôi nổi, náo nhiệt
+--- Câu 5 ---
+Câu đề: コンピュータでデータを<u>処理</u>した。
+  1. しゅり
+  2. しょうり
+  3. しゅうり
+  4. しょり
+ĐÁP ÁN CHÍNH THỨC: 4 (しょり)
+Web dịch câu hỏi: Tôi đã xử lý dữ liệu ở máy tính
+Web lời giải ngắn: Đáp án đúng là ④: sơ chế (nói về thực phẩm) / xử lí.
+Web dịch phương án: 1. — | 2. thắng lợi, chiến thắng | 3. sửa chữa, sữa | 4. sơ chế (nói về thực phẩm) / xử lí
+##### Mondai 2: 表記 / Viết Kanji / Biểu ký
+Lời dẫn: ____の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。
+--- Câu 6 ---
+Câu đề: 明日10時に<u>むかえ</u>に行きます。
+  1. 招え
+  2. 仰え
+  3. 迎え
+  4. 紹え
+ĐÁP ÁN CHÍNH THỨC: 3 (迎え)
+Web dịch câu hỏi: Tôi sẽ đi đón vào lúc 10h ngày mai
+Web lời giải ngắn: Đáp án đúng là ③.
+Web dịch phương án: 1. — | 2. về (hưu), bước sang (giai đoạn mới), đón tiếp, đón | 3. — | 4. —
+--- Câu 7 ---
+Câu đề: 坂本さんは<u>かいご</u>の仕事をしてい。
+  1. 看穫
+  2. 介護
+  3. 介種
+  4. 看護
+ĐÁP ÁN CHÍNH THỨC: 2 (介護)
+Web dịch câu hỏi: Sakamoto đang làm công việc hộ lý
+Web lời giải ngắn: Đáp án đúng là ②: hộ lý / nhân viên chăm sóc người cao tuổi.
+Web dịch phương án: 1. — | 2. hộ lý / nhân viên chăm sóc người cao tuổi | 3. — | 4. y tá, điều dưỡng, người hỗ trợ bác sĩ trong quá trình điều trị
+--- Câu 8 ---
+Câu đề: カップや皿を同じ<u>けいとう</u>の色でそろえた。
+  1. 系統
+  2. 系等
+  3. 形統
+  4. 形等
+ĐÁP ÁN CHÍNH THỨC: 1 (系統)
+Web dịch câu hỏi: Cùng tone về cốc và đĩa
+Web lời giải ngắn: Đáp án đúng là ①: hệ thống, cùng tone, dòng sản phẩm.
+Web dịch phương án: 1. hệ thống, cùng tone, dòng sản phẩm | 2. — | 3. — | 4. —
+--- Câu 9 ---
+Câu đề: 古い新聞や本をひもで<u>たばねた</u>。
+  1. 結ねた
+  2. 收ねた
+  3. 包ねた
+  4. 束ねた
+ĐÁP ÁN CHÍNH THỨC: 4 (束ねた)
+Web dịch câu hỏi: Tôi đã buộc sách hay báo cũ lại bằng dây
+Web lời giải ngắn: Đáp án đúng là ④: búi, buộc, cuộn / quản lý.
+Web dịch phương án: 1. — | 2. — | 3. — | 4. búi, buộc, cuộn / quản lý
+--- Câu 10 ---
+Câu đề: 出張後、費用の<u>せいさん</u>をした。
+  1. 請算
+  2. 製算
+  3. 精算
+  4. 制算
+ĐÁP ÁN CHÍNH THỨC: 3 (精算)
+Web dịch câu hỏi: Sau khi đi công tác, tôi đã tính toán chi phí
+Web lời giải ngắn: Đáp án đúng là ③: tính toán, điều chỉnh (chi phí).
+Web dịch phương án: 1. — | 2. — | 3. tính toán, điều chỉnh (chi phí) | 4. —
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

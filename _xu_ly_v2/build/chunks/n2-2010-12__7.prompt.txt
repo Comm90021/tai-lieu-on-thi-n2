@@ -1,0 +1,214 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2010 (n2-2010-12)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4 から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)
+現代は、1<u>時間がどんどん加速されている</u>ともいわれます。何事にも「早く、早く」とせかされ
+、時間と競争するかのように忙しさに追われていることを、大人たちはこういう言い方をして
+いるのです。いつも同じ速さで時間が流れているはずなのに、時間の間隔が短くなったような気分で追い立てられているためでしょう。それをエンデは『モモ』という作品の中で「時間泥棒」と呼びました。ゆっくり花を見たり音楽を楽しんだりする、そんなゆったりした時間が盗まれていく、という話でした。2<u>いつも何かしていないと気が落ち着かない</u>、現代人はそんなふうになっています。
+その一つの原因は、世の中が便利になり、能率的になって、より早く仕事を仕上げることがより優れていると評価されるようになっているためと思われます。競争が激しくなって、人より早くしなければ負けてしまうという恐れを心に抱くようになったためでしょう。「時間は金なり」となってしまったのです。
+しかし、それでは心が貧しくなってしまいそうです。何も考えずにひたすら決められたことをしていて人生が楽しいはずがありません。ゆっくり歩むからこそ、道端に咲く花に気づいたり、きれいな夕日を楽しむ気分になれるのです。私たちは、時間を取り返し、もっとゆったりした時間を生きる必要がありそうですね。
+(池内了「時間とは何か」による)
+(注1)せかされる:急がされる
+(注2)追い立てられる:ここでは、何かをしないではいられない気持ちにさせられる
+(注3)エンデ:ドイツの児童文学者
+--- Bản dịch tiếng Việt của web ---
+(1) Thời nay người ta còn nói "thời gian ngày càng tăng tốc". Việc gì cũng bị giục "nhanh lên, nhanh lên", bị công việc dồn đuổi như chạy đua với thời gian, người lớn nói như vậy. Có lẽ vì dù thời gian vốn chảy cùng một tốc độ, người ta bị thúc ép với cảm giác khoảng thời gian ngắn lại. Ende gọi đó là "kẻ trộm thời gian" trong tác phẩm Momo: thời gian thong thả ngắm hoa, thưởng thức nhạc bị đánh cắp. Người hiện đại thành ra "không làm gì đó thì không yên lòng".
+Một nguyên nhân có lẽ là xã hội tiện lợi, hiệu quả hơn, làm xong việc sớm hơn được đánh giá cao hơn. Cạnh tranh gay gắt, người ta sợ không làm nhanh hơn người khác thì thua. "Thời gian là tiền bạc".
+Nhưng thế thì tâm hồn nghèo đi. Cứ làm việc đã định mà không nghĩ gì thì đời không thể vui. Chính vì đi thong thả nên mới nhận ra hoa ven đường và có tâm trạng thưởng thức hoàng hôn đẹp. Chúng ta cần lấy lại thời gian và sống những khoảng thời gian thong thả hơn. (Ikeuchi Satoru)
+--- Câu 60 ---
+Câu đề: 1<u>時間がどんどん加速されている</u>とはどういうことか。
+  1. しなければならないことが多くて時間が短く感じられる。
+  2. 何かに夢中になっていると一日の時間が短く感じられる。
+  3. 作業能率が上がって一日の仕事の時間が短くなっている。
+  4. 技術の進歩によって仕事にかかる時間が短くなっている。
+ĐÁP ÁN CHÍNH THỨC: 1 (しなければならないことが多くて時間が短く感じられる。)
+Web dịch câu hỏi: "Thời gian ngày càng tăng tốc" nghĩa là việc phải làm nhiều nên thấy thời gian ngắn lại.
+Web lời giải ngắn: Đáp án đúng là ①: しなければならないことが多くて時間が短く感じられる。. Chọn 1: しなければならないことが多くて時間が短く感じられる.
+--- Câu 61 ---
+Câu đề: 2<u>いつも何かしていないと気が落ち着かない</u>原因を筆者はどう考えているか。
+  1. 何もしないと心が貧しくなってしまうと感じること
+  2. 早く何かを仕上げないとほかの人に勝てないと思うこと
+  3. 失った時間を取り戻さないと競争に負けてしまうと思うこと
+  4. 奪われた時間を取り戻さないと人生を楽しめないと感じること
+ĐÁP ÁN CHÍNH THỨC: 2 (早く何かを仕上げないとほかの人に勝てないと思うこと)
+Web dịch câu hỏi: Nguyên nhân: sợ nếu không làm xong sớm hơn người khác thì thua.
+Web lời giải ngắn: Đáp án đúng là ②: 早く何かを仕上げないとほかの人に勝てないと思うこと. Chọn 2: 早く何かを仕上げないとほかの人に勝てないと思うこと.
+--- Câu 62 ---
+Câu đề: 筆者は、時間の使い方についてどのように考えているか。
+  1. 時間は貴重なので、休む時にも能率的に過ごした方が良い。
+  2. 忙しい中にも、のんびり過ごす時間をできるだけ持った方が良い。
+  3. 人生を楽しむためには、ひたすらゆっくり時間を過ごした方が良い。
+  4. 人との競争に勝つためには、時間をもっと有効に使うようにした方が良い。
+ĐÁP ÁN CHÍNH THỨC: 2 (忙しい中にも、のんびり過ごす時間をできるだけ持った方が良い。)
+Web dịch câu hỏi: Tác giả nghĩ nên dành nhiều thời gian thong thả nhất có thể dù bận.
+Web lời giải ngắn: Đáp án đúng là ②: 忙しい中にも、のんびり過ごす時間をできるだけ持った方が良い。. Chọn 2: 忙しい中にも、のんびり過ごす時間をできるだけ持った方が良い.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+これはビジネス文書に限ったことではないのだが、何であれ文書を書いていると、少しばかり緊張感を覚えるものだ。書きながら、頭の中でこんなことを考えている。
+この書き方でいいのかな。
+これ、ひどく下手な書き方じゃないだろうか。
+これでわかるかな。
+そういう気がしきりにして、ちょっとしたプレッシャーになっている。だからこそ、文章を書くのは苦手だ、と思っている人もいるのじゃないだろうか。
+しかし、その逆もまた真である。文章を書く面白さとは、そういうプレッシャーを感じながら、何とか諸問題をクリアして、一応のものを書き上げることにあるのだ。
+テレビゲームが楽しいのと同じ理屈である。あれは、攻略するのが簡単ではないさまざまな障害をかわしながら、次々に問題を解決していって、何とかクリアしていくところが面白いのである。難しいからこそ、うまくやった時に楽しいのだ。
+文章を書くのも、1<u>そういうことである</u>。これでいいのかな、と一抹の不安を抱えながら、何とか書いていくってことを楽しまなければならない。
+別の言い方にすると、文章というものは、書く人に対して、うまく書いてくれ、と要求してくるのである。なぜなら、文章とは人と人とのコミュニケーションの道具だからだ。
+この例外は、自分だけにわかればいいメモと、絶対に他人に見せない日記だけである。
+それ以外の文章は、必ず、書く人間のほかに、2<u>読む人間がいて完成される</u>のだ。そして、書いた人の伝えたかったことが、読んだ人にちゃんと分かってこそ、文章は役を果たしたことになる。
+(清水義範「スラスラ書ける「ビジネス文章」による)
+(注1)しきりに:何度も
+(注2)理屈:ここでは、考え方
+(注3)攻略する:うまく解決する
+(注4)かわしながら:避けながら
+(注5)一抹の:ほんの少しの
+--- Bản dịch tiếng Việt của web ---
+(2) Không chỉ riêng văn bản kinh doanh, hễ viết văn bản gì cũng thấy hơi căng thẳng. Vừa viết vừa nghĩ: Viết thế này có ổn không? Có phải viết dở quá không? Thế này người ta hiểu không? Cảm giác đó liên tục xuất hiện và thành áp lực nhỏ. Vì thế có người nghĩ mình ngại viết.
+Nhưng ngược lại cũng đúng. Cái thú viết văn là vừa cảm nhận áp lực ấy vừa vượt qua các vấn đề để viết xong một bài tạm ổn. Giống niềm vui chơi game: vượt qua các chướng ngại không dễ, giải quyết từng vấn đề để qua màn. Chính vì khó nên khi làm tốt mới vui.
+Viết văn cũng là như vậy. Phải tận hưởng việc vừa mang chút lo lắng "thế này có ổn không" vừa viết tiếp. Nói cách khác, văn bản đòi hỏi người viết phải viết cho hay vì văn bản là công cụ giao tiếp giữa người với người. Ngoại lệ chỉ là ghi chú chỉ mình mình hiểu và nhật ký tuyệt đối không cho ai xem. Mọi văn bản khác ngoài người viết còn có người đọc, nhờ họ mới hoàn chỉnh. Và chỉ khi điều người viết muốn truyền đạt được người đọc hiểu đúng thì văn bản mới làm tròn vai. (Shimizu Yoshinori)
+--- Câu 63 ---
+Câu đề: 筆者は、文章を書くときに何がプレッシャーになっていると述べているか。
+  1. このまま最後まで書きあげられるか不安だという気持ち。
+  2. 読む人が期待する書き方をしているかという気持ち。
+  3. 自分は字を書くのが下手だからいやだという気持ち。
+  4. 書きたいことがうまく書けているかという気持ち。
+ĐÁP ÁN CHÍNH THỨC: 4 (書きたいことがうまく書けているかという気持ち。)
+Web dịch câu hỏi: Áp lực khi viết: lo không biết có viết được điều muốn viết cho tốt.
+Web lời giải ngắn: Đáp án đúng là ④: 書きたいことがうまく書けているかという気持ち。. Chọn 4: 書きたいことがうまく書けているかという気持ち.
+--- Câu 64 ---
+Câu đề: 1<u>そういうことである</u>とはどういうことか。
+  1. さまざまな障害をクリアしていくことがむずかしい。
+  2. プレッシャーを忘れ、いろいろ考えるのが楽しい。
+  3. 苦労して問題を片づけ、課題を仕上げるのが楽しい。
+  4. 不安を抱えたままでは問題を解決するのが難しい。
+ĐÁP ÁN CHÍNH THỨC: 3 (苦労して問題を片づけ、課題を仕上げるのが楽しい。)
+Web dịch câu hỏi: "Chính là như vậy": vất vả giải quyết vấn đề, hoàn thành bài thì vui.
+Web lời giải ngắn: Đáp án đúng là ③: 苦労して問題を片づけ、課題を仕上げるのが楽しい。. Chọn 3: 苦労して問題を片づけ、課題を仕上げるのが楽しい.
+--- Câu 65 ---
+Câu đề: 2<u>読む人間がいて完成される</u>とはどういうことか。
+  1. 文章の価値を決めるのは読み手の存在だ。
+  2. 文章が成立するには読み手の存在が必要だ。
+  3. 文章は人に読まれることでより良いものになる。
+  4. 文章は読み手の要求にこたえることで出来上がる。
+ĐÁP ÁN CHÍNH THỨC: 2 (文章が成立するには読み手の存在が必要だ。)
+Web dịch câu hỏi: "Có người đọc thì mới hoàn chỉnh": văn bản cần sự tồn tại của người đọc mới thành.
+Web lời giải ngắn: Đáp án đúng là ②: 文章が成立するには読み手の存在が必要だ。. Chọn 2: 文章が成立するには読み手の存在が必要だ.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)
+皆さんは寄付をしたことがあるだろうか。異常気象で食べるものが不足して困っている人や、地震で家を失った人のためにわずかながらもお小遣いから寄付した経験を持つ人は多いだろう。その寄付に対する考え方に、今、新しい動きが起こっている。
+ある会社では、<u>社員食堂で低カロリーの定食を食べる</u>と代金の一部が寄付金となって途上国の子供たちの食生活を支援する、というシステムを取り入れている。社員としては体調管理につながるだけでなく、人を助けることができ、会社としては社員の健康を支えながら社会貢献ができるので、社員にとっても会社にとっても一石二鳥というわけだ。
+また、「寄付つき」の商品を販売する企業も増えている。特定の商品を買うと売り上げの一部が寄付されるというもので、ほかの商品と比べるとやや値段は高いが、商品を買えば、同時に寄付できるという手軽さが消費者に歓迎され、売り上げを伸ばしているという。
+これまでの寄付はわざわざ募金の場所へ足を運んだり、銀行からお金を振り込んだりしなければならないものが多く、社会貢献に関心はあっても寄付をするのは面倒だと実際の行動には移さない人も少なくなかった。そこに目をつけたのが新しい寄付の形で、これまでと比べ手軽に寄付ができるようになり、社会貢献がしやすくなった。さらに、企業にとっても自社のイメージの向上や売り上げの増加などメリットの多い取り組みとなっている。
+このように寄付は慈善のためというばかりでなく、寄付をする側にもプラスになる活動としてとらえなおされ始めている。
+(注)途上国:経済成長の途中にある国
+--- Bản dịch tiếng Việt của web ---
+(3) Các bạn đã từng quyên góp chưa? Chắc nhiều người đã bớt tiền tiêu vặt dù ít ỏi để giúp những người thiếu ăn vì thời tiết bất thường hay mất nhà vì động đất. Nay có động thái mới trong cách nghĩ về quyên góp.
+Một công ty áp dụng hệ thống: ăn suất ít calo ở căng tin thì một phần tiền thành tiền quyên góp hỗ trợ bữa ăn trẻ em ở nước đang phát triển (chú thích). Nhân viên vừa quản lý sức khỏe vừa giúp được người khác, công ty vừa hỗ trợ sức khỏe nhân viên vừa đóng góp xã hội, nhất cử lưỡng tiện.
+Số doanh nghiệp bán hàng "kèm quyên góp" cũng tăng: mua sản phẩm nhất định thì một phần doanh thu được quyên góp. Giá hơi cao hơn nhưng mua là quyên góp luôn, sự tiện lợi được người tiêu dùng hoan nghênh và doanh số tăng.
+Trước đây quyên góp phần nhiều phải đến nơi quyên hoặc chuyển khoản ngân hàng nên không ít người quan tâm xã hội nhưng ngại không làm. Hình thức mới nhắm vào đó, quyên góp dễ hơn và đóng góp xã hội dễ hơn, doanh nghiệp cũng có lợi như nâng hình ảnh, tăng doanh số. Như vậy quyên góp bắt đầu được nhìn lại không chỉ vì từ thiện mà còn là hoạt động có lợi cho người quyên.
+--- Câu 66 ---
+Câu đề: <u>社員食堂で低カロリーの定食を食べる</u>ことがどんな良い結果につながるのか。
+  1. 社員の健康が守られ、社会の役に立つことにもなる。
+  2. 社員に定食代の一部が返金され、寄付をする余裕ができる。
+  3. 会社で寄付が日常のことになり、食生活に対する意識も高まる。
+  4. 会社は社会の役に立つことができ、食堂の経費の節約にもなる。
+ĐÁP ÁN CHÍNH THỨC: 1 (社員の健康が守られ、社会の役に立つことにもなる。)
+Web dịch câu hỏi: Ăn suất ít calo ở căng tin giúp sức khỏe nhân viên và có ích cho xã hội.
+Web lời giải ngắn: Đáp án đúng là ①: 社員の健康が守られ、社会の役に立つことにもなる。. Chọn 1: 社員の健康が守られ、社会の役に立つことにもなる.
+--- Câu 67 ---
+Câu đề: この文章では、これまでの寄付にはどのような問題があったと述べているか。
+  1. 寄付をする方法があまり知られていない。
+  2. 寄付をすることが社会的に評価されにくい。
+  3. 寄付をするのに手間がかかるシステムである。
+  4. 寄付をするためには経済的に余裕がなければならない。
+ĐÁP ÁN CHÍNH THỨC: 3 (寄付をするのに手間がかかるシステムである。)
+Web dịch câu hỏi: Quyên góp trước đây tốn công, hệ thống rườm rà.
+Web lời giải ngắn: Đáp án đúng là ③: 寄付をするのに手間がかかるシステムである。. Chọn 3: 寄付をするのに手間がかかるシステムである.
+--- Câu 68 ---
+Câu đề: この文章における新しい寄付とはどういうものか。
+  1. 企業が社員や消費者の意思にかかわりなく積極的に行うもの。
+  2. 企業が慈善事業のためではなく利益を上げるために行うもの。
+  3. 社員や消費者が手軽に寄付ができて企業側に利点があるもの。
+  4. 社員や消費者が気がつかないうちに社会貢献に参加できるもの。
+ĐÁP ÁN CHÍNH THỨC: 3 (社員や消費者が手軽に寄付ができて企業側に利点があるもの。)
+Web dịch câu hỏi: Quyên góp mới: nhân viên, người tiêu dùng quyên dễ dàng và doanh nghiệp có lợi.
+Web lời giải ngắn: Đáp án đúng là ③: 社員や消費者が手軽に寄付ができて企業側に利点があるもの。. Chọn 3: 社員や消費者が手軽に寄付ができて企業側に利点があるもの.
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最も良いものを、1・2・3・4から1つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A
+社会人になったばかりの今、皆さんは仕事の厳しさや学生時代にはなかったような人間関係の複雑さに驚いているのではないでしょうか。こんなはずではなかったと、抱いていた理想が崩れそうになることがあるかもしれません。特に、自分とは異なる価値観を持った上司や先輩から無理な仕事を頼まれたときなど、強くそう感じることでしょう。時には先輩の言葉につい反発したくなることもあるでしょう。しかし、そんな時にはまず相手の考え方を受け入れてみてください。信頼関係を築くにはある程度の時間が必要であり、そのあとで自分の考えを述べればよいのです。それまでは自分を抑えることも大切で、それが社会人としての訓練でもあります。B
+人間にとって心身ともに健康であることが理想的だが、新しく社会に出た若者たちは、時にはうまくいかないことに出会い、自信を失うこともあるだろう。経験から言うと、同僚や先輩の温かい言葉が耳に入らなくなってしまうのは、そういう、自分に自信がなくなったときであることが多い。その結果、今まで築いてきた人間関係まで壊してしまうことさえある。自分の周りの人達を大切にして、助言を生かしていく気持ちを持つためには、まず自分のこれまでの努力を肯定的にとらえてみよう。結果が完璧でなくても、「よくやった」と自分自身に言えると、ほかの人の言葉も素直に聞くことができるようになる。
+(注1)反発する:言い返す (注2)助言:アドバイス
+切だと述べている。
+--- Bản dịch tiếng Việt của web ---
+A
+Khi vừa mới trở thành người của xã hội các bạn có bị giật mình về sự khắt khe trong công việc hay sự phức tạp của mối quan hệ giữa con người với con người mà mình chưa hề gặp ở thời học sinh không? Có thể có trường hợp trả lời là “chắc chắn không phải là như thế này”, hoặc “những lý tưởng mình đã ôm ấp bấy lâu như bị sụp đổ”. Đặc biệt khi bị cấp trên hay đàn anh đàn chị có giá trị quan điểm khác với bản thân nhờ làm những công việc quá với sức của mình thì chẳng phải mình càng có cảm giác đó sao. Chẳng phải cũng có khi mình muốn phản bác lại lời nói của đàn anh đàn chị đi trước đó sao. Tuy nhiên, những lúc như thế trước tiên mình hãy thử tiếp thu cách suy nghĩ của đối phương. Chúng ta cần có thời gian xây dựng mối quan hệ tin tưởng lẫn nhau, sau đó mới bày tỏ quan điểm của bản thân. Để làm được đến điều này thì việc kiềm chế bản thân là vô cùng quan trọng, đây cũng là sự huấn luyện đối với con người của xã hội.
+B
+Đối với con người thì cùng với tâm hồn và thể chất thì sức khỏe chính là điều lý tưởng. Tuy nhiên, những người trẻ tuổi vừa mới ra ngoài xã hội khi gặp những điều tiến triển không được tốt chẳng phải có lúc họ mất tự tin hay sao. Nói theo kinh nghiệm của bản thân tôi thì việc chúng ta không muốn nghe những lời đóng góp chân thật của đồng nghiệp hoặc đàn anh đàn chị là vì có nhiều khi chúng ta đã đánh mất đi sự tự tin đối với bản thân. Kết quả chính là làm đổ vỡ mối quan hệ mà chúng ta gây dựng bao lâu nay. Chúng ta hãy trân trọng những người xung quanh, trước hết hãy cố gắng nhìn nhận nỗ lực của bản thân một cách tích cực để chúng ta có được tâm lý lắng nghe lời khuyên của mọi người. Kết quả dù không được hoàn hảo nhưng chúng ta vẫn có thể nói với bản thân rằng “mình đã làm tốt rồi” và trở nên biết lắng nghe ý kiến của người khác.
+69. A và B bày tỏ chung điều gì?
+1. Để giữ gìn mối quan hệ trong nơi làm thì nên làm thế nào?
+2. Làm thế nào để được công nhận sự nỗ lực của bản thân tại nơi làm việc?
+3. Khi trở thành người của xã hội, chúng ta phải làm gì khi đánh mất tự tin tại nơi làm việc.
+4. Khi ra ngoài xã hội, chúng ta phải làm gì khi suy nghĩ của chúng ta khác với những người xung quanh.
+70. A và B đưa ra lời khuyên như thế nào đối với những người mới ra ngoài xã hội.
+1. A cho rằng việc chú trọng đến giá trị quan điểm của bản thân là quan trọng, B cho rằng việc nhìn lại hình ảnh bản thân mình đã từng cố gắng là điều quan trọng.
+2. A cho rằng việc truyền đạt suy nghĩ của bản thân đến những người xung quanh là quan trọng, B cho rằng việc được đối phương coi trọng là điều quan trọng.
+3. A cho rằng việc tôn trọng suy nghĩ của đối phương là quan trọng, B cho rằng việc coi trọng sự nỗ lực của bản thân là quan trọng.
+4. A cho rằng việc công nhận ý kiến của đối phương là quan trọng, B cho rằng việc lắng nghe lời khuyên của những người xung quanh là quan trọng.
+--- Câu 69 ---
+Câu đề: AとBに共通して述べられていることは何か。
+  1. 職場での人間関係を大事にするにはどうすればいいか。
+  2. 職場で自分の努力を認めてもらうにはどうすればいいか。
+  3. 社会人になって職場で自信をなくしたとき、どうすればいいか
+  4. 社会に出て周囲の人と自分の考えが違ったとき、どうすればいいか。
+ĐÁP ÁN CHÍNH THỨC: 1 (職場での人間関係を大事にするにはどうすればいいか。)
+Web dịch câu hỏi: A và B cùng nói: khi vào xã hội và mất tự tin ở nơi làm việc thì làm sao (theo đáp án đề).
+Web lời giải ngắn: Đáp án đúng là ①: 職場での人間関係を大事にするにはどうすればいいか。. Chọn 1.
+--- Câu 70 ---
+Câu đề: AとBでは新社会人にどのようにアドバイスをしているか。
+  1. Aでは自分の価値観を重視することが大切だと述べ、Bでは自分の努力してきた姿を振り返ることが大切だと述べている。
+  2. Aでは周りの人に自分の考えを伝えることが大切だと述べ、Bでは相手に認めてもらうことが大切だと述べている。
+  3. Aでは相手の考えを尊重することが大切だと述べ、Bでは自分の努力を認めることが大切だと述べている。
+  4. Aでは相手の意見を認めることが大切だと述べ、Bでは周りの人の言葉を聞くことが大
+ĐÁP ÁN CHÍNH THỨC: 3 (Aでは相手の考えを尊重することが大切だと述べ、Bでは自分の努力を認めることが大切だと述べている。)
+Web dịch câu hỏi: A: coi trọng ý kiến người khác; B: biết giá trị công sức của mình (đáp án đề).
+Web lời giải ngắn: Đáp án đúng là ③: Aでは相手の考えを尊重することが大切だと述べ、Bでは自分の努力を認めることが大 切だと述べている。. Chọn 3.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

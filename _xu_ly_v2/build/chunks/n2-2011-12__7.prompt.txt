@@ -1,0 +1,219 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2011 (n2-2011-12)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4 から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)
+ものを作る過程は、本当に楽しい。「完成したときの喜び」とよく表現されるけれど、1<u>それ</u>は違うと僕は思う。そもそも、ものを作って感じることの一つは、「完成した」という瞬間がいったいいつなのかわからない、という事実である。2<u>完成したこと</u><u>がわかるのは</u>、誰かに頼まれて作っているもの、つまり依頼された仕事である、そういうものは、これなら引き渡せる、要求された水準を満たしているだろう、という境界線がぼんやりとでも設定されているから、そこが「完成」になる、そしてこの場合は、労働から解放される喜びがあるし、達成感もあるだろう、レースでゴールをするのと同じだ。あそこまで走りなさい、というルールがあらかじめ設定されているからだ。
+しかし、自分が初めて作るもの、自分が自分の欲求で作り始めたものは、そういった
+ゴールがはっきりとしていない、このことは、ものを作る場合以外でも同じである、たとえば、研究がそうだ。知りたいことを知ろうとする行為は、作りたいものを作ろうとする行為と限りなく似ている。好奇心に従って、こつこつと進む過程は、本当にわくわくして楽しい。けれど、どこまで進んでも、「やった!」といった達成の瞬間は訪れない。ゴールなんてどこにもない。ただ、過去を振り返って、「ああ、だいたいあのときが、完成した時期になるかな」というくらいの「一段落」が見えるだけである。
+(森博嗣「創るセンス工作ん思考」による)
+(注1) レース:競争 (注2)好奇心:新しいに対する興味
+--- Bản dịch tiếng Việt của web ---
+Quá trình làm một thứ gì đó thì thật là thú vị. Nhiều người bày tỏ rằng “khi hoàn thành một sản phẩm sẽ cảm thấy rất vui sướng”. Tuy nhiên, điều đó khác với tôi nghĩ. Một điều ngay từ ban đầu chúng ta cảm nhận được khi làm cái gì đó đó là cái khoảnh khắc “đã hoàn thành” sẽ không biết là vào lúc quái nào, đó là sự thật. Biết việc hoàn thành đó khi nó là thứ được làm do một ai đó yêu cầu mình làm, tóm lại đó là công việc bị yêu cầu làm. Vì nó được cài đặt như một đường ranh giới mờ mịt rằng những thứ đó có lẽ là đang làm thỏa mãn tiêu chuẩn được yêu cầu “nếu đạt như thế này thì có thể bàn giao”, và lúc đó, nó “hoàn thành”, nên chắc hẳn trong trường hợp này có sự vui mừng khi được giải phóng khỏi sự lao động, và cũng có cảm giác đã hoàn thành công việc. Nó giống như cái đích của cuộc tranh đua vậy, vì luật chơi đã được đưa ra từ trước, “Hãy chạy đến đằng kia”.
+Tuy nhiên, những thứ chúng ta bắt đầu làm, những thứ làm vì nhu cầu của bản thân thì cái đích đến nó không được rõ ràng. Việc làm này nó giống như nằm ngoài trường hợp nói trên. Chẳng hạn, công việc nghiên cứu cũng giống như vậy. Hành vi cố gắng tìm hiểu về những điều mình muốn biết thì cực  giống như hành vi cố gắng làm ra những thứ mình muốn làm. Quá trình tiến triển từng bước một bằng sự hứng thú đối với một cái gì đó mới mẻ thì quả thật là hồi hộp và vui sướng. Tuy nhiên cho dù tiến triển đến đâu đi nữa, thì cũng không xuất hiện cái khoảnh khắc cảm nhận được sự hoàn thành “tôi đã làm được rồi”. Cái đích mà mình muốn đến nó chẳng có ở đâu cả. Chỉ đơn giản là, khi chúng ta nhìn lại về quá khứ, chúng ta chỉ thấy “một điểm tạm dừng” giống như là “à, đại khái cái lúc đó là thời điểm hoàn thành thì phải” .
+điều đó là cái gì?
+Đó là quá trình làm thứ gì đó thì thật là thú vị.
+Đó là cảm giác vui mừng khi hoàn thành một thứ gì đó.
+Đó là việc cảm nhận được sự vui mừng khi được ai đó nhờ làm.
+Đó là cảm giác vui mừng khi làm thứ gì đó và khi hoàn thành chúng.
+Theo tác giả thì Chúng ta chỉ biết việc hoàn thành đó là trường hợp nào dưới đây?
+Tường hợp bị đối phương đưa ra thời hạn bàn giao sản phẩm.
+Trường hợp bị đối phương đặt ra mức độ công việc.
+Trường hợp đặt ra mức độ mà bản thân chấp thuận được.
+Trường hợp hoàn thành công việc theo quy định mà bản thân mình đã đề ra.
+Đối với việc làm một thứ gì đó thì điều tác giả muốn nói ở đây là gì?
+Khi làm những thứ được yêu cầu làm thì khoảng thời gian từ lúc làm cho đến lúc hoàn thành rất là vui sướng.
+Việc làm thứ gì khoảng thời gian nhìn lại sau khi hoàn thành chúng thật vui sướng.
+Ngay khi làm bất cứ đồ gì cũng vậy, quá trình có bước hoàn thành thì cảm thấy vui sướng.
+Khi bản thân làm những thứ mình muốn làm quá trình không hoàn thành cũng cảm thấy vui sướng.
+--- Câu 60 ---
+Câu đề: 1<u>それ</u>とは何か。
+  1. ものを作る過程は本当に楽しいということ。
+  2. ものが出来上がったときはうれしいということ。
+  3. もの作りを頼まれたときは喜びを感じるということ。
+  4. ものを作るときも完成したときもうれしいということ。
+ĐÁP ÁN CHÍNH THỨC: 2 (ものが出来上がったときはうれしいということ。)
+Web dịch câu hỏi: それ là việc khi làm xong vật gì thì vui.
+Web lời giải ngắn: Đáp án đúng là ②: ものが出来上がったときはうれしいということ。. Chọn 2: ものが出来上がったときはうれしいということ.
+--- Câu 61 ---
+Câu đề: 筆者によると、2<u>完成したことがわかるの</u>はどのような場合か。
+  1. 相手に引き渡す期限が設定されている場合。
+  2. 相手によってレベルが設定されている場合。
+  3. 自分が納得するレベルを設けた場合。
+  4. 自分が決めたルールに従って仕事を終えた場合。
+ĐÁP ÁN CHÍNH THỨC: 2 (相手によってレベルが設定されている場合。)
+Web dịch câu hỏi: Biết là đã hoàn thành khi mức độ được đối phương đặt ra.
+Web lời giải ngắn: Đáp án đúng là ②: 相手によってレベルが設定されている場合。. Chọn 2: 相手によってレベルが設定されている場合.
+--- Câu 62 ---
+Câu đề: ものを作ることについて、筆者が言いたいことは何か。
+  1. 依頼されたものを作るときは、完成までの時間が楽しい。
+  2. ものを作るということは、完成後に振り返る時間が楽しい。
+  3. どんなものを作る時でも、完成があるから過程が楽しい。
+  4. 自分が作りたいものを作るときは、完成ではなく過程が楽しい。
+ĐÁP ÁN CHÍNH THỨC: 4 (自分が作りたいものを作るときは、完成ではなく過程が楽しい。)
+Web dịch câu hỏi: Khi làm thứ mình muốn làm, niềm vui nằm ở quá trình chứ không phải hoàn thành.
+Web lời giải ngắn: Đáp án đúng là ④: 自分が作りたいものを作るときは、完成ではなく過程が楽しい。. Chọn 4: 自分が作りたいものを作るときは、完成ではなく過程が楽しい.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)イヌの散歩をしていると、最近ではイヌも挨拶の仕方を忘れてしまったのではないか
+と思ってしまいます。集団行動を経験したことがあるイヌ、もしくは、飼い主からイヌらしい教育を受けて順位制を感じることができるようになったイヌは、道でほかのイヌにすれ違い、近づいたときには挨拶らしいことをします。ところが、集団行動の経験もなく、家でも甘やかされて育ってイヌは、現代のヒト社会のように挨拶をしないように見えます。挨拶をするイヌが、ほかの挨拶なしのイヌに対して威嚇することが観察されます。ところが、この挨拶犬が子イヌと遭遇したときには、子イヌが挨拶をできなくても威嚇をしないことが多いのです。挨拶犬にとって子イヌであるというシグナルがなんなのかわかりませんが、とにかく子イヌと成犬とを区別したうえで挨拶のあるなしを判断しているようです。
+イヌの挨拶行動は、生得的あるいは習得的(学習的)のどちらでしょうか?順位
+制にしたがった行動ができるようになったイヌでは、イヌ社会での経験がなくてもある程度の挨拶行動ができることから、生得的であるといえます。また、より儀式的な挨拶行動が円滑に実行されるためには、ほかのイヌとの集団生活があったほうがよいことから、習得的な部分もあるといえるでしょう。
+(針山孝彦『生き物たちの情報戦略一生存をかけた静かなる戦い』による)
+(注1) もしくは:または
+(注2) 順位制:上下関係にもとづいてできた順序の決まり
+(注3) 威嚇する:ここでは、ほえて相手を怖がらせる
+(注4) 生得的:生まれたときから持っている
+(注5) 円滑に:スムーズに、滑らかに
+--- Bản dịch tiếng Việt của web ---
+Hễ dắt chó đi dạo là tôi lại nghĩ rằng gần đây chẳng phải ngay cả đến những chú chó cũng đã quên mất cách chào hỏi rồi sao. Những chú chó đã từng được trải qua huấn luyện tập thể hoặc những chú chó được đào tạo từ chủ nuôi có thể nhận biết trật tự trên dưới chúng có vẻ biết chào hỏi khi đến gần hoặc đi ngang qua những chú chó khác ở ngoài đường. Tuy nhiên, những chú chó không được trải qua huấn luyện tập thể hay được nuôi được cưng chiều ở nhà thì tôi nhìn thấy chúng không chào hỏi giống như xã hội con người hiện đại. Tôi đã quan sát được chú chó biết chào hỏi đã hăm dọa chú chó không biết chào hỏi. Thế nhưng, khi chú chó biết chào hỏi bắt gặp chú chó con, cho dù chó con không biết chào hỏi nhưng có nhiều khi nó cũng không sủa và đe dọa. Đối với chú chó biết chào hỏi, nó đang không biết nên ra tín hiệu như thế nào với chú chó con. Dường như bằng cách nào đó nó đang phân biệt chó con và chó trưởng thành để rồi phán đoán xem là nên chào hay không chào.
+Hành động chào hỏi của chó có từ lúc sinh ra hay là nó có bởi sự huấn luyện? Những chú chó mà có thể hành động theo một quy tắc trật tự dù không từng sống trong xã hội của loài chó nhưng vẫn có thể chào hỏi ở một mức độ nào đó thì có thể nói nó là bẩm sinh. Ngoài ra, để hành động chào hỏi mang tính lễ nghi của những chú chó được thực hiện một cách trơn chu hơn thì từ việc nên có những hoạt động tập thể giao lưu cùng với những chú chó khác thì có thể nói rằng cũng có một phần mang tính tiếp thu học hỏi.
+Theo đoạn văn này thì những chú chó không chào hỏi hoặc những chú chó không thể chào hỏi là những chú chó nào?
+Chú chó không thể phân biệt được chó con và chó trưởng thành.
+Chú chó con được nuôi dạy bởi chó bố và chó mẹ không biết chào hỏi.
+Chú chó đã từng sinh hoạt cùng những chú chó khác.
+Chú chó chưa sống trong tập thể chó và cũng chưa được đào tạo bởi các chủ nuôi.
+Theo đoạn văn này thì chú chó nào sủa và đe dọa chú chó nào?
+Chó biết chào hỏi sủa và đe dọa chó trưởng thành không chào hỏi.
+Chó biết chào hỏi sủa và đe dọa chó con không chào hỏi.
+Chó không thể chào hỏi sủa và đe dọa chó trưởng thành biết chào hỏi.
+Chó không thể chào hỏi sủa và đe dọa chó con biết chào hỏi.
+Tác giả đã bày tỏ như thế nào về hành động chào hỏi của chó?
+Nên có sự đào tạo của các chủ nuôi sẽ giúp cho việc chào hỏi của các chú chó trở nên trơn chu hơn.
+Kinh nghiệm có ở xã hội loài chó thì không nhất thiết phải cần, nhưng nếu có sẽ giúp cho việc chào hỏi của các chú chó trở nên trơn chu hơn.
+Từ việc huấn luyện của chủ nuôi và sinh hoạt tập thể của xã hội loài chó giúp cho những chú chó có thể bắt đầu tiếp thu.
+Từ việc trải qua cuộc sống tập thể ở xã hội loài chó giúp cho những chú chó có thể bắt đầu tiếp thu.
+--- Câu 63 ---
+Câu đề: この文章によると、挨拶をしない、またはできないイヌはどれか。
+  1. 子イヌと成犬を区別できないイヌ。
+  2. 挨拶をしない親イヌに育てられた子イヌ。
+  3. 他のイヌと一緒に生活をしたことがあるイヌ。
+  4. イヌ社会の経験も飼い主による教育もないイヌ。
+ĐÁP ÁN CHÍNH THỨC: 4 (イヌ社会の経験も飼い主による教育もないイヌ。)
+Web dịch câu hỏi: Chó không chào hoặc không chào được: chó không có kinh nghiệm xã hội chó và không được chủ dạy.
+Web lời giải ngắn: Đáp án đúng là ④: イヌ社会の経験も飼い主による教育もないイヌ。. Chọn 4: イヌ社会の経験も飼い主による教育もないイヌ.
+--- Câu 64 ---
+Câu đề: この文章によると、どんなイヌがどんなイヌにほえて、怖がらせるか。
+  1. 挨拶できるイヌが挨拶しない成犬に
+  2. 挨拶できるイヌが挨拶しない子イヌに
+  3. 挨拶できないイヌが挨拶する成犬に
+  4. 挨拶できないイヌが挨拶する子イヌに
+ĐÁP ÁN CHÍNH THỨC: 1 (挨拶できるイヌが挨拶しない成犬に)
+Web dịch câu hỏi: Chó biết chào sẽ sủa dọa chó trưởng thành không chào.
+Web lời giải ngắn: Đáp án đúng là ①: 挨拶できるイヌが挨拶しない成犬に. Chọn 1: 挨拶できるイヌが挨拶しない成犬に.
+--- Câu 65 ---
+Câu đề: 筆者は、イヌの挨拶行動についてどのように述べているか。
+  1. イヌ社会での経験より飼い主の教育があったほうが、スムーズにできる。
+  2. イヌ社会での経験は必ずしも必要ではないが、あればスムーズにできる。
+  3. イヌ社会での集団生活と飼い主の教育によって初めて習得できるものだ。
+  4. イヌ社会での集団生活を経験することによって初めて習得できるものだ。
+ĐÁP ÁN CHÍNH THỨC: 2 (イヌ社会での経験は必ずしも必要ではないが、あればスムーズにできる。)
+Web dịch câu hỏi: Về hành vi chào của chó: kinh nghiệm xã hội chó không nhất thiết cần nhưng có thì suôn sẻ hơn.
+Web lời giải ngắn: Đáp án đúng là ②: イヌ社会での経験は必ずしも必要ではないが、あればスムーズにできる。. Chọn 2: イヌ社会での経験は必ずしも必要ではないが、あればスムーズにできる.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)
+旅先で、すばらしい風景や名所旧跡に出合ったとき、わたしも人なみには感
+激する。しかし、1<u>その感動はながつづきしない</u>。すぐに退屈してしまう。
+私の勤務先は巨大な公園のなかにある。歩いて出勤することもおおい。「すばら
+しい環境のなかを通っての出勤で、うらやましいですな」といわれる。ところが、わたしにとって、歩きなれた道は退屈である。緑の自然を楽しむより、街なかの雑踏を歩くほうがおもしろい。
+自然の風景や名所旧跡は静的である。いつ出かけても、おなじ景色にめぐりあえ
+る。背景の自然は季節ごとに変わっても、滝とか、お寺など、風景の主人公はあまり変化しない。そこで、絵はがきがつくられる。
+そこへ行ったことのない人へ、自分の感動を伝える手段として、風景や美術品の
+絵のはがきは発生した。しかし、投函するためではなく、2<u>個人的コレクショ</u><u>ンとして絵はがきを集める</u>人が、案外おおいのである。ときどき、ながめたり、人に見せたりして、旅の追体験をし、イメージを固定化するのだ。
+絵はがき型の人間にたいして、市場型とでもいうべき人びとがいる。私は市場型
+人間の典型だ。見知らぬ土地へ出かけたら、観光名所は省略しても、市場へは足をはこぶ。
+食文化の研究をしているので、市場は情報源として大切な場所である。市場はそ
+の土地の「生きた食物図鑑」である。そんな職業意識をはなれても、市場はおもしろい。売り手と買い手の駆け引きなど、人びとのふるまいを見ていたら、退屈することはない。市場は「生活のショーウインドー」なのである。
+(石毛直道「食べるお仕事」にとる)
+(注1) 旧跡:歴史上の出来事があった場所や、歴史上の物が残っている所
+(注2) 雑踏:人がたくさんいて込み合っている所
+(注3) 投函する:ポストに入れる
+(注4) 駆け引き:自分に有利になるように相手とやり取りすること
+(注5) ふるまい:行動
+--- Bản dịch tiếng Việt của web ---
+Khi bắt gặp những phong cảnh tuyệt đẹp hay địa điểm diễn ra sự kiện lịch sử ở những nơi du lịch thì tôi cũng xúc động giống như bao nhiêu người khác. Tuy nhiên, sự xúc động đó không kéo dài. Ngay lập tức trở lên chán ngắt.
+Nơi làm việc của tôi có ở trong một công viên lớn. Tôi thường hay đi bộ đi làm. Có người đã từng nói với tôi rằng “cậu được đi làm qua nơi có phong cảnh tuyệt đẹp thích thế còn gì”. Thế nhưng, với tôi thì con đường ngày nào cũng đi mòn cả dép nó trở nên thật chán ngắt. Tôi thấy việc được đi bộ qua con phố mà có nhiều người qua lại thú vị hơn là việc tận hưởng thiên nhiên màu xanh.
+Phong cảnh thiên nhiên hay những khu di tích lịch sử thì thường hay tĩnh lặng. Bất kể lúc nào đi qua cũng đều bắt gặp cảnh sắc giống nhau. Quang cảnh thiên nhiên thì dù có thay đổi theo từng mùa nhưng thác nước, ngôi chùa hay phong cảnh của những vị tượng anh hùng chẳng mấy thay đổi. Ở đó, họ làm ra những bưu thiếp có ảnh.
+Tấm bưu thiếp về phong cảnh hay những tác phẩm nghệ thuật được làm ra như một phương pháp truyền đạt sự cảm động của bản thân đến người chưa từng đến đó. Người sưu tầm bưu thiếp không phải để gửi thư mà là sưu tầm để làm bộ sưu tập cho cá nhân thì nhiều bất ngờ. Thi thoảng lại ngắm nghía, cho người khác xem, trải nghiệm gián tiếp lại chuyến đi, giữ nguyên vẹn hình ảnh đó không hề thay đổi.
+Trái ngược với những người mang hình thức bưu thiếp (chỉ thích sưu tầm bưu thiếp) thì lại có những người mang hình thức chợ búa. Tôi là điển hình cho mẫu người hình thức chợ búa. Nếu đến một vùng đất xa lạ, cho dù lược bỏ những địa danh du lịch cũng không sao, nhưng tôi sẽ đến những khu chợ.
+Vì tôi nghiên cứu về nét văn hóa ẩm thực nên chợ chính là nơi vô cùng quan trọng giống như một nguồn thông tin. Chợ là tập hình ảnh đồ ăn của vùng đất đó. Cho dù mình rời xa suy nghĩ công việc thì chợ vẫn rất thú vị. Nếu quan sát việc thương lượng giữa người bán và người mua hay cách cư xử giữa con người với con người thì không hề thấy tẻ nhạt. Chợ chính là cửa sổ hiển thị cuộc sống.
+Người mang hình thức bưu thiếp (có nghĩa là chỉ thích sưu tầm, không có gì thay đổi, tẻ nhạt); người mang hình thức chợ búa (năng động, thích khám phá)
+Trong đoạn văn có viết sự xúc động đó không kéo dài, tại sao lại vậy?
+Vì môi trường làm việc và phong cảnh đẹp tác giả đã nhìn quen rồi.
+Vì tác giả yêu thích phong cảnh trong thành phố, không có hứng thú với thiên nhiên hay những đồ vật xa xưa.
+Những phong cảnh đẹp hay những địa danh nổi tiếng thì lúc nào cũng giống nhau không cảm nhận được sự thay đổi.
+Những phong cảnh đẹp hay những địa danh nổi tiếng được in thành những bưu thiếp rồi nên không có gì là mới lạ cả.
+sưu tầm để làm bộ sưu tập cho cá nhân mục đích là gì?
+Để gửi phong cảnh khi nhìn thực tế mình thấy cảm động cho những người chưa từng đến đó.
+Để sưu tầm những hình ảnh về thay đổi theo mùa nơi mà mình đã ghé thăm.
+Để khi nhìn lại phong cảnh, địa danh nơi mà mình đã đến thăm sẽ đọng lại trong trí nhớ một cách rõ rệt.
+Bảo quản những thứ mà mình đã sưu tầm ở nơi du lịch để có thể trao đổi thông tin với nhiều người.
+68. Mẫu người kiểu chợ búa đến chợ vì cái gì?
+Để quan sát trạng thái sinh động của mọi người ở chợ.
+Để ghi chép đồ ăn được bán thực tế ngoài chợ.
+Để tìm ra những thứ mới lạ ở chợ nơi phố chưa từng đến.
+Để được ngắm phong cảnh chợ bằng đôi mắt của mình giống như trong bưu thiếp.
+--- Câu 66 ---
+Câu đề: 1そ<u>の感動はながつづきしない</u>とあるが、それはなぜか。
+  1. 筆者は、勤務先の環境がよく、美しい風景を見なれているから
+  2. 筆者は、街中の風景が好きで、古いものや自然に興味がないから
+  3. すばらしい風景や名所などは、いつもおなじで変化が感じられないから
+  4. すばらしい風景や名所などは、すでに絵はがきになっていて珍しくないから
+ĐÁP ÁN CHÍNH THỨC: 3 (すばらしい風景や名所などは、いつもおなじで変化が感じられないから)
+Web dịch câu hỏi: Cảm động ấy không bền vì phong cảnh, danh thắng tuyệt đẹp lúc nào cũng giống nhau, không thấy thay đổi.
+Web lời giải ngắn: Đáp án đúng là ③: すばらしい風景や名所などは、いつもおなじで変化が感じられないから. Chọn 3: すばらしい風景や名所などは、いつもおなじで変化が感じられないから.
+--- Câu 67 ---
+Câu đề: 2<u>個人的コレクションとして絵はがきを集める</u>目的は何か。
+  1. 実際に見て感動した景色などを、そこに行っていない人に送るため
+  2. 自分が訪れた場所の季節の変化を、イメージできるようにするため
+  3. 訪れた場所の風景や名所などを振り返り、はっきりと記憶に残すため
+  4. 旅先で集めたものを保存しておいて、多くの人たちと情報を交換するため
+ĐÁP ÁN CHÍNH THỨC: 3 (訪れた場所の風景や名所などを振り返り、はっきりと記憶に残すため)
+Web dịch câu hỏi: Mục đích sưu tầm bưu thiếp cho bộ sưu tập cá nhân: nhìn lại cảnh đã đến để nhớ rõ.
+Web lời giải ngắn: Đáp án đúng là ③: 訪れた場所の風景や名所などを振り返り、はっきりと記憶に残すため. Chọn 3: 訪れた場所の風景や名所などを振り返り、はっきりと記憶に残すため.
+--- Câu 68 ---
+Câu đề: 市場型人間は何のために市場へ行くのか。
+  1. 市場で人びとの生き生きとした様子を観察するため。
+  2. 市場で実際に売られている食物の記録をとるため。
+  3. 見知らぬ街の市場で珍しいものを見つけるため。
+  4. 絵はがきのような市場の風景を自分の目で見るため。
+ĐÁP ÁN CHÍNH THỨC: 1 (市場で人びとの生き生きとした様子を観察するため。)
+Web dịch câu hỏi: Người kiểu "chợ" đến chợ để quan sát vẻ sinh động của mọi người.
+Web lời giải ngắn: Đáp án đúng là ①: 市場で人びとの生き生きとした様子を観察するため。. Chọn 1: 市場で人びとの生き生きとした様子を観察するため.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

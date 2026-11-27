@@ -1,0 +1,120 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2017 (n2-2017-12)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)以下は、ある山の案内である。
+秋森山秋森山は高さ約 600 メートルで、頂上まで約4キロメートルの緩やかな登山道が続いています。途
+中、動物の姿に見える犬岩や猿岩、舞台のように大きく平らな岩もあり、おもしろい形の岩を探しながら登る楽しさがあります。登山道では、四季を通じてさまざまな植物を楽しめるほか、春から初夏にかけては多くの野鳥を観察することもできます。秋の紅葉は格別で、山全体に鮮やかな景色が広がります。そのため、この時期には多くの登山客が訪れています。
+--- Bản dịch tiếng Việt của web ---
+(1) Dưới đây là hướng dẫn về một ngọn núi. Núi Akimori. Núi Akimori cao khoảng 600 mét, có đường leo thoai thoải dài khoảng 4 km đến đỉnh. Giữa đường có đá chó, đá khỉ trông như hình động vật, và đá lớn phẳng như sân khấu, có thú vui vừa tìm những tảng đá hình thù thú vị vừa leo. Trên đường leo, ngoài việc thưởng thức nhiều loài thực vật quanh năm, còn có thể quan sát nhiều loài chim hoang dã từ mùa xuân đến đầu hạ. Lá đỏ mùa thu đặc biệt đẹp, cả ngọn núi trải rộng cảnh sắc rực rỡ. Vì vậy vào thời kỳ này có nhiều khách leo núi đến.
+--- Câu 55 ---
+Câu đề: この案内から、秋森山についてどんなことがわかるか。
+  1. 高さ600メートルの山の頂上に大きく平らな岩がある。
+  2. 登山をしながら、いろいろな形の岩を見ることができる。
+  3. 四季それぞれに異なる野鳥を観察することができる。
+  4. 登山道が緩やかなため、いつも多くの登山客が訪れている。
+ĐÁP ÁN CHÍNH THỨC: 2 (登山をしながら、いろいろな形の岩を見ることができる。)
+Web dịch câu hỏi: Giới thiệu núi Akimori: leo núi có thể ngắm nhiều loại đá hình thù thú vị.
+Web lời giải ngắn: Đáp án đúng là ②: 登山をしながら、いろいろな形の岩を見ることができる。. Chọn 2: 登山をしながら、いろいろな形の岩を見ることができる.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)
+しばしば作文にはお手体のようなものが示されることがありますが、私は、これはナンセンスだと
+思います。文章の形式的なことならばともかく、内容にまで触れて、このように「書くべき」とか、このように書けば評価されるというマニュアルは大敵です。なぜなら、マニュアルには、あなたにしか書けないことをすべて否定してしまうことにつながる可能性があるからです。自分に見えるもの、少しでも人とは違って見えるもの、それにこだわりましょう。
+(注)ナンセンス:意味がないこと
+--- Bản dịch tiếng Việt của web ---
+(2) Trong bài văn thường có khi được đưa ra những thứ như "mẫu", nhưng tôi cho rằng điều này vô nghĩa (chú thích). Nếu là hình thức văn bản thì còn được, nhưng đến cả nội dung mà nói "nên viết như thế" hay "viết thế này sẽ được đánh giá" thì sách hướng dẫn như vậy là kẻ thù lớn. Vì sách hướng dẫn có thể dẫn đến phủ định tất cả những điều chỉ mình bạn viết được. Hãy bám lấy cái mình nhìn thấy, cái nhìn khác người dù chỉ chút ít.
+--- Câu 56 ---
+Câu đề: お手本のようなものによって、作文はどのようになる可能性があるか。
+  1. 誰からも高い評価を得られやすくなる。
+  2. 文章の形式にこだわりすぎたものになる。
+  3. 自分の視点や主張がわかりやすくなる。
+  4. 自分にしか書けないことが書けなくなる。
+ĐÁP ÁN CHÍNH THỨC: 4 (自分にしか書けないことが書けなくなる。)
+Web dịch câu hỏi: Nếu có "mẫu" thì bài văn mất đi những điều chỉ mình mới viết được.
+Web lời giải ngắn: Đáp án đúng là ④: 自分にしか書けないことが書けなくなる。. Chọn 4: 自分にしか書けないことが書けなくなる.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)以下は、ある学生寮の掲示板に掲示された文書である。2017年12月1日寮生各位学生寮管理室年末のごみの収集について年内のごみの収集は、12月27日(水)が最終日となります。大掃除や引越し等で多量のごみを出す場合は、22日(金)までに管理室までご連絡ください。また、大型ごみを捨てる場合は、各自で市の清掃局へ収集の申し込みが必要です。収集日は清掃局か
+ら指定されますので、管理室にもお知らせください。なお、年内収集の申し込みは18日(月)が締め切りとのことです。
+ご協力をよろしくお願いします。
+--- Bản dịch tiếng Việt của web ---
+(3) Dưới đây là văn bản dán trên bảng thông báo của một ký túc xá. Ngày 1/12/2017. Gửi sinh viên ký túc xá. Phòng quản lý ký túc xá. Về việc thu gom rác cuối năm.
+Việc thu gom rác trong năm có ngày cuối cùng là thứ Tư 27/12. Nếu xả lượng rác lớn do tổng vệ sinh hay chuyển nhà, xin liên hệ phòng quản lý trước thứ Sáu 22. Ngoài ra, khi vứt rác cỡ lớn, mỗi người phải tự đăng ký thu gom với cục vệ sinh thành phố. Ngày thu gom do cục vệ sinh chỉ định nên xin cũng báo cho phòng quản lý. Nghe nói hạn đăng ký thu gom trong năm là thứ Hai 18. Mong sự hợp tác.
+--- Câu 57 ---
+Câu đề: 年内に大型ごみを捨てたい寮生は、どうするように言われているか。
+  1. 12月18日までに清掃局の収集を申し込み、収集日を管理室に連絡する。
+  2. 12月18日までに管理室に連絡し、年内の収集が可能かどうか確認する。
+  3. 12月22日までに清掃局に収集を申し込み、収集日がいつか確認する。
+  4. 12月22日までに管理室に連絡し、清掃局への収集申し込みを依頼する。
+ĐÁP ÁN CHÍNH THỨC: 1 (12月18日までに清掃局の収集を申し込み、収集日を管理室に連絡する。)
+Web dịch câu hỏi: Sinh viên muốn vứt rác cỡ lớn trong năm: nộp đăng ký thu gom cho cục vệ sinh trước 18/12 và báo ngày thu gom cho phòng quản lý.
+Web lời giải ngắn: Đáp án đúng là ①: 12月18日までに清掃局の収集を申し込み、収集日を管理室に連絡する。. Chọn 1.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)
+いいアイディアが出ると、すぐに実行しないと気がすまない私は、もちろん、成功の可能性が高いと予測して実行に移すのだが、そのときに失敗の可能性を考えていないわけではない。人間のすることに失敗はつきもので、トラブルに巻き込まれることもあるから、ときにはどうしても避けられない形で失敗が訪れる。経営の現場でより重要なのは、その失敗をいかにうまく処理できるかということである。あらかじめ失敗を想定しているからこそ、適切な処理も可能となる。
+(注1)つきもの:ここでは、避けられないもの (注2)トラブルに巻き込まれる:トラブルに遭う
+(注3)いかに:どのように (注4)想定する:ここでは、起こるものとして考える
+--- Bản dịch tiếng Việt của web ---
+(4) Khi có ý tưởng hay, tôi là người không yên nếu không thực hiện ngay; tất nhiên tôi dự đoán khả năng thành công cao mới thực hiện, nhưng lúc đó không phải không nghĩ đến khả năng thất bại. Thất bại luôn đi kèm (chú thích 1) việc con người làm, có khi vướng rắc rối (chú thích 2), nên đôi lúc thất bại đến theo cách không tránh được. Điều quan trọng hơn trong thực tế kinh doanh là xử lý thất bại đó khéo (chú thích 3) thế nào. Chính vì đã giả định (chú thích 4) trước thất bại nên mới xử lý thích hợp được.
+--- Câu 58 ---
+Câu đề: 経営の現場における失敗について、筆者はどのように述べているか。
+  1. いいアイディアは、すぐに実行しないと失敗する。
+  2. 失敗は、予測できれば避けることが可能である。
+  3. 失敗の可能性を考えておけば、うまく対応できる。
+  4. 失敗を適切に処理するには、失敗の経験が役に立つ。
+ĐÁP ÁN CHÍNH THỨC: 3 (失敗の可能性を考えておけば、うまく対応できる。)
+Web dịch câu hỏi: Trong kinh doanh, nếu nghĩ trước khả năng thất bại thì có thể xử lý khéo.
+Web lời giải ngắn: Đáp án đúng là ③: 失敗の可能性を考えておけば、うまく対応できる。. Chọn 3: 失敗の可能性を考えておけば、うまく対応できる.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)
+自動車で旅して歩くことを、鉄道の旅よりも良いと感じる所以は、いつ出発してもいいし、どこでどれだけ立ち止まってもいいということである。鉄道の車窓から、あ、良い風景!と感心したとて、それは一瞬のうちに後方に流れ去って実際にその場所に立ってそれを味わうことは事実上不可能である。だから鉄道の車窓の風景は一種の「幻」だと言ってもよい。しかし、名も無き道を、ゆっくりとドライブして、その行く先々に発見する風景は、自在に立ち止まり、そして一日でも眺めていることができる。
+(注1)所以:理由 (注2)感心したとて:感心したとしても
+(注3) 幻 :あるように見えて、実際には存在しないもの (注4)自在に:自由に
+--- Bản dịch tiếng Việt của web ---
+(5) Lý do (chú thích 1) tôi thấy đi du lịch bằng ô tô tốt hơn tàu hỏa là có thể xuất phát lúc nào cũng được và dừng bao lâu ở đâu cũng được. Từ cửa sổ tàu, dù ta thán phục "ôi phong cảnh đẹp!", nó trôi về phía sau trong chớp mắt, và thực tế không thể đứng tại nơi ấy mà thưởng thức. Vì vậy có thể nói phong cảnh từ cửa sổ tàu là một loại "ảo ảnh" (chú thích 3). Nhưng phong cảnh ta phát hiện khi lái xe chậm rãi trên con đường vô danh, ở đó ta có thể tự do (chú thích 4) dừng lại và ngắm cả ngày.
+--- Câu 59 ---
+Câu đề: 筆者は自動車の旅のどのような点がいいと思っているか。
+  1. 人が行かない道を行って、誰も見たことのない風景を発見できる点
+  2. 好きなときに好きなだけ立ち止まって風景を眺められる点
+  3. 見たいと思っていた風景を遠回りせずに見に行ける点
+  4. 窓の外に流れる美しい風景を眺められる点
+ĐÁP ÁN CHÍNH THỨC: 2 (好きなときに好きなだけ立ち止まって風景を眺められる点)
+Web dịch câu hỏi: Điểm hay của đi ô tô: dừng lại ngắm cảnh tùy lúc, tùy thời lượng.
+Web lời giải ngắn: Đáp án đúng là ②: 好きなときに好きなだけ立ち止まって風景を眺められる点. Chọn 2: 好きなときに好きなだけ立ち止まって風景を眺められる点.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

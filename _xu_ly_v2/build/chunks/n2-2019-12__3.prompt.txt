@@ -1,0 +1,91 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2019 (n2-2019-12)
+
+##### Mondai 6: 用法 / Cách dùng từ
+Lời dẫn: 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 26 ---
+Câu đề: 特殊
+  1. その日は夏なのに<u>特殊</u>な寒さだった。
+  2. 自分で育てた野菜を食べるのは<u>特殊</u>な喜びがある。
+  3. 母は誕生日など、<u>特殊</u>な日にはとても豪華な料理を作ってくれる。
+  4. バスを運転するためには<u>特殊</u>な免許が必要だ。
+ĐÁP ÁN CHÍNH THỨC: 4 (バスを運転するためには<u>特殊</u>な免許が必要だ。)
+Web dịch câu hỏi: Đặc thù (ĐẶC – THÙ)
+Web lời giải ngắn: Đáp án đúng là ④: để lại xe buýt thì cần có giấy phép đặc thù.
+Web dịch phương án: 1. ngày hôm đó mùa hè nhưng lạnh đặc thù | 2. việc ăn rau tự mình trồng có niềm hạnh phúc đặc thù | 3. mẹ đã làm những món ăn rất sang trọng vào những ngày đặc thù chẳng hạn như ngày sinh nhật | 4. để lại xe buýt thì cần có giấy phép đặc thù
+--- Câu 27 ---
+Câu đề: 素材
+  1. プラスチックは石油を<u>素材</u>に作られている。
+  2. このお店は<u>素材</u>の味を生かした料理で有名です。
+  3. いろいろな情報を集めて、判断の<u>素材</u>にする。
+  4. 故障の<u>素材</u>になったものを探さなくてはいけない。
+ĐÁP ÁN CHÍNH THỨC: 2 (このお店は<u>素材</u>の味を生かした料理で有名です。)
+Web dịch câu hỏi: Nguyên liệu, vật chất (TỐ - TÀI)
+Web lời giải ngắn: Đáp án đúng là ②: cửa hàng này nổi tiếng với những món ăn mà làm dậy lên được mùi vị của nguyên liệu.
+Web dịch phương án: 1. nhựa được làm từ nguyên liệu là dầu khí | 2. cửa hàng này nổi tiếng với những món ăn mà làm dậy lên được mùi vị của nguyên liệu | 3. sau khi thu thập nhiều thông tin sẽ làm nguyên liệu đánh giá | 4. phải tìm những thứ đã trở thành nguyên liệu của việc hỏng
+--- Câu 28 ---
+Câu đề: しみる
+  1. 飛んできたボールが頭に<u>しみて</u>、けがをした。
+  2. 煙が目に<u>しみて</u>、涙が止まらなくなった。
+  3. 食べすぎで、ベルトがおなかに<u>しみて</u>苦しい。
+  4. 料理をしているときに包丁の先が指に<u>しみて</u>、少し血が出た。
+ĐÁP ÁN CHÍNH THỨC: 2 (煙が目に<u>しみて</u>、涙が止まらなくなった。)
+Web dịch câu hỏi: Buốt, ê (rang); ngấm, thấm (mồ hôi); cay (khóe mắt)
+Web lời giải ngắn: Đáp án đúng là ②: khói làm cay khóe mắt, nước mắt không ngừng.
+Web dịch phương án: 1. quả bóng bay lên và ngấm vào đầu, tôi đã bị thương | 2. khói làm cay khóe mắt, nước mắt không ngừng | 3. vì ăn quá nên thắt lưng đã ngấm vào bụng và khó chịu | 4. khi nấu ăn thì đầu dao  ngấm vào ngón tay, một chút máu chảy ra
+--- Câu 29 ---
+Câu đề: 充満
+  1. この図書館は、あらゆる分野の本が<u>充満</u>していて、とても便利だ。
+  2. このコンサートは人気があって、常に観客が<u>充満</u>している。
+  3. 部屋に食べ物の強いにおいが<u>充満</u>していたので、窓を開けた。
+  4. 夢が<u>充満</u>している子どもたちが大好きで、小学校の教師になった。
+ĐÁP ÁN CHÍNH THỨC: 3 (部屋に食べ物の強いにおいが<u>充満</u>していたので、窓を開けた。)
+Web dịch câu hỏi: Tràn lan, bao trùm (SUNG – MÃN)
+Web lời giải ngắn: Đáp án đúng là ③: vì mùi đồ ăn bao trùm căn phòng nên tôi đã mở cửa sổ.
+Web dịch phương án: 1. Thư viện này sách ở tất cả các lĩnh vực bao trùm nên rất tiện lợi | 2. Buổi hòa nhạc này vì nổi tiếng nên thường khách sẽ bao trùm | 3. vì mùi đồ ăn bao trùm căn phòng nên tôi đã mở cửa sổ | 4. tôi rất thích những đứa trẻ mà ước mơ bao trùm nên đã trở thành một giáo viên tiểu học
+--- Câu 30 ---
+Câu đề: めくる
+  1. この小説は面白くて、次のページを<u>めくる</u>のが楽しみだった。
+  2. 汗をかいたので、タオルを水でぬらし、きつく<u>めくって</u>体をふいた。
+  3. 封筒に書類を入れ、開かないように丁寧にのりで<u>めくって</u>おいた。
+  4. そのドアは押すのではなくて手前に<u>めくらない</u>と開きませんよ。
+ĐÁP ÁN CHÍNH THỨC: 1 (この小説は面白くて、次のページを<u>めくる</u>のが楽しみだった。)
+Web dịch câu hỏi: Lật (trang sách), bóc lịch
+Web lời giải ngắn: Đáp án đúng là ①: Cuốn tiểu thuyết này vì thú vị nên việc lật sang trang tiếp theo là niềm vui.
+Web dịch phương án: 1. Cuốn tiểu thuyết này vì thú vị nên việc lật sang trang tiếp theo là niềm vui | 2. vì chảy mồ hôi nên đã làm ẩm khăn và lau người mà lật khó khăn | 3. bỏ tài liệu vào trong phong bì và lật bằng hồ dán cẩn thận để không bị bung | 4. cánh cửa đó vì không ấn nên sẽ không mở nếu không lật về phái trước
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

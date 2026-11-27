@@ -1,0 +1,177 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2016 (n2-2016-07)
+
+##### Mondai 3: 語形成 / Tạo từ ghép
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4・から一つ選びなさい。
+--- Câu 11 ---
+Câu đề: 留学を通して ( ) 文化に触れ、多くのことを学んだ。
+  1. 差
+  2. 違
+  3. 離
+  4. 異
+ĐÁP ÁN CHÍNH THỨC: 4 (異)
+Web dịch câu hỏi: Nhờ việc du học tôi đã được tiếp xúc các nền văn hóa khác nhau và học được nhiều điều
+Web lời giải ngắn: Tiếp xúc với  tiếp xúc với không khí, ánh sáng, nhiệt 空気、光、熱にれる
+Tiếp xúc với văn hóa, nghệ thuật, sự tốt bụng 文化、芸術に触れる
+Vi phạm pháp luật, quy tắc 法律、法、規則に触れる
+--- Câu 12 ---
+Câu đề: この絵画展では、森氏の作品が年代 ( ) に紹介されている。
+  1. 順
+  2. 連
+  3. 番
+  4. 序
+ĐÁP ÁN CHÍNH THỨC: 1 (順)
+Web dịch câu hỏi: Tại cuộc triển lãm hội họa, tác phẩm của ngài Mori được giới thiệu theo trình tự thời gian niên đại
+Web lời giải ngắn: ① Số năm + 年代:Những năm ... Ví dụ: 1980年代: Những năm 1980
+②Thời gian. VD: 歴史上の事件を年代順に書く。Ghi chép sự kiện lịch sử theo thứ tự thời gian
+--- Câu 13 ---
+Câu đề: この土地は、国の管理 ( ) に置かれている。
+  1. 属
+  2. 付
+  3. 下
+  4. 限
+ĐÁP ÁN CHÍNH THỨC: 3 (下)
+Web dịch câu hỏi: Vùng đất này được đặt dưới sự quản lý của quốc gia
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 14 ---
+Câu đề: 今月から駅前の ( ) 開発が始まった。
+  1. 改
+  2. 復
+  3. 再
+  4. 重
+ĐÁP ÁN CHÍNH THỨC: 3 (再)
+Web dịch câu hỏi: Từ tháng này khu vực trước nhà ga sẽ bắt đầu quy hoạch lại
+Web lời giải ngắn: さいかいはつ
+--- Câu 15 ---
+Câu đề: この薬の ( ) 成分を確認した。
+  1. 真
+  2. 主
+  3. 本
+  4. 要
+ĐÁP ÁN CHÍNH THỨC: 2 (主)
+Web dịch câu hỏi: Đã xác nhận thành phần chính của thuốc này
+Web lời giải ngắn: Đáp án đúng là ②.
+##### Mondai 4: 文脈規定 / Điền từ theo ngữ cảnh
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 16 ---
+Câu đề: その話が本当かどうか分からないのに、確認もしないで ( ) 信じてしまった。
+  1. 率直に
+  2. 安易に
+  3. 柔軟に
+  4. 短気に
+ĐÁP ÁN CHÍNH THỨC: 2 (安易に)
+Web dịch câu hỏi: Mặc dù không biết câu chuyện đó có thật không nhưng tôi đã không xác nhận mà tin một cách dễ dàng ( theo nghĩa chủ quan khinh suất, tin ngay...)
+Web lời giải ngắn: = 簡単
+1．率直に: Ngay thẳng bộc trực, trực tính 率直(そっちょく)
+2．安易に:một cách đơn giản.
+3．柔軟に: một cách mềm dẻo
+4．短気に:một cách nóng nảy
+--- Câu 17 ---
+Câu đề: 今年は天候に恵まれたので、昨年を上回る量の農作物が ( ) できるだろう。
+  1. 収穫
+  2. 成立
+  3. 採集
+  4. 取得
+ĐÁP ÁN CHÍNH THỨC: 1 (収穫)
+Web dịch câu hỏi: Năm nay vì khí hâu ưu đãi nên có lẽ nông sản có thể thu hoạch với sản lượng vượt, hơn năm ngoái
+Web lời giải ngắn: めぐむ
+上回る(うわまわる):Vượt hơn
+収穫する: Thu hoạch trong lĩnh vực nông nghiệp, gặt hái được thành công, nhiều kinh nghiệm…
+1．
+2．成立
+3．:sưu tập
+4．取得: giành được, đạt được (bằng cấp, thành tích, …)
+--- Câu 18 ---
+Câu đề: 先週は忙しかったので、週末は家で本を読んで ( ) 過ごした。
+  1. だぶだぶ
+  2. がらがら
+  3. ぐっすり
+  4. のんびり
+ĐÁP ÁN CHÍNH THỨC: 4 (のんびり)
+Web dịch câu hỏi: Tuần trước vì quá bận nên cuối tuần tôi đã thư thả đọc sách ở nhà
+Web lời giải ngắn: =ゆっくり
+1．たぶたぶ:rộng thùng thình, sóng sánh; だぶだぶのズボン。ダイエットをしたら、ズボンがだぶだぶになった。君の服はだぶだぶだね。
+2．がらがら:ồn ào, trống rỗng
+その試合はがらがらだった。(観客はほとんどいなかった)、がらがらの電車・店
+彼はぐっすり眠っている。ゆうべはぐっすり眠れましたか。
+--- Câu 19 ---
+Câu đề: このサービスの利用者はまだ少なく、一般の人々に ( )するには時間がかかるだろう。
+  1. 普及
+  2. 充満
+  3. 伝染
+  4. 進行
+ĐÁP ÁN CHÍNH THỨC: 1 (普及)
+Web dịch câu hỏi: Người sử dụng dịch vụ này vẫn còn ít, nên phổ cập đến mọi người có lẽ là mất thời gian.
+Web lời giải ngắn: 事務所には煙が充満していた。
+1．普及
+2．:lan tràn (khói, bầu không khí, suy nghĩ, …)
+3．伝染
+4．進行: tiến độ, quá trình
+--- Câu 20 ---
+Câu đề: 話したいことがあったので、帰ろうとした友人を ( )。
+  1. 取り付けた
+  2. 引き止めた
+  3. 持ち寄った
+  4. 受け入れた
+ĐÁP ÁN CHÍNH THỨC: 2 (引き止めた)
+Web dịch câu hỏi: Vì có chuyện muốn nói nên tôi đã giữ người bạn đang định về ở lại.
+Web lời giải ngắn: 1．取り付ける:Lắp đặt 部屋にエアコンを取り付けてもらう。壁に棚を2枚取り付ける。台所に食器棚を取り付けた。鏡を壁に取り付ける。
+2．きめる:部屋から出ていく彼女を引き留められなかった。彼は辞職を申し出たが、社長に引き留められた。
+3．ちる:mang đến, mang tới 私たちは食べ物を持ち寄ってパーティーを開いた(ひらいた)
+4．受け入れる:彼の挑戦を受け入れる、彼女の提案を受け入れる、その理論は広く受け入れられている、上司の忠告をそのまま受け入れた。組合の要求を受け入れる。海外の文化を積極的に受け入れる。
+--- Câu 21 ---
+Câu đề: 林さんは企画チームの ( ) として、部下をまとめ、導いていく責任がある。
+  1. ライバル
+  2. ゲスト
+  3. リーダー
+  4. ファン
+ĐÁP ÁN CHÍNH THỨC: 3 (リーダー)
+Web dịch câu hỏi: Mori san với tư cách là trưởng nhóm kế hoạch, nên có trách nhiệm dẫn dắt và tập hợp cấp dưới
+Web lời giải ngắn: 1．ライバル: đối thủ
+2．ゲスト
+--- Câu 22 ---
+Câu đề: 外国語が得意な森さんは、海外旅行の時に通訳をして皆を助けてくれて、とても ( ) 。
+  1. したしかった
+  2. なつかしかった
+  3. くわしかった
+  4. たのもしかった
+ĐÁP ÁN CHÍNH THỨC: 4 (たのもしかった)
+Web dịch câu hỏi: Mori san rất giỏi ngoại ngữ nên khi du lịch nước ngoài đã giúp đỡ mọi người phiên dịch rất là đáng tin cậy
+Web lời giải ngắn: あなたがここにいてくれると頼もしい。
+彼らは将来が頼もしい。頼もしい若者。
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

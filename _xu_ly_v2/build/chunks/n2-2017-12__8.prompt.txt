@@ -1,0 +1,144 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2017 (n2-2017-12)
+
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+美味しい食べ物や美しい景色。お金や健康や愛。そういったものでは得られない持続的幸せ。それを
+得るための必要条件は、「困難」です。困難のないところに、持続的幸せはないのです。困難というものがまったくなかったらどうなるか、ちょっと想像してみて下さい。欲しいものは何でも手に入る。したいことは何でもできる。すべての欲求が何の苦もなく満たされる。嫌なことは一切しなくていい。すべてが思い通り。そして、あらゆることが順調にいく。だから、「困ったな、どうしたらいいだろう?」と思うことなど、皆無。つまり、問題はまったく起こらない...... 「わ、いいな。そうなりたい」と思う人もいるかもしれません。確かに、短期間ならこういう境遇もわるくないかもしれません。しかし、来る日も来る日もそうだったとしたら?まちがいなく、退屈するようになるでしょう。そして、やがて耐えられなくなるはずです。なぜなら、そこには自分の能力を発揮する機会がまったくないからです。自分の能力を発揮すべきことが、何も起こらないのです。これほどつまらないことはない。それが毎日続いたら、まちがいなく退屈し、耐えられなくなるでしょう。そう、私たちが能力を発揮できるのは、困難(問題)に出会ったときです。そのときはじめて、能力を発揮する機会が与えられる。そして、自分の能力で困難を乗り越えることができたとき、面白さやよろこびを感じるのです。それは、何かからただ受動的に得られる面白さ・よろこびとは異なり、自分の力で獲得する面白さ・よろこびです。また、それは、「やった一」という達成感と、さらに、「自分にはやればできる力があるんだ」という感覚——「自己効力感」——をともなった面白さ・よろこびです。これが積み重なって、生の充実感と持続的幸せがもたらされる。持続的幸せは、困難にぶつかりながら、自分の能力で何とかそれを乗り越えようと努力しながら生きていくことによって得られるものなのです。つまり、持続的幸せが得られるかどうかは、生き方の問題なのです。
+(注1)一切:まったく (注2)境遇:状況
+(注3)来る日も来る日も:ここでは、この先ずっと
+(注4)受動的に:ここでは、自分から何もしないで (注5)もたらされる:得られる
+--- Bản dịch tiếng Việt của web ---
+Đồ ăn ngon, cảnh đẹp. Tiền, sức khỏe, tình yêu. Hạnh phúc bền vững không có được từ những thứ ấy. Điều kiện cần để có nó là "khó khăn". Nơi không có khó khăn thì không có hạnh phúc bền vững. Hãy thử tưởng tượng nếu hoàn toàn không có khó khăn thì sao. Muốn gì cũng có. Muốn làm gì cũng làm được. Mọi nhu cầu thỏa mãn không chút vất vả. Không phải làm điều mình ghét (chú thích 1). Mọi thứ như ý. Và mọi việc đều suôn sẻ. Vì thế không bao giờ nghĩ "khó quá, phải làm sao đây?". Tức là không hề có vấn đề...
+Có người nghĩ "ồ, tốt quá, muốn như vậy". Quả thật trong thời gian ngắn, cảnh ngộ (chú thích 2) này có lẽ không tồi. Nhưng nếu ngày này qua ngày khác (chú thích 3) cứ như vậy thì sao? Chắc chắn sẽ chán, rồi không chịu nổi. Vì ở đó hoàn toàn không có cơ hội phát huy năng lực của mình. Không có điều gì phải phát huy năng lực. Không gì chán hơn. Điều đó tiếp diễn hằng ngày thì chắc chắn chán và không chịu nổi.
+Phải, chúng ta phát huy được năng lực khi gặp khó khăn (vấn đề). Khi đó lần đầu ta có cơ hội phát huy. Và khi vượt qua khó khăn bằng năng lực của mình thì ta cảm thấy thú vị và vui mừng. Đó khác với niềm thú vị, niềm vui thụ động (chú thích 4) nhận được từ ai đó, mà là thú vị, niềm vui giành được bằng sức mình. Nó đi kèm cảm giác thành tựu "làm được rồi!" và cảm giác "mình có sức làm được nếu cố" – "tự hiệu năng". Điều này tích lũy mang lại (chú thích 5) sự trọn vẹn của cuộc sống và hạnh phúc bền vững. Hạnh phúc bền vững có được nhờ sống nỗ lực vượt qua khó khăn bằng năng lực của mình. Tức là có được hạnh phúc bền vững hay không là vấn đề cách sống.
+--- Câu 71 ---
+Câu đề: 困難がまったくない状態について、筆者はどう述べているか。
+  1. 短期間であっても、生活に飽きてしまうだろう。
+  2. 短期間であれば、嫌なことも嫌でなくなるだろう。
+  3. 長く続くと、退屈な生活に耐えられなくなるだろう。
+  4. 長く続くと、欲しいものが何なのかわからなくなるだろう。
+ĐÁP ÁN CHÍNH THỨC: 3 (長く続くと、退屈な生活に耐えられなくなるだろう。)
+Web dịch câu hỏi: Nếu hoàn toàn không có khó khăn: kéo dài thì sẽ không chịu nổi cuộc sống nhàm chán.
+Web lời giải ngắn: Đáp án đúng là ③: 長く続くと、退屈な生活に耐えられなくなるだろう。. Chọn 3: 長く続くと、退屈な生活に耐えられなくなるだろう.
+--- Câu 72 ---
+Câu đề: 筆者は困難をどのようにとらえているか。
+  1. 自分の能力を生かす機会になる。
+  2. 自分の能力を試すために必要だ。
+  3. 自分の能力で乗り越えられないことはない。
+  4. 自分の能力だけで乗り越えようとしなくてもいい。
+ĐÁP ÁN CHÍNH THỨC: 1 (自分の能力を生かす機会になる。)
+Web dịch câu hỏi: Tác giả coi khó khăn là cơ hội để phát huy năng lực.
+Web lời giải ngắn: Đáp án đúng là ①: 自分の能力を生かす機会になる。. Chọn 1: 自分の能力を生かす機会になる.
+--- Câu 73 ---
+Câu đề: 筆者によると、持続的幸せを得るにはどうすればいいか。
+  1. 自分の能力に自信がなくても、主体的に生きていく。
+  2. 困難を経験し、克服しようとしながら生きていく。
+  3. 困難にぶつかっても、困難だと思わずに生きていく。
+  4. あらゆることに面白さやよろこびを見付けながら生きていく。
+ĐÁP ÁN CHÍNH THỨC: 2 (困難を経験し、克服しようとしながら生きていく。)
+Web dịch câu hỏi: Để có hạnh phúc bền vững: sống trải nghiệm và cố vượt qua khó khăn.
+Web lời giải ngắn: Đáp án đúng là ②: 困難を経験し、克服しようとしながら生きていく。. Chọn 2: 困難を経験し、克服しようとしながら生きていく.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 下のページは、あるビジネススクールのホームページである。下の問いに対する答えとして最もよいものを、1・2・ 3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 13) tiếng Nhật ===
+<u>JBセンター</u>
+ビジネス研修のご案内
+JBセンターは、ビジネス場面で役立つ様々なコースをご用意しております。ご希望に応じて「通学
+型研修」、「講師出張型研修」の二つのスタイルからお選びいただけます。
+通学型研修
+JBセンターのセミナールームで受講していただくスタイルです。お一人様からでも受講可能です。
+______
+コース名 内容 開催曜日 (9月) 受講料
+___
+1 毎週 水曜 9:00~12:00
+A  ビジネスマナー
+2 毎週 金曜 13:00~16:00
+__
+21,000円
+1 毎週 火曜 9:00~12:00
+B  電話応対 (3時間)
+2 毎週 木曜 13:00~16:00
+__
+C  ビジネス文書 1 毎週 金曜 9:00~12:00
+___ ビジネスマナー
+D 1 毎週 金曜 9:00~16:00
+ 電話応対 35,000円__ ビジネスマナー (6時間)
+E 1 毎週 木曜 9:00~16:00
+ ビジネス文書___ ビジネスマナー
+1 毎週 月・水曜(2日連続) 60,000円
+F  電話応対
+10:00~16:00 (2日間)
+ ビジネス文書___
+*1 A、Bを受講される方は、1か2のどちらかをお選びください。
+講師出張型研修
+講師が出張し、貴社内で受講していただくスタイルです。通学型研修で実施しているプログラムはも
+ちろん、ご希望に添ったプログラムのご提案、実施が可能です 。
+出張可能な曜日 月~土(日・祝日をご希望の方は可能な範囲で対応いたします。)
+受講対象人類 少人数から100名まで対応しています。
+料金 研修内容、時間等によって異なりますが、受講者数による料金の増減はございません。
+貴社のご希望をお伺いした後、お見積もりいたします。*2 講師対応の都合上、実施希望日の2か月前までのお申し込みをお願いしています。
+研修の詳しい内容、お申し込み方法は、各詳細ページをご覧ください。
+--- Bản dịch tiếng Việt của web ---
+Trung tâm JB. Giới thiệu đào tạo kinh doanh. Trung tâm JB chuẩn bị nhiều khóa hữu ích trong bối cảnh kinh doanh. Tùy nguyện vọng, có thể chọn một trong hai hình thức "đào tạo đến lớp" và "đào tạo giảng viên đến nơi".
+Đào tạo đến lớp: học tại phòng hội thảo của Trung tâm JB, học một người cũng được. Khóa A: Văn hóa ứng xử công sở, 21.000 yên (thứ Tư 9–12 giờ hoặc thứ Sáu 13–16 giờ). Khóa B: Ứng xử điện thoại (3 giờ; thứ Ba 9–12 hoặc thứ Năm 13–16). Khóa C: Văn bản kinh doanh (thứ Sáu 9–12). Khóa D: Văn hóa ứng xử + Ứng xử điện thoại (6 giờ, thứ Sáu 9–16) 35.000 yên. Khóa E: Văn hóa ứng xử + Văn bản kinh doanh (6 giờ, thứ Năm 9–16). Khóa F: cả ba nội dung, 2 ngày liền thứ Hai–thứ Tư, 60.000 yên.
+Đào tạo giảng viên đến nơi: giảng viên đến công ty của bạn. Có thể chọn nội dung và ngày thực hiện. Phí không đổi dù số người ít. Xin đăng ký trước ngày thực hiện nhất định (xem đề gốc).
+--- Câu 74 ---
+Câu đề: サラさんは、通学型研修で「ビジネスマナー」について学ぶように上司から指示された。「ビジネス
+マナー」が学べて、受講料が 4 万円以下なら、自由にコースを選んでいいと言われたので、できるだけ多
+くの内容を含むものを受けるつもりだ。行ける曜日は、金曜日である。サラさんの条件に最も合うコース
+はどれか。
+  1. A
+  2. B
+  3. C
+  4. D
+ĐÁP ÁN CHÍNH THỨC: 4 (D)
+Web dịch câu hỏi: Sara muốn học "văn hóa ứng xử công sở", học phí không quá 40.000 yên, nhiều nội dung nhất, chỉ đi được thứ Sáu: khóa D (thứ Sáu 9–16 giờ, 35.000 yên).
+Web lời giải ngắn: Đáp án đúng là ④: D. Chọn 4: D.
+--- Câu 75 ---
+Câu đề: 田中さんは、新入社員のための社内研修を企画中で、JBセンターの講師出張型研修を利用しようと
+思っている。申し込みに関して気をつけなければならないことは、次のうちどれか。
+  1. 通学型研修のプログラムの中から内容を選ばなければならない。
+  2. 研修の実施日を月曜から土曜の間で決めなければならない。
+  3. 受講者が少ない場合でも、料金は変わらない。
+  4. 実施日の2か月前にならなければ、申し込めない。
+ĐÁP ÁN CHÍNH THỨC: 3 (受講者が少ない場合でも、料金は変わらない。)
+Web dịch câu hỏi: Khi dùng khóa giảng viên đến tận nơi: lưu ý ít người vẫn phải trả như nhau (phí không đổi).
+Web lời giải ngắn: Đáp án đúng là ③: 受講者が少ない場合でも、料金は変わらない。. Chọn 3: 受講者が少ない場合でも、料金は変わらない.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

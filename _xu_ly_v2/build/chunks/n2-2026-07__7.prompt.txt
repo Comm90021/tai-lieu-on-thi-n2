@@ -1,0 +1,200 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2026 (n2-2026-07)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の文章を読んで、後の問いに対する答えとして、最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(1)
+誰への贈り物を選ぶとき、それをほんとうに相手がほしいと思ってくれるかどうかは、はっきりしません。ぼくらは、よくわからないなりに相手のことを想像し、思いをめぐらせて、贈り物を選びます。
+以前、小さなお子さんのいる家庭を訪ねたとき、絵本を三冊ほどプレゼントとしてもっていったことがあります。ところが、その人は、どの本もすでにお持ちでした。贈り物には<u>そんなこと</u>がよく起こるのです。でもそれはかならずしも「失敗」とはいえません。
+贈り物の意義は、モノではなく、贈り物を渡そうとした思いのほうにあるからです。もちろん、相手がほしいと指定する物を贈ることもあります。それは、どちらかといえば代わりに支払いをする、といった意味になって、商品の交換に似てきます。
+どのくらいの金額のものが適切なのか、どんなものだったら喜んでくれるのか、不確定なままであることが、贈り物に特別な意味を付与(注1)している面があるのです。
+(中略)
+たとえ欲しかったものとは違っていても、相手が自分のことをじっくり考えて選んでくれたものには、相手を想起(注2)させ、その人との関係をつくりだし、感情を喚起(注3)する可能性があります。
+相手のなかに目に見えない何かを生み出すこと。それができるかどうかわからないまま、でもそれを目指して贈ること。そこに、モノの効用以上の何かが生じる余地 (注4)が生まれます。
+(注1)付与する:与える
+(注2)想起する:思い出す
+(注3)喚起する:ここでは、呼び起こす
+(注4)余地:ここでは、可能性
+--- Bản dịch tiếng Việt của web ---
+(1) Khi chọn quà cho ai đó, ta không chắc người ấy có thực sự muốn nó hay không. Chúng ta chỉ tưởng tượng về đối phương, suy nghĩ một cách mơ hồ rồi chọn quà.
+Trước đây, khi đến thăm một gia đình có con nhỏ, tôi đã mang theo khoảng ba cuốn truyện tranh làm quà. Nhưng người ấy đã có sẵn tất cả các cuốn đó. Với quà tặng, những chuyện như vậy xảy ra thường xuyên. Nhưng điều đó chưa chắc đã là "thất bại".
+Bởi ý nghĩa của quà tặng nằm ở tấm lòng muốn trao quà chứ không phải ở vật. Tất nhiên cũng có lúc ta tặng thứ mà đối phương chỉ định là muốn. Khi đó, nó mang ý nghĩa gần như trả thay họ một khoản tiền, và giống với việc trao đổi hàng hóa hơn.
+Việc không chắc món quà giá bao nhiêu là phù hợp, hay món nào thì họ sẽ vui, chính sự không xác định ấy đã mang lại (chú thích 1) cho món quà một ý nghĩa đặc biệt.
+(Lược bỏ) Dù khác với thứ họ muốn, nhưng món quà do đối phương nghĩ kỹ về mình rồi chọn có thể gợi (chú thích 2) nhớ đến người ấy, tạo nên mối quan hệ với người ấy và khơi dậy (chú thích 3) cảm xúc.
+Tạo ra điều gì đó vô hình trong lòng đối phương. Không biết có làm được hay không, nhưng vẫn hướng đến điều đó mà tặng quà. Ở đó xuất hiện chỗ trống (chú thích 4) cho điều gì đó vượt lên trên công dụng của vật.
+(Chú thích 1) 付与する: trao cho. (Chú thích 2) 想起する: nhớ lại. (Chú thích 3) 喚起する: ở đây là gợi lên. (Chú thích 4) 余地: ở đây là khả năng.
+--- Câu 57 ---
+Câu đề: <u>そんなこと</u>とは、どのようなことか。
+  1. 以前相手に贈ったものなのに、また同じものを贈ること
+  2. 自分が贈ったものが、相手が欲しかったものと一致すること
+  3. ほかの人が贈ったものと知らないで、それと同じものを贈ること
+  4. 相手が欲しいものだろうと思ったのに、そうではなかったものを贈ること
+ĐÁP ÁN CHÍNH THỨC: 4 (相手が欲しいものだろうと思ったのに、そうではなかったものを贈ること)
+Web dịch câu hỏi: そんなこと chỉ việc ở câu trước: mang sách đến làm quà nhưng người ấy đã có tất cả các cuốn rồi, tức quà không đúng thứ người ta muốn.
+Web lời giải ngắn: Đáp án đúng là ④: 相手が欲しいものだろうと思ったのに、そうではなかったものを贈ること. Chọn 4: 相手が欲しいものだろうと思ったのに、そうではなかったもの. Đáp án 3 sai vì ở đây là đối phương đã có sẵn chứ không phải người khác tặng.
+--- Câu 58 ---
+Câu đề: 筆者が言いたいことは何か。
+  1. どんなものでも相手のことを考えて選んだ贈り物は、相手の心を動かせる。
+  2. 贈り物の金額によっても、相手のことをどのくらい思っているかが示せる。
+  3. 相手の心に残る贈り物をすれば、よい関係がつくりだせる。
+  4. 相手が欲しいものを贈れば、どんなものでも強い印象が与えられる。
+ĐÁP ÁN CHÍNH THỨC: 1 (どんなものでも相手のことを考えて選んだ贈り物は、相手の心を動かせる。)
+Web dịch câu hỏi: Tác giả nói ý nghĩa quà tặng nằm ở tấm lòng, dù không đúng thứ họ muốn, quà do đối phương nghĩ kỹ chọn vẫn có thể khơi dậy cảm xúc.
+Web lời giải ngắn: Đáp án đúng là ①: どんなものでも相手のことを考えて選んだ贈り物は、相手の心を動かせる。. Chọn 1: dù là thứ gì, quà chọn bằng cách nghĩ cho đối phương cũng có thể làm động lòng.
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+(2)
+地球全体に棲んでいるクモを全部集めて体重計に乗せてやれば、目盛り(注1)はおおよそ2500 万トンほどのところをさすことでしょう。地球に棲む、人と家畜(注2)を除いたすべての野生ほ乳動物(注3)の全体重が4700万トンほどですから、クモはその約半分に相当するほどたくさんいるのです。またこれは、すべての鳥の体重2700万トンとほぼ同じです。
+クモが一番たくさん棲んでいるのは森林で、草原や灌木林 (注4)にはその半分ほどの密度で、農地や砂漠地帯にも1桁少ないとはいえ全体の3パーセントほどが暮らしています。
+これだけの(注5)クモがエサを必要とします。その量を 1 年間積み上げていくと、その総量は莫大で、クモは世界中で 4億トンから 8億トンのエサを食べていると見積もられています。
+(中略)
+実際は、クモが食べているのはほとんどが昆虫(注6)です。昆虫の量は全体で13億トンと見積もられているので、その3割から6割がクモによって食べられていることになります。
+ということはつまり、もしクモがいなくなれば、捕食者(注7)から自由になった昆虫が大幅に数を増やすことでしょう。その多くは植物を食べます。ですから、森林や草原では緑が失われ、農地では収穫できる作物の量が減るかもしれません。
+実際、農地では、クモがたくさんいると、農作物をエサとする昆虫が数を増やすスピードを抑えることができます。このおかげで収穫量を高く保つことができるのです。
+(注1)目盛り:ここでは、重さの数値
+(注2)家畜:人間が生活に利用するために飼う動物
+(注3)野生ほ乳動物:自然の中で生きている乳で子供を育てる動物
+(注4)灌木林:ここでは、低い木の林
+(注5)これだけの:こんなに多くの
+(注6)昆虫:ここでは、クモ以外の虫
+(注7)捕食者:ここでは、食べようと襲ってくる敵
+--- Bản dịch tiếng Việt của web ---
+(2) Nếu gom tất cả những con nhện sống trên toàn Trái Đất lại rồi đặt lên cân, vạch chia (chú thích 1) sẽ chỉ vào khoảng 25 triệu tấn. Tổng cân nặng của tất cả động vật có vú hoang dã (chú thích 3) trên Trái Đất, trừ con người và gia súc (chú thích 2), là khoảng 47 triệu tấn, nên nhện có số lượng nhiều đến mức tương đương khoảng một nửa. Con số này cũng xấp xỉ bằng tổng cân nặng của tất cả loài chim là 27 triệu tấn.
+Nơi có nhiều nhện sống nhất là rừng; ở đồng cỏ và rừng cây bụi (chú thích 4) mật độ bằng khoảng một nửa, còn ở đất nông nghiệp và sa mạc tuy ít hơn một bậc nhưng vẫn có khoảng 3% tổng số sống ở đó.
+Chừng ấy (chú thích 5) con nhện cần có thức ăn. Cộng dồn lượng đó trong một năm thì tổng lượng rất lớn, ước tính nhện trên khắp thế giới ăn từ 400 triệu đến 800 triệu tấn thức ăn.
+(Lược bỏ) Thực tế, thứ nhện ăn hầu hết là côn trùng (chú thích 6). Tổng lượng côn trùng được ước tính là 1,3 tỉ tấn, nên có nghĩa là từ 30% đến 60% bị nhện ăn.
+Điều đó có nghĩa là nếu nhện biến mất, côn trùng thoát khỏi kẻ săn mồi (chú thích 7) sẽ tăng số lượng rất mạnh. Phần lớn chúng ăn thực vật. Vì vậy ở rừng và đồng cỏ màu xanh sẽ mất đi, còn ở đất nông nghiệp lượng nông sản thu hoạch được có thể giảm.
+Thực tế, ở đất nông nghiệp, khi có nhiều nhện thì có thể kìm hãm tốc độ gia tăng số lượng côn trùng ăn nông sản. Nhờ vậy mà sản lượng thu hoạch được giữ ở mức cao.
+(Chú thích 1) 目盛り: ở đây là con số chỉ cân nặng. (Chú thích 2) 家畜: động vật con người nuôi để phục vụ đời sống. (Chú thích 3) 野生ほ乳動物: động vật có vú nuôi con bằng sữa sống trong tự nhiên. (Chú thích 4) 灌木林: ở đây là rừng cây thấp. (Chú thích 5) これだけの: nhiều đến thế này. (Chú thích 6) 昆虫: ở đây là côn trùng không phải nhện. (Chú thích 7) 捕食者: ở đây là kẻ thù tấn công để ăn thịt.
+--- Câu 59 ---
+Câu đề: 地球全体に棲んでいるクモについて、筆者が述べていることに合っているのはどれか。
+  1. 体重の合計がすべての人と家畜の体重の合計の約半分に相当するほど、数が多い。
+  2. 非常に数が多く、体重の合計はすべての鳥の体重の合計と同じくらいである。
+  3. 森林に棲むものの数が最も多く、全体の半分を占める。
+  4. 森林より、草原や低い木の林に棲む密度のほうが高い。
+ĐÁP ÁN CHÍNH THỨC: 2 (非常に数が多く、体重の合計はすべての鳥の体重の合計と同じくらいである。)
+Web dịch câu hỏi: Nhện nặng khoảng 25 triệu tấn, gần bằng tổng cân nặng của tất cả loài chim là 27 triệu tấn.
+Web lời giải ngắn: Đáp án đúng là ②: 非常に数が多く、体重の合計はすべての鳥の体重の合計と同じくらいである。. Chọn 2. Đáp án 1 sai vì nhện bằng khoảng một nửa của thú hoang dã (không phải người và gia súc là nửa).
+--- Câu 60 ---
+Câu đề: 筆者によると、クモがいなくなるとどのような影響があるか。
+  1. クモが食べていた農作物を昆虫が食べることができ、昆虫の数が増える。
+  2. クモを食べていた昆虫が農作物を食べるようになり、収穫量が減る。
+  3. クモに食べられていた昆虫が農作物の成長を助けて、収穫量が増える。
+  4. クモに食べられていた昆虫が農作物を食べるので、収穫量が減る。
+ĐÁP ÁN CHÍNH THỨC: 4 (クモに食べられていた昆虫が農作物を食べるので、収穫量が減る。)
+Web dịch câu hỏi: Nếu nhện biến mất, côn trùng tăng mạnh. Phần lớn chúng ăn thực vật, nên sản lượng nông sản có thể giảm.
+Web lời giải ngắn: Đáp án đúng là ④: クモに食べられていた昆虫が農作物を食べるので、収穫量が減る。. Chọn 4: côn trùng vốn bị nhện ăn sẽ ăn nông sản, sản lượng thu hoạch giảm.
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+(3)以下は、仕事で部下がミスをしたときの、上司の対応のしかたについて書かれた文章である。
+小さなミスでも、その場できちんと指摘してやることが仕事の能率を高めることは、実験のうえでも確かめられています。マクファーソンという心理学者が、単純作業のミスについて調べた研究ですが、それによると、0.7秒おきに押されるキーの正誤を、結果を知らせながら行なった場合と知らせずに行なった場合とでは、知らせながらのほうが正答率の上がることが確かめられています。「即時確認」の効果ですが、この効果は、小さなミスをくり返しやすい新入社員を教育するときに有効だとされています。
+そのうちに注意しておこうと考え、その場は黙って見すごし(注1)たりすると、のちに(注2)叱ったときは当人は小さなミスだから、自分のしたことを忘れています。そのうえ、なんのことをぶつぶついってるんだと反発したり、あんなことをまだ根に持って(注3)いたのかと思って、しつこく険悪な(注4)上司だというイメージを与えてしまったりすることになります。(中略)
+大きなミスの場合、とりあえず叱るのはあとまわしになります。何より、事後対策を急がなければならないからです。ミスをした当人は、もちろん叱られるまでもなく(注5)、ショックで打ちひしがれて(注6)いるはずです。だから、当人も含め、ほかの部下も督励し(注7)ながら、先頭に立って事に当たらなければならないのです。大切なのは、その処理が終わってから、じっくりと注意し、ミスの原因をつかむことです。
+大きなミス、小さなミスには、こうした心理の違いがあります。
+(注1)見すごす:ここでは、そのままにする
+(注2)のちに:あとで
+(注3)根に持つ:ここでは、覚えている
+(注4)険悪な:ここでは、意地悪な
+(注5)叱られるまでもなく:叱られなくても
+(注6)打ちひしがれる:落ち込む
+(注7)督励する:ここでは、元気づける
+--- Bản dịch tiếng Việt của web ---
+(3) Dưới đây là bài viết về cách cấp trên ứng xử khi cấp dưới mắc lỗi trong công việc.
+Việc chỉ ra ngay tại chỗ một cách rõ ràng, dù là lỗi nhỏ, sẽ nâng cao hiệu suất công việc, điều này đã được xác nhận bằng thực nghiệm. Đó là nghiên cứu của nhà tâm lý học tên McPherson về lỗi trong công việc đơn giản: khi thực hiện việc bấm phím mỗi 0,7 giây, trường hợp được báo kết quả đúng sai và trường hợp không được báo, thì trường hợp được báo có tỉ lệ trả lời đúng tăng lên. Đó là hiệu quả của "xác nhận tức thì", và hiệu quả này được cho là hữu ích khi đào tạo nhân viên mới, những người dễ lặp lại lỗi nhỏ.
+Nếu nghĩ rằng sau này sẽ nhắc nhở và im lặng bỏ qua (chú thích 1) ngay lúc đó, thì đến khi la mắng sau này (chú thích 2), người đó vì lỗi nhỏ nên đã quên mình làm gì. Hơn nữa, họ còn phản ứng rằng không hiểu anh ta đang lẩm bẩm chuyện gì, hoặc nghĩ rằng sao còn để bụng (chú thích 3) chuyện đó, rồi tạo ấn tượng về một cấp trên dai dẳng, khó chịu (chú thích 4). (Lược bỏ)
+Với lỗi lớn, việc la mắng được tạm gác lại. Trước hết phải gấp rút xử lý hậu quả. Người mắc lỗi chắc chắn đã sốc và suy sụp (chú thích 6), không cần phải bị mắng (chú thích 5). Vì vậy, cấp trên phải vừa động viên (chú thích 7) cả người đó lẫn các cấp dưới khác, vừa đứng ở vị trí đầu tiên để xử lý sự việc. Điều quan trọng là sau khi xử lý xong, hãy nhắc nhở kỹ lưỡng và nắm được nguyên nhân của lỗi.
+Lỗi lớn và lỗi nhỏ có sự khác nhau về tâm lý như vậy.
+(Chú thích 1) 見すごす: ở đây là bỏ mặc. (Chú thích 2) のちに: sau này. (Chú thích 3) 根に持つ: ở đây là nhớ mãi. (Chú thích 4) 険悪な: ở đây là xấu tính. (Chú thích 5) 叱られるまでもなく: không cần bị mắng. (Chú thích 6) 打ちひしがれる: suy sụp. (Chú thích 7) 督励する: ở đây là động viên.
+--- Câu 61 ---
+Câu đề: 筆者によると、上司が部下の小さなミスをあとになって指摘すると、部下はどうなるか。
+  1. なぜ指摘されたのかが分からず、指摘されたことを不満に思う。
+  2. 指摘されても思い出せず、ミスはしていないと主張する。
+  3. 指摘されたことに反発して反省せず、より深刻なミスをしてしまう。
+  4. 指摘されてはじめて気づき、なぜその場で指摘してくれなかったのかと思う。
+ĐÁP ÁN CHÍNH THỨC: 1 (なぜ指摘されたのかが分からず、指摘されたことを不満に思う。)
+Web dịch câu hỏi: Nếu chỉ ra sau, người đó vì lỗi nhỏ nên đã quên, rồi phản ứng không hiểu chuyện gì, bất mãn.
+Web lời giải ngắn: Đáp án đúng là ①: なぜ指摘されたのかが分からず、指摘されたことを不満に思う。. Chọn 1: không hiểu vì sao bị chỉ ra và thấy bất mãn.
+--- Câu 62 ---
+Câu đề: 筆者によると、大きなミスをした部下に対して上司はどうすればいいか。
+  1. 部下にミスの対処はさせずに、注意して反省させる。
+  2. 部下がショックから回復するまで、注意しないようにする。
+  3. ほかの部下も含め一緒にミスに対処してから、丁寧に注意する。
+  4. ほかの部下も含め一緒にミスの原因を考えたうえで、責任を持って対処させる。
+ĐÁP ÁN CHÍNH THỨC: 3 (ほかの部下も含め一緒にミスに対処してから、丁寧に注意する。)
+Web dịch câu hỏi: Với lỗi lớn, trước hết phải xử lý hậu quả cùng cả các cấp dưới khác, sau khi xử lý xong thì mới cẩn thận nhắc nhở.
+Web lời giải ngắn: Đáp án đúng là ③: ほかの部下も含め一緒にミスに対処してから、丁寧に注意する。. Chọn 3: ほかの部下も含め一緒にミスに対処してから、丁寧に注意する.
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+(4)以下は、孤独に対処する手段について書かれた文章である。
+小説を読めば物語の世界に没頭する(注1)ことができるし、政治や経済、哲学などの思想書を読めば著者の意見に賛成したり反対したりして、いろいろと自分の頭で考えることができる。脳に刺激が入り、それによっていろいろ思考がめぐっているということは、脳は孤独を感じている暇がないってことだ。
+「だったらテレビでもいいじゃないか」って思うかもしれないけど、実はテレビは読書ほど孤独を癒し(注2)てはくれない。なぜかというとテレビは一方的な情報の押し付けであって、コミュニケーションにはならないのだ。
+映像の力というのはすごくて、みている人間の頭にいろいろな情報が入ってくる。たとえばバラエティ(注3)番組などでも、出演している人たちの表情や喋り方、そこでどんなムードで話をしているのかなどといったたくさんの情報が同時に頭に飛び込んでくる。しかも、印象的な発言はテロップ(注4)などで大きく表示される。
+しかし、その情報について考えをめぐらせようとしても、映像がどんどん流れていって次の展開になるので、立ち止まって思考をめぐらせている暇がない。(中略)
+一人暮らしの高齢者が朝から晩までテレビをつけっぱなしにしているということは珍しくないが、あまり孤独は癒されない。常に人の話し声が聞こえてくるので、寂しさを紛らわす(注5)ことができる部分もあるかもしれないけれど、テレビを消したら瞬間に、急に孤独に襲われてしまうということになりがちだ。
+それならば、脳内コミュニケーションができる読書のほうが<u>おすすめ</u>だ。
+(注1) 没頭する:夢中になる
+(注2) ~を癒す:ここでは、~の気持ちを軽くする
+(注3) バラエティ番組:ここでは、娯楽のための番組
+(注4) テロップ:ここでは、テレビ画面に映し出される文
+(注5) 紛らわす:ここでは、忘れる
+--- Bản dịch tiếng Việt của web ---
+(4) Dưới đây là bài viết về cách đối phó với nỗi cô đơn.
+Nếu đọc tiểu thuyết ta có thể đắm chìm (chú thích 1) vào thế giới câu chuyện; nếu đọc sách tư tưởng về chính trị, kinh tế, triết học, ta có thể tán thành hay phản đối ý kiến của tác giả và tự suy nghĩ đủ điều. Não được kích thích và nhờ đó suy nghĩ chạy liên tục, tức là não không có thời gian để cảm thấy cô đơn.
+Có thể bạn nghĩ "vậy thì xem tivi cũng được mà", nhưng thực ra tivi không xoa dịu (chú thích 2) sự cô đơn bằng đọc sách. Lý do là tivi chỉ áp đặt thông tin một chiều và không trở thành giao tiếp.
+Sức mạnh của hình ảnh rất lớn, nhiều thông tin đổ vào đầu người xem. Ví dụ ngay cả chương trình tạp kỹ (chú thích 3), biểu cảm, cách nói chuyện của người xuất hiện, bầu không khí khi họ trò chuyện... rất nhiều thông tin cùng lúc ập vào đầu. Hơn nữa, những phát ngôn ấn tượng còn được hiện to bằng phụ đề (chú thích 4).
+Thế nhưng dù muốn nghĩ về thông tin đó, hình ảnh cứ trôi qua và chuyển sang diễn biến tiếp theo, nên không có thời gian dừng lại suy nghĩ. (Lược bỏ)
+Việc người cao tuổi sống một mình bật tivi suốt từ sáng đến tối không phải hiếm, nhưng cô đơn cũng không được xoa dịu bao nhiêu. Vì luôn nghe tiếng người nói nên có thể phần nào khuây khỏa (chú thích 5) nỗi buồn, nhưng hễ tắt tivi là ngay khoảnh khắc đó họ dễ bị cô đơn tập kích bất ngờ.
+Vì vậy, đọc sách vốn có thể giao tiếp trong đầu thì đáng được khuyên dùng hơn.
+(Chú thích 1) 没頭する: say mê. (Chú thích 2) 癒す: ở đây là làm nhẹ lòng. (Chú thích 3) バラエティ番組: ở đây là chương trình giải trí. (Chú thích 4) テロップ: ở đây là chữ hiện trên màn hình tivi. (Chú thích 5) 紛らわす: ở đây là quên đi.
+--- Câu 63 ---
+Câu đề: テレビの問題点について、筆者はどのように述べているか。
+  1. 映像の印象が強すぎて、何かを自分で考えようという気が起こらない。
+  2. 映像の展開が早すぎて、印象的なことしか頭に残らない。
+  3. 多量の情報を次々与えられるので、それについて自分で考える時間がない。
+  4. いろいろな情報が与えられるので、どれに価値があるのか分からない。
+ĐÁP ÁN CHÍNH THỨC: 3 (多量の情報を次々与えられるので、それについて自分で考える時間がない。)
+Web dịch câu hỏi: Vấn đề của tivi: hình ảnh trôi qua liên tục, tiếp nối nhau nên không có thời gian dừng lại suy nghĩ.
+Web lời giải ngắn: Đáp án đúng là ③: 多量の情報を次々与えられるので、それについて自分で考える時間がない。. Chọn 3: nhận nhiều thông tin liên tiếp nên không có thời gian tự suy nghĩ.
+--- Câu 64 ---
+Câu đề: <u>おすすめ</u>だとあるが、なぜか。
+  1. さまざまな情報が入り、孤独から逃げられるから
+  2. 刺激を受け思考することにより、孤独を感じにくくなるから
+  3. 筆者と同じ気持ちだと分かり、孤独が慰められるから
+  4. 好きなときに自分のペースで読め、孤独を感じないから
+ĐÁP ÁN CHÍNH THỨC: 2 (刺激を受け思考することにより、孤独を感じにくくなるから)
+Web dịch câu hỏi: Đọc sách khiến não được kích thích và suy nghĩ, nên não không có thời gian cảm thấy cô đơn. Vì thế tác giả khuyên đọc sách.
+Web lời giải ngắn: Đáp án đúng là ②: 刺激を受け思考することにより、孤独を感じにくくなるから. Chọn 2: 刺激を受け思考することにより、孤独を感じにくくなる.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

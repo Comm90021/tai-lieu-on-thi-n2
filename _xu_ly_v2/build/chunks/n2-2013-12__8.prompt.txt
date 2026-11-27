@@ -1,0 +1,245 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2013 (n2-2013-12)
+
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+以下は、ある漫画家が書いた文章である。
+僕はいままで数多くの漫画やアニメで未来をイメージしてきた。未来を「想像」し、そ
+こから作品を「創造」してきた。僕ににとって想像と創造はごく近しい、混じり合ったものだと言っていいだろう。
+では、イメージすること、想像することについて考えてみよう。僕は想像には二種類あると
+考えている。可能性が希薄でも許される「空想」と、確度の高いデータに基づいた「予測」だ。
+空想は幻想的な意味での夢見る世界。予測はやがてこうなるだろうという現実の延長
+線上に浮かぶものだ。このふたつが自分の頭の中で組み合わせられ、出来上がっていくものがぼくにとっての「想像」だ。
+「空想」の中には途方もない(注4)こともある。子どもの時に考えていたこととなんら
+変わりがない、突拍子もない(注5)ものも含んでいる。「夢」と言い換えてもいいだろう。しかし、夢や空想だけではどこかものたりない。そこで、現実の延長線上にある未来についての予測が必要になってくる。しかし、空想が現実からかけ離れるばかりかといえばそうではないし、予測が必ず現実を言い当てるというものでもない。どちらも、未来をイメージする=想像することのうちにあるのだ。
+(中略)僕は空想も予測も好きな少年だった。子どもの頃から「想像」することが大好き
+だった。しかし、ぼくが「想像」をただの「想像」に終わらせず、作品を作るという「創造」へと結びつけてきたのはなぜだろう。僕自身はあまり意識してこなかったことだが、こうして考えてみると、やはり「何のためにえがくのか」という言葉が浮かび上がってくる。
+「想像」するだけなら一人でしていけばいい。あるいは、友人たちとのおしゃべりで十
+分だろう。しかし、「創造」するためには、そこに「何のために」という強い動機が必要なのだ。
+僕が「想像」したことをもとに作品を「創造」することで、もしかしたら、その作品をきっか
+けに何かが変わるかもしれない。僕も人類の一人として、この地球がよりよい方向に進み、幸福な未来へとつながっていってほしい。
+大げさなことはあまり言いたくないが、大きな目的として、「地球の未来のために」
+僕は作品をえがいているのかもしれない。
+(松本零士「未来創造一夢の発想法」による)
+(注1) 希薄でも:ここでは、低くても
+(注2) 確度の高い:ここでは、確かな
+(注3) 幻想的:現実から離れている
+(注4) 途方もない:とんでもない
+(注5) 突拍子もない:常識から外れた
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là đoạn văn của một người viết truyện tranh.
+Cho đến bây giờ tôi vẫn luôn tưởng tượng tương lai với rất nhiều manga và anime. Tôi “tưởng tượng” tương lai và “sáng tạo” ra những tác phẩm từ đó. Đối với tôi, việc tưởng tượng hay sáng tạo bản chất rất gần gũi và hòa quyện.
+Bởi vậy, chúng ta hãy thử nghĩ về sự tưởng tượng và những gì chúng ta tưởng tượng. Tôi nghĩ rằng có hai loại tưởng tượng. “Tưởng tượng” được cho phép ngay cả khi khả năng xảy ra thấp, “dự đoán” dựa trên dữ liệu thì sẽ có độ xác thực cao.
+Không tưởng là một thế giới mộng tưởng theo kiểu hoang đường. Dự đoán là một phần mở rộng từ thực tế là chẳng mấy chốc sẽ như này phải không. Hai loại này sẽ được kết hợp trong đầu tôi, và kết quả là sự “tượng tượng” với tôi.
+Một số “không tưởng” là ngoài sức tưởng tượng. Nó cũng bao gồm những thứ không khác những gì tôi nghĩ khi còn nhỏ, và điều đó không có gì đáng ngạc nhiên. Nó cũng có thể diễn đạt lại là “giấc mơ”. Tuy nhiên, ước mở hay không tưởng sẽ là không đủ. Do đó, cần thiết phải dự đoán về tương lai, nó là phần mở rộng từ của thực tế. Tuy nhiên, không tưởng nếu nói là có phải chỉ toàn xa rời thực tế hay không thì không phải như vậy, cũng như dự đoán không phải lúc nào cũng đoán đúng thực tế. Cái nào cũng đều trong sự tưởng tượng về tương lai.
+(Tóm tắt) Tôi cũng là một thiếu niên yêu thích cả sự không tưởng cũng như dự đoán.Từ bé tôi đã rất thích “tưởng tượng”. Nhưng tại sao lại liên kết chặt chẽ “trí tưởng tượng” với “sự sáng tạo” để tạo nên tác phẩm chứ không chỉ “tưởng tượng”. Bản thân tôi cũng không có ý thức lắm về nó những nếu thử suy nghĩ theo cách này, quả nhiên là sẽ xuất hiện trong đầu câu hỏi “vẽ để làm gì?”
+Nếu chỉ “tưởng tượng” thì làm một mình cũng được. Hoặc là trò truyện thêm với bạn bè là đủ. Tuy nhiên, để “sáng tạo”, cần thiết hơn nữa động cơ mạng mẽ “để làm gì?”
+Bằng cách “sáng tạo” ra tác phẩm dưới những gì mà tôi “tưởng tượng”, không chừng nhờ tác phẩm đó, cái gì đó sẽ thay đổi. Là một cá thể của nhân loại, tôi cũng muốn tiếp cận một tương lai hạnh phúc, trái đất này sẽ đi lên theo hướng tốt đẹp hơn.
+Tôi không muốn nói quá nhưng vì mục đích lớn lao, tôi có thể sẽ viết tác phẩm “vì tương lai của trái đất”.
+Về sự không tưởng và sự dự đoán, tác giả bày tỏ như thế nào?
+1: cái nào cũng có phần mở rộng trên thực tế
+2: cái nào cũng giống như những giấc mơ có khả năng xảy ra thấp
+3: cả hai đều là những thứ cấu thành nên sự tưởng tượng của tương lai
+4: cả hai đều là những thứ giúp hiện thực hóa sự tưởng tượng cả tương lai
+Đối với tác giả, việc “sáng tạo” là việc như thế nào?
+1: tạo tác phẩm như không hề có sự “tưởng tượng”
+2: vừa “tưởng tượng” thể giới như mơ vừa viết tác phẩm
+3: tạo tác có mục tiêu vẽ dựa theo bản thân tưởng tượng
+4: ý thức được việc viết để làm gì và tạo ra tác phẩm có thể “tưởng tượng” về tương lai
+Câu phù hợp với suy nghĩ tác giả là câu nào?
+1: muốn gắn kết ước mơ của lũ trẻ với một tương lai hạnh phúc
+2: muốn tác phẩm của bản thân trở thành lí do tốt liên kết với hạnh phúc của nhân loại
+3: vì tương lai của trái đất, bản thân cần thiết viết tiếp truyện manga và phim hoạt hình
+4: để phát triển trái đất theo hướng tốt đẹp hơn, trong thời đại của lũ trẻ cần thiết việc nuôi dưỡng năng lực tưởng tượng.
+--- Câu 71 ---
+Câu đề: 空想と予測について、筆者はどのように述べているか。
+  1. いずれも現実の延長線上にあるものである。
+  2. いずれも可能性の低い夢のようなものである。
+  3. いずれも未来のイメージを構成するものである。
+  4. いずれも未来のイメージを現実化させるものである。
+ĐÁP ÁN CHÍNH THỨC: 3 (いずれも未来のイメージを構成するものである。)
+Web dịch câu hỏi: Tưởng tượng và dự đoán đều cấu thành hình ảnh tương lai.
+Web lời giải ngắn: Đáp án đúng là ③: いずれも未来のイメージを構成するものである。. Chọn 3: いずれも未来のイメージを構成するものである.
+--- Câu 72 ---
+Câu đề: 筆者にとって、「創造」するとはどういうことか。
+  1. 「想像」もしていなかったような作品を作ること。
+  2. 夢のような世界を「想像」しながら作品を作ること。
+  3. 「想像」したことをもとに、描く目的を持って作品を作ること。
+  4. 何のために描くのかを意識して、未来を「想像」できる作品を作ること。
+ĐÁP ÁN CHÍNH THỨC: 3 (「想像」したことをもとに、描く目的を持って作品を作ること。)
+Web dịch câu hỏi: "Sáng tạo" là làm tác phẩm với mục đích vẽ, dựa trên điều tưởng tượng.
+Web lời giải ngắn: Đáp án đúng là ③: 「想像 」したことをもとに、描く目的を持って作品を作ること。. Chọn 3: 「想像」したことをもとに、描く目的を持って作品を作ること.
+--- Câu 73 ---
+Câu đề: 筆者の考えに合うものはどれか。
+  1. 子供たちの夢が、幸せな未来につながっていってほしい。
+  2. 自分の作品が、人類の幸福につながるきっかけになってほしい。
+  3. 地球の未来のためには、自分が漫画やアニメを描き続けることが必要だ。
+  4. 地球がより良い方向に進むには、子ども時代に想像力を育てることが必要だ。
+ĐÁP ÁN CHÍNH THỨC: 2 (自分の作品が、人類の幸福につながるきっかけになってほしい。)
+Web dịch câu hỏi: Tác giả mong tác phẩm của mình là cơ hội dẫn đến hạnh phúc nhân loại.
+Web lời giải ngắn: Đáp án đúng là ②: 自分の作品が、人類の幸福につながるきっかけになってほしい。. Chọn 2: 自分の作品が、人類の幸福につながるきっかけになってほしい.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 下は、留学生小論文コンテストの募集案内である。下の問いに対する答えとして最もよいものを、1・2・3・4から1つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+留学生小論文コンテスト
+小論文募集のご案内
+小森大学では、日本の大学に留学中の学生を対象とした小論文コンテストを実施します。「テーマ」自国における地球温暖化対策あなたの国の地球温暖化対策や、それについての意見を紹介してください。例:国の気候に合ったビジネススタイル(勤務時間、服装など)
+資源やエネルギーを節約するための取り組み、工夫、習慣「応募資格」次の条件を両方とも満たす者
+▪ 現在、日本の大学、大学院に留学している外国人学生▪ 卒業後、日本で就職したいと考えている外国人学生
+「募集期間」2013年11月11日(月)~12月17日(火)(2月17日必着)「賞及び賞品」
+最優秀賞(1名:賞状および図書券 3 万円分)
+優秀賞(3名程度:賞状および図書券1万円分)入賞者には2014年1月中旬に郵便で通知します。2014年2月9日に、小森大学におい
+て賞状および賞品の授与を行います。
+「応募の決まり」
+(1) 小論文は日本語で作成してください。
+文字数は4500~5000字で、参考文献リストは文字数に含めません。また、小論文とは別に、400字程度の要旨を応募用紙に記入してください。
+(2)小論文は、パソコンを使用して作成し、指定の応募用紙とともにEメールに添付
+して応募してください。応募用紙は、下記ホームページからダウンロードしてください。
+(3)小論文は未発表のものに限ります。(他のコンテスト等に出したものは不可)
+(4)応募は1名1点とします。(応募先問い合わせ)小森大学留学生センター「留学生小論文コンテスト」係
+ホームページ:http://nihonngo.konori.ac.jp
+Eメール:<u>nihongo-komori@konori.ac.jp</u>
+住所:〒100-1234 小森市緑木町1丁目1番
+<u>聴解</u>
+問題1 では、まず質問を聞いてください。それから話を聞いて、問題用紙の(1)から(4)の中
+から、最もよいものを一つ選んでください。
+1 番
+1 事務所で教室使用願の紙をもらう 2 クラブのミーティングに出席する
+3 先生にはんこを押してもらう 4 女の学生にレシートを渡す2 番
+1 デザインを作り直す 2 予算を見直す3 デザインの意味を部長に話す 4 客観的なデータを取る
+3 番
+1 飛行機の便を変える 2 ホテルの予約をキャンセルする3 社長の出張の日程を確認する 4 社長にホテルで休むかどうかを聞く
+4 番
+1 アルバイト先の友達に譲る 2 ボランティア団体に寄付する3 リサイクルショップに売る 4 インターネットで売る
+5 番
+1 郵便局で資料を送る 2 資料の到着時間を調べる
+3 山口課長に電話をかける 4 送り先の住所を調べる問題2 では、まず質問を聞いてください。そのあと、問題用紙のせんたくしを読んでください。読む時間があります。それから話を聞いて、問題用紙の(1)から(4)の中から、最もよいものを一つ選んでください。1 番
+1 田中君が差し入れにお菓子を持ってきたこと2 田中君がくれたのが有名なお菓子だったこと3 田中君が上手にお菓子を作ること4 田中君が会社をやめてお菓子の店を始めること
+2 番
+1 専門に関係があることをしたいから 2 持っていた資格を生かしたいから3 人の役に立ちたいから 4 需要が高い仕事だから
+3 番
+1 オイルを交換してもらう 2 タイヤを交換してもらう3 ワイパーを交換してもらう 4 ライトを交換してもらう
+4 番
+1 今週の土日に出勤すること2 バレーボール大会に参加すること3 青山君の代わりに営業に行くこと4 一緒にお見舞いに行くこと
+5 番
+1 客との交流を深めること 2 調理の技術をあげること3 料理の発想力を高めること 4 新しい料理長を決めること
+6 番
+1 妻と猫と静かな生活を送りたいから 2 猫のように自由に暮らしたい3 家で自分の存在が小さい 4 妻がいるから安心できる
+問題3 では、問題用紙に何も印されていません。この問題は、全体としてどんな内容かを聞く問題です。話の前に質問はありません。まず話を聞いてください。それから、質問とせんたくしを聞いて、(1)から(4)の中から、最もよいものを一つ選んでください。
+―メモ―
+____
+1 2 3 4 5
+________
+問題4 では、問題用紙に何も印刷されていません。まず文を聞いてください。それから、それに対する返事を聞いて、(1)から(3)の中から、最もよいものを一つ選んでください。
+―メモ―
+_____
+1 2 3 4 5 6
+__________
+7 8 9 10 11 12
+__________
+問題5 では長めの話を聞きます。この問題には練習はありません。メモをとってもかまいません。1 番、2 番問題用紙に何も印刷されていません。まず話を聞いてください。それから、質問とせんたくしを聞いて、(1)から(4)の中から、最もよいものを一つ選んでください。
+―メモ―
+1 2
+3 番まず話を聞いてください。それから、二つの質問を聞いて、それぞれ問題用紙の(1)から(4)の中から、最もよいものを一つ選んでください。質問1
+1 第1会場 2 第2会場3 第3会場 4 第4会場
+質問2
+1 第1会場 2 第2会場3 第3会場 4 第4会場
+--- Bản dịch tiếng Việt của web ---
+Cuộc thi tiểu luận du học sinh
+Hướng dẫn sưu tập luận văn
+Ở trường Đại học Komori sẽ tổ chức cuộc thi viết tiểu luận dành cho đối tượng là du học sinh đang học Đại học tại Nhật.
+“CHỦ ĐỀ” Đối sách cho sự nóng lên toàn cầu ở đất nước.
+Đối sách nóng lên toàn cầu ở đất nước các bạn, về điều này hãy cho biết ý kiến về điều này.
+Ví dụ: Phong cách kinh doanh phù hợp với khí hậu của đất nước (thời gian làm việc, trang phục, ...)
+Nỗ lực, tìm tòi, làm quen để tiết kiệm tài nguyên hay năng lượng.
+“Đủ điều kiện ứng tuyển” những người đáp ứng được cả hai điều kiện dưới đây
+Hiện tại, học sinh người ngoại quốc đang du học Đại học, Học viện ở Nhật Bản.
+Sau khi tốt nghiệp, học sinh người ngoại quốc có suy nghĩ muốn làm việc ở Nhật.
+“Thời gian ứng tuyển” 11/11/2013 (Thứ 2) ~ 17/12 (Thứ 3) (chắc chắn sẽ đến vào ngày 17/2)
+“Thưởng và các phần thưởng”
+Giải thưởng xuất sắc nhất (một người: giấy khen thưởng và phiếu quà tặng mua sách 30.000 yên)
+Giải thưởng xuất sắc (Khoảng 3 suất: giấy khen thưởng và phiểu quà tặng mua sách 10.000 yên)
+Đối với những người nhận thưởng thì sẽ thông báo trên bưu điện giữa tháng 1/2014. Vào ngày 9/2/2014, tiến hành trao thưởng và giấy khen thưởng tại trường Đại học Komori.
+“Quy định ứng tuyển”
+Tiểu luận thì mọi người hãy soạn thảo bằng tiếng Nhật
+Số lượng từ là 4500 ~ 5000 chữ, danh sách tài liệu tham khảo sẽ không tính trong số chữ.
+Ngoài ra, với tiểu luận thì khác, vui lòng điền vào đơn ứng tuyển phần tóm tắt khoảng 400 chữ
+Bài tiểu luận: hãy soạn bằng máy tính, đính kèm giấy ứng tuyển được chỉ định cùng với Email rồi ứng tuyển. Giấy ứng tuyển thì hãy tải về từ trang chủ được viết dưới đây.
+Bài tiểu luận tốt nhất là vẫn nên là bài chưa từng được công bố. (Không cho phép bài thi được gửi tham gia các cuộc thi khác)
+Việc ứng tuyển sẽ một bài một người
+(địa chỉ ứng tuyển, thắc mắc) Người phụ trách “Cuộc thi viết tiểu luận Du học sinh” của  Trung tâm Du học Đại học Komori
+Trong những học sinh dưới đây, ai là người đủ điều kiện ứng tuyển cuộc thi này?
+Việc cần phải chú ý khi ứng tuyển cuộc thi này là việc nào dưới đây?
+1: Tiểu luận phải viết trong phạm vi 5000 chữ bao gồm các ý chính
+2: Giấy ứng tuyển phải nộp trước bài tiểu luận
+3: giấy ứng tuyển phải gửi đến sau khi liên lạc với trường Đại học
+4: Bài tiểu luận mà mỗi người ứng tuyển sẽ chỉ làm một bài.
+--- Câu 74 ---
+Câu đề: 次の学生のうち、このコンテストの応募条件を満たしているのは誰か。
+___
+名前 名前現在の留学先 今後の予定 小論文のテーマ
+___
+チャン 日本の高校 日本の大学に進学 自国でのごみを減らす取り組み
+について
+___
+アフマド 日本の大学 日本の大学院に進学 日本のオフィスでの節電対策
+について
+___
+ローズ 日本の大学 日本で働く 自国の資源の再利用について
+___
+ナタリア 日本の大学院 母国で働く 日本人の夏用ビジネススーツ
+について
+___
+  1. チャンさん。
+  2. アファドさん。
+  3. ローズさん。
+  4. ナタリアさん。
+ĐÁP ÁN CHÍNH THỨC: 3 (ローズさん。)
+Web dịch câu hỏi: Sinh viên thỏa điều kiện dự thi: người thứ ba trong danh sách (theo bảng điều kiện trong đề).
+Web lời giải ngắn: Đáp án đúng là ③: ローズさん。. Chọn 3 theo đáp án đề.
+--- Câu 75 ---
+Câu đề: このコンテストに応募する際に注意しなければならないことは、次のうちどれか。
+  1. 小論文は、要旨を含め5000字以内で書かなければならない。
+  2. 応募用紙は小論文より先に提出しなければならない。
+  3. 応募用紙は大学に連絡して取り奇せなければならない。
+  4. 一人が応募する小論文は、一点だけにしなければならない。
+ĐÁP ÁN CHÍNH THỨC: 4 (一人が応募する小論文は、一点だけにしなければならない。)
+Web dịch câu hỏi: Lưu ý khi dự thi: bài luận phải theo giới hạn của đề; đáp án đề là ④.
+Web lời giải ngắn: Đáp án đúng là ④: 一人が応募する小論文は、一点だけにしなければならない。. Chọn 4 theo đáp án đề.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

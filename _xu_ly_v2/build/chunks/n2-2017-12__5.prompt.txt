@@ -1,0 +1,147 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2017 (n2-2017-12)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 45 ---
+Câu đề: (教室で)生徒「これからご紹介するのは、私が新しい単語を覚える__★__ _____ _____ _____思いついた方法です。皆さんも、ぜひ試してみてください。」
+  1. のに
+  2. とあれこれ考えた
+  3. 末に
+  4. いい方法はないか
+ĐÁP ÁN CHÍNH THỨC: 1 (のに)
+Web dịch câu hỏi: Đáp án đề: ★ là のに (①). Cách tôi học từ mới: sau khi suy nghĩ nhiều xem có cách nào tốt không, tôi nghĩ ra phương pháp này.
+Web lời giải ngắn: Đáp án đúng là ①: のに. V-のに: để làm. Câu hoàn chỉnh dạng "覚えるのにいい方法はないかとあれこれ考えた末に".
+--- Câu 46 ---
+Câu đề: 講師「片付けが苦手という話をよく聞きますが、それは_____ __★__ _____ _____だけなので、やり方を身につければ必ず片付けられるようになります。」
+  1. 決して
+  2. やり方を知らない
+  3. ではなく
+  4. 性格や能力の問題
+ĐÁP ÁN CHÍNH THỨC: 4 (性格や能力の問題)
+Web dịch câu hỏi: Việc ghét dọn dẹp không phải là vấn đề tính cách hay năng lực, chỉ là chưa biết cách làm.
+Web lời giải ngắn: Đáp án đúng là ④: 性格や能力の問題. Đáp án đề: ★ là 性格や能力の問題 (④).
+--- Câu 47 ---
+Câu đề: X市には、市民のための文化施設が_____ __★__ _____ _____行っている。
+  1. はじめとした
+  2. 二つあり
+  3. さまざまな催しを
+  4. 音楽コンサートを
+ĐÁP ÁN CHÍNH THỨC: 4 (音楽コンサートを)
+Web dịch câu hỏi: Thành phố X có hai cơ sở văn hóa cho người dân, tổ chức nhiều sự kiện, lấy các buổi hòa nhạc làm đầu.
+Web lời giải ngắn: Đáp án đúng là ④: 音楽コンサートを. Đáp án đề: ★ là 音楽コンサートを (④).
+--- Câu 48 ---
+Câu đề: おなかがすいている_____ _____ __★__ _____だろう。
+  1. どうして
+  2. おなかが鳴るのは
+  3. でもないのに
+  4. わけ
+ĐÁP ÁN CHÍNH THỨC: 2 (おなかが鳴るのは)
+Web dịch câu hỏi: Không phải đói bụng nên bụng kêu thì chẳng có lý do gì.
+Web lời giải ngắn: Đáp án đúng là ②: おなかが鳴るのは. Đáp án đề: ★ là おなかが鳴るのは (②).
+--- Câu 49 ---
+Câu đề: _____ _____ __★__ _____先週から工事で休業中なので、今回は別のホテルに泊まることにした。
+  1. 泊まっている
+  2. たびに
+  3. Yホテルが
+  4. 出張に行く
+ĐÁP ÁN CHÍNH THỨC: 1 (泊まっている)
+Web dịch câu hỏi: Mỗi lần đi công tác tôi đều ở khách sạn Y, nhưng tuần trước khách sạn đó đóng cửa thi công nên lần này tôi định ở khách sạn khác.
+Web lời giải ngắn: Đáp án đúng là ①: 泊まっている. Đáp án đề: ★ là 泊まっている (①) (câu: 出張に行くたびに泊まっているYホテルが...).
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、(（50）)から(（54）)の中に入る最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+以下は、ある子供雑誌に寄せられた質問と、質問に対する回答である◇質問◇
+鳥はなぜ飛べるのですか。人間も翼をつけたら、飛べますか。(草太小3)◇回答◇
+空を飛ぶためには体が軽いことが大切です。(（50）)、空を飛ぶ鳥は、体や翼の大きさのわりには、
+体がとても軽くできているのです。例えば、コンドルという鳥は、翼の長さ(左右の翼を広げたときの翼の先から先までの長さ)が3mほどもありますが、体重は10~15kgしかありません。鳥が重そうに見えるのは、羽が膨らんでいるからで、本当はとても細い体をしています。そして、鳥の骨は細く、骨の中はトンネルのような空洞の状態になっているため、軽いのです。でも草太君は、もしかしたら「それなら人間は、体重に合わせて大きい翼をつければいい。」と思うかもしれませんね。では、翼はどのくらいの(（51）)。ある説によると、体重60kgの人間が飛ぶのに必要な翼の長さは、約34mだそうです。長さ 10mの大型バスを3台並べたときの長さよりも長いわけです。(（52）)は人間にはとても動かせませんよね。鳥が体のわりに大きな翼を動かせるのは、胸の筋肉が大変発達しているからです。鳥の胸の筋肉は、体重の約 35%を占めると言われています。そのため、鳥は翼を強く動かすことができるのです。そのほかにも、鳥の体は表面の羽がなめらかで、空気の抵抗を受けにくい形になっています。(（53）)、鳥は、単に翼があるから飛べるのではなく、いろいろな点で体全体が飛ぶのに最適な構造になっていることがわかりますね。鳥は飛ぶために進化してきたのです。残念ながら、人間は、翼をつけただけでは飛ぶのは(（54）)。
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là câu hỏi và câu trả lời mà tạp trí trẻ em đã nhận được.
+Câu hỏi: “Tại sao chim lại có thể bay được? Nếu gắn thêm cánh cho loài người thì có thể bay không ạ?” (Souta-tiểu học năm 3)
+Trả lời: “Để bay được trên bầu trời thì độ nhẹ của cơ thể là rất quan trọng. Những con chim bay trên trời mặc dù có cơ thể hay cánh rất lớn nhưng trọng lượng cơ thể lại rất nhỏ. Ví dụ như con chim kền kền, chiều dài của cánh tính từ đầu này đến đầu kia khi mở rộng hai cánh sang hai bên là khoảng 3m, nhưng trọng lượng cơ thể cũng chỉ từ 10-15kg. Chim nhìn có vẻ nặng là bởi vì cánh của nó phồng lên, thực chất chúng có cơ thể rất mỏng manh. Hơn nữa, xương của chim rất nhỏ, vì bên trong xương có trạng thái rỗng bên trong giống như đường hầm nên rất nhẹ. Thế nhưng mà có lẽ Souta sẽ nghĩ rằng: “nếu vậy thì chỉ cần gắn cho con người đôi cách phù hợp với trọng lượng là được mà”.
+Vậy thì, đôi cánh ấy cần có độ dài là bao nhiêu nhỉ? Theo một thuyết nọ thì nghe nói để một người nặng 60kg có thể bay lên thì độ dài đôi cánh cần thiết là khoảng 34m. Nó còn dài hơn chiều dài khi xếp 3 chiếc xe bus cỡ lớn có chiều dài 10m vào với nhau.
+Một đôi cánh lớn như thế thì con người sẽ thật khó để di chuyển phải không nào. Việc loài chim có thể điều khiển đôi cánh để phù hợp với cơ thể là bởi vì rằng cơ bắp ở ngực phải rất phát triển. Người ta cho rằng cơ bắp ở ngực của chim chiếm khoảng 35% trọng lượng cơ thể. Chính vì vậy chim có thể điều khiển cánh một cách mạnh mẽ. Hơn thế nữa, cơ thể của chim có lông ở bề mặt rất mượt mà, là kết cấu khó bị không khí cản trở.
+Nhìn vào tất cả điểm trên thì không phải chim có thể bay được đơn giản là vì có cánh mà em có thể hiểu rằng chim có kết cấu phù hợp nhất để cả cơ thể có thể bay được. Để bay lên được chim đã tiền hóa.
+Thật đáng tiếc nhưng nếu chỉ gắn thêm cánh thôi thì con người có vẻ khó có thể bay lên được.
+ĐỌC HIỂU
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 一方
+  2. 実は
+  3. ところが
+  4. なぜなら
+ĐÁP ÁN CHÍNH THỨC: 2 (実は)
+Web dịch câu hỏi: Câu "Thực ra (实は)..." mở đầu giải thích điều trước đó.
+Web lời giải ngắn: Đáp án đúng là ②: 実は. 実は: thật ra. Chọn 2.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 長さがあるのでしょう
+  2. 長さになりましたか
+  3. 長さだと言いましたか
+  4. 長さが要るのでしょう
+ĐÁP ÁN CHÍNH THỨC: 4 (長さが要るのでしょう)
+Web dịch câu hỏi: Câu hỏi/ phỏng đoán về độ dài cần có.
+Web lời giải ngắn: Đáp án đúng là ④: 長さが要るのでしょう. 長さが要るのでしょう: chắc cần độ dài như thế nào. Chọn 4.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 翼
+  2. そんなに大きな翼
+  3. こっちの翼
+  4. あのような大きな翼
+ĐÁP ÁN CHÍNH THỨC: 2 (そんなに大きな翼)
+Web dịch câu hỏi: Chỉ "đôi cánh lớn như vậy" nói ở trên.
+Web lời giải ngắn: Đáp án đúng là ②: そんなに大きな翼. そんなに大きな翼. Chọn 2.
+--- Câu 53 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. それに対して
+  2. 最近に述べたように
+  3. こうして見てみると
+  4. 最後の結論から
+ĐÁP ÁN CHÍNH THỨC: 3 (こうして見てみると)
+Web dịch câu hỏi: Khi tổng hợp, dùng cấu trúc "nhìn như thế này thì".
+Web lời giải ngắn: Đáp án đúng là ③: こうして見てみると. こうして見てみると. Chọn 3.
+--- Câu 54 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 難しそうです
+  2. 難しいからです
+  3. 難しくなってきたらしいです
+  4. 難しくなってしまうためです
+ĐÁP ÁN CHÍNH THỨC: 1 (難しそうです)
+Web dịch câu hỏi: Cuối câu nhận định: "có vẻ khó".
+Web lời giải ngắn: Đáp án đúng là ①: 難しそうです. 難しそうです. Chọn 1.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

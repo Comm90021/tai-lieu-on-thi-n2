@@ -1,0 +1,218 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2013 (n2-2013-07)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)日本の大学生はコピーをとる機会が多い。コピー代は大抵1枚10円で、決して高くはない。けれ
+ども、枚数が多いため、大学生にとってはそれなりの負担になる。コピー代が安くすめば、もう少し余裕のある学生生活が送れるかもしれない。
+このような事情を実感していた 1<u>大学生たち</u>が5人集まって、無料でコピーがとれるコピー機を
+大学に設置する会社を始め、好評を得ている。
+では、彼らはどうやってコピー代を無料にしたのか。それは、企業からの広告料を利用しようとい
+うアイデアから始まった。
+仕組みはこうだ。まず、この会社は広告を出してくれる企業を募集し、広告料をもらう。そして、
+その企業の広告をコピー用紙の裏面に印刷し、大学に設置した無料コピー機にセットする。学生がこのコピー機を使うと、コピー用紙の表には学生のとったコピーが、裏には企業の広告が載る。つまり、コピー用紙が企業の広告にもなるというわけだ。この会社は、このようにして得た広告掲載料を、無料コピー機の経費にあてているのだ。
+この仕組みは、広告を掲載する企業にとっても 2<u>利点</u>がある。学生向けの広告を、学生に対して
+のみ効果的に出せるのだ。ちらしと違って読まずに捨てられることのないコピー用紙なら、学生が広告を見る可能性が高い。実際に若者向けの商品を主力とする多くの企業が広告を載せているという。
+学生のアイデアを生かしたこのような会社は、今後も増えていくだろう。
+--- Bản dịch tiếng Việt của web ---
+Sinh viên Nhật bản có nhiều cơ hội để có thể copy. Phí copy tối thiểu là 10 yên 1 tờ, nó không hề đắt một chút nào. Thế nhưng, do số lượng tờ nhiều nên đối với sinh viên sẽ phải trả với số tiền tương xứng với nó. Nếu phí copy có thể rẻ hơn được thì còn có thể trải qua được đời sống sinh viên  dư dả hơn một chút.
+Những sinh viên đã cảm nhận được tình cảnh như thế này, có 5 người đã tập trung lại bắt đầu mở công ty thiết đặt máy copy tại trường đại học có thể copy miễn phí và đã nhận được sự khen ngợi.
+Vậy họ copy miễn phí bằng cách nào? Điều đó chính là họ bắt đầu từ một ý tưởng rằng sẽ tận dụng phí quảng cáo của doanh nghiệp. Cơ cấu chính là như thế này. Trước tiên, công ty này sẽ tập trung những doanh nghiệp cần quảng cáo rồi thu phí quảng cáo. Và in quảng cáo của doanh nghiệp đó vào mặt sau của giấy dùng cho copy, rồi đặt vào máy copy miễn phí được đặt ở trường đại học. Nếu sinh viên sử dụng máy copy này thì phần copy của sinh viên sẽ được hiện lên mặt trên và mặt dưới sẽ được đăng ở mặt sau. Tóm lại, giấy copy cũng trở thành giấy quảng cáo cho các doanh nghiệp. Công ty này khi thực hiện như vậy sẽ lấy phí đăng quảng cáo có được của doanh nghiệp để cho vào làm kinh phí của máy copy miễn phí.
+Cơ chế này thì ngay cả đối với doanh nghiệp đăng tuyển quảng cáo cũng có điểm lợi. Vì những quảng cáo hướng đến sinh viên có thể đem đến một cách hiệu quả chỉ cho đối tượng sinh viên. Nếu là giấy copy thứ khác với tờ rơi và không bao giờ có chuyện bị vứt đi mà không đọc, có khả năng cao là sinh viên sẽ đọc quảng cáo. Thực tế, có rất nhiều doanh nghiệp đang chú trọng sản phẩm hướng đến những người trẻ tuổi thì đang đăng tin quảng cáo theo hình thức này.
+Công ty áp dụng ý tưởng của sinh viên như vậy chắn hẳn trong tương lai cũng sẽ ngày càng tăng lên.
+Những sinh viên đã mở công ty với mục đích là gì?
+Cung cấp thông tin hướng đến sinh viên bằng việc copy.
+Nhận thức được việc tiếp kiệm phí copy cho sinh viên.
+Cố gắng để cho sinh viên có thể copy được nhiều.
+Giảm bớt gánh nặng về phí copy của sinh viên.
+Công ty này tại sao phí copy lại có thể được miễn phí?
+Vì phí copy đáng lẽ sinh viên phải trả thì sau đó có thể yêu cầu doanh nghiệp thanh toán với tư cách là phí quảng cáo.
+Vì được doanh nghiệp cung cấp giấy copy dùng để quảng cáo.
+Vì phí đăng tuyển quảng cáo thu từ các doanh nghiệp được sử dụng làm chi phí cho máy copy.
+Vì máy copy để in quảng cáo cho doanh nghiệp được mược từ doanh nghiệp.
+Trong đoạn văn có viết điểm lợi, vậy điểm lợi đối với doanh nghiệp được hiểu trong đoạn văn này là gì?
+Có thể tuyên truyền sản phẩm quảng bá đến những người khác thông qua sinh viên.
+Vì đối tượng nhắm đến là sinh viên nên quảng cáo sẽ đạt được hiệu quả.
+Có thể vận dụng phải ứng của sinh viên đối với quảng cáo vào việc phát triển sản phẩm sau này.
+Vì khó vứt hơn tờ rơi nên giảm được số lượt quảng cáo.
+--- Câu 60 ---
+Câu đề: 1<u>大学生たち</u>は何を目的として会社を作ったか。
+  1. 大学生向けの情報をコピーを使って提供すること
+  2. 大学生にコピー代の節約を意識してもらうこと
+  3. 大学生が多くのコピーをとれるようにすること
+  4. 大学生のコピー代の負担を少なくすること
+ĐÁP ÁN CHÍNH THỨC: 4 (大学生のコピー代の負担を少なくすること)
+Web dịch câu hỏi: Mục đích sinh viên lập công ty: giảm gánh nặng tiền photo của sinh viên.
+Web lời giải ngắn: Đáp án đúng là ④: 大学生のコピー代の負担を少なくすること. Chọn 4: 大学生のコピー代の負担を少なくすること.
+--- Câu 61 ---
+Câu đề: この会社では、どうしてコピー代を無料にできるのか。
+  1. 学生が払うべきコピー代を、広告費として後から企業に請求できるから
+  2. 広告が掲載されたコピー用紙を、企業から提供してもらえるから
+  3. 企業から受け取る広告掲載料を、コピー機の経費として使えるから
+  4. 企業の広告が描かれたコピー機を、企業から借りられるから
+ĐÁP ÁN CHÍNH THỨC: 3 (企業から受け取る広告掲載料を、コピー機の経費として使えるから)
+Web dịch câu hỏi: Có thể miễn phí vì phí quảng cáo từ doanh nghiệp được dùng làm kinh phí máy photo.
+Web lời giải ngắn: Đáp án đúng là ③: 企業から受け取る広告掲載料を、コピー機の経費として使えるから. Chọn 3: 企業から受け取る広告掲載料を、コピー機の経費として使えるから.
+--- Câu 62 ---
+Câu đề: 2<u>利点</u>とあるが、この文章からわかる企業にとっての利点は何か。
+  1. 大学生を通して、他の人にも広告商品を宣伝できる。
+  2. 対象を大学生に絞り込めるので、効果的に広告を出せる。
+  3. 広告に対する学生の反応を、今後の商品開発に生かせる。
+  4. ちらしより捨てられにくいので、広告を出す回数が減らせる。
+ĐÁP ÁN CHÍNH THỨC: 2 (対象を大学生に絞り込めるので、効果的に広告を出せる。)
+Web dịch câu hỏi: Lợi thế cho doanh nghiệp: thu hẹp đối tượng sinh viên nên quảng cáo hiệu quả.
+Web lời giải ngắn: Đáp án đúng là ②: 対象を大学生に絞り込めるので、効果的に広告を出せる。. Chọn 2: 対象を大学生に絞り込めるので、効果的に広告を出せる.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+心理学者で立正大学特任講師の内藤誼人さんも、就寝直前の勉強を勧める一人。では、日中の勉強は無駄が多いだけかというと、「そんなことはありません」と内藤さん。眠る前以外にも、記憶をするのに効率的な時間帯があることが分かっているそうです。
+以前、アメリカの教育心理学者が、小学5、6年生を対象に、記憶力や理解力が時間帯によってどう
+変わるかを調べる実験を行ったことがあります。その結果、計算や暗記などの作業効率は、午前10時と午後3時くらいがピークでした。
+午前8時の成績を100とすると、同10時に160まで上昇。その後、午後1時に98まで下がり、同
+3時には103に上がるという曲線を描いたそうです。
+「午前と午後に一度ずつ効率の上がる時間帯に、最も集中して勉強すれば効果的。もちろん個人差はある
+ので、自分のリズムをきちんと把握し、ノッている時間帯を見つけることが大切です。」
+1日に5時間勉強し、1時間に50個ずつ覚える。そんなやり方は、非効率極まりない。絶好調
+の時間帯に2倍のノルマを課し、それ以外は軽く流す。タイミングをとらえた勉強法が、記憶力を高めるのです。
+「能率の波は、自分で意識的にコントロールすることもできる。自分が勉強する時間帯に、最も頭の
+働きが良くなるよう習慣づけられればベスト」と内藤さん。タイミングを待つだけではなく、自分から作り出す「<u>攻めの姿勢</u>」が求められるのです。
+(読売新聞2011年11月18日付朝刊による)
+(注1) 就寝:寝ること (注2) 効率的な:ここでは、効果が上がりやすい (注3) 把握する:ここでは、つかむ
+(注4) ノッている:ここでは、調子が良い (注5) ~極まりない:非常に~だ (注6) 絶好調の:非常に調子が良い
+(注7) ノルマ:ここでは、しなければならない勉強の量
+--- Bản dịch tiếng Việt của web ---
+Anh Naito Yoshito – một nhà tâm lý học và là giảng viên đặc nhiệm trường đại học Rissho cũng là người khuyến khích việc học trước khi đi ngủ. Vậy, việc học vào ban ngày chỉ là sự vô ích hay sao thì anh Nai to nói ra “không phải là như vậy”. Dường như mọi người đã biết ngoài thời điểm trước khi đi ngủ thì vẫn có khoảng thời gian có hiệu quả cho việc ghi nhớ.
+Trước kia, một nhà tâm lý học giáo dục của Mỹ đã từng tiến hành thực nghiệm lấy học sinh tiểu học năm 5, năm 6 làm đối tượng điều tra xem trí nhớ và khả năng nắm bắt thay đổi như thế nào theo từng khoảng thời gian. Kết quả là, hiệu suất của việc tính toán hay ghi nhớ sẽ đạt cao nhất vào lúc khoảng 10h sáng và 3h chiều. Nếu thành tích của 8h sáng đạt 100 thì đến 10h sẽ tăng lên 160, sau đó 1h chiều giảm xuống còn 98, 3h chiều sẽ tăng lên 103 sự biến động này giống như một đường gấp khúc.
+“Nếu chúng ta tập trung học vào khoảng thời gian tăng hiệu quả vào 1 lần sáng và chiều thì sẽ đạt hiệu quả. Tất nhiên, do có sự khác biệt giữa mỗi cá nhân nên cần thiết nắm chắc nhịp điệu của bản thân, tìm ra khoảng thời gian mà trạng thái khỏe khoắn nhất.”
+1 ngày học 5 tiếng, mỗi tiếng nhớ 50 từ. Cách học như vậy vô cùng kém hiệu quả. Vào lúc trạng thái cơ thể cảm thấy khỏe khoắn nhất áp đặt bản thân học gấp 2 lần so với bình thường, và nó trôi đi nhẹ nhàng hơn như thế. Phương pháp học bằng cách nắm bắt thời điểm sẽ giúp tăng cường trí nhớ.
+Anh Naito nói rằng “Con sóng hiệu quả bản thân cũng có thể kiểm soát một cách có ý thức. Nếu chúng ta tạo thói quen sao cho đầu hoạt động tốt nhất trong khoảng thời gian bản thân học thì đó là điều tuyệt vời nhất.” Không chỉ chờ đợi thời điểm thích hợp không thôi mà chúng ta còn phải tìm kiếm “tư thế tấn công” mà bản thân mình tạo ra.
+Đối với kết quả thực nghiệm của nhà tâm lý học giáo dục của Mỹ thì đáp án nào dưới đây là phù hợp nhất.
+Thời gian càng sớm thì kết quả càng cao.
+Thời gian càng muộn thì kết quả càng cao.
+3h chiều kết quả đạt tốt hơn là 10h sáng.
+10h sáng kết quả đạt tốt hơn là 3h chiều.
+Theo đoạn văn này, phương pháp học hiệu quả là đáp án nào dưới đây?
+Tạo thói quen cho việc học hàng ngày.
+Hàng ngày cố định lượng kiến thức và thời gian học.
+Tập trung và học vào lúc trạng thái cơ thể khỏe khoắn.
+Học trong khoảng thời gian hoạt động của đầu được tốt nhất.
+“ tư thế đột phá” là cái gì?
+Cố gắng duy trì hiệu suất cao nhất có thể.
+Điều chỉnh thời gian sinh hoạt sao cho có thể hoạt động đạt hiệu suất cao nhất.
+Có gắng đạt hiệu suất cao nhất trong thời gian muốn tăng hiệu suất.
+Thay đổi sinh hoạt của bản thân sao cho sẽ đạt hiệu suất cao nhất trong ngày.
+--- Câu 63 ---
+Câu đề: アメリカの教育心理学者の実験結果について合っているのはどれか。
+  1. 時間帯が早ければ早いほど成績が上がる。
+  2. 時間帯が遅ければ遅いほど成績が上がる。
+  3. 午後3時ごろのほうが午前10時ごろより成績が良い。
+  4. 午前10時ごろのほうが午後3時ごろより成績が良い。
+ĐÁP ÁN CHÍNH THỨC: 4 (午前10時ごろのほうが午後3時ごろより成績が良い。)
+Web dịch câu hỏi: Kết quả thí nghiệm: khoảng 10 giờ sáng thành tích tốt hơn khoảng 3 giờ chiều.
+Web lời giải ngắn: Đáp án đúng là ④: 午前10時ごろのほうが午後3時ごろより成績が良い。. Chọn 4: 午前10時ごろのほうが午後3時ごろより成績が良い.
+--- Câu 64 ---
+Câu đề: この文章によると、効果的な勉強法とはどのようなものか。
+  1. 毎日勉強することを習慣づける。
+  2. 勉強の量と時間を毎日一定にする。
+  3. 調子の良い日に集中して勉強する。
+  4. 頭の働きが良くなる時間に勉強する。
+ĐÁP ÁN CHÍNH THỨC: 4 (頭の働きが良くなる時間に勉強する。)
+Web dịch câu hỏi: Cách học hiệu quả: học vào lúc đầu óc hoạt động tốt.
+Web lời giải ngắn: Đáp án đúng là ④: 頭の働きが良くなる時間に勉強する。. Chọn 4: 頭の働きが良くなる時間に勉強する.
+--- Câu 65 ---
+Câu đề: 「攻めの姿勢」とは何か。
+  1. 能率のピークをできるだけ長く保てるようにする。
+  2. 能率のピークに活動できるように生活の時間を調節する。
+  3. 能率を上げたい時間帯に能率のピークが来るようにする。
+  4. 日中に能率のピークが来るように自分の生活を変える。
+ĐÁP ÁN CHÍNH THỨC: 3 (能率を上げたい時間帯に能率のピークが来るようにする。)
+Web dịch câu hỏi: "Tư thế tấn công": làm sao đỉnh hiệu suất đến vào khung giờ muốn nâng hiệu suất.
+Web lời giải ngắn: Đáp án đúng là ③: 能率を上げたい時間帯に能率のピークが来るようにする。. Chọn 3: 能率を上げたい時間帯に能率のピークが来るようにする.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)個性の重視ということが注目されるようになって以来、「子どもの興味を尊重し、一人ひとりの子
+どもが興味を持つこと、『やってみたい』と言うことを好きにやらせることが、個性の重視である」という解釈が広がりました。しかしその結果、社会生活上のしきたりや習慣を教える機会を失ったと悩む教師と、<u>好きなことしかやりたがらない子どもをつくってしまった</u>ということはないでしょうか。個性の重視とは、「二人と同じ人間はいない、つまり人は一人ひとり異なる存在である。だから、一人ひとりが異なった興味や価値観を持つのは当然である」という考え方を肯定する人間観を意味しているのです。(中略)
+子どもの興味や関心は日々変化する可能性があります。しかし、なんらかの形でその対象を
+知る機会がなかったなら、興味を持つこともないのです。小学生はまだまだ経験の幅が狭いものです。ですから、おのずと興味や関心を持つ対象も、非常に限られた範囲のものになります。さまざまなものに興味を持つのを待つばかりでなく、興味が持てるように、さまざまな体験ができるようにすることが大切です。
+(渡辺三枝子『キャリア教育――自立していく子どもたち』による)
+(注1)しきたり:昔からの決まり (注2)なんらかの:何かの (注3)おのずと:自然と
+--- Bản dịch tiếng Việt của web ---
+Kể từ khi việc coi trọng cá tính được chú ý đến thì người ta giải thích rằng là việc chú trọng đến sở thích của trẻ nhỏ, việc mỗi đứa trẻ có một sở thích hay việc cho chúng làm những điều “muốn làm” theo ý thích đó chính là “chú trọng đến cá tính”. Tuy nhiên, kết quả của điều đó là có những giáo viên đang lo lắng rằng chẳng phải đã đánh mất đi cơ hội chỉ dạy những phong tục thói quen hay những thứ đã có từ thời xa xưa trong sinh hoạt xã hội, và tạo nên những đứa trẻ chỉ làm những điều mình thích. Việc chú trọng đến cá tính được định nghĩa theo nhân sinh quan của con người khẳng định cách suy nghĩ rằng là “sẽ không có 2 người giống nhau, tóm lại con người tồn tại mỗi một người là khác nhau. Chính vì vậy, việc mỗi người có những sở thích và giá trị quan khác là điều hiển nhiên.”
+Mối quan tâm và sở thích của trẻ có khả năng thay đổi theo từng ngày. Tuy nhiên, nếu không có cơ hội được biết đến đối tượng theo một hình thức nào đó thì cũng có thể sẽ không có sở thích. Học sinh tiểu học thì vẫn là những đứa trẻ còn ít được trải nghiệm. Vì thế, ngay cả những đối tượng có sở thích và mối quan tâm một cách tự nhiên cũng sẽ trở thành những đứa trẻ trong phạm vi bị giới hạn rất nhiều. Đừng nên chỉ chờ đợi việc có sở thích ở nhiều thứ khác nhau mà cần cố gắng sao cho có thể trải nghiệm được nhiều thứ để có được sở thích.
+Trong đoạn văn có ghi tạo lên những đứa trẻ chỉ làm những điều mình thích, tác giả cho rằng nguyên nhân đó là do đâu?
+Vấn đề được giải thích khác với việc chú trọng cá tính.
+Vấn đề được chú ý là việc chú trọng cá tính.
+Vấn đề giải thích về ý nghĩa của cá tính không được quyết định.
+Vấn đề giáo viên không dạy những quy tắc trong cuộc sống xã hội.
+Theo tác giả thì việc chú trọng đến cá tính của trẻ là điều như thế nào?
+Cho làm những điều mình muốn một cách tự do.
+Tôn trọng từng sở thích và giá trị quan của con.
+Đánh giá cao mặt tốt hơn so với những đứa trẻ khác.
+Nên khác hơn nhiều so với người khác.
+Về giáo dục trẻ, tác giả muốn nói điều gì?
+Vì sở thích hay mối quan tâm của trẻ dễ thay đổi nên cần chú ý và quan sát kỹ.
+Cần cho con có cơ hội trải nghiệm nhiều thứ để mở rộng sở thích hay mối quan tâm.
+Nên chú trọng đến tính tự chủ của trẻ và đợi chúng tự tìm ra sở thích hay mối quan tâm mới.
+Nên chú ý đến sở thích hay mối quan tâm mà trẻ đã tìm thấy, tập trung vào những thứ đó và cho chúng trải nghiệm.
+--- Câu 66 ---
+Câu đề: <u>好きなことしかやりたがらない子どもをつくってしまった</u>とあるが、筆者はどこにその原因があると考えているか。
+  1. 個性の重視ということが間違って解釈されている点
+  2. 個性の重視ということが注目されている点
+  3. 個性の意味についての解釈が定まっていない点
+  4. 教師が社会生活上のルールを教えていない点
+ĐÁP ÁN CHÍNH THỨC: 1 (個性の重視ということが間違って解釈されている点)
+Web dịch câu hỏi: Nguyên nhân: quan niệm coi trọng cá tính bị hiểu sai.
+Web lời giải ngắn: Đáp án đúng là ①: 個性の重視ということが間違って解釈されている点. Chọn 1: 個性の重視ということが間違って解釈されている点.
+--- Câu 67 ---
+Câu đề: 筆者は、子どもの個性を重視するとはどのようなことだと言っているか。
+  1. それぞれの望むことを自由にさせる。
+  2. それぞれの興味や価値観を尊重する。
+  3. 他人より優れた点を高く評価する。
+  4. 他人との違いが大きいほうがよいとする。
+ĐÁP ÁN CHÍNH THỨC: 2 (それぞれの興味や価値観を尊重する。)
+Web dịch câu hỏi: Coi trọng cá tính là tôn trọng hứng thú và giá trị quan của từng em.
+Web lời giải ngắn: Đáp án đúng là ②: それぞれの興味や価値観を尊重する。. Chọn 2: それぞれの興味や価値観を尊重する.
+--- Câu 68 ---
+Câu đề: 子どもの教育について、筆者が言いたいことは何か。
+  1. 子どもの興味や関心は変わりやすいので、注意深く観察することが必要だ。
+  2. 子どもの興味や関心が広がるように、多様な体験の機会を与えることが重要だ。
+  3. 子どもの自主性を尊重し、自身で新しい興味や関心を見つけ出すのを待つべきだ。
+  4. 子ども自身が見つけた興味や関心に注目し、それを集中して経験させたほうがよい。
+ĐÁP ÁN CHÍNH THỨC: 2 (子どもの興味や関心が広がるように、多様な体験の機会を与えることが重要だ。)
+Web dịch câu hỏi: Giáo dục: cho trẻ nhiều cơ hội trải nghiệm đa dạng để mở rộng hứng thú.
+Web lời giải ngắn: Đáp án đúng là ②: 子どもの興味や関心が広がるように、多様な体験の機会を与えることが重要だ。. Chọn 2: 子どもの興味や関心が広がるように、多様な体験の機会を与えることが重要だ.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

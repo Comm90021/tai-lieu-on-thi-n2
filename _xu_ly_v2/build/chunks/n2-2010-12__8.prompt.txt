@@ -1,0 +1,174 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2010 (n2-2010-12)
+
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+どうしても解けないでいた問題を先に解いた人から言われ、それだったら、自分の方が経験が豊富だし、知識があるし、「<u>俺にもできたはずなのに..</u>.」と悔しい思いをすることがある。アイデアにしても、「このぐらいのアイデアだったら、自分が考えついてもおかしくないのに」と思うことは結構、多いものである。
+記憶力には、覚える力と引き出す力の二つがある。いくら覚えても、それを引き出せなければ役に立たない。しかし、覚えていないものは引き出しようがない。つまり、その両方を鍛えないと、記憶力は生きてこないのである。(中略)
+コンピュータは一人の人が覚えきれない、そもそも普通なら出会うこともない膨大な情報を記憶しており、われわれはそれを検索エンジンによって、検索し引き出せる。しかし、人がある問題解決をしている時は、そうしてコンピュータから引き出した知識が、短期間にせよ自分の頭の中に、それまで持っていた知識とともに記憶構成されなければ役に立たない。
+コンピュータがいくら豊富な知識を内蔵していても、人間自身がそうして検査した知識を、覚え、関連付け、再び引き出すという訓練をしていなければ、宝の持ち腐れである。では、どうしたら、そういう関連して引き出せる記憶とすることができるか?
+記憶力を鍛えるいろいろな本が書かれているが、残念ながら、私には特効薬があるとは思えない。
+が、まず、覚える時に、理解して覚えることである。理解して覚えたことは正しく出てくる。例えば、問題を解くときでも、「あ、これは昨年解いた問題と似た問題だ」と気がついてすらすら解けることがある。しかし、昨年解いた問題をしっかりと理解していないと、関係がわからないために脳の中で連結することができないのだ。うろ覚えではどこかに穴ができて、後で活用することができない。
+次に、どんなことを読んだり聞いたりしても、自分の知っていること、経験したこととの関連を思い浮かべることだ。いつも、「もしそうなら」とその役立ち方について想像を膨らませながら新しい知識を覚えることである。それが知識への感受性を高める。
+記憶をアイデアや創造という問題解決に生かすためには、一つ一つを覚える時に、「わかった」と「もしそうなら」からスタートすることであろうか。
+(金出武雄「素人のように考え、玄人として実行する一問題解決のメタ技術」による)
+(注1)内蔵する:その中に持っている
+(注2)宝の持ち腐れである:せっかくいいものでも無駄になってしまう。
+(注3)連結する:結びつける
+(注4)うろ覚え:はっきりと覚えていないこと (注5)感受性 :物を感じ取る力
+--- Bản dịch tiếng Việt của web ---
+Khi bị người giải được trước một bài toán mình mãi không giải được nói, rồi nghĩ mình kinh nghiệm, kiến thức hơn, ta tiếc nuối: "Mình cũng làm được mà...". Với ý tưởng cũng vậy, "ý tưởng cỡ này thì mình nghĩ ra cũng chẳng lạ" là cảm giác khá thường gặp.
+Trí nhớ có hai sức mạnh: sức nhớ và sức lấy ra. Nhớ nhiều mà không lấy ra được thì vô ích. Nhưng không nhớ thì không thể lấy ra. Phải rèn cả hai thì trí nhớ mới sống.
+Máy tính nhớ lượng thông tin khổng lồ mà một người không thể nhớ hết, bình thường cũng không gặp, và ta tìm, lấy ra bằng công cụ tìm kiếm. Nhưng khi giải quyết vấn đề, kiến thức lấy từ máy tính phải được cấu trúc lại trong đầu cùng kiến thức đã có, dù trong thời gian ngắn, thì mới có ích. Dù máy tính chứa nhiều kiến thức, nếu bản thân con người không luyện nhớ, liên kết và lấy lại thì như "của quý để mục". Vậy làm sao để có ký ức liên quan và lấy ra được?
+Có nhiều sách rèn trí nhớ nhưng tiếc là tôi không nghĩ có thuốc đặc trị. Trước hết khi nhớ phải hiểu rồi mới nhớ. Điều hiểu rồi nhớ sẽ ra chính xác. Ví dụ khi giải bài, nhận ra "bài này giống bài năm ngoái" thì giải trơn tru. Nhưng nếu không hiểu chắc bài năm ngoái thì không thấy mối liên hệ, không nối được trong não. Nhớ mơ hồ thì sẽ có lỗ hổng, sau này không dùng được.
+Tiếp theo, dù đọc hay nghe gì cũng liên tưởng đến điều mình biết, mình trải qua. Luôn tưởng tượng về tác dụng "nếu vậy thì" khi nhớ kiến thức mới. Điều đó nâng độ nhạy với kiến thức. Để dùng trí nhớ vào ý tưởng, sáng tạo, khi nhớ từng thứ hãy xuất phát từ "hiểu rồi" và "nếu vậy thì". (Kanade Takeo)
+--- Câu 71 ---
+Câu đề: 筆者は「<u>俺にもできたはずなのに.</u>..」と述べているが、できなかった理由をどのように考えているか。
+  1. 自分が記憶した方法がその問題の解決に合うものではなかったから。
+  2. 自分の今までの経験や知識をその問題と関連付けられなかったから。
+  3. 自分の方が経験や知識があると思っていたが実際はそうではなかったから。
+  4. 自分では記憶したつもりでいたことが情報として蓄積されていなかったから。
+ĐÁP ÁN CHÍNH THỨC: 2 (自分の今までの経験や知識をその問題と関連付けられなかったから。)
+Web dịch câu hỏi: Không làm được vì không liên kết được kinh nghiệm, kiến thức cũ với vấn đề.
+Web lời giải ngắn: Đáp án đúng là ②: 自分の今までの経験や知識をその問題と関連付けられなかったから。. Chọn 2: 自分の今までの経験や知識をその問題と関連付けられなかったから.
+--- Câu 72 ---
+Câu đề: 筆者はコンピュータの例をあげて何を言おうとしているのか。
+  1. 人間ひとりひとりが持つ情報量はコンピュータの持つ情報量を到底超えることができない。
+  2. 人間ひとりひとりが持つ記憶力は情報量の豊富なコンピュータを利用することでさらに生かせる。
+  3. 人間が問題を解決する過程は、コンピュータが膨大なデータから必要な情報を引き出す過程と同じだ。
+  4. 人間が問題を解決するにはコンピュータのように知識や情報を持っているだけでは不十
+ĐÁP ÁN CHÍNH THỨC: 4 (人間が問題を解決するにはコンピュータのように知識や情報を持っているだけでは不十)
+Web dịch câu hỏi: Ví dụ máy tính: chỉ có kiến thức, thông tin như máy tính thì chưa đủ để giải quyết vấn đề.
+Web lời giải ngắn: Đáp án đúng là ④: 人間が問題を解決するにはコンピュータのように知識や情報を持っているだけでは不十. Chọn 4: 人間が問題を解決するにはコンピュータのように知識や情報を持っているだけでは不十分だ.
+--- Câu 73 ---
+Câu đề: 筆者は記憶力を鍛えるにはどうすればよいと述べているか。
+  1. 新しい知識を理解して覚え、自分が知っていることと関連させる。
+  2. 自分がこれまでに経験したことや膨大な情報をしっかり理解する。
+  3. 新しい問題を繰り返し解いて、自分の理解を確認しながら定着させる。
+  4. 自分が考え付いたアイデアを情報として蓄え、必要な時に引き出す。
+ĐÁP ÁN CHÍNH THỨC: 1 (新しい知識を理解して覚え、自分が知っていることと関連させる。)
+Web dịch câu hỏi: Rèn trí nhớ: hiểu khi nhớ kiến thức mới và liên hệ với điều mình biết.
+Web lời giải ngắn: Đáp án đúng là ①: 新しい知識を理解して覚え、自分が知っていることと関連させる。. Chọn 1: 新しい知識を理解して覚え、自分が知っていることと関連させる.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 次のページは、留学生のための就職セミナーの案内である。下の問いに対する答えとして最も良いものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 13) tiếng Nhật ===
+た、企業の担当者から具体的な業務内容について直接聞くこともできます。日本での就職を考えている人は積極的に参加してください。
+日時:平成22年11月30日(火)10:00-15:00
+参加企業:金融・小売業・情報・通信・貿易・商社など20社
+対象:平成24年3月までに卒業予定の本学留学生
+プログラム:
+第1部 日本での就職活動の進め方について(講師:本学就職担当者)
+就職活動のマナー、履歴書の書き方、ビザの変更に関する諸手続きなど
+第2部 合同企業説明会(講師:各企業採用担当者)
+各企業の事業内容、採用方針など(質問は第3部で受ける)
+第3部 個別相談
+1各企業の採用担当者による業務説明
+個別の質問を希望する者は、休憩時間を利用してあらかじめ質問用紙に記入しておくこと。用紙は会場受け付にあります。
+2本学の就職担当者による履歴書の書き方指導
+履歴書の書き方指導を希望する者は、自分で書いた履歴書を持参すること*12とも申込不要時間と会場:
+___
+時間 会場
+___
+第1部 10:00-10:50 7号館1階大講義室
+___
+第2部 11:00-11:50 7号館1階大講義室
+___
+休憩 12:00-13:00
+_____
+金融・小売り業関係企業 7号館2階201
+__
+情報・通信関係企業 7号館2階202
+___
+第3部 13:00-15:00
+貿易・商社関係企業 7号館2階203
+__
+履歴書の書き方指導 7号館2階204
+_____
+注意事項:服装はスーツとし、筆記用具を持参すること。
+第1部、第2部では、途中入場・退場をしないこと。問い合わせ:就職課 山田(01-2345-6789)
+--- Bản dịch tiếng Việt của web ---
+“Hội thảo tìm kiếm việc làm cho du học sinh” của trường đại học Touzai.
+Trong buổi hội thảo này chúng ta sẽ học về những thông tin cần thiết hay cách ứng sử trong hoạt động tìm kiếm việc làm tại Nhật. Ngoài ra, có thể nghe trực tiếp cụ thể nội dung công việc từ những người phụ trách của doanh nghiệp. Những bạn có suy nghĩ tìm kiếm việc làm tại Nhật hãy tham gia hội thảo một cách tích cực.
+Ngày giờ: 10:00 – 15:00 ngày 30/11/2010
+Doanh nghiệp tham dự: tài chính – doanh nghiệp bán lẻ-thông tin-truyền thông-ngoại thương- thương mại khoảng 20 công ty.
+Đối tượng: Du học sinh của trường dự định tốt nghiệp đến tháng 4 năm 2012.
+Chương trình:
+Phần 1: phương pháp thúc đẩy hoạt động tìm tiếm việc làm tại Nhật (người thuyết trình: người phụ trách tìm kiếm việc làm tại Nhật)
+Nội dung: ứng xử trong hoạt động tìm kiếm việc làm, cách viết sơ yếu lý lịch, các thủ tục liên quan đến gia hạn visa
+Phần 2: Hội thuyết trình của các doanh nghiệp (người thuyết trình: người phụ trách tuyển dụng của các doanh nghiệp)
+Nội dung: nội dung công việc của doanh nghiệp, phương châm tuyển dụng (tiếp nhận câu hỏi ở phần 3).
+Phần 3: Cuộc trao đổi cá nhân
+Hướng dẫn công việc từ người phụ trách tuyển dụng của các doanh nghiệp.
+Học sinh có những câu hỏi riêng phải ghi vào phiếu ghi câu hỏi trong lúc giải lao. Tờ phiếu đó có ở quầy lễ tân của hội trường.
+Hướng dẫn viết sơ yếu lý lịch từ người phụ trách tìm kiếm việc làm của trường.
+Học sinh có nguyện vọng hướng dẫn viết sơ yếu lý lịch thì khi đến phải mang theo bản sơ yếu lý lịch của mình.  ※ ①，② không cần thiết phải đăng ký.
+Thời gian và địa điểm
+Hạng mục chú ý: Trang phục là đồ vét, mang theo dụng cụ viết.
+Phần 1, 2: trong giờ không được rời khỏi phòng
+Liên hệ: Anh Yamada phòng ban tìm kiếm việc làm (01-2345-6789)
+74. Du học sinh Ly có nguyện vọng tìm kiếm việc làm đến những doanh nghiệp có liên quan đến máy tính Nhật Bản. Cô ấy muốn đặt câu hỏi với người phụ trách tuyển dụng tại hội thảo vậy cô ấy phải làm thế nào?
+1. Sau khi đăng ký trao đổi cá nhân, 11:00 đến phòng học lớn tầng 1 tòa nhà số 7 .
+2. Sau khi đăng ký trao đổi cá nhân, 13:00 đến phòng 202 tầng 2 tòa nhà số 7.
+3. Sau khi điền câu hỏi vào tờ phiếu câu hỏi, 11:00 đến phòng học lớn tầng 1 tòa nhà số 7.
+4. Sau khi điền câu hỏi vào tờ phiếu câu hỏi, 13:00 đến phòng 202 tầng 2 tòa nhà số 7.
+75. Những người tham gia vào hội thảo lần này ngày hôm đó sẽ phải làm như thế nào?
+1. Nhất định phải mang theo sơ yếu lý lịch.
+2. Nhất định phải mặc vét.
+3. Nhất định phải nhận phiếu câu hỏi ở quầy lễ tân.
+4. Nhất định phải tham gia tất cả chương trình.
+--- Câu 74 ---
+Câu đề: 留学生のリーさんは、日本のコンピュータ関連の企業への就職を希望している。このセミナー
+では企業の採用担当者に質問をしたいと思っている。リーさんは当日どうすればいいか。
+  1. 個別相談の申し込みをした上で、11:00に7号館の1階大講義室に行く。
+  2. 個別相談の申し込みをした上で、13:00に7号館の2階202に行く。
+  3. 質問用紙に質問を記入した上で、11:00に7号館の1階大講義室に行く。
+  4. 質問用紙に質問を記入した上で、13:00に7号館の2階202に行く。
+ĐÁP ÁN CHÍNH THỨC: 4 (質問用紙に質問を記入した上で、13:00に7号館の2階202に行く。)
+Web dịch câu hỏi: Lee muốn hỏi nhân viên tuyển dụng: ghi câu hỏi vào phiếu và đến phòng chỉ định lúc 13:00.
+Web lời giải ngắn: Đáp án đúng là ④: 質問用紙に質問を記入した上で、13:00に7号館の2階202に行く。. Chọn 4: 質問用紙に質問を記入した上で、13:00に7号館の2階202に行く.
+--- Câu 75 ---
+Câu đề: このセミナーの参加者は当日どうしなければならないか。
+  1. 履歴書を必ず持参しなければならない。
+  2. スーツを必ず着ていかなければならない。
+  3. 受け付で質問用紙を必ずもらわなければならない。
+  4. すべてのプログラムに必ず参加しなければならない。
+ĐÁP ÁN CHÍNH THỨC: 2 (スーツを必ず着ていかなければならない。)
+Web dịch câu hỏi: Người tham dự phải nhận phiếu câu hỏi ở quầy lễ tân.
+Web lời giải ngắn: Đáp án đúng là ②: スーツを必ず着ていかなければならない。. Chọn 3: 受け付で質問用紙を必ずもらわなければならない.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

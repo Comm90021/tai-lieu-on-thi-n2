@@ -1,0 +1,29 @@
+/* player.css — giao diện N2Player. Dùng token của base.css. */
+.n2p { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+.n2p-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.n2p-row2 { flex-wrap: nowrap; gap: 12px; }
+.n2p-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 8px;
+  padding: 6px 12px; cursor: pointer; font-size: .9rem; line-height: 1.2; min-height: 36px; }
+.n2p-btn:hover { background: var(--accent-soft); }
+.n2p-btn[hidden] { display: none; }
+.n2p-play { background: var(--accent); border-color: var(--accent); color: #fff; width: 52px; font-size: 1.15rem; }
+.n2p-play:hover { background: var(--accent); filter: brightness(1.1); }
+.n2p-btn.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.n2p-bar { position: relative; flex: 1; height: 14px; background: var(--surface-2); border-radius: 7px; cursor: pointer;
+  touch-action: none; border: 1px solid var(--border); overflow: hidden; min-width: 80px; }
+.n2p-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); width: 0; opacity: .85; }
+.n2p-gapzone { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(45deg, var(--warn-soft), var(--warn-soft) 4px, transparent 4px, transparent 8px); display: none; }
+.n2p-loop { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--warn) 28%, transparent); display: none; }
+.n2p-mk { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--warn); display: none; }
+.n2p-time { font-variant-numeric: tabular-nums; font-size: var(--fs-small); color: var(--muted); white-space: nowrap; min-width: 84px; text-align: right; }
+.n2p-track { color: var(--muted); font-size: var(--fs-small); margin-left: auto; }
+.n2p-msg { font-size: var(--fs-small); color: var(--muted); }
+.n2p-msg.err { color: var(--bad); background: var(--bad-soft); border-radius: 6px; padding: 4px 10px; }
+.n2p-skip.on { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+@media (max-width: 760px) {
+  .n2p { padding: 8px 10px; }
+  .n2p-btn { padding: 6px 9px; min-height: 40px; }
+  .n2p-track { margin-left: 0; }
+}
+@media print { .n2p { display: none !important; } }

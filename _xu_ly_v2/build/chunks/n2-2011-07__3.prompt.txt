@@ -1,0 +1,133 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2011 (n2-2011-07)
+
+##### Mondai 5: 言い換え類義 / Từ đồng nghĩa
+Lời dẫn: ____の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。
+--- Câu 23 ---
+Câu đề: この<u>ブーム</u>は長くは続かないだろう。
+  1. 効果
+  2. 状態
+  3. 流行
+  4. 緊張
+ĐÁP ÁN CHÍNH THỨC: 3 (流行)
+Web dịch câu hỏi: 23.  Sự thịnh hành này có lẽ không được lâu
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 24 ---
+Câu đề: この作業は<u>慎重</u>にやってください。
+  1. 急いで
+  2. 絶対忘れずに
+  3. 静かに
+  4. 十分注意して
+ĐÁP ÁN CHÍNH THỨC: 4 (十分注意して)
+Web dịch câu hỏi: 24. Việc này xin hãy làm một cách thận trọng
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 25 ---
+Câu đề: シャツが<u>ちぢんで</u>しまった。
+  1. 小さくなって
+  2. 古くなって
+  3. 汚れて
+  4. 破れて
+ĐÁP ÁN CHÍNH THỨC: 1 (小さくなって)
+Web dịch câu hỏi: 25. Áo sơ mi bị co lại mất rồi
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 26 ---
+Câu đề: 宿題のレポートは<u>ほぼ</u>終わった。
+  1. すべて
+  2. すぐに
+  3. だいたい
+  4. やっと
+ĐÁP ÁN CHÍNH THỨC: 3 (だいたい)
+Web dịch câu hỏi: 26. Báo cáo bài tập về nhà đã xong một cách đại khái
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 27 ---
+Câu đề: 来週は天気が<u>回復</u>するそうだ。
+  1. あまり変わらない
+  2. 変わりやすい
+  3. よくなる
+  4. 悪くなる
+ĐÁP ÁN CHÍNH THỨC: 3 (よくなる)
+Web dịch câu hỏi: 27. Tuần sau thời tiết có vẻ tốt.
+Web lời giải ngắn: Đáp án đúng là ③.
+##### Mondai 6: 用法 / Cách dùng từ
+Lời dẫn: 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 28 ---
+Câu đề: 方針
+  1. 台風の<u>方針</u>がそれたので、特に被害は出なかった。
+  2. 私の今年の<u>方針</u>は漢字を600字覚えることだ。
+  3. この料理を作る<u>方針</u>を教えてください。
+  4. 教育に関する政府の<u>方針</u>が大きく変わった。
+ĐÁP ÁN CHÍNH THỨC: 4 (教育に関する政府の<u>方針</u>が大きく変わった。)
+Web dịch câu hỏi: 方針 là phương châm. Câu đúng: "Phương châm năm nay của tôi là nhớ 600 chữ Hán."
+Web lời giải ngắn: Đáp án đúng là ④: 教育に関する政府の方針が大きく変わった。. 方針（ほうしん）: phương châm, đường lối. Dùng đúng ở ②.
+--- Câu 29 ---
+Câu đề: 範囲
+  1. この町は川によって二つの<u>範囲</u>に分かれている。
+  2. この会社は新しい<u>範囲</u>に進出した。
+  3. 明日は広い<u>範囲</u>で強い雨が降るでしょう。
+  4. 家から駅までの<u>範囲</u>は2キロぐらいだ。
+ĐÁP ÁN CHÍNH THỨC: 3 (明日は広い<u>範囲</u>で強い雨が降るでしょう。)
+Web dịch câu hỏi: 範囲 là phạm vi. Câu đúng: "Ngày mai mưa mạnh ở phạm vi rộng."
+Web lời giải ngắn: Đáp án đúng là ③: 明日は広い範囲で強い雨が降るでしょう。. 範囲（はんい）: phạm vi. Đúng ở ③.
+--- Câu 30 ---
+Câu đề: せめて
+  1. その店のセーターはせめて1万円はするだろう。
+  2. 今からタクシーに乗っても、<u>せめて</u>10時には着けない。
+  3. 京都に行くなら、<u>せめて</u>1泊はしたい。
+  4. 先週のテストは自信がなかったが、<u>せめて</u>50点は取れた。
+ĐÁP ÁN CHÍNH THỨC: 3 (京都に行くなら、<u>せめて</u>1泊はしたい。)
+Web dịch câu hỏi: せめて là "ít nhất". Câu đúng: "Đi Kyoto thì ít nhất cũng muốn ở lại 1 đêm."
+Web lời giải ngắn: Đáp án đúng là ③: 京都に行くなら、せめて1泊はしたい。. せめて: ít nhất thì. Đúng ở ③.
+--- Câu 31 ---
+Câu đề: 利益
+  1. ジョギングは健康の<u>利益</u>になる。
+  2. この値段で売ったら、店の<u>利益</u>はほとんどない。
+  3. かぜ薬を飲んだが、<u>利益</u>が感じられない。
+  4. バスの<u>利益</u>は、新幹線よりも料金が安いことだ。
+ĐÁP ÁN CHÍNH THỨC: 2 (この値段で売ったら、店の<u>利益</u>はほとんどない。)
+Web dịch câu hỏi: 利益 là lợi nhuận. Câu đúng: "Bán giá này thì cửa hàng hầu như không có lợi nhuận."
+Web lời giải ngắn: Đáp án đúng là ②: この値段で売ったら、店の利益はほとんどない。. 利益（りえき）: lợi nhuận. Đúng ở ②.
+--- Câu 32 ---
+Câu đề: かなう
+  1. 苦労が<u>かない</u>、彼は俳優として成功をおさめた。
+  2. 天気予報が<u>かない</u>、今日は一日中快晴だった。
+  3. 準備を重ねてきたイベントが無事<u>かなった</u>。
+  4. 自分の店を持つという夢が、とうとう<u>かなった</u>。
+ĐÁP ÁN CHÍNH THỨC: 4 (自分の店を持つという夢が、とうとう<u>かなった</u>。)
+Web dịch câu hỏi: かなう là thành hiện thực, ứng nghiệm. Câu đúng: "Muốn có tiệm riêng, ước mơ đã thành."
+Web lời giải ngắn: Đáp án đúng là ④: 自分の店を持つという夢が、とうとうかなった。. かなう: thành hiện thực. Đúng ở ④.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

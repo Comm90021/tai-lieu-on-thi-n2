@@ -1,0 +1,178 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2013 (n2-2013-07)
+
+##### Mondai 3: 語形成 / Tạo từ ghép
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4・から一つ選びなさい。
+--- Câu 11 ---
+Câu đề: 初めて出た大会で( )決勝まで進むことができた。
+  1. 前
+  2. 副
+  3. 次
+  4. 準
+ĐÁP ÁN CHÍNH THỨC: 4 (準)
+Web dịch câu hỏi: Tôi đã có thể tiến đến trận bán kết của đại hội mà lần đầu tiên tham dự.
+Web lời giải ngắn: 準決勝 じゅんけっしょう「CHUẨN QUYẾT THẮNG」Trận bán kết
+前 ぜん「TIỀN」trước / 次 つぎ「THỨ」tiếp theo / 副 ふく「PHÓ」phụ, phó
+--- Câu 12 ---
+Câu đề: このレストランは、いつも親子( )の客で込んでいる。
+  1. 添え
+  2. 連れ
+  3. 伴い
+  4. 付き
+ĐÁP ÁN CHÍNH THỨC: 2 (連れ)
+Web dịch câu hỏi: Nhà hàng này do khách dẫn cả con đến nên lúc nào cũng đông.
+Web lời giải ngắn: 親子連れ つれ「LIÊN」 đưa đi cùng, dẫn theo
+伴い ともない「BẠN」Đồng hành, đi kèm,cùng với đó / 付き つき「PHÓ」đính kèm
+添える そえる「THIÊM」Thêm vào; đính thêm; kèm theo
+--- Câu 13 ---
+Câu đề: 日当たりが悪いので、この部屋は昼でも( )暗い。
+  1. 浅
+  2. 軽
+  3. 薄
+  4. 弱
+ĐÁP ÁN CHÍNH THỨC: 3 (薄)
+Web dịch câu hỏi: Do ít có ánh sáng mặt trời nên căn phòng này ngay cả buổi chưa cũng tối sầm.
+Web lời giải ngắn: 薄暗い うすぐらい「BẠC ÁM」Hơi âm u; không sáng lắm; tối mờ
+浅 - THIỂN, TIÊN Nông / 軽 KHINH Nhẹ / 弱 NHƯỢC yếu
+--- Câu 14 ---
+Câu đề: 子供が風邪( )なので、今日は学校を休ませることにした。
+  1. 気味
+  2. 具合
+  3. 寄り
+  4. 向き
+ĐÁP ÁN CHÍNH THỨC: 1 (気味)
+Web dịch câu hỏi: Vì đứa nhỏ có vẻ hơi sốt nên hôm nay đã quyết định cho nó nghỉ học.
+Web lời giải ngắn: 気味 きみ, ぎ み「KHÍ VỊ」V(bỏます)・N + ぎみ:cảm giác như....; có vẻ, có triệu chứng
+具合 ぐあい「CỤ HỢP」tình trạng; điều kiện sức khoẻ….
+向き むき「HƯỚNG」N+ 向き: phù hợp với N (phạm vi rộng)
+N+向け: dành cho N (chỉ N mà thôi, phạm vi hẹp)
+寄り より「KÍ」〜寄り:từ〜 (VD : り:từ đằng trước/ 南寄り:từ phía Nam)
+--- Câu 15 ---
+Câu đề: 食器( )は、この箱に詰めてください。
+  1. 型
+  2. 種
+  3. 属
+  4. 類
+ĐÁP ÁN CHÍNH THỨC: 4 (類)
+Web dịch câu hỏi: Đồ dụng cụ nấu ăn hãy dồn hết vào thùng này.
+Web lời giải ngắn: 類 るい「LOẠI」Loại; chủng loại
+型 かた「HÌNH」khuôn; mẫu / 種 たね「CHỦNG」hạt; nguồn gốc; nguyên liệu; chủ đề
+属 ぞく「CHÚC」N に属する thuộc N
+##### Mondai 4: 文脈規定 / Điền từ theo ngữ cảnh
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 16 ---
+Câu đề: 駅前を歩いていたら、テレビのリポーターに突然( )インタビューを受けた。
+  1. 聞き取られて
+  2. 呼び止められて
+  3. 問い合わせられて
+  4. 見分けられて
+ĐÁP ÁN CHÍNH THỨC: 2 (呼び止められて)
+Web dịch câu hỏi: Lúc tôi đi bộ trước nhà ga đột nhiên bị phóng viên truyền hình gọi lại phỏng vấn.
+Web lời giải ngắn: 呼び止める よびとめる Gọi quay lại, gọi lại
+聞き取る ききとる「VĂN THỦ」nghe hiểu, tiếp thu
+問い合わせる といあわせる Hỏi ( mang tính chất nhờ tư vấn qua thiết bị nào đó)
+見分ける みわける「KIẾN PHÂN」Phân biệt; làm rõ (cái đúng cái sai, mặt xấu mặt tốt...)
+--- Câu 17 ---
+Câu đề: 明日のハイキングは午前10時集合、午後4時( )の予定です。
+  1. 解散
+  2. 解放
+  3. 退出
+  4. 退場
+ĐÁP ÁN CHÍNH THỨC: 1 (解散)
+Web dịch câu hỏi: Cuộc đi bộ đường dài ngày mai dự định sẽ tập trung vào 10 sáng và giải tán vào lúc 4 giờ.
+Web lời giải ngắn: 解散 かいさん「GIẢI TÁN」giải tán; giải thể
+解放 かいほう「GIẢI PHÓNG」giải thoát; giải phóng
+退出 たいしゅつ「THỐI XUẤT」ra khỏi; rời khỏi; thoát ra
+退場 たいじょう「THỐI TRÀNG」 Sự rời khỏi sân thi đấu, sàn đấu, hội trường...
+--- Câu 18 ---
+Câu đề: 司会をしてくれる人がいると、話し合いが( )進む。
+  1. シンプルに
+  2. スムーズに
+  3. ソフトに
+  4. クリアに
+ĐÁP ÁN CHÍNH THỨC: 2 (スムーズに)
+Web dịch câu hỏi: Nếu có người dẫn chương trình thì cuộc thảo luận sẽ diễn ra trôi chảy.
+Web lời giải ngắn: スムーズ =  円滑(えんかつ) trôi chảy; mượt mà; trơn tru
+シンプル đơn giản / ソフト nhẹ; xốp; mềm / クリア xoá; rõ ràng
+--- Câu 19 ---
+Câu đề: 転校する日はクラスのみんなと分かれるのが( )、涙が止まらなかった。
+  1. にくくて
+  2. つらくて
+  3. 痛ましくて
+  4. 重苦しくて
+ĐÁP ÁN CHÍNH THỨC: 2 (つらくて)
+Web dịch câu hỏi: Vào ngày chuyển trường việc phải xa rời các bạn trong lớp thật là buồn bã nên không cầm được nước mắt.
+Web lời giải ngắn: 辛い つらい「TÂN」 đau đớn; khó khăn; khổ sở
+重苦 じゅうく「TRỌNG KHỔ」đau khổ dữ dội / 憎い にくい「TĂNG」căm ghét
+痛ましい いたましい「THỐNG」thương tâm; đau đớn; đáng tiếc; buồn thương
+Nếu những việc bản thân mình đã làm được đánh giá là tốt thì động lực làm việc cũng sẽ tăng lên. (4) 意欲 いよく「Ý DỤC」mong muốn; động lực…
+活気 かっき「HOẠT KHÍ」hoạt bát; sôi nổi; sức sống
+意図 いと「Ý ĐỒ」mục đích; ý đồ; ý định / 根気 こんき「CĂN KHÍ」sự kiên nhẫn
+--- Câu 20 ---
+Câu đề: 自分のやったことがきちんと評価されると、仕事への( )も高まる。
+  1. 活気
+  2. 根気
+  3. 意図
+  4. 意欲
+ĐÁP ÁN CHÍNH THỨC: 4 (意欲)
+Web dịch câu hỏi: Khi việc mình làm được đánh giá đúng thì ý chí (động lực) làm việc cũng tăng.
+Web lời giải ngắn: Đáp án đúng là ④: 意欲. 意欲（いよく）: ý chí, động lực. 活気: sinh khí; 根気: kiên nhẫn; 意図: ý đồ.
+--- Câu 21 ---
+Câu đề: 試験が近くなってきたので、アルバイトはやめて、勉強に( )することにした。
+  1. 特定
+  2. 統一
+  3. 専念
+  4. 注目
+ĐÁP ÁN CHÍNH THỨC: 3 (専念)
+Web dịch câu hỏi: Vì kỳ thi sắp đến gần nên tôi quyết định dừng công việc làm thêm để chú tâm học hành.
+Web lời giải ngắn: 専念 せんねん「CHUYÊN NIỆM」 say mê; tập trung; chuyên tâm
+特定 とくてい「ĐẶC ĐỊNH」định rõ; cụ thể; riêng biệt
+統一 とういつ「THỐNG NHẤT」thống nhất / 注目 ちゅうもく「CHÚ MỤC」chú ý
+--- Câu 22 ---
+Câu đề: 卒業パーティーには、ちゃんとした( )で行ったほうがいいのかな。
+  1. 様子
+  2. 容姿
+  3. 外見
+  4. 格好
+ĐÁP ÁN CHÍNH THỨC: 4 (格好)
+Web dịch câu hỏi: Mình nên ăn mặc chỉn chu để đến tham dự buổi tiệc tốt nghiệp.
+Web lời giải ngắn: 格好 「CÁCH HẢO」(かっこう):ngoại hình, phong cách; 格好のいい車だ。Một chiếc xe hơi bắt mắt. 改まった格好でパーティーに出た。Đến dự tiệc với bộ đồ lịch thiệp.
+様子 ようす「DẠNG TỬ」tình trạng; bộ dạng; tình hình
+容姿 ようし「DUNG TƯ」phong thái; dung mạo; điệu bộ
+外見 がいけん「NGOẠI KIẾN」bề ngoài; diện mạo; ngoại hình
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

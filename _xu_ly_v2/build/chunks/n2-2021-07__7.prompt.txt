@@ -1,0 +1,211 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2021 (n2-2021-07)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)書くという行為は、最終的には、不特定多数の読者に向けられている。しかし、そのプ
+ロセスにおいては、実は、かなり具体的な相手に向かって書いているところがあるのだ。
+実際に書き進める際には、私の場合、その原稿を読む最初の読者、すなわち担当編集者
+を念頭に置きながら書いている。ある意味で、その人に向けて書いている部分もかなりあるのだ。編集者がつまらない反応をしそうだと、こちらのやる気も落ちてくるというようなことが実際にはある。逆に言うと、編集者とはそれくらい重要な仕事だと私は思う。(中略)
+大学で教えていたときにこんなことがあった。よく質問してくる学生がいて、それがい
+つもたいへんおもしろい質問なのだ。だんだん「この学生はなかなか可能性がある」と思うようになって、その学生が期末にどんなレポートを書いてくるか楽しみにしていたら、レポートがすごくつまらなかったのである。なぜか、おそらくはこうだ。その学生は、質問している時には具体的な他者、すなわち私に向かってしゃべっている。そのときの方が思考が刺激されておもしろい論点に自分で気がつくのだが、いざレポートを書く際には一般論みたいに書かなければいけないという構えになり、そうなったとたんに、急に頭が固くなってしまったのだろう。
+本や論文は、最終的には誰に向かって語っているかわからないようなスタイルで書かれ
+ることが普通だけれども、そこには対話がないといけない。要するに、人に話したくなるようなことじゃないと書いても意味がないと思うのだ。
+(注1)念頭に置く:ここでは、意識する。 (注2) いざ:ここでは、実際に
+(注3) 構え:ここでは、気持ち
+--- Bản dịch tiếng Việt của web ---
+Hành động viết lách, xét cho cùng, là hướng tới đông đảo độc giả không xác định. Nhưng trong quá trình viết, thực chất có những phần chúng ta viết cho một đối tượng rất cụ thể.
+Khi thực sự viết, bản thân tôi luôn viết với hình ảnh người đọc bản thảo đó đầu tiên - biên tập viên phụ trách - trong tâm trí. Theo một nghĩa nào đó, có khá nhiều phần tôi viết riêng cho người đó. Nếu biên tập viên có vẻ sẽ phản ứng nhàm chán, thực tế là động lực viết của tôi cũng giảm sút. Ngược lại, tôi cho rằng công việc biên tập quan trọng đến mức đó.
+Khi dạy đại học, tôi từng gặp trường hợp này: Một sinh viên thường xuyên đặt câu hỏi rất thú vị. Dần dần tôi nghĩ "sinh viên này có tiềm năng" và mong chờ bài báo cáo cuối kỳ của em ấy, nhưng kết quả lại cực kỳ tẻ nhạt. Lý do có lẽ là thế này: Khi đặt câu hỏi, em ấy đang trò chuyện với một đối tượng cụ thể - tôi. Lúc đó tư duy được kích thích nên tự phát hiện ra những luận điểm thú vị. Nhưng khi thực sự viết báo cáo, em ấy lại rơi vào tâm lý phải viết theo kiểu lý thuyết chung chung, và ngay lập tức trở nên cứng nhắc.
+Sách và luận văn thường được viết theo phong cách không xác định rõ đối tượng độc giả, nhưng phải có yếu tố đối thoại. Tóm lại, nếu không phải điều khiến ta muốn kể cho người khác nghe thì viết cũng vô nghĩa.
+Từ vựng:
+Câu hỏi và đáp án:
+57. Tại sao tác giả cho rằng công việc biên tập quan trọng?
+Vì biên tập viên hiểu nhu cầu độc giả
+Vì biên tập viên đưa ra lời khuyên cụ thể
+Vì phản ứng của biên tập viên ảnh hưởng đến hứng thú viết
+Vì từ phản ứng biên tập viên nảy sinh ý tưởng hay
+58. Theo tác giả, tại sao bài luận sinh viên trở nên nhàm chán?
+Vì ép bản thân phải viết bài luận hoàn hảo
+Vì lo lắng phản ứng giáo viên nên cứng nhắc
+Vì không vận dụng câu trả lời từ các câu hỏi trên lớp
+Vì không viết với ý thức về đối tượng cụ thể
+59. Theo tác giả, điều quan trọng khi viết sách/luận văn là gì?
+Viết theo phong cách trò chuyện
+Chỉ viết điều mình muốn
+Viết nội dung có ý nghĩa với độc giả
+Viết điều muốn truyền đạt cho độc giả
+--- Câu 57 ---
+Câu đề: 筆者が編集者の仕事を重要だと考えるのはなぜか。
+  1. 編集者は読者の求めているものがわかるから。
+  2. 編集者は具体的なアドバイスをくれるから。
+  3. 編集者の反応次第で意欲が変わるから。
+  4. 編集者の反応からおもしろい考えを思いつくから。
+ĐÁP ÁN CHÍNH THỨC: 3 (編集者の反応次第で意欲が変わるから。)
+Web dịch câu hỏi: Tác giả cho rằng biên tập viên quan trọng vì tùy phản ứng của họ mà động lực (của tác giả) thay đổi.
+Web lời giải ngắn: Đáp án đúng là ③: 編集者の反応次第で意欲が変わるから。. Chọn 3: 編集者の反応次第で意欲が変わるから.
+--- Câu 58 ---
+Câu đề: 筆者によると、学生のレポートがつまらなかったのはなぜか。
+  1. よいレポートを書かなければいけないと思い込んで書いたから。
+  2. 教師の反応を気にして、頭が固くなってしまったから。
+  3. 授業でした質問の答えを生かして書かなかったから。
+  4. 具体的な相手を意識して書かなかったから。
+ĐÁP ÁN CHÍNH THỨC: 4 (具体的な相手を意識して書かなかったから。)
+Web dịch câu hỏi: Báo cáo của sinh viên chán vì không nghĩ đến người cụ thể sẽ đọc.
+Web lời giải ngắn: Đáp án đúng là ④: 具体的な相手を意識して書かなかったから。. Chọn 4: 具体的な相手を意識して書かなかったから.
+--- Câu 59 ---
+Câu đề: 筆者によると、本や論文を書くうえで大切なことは何か。
+  1. 語りかけるようなスタイルで書く。
+  2. 書きたいと思うことだけを書く。
+  3. 読み手にとって意味のあることを書く。
+  4. 読み手に向かって語りたいことを書く。
+ĐÁP ÁN CHÍNH THỨC: 4 (読み手に向かって語りたいことを書く。)
+Web dịch câu hỏi: Điều quan trọng khi viết sách, luận văn: viết điều mình muốn nói với người đọc.
+Web lời giải ngắn: Đáp án đúng là ④: 読み手に向かって語りたいことを書く。. Chọn 4: 読み手に向かって語りたいことを書く.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+個性の重視ということが注目されるようになって以来、「子供の興味を尊重し、一人ひとりの子供が興味を持つこと、「やってみたい」ということを好きにやらせることが、個性の重視である」という解釈が広がりました。しかしその結果、社会生活上のしきたりや習慣を教える機会を失ったと悩む教師と、<u>好きなことしかやりたがらない子供をつくってしまった</u>ということはないでしょうか。個性の重視とは、「二人と同じ人間はいない、つまり人は一人一人異なる存在である。だから、一人一人が異なった興味や価値観を持つのは当然である」という考え方を肯定する人間観を意味しているのです。(中略)
+子供の興味や関心は日々変化する可能性があります。しかし、なんらかの形でその対
+象を知る機会がなかったなら、興味を持つこともないのです。小学生はまだまだ経験の幅が狭いものです。ですから、おのずと興味や関心を持つ対象も、非常に限られた範囲のものになります。さまざまなものに興味を持つのを待つばかりでなく、興味が持てるように、さまざまな体験ができるようにすることが大切です。
+(注1) しきたり : たまたま出会った人
+(注2) なんらかの:何かの
+(注3) おのずと:自然と
+--- Bản dịch tiếng Việt của web ---
+do làm điều chúng quan tâm và muốn thử" đã trở nên phổ biến. Tuy nhiên, kết quả là liệu có phải chúng ta đã tạo ra những giáo viên lo lắng vì đánh mất cơ hội dạy các quy tắc và thói quen xã hội, cùng những đứa trẻ chỉ muốn làm điều chúng thích? Việc coi trọng cá tính thực chất mang ý nghĩa một quan điểm nhân sinh khẳng định rằng: "Không có hai người giống nhau, nghĩa là mỗi người là một cá thể khác biệt. Do đó, việc mỗi người có sở thích và giá trị quan khác nhau là điều đương nhiên".
+Hứng thú và mối quan tâm của trẻ có thể thay đổi hàng ngày. Tuy nhiên, nếu không có cơ hội nào để tiếp xúc với đối tượng đó với hình thức nào đó, thì trẻ cũng sẽ không thể có hứng thú với nó. Học sinh tiểu học vẫn còn rất hạn chế về phạm vi trải nghiệm. Vì vậy, một cách tự nhiên, những đối tượng mà trẻ quan tâm hay hứng thú cũng sẽ bị giới hạn trong một phạm vi rất hẹp. Điều quan trọng không chỉ là để trẻ quan tâm đến nhiều thứ, mà còn phải tạo điều kiện để trẻ có thể trải nghiệm đa dạng, từ đó hình thành những hứng thú mới.
+Việc đã lỡ tạo ra một đứa trẻ chỉ muốn làm những gì chúng thích, bạn nghĩ rằng nguyên nhân tác giả nghĩ nằm ở đâu?
+Việc chú trọng vào tính cách cá nhân bị hiểu sai
+Việc chú ý đến tầm quan trọng của tính cách cá nhân
+Việc giải thích về ý nghĩa của tính cách cá nhân vẫn chưa được quyết định
+Việc giáo viên không dạy các quy tắc trên phương diện cuộc sống xã hội
+Tác giả nói như thế nào về việc chú trọng cá tính riêng biệt của một đứa trẻ?
+Cho trẻ thoải mái tự do với mỗi ước muốn của mình.
+Tôn trọng sở thích và quan điểm sống riêng.
+Đánh giá cao những điểm vượt trội so với người khác.
+Tốt hơn là nên có sự khác biệt lớn so với người khác.
+Tác giả muốn nói điều gì về việc giáo dục con cái ?
+Sở thích và tâm tư của trẻ dễ thay đổi nên cần được chú ý quan sát cẩn thận.
+Điều quan trọng là mang đến cơ hội trải nghiệm đa dạng để có thể mở rộng phạm vi sở thích và mối quan tâm của trẻ.
+Nên tôn trọng tính độc lập và khả năng tự khám phá những sở thích hay mối quan tâm mới của trẻ.
+Tốt hơn hết là nên chú ý vào những sở thích và mối quan tâm mà trẻ tự tìm thấy, sau đó cho trẻ tập trung trải nghiệm những điều đó.
+--- Câu 60 ---
+Câu đề: <u>好きなことしかやりたがらない子供をつくってしまった</u>とあるが、筆者はどこにその原因があるとかんがえているか。
+  1. 個性の重視ということが間違って解釈されている点。
+  2. 個性の重視ということが注目されている点。
+  3. 個性の意味についての解釈が定まっていない点。
+  4. 教師が社会生活上のルールを教えていない点。
+ĐÁP ÁN CHÍNH THỨC: 1 (個性の重視ということが間違って解釈されている点。)
+Web dịch câu hỏi: Nguyên nhân tác giả nghĩ: quan niệm coi trọng cá tính bị hiểu sai.
+Web lời giải ngắn: Đáp án đúng là ①: 個性の重視ということが間違って解釈されている点。. Chọn 1: 個性の重視ということが間違って解釈されている点.
+--- Câu 61 ---
+Câu đề: 筆者は子供の個性を重視するとはどのようなことだと言っているか。
+  1. それぞれの望むことを自由にさせる。
+  2. それぞれの興味や価値観を重視する。
+  3. 他人より優れた点を高く評価する。
+  4. 他人との違いが大きいほうが良いとする。
+ĐÁP ÁN CHÍNH THỨC: 2 (それぞれの興味や価値観を重視する。)
+Web dịch câu hỏi: Coi trọng cá tính của trẻ là coi trọng hứng thú và giá trị quan của từng em.
+Web lời giải ngắn: Đáp án đúng là ②: それぞれの興味や価値観を重視する。. Chọn 2: それぞれの興味や価値観を重視する.
+--- Câu 62 ---
+Câu đề: 子供の教育について、筆者が言いたいことは何か。
+  1. 子供の興味や関心は変わりやすいので、注意深く重視することが必要だ。
+  2. 子供の興味や関心が広がるように、多様な体験の機会を与えることが重要だ。
+  3. 子供の自主性を尊重し、自身で新しい興味や関心を見つけ出すのを持つべきだ。
+  4. 子供も自身が見つけた興味や関心に注目し、それを集中して経験させた方がよい。
+ĐÁP ÁN CHÍNH THỨC: 2 (子供の興味や関心が広がるように、多様な体験の機会を与えることが重要だ。)
+Web dịch câu hỏi: Về giáo dục trẻ: cho trẻ nhiều cơ hội trải nghiệm đa dạng để sở thích mở rộng.
+Web lời giải ngắn: Đáp án đúng là ②: 子供の興味や関心が広がるように、多様な体験の機会を与えることが重要だ。. Chọn 2: 子供の興味や関心が広がるように、多様な体験の機会を与えることが重要だ.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)イヌの散歩をしていると、最近ではイヌもあいさつの仕方を忘れてしまったのではないか
+と思ってしまいます。集団行動を経験したことがあるイヌ、もしくは飼い主からイヌらしい教育を受けて順位制を感じることができるようになったイヌは、道でほかのイヌにすれ違い近付いた時には挨拶らしいことをします。ところが、集団行動の経験もなく、家でも甘やかされて育ったイヌは、現代のヒト社会のように挨拶をしないように見えます。挨拶をするイヌが、ほかの挨拶なしのイヌに対して威嚇することが観察されます。ところが、この挨拶イヌが子イヌと遭遇した時、子イヌが挨拶をできなくても威嚇をしないことが多いのです。挨拶イヌにとって子イヌであるというシグナルが何なのかわかりませんが、とにかく子イヌと成犬とを区別したうえで挨拶のあるなしをはんだんしているようです。
+イヌの挨拶行動は、生得的あるいは習得的のどちらでしょうか?順位制にしたがった
+行動できるようになったイヌでは、イヌ会社での経験がなくてもある程度の挨拶行動ができることから、生得的であるといえます。また、より儀式的な挨拶行動が円滑に実行されるためには、ほかのイヌとの集団生活があったほうが良いことから、習得的な部分もあるといえるでしょう。
+(注1) もしくは:または (注2) 順位制:上下関係にもとづいてできた順序の決まり
+(注3) 威嚇する: ここでは、ほえて相手を怖がらせる
+(注4) 生得的:生まれたときから持っている (注5) 円滑に:スムーズに、滑らかに
+--- Bản dịch tiếng Việt của web ---
+Quy định thứ tự dựa trên mối quan hệ trên dưới
+する        Doạ dẫm, đe doạ (ở đây là chó sủa doạ nạt)
+Bẩm sinh, vốn có
+に            Trôi chảy; trơn tru
+Khi dắt chó đi dạo, gần đây tôi hay nghĩ rằng liệu chó có quên cách chào hỏi hay không. Những chú chó từng trải qua sinh hoạt bầy đàn, hoặc được chủ huấn luyện đúng cách để hiểu về trật tự thứ bậc, thường có hành vi giống như chào hỏi khi gặp những con chó khác trên đường. Ngược lại, những chú chó không có kinh nghiệm sống bầy đàn và được nuông chiều ở nhà dường như không biết chào hỏi, giống như xã hội loài người hiện đại. Người ta quan sát thấy những chú chó biết chào hỏi thường gầm gừ với những con không chào. Tuy nhiên, khi những chú chó này gặp chó con, dù chó con không biết chào, chúng thường không gầm gừ. Dù không rõ tín hiệu nào giúp chúng nhận biết đó là chó con, nhưng rõ ràng chúng phân biệt được chó con và chó trưởng thành trước khi quyết định có chào hay không.
+Hành vi chào hỏi của chó là bản năng hay do học được? Với những chú chó đã hiểu trật tự thứ bậc, dù không có kinh nghiệm sống trong đàn vẫn có thể chào hỏi ở mức độ nào đó, điều này cho thấy nó mang tính bản năng. Mặt khác, để thực hiện những nghi thức chào hỏi phức tạp hơn một cách trơn tru thì việc sống trong đàn sẽ tốt hơn, điều này cho thấy yếu tố học hỏi cũng có vai trò nhất định.
+Theo đoạn văn trên thì, những chú chó như nào không chào hoặc không thể chào hỏi?
+Những chú chó không thể phân biệt được chó con và chó trưởng thành
+Những chú chó con được nuôi dạy bởi con chó bố mẹ không chào
+Những chú chó đã từng sống với những con chó khác
+Những chú chó không có kinh nghiệm về xã hội loài chó cũng như thiếu sự giáo dục của chủ nhân
+Theo đoạn văn trên thì chú chó loại nào sủa và hăm doạ chú chó loại gì?
+Một chú chó có thể chào hỏi hăm doạ một chú chó trưởng thành không chào hỏi
+Một chú chó có thể chào hỏi hăm doạ một chú chó con không chào hỏi
+Một chú chó không thể chào hỏi hăm doạ một chú chó trưởng thành biết chào hỏi
+Một chú chó không thể chào hỏi hăm doạ một chú chó con biết chào hỏi
+Tác giả miêu tả hành vi chào hỏi của loài chó như thế nào?
+Chú chó được chủ giáo dục tốt có thể chào hỏi nhuần nhuyễn hơn chú chó có kinh nghiệm trong xã hội loài chó.
+Kinh nghiệm trong xã hội loài chó không phải lúc nào cũng cần thiết, nhưng nếu có kinh nghiệm thì có thể chào hỏi nhuần nhuyễn.
+Nó có thể được học hỏi lần đầu tiên thông qua cuộc sống tập thể trong xã hội chó và bằng sự giáo dục của chủ nhân.
+Nó có thể được học hỏi lần đầu tiên bằng trải nghiệm cuộc sống tập thể trong xã hội chó.
+--- Câu 63 ---
+Câu đề: この文章によると、挨拶をしない、またはできないイヌはどれか。
+  1. 子イヌと成犬を区別できないイヌ。
+  2. 挨拶をしない親イヌに育てられたイヌ。
+  3. 他のイヌと一緒に生活をしたことがあるイヌ。
+  4. イヌ社会の経験も飼い主による教育もないイヌ。
+ĐÁP ÁN CHÍNH THỨC: 4 (イヌ社会の経験も飼い主による教育もないイヌ。)
+Web dịch câu hỏi: Chó không chào là chó không có kinh nghiệm xã hội chó, cũng không được chủ dạy.
+Web lời giải ngắn: Đáp án đúng là ④: イヌ社会の経験も飼い主による教育もないイヌ。. Chọn 4: イヌ社会の経験も飼い主による教育もないイヌ.
+--- Câu 64 ---
+Câu đề: この文章によると、どんなイヌがどんなイヌにほえて、怖がらせるか。
+  1. 挨拶できるイヌが挨拶しない成犬に。
+  2. 挨拶できるイヌが挨拶しない子イヌに。
+  3. 挨拶できないイヌが挨拶する成犬に。
+  4. 挨拶できないイヌが挨拶する子イヌに。
+ĐÁP ÁN CHÍNH THỨC: 1 (挨拶できるイヌが挨拶しない成犬に。)
+Web dịch câu hỏi: Chó biết chào sủa dọa chó trưởng thành không chào.
+Web lời giải ngắn: Đáp án đúng là ①: 挨拶できるイヌが挨拶しない成犬に。. Chọn 1: 挨拶できるイヌが挨拶しない成犬に.
+--- Câu 65 ---
+Câu đề: 筆者は、イヌの挨拶行動についてどのように述べているか。
+  1. イヌ社会での経験よりも飼い主の教育があったほうが、スムーズにできる。
+  2. イヌ社会での経験は必ずしも必要ではないが、あればスムーズにできる。
+  3. イヌ社会での集団生活と飼い主の教育によってはじめて習得できるものだ。
+  4. イヌ社会での集団生活を経験することによって初めて習得できるものだ。
+ĐÁP ÁN CHÍNH THỨC: 2 (イヌ社会での経験は必ずしも必要ではないが、あればスムーズにできる。)
+Web dịch câu hỏi: Tác giả: kinh nghiệm xã hội chó không nhất thiết cần nhưng có thì chào trơn tru hơn.
+Web lời giải ngắn: Đáp án đúng là ②: イヌ社会での経験は必ずしも必要ではないが、あればスムーズにできる。. Chọn 2: イヌ社会での経験は必ずしも必要ではないが、あればスムーズにできる.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

@@ -1,0 +1,193 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2014 (n2-2014-12)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4 から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)
+以下は、これから就職する人に対して書かれた文章である。
+好きなことをしてもお金にはならない、というのがふつうの考え方です。一日中ただ好きなゲームをしていてよい、などという職業はありません。でもじつは自分の「好き」をきわめる(注1)とかならずそこにだれかほかの人のニーズがあって、仕事があるということを覚えておいてください。(中略)
+いまは人びとの「好き」が多様化しつつある時代です。食べ物の好みや服の好みだけではありません。細かいライフスタイルのちがいに人びとが価値を見いだす(注2)ような時代です。カタログにないもっとちがう商品はないだろうか?これとあれの中間のサービスはないだろうか?といったぐあいです。
+これまで大きな企業が機械的にマーケティング(注3)をして提供してきたような「売れる商品」「売れるサービス」では対応しきれないようなモノ、サービス。これを「ニッチ(すき間)」とよぶことがあります。いまはまさに(注4)このニッチが広がりつつある時代です。
+こうしたニッチに気づくことができるのは、何かが「好き」な人です。自分の好みを突き進めていくと、そこに何かの不足を感じる。その不足がじつはほかの人も欲しがっていた何かかもしれない、というわけです。
+何かを好きな人ほど、何かに不足を感じている人ほど、それを仕事に変えていくことのできる可能性があります。
+(梅澤正・脇坂敦史『「働く」を考える』による)
+(注1)きわめる:ここでは、徹底的に追い求める
+(注2)見いだす:ここでは、認める
+(注3)マーケティング:市場調査
+(注4)まさに:ちょうど
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là đoạn văn được viết cho những những người đang đi xin việc.
+Có một cách suy nghĩ thông thường đấy là dù làm những việc mình thích cũng không kiếm được ra tiền. Không có công việc nào mà chỉ chơi những trò chơi yêu thích cả ngày. Tuy nhiên trên thực tế, hãy nhớ rằng khi theo đuổi hết mình những “sở thích” của bản thân thì nhất định sẽ có công việc, sẽ có nhu cầu của những người nào khác ở đó.
+Hiện nay là thời đại mà “sở thích” của con người ngày càng đa dạng hóa. Không chỉ là sở thích về trang phục hay sở thích về đồ ăn. Đó là thời đại mà mọi người tìm thấy giá trị trong những khác biệt nhỏ về lối sống. Có sản phầm nào khác không có trong catalog không? Có dịch vụ nào giữa cái này với cái kia không? nó giống như vậy đó.
+Ở những “Sản phẩm bán chạy” hay “Dịch vụ bán chạy” mà hầu như các công ty lớn từ trước đến nay đều đã quảng cáo một cách máy móc và đưa ra thì là những thứ đồ và dịch vụ dường như không thể xử lý được hết. Đôi khi người ta gọi cái này là kẽ hở. Hiện nay đúng là thời đại mà cái kẽ hở này đang ngày càng mở rộng.
+Người có thể nhận ra được cái ngách này là những người mà “thích” một cái gì đó. Khi lao tới sở thích của bản thân sẽ cảm thấy thiếu một cái gì đó. Cái thiếu đó có thể là một cái gì đó mà người khác thực sự cũng muốn.
+Người càng thích cái gì đó, người càng cảm thấy thiếu thứ gì đó thì càng có khả năng có thể chuyển biến nó thành công việc.
+--- Câu 60 ---
+Câu đề: 筆者によると、いまはどのような時代か。
+  1. 人びとがこれまで好きではなかったものにも価値を感じるようになっている。
+  2. 人びとが自身の価値観に合ったものを探し求めるようになっている。
+  3. 人びとのライフスタイルのちがいがわかりやすくなっている。
+  4. 人びとがお金で買えないものを欲しがるようになっている。
+ĐÁP ÁN CHÍNH THỨC: 2 (人びとが自身の価値観に合ったものを探し求めるようになっている。)
+Web dịch câu hỏi: Theo như tác giả, bây giờ là thời đại như thế nào?
+Web lời giải ngắn: Đáp án đúng là ②: mọi người bắt đầu đi tìm những thứ phù hợp với giá trị quan của bản thân.
+Web dịch phương án: 1. mọi người bắt đầu cảm thấy giá trị với những thứ không thích cho đên giờ | 2. mọi người bắt đầu đi tìm những thứ phù hợp với giá trị quan của bản thân | 3. dễ biết được sự khác nhau về lối sống của mọi người | 4. bắt đầu thích những thứ mọi người không thể mua được bằng tiền
+--- Câu 61 ---
+Câu đề: 好みを突き進めた人がニッチに気づくことができるのはなぜか。
+  1. ほかの人より先に時代の変化を感じ取れる可能性があるから。
+  2. ほかの人から自身が知らないことを教えてもらえる可能性があるから。
+  3. 自身の持つ情報が、ほかの人に不足である情報かもしれないから。
+  4. 自身の感じる不足がほかのひとが感じる不足であるかもしれないから。
+ĐÁP ÁN CHÍNH THỨC: 4 (自身の感じる不足がほかのひとが感じる不足であるかもしれないから。)
+Web dịch câu hỏi: Người mà thúc đẩy sở thích thì có thể nhận ra được Nichi là tại sao?
+Web lời giải ngắn: Đáp án đúng là ④: Vì có thể sự thiếu do bản thân cảm nhận có thể cũng là sự thiếu do người khác cảm nhận.
+Web dịch phương án: 1. Vì có khả năng cảm nhận được sự thay đổi của thời đại trước hơn những người khác | 2. Vì có khả năng bản thân sẽ được chỉ dạy những điều không biết từ người khác | 3. Vì thông tin mà bản thân có có thể là thông tin mà người khác thiếu | 4. Vì có thể sự thiếu do bản thân cảm nhận có thể cũng là sự thiếu do người khác cảm nhận
+--- Câu 62 ---
+Câu đề: この文章で筆者が言いたいことは何か。
+  1. 好みが多様化しているのでいろいろな仕事ができる。
+  2. ほかの人が思いつかない仕事を探すほうがいい。
+  3. 好きではない仕事でもいつか好きになる。
+  4. 好きなことでも仕事に結びつく。
+ĐÁP ÁN CHÍNH THỨC: 4 (好きなことでも仕事に結びつく。)
+Web dịch câu hỏi: Việc tác giả muốn nói nhất trong bài văn này là gì?
+Web lời giải ngắn: Đáp án đúng là ④: Ngay cả việc bạn thích cũng sẽ dẫn bạn đến công việc.
+Web dịch phương án: 1. Vì sở thích đa dạng hóa nên nhiều công việc có thể hoàn thành | 2. Nên tìm một công việc mà không ai khác có thể nghĩ ra | 3. Ngay cả những việc không thích thì một lúc nào đó cũng sẽn thích. | 4. Ngay cả việc bạn thích cũng sẽ dẫn bạn đến công việc
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+「きみに10億円やるから、好きなように使ってみなさい」
+そう言われたら、実は困ってしまう人がけっこう多いんじゃないだろうか。
+家を買って、車を買って、海外旅行して・・・。そんなみみっちい(注1)ことを考えていたら、10億円は使い切れない。個人が10億円使うというのは、実は大変なことである。「10億円あったら・・・」といつも考えながら、夢を描いてみたらどうだろう。といっても、10億円を手にする(注2)など想像したこともないから、最初はリアリティーを感じない(注3)だろう。しかし、じっと考えていると、心の奥底にしまっていた“1<u>本当</u><u>にやりたいこと”が見えてくるはずだ</u>。それがあなたの夢である。
+「いくら夢を描いたところで、実際には10億円も稼げないんだから仕方ない」
+あなたは、そう考えるだろうか。それは違う。たしかに 10 億円稼ぐのは不可能かもしれない。しかし、2<u>10億円の夢を描けば、10億円を手にすることは可能なのだ</u>。
+それは、あなたの夢に賛同する(注4)人があらわれるからだ。夢に向かっていくあなたの真摯な(注5)姿勢に賛同して「お金を出そう」と言い出す人もいるかもしれない。「一緒にやろう」と協力を申し出る人もいるかもしれない。
+大切なのは、10 億円を稼ぐ人間になることではなく、10 億円分の夢を描くこと。そしてその大きい夢に見合う(注6)だけの大きい人間になっておくことである。
+山本寛斎『熱き心一寛斎の熱血語10ヵ条』による)
+(注1) みみっちい:ここでは、小さい
+(注2) 手にする:ここでは、自分のものにする
+(注3) リアリティーを感じない:現実感がない
+(注4) 〜に賛同する:ここでは、〜を理解して賛成する
+(注5) 真摯な:まじめで一生懸命な
+(注6) 見合う:釣り合う
+--- Bản dịch tiếng Việt của web ---
+“Tôi sẽ cho bạn 1 tỷ yên, hãy sử dụng tùy thích”
+Nếu được nói như vậy, thực ra chẳng phải là còn khá nhiều những người đang khó khăn hay sao?
+Mua nhà, mua xe, đi du lịch nước ngoài,… Nếu tôi nghĩ về những việc bủn xỉn như thế thì cũng không thể sử dụng hết 1 tỷ yên. Việc một cá nhân sử dụng 1 tỷ yên quả thực là việc khó khăn.
+Hãy thử vừa suy nghĩ “Nếu có 1 tỷ yên”, vừa thử vẽ ra giấc mơ xem thế nào?
+Tuy nói vậy nhưng tôi cũng chưa từng tưởng tượng việc như là có trong tay 1 tỷ yên nên lúc đầu tôi không cảm thấy nó thực tế. Tuy nhiên, khi tập trung suy nghĩ về nó, chắc chắn sẽ có thể nhìn thấy “những việc mà mình thực sự muốn làm” được cất giấu trong trái tim. Đó là ước mơ của bạn.
+“Sau khi vẽ ra bao nhiêu ước mơ thì vì thực tế cũng không thể nào kiếm được 1 tỷ Yên cho nên cũng chẳng để làm gì cả.”
+Có phải bạn sẽ suy nghĩ như vậy không. Nhưng điều đó không đúng đâu. Đúng là có thể sẽ không có khả năng kiếm được 1 tỷ yên. Tuy nhiên nếu bạn vẽ ra giấc mơ 1 tỷ yên, việc có trong tay 1 tỷ yên là có thể.
+Điều đó là vì sẽ xuất hiện những người tán đồng với giấc mơ của bạn. Có thể có người sẽ nói “Hãy cùng chi tiền ra (để thực hiện giấc mơ của bạn) đi” sau khi ủng hộ thái độ chân thành của bạn dành cho ước mơ. Cũng có thể có người sẽ đề nghị hợp tác “Cùng làm nhé”. Ước mơ là thứ có giá trị như thế và có thể lay động con người.
+Việc quan trọng không phải là trở thành người kiếm 1 tỷ yên mà là vẽ giấc mơ trị giá 1 tỷ yên. Và trở thành một người lớn lao (đủ) để phù hợp với những ước mơ lớn lao đó.
+--- Câu 63 ---
+Câu đề: 1“<u>本当にやりたいこと”が見えてくるはずだ</u>とあるが、どうすれば見えてくるか。
+  1. 10億円よりも想像しやすい金額から夢を考え始める。
+  2. 10億円を使い切るには、どうすればいいかを考える。
+  3. 10億円あれば実現できることを常に考える。
+  4. 10億円を稼いだ自分の姿を想像し続ける。
+ĐÁP ÁN CHÍNH THỨC: 3 (10億円あれば実現できることを常に考える。)
+Web dịch câu hỏi: “Nhất định sẽ nhìn thấy được “việc muốn làm”, làm thế nào để có thể nhìn được?
+Web lời giải ngắn: Đáp án đúng là ③: Suy nghĩ thường xuyên về những việc có thể thực hiện nếu có 1 tỷ Yên..
+Web dịch phương án: 1. bắt đầu suy nghĩ từ khoản tiền mà dễ tưởng tưởng hơn 1 tỷ yên | 2. Suy nghĩ nên làm thế nào để sử dụng hết 1 tỷ yên. | 3. Suy nghĩ thường xuyên về những việc có thể thực hiện nếu có 1 tỷ Yên. | 4. Liên tục tưởng tượng bộ dạng của mình khi đã là người đã kiếm được 1 tỷ yên.
+--- Câu 64 ---
+Câu đề: 2<u>10億円の夢を描けば、10億円を手にすることは可能なのだ</u>とあるが、なぜか。
+  1. 10億円の稼ぎ方を教えてくれる人があらわれるかもしれないから
+  2. 10億円を稼ぐための具体的な行動を起こせるかもしれないから
+  3. 夢を実現するうえで、誰が必要かわかるようになるかもしれないから
+  4. 夢の実現を助けてくれる人があらわれるかもしれないから
+ĐÁP ÁN CHÍNH THỨC: 4 (夢の実現を助けてくれる人があらわれるかもしれないから)
+Web dịch câu hỏi: “Nếu vẽ ra giấc mơ 1 tỷ yên, việc có trong tay 1 tỷ yên là có thể”, tại sao?
+Web lời giải ngắn: Đáp án đúng là ④: có thể xuất hiện người giúp hiện thực giấc mơ.
+Web dịch phương án: 1. có thể sẽ xuất hiện người chỉ cách kiếm 1 tỷ yên | 2. có thể thực hiện hành động cụ thể để kiếm được 1 tỷ yên. | 3. sau khi thực hiện ước mơ thì có thể sẽ hiểu được ai là cần thiết | 4. có thể xuất hiện người giúp hiện thực giấc mơ
+--- Câu 65 ---
+Câu đề: この文章で筆者が言いたいことは何か。
+  1. 大きい夢を描いて、その夢にふさわしい人間になることが大切だ。
+  2. 大きい夢を描いて、努力によってその夢を実現することが大切だ。
+  3. 大きい人間になることで、大きい夢を描くことができるようになる。
+  4. 大きい人間になれるかどうかは、大きい夢が描けるかどうかで決まる。
+ĐÁP ÁN CHÍNH THỨC: 1 (大きい夢を描いて、その夢にふさわしい人間になることが大切だ。)
+Web dịch câu hỏi: Điều mà tác giả muốn nói trong đoạn văn này là gì?
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)
+いい文章はそれを読む者に充実した時間をつくり出す。知識が人を喜ばせる必要はない。技巧が人を楽しませる必要はない。人を利口にし、快く酔わせるよりも、それを読んで本当によかったと思わせる文章を書こう。
+文章にとって何よりも大事なのは、すぐれた内容としてそのまま相手に伝わることである。したがって、いい文章には「いい内容」と「いい表現」という二つの側面がある。
+どれほど凝った多彩な表現が繰り広げられても、その奥にある内容がつまらなければ、文章全体として価値が低い。それでは、いい内容はどのようにして生まれるのだろうか。すぐれた内容を生み出す特定の手段のようなものは考えられない。小手先の技術といったものは役に立たない。自分を取り巻いて果てしなく広がる世界のどこをどう切り取るか、それをどこまでよく見、よく考え、よく味わうか、そういうほとんどその人間の生き方とも言えるものがそこにかかわっているからである。豊かな内容は深く生きることをとおして自然に湧き出るのだろう。
+一方、どれほどすぐれた思考内容が頭のなかにあったとしても、それが直接人の心を打つことはできない。というよりも、言語の形をとることによって、それがすぐれた思考であることがはじめて確認できるのである。その意味で、文章表現は半ば発見であり、半ば創造である。いい内容がいい表現の形で実現し、いい文章になる。逆に言えば、すぐれたことばの姿をとおしてしか、すぐれた内容というものの存在を知ることはできないのである。
+(中村明『日本語の美一書くヒント』による)
+(注1)技巧:すぐれた表現技術
+(注2)繰り広げる:ここでは、次々に使う
+(注3)小手先:ここでは、その時だけのちょっとした
+(注4)自分を取り巻く:ここでは、自分の周りにある
+(注5)果てしなく広がる:ここでは、どこまでも広がる
+(注6)湧き出る:生まれ出る
+--- Bản dịch tiếng Việt của web ---
+Những bài văn hay sẽ tạo ra thời gian ý nghĩa trọn vẹn cho người đọc. Kiến thức không cần phải làm cho con người hạnh phúc. Kỹ thuật không cần phải làm cho con người vui vẻ. Hãy cùng viết những bài văn làm mọi người đều nghĩ rằng thật sự may khi đã đọc được nó hơn là dạy khôn người ta và làm cho người ta chìm đắm trong cảm giác vui vẻ.
+Điều quan trọng nhất với một bài văn là việc truyền tải nó đến đối phương nguyên như vậy như là một nội dung xuất sắc. Vì vậy, một bài văn hay sẽ có hai mặt “nội dung hay” và “thể hiện tốt”.
+Cho dù có mở ra những cách thể hiện đa dạng, cô đọng đến mức nào, nhưng nếu nội dung bên trong đó nhàm chán, giá trị tổng thể của cả bài văn cũng sẽ thấp. Vậy, làm thế nào để một nội dung hay được tạo ra? Tôi không thể nghĩ ra được bất kỳ phương pháp cụ thể nào để tạo ra được nội dung tốt cả. Những cái như kỹ thuật hay mẹo cũng đều là vô ích. Vì những thứ cũng có thể nói là cách sống mà hầu hết những con người đó như thế đều đang liên quan đến điểm đó, chẳng hạn tách rời ở đâu và như thế nào của thế giới, cái thế giới mà rộng lớn vô tận xung quanh mình, nhìn rõ xem nó đến đâu, nghĩ thật kỹ, nếm thật kỹ. Nội dung phong phú có lẽ sẽ tuôn trào một cách tự nhiên thông qua việc sống sâu sắc.
+Mặt khác, nội dung tư tưởng có xuất sắc thì cho dù nó có ở đâu đó trong đầu người đọc, nó cũng không thể trực tiếp lay động được trái tim con người. Bằng việc dùng các thể của ngôn ngữ, điều đó có thể xác nhận ngay lần đầu rằng đó là một tư tưởng xuất sắc. Với ý nghĩa đó, diễn đạt bài văn thì một nửa là khám phá, một nửa là sáng tạo. Nội dung hay thể hiện bằng một hình thức diễn đạt hay thì sẽ trở thành một bài văn hay. Nói ngược lại, chỉ có thông qua dáng vẻ của ngôn từ xuất sắc thì mới biết được sự tồn tại của thứ gọi là nội dung xuất sắc.
+--- Câu 66 ---
+Câu đề: 筆者は、読者のためにどのような文章を書けばよいと考えているか。
+  1. 読んだ後に満足感が得られるもの。
+  2. 読んだ後に利口になった気分になるもの。
+  3. 時間をつくってでも読みたくなるもの。
+  4. 表現が凝っていて読みごたえがあるもの。
+ĐÁP ÁN CHÍNH THỨC: 1 (読んだ後に満足感が得られるもの。)
+Web dịch câu hỏi: Tác giả suy nghĩ nên viết bài văn như nào cho người đọc?
+Web lời giải ngắn: Đáp án đúng là ①: bài văn mà sau khi đọc thì có thể có được cảm giác thỏa mãn.
+Web dịch phương án: 1. bài văn mà sau khi đọc thì có thể có được cảm giác thỏa mãn | 2. bài văn mà cảm thấy thông thái sau khi đọc | 3. bài văn mà muốn đọc dù mất thời gian | 4. bài văn mà có sự thể hiện cô đọng nên đáng giá đọc
+--- Câu 67 ---
+Câu đề: 筆者によると、いい内容はどうすることで生まれるか。
+  1. さまざまな人間の生き方を知ることで
+  2. 世界中のことを広く知ることで
+  3. 人生を深く生きることで
+  4. 深い知識を得ることで
+ĐÁP ÁN CHÍNH THỨC: 3 (人生を深く生きることで)
+Web dịch câu hỏi: Theo như tác giả, nội dung hay thì làm thế nào sẽ sinh ra?
+Web lời giải ngắn: Đáp án đúng là ③: sống một cuộc đời sâu sắc.
+Web dịch phương án: 1. biết cách sống của nhiều người khác nhau | 2. hiểu biết rộng vè mọi việc trong thế giới | 3. sống một cuộc đời sâu sắc | 4. có kiến thức sâu sắc
+--- Câu 68 ---
+Câu đề: 内容と表現の関係について、筆者はどのように述べているか。
+  1. いい表現であれば、どのような内容でも人の心を打つ。
+  2. いい表現の形をとることで、いい内容が人に伝わる。
+  3. いい表現を創造することで、さらにいい内容になる。
+  4. いい表現は、すぐれた内容であれば自然に生まれる。
+ĐÁP ÁN CHÍNH THỨC: 2 (いい表現の形をとることで、いい内容が人に伝わる。)
+Web dịch câu hỏi: Về quan hệ giữa nội dung và biểu hiện, tác giả bày tỏ như thế nào?
+Web lời giải ngắn: Đáp án đúng là ②: vì dùng cách diễn đạt tốt nên sẽ truyền đạt đến mọi người nội dung hay.
+Web dịch phương án: 1. nếu có diễn đạt tốt, dù nội dung như nào cũng sẽ đánh vào được trái tim mọi người | 2. vì dùng cách diễn đạt tốt nên sẽ truyền đạt đến mọi người nội dung hay | 3. nhờ sáng tạo ra sự diễn đạt hay làm cho nội dung hay hơn nữa | 4. diễn hiện tốt được sinh ra tự nhiên nếu có nội dung xuất sắc
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

@@ -1,0 +1,143 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2018 (n2-2018-07)
+
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+以下は、会社における評価について書かれた文章である。
+私たちの会社では、志願してくれたのに、採用できなかった学生から、こんな問い合わ
+せを受けることがよくあります。「なぜ、自分は落ちたのでしょうか」と。
+彼らの多くは、筆記試験の成績も優秀で、面接での受け答えのしっかりした学生。合格しな
+かったのは、単に当社との相性を他の志願者と比べた結果であって、重大な問題があったわけではありません。しかし、彼らの頭の中には、自分と採用しなかった当社との関係しかない。だから、「落ちたのは自分に問題があるから」と考え込んでしまうのでしょう。
+1<u>こういう人</u>は社会に出ても苦労します。上司が他の社員と比べて評価を下していることま
+で想像が及びませんから、より結果を出している同僚を棚に上げ、「自分はこんなに頑張って、成果を上げているのに評価されない」と悩んでしまう。
+(中略)
+一定の水準を満たした志願者全員が、入社できるわけではありません。一定以上の業績を上げれば、誰でも高い評価が得られるわけでもない。「自分はこれだけ成果を出したから大丈夫」ということはありません。より大きな成果を出した人がいれば、自分の評価が相対的に下がるのは当たり前。大事なのは他者との比較です。単純な話ですが、皆、意外なほど、2<u>この</u><u>事実</u>に気づいていない。
+成長するためにはまず、「自分は常に他者と比較されている」ということを意識してくださ
+い。もし、社内での自分の評価を上げたければ、同僚と自分を積極的に比較しましょう。
+よく「人は人、自分は自分」と言います。評価の高い同僚は、あなたとは強みも活躍する
+領域も違うかもしれません。それでも、同じような時期に生まれ、自分の得意分野を確立し、頭角を現している人がいるなら、その事実に向き合ってください。そして、上司の視点で自分と比べてみる。「自分に足りないもの」や「評価されるには何をすべきか」といったことが見えてくるはずです。
+(注1)志願する:ここでは、応募する (注2)想像が及ばない:想像できない
+(注3)~を棚に上げる:ここでは、~のことを考えない (注4)業績:仕事の成果
+(注5)領域:分野 (注6)確立する:ここでは、しっかり持つ
+(注7)頭角を現している人:能力が高くて、目立つ人
+--- Bản dịch tiếng Việt của web ---
+Đáp án 4. Vì với nội dung bị lược bỏ, ng nghe sẽ thêm bớt vào nên mới gây hiểu lầm
+--- Câu 71 ---
+Câu đề: 1<u>こういう人</u>とはどのような人か。
+  1. 不採用になった理由を、何度説明しても納得しない人
+  2. 不採用になった理由を、自分自身で深く考えようとしない人
+  3. 不採用になったのは、評価の仕方がよくないからだと考える人
+  4. 不採用になったのは、自分自身に悪い点があるからだと考える人
+ĐÁP ÁN CHÍNH THỨC: 4 (不採用になったのは、自分自身に悪い点があるからだと考える人)
+Web dịch câu hỏi: "Người như vậy": người nghĩ rằng bị loại là do bản thân có điểm không tốt (đáp án đề).
+Web lời giải ngắn: Đáp án đúng là ④: 不採用になったのは、自分自身に悪い点があるからだと考える人. Chọn 4: 不採用になったのは、自分自身に悪い点があるからだと考える人.
+--- Câu 72 ---
+Câu đề: 2<u>この事実</u>とあるが、どのようなことか。
+  1. 一定以上の成果を出さなければ、会社では評価されないこと
+  2. 会社の評価は厳しいので、高い評価はめったに得られないこと
+  3. 自分より成果を出した人がいれば、自分の評価は下がること
+  4. 自分の出した成果に満足していると、すぐに他者も追い抜かれること
+ĐÁP ÁN CHÍNH THỨC: 3 (自分より成果を出した人がいれば、自分の評価は下がること)
+Web dịch câu hỏi: "Sự thật này": nếu có người tạo thành quả hơn mình thì đánh giá của mình giảm.
+Web lời giải ngắn: Đáp án đúng là ③: 自分より成果を出した人がいれば、自分の評価は下がること. Chọn 3: 自分より成果を出した人がいれば、自分の評価は下がること.
+--- Câu 73 ---
+Câu đề: 筆者によると、会社内で高く評価されるにはどうすればいいか。
+  1. 評価の高い同僚をよく観察し、その行動をまねる。
+  2. 評価の高い同僚と比べて、自分がすべきことを考える。
+  3. 同僚とは比べず、自分の得意分野で高い成果を出す。
+  4. 同僚と比べて、自分に何が足りないのかを上司から考えてもらう。
+ĐÁP ÁN CHÍNH THỨC: 2 (評価の高い同僚と比べて、自分がすべきことを考える。)
+Web dịch câu hỏi: Để được đánh giá cao trong công ty, so sánh với đồng nghiệp được đánh giá cao rồi nghĩ mình cần làm gì.
+Web lời giải ngắn: Đáp án đúng là ②: 評価の高い同僚と比べて、自分がすべきことを考える。. Chọn 2: 評価の高い同僚と比べて、自分がすべきことを考える.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 右のページは、ある大学の国際センターのポスターである。下の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びない。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+国際センター(5号館)2階 203教室授業期間中の火・木・金曜日
+1~6の時間から、1日につき1回
+__
+1 11:40~12:30 4 16:00~16:502 14:00~14:50 5 17:00~17:503 15:00~15:50 6 18:00~18:50
+ 本学の留学生から誰でも利用できます。<u></u> 日本語のアカデミックな文章の作成を支援します。<u>対象になる</u>文章 <u>対象にならない</u>文章
+ 日本語で書かれたアカデミックな文章  外国語を翻訳した日本語の文章
+例)授業の課題やレポート、卒業論文、  履歴書など就職関連の文章研究計画書
+ 予約の申し込みは実施日の2週間前から前日の昼12時までメールで受け付けます。民名・所
+属・相談内容・携帯電話番号・希望日時(できれば第3希望まで)を書いて、下記のメールアドレスに送信してください。折り返し、確定した日時をメールで返信します。
+ 一度にできる予約は 1 回分です。次回の予約ができるのは、予約した回が終了した後になりま
+す。
+ 予約した時間に連絡なく15分以上遅れた場合はキャンセルとなります。 当日は、支援を受けたい文章を2部印刷して持参してください。 予約が入っていない時間帯がある場合に限り、当日利用が可能です。直接来室して確認してくださ
+い。
+大石大学国際センター 文章作成サポート室
+<u>Bunshou@ooishi.ac.jp/021</u>-543-0001
+--- Bản dịch tiếng Việt của web ---
+Đáp án 1. Nảy sinh ra nhiều cách nghĩ.
+(2) học sinh trung- tiểu học ngày xưa, khi đc đi du lịch cuối khóa hay những chuyến tham quan dã ngoại sẽ được nhin phong cảnh chân thật qua cửa sổ ô tô.và khơi gợi sự hứng thú với những cảnh vật của vùng đất lạ. còn học sinh thời nay thì hình như không còn nhìn ra ngoài của sổ xe nữa,mà ở trong xe buýt sẽ cầm  mic say xưa hát hoặc vui thú với game hay câu đố.câu chuyện đó tôi đã nghe đc từ thầy hiệu trưởng trừng tiểu học trong chuyến đi diễn thuyết ở suwa.
+Tôi nghĩ sẽ đặt cho nó cái tên “chủ nghĩa điểm đến”. trong suy nghĩ của mọi người thời nay,thì cuộc hành trình chỉ bắt đầu sau khi đã đến nơi cần đến,thời gian di chuyển trên đường đến địa điểm đó bị coi là lãng phí thời gian. Cái mà tạo niềm vui trong khoảng thời gian đó là hát karaoke hay chơi game hoạc ở trong xe.
+Chuyến đi trước đây, quãng đường đi đã rất vui vẻ.dù là quãng đường Tokai của yajikita hay cuộc phiêu lưu của mitokomon ,bản thân quãng đường đã mang ý nghĩa rồi.tuy nhiên , nếu là chuyến đi bằng shinkansen hay chuyến đi trên không(máy bay) thì quãng đường sẽ cảm thấy tẻ nhạt. nhất là đi trên không,quãng đường chẳng có j cả. Có lẽ vì thế nên nhận thức cua chúng ta về chuyến đi bị trở thành “chủ nghĩa điểm đến”
+Nếu chỉ thay đổi nhận thức về chuyến đi thôi thì cũng được,điều đáng sợ là tôi đang lo rằng thái độ đối với cuộc đời của chúng ta có đang trở thành chủ nghĩa điểm đến hay không. trong cuộc đời quãng đường là rất quan trọng. Nếu là học sinh cấp 3 thì phải coi trọng mỗi ngày của 3 năm cấp 3 đó. cách nghĩ vì đích đến trường đại học nên sau khi vào đại học mới là bắt đầu cuộc đời thật là nực cười. Nhân viên công ty coi chức vụ tổ trưởng, trưởng phòng làm đích đến,nếu họ xem nhẹ quãng đường để đạt được điều đó thì cuộc sống của người đó sẽ thật buồn tẻ.
+(bài này e dịch chưa hiểu rõ lắm đâu ạ)
+--- Câu 74 ---
+Câu đề: 次の4人は、全員大石大学の留学生であり、文章作成サポートを受けたいと考えている。
+この中で、このサポートを受けられるのは誰か。
+__
+名前 サポートを受けたい日本語の文章 国際センターに行ける曜日
+__
+ミウンさん 就職活動用の履歴書 月曜か火曜
+__
+ラウラさん 卒業論文 月曜か水曜
+__
+ジョンさん 授業の課題レポート 木曜
+__
+グエンさん ベトナム語の文献を翻訳した文章 火曜か木曜
+__
+  1. ミウンさんん
+  2. ラウラさん
+  3. ジョンさん
+  4. グエンさん
+ĐÁP ÁN CHÍNH THỨC: 3 (ジョンさん)
+Web dịch câu hỏi: Người nhận được hỗ trợ viết văn: John (báo cáo bài tập) theo đáp án đề.
+Web lời giải ngắn: Đáp án đúng là ③: ジョンさん. Chọn 3: ジョンさん (đối chiếu bảng điều kiện trong đề gốc).
+--- Câu 75 ---
+Câu đề: 文章作成サポートを利用する際に、注意すべき点はどれか。
+  1. 利用したい日の2週間前までに予約しなければならない。
+  2. 一度の申し込みで、数回分をまとめて予約することはできない。
+  3. 予約の際、支援を受けたい文章をメールに添付して送らなければならない。
+  4. 前日までに予約していなければ、空いている時間があっても利用できない。
+ĐÁP ÁN CHÍNH THỨC: 2 (一度の申し込みで、数回分をまとめて予約することはできない。)
+Web dịch câu hỏi: Lưu ý khi dùng hỗ trợ: không thể đặt gộp nhiều buổi trong một lần đăng ký.
+Web lời giải ngắn: Đáp án đúng là ②: 一度の申し込みで、数回分をまとめて予約することはできない。. Chọn 2: 一度の申し込みで、数回分をまとめて予約することはできない.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

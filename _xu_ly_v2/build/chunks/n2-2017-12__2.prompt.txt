@@ -1,0 +1,151 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2017 (n2-2017-12)
+
+##### Mondai 3: 語形成 / Tạo từ ghép
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4・から一つ選びなさい。
+--- Câu 11 ---
+Câu đề: 駅の北側には、住宅( )が広がっている。
+  1. 枠
+  2. 界
+  3. 面
+  4. 街
+ĐÁP ÁN CHÍNH THỨC: 4 (街)
+Web dịch câu hỏi: Phía bắc nhà ga có khu dân cư trải rộng.
+Web lời giải ngắn: Đáp án đúng là ④: 街. 住宅街（じゅうたくがい）: khu nhà ở.
+--- Câu 12 ---
+Câu đề: 資料を見ると、数値に( )正確なところがあった。
+  1. 否
+  2. 反
+  3. 非
+  4. 不
+ĐÁP ÁN CHÍNH THỨC: 4 (不)
+Web dịch câu hỏi: Nhìn tài liệu thì có chỗ số liệu không chính xác.
+Web lời giải ngắn: Đáp án đúng là ④: 不. 不正確（ふせいかく）: không chính xác; 不 là tiền tố phủ định.
+--- Câu 13 ---
+Câu đề: この料理は野菜が多く( )カロリーだ。
+  1. 弱
+  2. 低
+  3. 下
+  4. 欠
+ĐÁP ÁN CHÍNH THỨC: 2 (低)
+Web dịch câu hỏi: Món này nhiều rau nên lượng calo thấp.
+Web lời giải ngắn: Đáp án đúng là ②: 低. 低カロリー: calo thấp.
+--- Câu 14 ---
+Câu đề: スーツを着た会社員( )の人に道を尋ねられた。
+  1. 風
+  2. 類
+  3. 状
+  4. 式
+ĐÁP ÁN CHÍNH THỨC: 1 (風)
+Web dịch câu hỏi: Tôi được một người trông như nhân viên công ty mặc vest hỏi đường.
+Web lời giải ngắn: Đáp án đúng là ①: 風. 会社員風（ふう）: có vẻ như, kiểu như.
+--- Câu 15 ---
+Câu đề: 日本は( )外国から資源を輸入している。
+  1. 多
+  2. 種
+  3. 諸
+  4. 複
+ĐÁP ÁN CHÍNH THỨC: 3 (諸)
+Web dịch câu hỏi: Nhật Bản nhập khẩu tài nguyên từ nhiều nước (諸外国).
+Web lời giải ngắn: Đáp án đúng là ③: 諸. 諸（しょ）外国: các nước.
+##### Mondai 4: 文脈規定 / Điền từ theo ngữ cảnh
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 16 ---
+Câu đề: 健康のためには、栄養の( )がいい食事を取ることが大切だ。
+  1. バランス
+  2. リズム
+  3. ビタミン
+  4. エネルギー
+ĐÁP ÁN CHÍNH THỨC: 1 (バランス)
+Web dịch câu hỏi: Vì sức khỏe, quan trọng là ăn bữa ăn cân đối dinh dưỡng.
+Web lời giải ngắn: Đáp án đúng là ①: バランス. バランス: sự cân bằng.
+--- Câu 17 ---
+Câu đề: 市役所には騒音などの迷惑行為に対する( )が寄せられる。
+  1. 苦情
+  2. 悪意
+  3. 不便
+  4. 多難
+ĐÁP ÁN CHÍNH THỨC: 1 (苦情)
+Web dịch câu hỏi: Tòa thị chính nhận được những lời phàn nàn về hành vi gây phiền như tiếng ồn.
+Web lời giải ngắn: Đáp án đúng là ①: 苦情. 苦情（くじょう）: phàn nàn, khiếu nại.
+--- Câu 18 ---
+Câu đề: ここは桜の( )で、春になると大勢の花見客が訪れる。
+  1. 要所
+  2. 名所
+  3. 実地
+  4. 現場
+ĐÁP ÁN CHÍNH THỨC: 2 (名所)
+Web dịch câu hỏi: Ở đây là danh thắng hoa anh đào, mùa xuân khách ngắm hoa đến rất đông.
+Web lời giải ngắn: Đáp án đúng là ②: 名所. 名所（めいしょ）: danh thắng.
+--- Câu 19 ---
+Câu đề: 電車に遅れそうだったが、( )間に合って何とか乗れた。
+  1. ばったり
+  2. ぐっすり
+  3. ぎりぎり
+  4. がらがら
+ĐÁP ÁN CHÍNH THỨC: 3 (ぎりぎり)
+Web dịch câu hỏi: Suýt trễ tàu nhưng kịp sát nút nên vẫn lên được.
+Web lời giải ngắn: Đáp án đúng là ③: ぎりぎり. ぎりぎり: sát nút.
+--- Câu 20 ---
+Câu đề: この資格を持っていると就職に( )になると聞いた。
+  1. 先着
+  2. 優先
+  3. 強力
+  4. 有利
+ĐÁP ÁN CHÍNH THỨC: 4 (有利)
+Web dịch câu hỏi: Nghe nói có chứng chỉ này thì có lợi khi xin việc.
+Web lời giải ngắn: Đáp án đúng là ④: 有利. 有利（ゆうり）: có lợi.
+--- Câu 21 ---
+Câu đề: あの政治家は記者会見に元気な様子で現れて、病気だといううわさを( )。
+  1. 入れ替えた
+  2. 打ち消した
+  3. 追い返した
+  4. 差し引いた
+ĐÁP ÁN CHÍNH THỨC: 2 (打ち消した)
+Web dịch câu hỏi: Chính trị gia đó xuất hiện trong buổi họp báo với dáng vẻ khỏe mạnh, và đã bác bỏ tin đồn bị bệnh.
+Web lời giải ngắn: Đáp án đúng là ②: 打ち消した. 打ち消す（うちけす）: phủ nhận, bác bỏ.
+--- Câu 22 ---
+Câu đề: 買い物に行くのに財布を忘れてしまうとは、山口さんは本当に( )人だ。
+  1. たのもしい
+  2. そうぞうしい
+  3. あつかましい
+  4. そそっかしい
+ĐÁP ÁN CHÍNH THỨC: 4 (そそっかしい)
+Web dịch câu hỏi: Đi mua đồ mà quên ví, anh Yamaguchi thật là người hậu đậu.
+Web lời giải ngắn: Đáp án đúng là ④: そそっかしい. そそっかしい: hậu đậu, vội vàng cẩu thả.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

@@ -1,0 +1,151 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2025 (n2-2025-07)
+
+##### Mondai 4: 文脈規定 / Điền từ theo ngữ cảnh
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 14 ---
+Câu đề: 息子はみんなの前で、悪いことにはもう絶対にしないと ( )。
+  1. 論じた
+  2. 命じた
+  3. 誓った
+  4. 迫った
+ĐÁP ÁN CHÍNH THỨC: 3 (誓った)
+Web dịch câu hỏi: Cậu con trai thề trước mọi người rằng tuyệt đối sẽ không làm việc xấu nữa.
+Web lời giải ngắn: Đáp án đúng là ③: 誓った. 誓う（ちかう）: thề, hứa chắc.
+--- Câu 15 ---
+Câu đề: 工事のため、( ) 電気が止まることがあります。
+  1. 簡潔に
+  2. 一時的に
+  3. 手軽に
+  4. 不完全に
+ĐÁP ÁN CHÍNH THỨC: 2 (一時的に)
+Web dịch câu hỏi: Vì thi công nên có lúc điện bị cắt tạm thời.
+Web lời giải ngắn: Đáp án đúng là ②: 一時的に. 一時的に（いちじてきに）: một cách tạm thời. 簡潔: ngắn gọn; 手軽: dễ dàng; 不完全: không hoàn chỉnh.
+--- Câu 16 ---
+Câu đề: あの人物が今回の事件に ( )していたのは間違いない。
+  1. 参列
+  2. 加入
+  3. 登場
+  4. 関与
+ĐÁP ÁN CHÍNH THỨC: 4 (関与)
+Web dịch câu hỏi: Chắc chắn nhân vật đó có liên quan đến vụ việc lần này.
+Web lời giải ngắn: Đáp án đúng là ④: 関与. 関与（かんよ）する: dính líu, tham gia vào. 参列: dự lễ; 加入: gia nhập.
+--- Câu 17 ---
+Câu đề: 油で汚れたフライパンは、( ) してとても洗いにくいです。
+  1. べたべた
+  2. かさかさ
+  3. じめじめ
+  4. ちくちく
+ĐÁP ÁN CHÍNH THỨC: 1 (べたべた)
+Web dịch câu hỏi: Cái chảo dính dầu mỡ thì nhớp nháp nên rất khó rửa.
+Web lời giải ngắn: Đáp án đúng là ①: べたべた. べたべた: dính nhớp. かさかさ: khô ráp; じめじめ: ẩm ướt; ちくちく: châm chích.
+--- Câu 18 ---
+Câu đề: サッカーで手を使うのは禁止されていて、もし使ったら ( ) になる。
+  1. 反則
+  2. 違法
+  3. 非常識
+  4. 不都合
+ĐÁP ÁN CHÍNH THỨC: 1 (反則)
+Web dịch câu hỏi: Trong bóng đá bị cấm dùng tay, nếu dùng sẽ bị phạm luật.
+Web lời giải ngắn: Đáp án đúng là ①: 反則. 反則（はんそく）: phạm luật (thể thao). 違法: phạm pháp.
+--- Câu 19 ---
+Câu đề: 虫が飛んできたので、手に持っていた帽子を振って遠くに ( )。
+  1. 連れ出した
+  2. 締め出した
+  3. 取り払った
+  4. 追い払った
+ĐÁP ÁN CHÍNH THỨC: 4 (追い払った)
+Web dịch câu hỏi: Có con côn trùng bay đến nên tôi vung chiếc mũ cầm trên tay để xua nó đi.
+Web lời giải ngắn: Đáp án đúng là ④: 追い払った. 追い払う（おいはらう）: xua đuổi, đuổi đi.
+--- Câu 20 ---
+Câu đề: 社会の変化に合わせて、働き方や休日の過ごし方など人々が選ぶ生活の ( )も変わってきた。
+  1. ポーズ
+  2. スタイル
+  3. ブランド
+  4. シリーズ
+ĐÁP ÁN CHÍNH THỨC: 2 (スタイル)
+Web dịch câu hỏi: Theo sự thay đổi của xã hội, phong cách sống mà mọi người chọn như cách làm việc, cách trải qua ngày nghỉ cũng đã thay đổi.
+Web lời giải ngắn: Đáp án đúng là ②: スタイル. スタイル: phong cách. ポーズ: tư thế; ブランド: thương hiệu; シリーズ: loạt.
+##### Mondai 5: 言い換え類義 / Từ đồng nghĩa
+Lời dẫn: の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。
+--- Câu 21 ---
+Câu đề: 昨夜、家の近くで<u>妙な</u>事件が起こった。
+  1. 恐ろしい
+  2. 不思議な
+  3. 悲しい
+  4. 重大な
+ĐÁP ÁN CHÍNH THỨC: 2 (不思議な)
+Web dịch câu hỏi: Tối qua gần nhà đã xảy ra một vụ việc kỳ lạ.
+Web lời giải ngắn: Đáp án đúng là ②: 不思議な. 妙な（みょうな） = 不思議な (kỳ lạ, khó hiểu).
+--- Câu 22 ---
+Câu đề: 鈴木さんは<u>相当</u>迷っているらしい。
+  1. いろいろ
+  2. まだ
+  3. やっぱり
+  4. かなり
+ĐÁP ÁN CHÍNH THỨC: 4 (かなり)
+Web dịch câu hỏi: Có vẻ anh Suzuki đang phân vân khá nhiều.
+Web lời giải ngắn: Đáp án đúng là ④: かなり. 相当（そうとう） = かなり (khá, đáng kể).
+--- Câu 23 ---
+Câu đề: 教室が<u>やかましくて</u>、勉強に集中できない。
+  1. うるさくて
+  2. 汚くて
+  3. 暑くて
+  4. 暗くて
+ĐÁP ÁN CHÍNH THỨC: 1 (うるさくて)
+Web dịch câu hỏi: Lớp học ồn ào nên không tập trung học được.
+Web lời giải ngắn: Đáp án đúng là ①: うるさくて. やかましい = うるさい (ồn ào).
+--- Câu 24 ---
+Câu đề: 中山さんは<u>帰省して</u>います。
+  1. 出張から戻って
+  2. 部屋に戻って
+  3. ふるさとに戻って
+  4. 休暇から戻って
+ĐÁP ÁN CHÍNH THỨC: 3 (ふるさとに戻って)
+Web dịch câu hỏi: Anh Nakayama đang về quê.
+Web lời giải ngắn: Đáp án đúng là ③: ふるさとに戻って. 帰省（きせい）する = ふるさとに戻る (về quê).
+--- Câu 25 ---
+Câu đề: 林さんは、<u>いきなり</u>振り向いた。
+  1. やっと
+  2. 一度
+  3. 突然
+  4. ゆっくり
+ĐÁP ÁN CHÍNH THỨC: 3 (突然)
+Web dịch câu hỏi: Anh Hayashi đột nhiên quay đầu lại.
+Web lời giải ngắn: Đáp án đúng là ③: 突然. いきなり = 突然 (đột ngột).
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

@@ -1,0 +1,148 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2021 (n2-2021-12)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 43 ---
+Câu đề: もう酒は飲まないと_____ _____ __★__ _____絶対に守りたい。
+  1. 決めた
+  2. どんなに
+  3. 以上は
+  4. 誘われても
+ĐÁP ÁN CHÍNH THỨC: 2 (どんなに)
+Web dịch câu hỏi: Tôi đã quyết định không uống rượu nữa, nên đã quyết rồi thì dù bị rủ thế nào tôi cũng nhất định giữ.
+Web lời giải ngắn: Đáp án đúng là ②: どんなに. Thứ tự đúng: 決めた → 以上は → どんなに → 誘われても. Ô ★ là どんなに.
+--- Câu 44 ---
+Câu đề: 必要のない物でも、欲しくなると、_____ _____ __★__ _____しまう。
+  1. 買わずには
+  2. すぐ買って
+  3. いられなく
+  4. なって
+ĐÁP ÁN CHÍNH THỨC: 4 (なって)
+Web dịch câu hỏi: Dù là đồ không cần thiết, hễ thấy muốn là tôi không thể không mua ngay.
+Web lời giải ngắn: Đáp án đúng là ④: なって. Câu hoàn chỉnh: すぐ買わずにはいられなくなってしまう. Đáp án của đề cho ★ là なって.
+--- Câu 45 ---
+Câu đề: パンコンの電源を入れたのだが、画面に「お待ちください」という_____ _____
+__★__ _____電源を人れ直した。
+  1. 待っても
+  2. 何分
+  3. メッセージが出たまま
+  4. 先に進まないので
+ĐÁP ÁN CHÍNH THỨC: 1 (待っても)
+Web dịch câu hỏi: Tôi bật máy tính nhưng màn hình cứ hiện "Vui lòng chờ", chờ mấy phút cũng không tiến triển nên tôi bật lại nguồn.
+Web lời giải ngắn: Đáp án đúng là ①: 待っても. Thứ tự đúng: メッセージが出たまま → 何分 → 待っても → 先に進まないので. Ô ★ là 待っても.
+--- Câu 46 ---
+Câu đề: (電話で)
+A「すみません、来週の2時からの会議ですが、その時間、別の用件が入っしまいまして、もしそちらのご都合が_____ _____ __★__ _____いかがでしようか。」
+B「こちらは大丈夫ですよ。」。
+  1. ありがたいんですが
+  2. 変更していただけると
+  3. 4時以降に
+  4. よろしければ
+ĐÁP ÁN CHÍNH THỨC: 2 (変更していただけると)
+Web dịch câu hỏi: (Điện thoại) A: Xin lỗi, về cuộc họp 2 giờ tuần sau, tôi có việc khác, nếu bên anh thuận tiện thì có thể đổi sang sau 4 giờ được không ạ?
+Web lời giải ngắn: Đáp án đúng là ②: 変更していただけると. Thứ tự đúng: よろしければ → 4時以降に → 変更していただけると → ありがたいんですが. Ô ★ là 変更していただけると.
+--- Câu 47 ---
+Câu đề: 20年前に初めてこの歌手の歌を聴いたとき、_____ _____ __★__ _____。
+  1. と思った
+  2. よく覚えている
+  3. のを
+  4. なんと美しい声なんだろう
+ĐÁP ÁN CHÍNH THỨC: 3 (のを)
+Web dịch câu hỏi: Khi lần đầu nghe giọng hát của ca sĩ này 20 năm trước, tôi nhớ rõ mình đã nghĩ "sao giọng hát đẹp đến thế".
+Web lời giải ngắn: Đáp án đúng là ③: のを. Thứ tự đúng: なんと美しい声なんだろう → と思った → のを → よく覚えている. Ô ★ là のを.
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、「（48）」から「（51）」の中に入る最もよいものを、1・ 2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+以下は、留学生の作文である。
+「落語」体験
+バラージペーテル
+今回、留学生センターで行われた文化体験のテーマは「落語」だった。落語は日本の
+伝統的な芸能の一つだ。着物を着た落語家が舞台に正座したまま、一人で何役も演じ、語って聞かせる。たいていは、面白く、おかしい話だ。私の国には演劇はあるが、落語のようなものはない。
+私は、文化体験が落語だと知って、実はがっかりした。以前、ある落語を授業で読ん
+だが、あまり面白いと（48）。話をただ聞いているのは退屈だろうと思ったし、聞き取れるかどうかも不安だった。
+（49）落語を聞いている間、私はよく笑った。落語家の動作や声の出し方は本当に面白く
+て、場面の様子もよくわかった。しぐさや話し方を変えて、親と子など二役以上を一人で演じ、会話を進める。座ったまま体を揺らして歩いている様子を見せ、家から店に移動したことを表す。食事の動作は、本当に何かを食べているようだった。
+文化体験が終わったとき、落語の印象がすっかり変わっていた。落語とは、落語家の
+動作と語りを同時に（50）。私は、話の細部は理解できていなかったかもしれない。しかし、落語家の動作と語りを通して、登場人物の性格や暮らしが感じられた。それに、映像や音楽や踊りがなくても、生き生きと話を伝え、人を笑わせられる落語家の表現力にも感動した。
+落語には、怖い話や感動的な話もあるそうだ。落語家は（51）をするのだろうか。ぜひ
+いろいろな落語を聞いてみたい。
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là bài văn của một du học sinh. Trải nghiệm "Rakugo". Balázs Péter
+Lần này chủ đề của buổi trải nghiệm văn hóa ở Trung tâm Du học sinh là "rakugo". Rakugo là một loại hình biểu diễn truyền thống của Nhật Bản. Nghệ sĩ rakugo mặc kimono ngồi quỳ trên sân khấu, một mình đóng nhiều vai và kể chuyện. Phần lớn là chuyện vui, hài hước. Nước tôi có kịch nhưng không có thứ giống rakugo.
+Biết chủ đề trải nghiệm văn hóa là rakugo, thực ra tôi đã thất vọng. Trước đây tôi từng đọc một bài rakugo trong giờ học, nhưng không nghĩ là thú vị lắm. Tôi nghĩ chỉ ngồi nghe chuyện thì chán, và cũng lo không nghe hiểu được.
+Thế nhưng trong khi nghe rakugo, tôi cười rất nhiều. Động tác và cách phát ra giọng của nghệ sĩ thật sự thú vị, và cũng hiểu rõ cảnh tượng. Anh đổi điệu bộ, cách nói để một mình đóng từ hai vai trở lên như cha và con và dẫn dắt hội thoại. Ngồi mà lắc người cho thấy dáng đi, thể hiện việc di chuyển từ nhà đến cửa hàng. Động tác ăn như thật sự đang ăn gì đó.
+Khi buổi trải nghiệm văn hóa kết thúc, ấn tượng của tôi về rakugo đã hoàn toàn thay đổi. Rakugo là thứ để thưởng thức đồng thời động tác và lời kể của nghệ sĩ. Có thể tôi chưa hiểu chi tiết câu chuyện. Nhưng qua động tác và lời kể, tôi cảm nhận được tính cách và cuộc sống của nhân vật. Hơn nữa tôi cảm động trước khả năng biểu đạt của nghệ sĩ rakugo, không cần hình ảnh, âm nhạc hay vũ đạo vẫn kể sống động và làm người ta cười.
+Nghe nói rakugo cũng có chuyện đáng sợ hay cảm động. Không biết nghệ sĩ sẽ biểu đạt thế nào. Tôi nhất định muốn nghe nhiều loại rakugo.
+--- Câu 48 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 思えなかったまでだ
+  2. 思えなかったほどだ
+  3. 思えなかっただけだ
+  4. 思えなかったからだ
+ĐÁP ÁN CHÍNH THỨC: 4 (思えなかったからだ)
+Web dịch câu hỏi: "Trước đây tôi từng đọc một bài rakugo trong giờ học, nhưng cũng đến mức không nghĩ là thú vị lắm" – dạng giải thích lý do.
+Web lời giải ngắn: Đáp án đúng là ④: 思えなかったからだ. 思えなかったからだ: (đã thất vọng) là vì không nghĩ là thú vị. Chọn 4 (ngữ cảnh: lý do thất vọng).
+--- Câu 49 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. しかも
+  2. すなわち
+  3. ところが
+  4. したがって
+ĐÁP ÁN CHÍNH THỨC: 3 (ところが)
+Web dịch câu hỏi: Câu trước: tôi nghĩ nghe sẽ chán; câu sau: thực tế cười rất nhiều → đối lập.
+Web lời giải ngắn: Đáp án đúng là ③: ところが. ところが: thế nhưng. Chọn 3.
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 楽しむものなのだ
+  2. 楽しむはずなのだ
+  3. 楽しむようにするのだ
+  4. 楽しむことになったのだ
+ĐÁP ÁN CHÍNH THỨC: 1 (楽しむものなのだ)
+Web dịch câu hỏi: "Rakugo là thứ để thưởng thức đồng thời động tác và lời kể" – định nghĩa.
+Web lời giải ngắn: Đáp án đúng là ①: 楽しむものなのだ. 楽しむものなのだ: là thứ để thưởng thức. Chọn 1.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. どんな表現
+  2. その表現
+  3. 表現
+  4. こういう表現
+ĐÁP ÁN CHÍNH THỨC: 1 (どんな表現)
+Web dịch câu hỏi: "Không biết nghệ sĩ rakugo sẽ biểu đạt thế nào (どんな表現)".
+Web lời giải ngắn: Đáp án đúng là ①: どんな表現. どんな表現をするのだろうか. Chọn 1.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

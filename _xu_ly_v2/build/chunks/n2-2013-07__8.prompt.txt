@@ -1,0 +1,232 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2013 (n2-2013-07)
+
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から1つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A将来、有効となる能力とは、「理解力」「想像力」「表現力」の三つです。数学や外国語、歴史、理科
+など、さまざまなジャンル、要するに別角度からのアプローチを経て、この三つの力を養うのが勉強の本質なのです。
+人生におけるほとんどの仕事は、この能力によってなされます。あるいは、子どもが成長して、大きな
+困難にぶつかったとしても、この能力が養われていれば、上手に克服することができます。さらに、この能力は、小金を稼ぐためにのみ役立てるべきではありません。社会に貢献し、人類が進歩するための貴重な一助となるためにこそ、能力を高めなければならない、とそこまで言ってやると、子どもの目は断然と
+輝き始めます。
+(鈴木光司『なぜ勉強するのか?』による)
+B社会はわからないことだらけだ。そんな社会で生きるために大事なことは、わからなくても簡単にあき
+らめないことだ。
+簡単にあきらめない能力を養うためにどうしたらいいか。実は、この能力を養うために人は社会に出る
+前に勉強をしているのだ。勉強するとわからないことに出会える。わからないからこそ勉強するのであって、初めからわかっていたら勉強しようという気も起きない。社会人になった今では数学も歴史も、習ったそのままの知識は忘れ去ってしまったが日常生活には特に困ってはいない。しかし、わからないことにチャレンジし、わかるようになるまであきらめずに勉強するという姿勢は、今も役に立っている。
+(注1)ジャンル:ここでは、科目 (注2)アプローチを経て:アプローチによって
+(注3)本質:ここでは、いちばん大切なこと (注4)断然と:ここでは、必ず
+--- Bản dịch tiếng Việt của web ---
+(A)
+Cho dù khi trưởng thành hay vấp phải những khó khăn to lớn nhưng nếu năng lực này được nuôi dưỡng thì có thể vượt qua một cách thành công. Hơn nữa, năng lực này nếu có ích chỉ để kiếm một ít tiền dành dụm thì cũng có thể. Chính vì mục đích cống hiến cho xã hội hay sự giúp đỡ quý báu để nhân loại phát triển nên cần phải nâng cao năng lực của mình. Nếu nói đến mức như vậy, chắc chắn trong mắt những đứa trẻ sẽ long lanh hơn hẳn (hào hứng trong việc rèn luyện).
+(B)
+Xã hội chỉ toàn là những thứ không thể hiểu nổi. Để có thể sống trong cái xã hội như thế, việc quan trọng là cho dù không hiểu cũng không thể bỏ cuộc một cách đơn giản. Làm thế nào để nuôi dưỡng năng lực sao cho không thể bỏ cuộc một cách đơn giản? Thực tế để nuôi dưỡng năng lực này, con người phải học trước khi ra ngoài xã hội. Khi học có thể gặp những điều không hiểu. Chính nhờ những điều không hiểu nên mới học, nếu hiểu ngay từ ban đầu thì đã không có tâm trạng muốn học. Bây giờ khi đã trở thành người của xã hội những môn học như toán, lịch sử cũng bị quên mất kiến thức đã học. Nhưng cuộc sống thường ngày thì không có gì đặc biệt khó khăn cả. Tuy nhiên, tư thế muốn thử sức với những gì mình không biết, không từ bỏ học cho đến khi hiểu ra đã giúp ích cho tôi bây giờ.
+Thứ đều được nói đến cả A và B là cái nào?
+Nếu không học thì ngay cả những gì mình không hiểu cũng không nhận thấy được.
+Nếu chỉ có năng lực trang bị cho bản thân dựa vào việc học thì không thể sống được.
+Năng lực được nuôi dưỡng từ việc học sẽ giúp ích cho tương lai khi chúng ta bước ra ngoài xã hội.
+Con người có thành tích tốt nhờ việc học thì sẽ có khả năng vượt qua khó khăn.
+Đối với việc học thì A và B suy nghĩ như thế nào?
+Cả A và B cho rằng việc học các môn học thì cần phải nuôi dưỡng tinh thần mạnh mẽ, không bỏ cuộc giữa chừng.
+Cả A và B đều cho rằng việc học sau khi đã bước ra ngoài xã hội quan trọng hơn là việc học trước khi bước ra ngoài xã hội.
+A cho rằng nuôi dưỡng năng lực để cống hiến cho xã hội, B cho rằng việc học kiến thức giúp ích cho cuộc sống sẽ trở thành sức mạnh để sống.
+A cho rằng nên học nhiều môn học, B cho rằng việc luôn học hỏi những điều mình không biết là điều cần thiết.
+--- Câu 69 ---
+Câu đề: AとBで共通して述べられていることは何か。
+  1. 勉強しなければ、何がわからないかも気づけない。
+  2. 勉強によって身につけた力だけでは、生きていけない。
+  3. 勉強によって養った力は、将来社会に出てから役立つ。
+  4. 勉強で成績が良い人間は、困難を克服する力を持っている。
+ĐÁP ÁN CHÍNH THỨC: 3 (勉強によって養った力は、将来社会に出てから役立つ。)
+Web dịch câu hỏi: A và B cùng nói: sức mạnh rèn bằng học tập có ích khi ra xã hội.
+Web lời giải ngắn: Đáp án đúng là ③: 勉強によって養った力は、将来社会に出てから役立つ。. Chọn 3: 勉強によって養った力は、将来社会に出てから役立つ.
+--- Câu 70 ---
+Câu đề: 勉強することについて、AとBはどのように考えているか。
+  1. AもBも、各科目を勉強することが、途中であきらめない強い心を養うと考えている。
+  2. AもBも、社会に出る前の勉強よりも、社会に出てから学ぶことのほうが大切だと考えている。
+  3. Aは社会に貢献する能力を養うことが、Bは生活に役立つ知識を学ぶことが、生きていく力になると考えている。
+  4. Aはさまざまな科目を勉強することが、Bはわからないことを勉強し続けることが、大切だと考えている。
+ĐÁP ÁN CHÍNH THỨC: 4 (Aはさまざまな科目を勉強することが、Bはわからないことを勉強し続けることが、大切だと考えている。)
+Web dịch câu hỏi: A và B nghĩ về việc học (theo đáp án đề).
+Web lời giải ngắn: Đáp án đúng là ④: Aはさまざまな科目を勉強することが、Bはわからないことを勉強し続けることが、大切だ と考えている。. Chọn 4.
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+この数十年の変化の中で、もっとも大きく変わったものは何かと問われると、私は人生の選択肢が飛
+躍的に増え、さらにその選択をする自由度が高まったことではないかと答えます。
+(中略)親が決めたレールや、こうあるべきだという社会通念は、極端に少なくなり、どんな生き方も
+肯定される、そんな時代になったと思います。各人が自分の責任において、自分の生き方を選ぶことができるようになったのです。
+ところが、1<u>この状況</u>が人を幸せにしているとは必ずしも言えないというのが現状です。選択肢の数
+の増加と同じだけ、“これでいいのだろうか...”という迷いも増えました。迷って選択ができない、あるいは選択したけれど間違ったと思う...。そんな人たちが増えてしまったのです。
+何かを得ようとして選択したことで、何かを失ってしまったかもしれない。本当は別の幸せがあった
+のかもしれないのに、自分はそのチャンスを逃してしまったのかもしれない。本当の自分は、こんな自分じゃなかったのではないだろうか。
+他の人とくらべて、自分の人生が劣っているのではないか、失敗だったのではないかと考えてしまう。
+こうやって自分を追い込み、自分の人生に自信がもてなくなる。そんな人をたくさん生んでしまったのではないでしょうか。
+2<u>生き方なんてこれしかないと言われたほうが、実はラクなのかもしれません。</u>その中で、精一杯生
+きれば良いからです。でも、生き方はいくらでもあると言われたら、迷うのは当然のことだと思います。
+でも大事なことはやはり、何をするかではなく、どう生きるかなのではないでしょうか。どんな選択
+をしようと、これが正解だなんてものは誰にも決められません。決められるとしたら、それは本人がそう思い込めるかだけです。
+だとすると、本人が自分の選択が良かったと素直に思える、あるいはその選択がどうであれ、自分は
+良く頑張った、精一杯やったと心から思えることが大切なのではないでしょうか。
+人生の選択肢の多さに惑わされないでください。いま自分が何をしているかで、自分の人生を
+判断しないでください。大切なのは、何をしているのかではなく、どう生きているかなのですから。どう生きるかは、いまからでもすぐに変えられるのですから。
+(高橋克徳『潰れない生き方』による)
+(注1)飛躍的に:大幅に (注2)社会通念:広く社会に受け入れられている常識
+(注3)惑わされないで:ここでは、迷わされないで
+--- Bản dịch tiếng Việt của web ---
+Nếu được hỏi là trong sự biến đổi của nhiều năm gần đây thứ thay đổi nhiều nhất là cái gì? Thì tôi sẽ trả lời là có nhiều sự lựa chọn hơn trong cuộc sống, và mức độ tự do của lựa chọn đó chẳng phải cũng đã được nâng cao hơn hay sao?
+Tôi nghĩ rằng nó trở thành một thời đại mà áp đặt do cha mẹ đặt ra hay quan niệm xã hội rằng “phải làm như thế này” đã giảm dần, và bất kỳ cách sống như thế nào cũng được chấp nhận. Mỗi người đã có thể tự lựa chọn cách sống cho riêng mình đối với trách nhiệm của bản thân.
+Thế nhưng, tình hình này là một hiện trạng mà không hẳn có thể nói là làm cho con người ta trở nên hạnh phúc được. Việc tăng sự lựa chọn đồng nghĩa với việc sự do dự “cái này liệu đã ổn chưa?” cũng tăng lên. Tôi nghĩ rằng nếu do dự sẽ không thể lựa chọn được, hoặc lựa chọn rồi nhưng bị nhầm lẫn. Những người như vậy đã tăng lên.
+Do đã lựa chọn để cố gắng để có được cái gì đó thì cũng có thể đã đánh mất đi một cái gì đó. Sự thật là mặc dù có thể đã đạt được hạnh phúc khác nhưng bản thân chúng ta có thể đã bỏ lỡ đi những cơ hội đó. Chẳng phải bản thân mình thực sự đã không phải là người như thế này sao.
+So sánh với người khác, chúng ta sẽ suy nghĩ rằng liệu cuộc sống của chúng ta thấp kém hơn họ hay không, và có phải đã thất bại hay không? Làm như vậy chúng ta sẽ dồn ép bản thân và đánh mất đi niềm tin vào cuộc sống. Chẳng phải có rất nhiều người như thế hay sao?
+Có khi chúng ta lại cảm thấy thoải mái hơn khi được nói rằng đây là cách duy nhất để sống. Theo đó, tốt nhất bạn hãy nên sống hết mình. Thế nhưng, nếu cho rằng có rất nhiều cách sống thì tôi cho rằng việc bối rối do dự là điều hiển nhiên.
+Tuy nhiên, điều quan trọng rõ ràng không phải là việc chúng ta sẽ làm gì mà đó chính là việc chúng ta sẽ sống như thế nào. Dù chúng ta có lựa chọn thế nào đi nữa thì không ai có thể quả quyết rằng đây chính là sự lựa chọn đúng đắn. Nếu họ quả quyết thì đó cũng chỉ là bản thân người đó suy luận như vậy mà thôi.
+Nếu vậy, chính bản thân người đó nghĩ rằng sự lựa chọn của mình là tốt, và cho dù đó là lựa chọn nào đi nữa thì việc bản thân mình đã thật sự cố gắng hết sức đó chẳng phải là điều quan trọng hay sao.
+Chúng ta đừng để bản thân mình bị bối rối do dự trong quá nhiều sự lựa chọn của cuộc sống. Chúng ta không nên tự hỏi bản thân mình bây giờ đang làm gì, không nên phán xét cuộc đời mình. Vì điều quan trọng đó không phải là việc “chúng ta đang làm gì” mà đó chính là “ chúng ta đang sống như thế nào”. Vì “sống như thế nào” có thể thay đổi ngay từ bây giờ.
+Tình hình này là tình hình như thế nào?
+Bản thân mình được quyết định cách sống của mình.
+Cách sống của bản thân được đánh giá cao.
+Tin vào cách sống mà cha mẹ đã quyết định.
+Lựa chọn cách sống trong số các lựa chọn đã bị giới hạn
+Trong đoạn văn có viết Có khi chúng ta lại cảm thấy thoải mái hơn khi được nói rằng đây là cách duy nhất để sống. Vì sao?
+Vì không cần phải do dự bởi cách sống của mình.
+Vì luôn cảm nhận được cách sống của mình là đúng đắn.
+Vì không cần suy nghĩ về ý nghĩa cuộc đời.
+Vì ngay cả khi thất bại trong cuộc sống sẽ bỏ cuộc.
+Điều tác giả muốn nói trong đoạn văn này là gì?
+Trong cuộc sống nên tìm cách sống phù hợp với xã hội.
+Nên lựa chọn cuộc sống cho bản thân mà không so sánh với người khác.
+Sống cuộc sống đã chọn như thế nào quan trọng hơn là lựa chọn cuộc sống như thế nào.
+Nếu nghĩ rằng đã sai lầm khi lựa chọn cuộc sống thì nên thay đổi cách sống một cách linh hoạt.
+--- Câu 71 ---
+Câu đề: 1<u>この状況</u>とはどんな状況か。
+  1. 自分の生き方を自分で決められる。
+  2. 自分らしい生き方が高く評価される。
+  3. 親に決められた生き方を信じられる。
+  4. 限られた選択肢の中で生き方を選べる。
+ĐÁP ÁN CHÍNH THỨC: 1 (自分の生き方を自分で決められる。)
+Web dịch câu hỏi: "Tình trạng này" là có thể tự quyết cách sống của mình.
+Web lời giải ngắn: Đáp án đúng là ①: 自分の生き方を自分で決められる。. Chọn 1: 自分の生き方を自分で決められる.
+--- Câu 72 ---
+Câu đề: 2<u>生き方なんてこれしかないと言われたほうが、実はラクなのかもしれません</u>とあるが、なぜか。
+  1. 自分の生き方で迷わなくて済むから
+  2. 自分の生き方が正しいと常に感じられるから
+  3. 人生の意味について考えなくて済むから
+  4. 人生に失敗してもあきらめがつくから
+ĐÁP ÁN CHÍNH THỨC: 1 (自分の生き方で迷わなくて済むから)
+Web dịch câu hỏi: Được bảo "cách sống chỉ có thế" lại nhẹ nhõm vì không phải phân vân về cách sống.
+Web lời giải ngắn: Đáp án đúng là ①: 自分の生き方で迷わなくて済むから. Chọn 1: 自分の生き方で迷わなくて済むから.
+--- Câu 73 ---
+Câu đề: この文章で筆者が最も言いたいことは何か。
+  1. 人生において、社会に通用する生き方を探すことが大切だ。
+  2. 他の人と比べずに、自分らしい人生を選んだほうがいい。
+  3. どんな人生を選ぶかより、選んだ人生をどう生きるかが大切だ。
+  4. 人生の選択を間違えたと思ったら、柔軟に生き方を変えたほうがいい。
+ĐÁP ÁN CHÍNH THỨC: 3 (どんな人生を選ぶかより、選んだ人生をどう生きるかが大切だ。)
+Web dịch câu hỏi: Ý chính: quan trọng là sống thế nào với cuộc đời mình đã chọn.
+Web lời giải ngắn: Đáp án đúng là ③: どんな人生を選ぶかより、選んだ人生をどう生きるかが大切だ。. Chọn 3: どんな人生を選ぶかより、選んだ人生をどう生きるかが大切だ.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 下は、ある事典の販売に関する案内である。下の問いに対する答えとして、最もよいものを、1・2・ 3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+日本歴史研究改編著『日本歴史事典』
+2014年1月15日まで、特別価格で予約受付中!
+最新の研究に基づいた日本史総合事典が、歴史教育社から発行されます。政治、外交、経済、社会、
+文化について、約18,000項目が収められた事典です。全てページカラー印刷、写真や図表も多く掲載しています。
+この機会に是非ご購入くださいますようご案内申し上げます。書名 日本歴史事典(全2巻)編著者名 日本歴史研究会ページ数 上巻1,500ページ、下巻1,500ページ(予定)定価 30,000円 (上下巻セット価格・税込)発行元 歴史教育社発売日 2014年2月1日予約特別価格予約受付 2014年1月15日までお届け 発売日1週間前にご希望の送付先(国内に限る)へお届けします。送料は無料です。お申し込み 歴史教育社ホームページで承ります。
+(書店での申し込みは受け付けられませんのでご注意ください。)一括払い価格27,000円 (上下巻セット価格・税込み)
+お申し込み時にクレジットカードでお支払いいただくか、1月20日までに指定口座にお振込みください。
+分割払い価格28,900円(上下巻セット価格・税込み)お支払いは指定の口座へのお振込みのみになります。支払い回数:3回(初回9,900円、第2回-第3回月9,500円)初回は1月20日までにお振り込ください。*お振込みの場合、手数料はお客様負担でお願いいたします。また、お振込み等の詳細については、
+歴史教育社ホームページをご覧ください。
+予約期間終了後は、全国書店でも購入のお申し込みを受け付けます。
+歴史教育社http://www. rekishi.com
+--- Bản dịch tiếng Việt của web ---
+Anh Iwata muốn mua cuốn bách khoa toàn thư này với giá rẻ. Phương pháp đặt hàng và thanh toán tiền hàng phải làm như thế nào?
+Đặt hàng tại cửa hàng sách trước ngày 15 tháng 1, chuyển khoản toàn bộ tiền hàng trước ngày 20 tháng 1.
+Đặt hàng tại cửa hàng sách trước ngày 15 tháng 1, trả toàn bộ tiền hàng tại cửa hàng sách trước ngày 1 tháng 2.
+Đặt hàng trên trang chủ trước ngày 15 tháng 1, đồng thời thanh toán toàn bộ tiền hàng bằng thẻ tín dụng.
+Đặt hàng trên trang chủ trước ngày 15 tháng 1, và chuyển khoản số tiền lần đầu của phần trả góp trước ngày 20 tháng 1.
+Trường hợp đặt mua trước cuốn bách khoa toàn thư này, ngoài việc mua được rẻ ra còn có lợi điểm gì?
+Có thể nhận được cuốn bách khoa toàn thư trước ngày tung ra thị trường.
+Có thể tự do quyết định số lần trả góp.
+Được nơi phát hành chịu phí chuyển khoản.
+Ngay cả nước ngoài cũng được gửi bách khoa toàn thư và miễn phí gửi.
+BẢN CHỈNH SỬA NGHIÊN CỨU LỊCH SỬ NHẬT BẢN “Bách khoa toàn thư lịch sử Nhật bản”
+Đang tiếp nhận đặt hàng với mức giá ưu đãi đặc biệt đến ngày 15 tháng 1 năm 2014.
+Cuốn bách khoa toàn thư tổng hợp lịch sử Nhật bản dựa trên các nghiên cứu mới Nhất sẽ được công ty Giáo dục lịch sử phát hành. Đây là cuốn bách khoa toàn thư được viết với 18000 hạng mục về chính trị, ngoại giao, kinh tế, xã hội, văn hóa. Tất cả các trang được in màu và đăng tải rất nhiều hình ảnh và biểu đồ minh họa.
+Chúng tôi xin phép được hướng dẫn để quý khách có thể đặt mua hàng trong dịp này.
+Tên: Bách khoa toàn thư lịch sử Nhật Bản (tất cả có 2 cuốn)
+Tên nhà biên soạn: hội nghiên cứu lịch sử Nhật Bản.
+Số trang: cuốn trên : 1500 trang; cuốn dưới 1500 trang (dự định)
+Giá cố định: 30.000 yên (giá của 1 set 2 cuốn trên dưới, giá đã có thuế)
+Nơi phát hành: công ty Giáo dục lịch sử
+Ngày phát hành: 1/2/2014
+Giá ưu đãi đặc biệt khi đặt hàng
+Tiếp nhận đặt hàng: trước ngày 15/1/2014
+Giao hàng: hàng sẽ được giao đến địa chỉ nhận hàng mong muốn của quý khách trước 1 tuần của ngày ra mắt sản phẩm. Miễn phí vận chuyển.
+Đăng ký: chấp nhận đăng ký trên trang chủ của công ty Giáo dục lịch sử.
+(Lưu ý không chấp nhận đăng ký tại cửa hàng sách)
+Giá bán thanh toán 1 lần: 27.000 yên (giá của 1 set 2 cuốn trên dưới, giá đã có thuế)
+Khi đăng ký, quý khách có thể thanh toán bằng thẻ tín dụng, hoặc chuyển khoản đến tài khoản ngân hàng chỉ định trước ngày 20/1.
+Giá bán trả góp: 28.900 yên (giá của 1 set 2 cuốn trên dưới, giá đã có thuế)
+Hình thức thanh toán chỉ chấp nhận thanh toán chuyển khoản đến tài khoản ngân hàng chỉ định.
+Số lần trả: 3 lần (lần đầu: 9,900 yên; lần 2 và lần 3 mỗi lần 9,500 yên)
+Lần đầu phải chuyển khoản trước ngày 20/1.
+Trường hợp chuyển khoản, quý khách vui lòng chịu phí chuyển tiền. Ngoài ra, chi tiết về thông tin chuyển khoản vui lòng xem trên trang chủ công ty Giáo dục lịch sử.
+Sau khi kết thúc thời kỳ đặt hàng có thể đặt mua ở tất cả các cửa hàng sách trên toàn quốc.
+Công ty Giáo dục lịch sử
+http://www.rekishi.com
+--- Câu 74 ---
+Câu đề: 岩田さんはこの事典をなるべく安く手に入れたい。予約方法と代金の支払いはどうすればよ
+いか。
+  1. 1月15日までに書店で予約し、1月20日までに全額を振り込む。
+  2. 1月15日までに書店で予約し、2月1日に書店で全額を支払う。
+  3. 1月15日までにホームページで予約し、同時にクレジットカードで全額を支払う。
+  4. 1月15日までにホームページで予約し、1月20日までに分割払いの初回分を振り込む。
+ĐÁP ÁN CHÍNH THỨC: 3 (1月15日までにホームページで予約し、同時にクレジットカードで全額を支払う。)
+Web dịch câu hỏi: Iwata muốn mua từ điển rẻ nhất: đặt trước tại hiệu sách đến 15/1 và trả toàn bộ qua chuyển khoản (theo đáp án đề).
+Web lời giải ngắn: Đáp án đúng là ③: 1月15日までにホームページで予約し、同時にクレジットカードで全額を支払う。. Chọn 3 (đối chiếu bảng trong đề gốc).
+--- Câu 75 ---
+Câu đề: この事典を予約販売で購入した場合、安さ以外の利点はどれか。
+  1. 発売日より前に、事典を受け取ることができる。
+  2. 分割払いの支払い回数を自由に決めることができる。
+  3. 発行元に、振り込み手数料を負担してもらえる。
+  4. 海外にも送料無料で事典を送付してもらえる。
+ĐÁP ÁN CHÍNH THỨC: 1 (発売日より前に、事典を受け取ることができる。)
+Web dịch câu hỏi: Ưu điểm khi mua đặt trước ngoài giá rẻ: nhận được từ điển trước ngày phát hành.
+Web lời giải ngắn: Đáp án đúng là ①: 発売日より前に、事典を受け取ることができる。. Chọn 1: 発売日より前に、事典を受け取ることができる.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

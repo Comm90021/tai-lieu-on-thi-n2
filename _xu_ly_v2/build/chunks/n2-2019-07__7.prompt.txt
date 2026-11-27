@@ -1,0 +1,223 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2019 (n2-2019-07)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)
+本を読むことは、かつて生きた優れた人の言葉を聞くということ、読むとは、基本的に人の
+話を聞くことです。
+学ぶことの基本行為も「聞くこと」です。しかも、本を読むことが生きている人間から話を聞くことと同じとらえられれば、その読み
+は一層リアルになるはずです。例えば、本居宣長を読むのでもゲーテを読むのでも、彼らが生きているかのようにして読める人の方が、生の声として聞こえてくるからより一層リアルです。
+ですから、「聞く構え」ができている人は、より良く学べることにもなります。逆に、聞く構えがないと、相手から成長がない人と見られてしまいます。言い換えれば、
+「聞く気がない」と受け取られてしまうと、会社でも学校でも「この人は見込みがない」と思われてしまうのです。
+こんなふうに、学ぶ姿勢は現実の生活において、私たちの根本的な評価に関わってきます。学ぶことは、優れた人の話を聞いて自分を修正していくこと。あるいは、その人に憧れを持
+ち、その人によって自分の新たな目標が見え、歩むべき方向性が決まることです。そして、本や人の話の中から具体的なアドバイスを得て、自分の生活の中にある種の学びの習慣をつくっていく。だからこそ、読書を学びの基本にするとよいのです。
+本を読まないということは、いわば膨大な数の賢者たちから、あらかじめ見放されてし
+まっているということです。
+(注1)リアル:現実的 (注2)構え:姿勢
+(注3)見込み:可能性 (注4)賢者:優れた人
+(注5)見放される:ここでは、無視される
+--- Bản dịch tiếng Việt của web ---
+Đọc sách chính là lắng nghe ngôn từ của những người ưu tú đã từng sống. Về bản chất, đọc cũng giống như việc lắng nghe người khác nói.
+Hành động cơ bản của việc học chính là "lắng nghe".
+Hơn nữa, nếu xem việc đọc sách như việc lắng nghe những người đang sống trong cộng đồng nhân loại, thì việc đọc sẽ trở nên chân thực (chú thích 1) hơn. Ví dụ, khi đọc tác phẩm của Motoori Norinaga hay Goethe, nếu ta đọc với cảm giác như họ vẫn đang sống, thì giọng nói của họ sẽ vang lên chân thực hơn.
+Vì vậy, người có "tư thế lắng nghe" (chú thích 2) sẽ học hỏi tốt hơn.
+Ngược lại, nếu không có tư thế lắng nghe, bạn sẽ bị xem là người không có khả năng phát triển. Nói cách khác, nếu bị cho là "không có ý định lắng nghe", dù ở công ty hay trường học, người ta sẽ nghĩ rằng "người này không có triển vọng" (chú thích 3).
+Như vậy, thái độ học tập có liên quan mật thiết đến đánh giá cơ bản về chúng ta trong cuộc sống thực tế.
+Học là quá trình lắng nghe những người ưu tú để điều chỉnh bản thân, hoặc nuôi dưỡng lòng ngưỡng mộ đối với họ, từ đó nhìn thấy mục tiêu mới và xác định phương hướng cần đi. Đồng thời, từ sách vở và lời nói của người khác, ta nhận được những lời khuyên cụ thể để xây dựng thói quen học tập trong cuộc sống. Chính vì vậy, việc lấy đọc sách làm nền tảng cho học tập là điều quan trọng.
+Không đọc sách đồng nghĩa với việc bạn đã bị vô số bậc hiền triết (chú thích 4) từ bỏ (chú thích 5) ngay từ đầu.
+Chú thích:
+リアル: Chân thực, gần gũi với hiện thực.
+--- Câu 58 ---
+Câu đề: 筆者によると、本はどのように読むといいか。
+  1. 書かれていることを、現実の話として読む。
+  2. 書かれていることを、作者と同じ気持ちになって読む。
+  3. 書かれていることを、前に聞いた話と比べながら読む。
+  4. 書かれていることを、話を聞いているような気持ちで読む。
+ĐÁP ÁN CHÍNH THỨC: 4 (書かれていることを、話を聞いているような気持ちで読む。)
+Web dịch câu hỏi: Nên đọc sách với tâm trạng như đang nghe người ta kể chuyện.
+Web lời giải ngắn: Đáp án đúng là ④: 書かれていることを、話を聞いているような気持ちで読む。. Chọn 4: 書かれていることを、話を聞いているような気持ちで読む.
+--- Câu 59 ---
+Câu đề: 「聞く構え」ができない人について、筆者はどのように述べているか。
+  1. 人の話を聞いてもすぐに忘れてしまう人だと思われる。
+  2. 人の話を聞いて学ぼうという気がない人だと思われる。
+  3. 会社や学校での評価を気にしない人だと思われる。
+  4. 聞いたことを間違って理解する人だと思われる。
+ĐÁP ÁN CHÍNH THỨC: 2 (人の話を聞いて学ぼうという気がない人だと思われる。)
+Web dịch câu hỏi: Người không có "tư thế lắng nghe" bị cho là không có ý định học từ lời người khác.
+Web lời giải ngắn: Đáp án đúng là ②: 人の話を聞いて学ぼうという気がない人だと思われる。. Chọn 2: 人の話を聞いて学ぼうという気がない人だと思われる.
+--- Câu 60 ---
+Câu đề: 読書について、筆者の考えに合うのはどれか。
+  1. 読書によって、学びの習慣を、身につけていくことが大切だ。
+  2. 優れた人の本を読むことで、その人に近づくことができる。
+  3. 新たな目標が見つかったら、その目標にあった本を読むのがいい。
+  4. 歩むべき方向性を決めるには、具体的なアドバイスの本を読むのがいい。
+ĐÁP ÁN CHÍNH THỨC: 1 (読書によって、学びの習慣を、身につけていくことが大切だ。)
+Web dịch câu hỏi: Quan trọng là qua đọc sách hình thành thói quen học tập.
+Web lời giải ngắn: Đáp án đúng là ①: 読書によって、学びの習慣を、身につけていくことが大切だ。. Chọn 1: 読書によって、学びの習慣を、身につけていくことが大切だ.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+紙は私たちの身の回りにあれているが、日本には一般的に使われている「洋紙」のほかに、古
+くから使われている「和紙」がある。
+洋紙は、安い価格で多量に手に入る針葉樹や広葉樹の、皮を取り除いた幹の部分を原料と
+する。一方和紙は、主に楮、三極、雁皮という木の、皮の部分を使用する。また、洋紙は表面に凹凸が少なく印刷に適しているが、和紙は表面が滑らかでなく印刷には向かないという違いがある。しかし、和紙には丈夫で強く、さらに劣化しにくいので長期間保存ができるという利点もある。
+日本では六世紀ごろから和紙が使用されていたが、明治時代になり洋紙が輸入され始めると洋
+紙が一気に広まった。手作業で製造されていた和紙に対し、洋紙は早くから製造過程が機械化され、大量生産による安価で安定した供給が可能であったためである。その結果、<u>和紙は洋紙に対</u><u>抗できなくなり</u>、和紙産業は衰えた。しかし、これをきっかけに和紙の製造過程も機械化が進められた。
+現在日本国内で広く用いられているのは洋紙だが、和紙は和紙でなければならない分野で活用
+されている。書道や絵画だけでなく、その美しさが評価されて壁紙や便箋、封筒などにも利用されており、海外でもその価値が認められている。また、丈夫で傷みにくいという利点を生かして美術作品などの修理・保存にも使われている。今後も残していきたい伝統文化である。
+(注1)幹:木の、根から上のほうに伸びて、技・葉を出す部分
+(注2)劣化する:品質が低下する
+--- Bản dịch tiếng Việt của web ---
+Giấy là thứ có mặt ở khắp nơi xung quanh chúng ta. Ở Nhật Bản, ngoài loại "giấy Tây" (洋紙) được sử dụng phổ biến, còn có loại "giấy Nhật" (和紙) đã được dùng từ xa xưa.
+Giấy Tây được làm từ phần thân cây (đã bỏ vỏ) của các loại cây lá kim và lá rộng, với ưu điểm là giá rẻ và có thể sản xuất số lượng lớn. Trong khi đó, giấy Nhật chủ yếu sử dụng phần vỏ của các loại cây như cây dâu giấy (楮), cây Mitsumata (三椏) và cây Ganpi (雁皮).
+Một điểm khác biệt nữa là giấy Tây có bề mặt ít gồ ghề, thích hợp cho in ấn, còn giấy Nhật thì bề mặt không được mịn nên không phù hợp để in. Tuy nhiên, giấy Nhật lại có ưu điểm là rất bền chắc, khó bị hư hỏng theo thời gian nên có thể bảo quản được lâu dài.
+Ở Nhật Bản, giấy Nhật đã được sử dụng từ khoảng thế kỷ thứ 6. Đến thời Minh Trị, khi giấy Tây bắt đầu được nhập khẩu vào thì nó đã nhanh chóng trở nên phổ biến. Lý do là trong khi giấy Nhật được sản xuất thủ công thì giấy Tây đã sớm được cơ giới hóa trong quá trình sản xuất, cho phép sản xuất hàng loạt với giá thành rẻ và nguồn cung ổn định. Kết quả là giấy Nhật không thể cạnh tranh được với giấy Tây, và ngành sản xuất giấy Nhật đã suy yếu đi. Tuy nhiên, chính điều này đã thúc đẩy quá trình cơ giới hóa trong sản xuất giấy Nhật.
+Hiện nay ở Nhật Bản, giấy Tây được sử dụng rộng rãi, nhưng giấy Nhật vẫn được dùng trong những lĩnh vực đòi hỏi phải có giấy Nhật. Không chỉ trong thư pháp và hội họa, vẻ đẹp của giấy Nhật còn được đánh giá cao khi được dùng làm giấy dán tường, giấy viết thư, phong bì, và giá trị của nó cũng được công nhận ở nước ngoài. Ngoài ra, nhờ ưu điểm bền chắc và khó hư hỏng, giấy Nhật còn được sử dụng trong việc sửa chữa và bảo quản các tác phẩm nghệ thuật. Đây là một nét văn hóa truyền thống cần được gìn giữ cho mai sau.
+--- Câu 61 ---
+Câu đề: 和紙の特徴として、筆者が述べているのはどれか。
+  1. 木の皮を取り除いた幹の部分を原料とし、丈夫で破れにくい。
+  2. 木の皮を取り除いた幹の部分を原料とし、価格が高い。
+  3. 木の皮の部分を原料とし、印刷に適している。
+  4. 木の皮の部分を原料とし、長く存在できる。
+ĐÁP ÁN CHÍNH THỨC: 4 (木の皮の部分を原料とし、長く存在できる。)
+Web dịch câu hỏi: Washi làm từ phần vỏ cây, có thể tồn tại lâu.
+Web lời giải ngắn: Đáp án đúng là ④: 木の皮の部分を原料とし、長く存在できる。. Chọn 4: 木の皮の部分を原料とし、長く存在できる.
+--- Câu 62 ---
+Câu đề: <u>和紙は洋紙に対抗できなくなり</u>とあるが、なぜか
+  1. 和紙は大量に生産することができなかったから
+  2. 和紙は日本国内であまり利用されていなかったから
+  3. 和紙より洋紙のほうが品質が良かったから
+  4. 和紙より洋紙のほうが珍しく人気があったから
+ĐÁP ÁN CHÍNH THỨC: 1 (和紙は大量に生産することができなかったから)
+Web dịch câu hỏi: Washi không đấu lại giấy Tây vì không thể sản xuất hàng loạt.
+Web lời giải ngắn: Đáp án đúng là ①: 和紙は大量に生産することができなかったから. Chọn 1: 和紙は大量に生産することができなかったから.
+--- Câu 63 ---
+Câu đề: 和紙について、筆者はどのように考えているか。
+  1. 和紙の特徴を生かせるような、新しい利用方法を考えていきたい。
+  2. 海外でも、和紙の価値が認められるようにしていきたい。
+  3. 洋紙のよさを取り入れて、和紙をよりよいものにしたい。
+  4. 洋紙にはない和紙のよさがあるから、守っていきたい。
+ĐÁP ÁN CHÍNH THỨC: 4 (洋紙にはない和紙のよさがあるから、守っていきたい。)
+Web dịch câu hỏi: Tác giả muốn bảo tồn vì washi có điểm tốt mà giấy Tây không có.
+Web lời giải ngắn: Đáp án đúng là ④: 洋紙にはない和紙のよさがあるから、守っていきたい。. Chọn 4: 洋紙にはない和紙のよさがあるから、守っていきたい.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)
+現代の若者は、「温かさ」まで人から与えてもらえるものだと期待している。なにもかも、
+自分に向かって訪れるものだと信じている。だから、そういうものが自分にやってこないと、相手が悪い、周囲が悪い、社会が悪い、国が悪い、経済が悪い、運が悪い、時代が悪いということになってしまう。1<u>そのような分析</u>もけっこうだが、たとえそれらしい原因を見つけても、解決の方法を見出すことはできないだろう。自分のことならなんとかなるが、相手や周囲や社会や国や経済や運や時代は、自分の努力では変えられないからだ。
+それなのに、解決策がどこかにないだろうか、と2<u>「検索」する</u>。検索で解決するようなも
+のだったら、「問題」とはいえないことにも気づいていない。
+情報化社会において人は、自分の思うとおりにならないのは、なんらかの情報を自分が「知らな
+い」せいだ、と解釈してしまう。必死になってネットを検索するのも、また、友達の話や、たまたま耳にしたことを簡単に信じてしまうのも、「知る」ことで問題が解決できると信じているせいだ。
+検索できるものは、過去に存在した情報だけだ。知ることができるのも、既に存在している
+知見だけである。しかし、自分の問題を解決する方法は、自分で考え、模索し、新たに編み出さなければならないものなのである。
+自分の生き方に関する問題は、どこかに解決策が書かれているはずがない。検索しても見つ
+かるはずがない。どんなに同じような道に見えても、先輩の言葉が全面的に通用するわけでもない。自分で生きながら、見つけるしかないのである。
+(注1)見出す:見つける (注2)ネット:インターネット
+(注3)知見:ここでは、見方や考え方 (注4)模索する:探し求める
+(注5)編み出す:生み出す
+--- Bản dịch tiếng Việt của web ---
+Giới trẻ ngày nay kỳ vọng rằng ngay cả "hơi ấm" cũng sẽ được người khác trao cho mình. Họ tin rằng mọi thứ đều sẽ tự động đến với bản thân. Vì vậy, khi những điều đó không đến, họ đổ lỗi cho người khác, cho môi trường xung quanh, cho xã hội, đất nước, nền kinh tế, vận may, hay thời đại. ① Những phân tích như vậy cũng có lý, nhưng dù có tìm ra nguyên nhân hợp lý đến đâu, họ cũng không thể tìm được giải pháp. Bởi vì bản thân họ có thể thay đổi, nhưng người khác, môi trường xung quanh, xã hội, đất nước, nền kinh tế, vận may hay thời đại thì không thể thay đổi bằng nỗ lực cá nhân.
+Thế nhưng, họ vẫn tiếp tục ② "tìm kiếm" xem liệu có giải pháp nào đó ở đâu không. Họ không nhận ra rằng nếu vấn đề có thể giải quyết bằng cách tìm kiếm, thì đó không còn là "vấn đề" nữa.
+Trong xã hội thông tin, con người thường diễn giải rằng việc mọi thứ không diễn ra như ý muốn là do bản thân "không biết" một số thông tin nào đó. Việc họ cố gắng tìm kiếm trên mạng một cách tuyệt vọng, hay dễ dàng tin vào lời bạn bè hoặc những điều ngẫu nhiên nghe được, đều xuất phát từ niềm tin rằng "biết" sẽ giúp giải quyết vấn đề.
+Những gì có thể tìm kiếm chỉ là thông tin đã tồn tại trong quá khứ. Những gì có thể biết chỉ là tri thức đã có sẵn. Tuy nhiên, phương pháp giải quyết vấn đề của bản thân phải do chính mình suy nghĩ, không dựa vào tìm kiếm, và phải được sáng tạo mới.
+Những vấn đề liên quan đến cách sống của bản thân không thể nào đã được viết sẵn ở đâu đó. Dù có tìm kiếm cũng không thể thấy. Dù con đường có trông giống nhau đến đâu, lời nói của người đi trước cũng không thể áp dụng hoàn toàn. Chỉ có cách tự mình sống và tự mình khám phá mà thôi.
+Giải thích từ khó:
+Ngữ pháp quan trọng:
+～せいだ: do, tại vì (mang nghĩa tiêu cực)
+～しかない: chỉ còn cách, không có lựa chọn nào khác
+--- Câu 64 ---
+Câu đề: 1<u>そのような分析</u>とはどのような分析か。
+  1. 自分の期待どおりにならないのは自分以外が原因だと考える。
+  2. 自分の努力では周囲を変えることはできないと考える。
+  3. 自分が持っていないものは人から与えてもらえると考える。
+  4. 周囲や社会で悪いことが起こっても自分とは関係ないと考える。
+ĐÁP ÁN CHÍNH THỨC: 1 (自分の期待どおりにならないのは自分以外が原因だと考える。)
+Web dịch câu hỏi: "Phân tích như vậy": nghĩ rằng việc không như mong muốn là do nguyên nhân bên ngoài bản thân.
+Web lời giải ngắn: Đáp án đúng là ①: 自分の期待どおりにならないのは自分以外が原因だと考える。. Chọn 1: 自分の期待どおりにならないのは自分以外が原因だと考える.
+--- Câu 65 ---
+Câu đề: 2<u>「検索」する</u>のはなぜか。
+  1. 自分で考えた解決策が正しいか確認できると思っているから。
+  2. さまざまな情報を使って解決策を生みだすことができるから。
+  3. 情報を知れば、問題が解決できると思っているから。
+  4. 友達の話より信頼できる情報が得られるから。
+ĐÁP ÁN CHÍNH THỨC: 3 (情報を知れば、問題が解決できると思っているから。)
+Web dịch câu hỏi: Vì họ nghĩ biết thông tin thì giải quyết được vấn đề, nên "tìm kiếm".
+Web lời giải ngắn: Đáp án đúng là ③: 情報を知れば、問題が解決できると思っているから。. Chọn 3: 情報を知れば、問題が解決できると思っているから.
+--- Câu 66 ---
+Câu đề: 筆者が言いたいことは何か。
+  1. 検索した情報に頼らずに人とは違う生き方を見つけるべきだ。
+  2. 周りの人の言葉や情報を生かして自分の問題を解決すべきだ。
+  3. 自分の問題を解決する方法は自分で考え出すべきだ。
+  4. 自分に必要な情報を探して問題を解決すべきだ。
+ĐÁP ÁN CHÍNH THỨC: 3 (自分の問題を解決する方法は自分で考え出すべきだ。)
+Web dịch câu hỏi: Tác giả muốn nói: nên tự nghĩ ra cách giải quyết vấn đề của mình.
+Web lời giải ngắn: Đáp án đúng là ③: 自分の問題を解決する方法は自分で考え出すべきだ。. Chọn 3: 自分の問題を解決する方法は自分で考え出すべきだ.
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から1つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A旅は準備をする時から始まります。目的地の気候、歴史、文化などについて調べ、どんなこと
+をするか計画を立て、必要なものを準備します。さらに、旅行中に多くのことができるように、無駄のない予定を組み、電車やバスや宿泊場所を予約しておきます。そうすれば、余計なことに時間をとらえないで旅を楽しむことができます。
+旅の楽しみは、その土地の名所を訪ねたり名産品を食べたりして、普段の生活とは違う経験を
+することだと思います。旅先では予想外の出来事にあうこともありますが、しっかり準備をしておけば、時間やお金を無駄にせずに、楽しい旅ができるでしょう。
+B私は行きたいと思ったらすぐ旅に出るのが好きです。駅に行き最初に乗れる電車に乗り、降り
+たい駅で降りて、その土地の人が勧めてくれる旅館やホテルに泊まります。何を食べるか、次の日に何をするか、どこへ行くかも、土地の人に話を聞くのが一番です。そこには、出発前には知らなかった新しい発見があります。また、新しく知り合った人と気が合えば一緒に行動するのも面白いものです。旅では何が起こるか分かりませんから、状況に合わせて好きなように予定を決めればいいのです。日常では味わえない自由な時間が過ごせ、楽しい旅になります。
+--- Bản dịch tiếng Việt của web ---
+Nếu muốn giỏi hơn, không được đổ lỗi cho người khác.
+Nếu muốn giỏi hơn, không được làm theo người khác.
+Nếu nhận được đánh giá xấu từ người khác, phải chấp nhận.
+Dù có cố gắng, đôi khi cũng không được người khác công nhận.
+--- Câu 67 ---
+Câu đề: 旅について、A と B はどのように述べているか。
+  1. AもBも、しっかり準備をすることが大切だと述べている。
+  2. AもBも、準備をしたうえで、状況に合わせて予定を変えるのがいいと述べている。
+  3. Aは十分に準備をしたほうがいいと述べ、B は準備をしなくてもいいと述べている。
+  4. Aは準備した計画は変えない方がいいと述べ、B は準備をする必要はないと述べている。
+ĐÁP ÁN CHÍNH THỨC: 3 (Aは十分に準備をしたほうがいいと述べ、B は準備をしなくてもいいと述べている。)
+Web dịch câu hỏi: A: nên chuẩn bị đầy đủ; B: không chuẩn bị cũng được.
+Web lời giải ngắn: Đáp án đúng là ③: Aは十分に準備をしたほうがいいと述べ、B は準備をしなくてもいいと述べている。. Chọn 3: Aは十分に準備をしたほうがいいと述べ、Bは準備をしなくてもいいと述べている.
+--- Câu 68 ---
+Câu đề: 旅の楽しみについて、AとBはどのように述べているか。
+  1. AもBも、その土地の人から話を聞くことだと述べている。
+  2. AもBも、日々の生活ではできない経験をすることだと述べている。
+  3. Aは無駄のない時間を過ごすことだと述べ、Bは気分転換をすることだと述べている。
+  4. Aはその土地でしかできない経験をすることだと述べ、Bは新しい友人を作ることだと述べている。
+ĐÁP ÁN CHÍNH THỨC: 2 (AもBも、日々の生活ではできない経験をすることだと述べている。)
+Web dịch câu hỏi: A và B cùng nói niềm vui của chuyến đi là trải nghiệm không có trong đời sống hằng ngày.
+Web lời giải ngắn: Đáp án đúng là ②: AもBも、日々の生活ではできない経験をすることだと述べている。. Chọn 2: 日々の生活ではできない経験をすること.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

@@ -1,0 +1,221 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2021 (n2-2021-12)
+
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から1つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A森中市立図書館の掲示
+おねがい
+<u>図書館を使用される方へ</u>
+閲覧室に自分の教科書や参考書を持ってきて机の上に広げ、学校の宿題や試験勉強をする中学生や高校生の方がいます。そのような行為は図書館の本を利用される方にとって迷惑になりますので、ご遠慮くださるようお願いします。図書館の机は図書館の資料を利用される方々のためのものです。
+森中市立図書館
+B高校生の意見
+私は来年大学を受験する高校3年生です。受験に備えて勉強を始めていますが、夏休みに
+入り、しっかり勉強したいと思って家の近くの森中市図書館に通うことにしました。家にいると、ついテレビを見たり、友達と電話をしたりして遊んでしまうからです。
+ところが、その図書館には、勉強禁止の貼り紙がされているのです。図書館はたくさんの
+人が本を利用するための場所であり、勉強する場所ではありません。だから、本を使う人を優先するために、図書館の本を利用しない勉強を禁止するというのも分かります。
+しかし、多くの人が、私のように勉強をする場所としても必要しているのです。図書館
+は、もともと地域の住民へのサービス機関だと思います。それなら勉強する場所として、受験生も利用できていいと思うのです。
+図書館の人は、利用者が何を望んでいるのか、どうすればより利用しやすい図書館になる
+のかを常に考え、改善していくべきだと思います。
+--- Bản dịch tiếng Việt của web ---
+A
+THÔNG BÁO CHO BẠN ĐỌC THƯ VIỆN
+Hiện có một số học sinh cấp 2, cấp 3 mang sách giáo khoa và tài liệu tham khảo cá nhân vào phòng đọc, trải ra trên bàn để làm bài tập về nhà hoặc ôn thi. Những hành động như vậy gây phiền phức cho những bạn đọc khác đang sử dụng sách của thư viện, vì vậy chúng tôi mong quý vị không thực hiện các hành động này.
+Bàn đọc trong thư viện là dành cho những độc giả sử dụng tài liệu của thư viện.
+Thư viện Thành phố Morinaka
+B
+Tôi là học sinh lớp 12 chuẩn bị thi đại học vào năm sau. Tôi đã bắt đầu học để chuẩn bị cho kỳ thi, và khi nghỉ hè đến, tôi quyết định đến Thư viện Thành phố Morinaka gần nhà để tập trung học tập. Bởi vì ở nhà, tôi thường xem TV hoặc gọi điện nói chuyện với bạn bè thay vì học.
+Tuy nhiên, tại thư viện này lại có thông báo cấm học tập. Thư viện là nơi dành cho nhiều người đến đọc sách, không phải là nơi để học. Vì vậy, tôi hiểu rằng họ ưu tiên những người sử dụng sách thư viện và cấm những ai đến chỉ để học mà không dùng sách thư viện.
+Nhưng có rất nhiều người như tôi cần thư viện như một nơi để học tập. Tôi nghĩ thư viện vốn là cơ quan phục vụ cộng đồng địa phương. Nếu vậy, thư viện cũng nên cho phép thí sinh đến học tập.
+Tôi nghĩ nhân viên thư viện nên luôn suy nghĩ về việc người dùng cần gì và làm thế nào để cải thiện thư viện trở nên thân thiện hơn với người sử dụng.
+Thông báo "Thư viện Thành phố Morinaka" trong phần A đang cấm điều gì?
+Việc trải sách giáo khoa lên trên sách thư viện để học
+Việc học bài thi hay ôn tập mà không sử dụng sách thư viện
+Việc học sinh trung học cơ sở và trung học phổ thông sử dụng phòng đọc của thư viện
+Việc học sinh phổ thông sử dụng sách thư viện để làm bài tập về nhà
+Về nội dung thông báo "Thư viện Thành phố Morinaka" trong phần A và ý kiến của "học sinh phổ thông" trong phần B, nội dung nào sau đây là đúng?
+Phần A mong muốn sẽ có nhiều người sử dụng có suy nghĩ như phần B trong tương lai
+Phần B tuy hiểu "yêu cầu" trong phần A nhưng không hoàn toàn đồng tình
+Trong phần A, vấn đề là học sinh trung học nói chuyện khi đang học tại thư viện
+Phần B hy vọng thư viện sẽ đặt sách ôn thi như một dịch vụ cho cư dân
+--- Câu 65 ---
+Câu đề: Aの「森中市立図書館の掲示」は何を禁止しているのか。
+  1. 図書館の机の上に教科書を広げて勉強すること。
+  2. 図書館の本を使わないで試験勉強などをすること。
+  3. 中学生や高校生が図書館の閲覧室を利用すること。
+  4. 高校生が図書館の本を使って学校の宿題をすること。
+ĐÁP ÁN CHÍNH THỨC: 2 (図書館の本を使わないで試験勉強などをすること。)
+Web dịch câu hỏi: Bảng của thư viện cấm việc làm bài ôn thi mà không dùng sách của thư viện.
+Web lời giải ngắn: Đáp án đúng là ②: 図書館の本を使わないで試験勉強などをすること。. Chọn 2: 図書館の本を使わないで試験勉強などをすること.
+--- Câu 66 ---
+Câu đề: Aの「森中市立図書館の掲示」とBの「高校生の意見」の内容について、正しいのはどれか。
+  1. AはBのような考えを持った利用者が今後増えることを望んでいる。
+  2. BはAの「おねがい」を理解してはいるが、十分に納得はしていない。
+  3. Aでは中学生や高校生が図書館で勉強中に話すことが問題になっている。
+  4. Bは図書館に住民へのサービスとして受験用の本も置くよう希望している。
+ĐÁP ÁN CHÍNH THỨC: 2 (BはAの「おねがい」を理解してはいるが、十分に納得はしていない。)
+Web dịch câu hỏi: B (ý kiến học sinh) hiểu lời đề nghị của A nhưng chưa hoàn toàn đồng ý.
+Web lời giải ngắn: Đáp án đúng là ②: BはAの「おねがい」を理解してはいるが、十分に納得はしていない。. Chọn 2: BはAの「おねがい」を理解してはいるが、十分に納得はしていない.
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+ネットワークにつながったコンピューターには「オフライン状態」と「オンライ
+ン状態」があります。オフライン状態のコンピューターは、外部と交信せずに、すでにインプットされている情報やソフトウェアを用いて作業しています。一方、オンライン状態のコンピューターは、インターネットなどで外部と交信しながら新しい情報やソフトウェアを取り入れながら作業します。人間にもまた、オフライン状態とオンライン状態があるようです。オフライン状態はいわば日常生活で、あまり新しいことを取り入れることはありませんが、オンライン状態では新しい情報を取り人れて、自分の行動や思考を変えていきます。
+ぼくの場合、旅行に出ると自然にオンライン状態になります。いま住んでいる日本に
+いても当然、オンライン状態になることがありますが、旅に出れば、どちらを向いても新しい情報がたくさんあるので自然にオンラインになるのです。
+動物は皆、本能にもとづいて習慣的に行動します。人間もまた動物で、強い習慣
+性があります。そして、習慣的なことに対しては、毎日の生活で疑問に感じることなどありません。しかし旅に出ると、非日常的な環境に放り出されます。そうすると、自分がいままであたりまえにやっていたことに疑問を抱くきっかけが生まれます。日々、あたりまえのようにやっていたことにも別なやり方があることに気づくのです。それがオフラインからオンラインになることにつながります。旅先でなら、自分とは違うことをしている人を見て、単に「こいつらは変だ」とか「おかしい」と思うのではなく、「この国の人は皆こういうようにやっているようだから、一理あるんじゃないか」と考えることができ、
+ひいては「自分でもやってみようじゃないか」となります。そして、こういった経験を
+通して自分のそれまでのやり方、人生を考え直すことになるのです。(中略)
+「灯台下暗し」という諺があります。『広辞苑』によると「灯台(燭台)の直下はあか
+りが暗いように、手近の事情はかえってわかりにくいものである」とあります。ふだんの環境にあって自分の人生を考え直したり、おさらいしたりしようと思っても、それは難しいのです。だから、ちょっと離れて自分のことを考えるために旅に出るのです。
+(注1) ネットワーク: ここでは、インターネットなど (注2) 交信する: 通信し合う
+(注3) 本能: 生まれつき持っている性質 (注4) 一理ある: もっともな理由がある
+(注5) ひいては:さらに (注6) 手近の:身近な
+--- Bản dịch tiếng Việt của web ---
+Máy tính kết nối mạng có hai trạng thái: "trạng thái offline" và "trạng thái online". Máy tính ở trạng thái offline làm việc bằng cách sử dụng thông tin và phần mềm đã được nhập sẵn mà không giao tiếp với bên ngoài. Trong khi đó, máy tính ở trạng thái online làm việc trong khi giao tiếp với bên ngoài thông qua internet và tiếp nhận thông tin, phần mềm mới. Con người dường như cũng có hai trạng thái tương tự. Trạng thái offline giống như cuộc sống hàng ngày, không tiếp nhận nhiều điều mới mẻ, trong khi trạng thái online tiếp nhận thông tin mới và thay đổi hành động, suy nghĩ của bản thân.
+Trong trường hợp của tôi, mỗi khi đi du lịch, tôi tự nhiên chuyển sang trạng thái online. Dù đang sống ở Nhật Bản, tôi đôi khi cũng ở trạng thái online, nhưng khi đi du lịch, do có quá nhiều thông tin mới ở khắp mọi nơi nên tôi tự nhiên chuyển sang online.
+Tất cả động vật đều hành động theo thói quen dựa trên bản năng. Con người cũng là động vật và có tính thói quen mạnh mẽ. Với những việc theo thói quen, chúng ta không bao giờ đặt câu hỏi trong cuộc sống hàng ngày. Tuy nhiên, khi đi du lịch, chúng ta bị đặt vào môi trường không quen thuộc. Điều này tạo cơ hội để nghi ngờ những việc mà trước đây chúng ta cho là đương nhiên. Chúng ta nhận ra rằng những việc vẫn làm hàng ngày cũng có cách làm khác. Đó chính là quá trình chuyển từ offline sang online. Khi ở nơi du lịch, thay vì nhìn những người làm khác mình và nghĩ "mấy người này kỳ quặc" hay "thật là lạ", chúng ta có thể nghĩ "vì mọi người ở đất nước này đều làm như vậy nên chắc có lý do", và từ đó "sao mình không thử làm như vậy nhỉ". Thông qua những trải nghiệm như vậy, chúng ta suy nghĩ lại về cách sống và cuộc đời mình trước đây.
+Có một câu tục ngữ "trong nhà chưa tỏ ngoài ngõ đã tường" (dưới ngọn hải đăng lại tối). Theo "Từ điển Kōjien", nó có nghĩa là "giống như ngay dưới chân đèn lại tối, những việc gần gũi với mình lại khó hiểu". Ở trong môi trường quen thuộc, rất khó để suy nghĩ lại hay xem xét lại cuộc đời mình. Vì vậy, chúng ta đi du lịch để có khoảng cách suy nghĩ về bản thân.
+67 Theo tác giả, "trạng thái offline" của con người là trạng thái nào?
+Không muốn giao tiếp với người khác.
+Không sử dụng máy tính nhiều.
+Ít làm những điều mới mẻ.
+Chỉ tìm kiếm điều mới trong cuộc sống hàng ngày.
+68 Theo tác giả, con người khi đi du lịch sẽ như thế nào?
+Nhận ra có những cách làm khác với bản thân.
+Chỉ trích những người làm điều khác với mình.
+Hiểu rằng cách của mình phù hợp với bản thân.
+Có thể giải quyết những thắc mắc trong cuộc sống hàng ngày.
+69 Ý nào phù hợp với quan điểm của tác giả về du lịch?
+Nên đi du lịch để mở rộng kiến thức của bản thân.
+Cần đi du lịch để quên đi cuộc sống hàng ngày bận rộn.
+Nhờ du lịch, có thể nhìn lại cuộc đời mình.
+Nếu đi du lịch nhiều, có thể thay đổi cuộc đời mình.
+--- Câu 67 ---
+Câu đề: 筆者によると、人間の「オフライン状態」とはどういう状態か。
+  1. 他人と交流したいと思わない。
+  2. コンピューターをあまり使わない。
+  3. 新しいことをすることは少ない。
+  4. 日常生活に中でしか新しいことを探さない。
+ĐÁP ÁN CHÍNH THỨC: 3 (新しいことをすることは少ない。)
+Web dịch câu hỏi: Trạng thái "offline" của con người: ít làm điều mới.
+Web lời giải ngắn: Đáp án đúng là ③: 新しいことをすることは少ない。. Chọn 3: 新しいことをすることは少ない.
+--- Câu 68 ---
+Câu đề: 筆者によると、人間は旅に出るとどうなるか。
+  1. 自分とは違うやり方があることに気づく。
+  2. 自分とは違うことをしている人を批判する。
+  3. 自分のやり方が自分に合っているとわかる。
+  4. 毎日の生活で感じた疑問を解決できる。
+ĐÁP ÁN CHÍNH THỨC: 1 (自分とは違うやり方があることに気づく。)
+Web dịch câu hỏi: Khi đi du lịch con người nhận ra có cách làm khác mình.
+Web lời giải ngắn: Đáp án đúng là ①: 自分とは違うやり方があることに気づく。. Chọn 1: 自分とは違うやり方があることに気づく.
+--- Câu 69 ---
+Câu đề: 旅について、筆者の考えに合うのはどれか。
+  1. 自分の知識を広げるために、旅をするといい。
+  2. 忙しい日常生活を忘れるために、旅は必要だ。
+  3. 旅によって、自分の人生を見つめ直すことができる。
+  4. 旅をたくさんすれば、自分の人生を変えることができる。
+ĐÁP ÁN CHÍNH THỨC: 3 (旅によって、自分の人生を見つめ直すことができる。)
+Web dịch câu hỏi: Tác giả cho rằng nhờ du lịch có thể nhìn lại cuộc đời mình.
+Web lời giải ngắn: Đáp án đúng là ③: 旅によって、自分の人生を見つめ直すことができる。. Chọn 3: 旅によって、自分の人生を見つめ直すことができる.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 右のページは、あるスーパーマーケットの宅配サービスの案内である。下の問いに対する答えとして最も良いものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+スーパー森下の宅配サービス
+スーパー森下の会員(一般会員、シニア会員)のお客様が、スーパー森下でお買い求めになった常温の商品を、ご自宅まで配達いたします。ご利用を希望されるお客様は、1 階サービスカウンターまでお越しください。
+* 冷蔵・冷凍の商品は宅配サービスの対象外です。
+* 専用の箱(縦35cm×横50cm×高さ30cm)で配達いたします。
+一般会員 お買い物の合計金額3,000円以上で、ご利用になれます。
+シニア会員 お買い物の合計金額1,000円ごとに、1箱ご利用になれます。
+・一般会員、シニア会員ともに送ることができるには3箱までです。
+・お買い物の合計金額(宅配サービス対象外の物も含む)が、上の表の金額未満の場合、宅
+配サービスはご利用になれません。
+【配達対象地域】
+中区 岩長町全域、緑町全域、花森町1丁目~5丁目北区 朝春町全域、千京町3丁目~6丁目南区 平川町1丁目~3丁目
+【配達受付と配達時間】
+配達受付 配達時間
+__
+開店(午前10時)から正午まで [A]当日午後1時~5時 [B]当日午後5時~9時
+__
+正午から午後4時まで [A]当日午後5時~9時 [B]翌日の午前9時~正午
+__
+午後4時から閉店(午後10時)まで [A]翌日の午前9時~正午 [B]翌日の午後1時~9時
+__
+・配達時間は、[A] [B]どちらかの時間が選べます。【ご利用方法】
+1 レジでご精算の後、配達をご希望の商品を1階サービスカウンターにお持ちください。2 専用の箱に配達をご希望の商品を入れ、会員カードをレシートを見せ、配達受付をしてく
+ださい。
+--- Bản dịch tiếng Việt của web ---
+70. 4 người sau đây vừa mua sắm tại Siêu thị Morishita và muốn giao hàng về nhà. Ai trong số họ có thể sử dụng dịch vụ giao hàng của siêu thị?
+(Dịch: 4 người này đã hoàn tất mua sắm tại Siêu thị Morishita và muốn giao hàng về nhà. Hãy xác định ai đủ điều kiện sử dụng dịch vụ giao hàng của siêu thị dựa trên thông tin về địa chỉ, loại hội viên, tổng giá trị mua hàng và số lượng hàng cần giao.)
+71. Kayama-san là hội viên thường và có thể sử dụng dịch vụ giao hàng này. Hôm nay, anh ấy định mua các sản phẩm thông thường như nước và thực phẩm đông lạnh. Anh ấy muốn nhận hàng vào sáng ngày mai. Hàng nào có thể giao và thời gian tiếp nhận yêu cầu là khi nào?
+|  、、1丁目～5丁目
+(Khu Trung: Toàn bộ khu vực Iwanaga, Midori, và các khu từ 1 đến 5 Hanamori.)
+--- Câu 70 ---
+Câu đề: 次の4人は、スーパー森下で買い物を終えたところで、買った商品を自宅まで届けてほしいと考えている。この中で、店の宅配サービスを利用できるのは誰か。
+________
+名前 住所 会員の種類 買い物の合計金額 送る商品の量
+____
+リーさん 南区平川町2丁目 非会員 5,232円 3箱分
+____
+川口さん 中区緑町4丁目 一般会員 2,546円 2箱分
+____
+ハリスさん 北区千京町1丁目 シニア会員 2,179円 1箱分
+____
+高橋さん 北区朝春町5丁目 シニア会員 1,630円 1箱分
+____
+  1. リーさん
+  2. 川口さん
+  3. ハリスさん
+  4. 高橋さん
+ĐÁP ÁN CHÍNH THỨC: 4 (高橋さん)
+Web dịch câu hỏi: Dịch vụ giao hàng: hội viên, hàng thường (không lạnh), tổng tiền đủ mức, số thùng không quá 3, địa chỉ nằm trong vùng giao. Chỉ Takahashi thỏa tất cả điều kiện; Lee là không phải hội viên.
+Web lời giải ngắn: Đáp án đúng là ④: 高橋さん. Chọn 4: 高橋さん.
+--- Câu 71 ---
+Câu đề: 加山さんは一般会員で、この宅配サービスが利用可能である。今日、水などの常温の商品と
+冷凍食品を買うつもりである。明日の午前中に商品を届けてもらいたい。送れるのは何で、
+受付は何時から何時までに済ませなければならないか。
+  1. 常温の商品で、午前10時から午後4時までに済ませる。
+  2. 常温の商品で、正午から午後10時までに済ませる。
+  3. 常温の商品と冷凍の商品で、午前10時から午後4時までに済ませる。
+  4. 常温の商品と冷凍の商品で、正午から午後10時までに済ませる。
+ĐÁP ÁN CHÍNH THỨC: 2 (常温の商品で、正午から午後10時までに済ませる。)
+Web dịch câu hỏi: Kayama là hội viên thường (mua từ 3000 yên), chỉ giao hàng thường. Muốn nhận sáng mai (9–12 giờ): lúc 12–16 giờ chọn [B], lúc 16–22 giờ chọn [A]. Nên đăng ký từ 12:00 đến 22:00.
+Web lời giải ngắn: Đáp án đúng là ②: 常温の商品で、正午から午後10時までに済ませる。. Chọn 2: 常温の商品で、正午から午後10時までに済ませる.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

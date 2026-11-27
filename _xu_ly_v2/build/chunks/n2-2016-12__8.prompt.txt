@@ -1,0 +1,233 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2016 (n2-2016-12)
+
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から1つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A公立の図書館では、利用者へのサービス向上のために、人気の高い本を複数冊置くことが増えて
+いる。本が複数冊あれば、同時に多くの利用者に貸し出せて、予約待ちの期間も短くできる。
+このような図書館の姿勢に対して、予算は限られているのだから買える本の種類が少なくなって
+しまうのではないかと心配する声もある。しかし、借りたい本がなかなか借りられない図書館では利用者は満足しないだろう。公立の図書館は、多くの人々に読書のきっかけを与え、本を読む楽しさや喜びを感じてもらうようにする役割を持っている。図書館に同じ本を複数冊置くことは、その役割を果たすための一つの方法だといえる。
+B最近公立の図書館では、人気の高い本を複数購入しているそうだ。有名な作家の小説などが対象
+らしい。流行の本を早く読みたいという利用者の希望に応えようとする図書館の気持ちは理解できる。しかし、どうしても早く読みたければ自分で買えばいいのだから、図書館がそのために多くの予算を使う必要はない。
+税金で運営されている公立図書館の存在意義は、学問的に価値のある本や手に入りにくい本な
+ど、さまざまな種類の本を一冊でも多くそろえていることだ。書店にない本でも図書館に行けば読めるというのが本来の姿だろう。同じ本を多く買うことによってその役割が果たせなくなったら、利用者に対するサービスの低下につながるといえる。
+--- Bản dịch tiếng Việt của web ---
+(A)
+Ở thư viện công lập, những quyển sách được ưa chuộng đang được bổ sung với số lượng nhiều nhằm mục đích nâng cao chất lượng dịch vụ đến người sử dụng. Một quyển sách nếu có nhiều quyển thì có thể cho nhiều người mượn cùng một lúc và thời gian chờ đợi đặt sách cũng được rút ngắn.
+Đối với mô hình thư viện công như thế này, cũng có ý kiến lo ngại rằng nếu ngân sách hạn hẹp thì chẳng phải chủng loại sách thư viện có thể mua sẽ ít đi sao. Tuy nhiên, ở những thư viện mà sách muốn mượn lại mãi không mượn được thì chẳng phải người sử dụng sẽ không được thỏa mãn hay sao. Thư viện công có vai trò mang động lực đọc sách đến với nhiều người, khơi gợi niềm vui, niểm cảm hứng đọc sách. Việc đặt nhiều cuốn sách giống nhau tại một thư viện cũng có thể nói đó là một phương pháp giúp hoàn thành vai trò đó.
+(B)
+Gần đây, tại thư viện công cộng nghe nói người ta có mua vào số lượng nhiều những cuốn sách được ưa chuộng. Có vẻ đối tượng sách được thư viện mua là những cuốn như là tiểu thuyết của các tác giả nổi tiếng. Có thể hiểu được mong muốn của thư viện là làm sao có thể đáp ứng được nguyện vọng của những người muốn sớm được đọc cuốn sách đang được thịnh hành. Thế nhưng, nếu bằng mọi cách muốn nhanh chóng được đọc thì tự mình đi mua sẽ tốt hơn, vì vậy thư viện không cần sử dụng nhiều ngân sách cho việc này.
+Ý nghĩa tồn tại của một thư viện công được vận hành dựa trên tiền thuế của dân thì họ tập hợp đầy đủ rất nhiều loại sách, dù là mỗi thứ 1 quyển thôi, chẳng hạn như là sách có giá trị về học vấn, hay những quyển sách độc giả khó mua được. Cho dù là những quyển sách không có ở hiệu sách nhưng nếu đến thư viện vẫn có thể đọc được, có lẽ đây mới là dáng dấp cơ bản, trạng thái vốn dĩ thực sự của nó. Nếu do việc mua những quyển sách giống nhau với số lượng nhiều khiến cho thư viện không hoàn thành được vai trò vốn dĩ đó thì cũng có thể nói nó sẽ dẫn đến việc sụt giảm chất lượng dịch vụ đối với người sử dụng.
+69. A và B đã bày tỏ quan điểm như thế nào về việc thư viện công cộng trưng bày những cuốn sách được ưa chuộng với số lượng lớn?
+1. Cả A và B đều bày tỏ quan điểm chú trọng đến nguyện vọng của người sử dụng.
+2. Cả A và B đều bày tỏ quan điểm nâng cao dịch vụ đến người sử dụng.
+3. A bày cho rằng ngân sách sẽ không đủ, B cho rằng mất đi ý nghĩa tồn tại của thư viện.
+4. A cho rằng độ thỏa mãn của người sử dụng sẽ được tăng lên, B cho rằng với cách sử dụng ngân sách này là không thiết thực.
+70. A và B bày tỏ như thế nào về vai trò của thư viện công cộng?
+1. Cả A và B đều cho rằng nâng cao giáo dục cho người sử dụng.
+2. Cả A và B đều cho rằng làm tăng người yêu thích đọc sách.
+3. A cho rằng người sử dụng sẽ gần gũi hơn với việc đọc sách, B cho rằng đảm bảo được tính đa dạng của sách cho mượn.
+4. A cho rằng sẽ tạo ra môi trường giúp người sử dụng có thể thưởng thức đọc sách, B cho rằng có thể trưng bày những quyển sách mới hơn so với hiệu sách.
+--- Câu 69 ---
+Câu đề: 公立図書館が人気のある本を複数冊置くことについて、Aと Bはどのように述べているか。
+  1. Aも Bも、利用者の希望を重視しすぎていると述べている。
+  2. Aも Bも、利用者へのサービス向上につながると述べている。
+  3. Aは予算が足りなくなると述べ、Bは図書館の存在意義が失われると述べている。
+  4. Aは利用者の満足度が高くなると述べ、Bは予算の使い方として適切でないと述べている。
+ĐÁP ÁN CHÍNH THỨC: 4 (Aは利用者の満足度が高くなると述べ、Bは予算の使い方として適切でないと述べている。)
+Web dịch câu hỏi: A: việc thư viện có nhiều bản sách hot sẽ làm tăng độ hài lòng; B: không phù hợp cách dùng ngân sách.
+Web lời giải ngắn: Đáp án đúng là ④: Aは利用者の満足度が高くなると述べ、Bは予算の使い方として適切でないと述べている。. Chọn 4: Aは利用者の満足度が高くなると述べ、Bは予算の使い方として適切でないと述べている.
+--- Câu 70 ---
+Câu đề: 公立図書館の役割について、Aと Bはどのように述べているか。
+  1. Aも Bも、利用者の教養を高めることだと述べている。
+  2. Aも Bも、読書が好きな人を増やすことだと述べている。
+  3. Aは利用者に読書に親しんでもらうことだと述べ、Bは貸し出す本の多様性を確保することだと述べている。
+  4. Aは利用者が読書を楽しめる環境を作ることだと述べ、Bは書店よりも新しい本をそろえることだと述べている。
+ĐÁP ÁN CHÍNH THỨC: 3 (Aは利用者に読書に親しんでもらうことだと述べ、Bは貸し出す本の多様性を確保することだと述べている。)
+Web dịch câu hỏi: A: tạo môi trường để người dùng thích đọc sách; B: đảm bảo sự đa dạng sách cho mượn.
+Web lời giải ngắn: Đáp án đúng là ③: Aは利用者に読書に親しんでもらうことだと述べ、Bは貸し出す本の多様性を確保すること だと述べている。. Chọn 3: Aは利用者に読書に親しんでもらうことだと述べ、Bは貸し出す本の多様性を確保することだと述べている.
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+以下は、あるデザイナーの書いた文章である。
+私のアイディアのもとは、自分の生きてきた道の中にすべて詰まっているのだ、というふうに思って
+います。いままで生きてきた中で、<u>感動したことを現代に持ち帰ってくる</u>。過去の中で感動したことをコピーして、それをデザインしているのです。アイディアはいつも人から、時代からもらう。自分で考え出すことは少ないのです。
+私は、感動したときのシーンはよく覚えています。色も匂いも形も光も季節も、そのときの景色も、
+そのときその場に誰がいたかも、何を食べたかも、思い出の中に鮮明に刻み込まれています。感動すると、それくらい記憶装置が自動的に働いて、すべてを映し込んでいるのです。(中略)中学の頃のこと、高校のあのとき、社会人になったときのこと、妻と旅をしたときの情景などいろい
+ろなシーンが思い出されて、それを遡って切り取りにいくわけです。
+けれどもそれが、もやーっとしたものだと切り取れない。なぜ、もやーっとするかと言えば、心の底から感動していないからです。しっかり感動していないと、持ち帰れないのです。
+感動は、自分の力だけでなく、親の力だったり、友だちの力だったり、ほかの人の力によってもつくられています。子どものときから大事に育てられたとか、自分を包んでくれる街がきちっと大人たちによって美しく保たれていたとか、そういう周囲の力でつくられている場合もあるわけです。
+そうした感動の思い出を大切に持ち帰ってきて、いまあるものとコラボレーションすると、新商品が生まれます。そういう意味では、まるっきりの新商品なんてあり得ません。アイディアはいつも、そんな過去の「感動の森」の中から探し出してくるものなのです。
+いい思い出がたくさんあるかどうか、いい人に会ったかどうか、美味しいものを食べたかどうか。そういうヒト・コト・モノとのよき思い出の引き出しをどれだけ持っているかによって、アイディアの湧き出る量は変わるのです。
+(水戸岡鋭治『あと1%だけ、やってみようー私の仕事哲学』による)
+(注1)もやーっとした:はっきりしない
+(注2)コラボレーションする:ここでは、組み合わせる
+(注3)まるっきりの:全くの (注4)湧き出る:ここでは、生まれてくる
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là đoạn văn một nhà thiết kế đã viết.
+Tôi nghĩ rằng nguồn gốc ý tưởng của tôi tất cả đều nén chặt, được dồn nén, tích lũy trong chặng đường đời mà tôi đã sống. Trong cuộc đời mà tôi đã sống đến bây giờ, tôi mang những điều mà mình đã cảm động về hiện tại. Tôi sao chép những gì mình cảm động trong quá khứ rồi thiết kế nó. Ý tưởng luôn luôn có từ con người, thời đại. Còn tự mình nghĩ ra thì rất ít. Tôi luôn nhớ rất rõ cảnh khi mình cảm động. Từ màu sắc, mùi vị, ánh sáng, thời tiết cũng như quang cảnh khi đó, khi đó có những ai ở đó, họ đã ăn những gì,.. tất cả đều được ghi dấu một cách rõ ràng sinh động trong những dòng kỉ niệm của bản thân tôi. Khi chúng ta cảm động thì bộ nhớ của chúng ta sẽ tự động hoạt động như vậy và sao chép được tất cả mọi thứ.
+Rất nhiều cảnh tượng của thời trung học, phổ thông hay khi ra trường bước ra xã hội làm việc hoặc là cảnh cùng vợ đi du lịch tất cả đều được hiện về, bởi thế chúng ta sẽ quay lần ngược trở lại để lấy ra những cảnh tượng đó. Tuy nhiên, nếu đó là những thứ mơ hồ ko rõ ràng thì không thể lấy ra được. Tại sao lại nói chúng mơ hồ là vì từ tận đáy lòng chúng ta không hề có chút cảm động thật sự. Nếu như không thật sự cảm động sẽ không thể lấy chúng về thực tại.
+Cảm động đó không chỉ là năng lực của bản thân mà nó cũng được tạo ra từ sức mạnh của người khác như là sức mạnh của bố mẹ, sức mạnh của bạn bè. Khi ta còn nhỏ được nuôi dạy nâng niu, hay khu phố bao bọc ta được người lớn giữ sạch đẹp vân vân...thành ra cũng có trường hợp sự cảm động được tạo ra bởi sức mạnh của những người xung quanh là như vậy. Khi chúng ta nâng niu đem về hiện tại những ký ức cảm động như vậy và kết hợp với những thứ đang có bây giờ sẽ tạo ra được sản phẩm mới. Với ý nghĩa như vậy, ko thể có một sản phẩm nào mà hoàn toàn mới. Mà ý tưởng luôn là thứ được tìm ra trong “một rừng cảm xúc” của quá khứ như vậy.
+Mình có nhiều ký ức vui vẻ không, đã gặp người tốt nào chưa, đã từng ăn món ngon nào chưa.
+Lượng ý tưởng tuôn trào sẽ thay đổi tùy thuộc vào việc chúng ta có bao nhiêu trong ngăn kéo khối ký ức tốt đẹp về con người , sự việc, sự vật như thế.
+71. Việc “lấy những điều mình đã cảm động đưa về hiện tại” là việc làm như thế nào?
+1. Kể cho người khác về cảnh tượng mình đã cảm động.
+2. Phác họa lại những ký ức đã làm mình cảm động.
+3. Sao chép lại những kiểu mẫu đã thịnh hành trong quá khứ.
+4. Từ những thứ con người rung động đem đến sự gợi ý cho thiết kế.
+72. Đối với sự cảm động thì câu nào đúng với suy nghĩ của tác giả.
+1. Cảm động chỉ được tạo ra bởi sức mạnh xung quanh.
+2. Tuổi càng cao thì những cảm động đó không hồi tưởng lại được.
+3. Cảm động được tạo ra bởi sức mạnh xung quanh thì dễ còn đọng lại trong ký ức.
+4. Những thứ cảm động từ đáy lòng sẽ trở thành những ký ức tươi sáng.
+73. Tác giả suy nghĩ như thế nào về ý tưởng?
+1. Ký ức rõ ràng sẽ dễ nảy sinh ra ý tưởng.
+2. Bằng việc sử dụng khéo léo sức mạnh của người khác, ý tưởng có liên kết với sản phẩm.
+3. Hồi ức cảm động càng phong phú thì sẽ nảy sinh ra nhiều ý tưởng.
+4. Nếu suy nghĩ, phân loại cảm động theo con người – sự việc – sự vật thì sẽ nảy sinh ra ý tưởng hay.
+--- Câu 71 ---
+Câu đề: <u>感動したことを現代に持ち帰ってくる</u>とは、どのようなことか。
+  1. 感動したシーンを人に語る。
+  2. 感動した記憶をデザインに生かす。
+  3. 過去に流行したデザインをコピーする。
+  4. 人が感動したことからデザインのヒントをもらう。
+ĐÁP ÁN CHÍNH THỨC: 2 (感動した記憶をデザインに生かす。)
+Web dịch câu hỏi: "Mang cảm động về hiện tại": dùng ký ức cảm động làm ý tưởng thiết kế.
+Web lời giải ngắn: Đáp án đúng là ②: 感動した記憶をデザインに生かす。. Chọn 2: 感動した記憶をデザインに生かす.
+--- Câu 72 ---
+Câu đề: 感動について、筆者の考えに合うのはどれか。
+  1. 感動は周囲の力でしかつくられない。
+  2. 感動したことは年を取るにつれて思い出せなくなる。
+  3. 周囲の力でつくられた感動は記憶に残りやすい。
+  4. 心の底から感動したことは鮮明な思い出となる。
+ĐÁP ÁN CHÍNH THỨC: 4 (心の底から感動したことは鮮明な思い出となる。)
+Web dịch câu hỏi: Điều đã thật sự cảm động từ đáy lòng sẽ thành ký ức rõ nét.
+Web lời giải ngắn: Đáp án đúng là ④: 心の底から感動したことは鮮明な思い出となる。. Chọn 4: 心の底から感動したことは鮮明な思い出となる.
+--- Câu 73 ---
+Câu đề: アイディアについて、筆者はどのように考えているか。
+  1. 記憶が強いほど、アイデアが生まれやすくなる。
+  2. 他人の力を上手に利用することで、アイディアが商品につながる。
+  3. 感動した思い出が豊富であるほど、多くのアイディアが生まれる。
+  4. 感動をヒト・コト・モノに分けて考えると、いいアイディアが生まれる。
+ĐÁP ÁN CHÍNH THỨC: 3 (感動した思い出が豊富であるほど、多くのアイディアが生まれる。)
+Web dịch câu hỏi: Càng có nhiều kỷ niệm cảm động thì càng sinh nhiều ý tưởng.
+Web lời giải ngắn: Đáp án đúng là ③: 感動した思い出が豊富であるほど、多くのアイディアが生まれる。. Chọn 3: 感動した思い出が豊富であるほど、多くのアイディアが生まれる.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 右のページは、あるホテルのホームページに載っている案内である。下の問いに対する答えとして最もよいものを、1・ 2・ 3・ 4から一つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+<u>ミハマホテル</u>
+ビュッフェのご案内
+レストラン「ベルン」および「みよし」では、以下のビュッフェをご用意しております。お好みの料理を食べ放題でお楽しみください。ベルン(洋食)
+◆ ランチ 11:30~14:00(制限時間90分)
+料理 <u>(平日)</u> <u>おとな3,300円</u> <u>シニア3,000円</u> <u>こども1,700円</u>
+<u>(土日・祝日)おとな4,000円</u> <u>シニア3,700円</u> <u>こども2,000円</u>
+◆ デザート15:00~17:00(制限時間60分)
+料理 <u>(平日)</u> <u>おとな2,500円</u> <u>シニア2,200円</u> <u>こども1,500円</u>
+<u>(土日・祝日)おとな3,000円</u> <u>シニア2,700円</u> <u>こども1,800円</u>
+◆ 夕食 18:00~21:00(制限時間2時間)
+料理 <u>(平日)</u> <u>おとな5,500円</u> <u>シニア5,000円</u> <u>こども2,000円</u>
+<u>(土日・祝日)おとな6,000円</u> <u>シニア5,500円</u> <u>こども2,500円</u>
+「窓際特別テーブル」のご案内
+レストラン「ベルン」では、海が渡せる窓際の特別席をご用意しております。
+最高の眺めとともにビュッフェをお楽しみください。ビュッフェ料金に、1テーブル
+(2~4名様)1,000円の追加料金でご利用いただけます。みよし(和食)
+◆ ランチ 11:00~16:00(制限時間2時間)
+土日・祝日のみ料金 おとな4,500円 シニア4,200円 こども2,200円
+*ビュッフェ料金の区分について(ベルン・みよし共通)
+おとな...中学生から64歳までのお客様
+シニア...65歳以上のお客様
+こども...4歳から小学生までのお子様(3歳以下のお子様は無料です。)
+ご予約・お問い合わせ
+ベルン 031-277-1116(直通)/みよし 031-277-1119(直通)
+--- Bản dịch tiếng Việt của web ---
+Hướng dẫn về bữa ăn tiệc Buffet
+Tại nhà hàng Bern và Miyoshi có chuẩn bị tiếc Buffet như dưới đây.
+Quý khách hãy vui vẻ thưởng thức những món ăn mà mình yêu thích.
+Nhà hàng Bern (món Âu)
+Bữa trưa 11:30 – 14:00 (giới hạn thời gian: 90 phút)
+Phí ăn:  (ngày thường) người lớn : 3,300 yên  người cao tuổi: 3,000 yên   trẻ em:1,700 yên
+(thứ 7, CN, ngày lễ)  người lớn : 4,000 yên  người cao tuổi: 3,700 yên  trẻ em:2,000 yên
+Món tráng miệng: 15:00 – 17:00 (giới hạn thời gian: 60 phút)
+Phí ăn: (ngày thường) người lớn : 2,500 yên   người cao tuổi: 2,000 yên   trẻ em:1,500 yên
+(thứ 7, CN, ngày lễ) người lớn : 3,000 yên  người cao tuổi: 2,700 yên   trẻ em:1,800 yên
+Bữa tối: 18:00 -21:00  (giới hạn thời gian: 2h)
+Phí ăn: (ngày thường)  người lớn : 5,500 yên  người cao tuổi: 5,000 yên   trẻ em:2,000 yên
+(thứ 7, CN, ngày lễ) người lớn : 6,000 yên  người cao tuổi: 5,500 yên  trẻ em:2,500 yên
+Hướng dẫn khi đặt bàn cạnh cửa sổ.
+Tại nhà hàng Bern có trang bị những chiếc ghế đặc biệt bên cạnh cửa sổ có thể ngắm biển. Quý khách hãy vừa ăn vừa tận hưởng quang cảnh tuyệt đẹp. Quý khách trả thêm 1,000 yên vào phí ăn để được sử dụng những chiếc bàn tuyện vời đó, mỗi bàn (từ 2-4 người).
+Miyoshi ( món ăn Nhật)
+Bữa trưa 11:00 – 16:00 (giới hạn thời gian: 2h)
+Chỉ mở vào Thứ 7, CN, ngày lễ
+Phí ăn:  người lớn 4,500 yên  người già 4,200 yên  trẻ em 2,200 yên
+Đối với phân loại phí ăn buffet ( điểm chung của Bern và Miyoshi)
+Người lớn:  là khách hàng từ học sinh trung học đến 64 tuổi
+Người cao tuổi: là khách hàng từ 65 tuổi trở lên
+Trẻ em:  các bé từ 4 tuổi đến học sinh tiểu học ( các bé dưới 3 tuổi được miễn phí)
+74. Bạn Yun muốn đi ăn Buffet ở nhà hàng Mihama vào tuần sau. Bạn ấy chọn ăn 2 h trong khoảng từ 12h -17h thứ 6 hoặc thứ 7. Vậy bữa ăn Buffet nào phù hợp với nguyện vọng của bạn Yun?
+1. Buffet bữa trưa của “ Bern”
+2. Buffet tráng miệng của “Bern”
+3. Buffet bữa tối của “ Bern”
+4. Buffet bữa trưa của “Miyoshi”
+75. Anh Enrike sẽ cùng với vợ mình đến ăn Buffet tối tại nhà hàng Bern vào thứ 7 tới này và muốn sử dụng “bàn đặc biệt cạnh cửa sổ”(まどぎわ).  Anh Enrike 63 tuổi, vợ anh 66 tuổi. Vậy phí ăn của vợ chồng anh Enrike sẽ hết bao nhiêu?
+1. Anh Enrike phải trả 6,000 yên, vợ anh cũng chỉ phải trả 6,000 yên
+2. Anh Enrike 6,000 yên, vợ anh 6,000 yên, phí bàn đặc biệt 1,000 yên
+3. Anh Enrike 6,000 yên, vợ anh 5,500 yên, phí bàn đặc biệt 1,000 yên
+4. Anh Enrike 5,500 yên, vợ anh 5,000 yên, phí bàn đặc biệt 1,000 yên
+--- Câu 74 ---
+Câu đề: ユンさんは、来週ミハマホテルのビュッフェに行きたいと考えている。金曜か土曜の12時
+から 17時の間で、2時間いられるものがいい。ユンさんの希望に合うビュッフェはどれか。
+  1. 「ベルン」のランチビュッフェ
+  2. 「ベルン」のデザートビュッフェ
+  3. 「ベルン」の夕食ビュッフェ
+  4. 「みよし」のランチビュッフェ
+ĐÁP ÁN CHÍNH THỨC: 4 (「みよし」のランチビュッフェ)
+Web dịch câu hỏi: Yoon muốn đi buffet tuần sau vào thứ Sáu hoặc thứ Bảy, trong khoảng 12–17 giờ, được ở 2 tiếng: buffet trưa "Miyoshi" (theo bảng).
+Web lời giải ngắn: Đáp án đúng là ④: 「みよし」のランチビュッフェ. Chọn 4: 「みよし」のランチビュッフェ.
+--- Câu 75 ---
+Câu đề: エンリケさんは、今度の土曜日に妻と一緒にレストラン「ベルン」の夕食ビュッフェに
+行き、「窓際特別テーブル」を利用したい。エンリケさんは 63歳、妻は 66歳である。エンリ
+ケさんたちの料金はどのようになるか。
+  1. エンリケさん 6,000円、妻 6,000円のみ
+  2. エンリケさん 6,000円、妻 6,000円、テーブル料金 1,000円
+  3. エンリケさん 6,000円、妻 5,500円、テーブル料金 1,000円
+  4. エンリケさん 5,500円、妻 5,000円、テーブル料金 1,000円
+ĐÁP ÁN CHÍNH THỨC: 3 (エンリケさん 6,000円、妻 5,500円、テーブル料金 1,000円)
+Web dịch câu hỏi: Enrique 63 tuổi, vợ 66 tuổi, buffet tối "Bern", bàn đặc biệt bên cửa sổ: vợ 66 tuổi được giảm (5.500 yên), cộng phí bàn 1.000 yên.
+Web lời giải ngắn: Đáp án đúng là ③: エンリケさん 6,000円、妻 5,500円、テーブル料金 1,000円. Chọn 3: エンリケさん6,000円、妻5,500円、テーブル料金1,000円.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

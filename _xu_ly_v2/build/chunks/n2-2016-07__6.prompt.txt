@@ -1,0 +1,161 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2016 (n2-2016-07)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+以下は、ある大学のホームページに掲載されたお知らせである。
+橋山大学> 在学生へのお知らせ
+2016.6.20
+学生生活に関するアンケートについて
+すでにお知らせしているとおり、現在、以下の専用ウェブページで学生生活に関するアンケートを
+実施しています。
+学生生活アンケート http://www.hashiyama-u.ac.jp/20160601.html6月24日を締め切り日として回答をお願いしていますが、現在のところあまり多くの回答が得られ
+ていません。そこで、一人でも多くの皆さんの回答を得るため、回答期間を6月30日まで延長します。未回答の皆さんはぜひ積極的に回答してください。
+結果は、7月中旬に専用ウェブページ上で公開します。ご協力よろしくお願いします。
+学生課
+--- Bản dịch tiếng Việt của web ---
+Dưới đây đây là bảng thông báo trên trang chủ của một trường đại học nọ.
+Trường Đại Học Hashiyama > Thông báo tới các sinh viên.
+VỀ BẢNG THĂM DÒ LIÊN QUAN ĐẾN ĐỜI SỐNG SINH VIÊN.
+Theo như đã thông báo, hiện tại, đang tiến hành bảng thăm dò liên quan đến đời sống của sinh viên trên trang web chuyên dụng như dưới đây:
+Phiếu thăm dò đời sống sinh viên: http.//hashiyama-u.ac.jp/20160601.html
+Chúng tôi mong muốn để hạn chót đến ngày 24 tháng 6 nhưng hiện tại chúng tôi vẫn chưa nhận được nhiều phản hồi. Theo đó, để nhận được tất cả câu trả lời của từng người, thời hạn phản hồi sẽ kéo dài đến ngày 30 tháng 6. Các sinh viên chưa phản hồi hãy tích cực hồi đáp cho chúng tôi.
+Kết quả, sẽ được công khai trên trang web trên vào giữa tháng 7.
+Xin mọi người vui lòng hỗ trợ.
+--- Câu 55 ---
+Câu đề: アンケートについて、このお知らせで最も伝えたいことは何か。
+  1. 7月中旬に専用ウェブページで結果を公開するので、見てほしい。
+  2. 締め切り日を延長したので、多くの人に回答してほしい。
+  3. 未回答の人は、6月24日までに回答してほしい。
+  4. すでに回答した人も、もう一度回答してほしい。
+ĐÁP ÁN CHÍNH THỨC: 2 (締め切り日を延長したので、多くの人に回答してほしい。)
+Web dịch câu hỏi: Về bản thăm dò, điều muốn thông báo là gì?
+Web lời giải ngắn: Đáp án đúng là ②: Vì kì hạn được kéo dài, nên muốn nhiều người hãy phản hồi.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)
+<u>真のプロ</u>と呼ばれる人たちは、他者評価ではなく、自己評価の中に生きています。彼らは、周りの人がいくら認めても自分で認められなければ自信を持ちません。逆に他人が認めなくても、自分が正しいと思えることに自信を持っています。
+他者評価に一喜一憂している状態では、本当の意味で自信を獲得したとは言えないでしょう。
+(青木仁志『一生折れない自信のつくり方』による)
+(注1) 真の:本物の (注2) 一喜一憂する:喜んだり心配したりする
+--- Bản dịch tiếng Việt của web ---
+Những người được gọi là chuyên gia thực sự thì không phải qua người ngoài đánh giá, mà sống trong sự tự đánh giá về bản thân. Họ là những người cho dù những người cho dù người xung quanh có công nhận đánh giá họ thế nào nếu bản thân họ không tự thừa nhận vs chính họ thì họ sẽ không tự tin. Ngược lại, nếu người khác không thừa nhận họ vẫn tự tin rằng có thể suy nghĩ của mình là đúng
+Ở vào một tình trạng thấp thỏm lúc vui lúc buồn với những đánh giá của người khác, chẳng phải ko thể nói rằng người đó đã có sự tự tin đúng nghĩa hay sao?
+Mùa hè năm nay giá rau quả biến động thất thường khiến người nông dân lúc vui lúc buồn
+--- Câu 56 ---
+Câu đề: <u>真のプロ</u>について、筆者はどのように述べているか。
+  1. 自己評価と他者評価が一致したときに自信を持つ。
+  2. 自己評価も他者評価と同じように重視している。
+  3. 自分で自分を認めることができれば自信が持てる。
+  4. 他人に自分が認められればさらに自信がつく。
+ĐÁP ÁN CHÍNH THỨC: 3 (自分で自分を認めることができれば自信が持てる。)
+Web dịch câu hỏi: Từ chuyên gia thực sự, được tác giả miêu tả thế nào.
+Web lời giải ngắn: Đáp án đúng là ③: Nếu có thể tự mình đánh giá chính bản thân mình thì người đó có thể có tự tin.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)以下は、あるインターネットショップに届いたメールである
+あて先:toiawase@pwq.co.jp件名:商品についての問い合わせ日時:2016年4月11日 9:30
+PWQ 文具インターネットショップご担当者様
+貴店で蛍光ペン3色セット(TR-3)を、100個購入したいと思っております。
+商品のページには、東京への配送は店に商品があれば3日、取り寄せなら10日程度かかると書かれています。4月20日までに東京の本社に届けていただきたいのですが、今から注文しても間に合うでしょうか。追加送料がかかっても構いません。間に合わないようでしたら、他の商品に変更するか検討いたします。
+ご返信いただきたくよろしくお願いいたします。
+SKZ 株式会社総務部
+市川友恵
+tome_ichikawa@skz.co.jp
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là đoạn mail được gửi từ web mua sắm online.
+Người nhận: toiawa@pwq.co.jp
+Tiêu đề: Câu hỏi về sản phẩm.
+Thời gian: 9:30 ngày 11/4/2016
+Gửi nhân viên phụ trách của trang mua sắm văn phòng phẩm PWQ
+Tôi muốn mua 100 set bút huỳnh quang 3 màu của quý cửa hàng.
+Trên trang bán hàng, có ghi là nếu có hàng ở cửa hàng thì mất khoảng 3 ngày để giao hàng đến Tokyo, mất khoảng 10 ngày để giao hàng đến tận nhà ở Tokyo. Tôi muốn quý cửa hàng giao hàng đến trụ sở công ty tôi ở Tokyo trước ngày 20/4 thì bây giờ đặt hàng liệu có kịp không. Nếu phát sinh thêm phí giao hàng cũng không sao.
+Nếu không kịp thì tôi sẽ tính đến chuyện đổi sang sản phảm khác.
+Vui lòng phản hồi cho tôi.
+--- Câu 57 ---
+Câu đề: このメールで問い合わせていることは何か。
+  1. 蛍光ペン3色セットを100個購入することがてきるか。
+  2. 蛍光ペン3色セット100個を4月20日までに東京に届けられるか。
+  3. 蛍光ペン3色セット100個を4月20日までに東京に届ける場合、送料はいくらか。
+  4. 蛍光ペン3色セット以外に、4月20日まてに東京に届けられる商品はあるか。
+ĐÁP ÁN CHÍNH THỨC: 2 (蛍光ペン3色セット100個を4月20日までに東京に届けられるか。)
+Web dịch câu hỏi: Nội dung xác nhận của mail này là gì?
+Web lời giải ngắn: Đáp án đúng là ②: Có thể giao 100 set bút huỳnh quang 3 màu trước ngày 20/4 tới Tokyo được không?
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)
+犬を家族犬として受け入れた場合、飼い主の一家の最も上位の人がスーパー上位になって他の家族が順
+位に従い、犬の順位が下になるように順位を明確にして安住させます。この関係が安定しないと、犬は順位争いをしたり、家族に攻撃をしたりするようになって、家族と犬との関係がうまくいかなくなります。したがって、飼い主は常に犬より上位であることを犬に意識させて飼うことが必要で、犬も納得して互いに楽しく暮らせます。
+(田名部雄一『人と犬のきずな一遺伝子からそのルーツを探る』による)
+(注) 安住する:ここでは、穏やかに過ごす
+--- Bản dịch tiếng Việt của web ---
+Trường hợp nhận nuôi chó như chó nuôi trong nhà, hãy xác định làm rõ vị trí thứ tự trong gia đình để mọi ng có thể sống yên ổn, rằng người có vị trị lớn nhất cả nhà chủ nuôi sẽ ở vị trí siêu cao nhất, các thành viên khác trong gia đình tuân theo thứ tự, còn chó thì có vị trí thấp. Khi mối quan hệ này không ổn định, chó sẽ tranh chấp vị trí, tấn công gia đình, và mối quan hệ của chó và gia chủ sẽ không tốt đẹp. Bởi thế khi nuôi chủ nuôi phải dạy cho chó nhận thức được rằng chủ có vị thế cao hơn chó, nếu chó lý giải được điều này thì cả hai có thể cùng sống vui vẻ với nhau.
+--- Câu 58 ---
+Câu đề: 筆者によると、家族と犬がよい関係を保つにはどうすればよいか。
+  1. 家族の中で最も上位の人に犬が従うようにしつける。
+  2. 犬が楽しく暮らせるように家族と同じように扱う。
+  3. 犬が家族よりも下であることを家族に意識させる。
+  4. 犬が家族よりも下であることを犬にわからせる。
+ĐÁP ÁN CHÍNH THỨC: 4 (犬が家族よりも下であることを犬にわからせる。)
+Web dịch câu hỏi: Theo tác giả, mối quan hệ của chó và chủ nuôi nên duy trì như thế nào?
+Web lời giải ngắn: Đáp án đúng là ④: Cho chó hiểu được rằng nó có vị trí thấp hơn gia chủ.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)手紙というものは、不思議な伝達手段である。書いている人間の気持ちは必ずといっていいほど文面に出る。心配もしていないのに、心配を押し
+売りするような手紙を書いてはいけない。
+そのような気持ちは封を開いた瞬間に、真っ先に相手に届いてしまう。それが手紙の一番に恐ろ
+しいところと言えよう。
+愛している気持ちは届くかもしれないが、同時にその幼稚さや、愛の浅さや、性格の悪さまでもが
+相手に届いてしまう。
+手紙というものは、人間の心を映す鏡のような存在でもある。
+(辻仁成『代筆屋』による)
+(注1)心配を押し売りする:ここでは、心配していると思わせる (注2)封:ここでは、封筒
+--- Bản dịch tiếng Việt của web ---
+5) Thư tay là một phương tiện liên lạc kỳ thú, bí ẩn.
+Tâm trạng của người viết sẽ xuất hiện trong nội dung bức thư đến mức có thể nói là chắc chắn. Không được viết những bức thư dù bản thân ko lo lắng gì nhưng lại làm người đọc lo lắng.
+Tâm trạng như thế này sẽ truyền đến đối phương trước tiên ngay khoảnh khắc khi họ mở bao thư. Có thể nói đây là nỗi sợ kinh khủng nhất của thư tay.
+Những tâm trạng yêu thương của mình có lẽ sẽ được truyền tải cho đối phương, nhưng cũng đồng thời gửi luôn cả sự non nớt ấu trĩ đó, sự hời hợt của tình cảm và tính xấu của mình đến đối phương.
+Thư tay tồn tại giống như là một tấm gương phản chiếu trái tim con người vậy.
+--- Câu 59 ---
+Câu đề: 筆者は手紙をどのようなものだと考えているか。
+  1. 書き手の意図しないことまで伝わってしまうもの
+  2. 書き手の愛の深さだけが目立ってしまうもの
+  3. 書き手の伝えたいことが伝えられないもの
+  4. 書き手の心を思いどおりに伝えられるもの
+ĐÁP ÁN CHÍNH THỨC: 1 (書き手の意図しないことまで伝わってしまうもの)
+Web dịch câu hỏi: Tác giả nghĩ thư tay như thế nào?
+Web lời giải ngắn: Đáp án đúng là ①: Truyền tải luôn cả những ý đồ mà người viết thư không muốn.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

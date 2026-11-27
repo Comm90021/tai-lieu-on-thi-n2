@@ -1,0 +1,162 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2013 (n2-2013-07)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 45 ---
+Câu đề: この国でサッカー ＿ ＿ ★ ＿ 野球だ。
+  1. スポーツ
+  2. に次いで
+  3. といえば
+  4. 人気のある
+ĐÁP ÁN CHÍNH THỨC: 1 (スポーツ)
+Web dịch câu hỏi: Ở đất nước này nếu nói về môn thể thao được ưa chuộng đứng sau bóng đá đó chính là bóng chày.
+Web lời giải ngắn: 2 – 4 – 1 – 3
+Tanaka: “Kimura, tóc dạo này dài ra nhiều rồi đấy nhỉ.”
+--- Câu 46 ---
+Câu đề: 田中「あれ?木村さん、だいぶ髪が伸びましたね。」
+木村「ええ、半年前に ＿ ＿ ★ ＿ ないんですよ。」
+  1. きり
+  2. 一度も
+  3. 切って
+  4. 切った
+ĐÁP ÁN CHÍNH THỨC: 2 (一度も)
+Web dịch câu hỏi: Kimura: “Ừ, kể từ khi cắt lúc nửa năm về trước nhưng đến giờ tôi vẫn chưa cắt lần nào cả.
+Web lời giải ngắn: 4 – 1 – 2 – 3
+Vたきり: kể từ khi, sau khi (diễn tả sự việc sau khi xảy ra thì không có chuyển biến vẫn giữ nguyên); 本を借りたきり、一度も読んでいない。Sau khi mượn sách xong thì ngay cả 1 lần cũng chưa đọc.
+--- Câu 47 ---
+Câu đề: 私たちの学校には指導熱心な先生方が多いが、中でも、経験豊富な ＿ ＿ ★ ＿ 信頼も厚い。
+  1. 生徒は
+  2. 田中先生は
+  3. もとより
+  4. 保護者からの
+ĐÁP ÁN CHÍNH THỨC: 3 (もとより)
+Web dịch câu hỏi: Ở trường của chúng tôi có rất nhiều giáo viên chỉ dạy nhiệt tình, trong đó người giàu kinh nghiệm như thầy Yamada được học sinh tin tưởng là đương nhiên rồi, mà thầy còn được cả bậc cha mẹ phụ huynh tin tưởng nữa
+Web lời giải ngắn: 2-1-3-4
+--- Câu 48 ---
+Câu đề: 宇宙にはこれだけ ＿ ＿ ★ ＿ としても不思議ではないと思う。
+  1. 多くの星がある
+  2. 生物がいた
+  3. のだから
+  4. どこかの星に
+ĐÁP ÁN CHÍNH THỨC: 4 (どこかの星に)
+Web dịch câu hỏi: Vì trong vũ trụ có quá nhiều ngôi sao, tôi nghĩ rằng việc có sinh vật ở trong một ngôi sao nào đó là điều không hề kỳ lạ.
+Web lời giải ngắn: 1 – 3 – 4 – 2
+--- Câu 49 ---
+Câu đề: 仕事の ＿ ＿ ★ ＿ 山田さんと林さんだが、プライベートではとても仲がいい。
+  1. 対立する
+  2. ことの
+  3. 上では
+  4. 多い
+ĐÁP ÁN CHÍNH THỨC: 2 (ことの)
+Web dịch câu hỏi: Anh Yamada và anh Mori trong công việc có nhiều sự đối lập, nhưng về cá nhân lại rất thân thiết.
+Web lời giải ngắn: 3 – 1 – 2 – 4
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、「（50）」から「（54）」の中に入る最もよいものを、1・2・3・4 から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+以下は、留学生が日本事情について書いた文章である。
+日本における米食の変化
+ヨハンソンダグ
+日本食というと米の印象が強く、私は、日本人は米を一日三食食べていると思っていた。ところが
+日本に来てみると、 _（50）ので驚いた。
+ある調査によると、1960年の日本の米の消費量は一人当たり年間約120キロだったが、2010年は
+約60キロだったという。この50年で米の消費量が半減したわけだ。けれども、50年で一日の食事の回数や総量が半減する（51）。では、どのような事情で米の消費量が半減したのか。
+それにはいくつか（52）があるようだ。その中で私が取り上げたいのは、食の多様化だ。1965年ご
+ろから日本では様々な食物を輸入するようになり、米以外にパンなどを主食としてよく食べるようになった。また、1960年から2010年の50年で、肉の消費量は約5倍に、乳製品は約4倍に増えた。こうした変化の中で、相対的に米の消費量が減少したのだろう。
+食の多様化自体は、食卓が豊かになるのだし悪いことではない。（53）、食の多様化に伴う問題も起
+きているようだ。日本では昔から米や野菜がよく食べられてきたため、日本人の体はそれらの消化に適しており、肉や乳製品の消化が苦手だという。食の変化によって病気になる人も増えているそうだ。日本人が守ってきた伝統的な食文化は、日本人の健康を支えていたのだ。
+私の国の食文化も私たちの健康を支えてくれていたのだろうか。日本に来て、その土地に生きる人
+と食文化とのつながりについて（54）」。
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là đoạn văn của một du học sinh viết về tình hình Nhật bản.
+Sự thay đổi gạo ăn ở Nhật Bản
+Một người khi nói đến đồ ăn Nhật bản sẽ có ấn tượng sâu sắc về gạo như tôi đã nghĩ rằng người Nhật ăn cơm 3 bữa 1 ngày. Thế nhưng khi đến thử đến Nhật tôi đã ngạc nhiên vì không phải như vậy.
+(3) そうではなかった phủ nhận một cách nhẹ nhàng về nhận định, ý kiến về một vấn đề. Ở đây là nhận định rằng người Nhật chỉ toàn ăn cơm nhưng thực tế mà tác giả nhận ra lại không phải như vậy.
+Có một cuộc điều tra cho biết lượng tiêu thụ gạo của nước Nhật trong năm 1960 thì tương ứng với 1 người 1 năm dùng hết khoảng 120kg gạo. Nhưng đến năm 2010 thì chỉ khoảng 60kg. Trong 50 năm lượng tiêu thụ gạo đã giảm đi một nửa. Tuy nhiên, tôi không thể nghĩ được rằng trong 50 năm số bữa ăn và lượng tiêu thụ trong 1 ngày giảm đi một nửa. Vậy lượng tiêu thụ gạo đã giảm đi 1 nửa trong tình thế như thế nào?
+Nghe nói có một vài lý do trong sự việc đó. Trong số lý do đó tôi muốn nêu lên đó chính là sự đa dạng hóa thức ăn. Từ năm 1965, nước Nhật đã nhập khẩu rất nhiều loại đồ ăn. Ngoài gạo ra thì bánh mỳ cũng được họ ăn như một loại thức ăn chính. Ngoài ra, từ năm 1960 đến năm 2010 trong 50 năm lượng tiêu thụ của thịt đã tăng lên 5 lần, lượng tiêu thụ của các loại sữa tăng lên 4 lần. Trong sự biến đổi như thế này chẳng phải lượng tiêu thụ gạo đã giảm đi tương đối.
+Chính sự đa dạng hóa của thực phẩm nó giúp cho mâm cơm trở lên phong phú, và đó cũng không phải là một điều xấu. Tuy nhiên, cùng với sự đa dạng hóa của thực phẩm thì hình như đã làm phát sinh vấn đề. Vì ở Nhật từ xa xưa gạo và rau được ăn rất nhiều nên cơ thể của người Nhật đã thích hợp với việc tiêu hóa chúng, còn thịt hay sữa thì tiêu hóa kém hơn. Người mắc bệnh do sự thay đổi thực phẩm dường như cũng tăng lên. Vì văn hóa ăn uống mang tính truyền thống mà người Nhật đã giữ gìn giúp ích cho sức khỏe của người Nhật.
+(3)
+Vậy chẳng phải văn hóa ăn uống ở đất nước tôi cũng giúp ích cho sức khỏe của chúng tôi. Việc đến Nhật đã khiến tôi suy nghĩ về mối liên hệ giữa những người sống ở đó và văn hóa ẩm thực ở đó.
+(2) 考えさせられた  khiến tôi suy nghĩ…nhận định của tác giả về sự việc, kết quả của việc đến Nhật đã ảnh hưởng đến suy nghĩ của tác giả
+Đọc hiểu
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. これではなかった
+  2. それではなかった
+  3. そうではなかった
+  4. こうでもなかった
+ĐÁP ÁN CHÍNH THỨC: 3 (そうではなかった)
+Web dịch câu hỏi: Câu phủ định: "không phải như vậy".
+Web lời giải ngắn: Đáp án đúng là ③: そうではなかった. そうではなかった. Chọn 3.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. とは思えない
+  2. としか思えない
+  3. とも思われる
+  4. とさえ思う
+ĐÁP ÁN CHÍNH THỨC: 1 (とは思えない)
+Web dịch câu hỏi: Câu nhận định: "chỉ có thể nghĩ là".
+Web lời giải ngắn: Đáp án đúng là ①: とは思えない. としか思えない. Chọn 1.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 条件
+  2. 証拠
+  3. 基礎
+  4. 理由
+ĐÁP ÁN CHÍNH THỨC: 4 (理由)
+Web dịch câu hỏi: Nêu "lý do" cho việc vừa nói.
+Web lời giải ngắn: Đáp án đúng là ④: 理由. 理由: lý do. Chọn 4.
+--- Câu 53 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 例えば
+  2. そのうえ
+  3. だが
+  4. そこで
+ĐÁP ÁN CHÍNH THỨC: 3 (だが)
+Web dịch câu hỏi: Chuyển ý trái chiều: "nhưng".
+Web lời giải ngắn: Đáp án đúng là ③: だが. だが. Chọn 3.
+--- Câu 54 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 考えたのだろう
+  2. 考えさせられた
+  3. 考えさせていたのだろう
+  4. 考えられていた
+ĐÁP ÁN CHÍNH THỨC: 2 (考えさせられた)
+Web dịch câu hỏi: Câu bị động sai khiến: "bị khiến phải suy nghĩ".
+Web lời giải ngắn: Đáp án đúng là ②: 考えさせられた. 考えさせられた: bị khiến phải suy ngẫm. Chọn 2.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

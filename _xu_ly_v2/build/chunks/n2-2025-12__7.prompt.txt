@@ -1,0 +1,212 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2025 (n2-2025-12)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)
+以下は若い人たちに向けて書かれた文章である。
+私は、なにかを知るため、料理するために費やす(注1)時間が、その長さが大切だと思っている。知りたいことがあって、すぐにわからなければ、その疑問はずっと頭の片隅に残っている。こびりついて(注2)いる。わからない間、もしかしたらこうではないか、ああではないか、と想像力が働く。これが答えだと思って確かめるとまた違う。そうすると再び、こうではないか、ああではいないか、と想像する...。この飽くなき(注3)プロセスによってこそ、想像力が養われていく。
+インターネットはすぐに答えを得られるので便利な反面、「なんでかな」「こうではないかな」と思って疑問を抱え込み、自らそれなりに考えてみるという時間を少なくしている。これでは想像力が働く場面がない。
+この、すぐに答えが返ってくるという時間感覚は、人々にどんな影響を及ぼす(注4)だろうか。
+興味というのは、わからないことから湧いてくるものだ。最初からすべてわかっていたら、それは知識の対象にはなるだろうが、興味を持つ対象にはならないだろう。「わからない」部分があるからこそ、「知りたい」という欲求が湧くのである。(中略)
+どれくらい自分の中で問いや疑問を維持し続けられるか。この「わからない時間」に耐え、しかもそれを楽しむという習慣を、私たちはもっと大切にすべきだし、若い読者はぜひいまから心して(注5)おいて欲しいと思う。
+(注1) 費やす:使う
+(注2) こびりつく:ここでは、消えずに残る
+(注3) 飽くなき:ここでは、いつまでも続く
+(注4) 及ぼす:ここでは、与える
+(注5) 心する:心に留める
+--- Câu then chốt (gợi ý của web) ---
+* この飽くなき(注3)プロセスによってこそ、想像力が養われていく。
+* 「わからない」部分があるからこそ、「知りたい」という欲求が湧くのである。
+* この「わからない時間」に耐え、しかもそれを楽しむという習慣を、私たちはもっと大切にすべきだし、若い読者はぜひいまから心して(注5)おいて欲しいと思う。
+--- Câu 57 ---
+Câu đề: インターネットで調べることについて、筆者はどのように述べているか。
+  1. なんでも答えがわかるので、不必要なことまで知ってしまう。
+  2. 有力な情報に影響されて、自分自身の考えが持てなくなる。
+  3. 想像力を働かせられず、インターネットに頼りがちになる。
+  4. 答えが簡単に得られるので、想像力を働かせる機会がない。
+ĐÁP ÁN CHÍNH THỨC: 4 (答えが簡単に得られるので、想像力を働かせる機会がない。)
+Web dịch câu hỏi: Về việc tra cứu bằng Internet, tác giả nói như thế nào?
+Web lời giải ngắn: Tác giả nói Internet tiện vì có đáp án ngay, nhưng làm giảm thời gian tự suy nghĩ (câu 9), “như vậy thì trí tưởng tượng không có chỗ để hoạt động” (câu 10). Nên chọn 4. Đáp án 3 đảo nhân quả (không phải vì không có tưởng tượng mà dựa dẫm). Đáp án 1, 2 không được nhắc đến.
+Web dịch phương án: 1. Vì cái gì cũng biết được nên người ta biết cả những điều không cần thiết. | 2. Bị ảnh hưởng bởi thông tin có sức nặng nên không thể có suy nghĩ của riêng mình. | 3. Không phát huy được trí tưởng tượng và có xu hướng dựa dẫm vào Internet. | 4. Vì dễ dàng có được đáp án nên không có cơ hội để phát huy trí tưởng tượng.
+--- Câu 58 ---
+Câu đề: 筆者が言いたいことは何か。
+  1. 興味の対象を広げていけば、「知りたい」という気持ちが持ち続けられる。
+  2. わからないことを考え続けていれば、考えることが楽しめるようになる。
+  3. すぐに答えを得ようとせずに、考え続けることを楽しむべきだ。
+  4. 正しい答えにたどり着くには、「わからない時間」に耐えるべきだ。
+ĐÁP ÁN CHÍNH THỨC: 3 (すぐに答えを得ようとせずに、考え続けることを楽しむべきだ。)
+Web dịch câu hỏi: Điều tác giả muốn nói là gì?
+Web lời giải ngắn: Kết luận ở câu cuối: chúng ta nên trân trọng thói quen chịu đựng “khoảng thời gian chưa biết” và còn biết tận hưởng nó (câu 17). Chọn 3, vì nhấn mạnh cả việc “không vội lấy đáp án” và “tận hưởng”. Đáp án 4 chỉ nói “chịu đựng” mà thiếu “tận hưởng”, lại gắn với mục đích đạt đáp án đúng nên sai ý.
+Web dịch phương án: 1. Nếu mở rộng đối tượng quan tâm thì có thể duy trì được cảm giác “muốn biết”. | 2. Nếu cứ suy nghĩ về điều chưa hiểu thì sẽ trở nên biết tận hưởng việc suy nghĩ. | 3. Không nên vội vàng đòi đáp án ngay mà nên tận hưởng việc tiếp tục suy nghĩ. | 4. Để đến được đáp án đúng thì phải chịu đựng “khoảng thời gian chưa biết”.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+食事、睡眠、活動など、毎日はほぼ規則正しい生活をしていると、およそ決まった時刻に空腹を感じ、眠け(注1)を催しますが、これは生体に備わった(注2)リズムによるものです。
+地球は24時間で一回転するので、昼と夜の周期が生まれ、野生の(注3)動物たちはその周期に逆らわずに生きています。昼行性の動物は昼間に活動して夜間は休息するという生活で、夜行性の動物はこの逆です。人間は昼行性の動物ですが、機械文明の発達した現在、照明により室内の明暗を調節できるので、昼夜の周期(リズム)とは無関係に生きているように見えます。しかし、自然界の昼夜のリズムは人間の体に備わっているリズムに影響し、自分の意志とは無関係に体の調子が制御(注4)されている部分があります。
+<u>食事の時刻が近づいても空腹を感じない場合</u>は、前の食事や間食(注5)を食べ過ぎているなど、何か原因があると思います。そのようなときに「食べたくないから」と言って食事を抜いてしまうと、今度はまた次の食事になる前におなかがすいてしまい、何か食べてしまう結果、また食べたくないという悪循環に陥って(注6)しまうことになります。そうならないためには、食欲がなくても少しだけ食べて自分自身の気持ちに「食事をした」と、けり(注7)をつけることも大切です。
+(注1) 眠けを催す:眠くなる
+(注2) 備わる:もともとある
+(注3) 野生の:自然の中で生きている
+(注4) 制御する:コントロールする
+(注5) 間食:食事と食事の間に食べる物
+(注6) 陥る:ここでは、落ちる
+(注7) けり:ここでは、区切り
+--- Câu then chốt (gợi ý của web) ---
+* 人間は昼行性の動物ですが、機械文明の発達した現在、照明により室内の明暗を調節できるので、昼夜の周期(リズム)とは無関係に生きているように見えます。
+* そうならないためには、食欲がなくても少しだけ食べて自分自身の気持ちに「食事をした」と、けり(注7)をつけることも大切です。
+--- Câu 59 ---
+Câu đề: 人間の体のリズムについて、筆者はどのように述べているか。
+  1. 照明の技術が発達して昼夜を問わず行動できるようになっても、自然界の昼夜のリズムの影響を受けている。
+  2. 照明により昼夜の区別があいまいになったことで、自然界の昼夜のリズムに逆らって不規則になっている。
+  3. 技術が発達した現在でも、動物と同様に、自身の意志より自然界の昼夜のリズムのほうが影響が大きい。
+  4. 技術が発達した結果、動物とは異なり、自然界の昼夜のリズムの影響を受けずに生きられるようになっている。
+ĐÁP ÁN CHÍNH THỨC: 1 (照明の技術が発達して昼夜を問わず行動できるようになっても、自然界の昼夜のリズムの影響を受けている。)
+Web dịch câu hỏi: Về nhịp điệu của cơ thể con người, tác giả nói như thế nào?
+Web lời giải ngắn: Câu then chốt là câu 3 và 4: con người trông như sống không liên quan đến nhịp ngày đêm nhờ chiếu sáng, “tuy nhiên” nhịp ngày đêm tự nhiên vẫn ảnh hưởng đến nhịp vốn có của cơ thể. Chọn 1. Đáp án 2 sai (tác giả không nói cơ thể trở nên thất thường). Đáp án 3 sai vì không so sánh “ảnh hưởng của ý chí” với nhịp tự nhiên. Đáp án 4 trái ngược nội dung bài.
+Web dịch phương án: 1. Dù kỹ thuật chiếu sáng phát triển, có thể hoạt động bất kể ngày đêm, con người vẫn chịu ảnh hưởng của nhịp ngày đêm tự nhiên. | 2. Do chiếu sáng làm ranh giới ngày đêm mờ đi nên con người đi ngược lại nhịp ngày đêm tự nhiên và trở nên thất thường. | 3. Ngay cả hiện nay khi kỹ thuật phát triển, cũng như động vật, nhịp ngày đêm tự nhiên ảnh hưởng lớn hơn ý chí của bản thân. | 4. Kết quả của sự phát triển kỹ thuật là khác với động vật, con người có thể sống mà không chịu ảnh hưởng của nhịp ngày đêm tự nhiên.
+--- Câu 60 ---
+Câu đề: 筆者によると、<u>食事の時刻が近づいても空腹を感じない場合</u>はどうすればいいか。
+  1. 無理に食べないで、食事をしたと思い込むようにする。
+  2. 食欲がわかない原因を考えて、いろいろな食べ方を試してみる。
+  3. 食事をしたいという気持ちになるまで、少しずつ食べるようにする。
+  4. 食事をしたいという気持ちになるために、少しでも食べるようにする。
+ĐÁP ÁN CHÍNH THỨC: 4 (食事をしたいという気持ちになるために、少しでも食べるようにする。)
+Web dịch câu hỏi: Theo tác giả, nếu gần giờ ăn mà không thấy đói thì nên làm gì?
+Web lời giải ngắn: Câu 8: để không rơi vào vòng luẩn quẩn thì dù không thèm ăn cũng nên ăn một chút để tự cho mình cảm giác “đã ăn”. Chọn 4: ăn dù chỉ một chút. Đáp án 1 sai vì không ăn. Đáp án 3 sai vì mục đích không phải ăn cho đến khi thèm ăn.
+Web dịch phương án: 1. Không ép ăn, cố tự nghĩ rằng mình đã ăn rồi. | 2. Suy nghĩ về nguyên nhân không thèm ăn và thử nhiều cách ăn khác nhau. | 3. Ăn từng chút một cho đến khi có cảm giác muốn ăn. | 4. Để có cảm giác muốn ăn, nên ăn dù chỉ một chút.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)
+ひと言で人間関係と言っても、友人関係や異性関係、家族関係などさまざまです。しかし、こうした人間関係に関わる悩みには<u>共通すること</u>があるようです。
+そのひとつは、人との関係についての悩みには、「自分ではどうにもならない感じ」があることです。人間関係の悩みには、「相手しだい」という面が大きいのです。「相手がこうなってくれないと、どうにもならない」とか「相手がこういう人だから、こちらには何もできない」などという感じになることが多いようなのです。(中略)相手しだいの状況を何とか解決しようとすると、時に人は「自分を変えよう」と努力します。しかし、その状況を解決するためだけに努力して変化しようとすると、「自分を見失う(注1)」という状態になりやすいのです。
+自分を見失った状態は、かえって苦しく、実際に起きている事態にも何も変化をもたらさない(注2)か、あるいは、ますます悪くしがちです。自分を見失わずに進んでいくなかで、正面から思い悩み、そして結果的に自然に自分が変わってゆくという形での「変化」でなければ、うまくはいかないようです。実は、そうした変化は、一般に「成長」と呼ばれるのです。
+(注1)~を見失う:~が見えなくなる
+(注2)もたらす:ここでは、起こす
+--- Câu then chốt (gợi ý của web) ---
+* そのひとつは、人との関係についての悩みには、「自分ではどうにもならない感じ」があることです。
+* 自分を見失わずに進んでいくなかで、正面から思い悩み、そして結果的に自然に自分が変わってゆくという形での「変化」でなければ、うまくはいかないようです。
+* 実は、そうした変化は、一般に「成長」と呼ばれるのです。
+--- Câu 61 ---
+Câu đề: <u>共通すること</u>として筆者が述べているのはどれか。
+  1. 自分にも相手にも原因があると感じられること。
+  2. 自分では解決できそうにないと感じられること。
+  3. 相手に原因があっても、自分が悪いと感じられること。
+  4. 相手が変わっても解決しないと感じられること。
+ĐÁP ÁN CHÍNH THỨC: 2 (自分では解決できそうにないと感じられること。)
+Web dịch câu hỏi: Điều chung mà tác giả nêu ra là điều nào?
+Web lời giải ngắn: Câu 3: một điểm chung là “cảm giác không thể làm gì được bằng sức của bản thân” → chọn 2. Các đáp án khác không được nhắc đến trong bài.
+Web dịch phương án: 1. Cảm thấy cả mình và đối phương đều có nguyên nhân. | 2. Cảm thấy dường như mình không thể tự giải quyết được. | 3. Dù nguyên nhân ở đối phương nhưng vẫn cảm thấy mình có lỗi. | 4. Cảm thấy dù đối phương thay đổi cũng không giải quyết được.
+--- Câu 62 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 悩みと真剣に向き合うことが、自分が変わることにつながる。
+  2. 悩みがあっても、自分が変わらないでいることが大切だ。
+  3. 悩んでばかりいては、自分をいい方向に変化させられない。
+  4. 自分を変えようと努力していれば、自然に悩みを解決できる。
+ĐÁP ÁN CHÍNH THỨC: 1 (悩みと真剣に向き合うことが、自分が変わることにつながる。)
+Web dịch câu hỏi: Điều nào phù hợp với suy nghĩ của tác giả?
+Web lời giải ngắn: Câu 9: chỉ khi tiến lên mà không đánh mất mình, trực diện trăn trở, rồi tự nhiên thay đổi thì mới thành công; câu 10 gọi đó là “trưởng thành”. Chọn 1. Đáp án 4 sai vì tác giả nói nỗ lực thay đổi chỉ để giải quyết tình huống sẽ khiến đánh mất mình.
+Web dịch phương án: 1. Đối diện nghiêm túc với phiền muộn sẽ dẫn đến việc bản thân thay đổi. | 2. Dù có phiền muộn, điều quan trọng là bản thân không thay đổi. | 3. Chỉ cứ phiền muộn thì không thể làm bản thân thay đổi theo hướng tốt. | 4. Nếu nỗ lực thay đổi bản thân thì phiền muộn sẽ tự nhiên được giải quyết.
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+(4)
+人間にとって、どのくらいの規模のコミュニティーで暮らすのが合っているのか。実は、それが脳の大きさから推定できるという説がある。
+人間の脳は700万年前、チンパンジー(注1)との共通祖先と分かれた後も、ずっと小さいままだった。200万年前にやっとゴリラの脳サイズ500cc を超えて大きくなりはじめ、40~60万年前までには3倍に増加して現代人の脳サイズに達する。でも、人間が言葉を話すようになったのは約7万年前だというので、脳は言葉を話すことによって大きくなったのではないということになる。
+ではなんのために大きくなったのか。人間以外の霊長類(注2)で脳の大きさに関係しそうな特徴から調べてみると、それぞれの種が示す集団の平均サイズがきれいに正の相関(注3)を示すことがわかった。つまり、集団サイズが大きいほど、仲間の数が多いほど、脳が大きくなっているのだ。
+それを現代人の脳サイズにあてはめると、私たちの脳の大きさに対応する集団規模は 150人だということがわかった。(中略)今、都市に暮らす私たちは数千人、数万人規模のコミュニティーで暮らしているが、実際信頼関係を築いてつき合っている人の数は150人程度なのかもしれない。
+私はそれを、年賀状を出すときにリストに頼らず思い浮かべられる人の顔の数ではないかと思う。それは、言葉でも文字でもなく、いっしょに何かを体験した、共有した経験によって記憶に収められている人の数である。つまりその数が、互酬性(注4)にもとづいて自分よりよき関係を保ちたいと思う社会の規模なのだ。
+(注1) チンパンジー:猿と同じ種類の動物
+(注2) 霊長類:猿や人間などの動物の種類
+(注3) 正の相関:ここでは、片方が増えるにつれてもう一方も増えるという関係
+(注4) 互酬性:ここでは、互いに助け合う性質
+--- Câu then chốt (gợi ý của web) ---
+* つまり、集団サイズが大きいほど、仲間の数が多いほど、脳が大きくなっているのだ。
+* それを現代人の脳サイズにあてはめると、私たちの脳の大きさに対応する集団規模は 150人だということがわかった。
+* 私はそれを、年賀状を出すときにリストに頼らず思い浮かべられる人の顔の数ではないかと思う。
+* それは、言葉でも文字でもなく、いっしょに何かを体験した、共有した経験によって記憶に収められている人の数である。
+--- Câu 63 ---
+Câu đề: 人間の脳について、筆者が述べていることに合うのはどれか。
+  1. 700万年前から大きくなりはじめ、200万年前にゴリラの脳より大きくなった。
+  2. 200万年前から大きくなりはじめ、7万年前に現代人の脳と同じ大きさになった。
+  3. 言葉を話しはじめる前に、現代人の脳と同じ大きさになった。
+  4. 言葉を話しはじめたころ、ゴリラの脳より大きくなった。
+ĐÁP ÁN CHÍNH THỨC: 3 (言葉を話しはじめる前に、現代人の脳と同じ大きさになった。)
+Web dịch câu hỏi: Điều nào phù hợp với những gì tác giả nói về bộ não con người?
+Web lời giải ngắn: Câu 3-4: 7 triệu năm trước nhỏ; 2 triệu năm trước bắt đầu lớn; 400–600 nghìn năm trước đạt kích thước hiện đại. Câu 5: nói chuyện bắt đầu khoảng 70 nghìn năm trước. Vậy não đã đạt kích thước hiện đại trước khi biết nói, chọn 3.
+Web dịch phương án: 1. Bắt đầu lớn từ 7 triệu năm trước, và 2 triệu năm trước lớn hơn não khỉ đột. | 2. Bắt đầu lớn từ 2 triệu năm trước, và 70 nghìn năm trước đạt kích thước bằng não người hiện đại. | 3. Đã đạt kích thước bằng não người hiện đại trước khi bắt đầu nói. | 4. Khi bắt đầu nói thì lớn hơn não khỉ đột.
+--- Câu 64 ---
+Câu đề: 150人という数について、筆者はどのように考えているか。
+  1. 共有した経験によって記憶に残り、信頼関係が築ける人の数である。
+  2. 人間がよりよく生きるために必要な人の数である。
+  3. 都市での生活で誰もが知り合うことのできる人の数である。
+  4. 言葉や文字を使えば記憶でき、信頼してつき合える人の数である。
+ĐÁP ÁN CHÍNH THỨC: 1 (共有した経験によって記憶に残り、信頼関係が築ける人の数である。)
+Web dịch câu hỏi: Về con số 150 người, tác giả nghĩ như thế nào?
+Web lời giải ngắn: Câu 12: số này là số người được lưu giữ trong trí nhớ nhờ kinh nghiệm cùng chia sẻ, “không phải bằng lời nói hay chữ viết”; câu 10: số người thực sự xây dựng quan hệ tin cậy khoảng 150. Chọn 1. Đáp án 4 trái ngược (không phải do lời nói/chữ viết).
+Web dịch phương án: 1. Là số người được ghi nhớ nhờ kinh nghiệm cùng chia sẻ và có thể xây dựng quan hệ tin cậy. | 2. Là số người cần thiết để con người sống tốt hơn. | 3. Là số người mà ai cũng có thể quen biết trong cuộc sống ở thành phố. | 4. Là số người có thể nhớ được nếu dùng lời nói, chữ viết và có thể giao thiệp tin cậy.
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+A
+子供が成長していくうえで失敗の経験は大事だ。だが子供が失敗したときに、親が子供の行動を責めると、子供は「自分が悪いことをしたんだ」と思い、失敗を隠すようになってしまう。また、失敗したくないという気持ちが強くなりチャレンジすることをやめてしまうだろう。
+子供が失敗したときは、責めるのではなく、子供と一緒になぜできなかったのか、どうすればうまくいくのかを考えることが大切だ。それでも分からない場合にはアドバイスをすればいい。子供と一緒に考えるようにすれば、自身で次のステップを考える習慣が身についていく。失敗の経験を次に生かせるように導くことが何よりも大切だ。B
+子供は失敗の経験を重ねながら強い精神力を身につけていくものだ。そのため、子供が失敗したときは、親は助けたい気持ちを我慢して見守ることが大切だ。親が手助けしなければ、子供は自身で試行錯誤しながら何がいけなかったのか、次に成功するために何が必要かを考えようとする。その経験が心を強くしていくのだ。
+子供が失敗すると責める親がいるが、それでは子供は自分の行動に自信が持てなくなり、失敗することを恐れて、チャレンジする前からあきらめるようになってしまう。子供が失敗の経験を生かして成長するには、親は責めることもアドバイスもしないほうがいい。
+--- Câu then chốt (gợi ý của web) ---
+* 子供が失敗したときは、責めるのではなく、子供と一緒になぜできなかったのか、どうすればうまくいくのかを考えることが大切だ。
+* そのため、子供が失敗したときは、親は助けたい気持ちを我慢して見守ることが大切だ。
+* 子供が失敗の経験を生かして成長するには、親は責めることもアドバイスもしないほうがいい。
+--- Câu 65 ---
+Câu đề: 失敗を親に責められた子供について、AとBが共通して述べているのはどれか。
+  1. 失敗したことを親に話さなくなる。
+  2. 新しいことをやってみようと思わなくなる。
+  3. 自分が失敗したことを認めたくなくなる。
+  4. 自分のしていることに自信を持てなくなる。
+ĐÁP ÁN CHÍNH THỨC: 2 (新しいことをやってみようと思わなくなる。)
+Web dịch câu hỏi: Về đứa trẻ bị cha mẹ trách khi thất bại, điều A và B cùng nói đến là gì?
+Web lời giải ngắn: A (câu 3): vì không muốn thất bại nên trẻ thôi thử thách. B (câu 13): trẻ sợ thất bại và bỏ cuộc trước khi thử thách. Điểm chung: không còn muốn thử điều mới, chọn 2. Đáp án 1 chỉ có A nói (giấu thất bại), đáp án 4 chỉ có B nói (mất tự tin).
+Web dịch phương án: 1. Trẻ không còn kể với cha mẹ về thất bại. | 2. Trẻ không còn muốn thử làm điều mới. | 3. Trẻ không muốn thừa nhận mình đã thất bại. | 4. Trẻ không còn tự tin vào việc mình đang làm.
+--- Câu 66 ---
+Câu đề: 子供が失敗したときの親の対応のしかたについて、AとBはどのようにアドバイスしているか。
+  1. AもBも、なぜ失敗したのか子供自身に考えさせればいいと述べている。
+  2. AもBも、子供とともに改善方法を試してみるといいと述べている。
+  3. Aは子供と一緒に原因と改善方法を考えるといいと述べ、Bは子供自身が原因と改善方法を考えるのを見守るといいと述べている。
+  4. Aは失敗を次に生かす方法をアドバイスするといいと述べ、Bは子供自身で対処できないことだけを手助けすればいいと述べている。
+ĐÁP ÁN CHÍNH THỨC: 3 (Aは子供と一緒に原因と改善方法を考えるといいと述べ、Bは子供自身が原因と改善方法を考えるのを見守るといいと述べている。)
+Web dịch câu hỏi: Về cách cha mẹ ứng xử khi trẻ thất bại, A và B khuyên như thế nào?
+Web lời giải ngắn: A (câu 4): cùng trẻ suy nghĩ nguyên nhân và cách làm cho thành công. B (câu 10, 11, 14): cha mẹ kìm nén, quan sát; trẻ tự suy nghĩ; không trách cũng không khuyên. Chọn 3.
+Web dịch phương án: 1. Cả A và B đều nói nên để chính trẻ suy nghĩ vì sao thất bại. | 2. Cả A và B đều nói nên cùng trẻ thử các cách cải thiện. | 3. A nói nên cùng trẻ suy nghĩ nguyên nhân và cách cải thiện, B nói nên dõi theo để trẻ tự suy nghĩ nguyên nhân và cách cải thiện. | 4. A nói nên cho lời khuyên cách vận dụng thất bại vào lần sau, B nói chỉ cần giúp những việc trẻ không tự xử lý được.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

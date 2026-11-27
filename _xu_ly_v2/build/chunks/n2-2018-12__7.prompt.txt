@@ -1,0 +1,201 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2018 (n2-2018-12)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・ 2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)
+以下は、スポーツの指導者が子どもを叱ることについて書かれた文章である。叱ることの本来の目的は「叱られた原因を理解する」「自分の間違いに気づく」「うまくいかせるために次にとるべき行動がわかる」の三点です。
+とくに重要なのが、次にとるべき行動がわかることです。叱られたことで、自信をなくして次の行動がとれなくなることは、「叱る」という本来の目的からはずれることになります。(中略)
+「叱る」とは、叱ることで子どもがどのような反応を起こすか、すべて計算されていること、つまり「叱ることで子どもがどんな行動を起こすか」が、予想できていなければならない、ということです。そもそも叱ることは、子どもの成長が目的なのです。これに対し、「怒る」は感情的な行為です。ときには怒りや憎しみを伴います。また、子ども自身を否定することにもなりかねません。指導者は「叱る」「怒る」の違いを常に自問自答することが大切です。さらには「君自身を否定しているわけではないのだよ、君のしたことを叱っているのだ」と伝えましょう。つまり、人格を含めてすべてを頭ごなしに叱るのではなく、ポイントで叱るのです。
+ここで、「叱る」うえでの注意点を一つ、叱ることが何度も続くと、叱られることに対する慣れが生じ、「いつものことか」と子どもが感じとり、指導者の本当にいたいことが伝わらないということがあります。叱ることによって、得られる効果が半滅しないためにも、指導者は日頃から注意深く、また意思を持って、みずからと向き合う必要があるのです。
+(注1)そもそも:本来 (注2)自問自答する:自分に問いかけ、自分で考える
+(注3)人格 :性格 (注4)頭ごなしに :最初から一方的に
+--- Bản dịch tiếng Việt của web ---
+(1) Dưới đây là bài viết về việc người hướng dẫn thể thao la mắng (叱る) trẻ. Mục đích gốc của việc la mắng là ba điểm: "hiểu nguyên nhân bị la", "nhận ra lỗi của mình", "biết hành động tiếp theo cần làm để làm tốt".
+Đặc biệt quan trọng là biết hành động tiếp theo cần làm. Việc bị la mà mất tự tin, không hành động tiếp được là lệch khỏi mục đích gốc của "la mắng". (Lược bỏ)
+"La mắng" nghĩa là phải tính toán hết phản ứng của trẻ khi bị la, tức phải dự đoán được "trẻ sẽ hành động thế nào khi bị la". Vốn dĩ mục đích của la mắng là sự trưởng thành của trẻ. Ngược lại "nổi giận" là hành vi cảm tính. Đôi khi kèm giận dữ, căm ghét. Hơn nữa có thể phủ nhận cả bản thân đứa trẻ. Người hướng dẫn quan trọng là luôn tự vấn sự khác nhau giữa "la" và "giận". Hơn nữa hãy nói: "Thầy không phủ nhận con, thầy la việc con đã làm". Tức là không la ập xuống cả nhân cách, mà la đúng điểm.
+Một lưu ý khi la: nếu la nhiều lần liên tục thì trẻ quen bị la, nghĩ "lại như mọi khi" và điều người hướng dẫn thật sự muốn nói không truyền đạt được. Để hiệu quả không giảm một nửa, người hướng dẫn thường ngày cần chú ý và có ý chí đối diện với chính mình.
+(Chú thích) 1 そもそも: vốn dĩ. 2 自問自答: tự hỏi tự nghĩ. 3 人格: tính cách. 4 頭ごなしに: ngay từ đầu một chiều.
+--- Câu 58 ---
+Câu đề: 子どもを叱るとき、指導者にとって必要なことは何か。
+  1. なぜ叱るのかを子どもに伝えること。
+  2. 次にとるべき行動を子どもに説明できること。
+  3. 叱った後の子どもの行動が予測できていること。
+  4. 子どもが自信をなくさないように強く叱らないこと。
+ĐÁP ÁN CHÍNH THỨC: 3 (叱った後の子どもの行動が予測できていること。)
+Web dịch câu hỏi: Điều người hướng dẫn cần khi la: dự đoán được hành động của trẻ sau khi bị la.
+Web lời giải ngắn: Đáp án đúng là ③: 叱った後の子どもの行動が予測できていること。. Chọn 3: 叱った後の子どもの行動が予測できていること.
+--- Câu 59 ---
+Câu đề: 筆者によると、叱るときはどのようにすればいいか。
+  1. 肯定的な言葉だけを使って叱る。
+  2. 間違った行動を取り上げて叱る。
+  3. 子どもの成長に合った叱り方をする。
+  4. 怒りや憎しみを隠して叱る。
+ĐÁP ÁN CHÍNH THỨC: 2 (間違った行動を取り上げて叱る。)
+Web dịch câu hỏi: Khi la, nên nêu hành động sai và la đúng điểm.
+Web lời giải ngắn: Đáp án đúng là ②: 間違った行動を取り上げて叱る。. Chọn 2: 間違った行動を取り上げて叱る.
+--- Câu 60 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 叱る効果を高めるには、日頃から子どもと向き合う必要がある。
+  2. 本当にいいたいことを伝えるには、あきらめずに何度も叱ることが大切だ。
+  3. 効果的に叱るには、叱ることに慣れることが大切だ。
+  4. 効果的に叱るには、伝えたいことをしっかり考えておく必要がある。
+ĐÁP ÁN CHÍNH THỨC: 4 (効果的に叱るには、伝えたいことをしっかり考えておく必要がある。)
+Web dịch câu hỏi: Để la hiệu quả, cần suy nghĩ kỹ điều muốn truyền đạt.
+Web lời giải ngắn: Đáp án đúng là ④: 効果的に叱るには、伝えたいことをしっかり考えておく必要がある。. Chọn 4: 効果的に叱るには、伝えたいことをしっかり考えておく必要がある.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+先日、とある大学の学部生を相手に講演をする機会があった。そのときは、私が一緒に仕事をしてきた仲間についてのエピソードを紹介したのだったが、後ほどアンケートを読ませてもらって<u>驚いた</u>。その仲間についての話を大まかに言えば、性格に欠点を持つ人間だったが、そのために面白いキャラクターであったし、仕事でもすばらしい結果を残し、尊敬に値する人物であったというものだった。これをどう受け取ったのかわからないが、アンケートの一つに、「人の欠点について話すことに憤慨を覚える」といった趣旨のことが書いてあったのだ。(中略)
+人が個性について語る場合、どうもいい個性のことばかりを取り上げているように思う。いい個性は伸ばし、悪い個性は直しましょう、というわけだ。しかし、私にとってはどちらも大切にすべき個性であるし、そもそもこうしたものにいいも悪いもないのである。講演で話したことに関しても、私の言う彼の欠点は、一般的な考えに照らし合わせれば欠点かもしれない。けれども、それこそが彼の個性であって、成功の一因になったということだ。
+しかし、そういった考えは許されないようだ。なぜか個性とは、常識的な考えからいって褒められるものでなければいけないのである。そうなると、今言われている個性とは、一般的にいいとされる個性というものがすでにいくつかあって、それをどう獲得するかを考えなければならないということになる。しかし、そんなものは個性ではないし、結局は人と同じになってしまうのである。
+(注1)エピソード:ここでは、話 (注2)キャラクター:性格
+(注3)尊敬に値する:尊敬できる (注4)憤慨を覚える:腹が立
+(注5)趣旨:ここでは、内容 (注6)そもそも:もともと
+(注7)~に照らし合わせれば:ここでは、~からすれは
+--- Bản dịch tiếng Việt của web ---
+(2) Hôm trước tôi có dịp diễn thuyết cho sinh viên của một trường đại học. Khi đó tôi kể giai thoại về người đồng nghiệp từng làm cùng, nhưng sau đó đọc phiếu khảo sát thì tôi giật mình. Nói đại khái, người đồng nghiệp đó tính cách có khuyết điểm nên là nhân vật thú vị, lại để lại kết quả tuyệt vời trong công việc, là người đáng kính trọng. Không rõ họ hiểu thế nào nhưng một phiếu viết với nội dung "tôi thấy tức giận khi nói về khuyết điểm của người khác". (Lược bỏ)
+Khi người ta nói về cá tính, tôi nghĩ họ chỉ lấy toàn cá tính tốt. Cá tính tốt thì phát triển, cá tính xấu thì sửa. Nhưng với tôi cả hai đều là cá tính cần trân trọng, và vốn dĩ những thứ này không có tốt hay xấu. Về điều nói ở buổi diễn thuyết, khuyết điểm của anh ấy theo quan niệm thông thường có thể là khuyết điểm. Nhưng chính đó là cá tính của anh và là một nguyên nhân thành công.
+Nhưng quan điểm đó dường như không được cho phép. Không hiểu sao cá tính phải là thứ được khen theo lẽ thường. Vậy thì cá tính hiện nay có nghĩa là đã có sẵn vài cá tính được coi là tốt và phải nghĩ cách đạt được chúng. Nhưng đó không phải cá tính, rốt cuộc sẽ giống người khác.
+--- Câu 61 ---
+Câu đề: <u>驚いた</u>とあるが、なぜか。
+  1. 仕事について話したのに、性格について話したと勘違いされたから。
+  2. 仕事仲間について話すのはよくないことだと言われたから。
+  3. 友人のいいところを話したのに、それを欠点だと思われたから。
+  4. 他人の欠点を話すのはよくないことだと指摘されたから。
+ĐÁP ÁN CHÍNH THỨC: 4 (他人の欠点を話すのはよくないことだと指摘されたから。)
+Web dịch câu hỏi: Tác giả giật mình vì bị chỉ ra là không nên nói khuyết điểm của người khác.
+Web lời giải ngắn: Đáp án đúng là ④: 他人の欠点を話すのはよくないことだと指摘されたから。. Chọn 4: 他人の欠点を話すのはよくないことだと指摘されたから.
+--- Câu 62 ---
+Câu đề: 人の欠点について、筆者はどのように考えているか。
+  1. 欠点も個性だと言える。
+  2. 欠点を個性とするのはよくない。
+  3. 直せる欠点は直したほうがいい。
+  4. いい点よりも欠点のほうが成功に役立つ。
+ĐÁP ÁN CHÍNH THỨC: 1 (欠点も個性だと言える。)
+Web dịch câu hỏi: Tác giả nghĩ khuyết điểm cũng có thể gọi là cá tính.
+Web lời giải ngắn: Đáp án đúng là ①: 欠点も個性だと言える。. Chọn 1: 欠点も個性だと言える.
+--- Câu 63 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 褒められる個性でなければ、直したほうがいい。
+  2. いいとされる個性をどう獲得するかを考えることが重要。
+  3. いいとされる個性を獲得しても、それは個性とは言えない。
+  4. どのような個性であっても、成功と結び付けて考えないほうがいい。
+ĐÁP ÁN CHÍNH THỨC: 3 (いいとされる個性を獲得しても、それは個性とは言えない。)
+Web dịch câu hỏi: Dù có đạt được cá tính được coi là tốt thì cũng không thể gọi là cá tính.
+Web lời giải ngắn: Đáp án đúng là ③: いいとされる個性を獲得しても、それは個性とは言えない。. Chọn 3: いいとされる個性を獲得しても、それは個性とは言えない.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)以下は、文字を持たない民族について研究している人が書いた文章である。
+本に書いてあることは、ことさらに中身を全部覚えておかなくても、それについてどの本に書いてあったかが思い出せればよろしい。インターネットが発達した現代においては、ちょっとしたことならすぐに検索できる。バッハとヘンデルはどっちが先に生まれたかなどと不意に
+聞かれたとしても、クラシックファンでなくても、手元にネットにつながったパソコンがあれ
+ば、わけもなく返答できる。しかし、それは自分自身の知識が増えたわけではない。そこに文字として書かれているものは、すべて自分の外側にあるものであり、それにアクセスできなくなったとたんーー早い話が本が全部焼けてしまうとか、停電になるとかしたとたんーー<u>そのほとんど</u>が自分とは無縁のものになってしまうのである。
+文字を使わないということは、常にその状態にあるということである。自分が記憶していないものは、存在していないのと同じ。(中略)本を読んだり、ピデオやDVDで同じ映像を何度も再生して見ることに慣れた我々は、その瞬間に頭に入らなくとも、もう一度見ればよいと考えてしまいがちである。しかし、そういう文化の中で育っていない人たちにとっては、その瞬間を逃したらそれまでであって、同じ人から同じ話を聞く機会はもう二度とないと考える。そのような気持ちで人のことばを聞くことによって培われた力が、記憶する力となっているのであろう。。
+文字を学び、書かれたものを読む能力は、人間の取得可能な知識の範囲を格段に広げたことは事実である。しかし、それは取得した知識が増えたことを、なんら意味してはいない。
+(注1)ことさらに :ここでは、特に
+(注2)バッハとヘンデル:どちらも18世紀に活躍した作曲家
+(注3)不意に :突然 (注4)わけもなく:簡単に
+(注5)培われた :育てられた (注6)格段に:ここでは、大きく
+(注7)なんら:少しも
+--- Bản dịch tiếng Việt của web ---
+(3) Dưới đây là bài viết của người nghiên cứu về dân tộc không có chữ viết. Với điều viết trong sách, không cần nhớ hết nội dung, chỉ cần nhớ được nó viết ở cuốn sách nào là được. Ở thời đại Internet phát triển, việc nhỏ có thể tra ngay. Dù đột nhiên bị hỏi Bach và Handel ai sinh trước, thì không phải fan nhạc cổ điển, chỉ cần có máy tính kết nối mạng ở tay là trả lời dễ dàng. Nhưng đó không phải kiến thức của bản thân tăng lên. Những thứ viết thành chữ đều ở bên ngoài mình, và khi không truy cập được nữa — nói nhanh là khi sách cháy hết hoặc mất điện — thì phần lớn chúng trở nên vô can với mình.
+Không dùng chữ nghĩa là luôn ở trong trạng thái đó. Thứ mình không nhớ thì coi như không tồn tại. (Lược bỏ) Chúng ta quen đọc sách, xem lại cùng một hình ảnh bằng video, DVD nhiều lần nên dễ nghĩ dù khoảnh khắc đó không vào đầu thì xem lại là được. Nhưng với người không lớn lên trong nền văn hóa đó, bỏ lỡ khoảnh khắc ấy là hết, và nghĩ rằng sẽ không còn cơ hội nghe cùng câu chuyện từ cùng người lần thứ hai. Sức mạnh được vun đắp nhờ nghe lời người khác với tâm trạng như vậy có lẽ chính là năng lực ghi nhớ.
+Việc học chữ, đọc văn bản đã mở rộng đáng kể phạm vi tri thức con người có thể thu nhận là sự thật. Nhưng điều đó hoàn toàn không có nghĩa tri thức thu nhận được tăng lên.
+--- Câu 64 ---
+Câu đề: <u>そのほとんど</u>とは何か。
+  1. 自分自身の知識のほとんど。
+  2. 調べればわかることのほとんど。
+  3. 検索するための手段のほとんど。
+  4. 文字によって覚えたことのほとんど。
+ĐÁP ÁN CHÍNH THỨC: 2 (調べればわかることのほとんど。)
+Web dịch câu hỏi: "Phần lớn chúng" là phần lớn những điều chỉ cần tra là biết.
+Web lời giải ngắn: Đáp án đúng là ②: 調べればわかることのほとんど。. Chọn 2: 調べればわかることのほとんど.
+--- Câu 65 ---
+Câu đề: 文字を使わない人たちについて、筆者はどのように考えているか。
+  1. 自分の覚えたい話しか興味を持って聞かない。
+  2. 同じ話を二度と聞けないと考えて、集中して開く。
+  3. 話を記憶できなければ、もう一度聞き直す。
+  4. 話は何度も聞けないので、忘れてしまいがちである。
+ĐÁP ÁN CHÍNH THỨC: 2 (同じ話を二度と聞けないと考えて、集中して開く。)
+Web dịch câu hỏi: Người không dùng chữ nghĩ sẽ không còn lần thứ hai nghe, nên tập trung nghe.
+Web lời giải ngắn: Đáp án đúng là ②: 同じ話を二度と聞けないと考えて、集中して開く。. Chọn 2: 同じ話を二度と聞けないと考えて、集中して聞く.
+--- Câu 66 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 記憶していなければ、知識を得たとはいえない。
+  2. 知識が増えるにしたがって、記憶する力も伸びる。
+  3. 文字を学ばなければ、知識は増えない。
+  4. 文字の使用の有無にかかわらず、記憶する力は変わらない。
+ĐÁP ÁN CHÍNH THỨC: 1 (記憶していなければ、知識を得たとはいえない。)
+Web dịch câu hỏi: Tác giả: nếu không ghi nhớ thì chưa thể nói đã có kiến thức.
+Web lời giải ngắn: Đáp án đúng là ①: 記憶していなければ、知識を得たとはいえない。. Chọn 1: 記憶していなければ、知識を得たとはいえない.
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から1つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A
+就職したばかりの若者はいつも不安を抱えていることを理解してほしい。彼らは新しい環境に慣れていないうえに、仕事で失敗して上司からしかられることをとても恐れているのだ。
+そんな彼らは、仕事を頼まれてもすぐに始めることができない。失敗したくないので、仕事をする前にいろいろ質問をしてくる。彼らの気持ちがわからないと、聞かれた人は自分の若い時と比べて仕事に消極的だ、口ばかりで働くのを嫌がる、と誤解することになる。もちろん消極的な若者は困る。しかし社会も教育も変わっているのだから、若者の考え方が自分と違うのはしかたない。彼らの気持ちを理解するには、自分から歩み寄ることが必要だ。B
+今の若者が、あなたが若いころと同じ考えで動いていると思ってはいけない。育った時代や環境が
+違えば、仕事についての価値観が違うのは当然だ。
+あなたが若いころは、上司から命じられた仕事は黙ってやる、自分の意見を言うのは仕事を覚えてから、というのが当たり前だったかもじれない。しかし、昔よりも個性を肯定する教育を受けた今の若者にそれは通用しない。自分の考えに合わなければ、たとえ上司の命令でも反論する人もいる。一方で、仕事の目的や本人の役割をきちんと説明すれば、納得して積極的に仕事に取り組むこともある。
+若者には若者のいいところがある。自分との違いを認め、その溝を埋める努力をしてみよう。
+--- Bản dịch tiếng Việt của web ---
+A
+Xin hãy hiểu rằng thanh niên mới đi làm luôn ôm nỗi bất an. Họ chưa quen môi trường mới và rất sợ thất bại trong công việc rồi bị cấp trên mắng.
+Vì thế, được giao việc họ không thể bắt đầu ngay. Vì không muốn thất bại nên hỏi nhiều điều trước khi làm. Nếu không hiểu tâm trạng họ, người được hỏi sẽ hiểu lầm rằng so với lúc mình còn trẻ họ tiêu cực với công việc, chỉ nói mà ngại làm. Tất nhiên thanh niên tiêu cực thì phiền. Nhưng vì xã hội và giáo dục đã thay đổi nên cách nghĩ của người trẻ khác mình là điều khó tránh. Để hiểu tâm trạng họ cần tự mình tiến lại gần.
+B
+Không được nghĩ thanh niên hiện nay hành động bằng suy nghĩ giống bạn lúc trẻ. Thời đại, môi trường lớn lên khác thì giá trị quan về công việc khác là đương nhiên.
+Lúc bạn còn trẻ, việc cấp trên giao thì im lặng làm, nói ý kiến sau khi học xong việc có lẽ là lẽ thường. Nhưng với thanh niên ngày nay được giáo dục khẳng định cá tính hơn ngày xưa thì điều đó không áp dụng được. Nếu không hợp với suy nghĩ của mình, có người phản bác dù là lệnh của cấp trên. Mặt khác, nếu giải thích rõ mục đích công việc và vai trò của họ thì họ cũng thuyết phục được và tích cực làm.
+Thanh niên có cái hay của thanh niên. Hãy thử công nhận sự khác biệt với mình và nỗ lực lấp khoảng cách.
+--- Câu 67 ---
+Câu đề: 今の若者について、AとBはどのように述べているか。
+  1. AもBも、上司の言うことをすなおに開かないと述べている。
+  2. AもBも、不安を抱えていて上司に質問することが多いと述べている。
+  3. Aは仕事に対して消極的で働くのを嫌がると述べ、Bは自身が納得できれば積極的に働くと述べている。
+  4. Aは仕事で失敗することを恐れていると述べ、Bは自身の意見をはっきりと主張しよう
+ĐÁP ÁN CHÍNH THỨC: 4 (Aは仕事で失敗することを恐れていると述べ、Bは自身の意見をはっきりと主張しよう)
+Web dịch câu hỏi: A: thanh niên sợ thất bại trong công việc; B: nếu giải thích rõ thì họ chủ động làm, họ cũng nêu ý kiến.
+Web lời giải ngắn: Đáp án đúng là ④: Aは仕事で失敗することを恐れていると述べ、Bは自身の意見をはっきりと主張しよう. Chọn 4: Aは仕事で失敗することを恐れていると述べ、Bは自身の意見をはっきりと主張しようとすると述べている.
+--- Câu 68 ---
+Câu đề: 若者と働くうえで重要なこととして、AとBが共通して述べていることは何か。
+  1. 若者との違いを認め、理解しようとすること。
+  2. 若者の不安を解消し、働きやすくすること。
+  3. 若者の個性を認めてあげること。
+  4. 若者のいいところを学ぶこと。
+ĐÁP ÁN CHÍNH THỨC: 1 (若者との違いを認め、理解しようとすること。)
+Web dịch câu hỏi: A: tự tiến lại gần để hiểu; B: công nhận khác biệt và nỗ lực lấp khoảng cách.
+Web lời giải ngắn: Đáp án đúng là ①: 若者との違いを認め、理解しようとすること。. Chọn 1: 若者との違いを認め、理解しようとすること.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

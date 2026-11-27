@@ -1,0 +1,221 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2015 (n2-2015-07)
+
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から1つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A
+自分の中にある固定観念、思い込み、価値の枠組みを組み替えたり、転換することはなかなか難し
+い。特にスポーツ選手は、「始めた以上はやり通せ」ということを常に言われて育っていく。その考え方が染みついて、なかなか疑うことができない。途中変更することは目標をあきらめることで、いけないことだと思い込んでいる選手も多い。
+でも、本当に一つの目標を固く決めつけて死守する必要が、あるのだろうか。(中略)もちろん、真面目に一本の道をつきつめることも大切だろう。でも、どうしてもうまくいかない時
+には、少し視点をずらしてみたり、大胆に(注4) 組み替えたりしてみることも、また大切な方法ではないかと思う。
+(為末大『「遊ぶ」が勝ちー「ホモ・ルーデンス」で、君も跳べ!』による)
+B
+最近のスポーツ選手に目標をたずねると「世界で、活躍したい」という答えが多く返ってくる。世界的
+な大会やチームで活躍する選手が増えた結果だろう。だが私が指摘したいのは、目標が大きすぎたり遠すぎたりするために、しなければならないことが具体的にイメージできず、途中でやる気を失ってしまう選手が多いことだ。
+大きな夢を実現するには、長期間にわたる日々の努力が欠かせない。意欲を持続させるためには、少し
+ずつでも前に進んでいると感じられる達成感が必要だ。目標が大きすぎてするべきことが見えなくなってしまった時には、今の自分に一番必要なことを考えて目標を見直してほしい。
+(注1)固定観念:簡単には変わらない考え (注2)死守する:ここでは、最後まで守る
+(注3)つきつめる:最後までやる (注4)大胆に:思い切って
+--- Bản dịch tiếng Việt của web ---
+A
+Việc tổ hợp lại, chuyển đổi định kiến (chú thích 1), suy nghĩ cứng nhắc, khung giá trị vốn có trong mình khá khó. Đặc biệt vận động viên thể thao lớn lên luôn bị nói "đã bắt đầu thì phải làm đến cùng". Cách nghĩ đó thấm sâu nên khó nghi ngờ. Có nhiều vận động viên tin rằng thay đổi giữa chừng là từ bỏ mục tiêu và là điều không được phép.
+Nhưng thật sự có cần quyết cứng một mục tiêu và giữ đến chết (chú thích 2) không? (Lược bỏ) Tất nhiên nghiêm túc theo đuổi (chú thích 3) một con đường cũng quan trọng. Nhưng khi mãi không thành, tôi nghĩ dịch chuyển góc nhìn một chút hoặc mạnh dạn (chú thích 4) tổ hợp lại cũng là phương pháp quan trọng. (Tamesue Dai)
+B
+Gần đây khi hỏi mục tiêu của vận động viên thể thao, nhiều người trả lời "muốn hoạt động trên thế giới". Có lẽ do số vận động viên thi đấu ở giải, đội thế giới tăng. Nhưng điều tôi muốn chỉ ra là nhiều vận động viên vì mục tiêu quá lớn hoặc quá xa nên không hình dung cụ thể việc phải làm và mất động lực giữa chừng.
+Để thực hiện ước mơ lớn cần nỗ lực hằng ngày trong thời gian dài. Để duy trì ý chí, cần cảm giác thành tựu rằng dù từng chút một vẫn đang tiến lên. Khi mục tiêu quá lớn và không thấy việc phải làm, xin hãy nghĩ điều cần nhất cho bản thân hiện tại và xem lại mục tiêu.
+--- Câu 69 ---
+Câu đề: スポーツ選手の目標の持ち方について、AとBは、どのような場合が多いと述べているか。
+  1. AもBも、あいまいな目標を立てる場合が多いと述べている。
+  2. AもBも、一つの目標を目指し続けなければならないと思い込んでいる場合が多いと述べている。
+  3. Aは目標を変えてはいけないと信じている場合が多いと述べ、Bは大きすぎる目標を立てる場合が多いと述べている。
+  4. Aは目標達成にこだわりすぎている場合が多いと述べ、Bは世界で活躍する選手と同じような目標を
+ĐÁP ÁN CHÍNH THỨC: 3 (Aは目標を変えてはいけないと信じている場合が多いと述べ、Bは大きすぎる目標を立てる場合が多いと述べている。)
+Web dịch câu hỏi: A: nhiều vận động viên tin rằng không được thay đổi mục tiêu; B: nhiều người đặt mục tiêu quá lớn, xa.
+Web lời giải ngắn: Đáp án đúng là ③: Aは目標を変えてはいけないと信じている場合が多いと述べ、Bは大きすぎる目標を立てる場合が 多いと述べている。. Chọn 3: Aは目標を変えてはいけないと信じている場合が多いと述べ、Bは目標が大きすぎたり遠すぎたりする場合が多いと述べている.
+--- Câu 70 ---
+Câu đề: AとBが共通して重要だと考えていることは何か。
+  1. 確実に達成できる目標を立てること
+  2. 小さな目標から着実に達成していくこと
+  3. 先に進めなくなった時には目標を修正すること
+  4. うまくいかなくても最初の目標をあきらめないこと
+ĐÁP ÁN CHÍNH THỨC: 3 (先に進めなくなった時には目標を修正すること)
+Web dịch câu hỏi: A và B đều coi trọng việc điều chỉnh lại mục tiêu khi không tiến lên được.
+Web lời giải ngắn: Đáp án đúng là ③: 先に進めなくなった時には目標を修正すること. Chọn 3: 先に進めなくなった時には目標を修正すること.
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+以下は、自分の仕事として、さまざまな地域の課題に住民とともに取り組んでいる人が書いた文章である。よく考えてみれば、幼稚園のころから僕はずっとヨソモノだったような気がする。親が転勤族だったため、
+おおむね4年に一度は転校生になる。クラスに馴染んできたなぁ、と思ったころに引越しすることになる。幼稚園も小学校も中学校もふたつずつ通った。そのたびに転校生としてクラスをヨソモノの視点から観察する。誰がクラスのボスなのか。誰と仲良くなると仲間に入れてもらいやすいのか。誰と誰は仲が良くて、誰とは仲が悪いのか、そういうことばかり読み取ろうとしていた。自分でも嫌な小学生だと思っていたが、そうやって自分の立ち位置を見つけなければクラスの中に入っていくのが難しかった。
+いまも1<u>同じこと</u>をしているような気がする。集落へ行っては、誰が権力者なのか、誰が正しいこと
+をいっているのか、誰の意見が重視されているのか。誰と誰は仲がいいのか。そんなことを読み取ろうとしている。そして、4年くらい経ったらその集落からいなくなる。いまでも転校生のような生活である。
+そんな少年時代だったから、「出身地はどこですか?」と聞かれるのがつらい。どこも4年間しか住んでいない
+ので、出身地は適当に決めるしかない。出生地は明確だが、僕の場合は生後2年間しかその場所に住んでいない。もちろん当時の記憶はない。
+だから「ふるさと」を持つ人に対する憧れがある。「いつかは地元に戻って働きたいと思っているんだ」「出身
+地を元気にしたいと思っています」という言葉を聞くたびに2<u>羨ましくなる</u>。逆に、ふるさとを悪くいう言葉を聞くのはつらい。「田舎だから」「何もないから」「足を引っ張り合う」「新しいことができない」。せっかくふるさとを持っているのに、それを悪くいうのはもったいない。ふるさとはいい場所で、あって欲しい。だから、その手伝いがしたいと思う。どこまで行ってもヨソモノだが、その立場から少しでもふるさとがいい状態になるように努力したい。どの場所も、たくさんの人にとってのふるさとであり続けるのだから。
+(山崎亮『コミュニティデザインの時代』による)
+(注1)ヨソモノ:よそから来た人 (注2)馴染む:慣れて親しくなる
+(注3)ボス:ここでは、力を持った人 (注4)集落:ここでは、村のようなところ
+(注5)権力者:ここでは、力を持った人 (注6)出生地:生まれた場所
+(注7)足を引っ張り合う:成功するのをじゃまし合う
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là bài văn được viết bởi một người đang nỗ lực sống cùng với người dân giải quyết các vấn đề ở các khu vực khác nhau, xem như công việc của mình
+Nếu thử suy nghĩ kỹ, tôi cảm thấy tôi vẫn luôn giống như một đứa ngoại lai từ nơi khác đến từ khi tôi học mẫu giáo. Vì cha mẹ tôi phải chuyển địa điểm liên tục nên tôi trở thành một học sinh chuyển trường cứ khoảng 4 năm 1 lần. Vào lúc tôi đã nghĩ mình đã làm quen được với lớp học rồi nhỉ thì lại được quyết định chuyển nhà. Tôi đã luôn phải học 2 trường mẫu giáo, 2 trường tiểu học và hai trường trung học. Mỗi lần như vậy, tôi đều quan sát với tư cách là một học sinh chuyển trường từ góc độ của một kẻ ngoại lai. Chủ nhiệm lớp tôi là ai? Có dễ được kết thân với ai và có dễ dàng được tham gia chơi cùng hay không? Ai với ai có quan hệ tốt, với ai có quan hệ không tốt? Tôi đã từng chỉ cố gắng chỉ để đọc toàn những thứ đó. Tôi cũng đã từng nghĩ bản thân mình là một học sinh tiêu học khó ưa nhưng sau khi nghĩ vậy, nếu không tìm được chỗ đứng cho bản thân thì sẽ khó mà bước vào trong lớp.
+Ngay cả bây giờ tôi cảm thấy như tôi đang làm điều tương tự. Sau khi tôi đến một thôn làng, ai là người nắm quyền? ai đang nói đúng? ý kiến của ai được xem trọng? ai với ai thân thiết? Tôi đang cố đọc những chuyện như vậy.
+Sau khoảng 4 năm, tôi sẽ lại không ở ngôi làng đó. Cho đến bây giờ cuộc sống cũng giống như chuyển trường.
+Vì vẫn là một cậu bé như vậy nên tôi không muốn bị hỏi “Quê của bạn ở đâu vậy?”. Vì ở đâu tôi cũng chỉ sống 4 năm nên tôi chỉ có thể chọn đại. Nơi sinh thì rõ ràng nhưng, trường hợp của tôi chỉ sống ở nơi đó 2 năm sau khi sinh. Dĩ nhiên kí ức về thời gian đó là tôi không có.
+Vì vậy, tôi có sự ngưỡng mộ với những ai có “quê hương”. Mỗi lần nghe những câu “Một ngày nào đó tôi đang nghĩ muốn trở về quê và làm việc”, “đang nghĩ muốn trở về quê mạnh khỏe” là tôi lại ghen tỵ. Ngược lại, nghe những câu nói xấu quê hương thì thật khó nghe. “Vì là nông thôn”, “Vì chẳng có gì”, “Chỉ hợp để cản trở thành công thôi”, “không thể làm những điều mới mẻ”. Dù gì cũng có quê hương ấy vậy mà lại nói xấu, thật không biết trân trọng. Với quê hương, tôi luôn muốn đó là một nơi tốt đẹp, Vì vậy, tôi muốn giúp đỡ điều đó. Dù nơi đâu, có đi đâu tôi cũng chỉ là một vị khách, nhưng từ lập trường đó, tôi muốn nỗ lực để quê hương trở nên tốt đẹp dù chỉ một chút. Vì nơi nào cũng sẽ là quê hương của nhiều người.
+Có việc tương tự, trong một tập thể là việc như nào?
+1: việc nỗ lực để có thể trở nên thân thiết
+2: việc cố gắng để không vào các mối quan hệ
+3: việc tìm ra người hợp với bản thân mình
+4: việc quan sát các mối quan hệ con người
+Ghen ty, tại sao?
+1: vì ký ức về quê hương của bản thân không rõ ràng
+2: vì chỉ toàn là những nỗi niềm chán ghét về quê hương mình
+3: vì không có nơi nào mà tôi có thể gọi là quê hương
+4: vì không hiểu rõ sự tốt đẹp của quê hương đối với bản thân
+Cái nào đúng với suy nghĩ của tác giả?
+1: dù đối với bất cứ ai thì đều muốn xây dựng nên một nơi lý tưởng giống như quê hương
+2: muốn cố gắng để có thể nghĩ rằng quê hương của bản thân là nơi tốt đẹp
+3: muốn xây dựng một quê hương mà ở đó ngay cả một kẻ ngoại lai cũng được chấp nhận
+4: tôi luôn muốn cố gắng truyền tải đi sự tốt đẹp của nơi gọi là quê hương đối với chính những người mà không có quê
+--- Câu 71 ---
+Câu đề: 1<u>同じこと</u>とあるが、集団の中でどのようなことをしているのか。
+  1. 仲間になれるように努力すること
+  2. 仲間に入らないようにすること
+  3. 自分と合う人を見つけ出すこと
+  4. 人間関係を観察すること
+ĐÁP ÁN CHÍNH THỨC: 4 (人間関係を観察すること)
+Web dịch câu hỏi: "Việc giống thế": đọc quan hệ trong nhóm, tìm vị trí cho mình (ai là ông trùm, ai thân ai).
+Web lời giải ngắn: Đáp án đúng là ④: 人間関係を観察すること. Chọn 4: 人間関係を観察すること.
+--- Câu 72 ---
+Câu đề: 2<u>羨ましくなる</u>とあるが、なぜか。
+  1. 自分のふるさとの記憶はあいまいだから
+  2. 自分のふるさとには嫌な思い出しかないから
+  3. 自分にはふるさとと呼べる場所がないから
+  4. 自分にはふるさとの良さがわからないから
+ĐÁP ÁN CHÍNH THỨC: 3 (自分にはふるさとと呼べる場所がないから)
+Web dịch câu hỏi: Ghen tị vì bản thân không có nơi nào gọi là quê hương.
+Web lời giải ngắn: Đáp án đúng là ③: 自分にはふるさとと呼べる場所がないから. Chọn 3: 自分にはふるさとと呼べる場所がないから.
+--- Câu 73 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 誰にとってもふるさとだと思えるような理想の場所をつくりたい。
+  2. みんなが自分自身のふるさとをいい場所だと思えるようにしたい。
+  3. ヨソモノであっても、受け入れてくれるようなふるさとをつくりたい。
+  4. ふるさとのない人にも、ふるさとというものの良さを伝えられるようにしたい。
+ĐÁP ÁN CHÍNH THỨC: 2 (みんなが自分自身のふるさとをいい場所だと思えるようにしたい。)
+Web dịch câu hỏi: Tác giả muốn làm sao để mọi người nghĩ quê hương mình là nơi tốt.
+Web lời giải ngắn: Đáp án đúng là ②: みんなが自分自身のふるさとをいい場所だと思えるようにしたい。. Chọn 2: みんなが自分自身のふるさとをいい場所だと思えるようにしたい.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 下は、「バーベキュー会場開設のお知らせ」である。下の問いに対する答えとして、最もよいものを、1・2・3・4 から一つ選びなさい。
+=== BÀI ĐỌC (mã 13) tiếng Nhật ===
+バーベキュー会場開設のお知らせ
+南の丘公園内で、本格的なバーベキューが楽しめます
+「開設期間」4月1日~11月30日「利用時間」1 10:30~14:30 (4時間) 2 15:00~19:30 (4時間)「利用料金」個人: 1200円(1名分)● 施設および調理器具使用料となります。● バーベキューの材料は、各自ご持参いただくか、会場内で下記の<バーベキューセット>をご購入
+ください。
+● 飲み物も自由にお持ち込みいただけます。会場内でも販売しております。● 利用時間12を続けて利用される場合、利用料金は2回分必要となります。<団体割引> 団体でのご利用は割引料金が適用されます。20名以上:1000円(1名分)<バーベキューセット>
+バーベキューに必要な材料がそろったお得なセットです。
+以下の2種類のメニューからいずれかをお選びください。
+ボリュームセット2000円(1名分):数種類のお肉と野菜がたっぷりミックスセット2400円(1名分):お肉と魚介類の両方が楽しめる
+「利用方法」● ホームページ、またはお電話で、事前にご予約ください。● ご利用日の1か月前から先着順でご予約を受け付けます。団体でご予約のお客様は、2か月前から優先予約が
+可能です。
+● 空きがある場合のみ、当日のご利用も可能です。● 料金は、ご利用日当日、会場でお支払いください。「注意」
+(1)お客様が調理器具を持ち込むことはできません。
+(2)花火やカラオケなど他の利用者や近隣の住民の方への迷惑となる行為は禁止です。
+(3)屋外施設のため、強風などの悪天候により営業を中止する場合があります。
+南の丘公園バーベキュー予約センター
+ホームベージ: http://www.mimaminooka-koen.com/bbq電話: 0558.055.5555
+--- Bản dịch tiếng Việt của web ---
+Thông báo mở đia điểm tổ chức tiệc nướng
+Bạn có thể thưởng thức các món nướng chính gốc ở trong công viên Minamioka
+“Thời gian mở cửa” từ ngày 1/4 đến 30/11
+“Thời gian sử dụng” (1) 10:30 ~ 14:30 (4 tiếng )		(2) 15:00 ~ 19:00 (4 tiếng)
+“Chi phí sử dụng” Cá nhân: 1200 yên (cho 1 người)
+Phí sử dụng địa điểm và dụng cụ nấu ăn
+Nguyên liệu nướng vui lòng mỗi người tự mang theo, hoặc mua “set nướng” dưới đây ở tại địa điểm
+Có thể tự do mang theo đồ uống. Ở tại địa điểm cũng có bán
+Trường hợp được sử dụng tiếp thời gian sử dụng (1)(2), phí sử dụng phải trả là 2 lần
+(Giảm giá theo nhóm)
+Sử dụng theo nhóm sẽ được áp dụng mức giá chiết khấu. 20 người trở lên:1000 yên (phần cho 1 người)
+(Set nướng)
+Là 1 set tuyệt vời có đầy đủ các nguyên liệu cần thiết cho nướng. Vui lòng chọn 1 trong 2 loại menu dưới đây:
+Set lớn 	2000 yên (cho 1 người): đầy ắp các loại thịt và rau
+Set hỗn hợp	2400 yên (cho 1 người): thưởng thức cả thịt và hải sản
+“Cách sử dụng”
+Vui lòng đặt chỗ trước trên trang chủ hoặc bằng điện thoại
+Nhận đặt trước theo thứ tự ưu tiên từ 1 tháng trước ngày sử dụng. Các khách đặt trước theo nhóm ưu tiên đặt trước từ 2 tháng
+Bạn cũng có thể sử dụng trong ngày hôm đó, chỉ trong trường hợp có chỗ trống
+Chi phí vui lòng thanh toán tại địa điểm vào ngày sử dụng
+“Chú ý”
+Khách hàng không được phép mang dụng cụ nấu ăn vào
+Bắn pháo hoa, hát Karaoke và các hành vị làm phiền đến người dùng khác hoặc cư dân địa phương đều bị cấm
+Vì là cơ sở ngoài trời nên sẽ có trường hợp hoãn lại kinh doanh do thời tiết xấu, chẳng hạn như gió lớn
+チェさん quyết định đi ăn đồ nướng với đồng nghiệp chỗ làm việc. Vì được nhờ tìm hiểu chi phí nên đã chú thích lại sau khi hỏi ngày giờ, số lượng người. Chi phí một người là bao nhiêu?
+1: chỉ 1000 yên chi phí sử dụng
+2: chỉ 1200 yên chi phí sử dụng
+3: 1000 yên chi phí sử dụng và 2000 yên cho set lớn
+4: 1200 yên cho chi phí sử dụng và 2000 yên cho set lớn
+Việc phải chú ý khi sử dụng cơ sở này là gì dưới đây?
+1: dụng cụ nấu ăn và đồ uống mỗi người tự mang
+2: trường hợp sử dụng từ 10:30 đến 19:00 thì trả tiền sử dụng 2 lần
+3: trường hợp sử dụng theo nhóm, đặt trước 2 tháng
+4: thanh toán tiền và đặt trước có thể hoàn thành trước hôm sử dụng
+--- Câu 74 ---
+Câu đề: チェさんは、職場の同僚とバーベキューに行くことになった。費用を調べるように 頼まれたので、
+日時と人数などを聞いてメモをした。費用は一人いくらかかるか。
+チェさんのメモ
+● 11月15日(日)10:30∼14:30 ● 参加者 25人
+● ボリュームセット 25人分 ● 飲み物は会社から持参
+  1. 利用料金1,000円のみ
+  2. 利用料金1,200円のみ
+  3. 利用料金1,000円とバーベキューセット代2,000円
+  4. 利用料金1,200円とバーベキューセット代2,000円
+ĐÁP ÁN CHÍNH THỨC: 3 (利用料金1,000円とバーベキューセット代2,000円)
+Web dịch câu hỏi: Chi phí BBQ cho 25 người: phí sử dụng cộng tiền bộ BBQ (đồ uống tự mang).
+Web lời giải ngắn: Đáp án đúng là ③: 利用料金1,000円とバーベキューセット代2,000円. Chọn 3: 利用料金1,000円とバーベキューセット代2,000円 (theo bảng giá trong đề).
+--- Câu 75 ---
+Câu đề: この施設を利用する際に気をつけなければならないことは、次のうちどれか。
+  1. 飲み物と調理器具は、各自が持参する。
+  2. 10:30から19:00まで利用する場合、2回の利用料金を払う。
+  3. 団体で利用する場合、予約は2か月前にしておく。
+  4. 予約と料金の支払いは、利用の前日までに済ませておく。
+ĐÁP ÁN CHÍNH THỨC: 2 (10:30から19:00まで利用する場合、2回の利用料金を払う。)
+Web dịch câu hỏi: Lưu ý khi dùng cơ sở: nếu dùng từ 10:30 đến 19:00 thì phải trả phí hai lần.
+Web lời giải ngắn: Đáp án đúng là ②: 10:30から19:00まで利用する場合、2回の利用料金を払う。. Chọn 2: 10:30から19:00まで利用する場合、2回の利用料金を払う.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

@@ -1,0 +1,154 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2018 (n2-2018-07)
+
+##### Mondai 7: 文の文法1 / Ngữ pháp: chọn hình thức đúng
+Lời dẫn: 次の文の( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 33 ---
+Câu đề: 昨日泊まったホテルの部屋は、シングルルーム( )広かった。
+  1. ばかりか
+  2. をとわず
+  3. にしては
+  4. かというと
+ĐÁP ÁN CHÍNH THỨC: 3 (にしては)
+Web dịch câu hỏi: Phòng khách sạn tôi ở hôm qua, đối với phòng đơn thì rộng.
+Web lời giải ngắn: Đáp án đúng là ③: にしては. Nにしては: xét là N thì (trái kỳ vọng). Chọn 3.
+--- Câu 34 ---
+Câu đề: (店の前で)客「すみません、開店はまだですか。」
+店員「( )開店いたしますので、もう少々お待ちください。」。
+  1. いまにも
+  2. まもなく
+  3. ほとんど
+  4. いつのまに
+ĐÁP ÁN CHÍNH THỨC: 2 (まもなく)
+Web dịch câu hỏi: (Trước cửa hàng) Khách: Xin lỗi, chưa mở cửa à? Nhân viên: Sắp mở cửa rồi, xin chờ thêm chút.
+Web lời giải ngắn: Đáp án đúng là ②: まもなく. まもなく: sắp, chẳng bao lâu. Chọn 2.
+--- Câu 35 ---
+Câu đề: 北山には、初心者でも楽しめるハイキングコースや上級者( )コースなど、いくつかの登山コースがあります。
+  1. ほどの
+  2. 向けの
+  3. きりの
+  4. どおりの
+ĐÁP ÁN CHÍNH THỨC: 2 (向けの)
+Web dịch câu hỏi: Ở Kitayama có các tuyến leo núi như tuyến cho người mới vui và tuyến dành cho người cao cấp.
+Web lời giải ngắn: Đáp án đúng là ②: 向けの. N向けの: dành cho N. Chọn 2.
+--- Câu 36 ---
+Câu đề: 昨日、高熱が出たので病院に行った( )、インフルエンザと診断された。
+  1. 場合
+  2. 以上
+  3. ことに
+  4. ところ
+ĐÁP ÁN CHÍNH THỨC: 4 (ところ)
+Web dịch câu hỏi: Hôm qua sốt cao nên đi bệnh viện thì được chẩn đoán cúm.
+Web lời giải ngắn: Đáp án đúng là ④: ところ. V-たところ: khi làm thì (kết quả phát hiện). Chọn 4.
+--- Câu 37 ---
+Câu đề: 散歩が大好きなうちの犬が、今日は散歩に( )。具合でも悪いのだろうか。
+  1. 行きたがらなかった
+  2. 行かなければよかった
+  3. 行ってほしくなかった
+  4. 行きたくなかった
+ĐÁP ÁN CHÍNH THỨC: 1 (行きたがらなかった)
+Web dịch câu hỏi: Con chó nhà tôi rất thích đi dạo mà hôm nay không muốn đi dạo. Có phải không khỏe?
+Web lời giải ngắn: Đáp án đúng là ①: 行きたがらなかった. V-たがらない: (ngôi thứ ba) không muốn làm. Chọn 1.
+--- Câu 38 ---
+Câu đề: 市長は、記者会見で「高速道路建設に反対している市民も少なくないのだから、市長として、そのことを無視して建設計画を( )。」と述べた。
+  1. 進めそうにない
+  2. 進めてもかまわない
+  3. 進めずにはいられない
+  4. 進めるわけにはいかない
+ĐÁP ÁN CHÍNH THỨC: 4 (進めるわけにはいかない)
+Web dịch câu hỏi: Thị trưởng nói: vì không ít người dân phản đối xây dựng đường cao tốc nên với tư cách thị trưởng không thể phớt lờ mà thúc đẩy kế hoạch.
+Web lời giải ngắn: Đáp án đúng là ④: 進めるわけにはいかない. V-るわけにはいかない: không thể (vì lý do). Chọn 4.
+--- Câu 39 ---
+Câu đề: (スピーチで)「本日は弊社創立50周年記念パーティーにお越しくださりありがとうございます。
+社長の小林でございます。社を代表して,私から一言ごあいさつ( )。」
+  1. されます
+  2. うかがいます
+  3. 申し上げます
+  4. おっしゃいます
+ĐÁP ÁN CHÍNH THỨC: 3 (申し上げます)
+Web dịch câu hỏi: (Diễn văn) Tôi là giám đốc Kobayashi. Thay mặt công ty xin có đôi lời chào mừng.
+Web lời giải ngắn: Đáp án đúng là ③: 申し上げます. ご挨拶申し上げます: khiêm nhường ngữ. Chọn 3.
+--- Câu 40 ---
+Câu đề: そのバッグは、どこにでもあるような物なのに、人気歌手が愛用している( )、1万個も売れたそうだ。
+  1. とすること
+  2. というだけ
+  3. とすることを
+  4. というだけで
+ĐÁP ÁN CHÍNH THỨC: 4 (というだけで)
+Web dịch câu hỏi: Chiếc túi bình thường như thế mà chỉ vì ca sĩ nổi tiếng dùng thường xuyên mà bán được 10.000 chiếc.
+Web lời giải ngắn: Đáp án đúng là ④: というだけで. というだけで: chỉ vì. Chọn 4.
+--- Câu 41 ---
+Câu đề: ホテルのフロント係として働き始めたころは、「どんなに忙しくてもお客様には疲れた顔を( )。」とと先輩によく注意された。
+  1. 見せないために
+  2. 見えないこと
+  3. 見せないように
+  4. 見えないもの
+ĐÁP ÁN CHÍNH THỨC: 3 (見せないように)
+Web dịch câu hỏi: Hồi mới làm lễ tân khách sạn, tôi hay bị đàn anh nhắc "dù bận thế nào cũng đừng để khách thấy mặt mệt mỏi".
+Web lời giải ngắn: Đáp án đúng là ③: 見せないように. V-ないように: hãy cố gắng đừng. Chọn 3.
+--- Câu 42 ---
+Câu đề: 母「たかし、寝る前に必ず明日の準備を( )。朝、慌てて準備すると絶対忘れ物するから。」
+たかし「大丈夫、もう終わってるよ」。
+  1. してあんだよ
+  2. しておきなさいよ
+  3. してあるんじゃないの
+  4. しておいたの
+ĐÁP ÁN CHÍNH THỨC: 2 (しておきなさいよ)
+Web dịch câu hỏi: Mẹ: Takashi, trước khi ngủ nhất định chuẩn bị cho ngày mai nhé. Sáng cuống lên chuẩn bị thì chắc chắn quên đồ. Takashi: Không sao, con làm xong rồi.
+Web lời giải ngắn: Đáp án đúng là ②: しておきなさいよ. しておきなさいよ: hãy làm sẵn đi (mệnh lệnh nhắc nhở). Chọn 2.
+--- Câu 43 ---
+Câu đề: X社に入社すると、新入社員は、まず電話の応対の練習を2週間( )。
+  1. させられるそうだ
+  2. させるつもりだ
+  3. させられたままだ
+  4. させているところだ
+ĐÁP ÁN CHÍNH THỨC: 1 (させられるそうだ)
+Web dịch câu hỏi: Khi vào công ty X, nhân viên mới nghe nói bị bắt luyện tập nghe điện thoại 2 tuần trước tiên.
+Web lời giải ngắn: Đáp án đúng là ①: させられるそうだ. させられるそうだ: nghe nói bị bắt làm (truyền đạt + bị động sai khiến). Chọn 1.
+--- Câu 44 ---
+Câu đề: 田中「次回の勉強会のテーマは何にしましょうか。」
+山下「私は消費者心理に興味があります。」
+石川「それも面白そうですが、私はアンケートの分析方法を( )。」
+  1. 取り上げようとするでしょうか
+  2. 取り上げるようになるでしょうか
+  3. 取り上げたいのだろうと思います
+  4. 取り上げてみてはどうかと思います
+ĐÁP ÁN CHÍNH THỨC: 4 (取り上げてみてはどうかと思います)
+Web dịch câu hỏi: Tanaka: Chủ đề buổi học tiếp theo là gì? Yamashita: Tôi quan tâm tâm lý người tiêu dùng. Ishikawa: Cái đó cũng thú vị, nhưng tôi nghĩ hay là thử chọn phương pháp phân tích bảng khảo sát.
+Web lời giải ngắn: Đáp án đúng là ④: 取り上げてみてはどうかと思います. 取り上げてみてはどうかと思います: tôi nghĩ hay là thử chọn. Chọn 4.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

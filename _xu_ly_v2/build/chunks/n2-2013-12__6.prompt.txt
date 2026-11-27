@@ -1,0 +1,177 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2013 (n2-2013-12)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+以下は、辞書の編集にかかわったことのある人が書いた文章である。<u>最新の意味が、辞書に載ってない</u>、とはよく言われることである。保守的(注1)すぎ
+る、と。辞書は、その点、小回りがきかない(注2)。けれども、最新の意味を辞書に載せたとたん、その意味が消えてしまったらどうだろう。その辞書は、もう使われもしない古い意味を載せていることになる。だから、辞書の編者は、新しい意味が、日本語の中に、きちんと定着するかどうかを見極め(注3)ている。保守的というより、慎重だと言ってほしい。
+(小野正弘『オノマトベがあるから日本語は楽しい一擬音語・擬態語の豊かな世界』による)
+(注1) 保守的:新しいものを受け入れず、古いものを守ろうとすること。
+(注2) 小回りがきく:状況にすぐに対応できる。
+(注3) 見極める:ここでは、十分に観察し、確かめる。
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là văn bản của một người liên quan đến việc biên soạn từ điển đã viết.
+Ý nghĩa mới nhất của từ thì không có trong từ điển đó là điều mà tôi hay bị mọi người nói. Họ nói rằng tôi quá bảo thủ (không tiếp thu những cái mới mà chỉ giữ lại những thứ cũ). Về điểm này thì từ điển ko có khả năng thích nghi linh động dc. Tuy nhiên, ngay sau khi đưa ý nghĩa mới nhất của từ vựng lên từ điển, ý nghĩa đó lại biến mất thì sẽ như thế nào nhỉ? Từ điển lúc đó thành ra đưa những ý nghĩa cũ ko còn dc sử dụng vào nữa. Vì thế, người biên soạn từ điển nhìn thấu được việc cái ý nghĩa mới đó sẽ có chỗ đứng vững chắc trong tiếng Nhật hay ko. Tôi muốn mọi người hãy nói chúng tôi là thận trọng hơn là bảo thủ.
+thương hiệu đã có chỗ đứng vững chắc trên thị trường
+Trong đoạn văn có viết Ý nghĩa mới nhất không có trong từ điển . Vì sao?
+Vì phải phán đoán một cách cẩn thận xem ý nghĩa mới có được giữ lại trong tương lai hay không
+Vì suy nghĩ xem ý nghĩa mới sẽ biến đổi như thế nào.
+Vì suy nghĩ kỹ càng xem giải thích ý nghĩa mới đó như thế nào.
+Vì nghĩ rằng thời gian trôi đi, một ngày nào đó ý nghĩa mới sẽ bị phai mờ đi.
+--- Câu 55 ---
+Câu đề: <u>最新の意味が、辞書に載っていない</u>とあるが、なぜか。
+  1. 新しい意味が将来残るかを注意深く判断しているから。
+  2. 新しい意味がどのように変化するかを考えているから。
+  3. 新しい意味をどう説明するかをじっくり考えているから。
+  4. 新しい意味は時間がたつといずれ消えると思っているから。
+ĐÁP ÁN CHÍNH THỨC: 1 (新しい意味が将来残るかを注意深く判断しているから。)
+Web dịch câu hỏi: Việc nói “Ý nghĩa mới nhất không được đưa vào từ điển” là tại sao?
+Web lời giải ngắn: Đáp án đúng là ①: vì còn đang xem xét cẩn thận nghĩa mới có còn trong tương lai không..
+Web dịch phương án: 1. vì còn đang xem xét cẩn thận nghĩa mới có còn trong tương lai không. | 2. vì còn đang suy nghĩ ý nghĩa mới sẽ thay đổi như nào. | 3. vì còn đang suy nghĩ một cách cẩn thận ý nghĩa mới sẽ được giải thích thể nào? | 4. vì còn đang nghĩ ý nghĩa mới theo thời gian một ngày nào đó liệu có biến mất.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)
+以下はある会社で回覧された文章である。
+2013年7月29日
+社員各位皆さまのご協力のおかげで、ごみの分別状況は改善されてきましたが、リサイクル可能
+な紙類の多くが、いまだに「燃えるごみ」のボックスに捨てられています。
+例えば、新聞、雑誌だけでなく、菓子箱、紙袋などもリサイクルが可能です。これらは
+必ず「リサイクル」のボックスに入れてください。
+詳しい分別方法は、ボックスの上に掲示しておきますので、捨てる前に再度ご確認くだ
+さい。分別の徹底をお願いいたします。
+以上
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là một văn bản được chuyền tay nhau để đọc tại một công ty nọ.
+Gửi tất cả các cán bộ nhân viên công ty.
+Nhờ vào sự chung lưng đấu cật của tất cả mọi người mà tình hình phân loại rác đã được cải thiện rất nhiều nhưng những loại giấy có thể tái chế được hiện giờ vẫn đang bị vứt vào thùng “rác cháy được”.
+Chẳng hạn như không chỉ có báo, tạp chí mà còn hộp đựng bánh kẹo, túi giấy, ... có thể tái chế được. Tất cả những thứ này tuyệt đối phải cho vào thùng “đựng đồ tái chế”.
+Cách phân loại rác chi tiết được hiển thị trên các thùng, vì vậy trước khi vứt rác vui lòng xác nhận lại. Rất mong mọi người thực hiện triệt để việc phân loại rác.
+Trong đoạn văn này điều muốn truyền đạt nhất là cái gì?
+Muốn mọi người phân loại các loại giấy có thể tái chế một cách cẩn thận.
+Muốn mọi người ghi nhớ từng loại rác có thể tái chế.
+Vì có thay đổi ở cách phân loại rác nên muốn mọi người phân loại rác mà ko bị nhầm lẫn.
+Muốn mọi người vứt “rác cháy được” vào thùng “ đựng rác tái chế”.
+--- Câu 56 ---
+Câu đề: この文章で最も伝えたいことは何か。
+  1. リサイクル可能な紙類をきちんと分別してほしい。
+  2. リサイクル可能なものの種類を一つ一つ覚えてほしい。
+  3. ごみの分別方法を変更するので、間違いなく分別してほしい。
+  4. 「燃えるゴミ」を「リサイクル」のボックスに捨てないでほしい。
+ĐÁP ÁN CHÍNH THỨC: 1 (リサイクル可能な紙類をきちんと分別してほしい。)
+Web dịch câu hỏi: Việc muốn truyền tải ở đoạn văn dưới đây là gì?
+Web lời giải ngắn: Đáp án đúng là ①: muốn mọi người phân biệt cẩn thận các loại giấy có khả năng tái chế.
+Web dịch phương án: 1. muốn mọi người phân biệt cẩn thận các loại giấy có khả năng tái chế | 2. muốn mọi người nhớ từng cái một các loại rác có khả năng tái chế | 3. vì thay đổi phương pháp phân loại rác nên muốn mọi người phân biệt mà không nhầm lẫn | 4. muốn mọi người không vứt “rác có thể cháy” vào hòm “tái chế”
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)以下は、ある庭園の案内である。多田庭園は地元有力者多田家の別荘の庭を保存したもので、一般に公開されています。
+庭の一角には1800年代初めまで使用されていた伝統的な建物も残されています。
+庭の中心には池があり、滝が約 3 メートルの高さから流れ落ちています。夏は滝の音が
+涼しげで、暑さを忘れさせてくれます。秋の夜にはライトアップが行われ、紅葉と滝が光の中に浮んで見えて見事です。そのため、この時期には多くの観光客が訪れます。
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là một bản hướng dẫn của một khuôn viên.
+Khuôn viên Tada là một khuôn viên lưu giữ lại khu vườn của ngôi biệt thự thuộc gia đình Tada là gia đình có quyền lực nhất trong vùng và đang được mở cửa cho mọi người đến xem. Ở một góc của khu vườn vẫn còn xót lạ những tòa nhà truyền thống được đưa vào sử dụng từ khoảng những năm đầu 1800.
+Ở chính giữa khu vườn có một cái ao, thác nước chảy xuống từ độ cao 3m. Mùa hè, âm thanh mát mẻ của thác nước khiến người ta quên đi cái nóng bức. Vào đêm trời mùa thu, đèn được thắp sáng lên, những cây lá đỏ và thác nước in hình trong ánh sáng, bừng lên nổi lên trong ánh sáng đó trông thật tuyệt diệu. Chính vì thế, có rất nhiều khách đến thăm quan vào thời gian này.
+Từ tờ hướng dẫn này chúng ta biết gì về khuôn viên Tada.
+Khuôn viên này được xây dựng từ những năm đầu của niên đại 1800.
+Khuôn viên được xây ở chính giữa của tòa nhà.
+Quanh năm có nhiều du khách đến thăm quan.
+Vào đêm trời mùa thu, những cây lá đỏ và thác nước trông rất đẹp.
+--- Câu 57 ---
+Câu đề: この案内から、多田庭園についてどんなことがわかるか。
+  1. 1800年代初めに多田家によって造られた。
+  2. 庭園は建物を中心として造られている。
+  3. 年を通して多くの観光客が訪れる。
+  4. 秋の夜には紅葉と滝が美しく見える。
+ĐÁP ÁN CHÍNH THỨC: 4 (秋の夜には紅葉と滝が美しく見える。)
+Web dịch câu hỏi: Từ hướng dẫn này, bạn hiểu việc gì về công viên Tada?
+Web lời giải ngắn: Đáp án đúng là ④: Vào buổi tối mùa thu, lá đỏ và thác nước có thể ngắm nhìn thật đẹp..
+Web dịch phương án: 1. Được xây dựng bởi gia đình Tada vào đầu những năm 1800. | 2. Công viên được khởi tạo như trung tâm của kiến trúc. | 3. Nhiều khách du lịch thăm quan trong suốt cả năm | 4. Vào buổi tối mùa thu, lá đỏ và thác nước có thể ngắm nhìn thật đẹp.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)以下は、保護者に向けて書かれた文章である。
+最初に知っておきたいのは、保護者が嫌いなものは、子どもも好きになれないということ
+です。普段から「まずい、嫌い」と聞かされているものを美味しいと思えないのは当然です。また、嫌がるものを無理に食べさせても、嫌な思い出が残るばかりで、良い結果は出ません。
+それに対して、最初は苦手だった食べ物でも、周囲の大人たちが「美味しいね」と笑顔で
+食べている姿を見て興味が湧き、食べられるようになることがあります。つまり、偏食をなくすには「親子で一緒に楽しみながら」がコツなのです。
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là một đoạn văn được viết cho những người làm cha làm mẹ.
+Điều đầu tiên cần biết đến đó là những thứ mà cha mẹ ghét thì cũng là những điều mà con cái không thể nào thích. Những thứ mà bình thường hay được nghe là “dở quá, đáng ghét” thì việc bọn trẻ ko thể nghĩ những thứ đó là ngon được là điều đương nhiên. Bên cạnh đó, cho dù bắt ép chúng ăn những thứ không thích đi nữa thì chỉ để lại những hồi ức chán chường mà không đem lại hiệu quả tốt.
+Trong khi đó, cho dù là những món ăn mà lúc đầu trẻ không muốn ăn, nhưng khi nhìn bộ dạng của những người lớn xung quan ăn với khuôn mặt tươi cười “ngon nhỉ” thì đôi khi bọn trẻ sẽ tự trào dâng sự hứng thú và trở nên có thể ăn được. Tóm lại, “cha mẹ và con cái cùng nhau ăn uống vui vẻ” là một trong những mẹo để làm mất đi việc ăn uống không cân đối ở trẻ.
+Đáp án nào dưới đây phù hợp với suy nghĩ của tác giả.
+Người lớn không nên để ý quá đến những thứ mà trẻ ghét hay thích.
+Thái độ đối với thức ăn của người lớn có ảnh hưởng đến việc ghét hoặc thích của trẻ.
+Việc ghét hay thích hồi còn nhỏ thì cho dù lớn lên cũng không thay đổi.
+Việc vui vẻ ăn uống quan trọng hơn là việc làm mất đi sự ghét hay thích ở trẻ.
+--- Câu 58 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 大人は子どもの好き嫌いを気にしすぎないほうが良い。
+  2. 大人の食べ物に対する態度が、子どもの好き嫌いに影響する。
+  3. 子どものころの好き嫌いは、大人になってからも変わらない。
+  4. 子どもの好き嫌いをなくすより、食事を楽しむことのほうが大切だ。
+ĐÁP ÁN CHÍNH THỨC: 2 (大人の食べ物に対する態度が、子どもの好き嫌いに影響する。)
+Web dịch câu hỏi: Câu hợp với suy nghĩ của tác giả là câu nào?
+Web lời giải ngắn: Đáp án đúng là ②: thái độ đối với đồ ăn của người lớn sẽ có ảnh hưởng đến sự kén ăn của trẻ..
+Web dịch phương án: 1. người lớn tốt hơn là chỉ cần bận tâm đến việc kén ăn của đứa trẻ. | 2. thái độ đối với đồ ăn của người lớn sẽ có ảnh hưởng đến sự kén ăn của trẻ. | 3. sự kén ăn lúc nhỏ sau khi trưởng thành cũng không thay đổi. | 4. Việc cùng nhau ngồi thưởng thức bữa ăn sẽ quan trọng hơn là loại bỏ sự kén ăn của trẻ.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)
+学歴があっても学力がない人は教えた仕事だけは本当にきちんとやります。しかし、自
+分で考えることに積極的ではないので進歩が遅い。
+一方体力があっても根性がない人はあきらめが早い。それはいまの仕事で自分に何が求
+められているかを突き詰めて(注)考えていないから、やる気が湧いてこないのです。
+つまり、この 2 タイプは自分の仕事に対して無関心なのです。少なくとも上司の目には
+そう映ります。
+(長谷川和廣「社長のノート」による)(注)突き詰めてここでは、徹底的に
+--- Bản dịch tiếng Việt của web ---
+Những người cho dù có bằng cấp nhưng không có học lực thì chỉ những công việc được chỉ dạy họ mới thật sự làm một cách cẩn thận. Tuy nhiên, vì không có chủ động tích cực trong việc tự bản thân mình suy nghĩ nên sự tiến bộ của họ rất chậm.
+Mặt khác, những người cho dù có thể lực nhưng lại không có kiên nhẫn thì nhanh từ bỏ. Điều đó là do họ không suy nghĩ triệt để về việc bản thân mình đang mong muốn điều gì nên họ không tạo ra được sự hứng thú đam mê trong công việc.
+Tóm lại, cả 2 tuýp người này thì đối với công việc của bản thân họ ko liên quan. Nhưng ít nhất đó là những gì nhìn thấy trong con mắt của cấp trên. (nhưng ít nhất trong mắt của cấp trên thì họ là như thế)
+Trong đoạn văn có viết về 2 tuýp người này, vậy điều được nói đến trong cả 2 tuýp người này là gì?
+Không có đam mê công việc, chậm tiến bộ.
+Thiếu thái độ cố gắng suy nghĩ.
+Không biết mình đang mong muốn điều gì.
+Không suy nghĩ kỹ, ngay lập tức từ bỏ.
+--- Câu 59 ---
+Câu đề: この2タイプとあるが、この2タイプのどちらにも言えることは何か。
+  1. やる気がなくて、進歩が遅い
+  2. 考えようとする姿勢が足りない
+  3. 何が求められているかわからない。
+  4. 深く考えず、すぐにあきらめる
+ĐÁP ÁN CHÍNH THỨC: 2 (考えようとする姿勢が足りない)
+Web dịch câu hỏi: Có hai kiểu người như này, điểm chung của hai kiểu người này là gì?
+Web lời giải ngắn: Đáp án đúng là ②: Không đủ lập trường để suy nghĩ..
+Web dịch phương án: 1. Vì không có động lực, sự tiến bộ chậm. | 2. Không đủ lập trường để suy nghĩ. | 3. Không biết sẽ bị yêu cầu những gì | 4. Không suy nghĩ sâu sắc mà bỏ cuộc ngay.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

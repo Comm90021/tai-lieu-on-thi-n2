@@ -1,0 +1,192 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2020 (n2-2020-12)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(1)
+嫌いな子どもが多いピーマンは、β-カロテン(注1)を含んでいる。
+しかし、ブロッコリーやほうれん草でも摂れる栄養素であることから、<u>「嫌いなピー</u><u>マンを無理に食べさせる必要はない」</u>と考える人もいる。確かにブロッコリーやほうれん草を食べられるなら、ピーマンにこだわる必要は栄養学的にはほとんどないであろう。それでも、幼児期はいろいろな生活環境に心や体を適応させる(注2)意味で重要な時期であることから、多様な食材を食べる経験を積む必要があると考える。そこで、切り方や味つけを工夫し、「ひと口でもいいから食べてみよう」と励まし(注3)、ほんの少しでも食べたら「すごいね!」と褒め、子ども自身がさまざまな食材を受容できる(注4)環境をつくることが大切である。
+嫌いな食材を食べられたという達成感は、褒められることでさらに強められ、自信が生まれる。その自信がやる気につながり、物事に前向きに(注5)取り組めるようになるであろう。例えば人間関係について考えてみると、世の中には自分と気の合わない人もいるが、「嫌いだからつきあわない」と切り捨てるわけにはいかず、ある程度つきあわないかなければならない場面も多い。相手を好きになれなくても「こんな考え方があってもいい」とその人の個性を受け入れることで、円滑な(注6)人間関係を築くことができる。
+(注1) β-カロテン:栄養素の一つ (注2) 適応させる: ここでは、合わせる
+(注3) 励ます: やる気にさせる (注4) 受容できる: 受け入れることのできる
+(注5) 前向きに:ここでは、自分から進んで (注6) 円滑に:ここでは、良い
+--- Bản dịch tiếng Việt của web ---
+(1) Ớt chuông mà nhiều trẻ ghét chứa β-carotene (chú thích 1). Tuy nhiên vì là dưỡng chất cũng lấy được từ bông cải xanh hay rau chân vịt nên có người cho rằng "không cần ép ăn ớt chuông ghét". Quả thật nếu ăn được bông cải xanh, rau chân vịt thì về dinh dưỡng gần như không cần cố chấp với ớt chuông. Dù vậy, vì thời thơ ấu là giai đoạn quan trọng để thích nghi (chú thích 2) tâm và thân với nhiều môi trường sống, nên tôi cho rằng cần tích lũy trải nghiệm ăn nhiều loại thực phẩm. Vì vậy điều quan trọng là khéo léo cách cắt, nêm nếm, khích lệ (chú thích 3) "ăn thử một miếng thôi", khen "giỏi quá!" dù chỉ ăn chút ít, tạo môi trường để trẻ tự tiếp nhận (chú thích 4) nhiều thực phẩm.
+Cảm giác thành tựu khi ăn được thứ ghét được củng cố hơn nhờ lời khen và sinh ra tự tin. Sự tự tin ấy dẫn đến động lực, trẻ có thể chủ động (chú thích 5) làm việc. Ví dụ xét quan hệ con người, trên đời có người không hợp với mình, nhưng không thể gạt bỏ "vì ghét nên không giao du"; nhiều lúc phải giao thiệp ở mức nào đó. Dù không thích được đối phương, chấp nhận cá tính của họ với suy nghĩ "cách nghĩ như vậy cũng được" thì có thể xây dựng quan hệ suôn sẻ (chú thích 6).
+--- Câu 57 ---
+Câu đề: 「嫌いなピーマンを無理に食べさせる必要はない」と考える理由として合っているのはどれか。
+  1. 幼児期の子どもの食事は栄養にこだわる必要はないから。
+  2. 無理に食べさせると将来食事に関心を持てなくなるから。
+  3. 人にはそれぞれ好き嫌いがあるのは当たり前だから。
+  4. 他の野菜でも同じ栄養を摂ることができるから。
+ĐÁP ÁN CHÍNH THỨC: 4 (他の野菜でも同じ栄養を摂ることができるから。)
+Web dịch câu hỏi: Lý do không cần ép ăn ớt chuông ghét: có thể lấy cùng dinh dưỡng từ rau khác.
+Web lời giải ngắn: Đáp án đúng là ④: 他の野菜でも同じ栄養を摂ることができるから。. Chọn 4: 他の野菜でも同じ栄養を摂ることができるから.
+--- Câu 58 ---
+Câu đề: 筆者は、幼児期の子どもにどのようなことをするのがいいと言っているか。
+  1. いろいろなものを食べる経験をさせる。
+  2. 栄養のあるものをたくさん食べさせる。
+  3. 子ども自身の好き嫌いに任せる。
+  4. 食事のときに話しかける。
+ĐÁP ÁN CHÍNH THỨC: 1 (いろいろなものを食べる経験をさせる。)
+Web dịch câu hỏi: Tác giả nói nên cho trẻ nhỏ trải nghiệm ăn nhiều loại thức ăn.
+Web lời giải ngắn: Đáp án đúng là ①: いろいろなものを食べる経験をさせる。. Chọn 1: いろいろなものを食べる経験をさせる.
+--- Câu 59 ---
+Câu đề: 筆者は、嫌いなものを食べて褒められた経験がどのようなことにつながると考えているか。
+  1. 物事に積極的になり、周囲にいる人たちに認められるようになる。
+  2. 苦手意識がなくなり、気が合わないと感じる人もなくなる。
+  3. 自信が生まれ、物事に積極的に取り組めるようになる。
+  4. 自信を持てるようになり、どんなことでも好きになる。
+ĐÁP ÁN CHÍNH THỨC: 3 (自信が生まれ、物事に積極的に取り組めるようになる。)
+Web dịch câu hỏi: Trải nghiệm ăn thứ ghét rồi được khen dẫn đến tự tin và tích cực làm việc.
+Web lời giải ngắn: Đáp án đúng là ③: 自信が生まれ、物事に積極的に取り組めるようになる。. Chọn 3: 自信が生まれ、物事に積極的に取り組めるようになる.
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+(2)
+ストレスという言葉は広く知られるようになった。しかし、ストレスにもよい面があると言うと、いまでも驚かれることがある。ストレスはよくないイメージがつきものだからだ。 (注1) (中略)
+よいストレスというとイメージしづらいかもしれないが、逆に何もストレスを感じないでのんびりしている状態を想像してほしい。<u>そのような状態</u>では仕事や勉強が先に進まなくなる。私もそうだが、時間が十分にあると考えると、のんびりしすぎて仕事に手がつかなくなる。
+意味もなくテレビを見ているうちにいつの間にか時間が過ぎてしまい、後悔することになる。ストレスがないと、集中力や緊張感がなくなるし、何かをしようという気力さえなくなってくる。
+私たちは、ほどほどに (注2) ストレスを感じるからこそ、いろいろなことができる。心配になるから準備をするし、緊張するから集中することができる。これは、こころだけではない。体にとっても、運動や規則的な生活など、ほどほどのストレスは大切だ。
+ストレスは人生のスパイスだといわれるのは、そのためである。(注1)~がつきものだ〜が必ずついてくるものだ(注2)ほどほどに適度に
+--- Bản dịch tiếng Việt của web ---
+(2) Từ "căng thẳng" (stress) đã được biết rộng rãi. Tuy nhiên khi nói căng thẳng cũng có mặt tốt thì đến nay người ta vẫn ngạc nhiên. Vì căng thẳng luôn đi kèm hình ảnh không tốt. (Lược bỏ)
+Nói "căng thẳng tốt" có thể khó hình dung, nhưng hãy ngược lại tưởng tượng trạng thái không cảm thấy căng thẳng nào mà nhàn nhã. Ở trạng thái đó, công việc và học tập không tiến triển. Tôi cũng vậy, nghĩ rằng có đủ thời gian thì quá thong thả mà không bắt tay vào việc. Xem TV vô nghĩa rồi thời gian trôi lúc nào không hay, hối hận. Không có căng thẳng thì mất tập trung, mất cảm giác căng, đến cả ý chí làm gì đó cũng mất.
+Chính vì cảm thấy căng thẳng vừa phải nên ta làm được nhiều việc. Vì lo nên chuẩn bị, vì căng thẳng nên tập trung được. Không chỉ tinh thần, với cơ thể, căng thẳng vừa phải như vận động hay sinh hoạt đều đặn cũng quan trọng. Vì thế người ta nói căng thẳng là gia vị của cuộc sống.
+--- Câu 60 ---
+Câu đề: <u>そのような状態</u>とあるが、どのような状態か。
+  1. ストレスを感じすぎている状態
+  2. よいストレスしか感じていない状態
+  3. どんなストレスも感じていない状態
+  4. いろいろなストレスを感じている状態
+ĐÁP ÁN CHÍNH THỨC: 3 (どんなストレスも感じていない状態)
+Web dịch câu hỏi: "Trạng thái đó" là trạng thái không cảm thấy bất kỳ căng thẳng nào.
+Web lời giải ngắn: Đáp án đúng là ③: どんなストレスも感じていない状態. Chọn 3: どんなストレスも感じていない状態.
+--- Câu 61 ---
+Câu đề: ストレスのよい面とは何か。
+  1. のんびりすることのよさがわかる。
+  2. するべきことをする気になる。
+  3. 緊張感を楽しめるようになる。
+  4. いろいろなことが気にならなくなる。
+ĐÁP ÁN CHÍNH THỨC: 2 (するべきことをする気になる。)
+Web dịch câu hỏi: Mặt tốt của căng thẳng: khiến mình muốn làm việc cần làm.
+Web lời giải ngắn: Đáp án đúng là ②: するべきことをする気になる。. Chọn 2: するべきことをする気になる.
+--- Câu 62 ---
+Câu đề: ストレスについて、筆者はどのように述べているか。
+  1. よいストレスはこころと体にとって大切だ。
+  2. よいストレスは緊張をなくすのに役立つ。
+  3. ストレスはできるだけ避けたほうがいい。
+  4. ストレスは仕事や勉強には必ずあるものだ。
+ĐÁP ÁN CHÍNH THỨC: 1 (よいストレスはこころと体にとって大切だ。)
+Web dịch câu hỏi: Tác giả nói căng thẳng tốt rất quan trọng với tinh thần và cơ thể.
+Web lời giải ngắn: Đáp án đúng là ①: よいストレスはこころと体にとって大切だ。. Chọn 1: よいストレスはこころと体にとって大切だ.
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+(3)
+以下は、写真家について書かれた文章である。
+人の顔には個性が表れている。よく「写真家はその人の内面に迫らなくてはいけない」というようなことを言うが、心配しなくても写真には自然にそれが写っている。それこそが写真というものの特性だ。(注1)撮る者や撮られる者が気づいていてもいなくても、写真は1<u>そ</u><u>こにあるもの</u>をかなり正直に描き出す。自然に、当たり前のようにいま撮った写真にはその人の「人となり」(注2)が、顔や髪形、肩や手のしぐされて写っている。ポイントは、写真家が「そのこと」を強く意識しているかどうかという点にある。「そのこと」とはいま言ったふたつのこと。「人を撮ればその人の内面が写る」ということと「写真は写真家の気づかないことまで写している」ということ。(中略)
+2<u>写真は2度撮られる</u>という。シャッターを切る(注3)ときと選ぶときの2度だ。撮影の現場で気づいていなかったことも、それがその被写体 (注4) の重要な構成要素であそこに写真家がセレクト(注5)の段階で気づき、そのことが一番よく表現された一枚を選ぶなら、それはその写真家の立派な作品、成功作だ。
+そしていい写真家ならその発見を生かして、じゃあ現場でもっとこういうことをやっておけばよかったというフィードバック(注6)を得て次の撮影に向かう。そしてまた撮れた写真でまた新しいことに気づき、それを生かしていく。
+つまり写真家は前もって(注7) すべてを知っている人ではないが、なにも知らないで済ます人でもない、ということだ。
+(注1)特性:特徴 (注2)その人の「人となり」:その人らしさ
+(注3)シャッターを切る:シャッターを押す(注4)被写体ここでは、写真に撮られる人
+(注5) セレクトの段階選ぶ段階 (注6) フィードバック:ここでは、反省点(注7) 前もって事前に
+--- Bản dịch tiếng Việt của web ---
+(3) Dưới đây là bài viết về nhiếp ảnh gia. Cá tính hiện ra trên khuôn mặt người. Người ta hay nói "nhiếp ảnh gia phải tiến sát nội tâm người đó", nhưng không cần lo, ảnh chụp tự nhiên đã ghi lại điều đó. Đó chính là đặc tính (chú thích 1) của ảnh. Dù người chụp hay người được chụp có nhận ra hay không, ảnh diễn tả khá trung thực thứ ở đó. "Con người" (chú thích 2) của họ tự nhiên hiện lên trong khuôn mặt, kiểu tóc, vai, cử chỉ tay trên tấm ảnh vừa chụp. Điểm mấu chốt là nhiếp ảnh gia có ý thức mạnh mẽ về "điều đó" hay không. "Điều đó" là hai điều vừa nói: "chụp người thì nội tâm hiện ra" và "ảnh ghi cả điều nhiếp ảnh gia không nhận ra". (Lược bỏ)
+Người ta nói "ảnh được chụp hai lần": lúc bấm máy (chú thích 3) và lúc chọn. Dù tại hiện trường chưa nhận ra, nếu ở giai đoạn chọn (chú thích 5) nhiếp ảnh gia nhận ra đó là yếu tố quan trọng của đối tượng (chú thích 4) và chọn bức thể hiện điều đó tốt nhất thì đó là tác phẩm tuyệt vời, thành công của nhiếp ảnh gia.
+Và nhiếp ảnh gia giỏi sẽ tận dụng phát hiện ấy, rút ra phản hồi (chú thích 6) "ở hiện trường lẽ ra nên làm thêm điều này" rồi hướng tới lần chụp sau. Rồi lại nhận ra điều mới từ ảnh mới chụp và tận dụng. Tóm lại nhiếp ảnh gia không phải người biết hết trước (chú thích 7), nhưng cũng không phải người không biết gì mà cho qua.
+--- Câu 63 ---
+Câu đề: 1<u>そこにあるもの</u>とは何か。
+  1. 撮る人の個性
+  2. 撮る人の正直な気持ち
+  3. 撮られる人の個性
+  4. 撮られる人の外見
+ĐÁP ÁN CHÍNH THỨC: 3 (撮られる人の個性)
+Web dịch câu hỏi: "Thứ ở đó" là cá tính của người được chụp.
+Web lời giải ngắn: Đáp án đúng là ③: 撮られる人の個性. Chọn 3: 撮られる人の個性.
+--- Câu 64 ---
+Câu đề: 2<u>写真は2度撮られる</u>とあるが、なぜそう考えられるのか。
+  1. 写真を撮れば、重要な一枚を選びやすくなるから
+  2. 写真を撮る前に撮るものを選ぶことも重要だから
+  3. 写真を選ぶことも写真を撮ることと同じくらい重要だから
+  4. 写真家の気づいたことも気づいていないことも写っているから
+ĐÁP ÁN CHÍNH THỨC: 3 (写真を選ぶことも写真を撮ることと同じくらい重要だから)
+Web dịch câu hỏi: "Ảnh được chụp hai lần" vì việc chọn ảnh quan trọng ngang việc chụp.
+Web lời giải ngắn: Đáp án đúng là ③: 写真を選ぶことも写真を撮ることと同じくらい重要だから. Chọn 3: 写真を選ぶことも写真を撮ることと同じくらい重要だから.
+--- Câu 65 ---
+Câu đề: 筆者によると、いい写真家とはどのような人か。
+  1. どう撮れば成功作になるか、事前に知ろうとする人
+  2. 撮るたびに、撮られる人の新しい一面を発見できる人
+  3. うまく撮れなくても、あきらめないで写真を撮り続ける人
+  4. 自分が撮った写真から得た発見を、次の撮影に役立てていける人
+ĐÁP ÁN CHÍNH THỨC: 4 (自分が撮った写真から得た発見を、次の撮影に役立てていける人)
+Web dịch câu hỏi: Nhiếp ảnh gia giỏi là người biết dùng điều khám phá từ ảnh đã chụp cho lần chụp sau.
+Web lời giải ngắn: Đáp án đúng là ④: 自分が撮った写真から得た発見を、次の撮影に役立てていける人. Chọn 4: 自分が撮った写真から得た発見を、次の撮影に役立てていける人.
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4 から1つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+A
+睡眠不足で悩む人が多い。そのような人は、十分な睡眠時間が取れていないからだと思うかもしれないが、実はぐっすり眠れていないことが原因のほうが多い。睡眠時間の長さだけでなく、眠りの質を大切にしなければよく眠れたとは感じられないのだ。
+質のよい睡眠をとるためには、睡眠の妨げになる緊張や興奮を取り除いて心や体を落ち着かせることが大事だ。例えば、私は温かい牛乳を飲んだりクラシック音楽を聞いたりしている。寝る前には心配事や悩みについて考えたり、テレビやケータイの画面などを見すぎたりしないほうがいい。寝る前の時間の過ごし方について、少し意識を変えてみることて睡眠の悩みの改善につながるはずだ。B
+朝起きたとき、よく眠れなかった、疲れが取取れていない、などと感じたことがありませんか。睡眠不足を感じるのは、眠りが浅いことが原因です。日によって寝る時間や起きる時間ができるだけ異ならないように、生活のリズムを整えることが大事だという意見もあります。しかし、最も大きな問題は、質のよい睡眠が取れていないということなのです。
+睡眠不足にならないようにするには、睡眠に適した環境を作ることが大切です。部屋の照明や温度を調整することはもちろん、体に負担のかからない、自分に合った枕や布団も睡眠をサポートしてくれます。よい睡眠は少しの工夫で得られるようになるものです。
+を意識したほうがいいと述べている。
+--- Bản dịch tiếng Việt của web ---
+A
+Nhiều người khổ sở vì thiếu ngủ. Họ có thể nghĩ vì không đủ thời gian ngủ, nhưng thực ra nguyên nhân do không ngủ say thường nhiều hơn. Không chỉ độ dài giấc ngủ, nếu không coi trọng chất lượng giấc ngủ thì không cảm thấy ngủ ngon.
+Để ngủ chất lượng, quan trọng là loại bỏ căng thẳng, hưng phấn cản trở giấc ngủ, làm dịu tâm thân. Ví dụ tôi uống sữa ấm và nghe nhạc cổ điển. Trước khi ngủ không nên nghĩ về lo lắng, phiền muộn hay xem quá nhiều màn hình TV, điện thoại. Chỉ cần thay đổi nhận thức chút ít về cách dành thời gian trước khi ngủ thì sẽ cải thiện được phiền muộn về giấc ngủ.
+B
+Buổi sáng thức dậy, bạn có từng cảm thấy ngủ không ngon, mệt mỏi chưa hết không? Cảm giác thiếu ngủ là do ngủ nông. Cũng có ý kiến cho rằng quan trọng là điều chỉnh nhịp sinh hoạt để giờ ngủ giờ dậy mỗi ngày ít khác nhau. Nhưng vấn đề lớn nhất là không có giấc ngủ chất lượng.
+Để không thiếu ngủ, quan trọng là tạo môi trường phù hợp giấc ngủ. Ngoài điều chỉnh ánh sáng và nhiệt độ phòng, gối và chăn phù hợp, không gây gánh nặng cho cơ thể cũng hỗ trợ giấc ngủ. Giấc ngủ tốt có thể có được nhờ chút khéo léo.
+--- Câu 66 ---
+Câu đề: 睡眠不足で悩む人について、AとB が共通して原因だと指摘していることは何か。
+  1. 不規則な生活を送っていること
+  2. 深い睡眠が取れていないこと
+  3. 夜遅くまで活動していること
+  4. 睡眠時間が足りないこと
+ĐÁP ÁN CHÍNH THỨC: 2 (深い睡眠が取れていないこと)
+Web dịch câu hỏi: A và B cùng chỉ ra nguyên nhân: không ngủ sâu được.
+Web lời giải ngắn: Đáp án đúng là ②: 深い睡眠が取れていないこと. Chọn 2: 深い睡眠が取れていないこと.
+--- Câu 67 ---
+Câu đề: 睡眠不足を解消するために、AとBはどのようなアドバイスをしているか。
+  1. AもBも、できるだけ生活のリズムを乱さないようにしたほうがいいと述べている。
+  2. AもBも、寝る前の時間を有効に活用したほうがいいと述べている。
+  3. Aは寝る前に気持ちを落ち着かせたほうがいいと述べ、Bは基本的な生活習慣を見直したほうがいいと述べている。
+  4. Aは寝る前の行動に気をつけたほうがいいと述べ、Bは寝るときの環境や使う物
+ĐÁP ÁN CHÍNH THỨC: 4 (Aは寝る前の行動に気をつけたほうがいいと述べ、Bは寝るときの環境や使う物)
+Web dịch câu hỏi: A: chú ý hành vi trước khi ngủ; B: chú ý môi trường và đồ dùng khi ngủ.
+Web lời giải ngắn: Đáp án đúng là ④: Aは寝る前の行動に気をつけたほうがいいと述べ、Bは寝るときの環境や使う物. Chọn 4: Aは寝る前の行動に気をつけたほうがいいと述べ、Bは寝るときの環境や使う物に気をつけたほうがいいと述べている.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

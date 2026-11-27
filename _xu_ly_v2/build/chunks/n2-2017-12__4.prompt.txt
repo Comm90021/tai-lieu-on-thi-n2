@@ -1,0 +1,161 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2017 (n2-2017-12)
+
+##### Mondai 7: 文の文法1 / Ngữ pháp: chọn hình thức đúng
+Lời dẫn: 次の文の( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 33 ---
+Câu đề: (大学のホームページで)
+ABC大学の法学部には、六つのゼミがあります。ゼミでの活動( )、物事を論理的に考える力を身につけることができます。
+  1. とは
+  2. にも
+  3. にとって
+  4. を通して
+ĐÁP ÁN CHÍNH THỨC: 4 (を通して)
+Web dịch câu hỏi: (Trang web đại học) Khoa Luật Đại học ABC có sáu nhóm hội thảo. Thông qua hoạt động ở nhóm, bạn có thể rèn năng lực tư duy logic.
+Web lời giải ngắn: Đáp án đúng là ④: を通して. Nを通して: thông qua N. Chọn 4.
+--- Câu 34 ---
+Câu đề: (会社で)A「ねえ、昨日できたパンフレッ卜ってどこにある?」
+B「えっと、どこだろう。」 C「ああ、( )、あの棚の中にあるよ。」
+  1. パンフレットなら
+  2. パンフレットでも
+  3. パンフレットについて
+  4. パンフレットのことで
+ĐÁP ÁN CHÍNH THỨC: 1 (パンフレットなら)
+Web dịch câu hỏi: (Công ty) A: Tờ rơi làm hôm qua đâu rồi nhỉ? C: À, nếu là tờ rơi thì ở trong cái kệ kia.
+Web lời giải ngắn: Đáp án đúng là ①: パンフレットなら. Nなら: nếu là N thì (chủ đề). Chọn 1.
+--- Câu 35 ---
+Câu đề: (テレビ番組で)
+司会「森さん、第五回X文学賞受賞おめでとうございます。今のお気持ちはいかがですか。」
+森「ありがとうございます。( )受賞できるとは思わなかったので、すごくうれしいです。」
+  1. たとえ
+  2. まさか
+  3. せめて
+  4. かりに
+ĐÁP ÁN CHÍNH THỨC: 2 (まさか)
+Web dịch câu hỏi: (Truyền hình) MC: Chúc mừng thầy Mori đoạt giải văn học X lần 5. Mori: Cảm ơn, không ngờ mình lại nhận được giải nên rất vui.
+Web lời giải ngắn: Đáp án đúng là ②: まさか. まさか〜ない: không ngờ. Chọn 2.
+--- Câu 36 ---
+Câu đề: 毎朝体操を( )、硬かった体が柔らかくなった。
+  1. 続けるうちに
+  2. 続けるからには
+  3. 続けるとすると
+  4. 続けるかというと
+ĐÁP ÁN CHÍNH THỨC: 1 (続けるうちに)
+Web dịch câu hỏi: Mỗi sáng tiếp tục tập thể dục thì cơ thể vốn cứng đã trở nên mềm dẻo.
+Web lời giải ngắn: Đáp án đúng là ①: 続けるうちに. V-るうちに: trong quá trình làm thì (dần dần). Chọn 1.
+--- Câu 37 ---
+Câu đề: 囲碁・将棋クラブに入って半年、初めは( )が、最近少しずつ勝てるようになってきた。
+  1. 負けてばかりだった
+  2. 負けたばかりだった
+  3. 負けるところだった
+  4. 負けているところだった
+ĐÁP ÁN CHÍNH THỨC: 1 (負けてばかりだった)
+Web dịch câu hỏi: Vào câu lạc bộ cờ vây-cờ tướng được nửa năm, ban đầu toàn thua, gần đây dần dần thắng được.
+Web lời giải ngắn: Đáp án đúng là ①: 負けてばかりだった. 負けてばかりだった: toàn thua. Chọn 1.
+--- Câu 38 ---
+Câu đề: 政府の発表によると、景気は回復しつつある( )が、そうした実感はない。
+  1. つもりだ
+  2. おかげだ
+  3. ということだ
+  4. というものだ
+ĐÁP ÁN CHÍNH THỨC: 3 (ということだ)
+Web dịch câu hỏi: Theo công bố của chính phủ, kinh tế đang dần phục hồi (nghe nói vậy), nhưng chúng tôi không cảm nhận được.
+Web lời giải ngắn: Đáp án đúng là ③: ということだ. ということだ: nghe nói là, được cho là (truyền đạt thông tin). Chọn 3.
+--- Câu 39 ---
+Câu đề: 客「すみません、『山の中で』っていう本を探しているんですけど。」
+店員「はい、新刊コーナーに( )。ご案内します。」
+  1. いたします
+  2. おります
+  3. ございます
+  4. なさい
+ĐÁP ÁN CHÍNH THỨC: 3 (ございます)
+Web dịch câu hỏi: Khách: Tôi đang tìm cuốn "Trong núi". Nhân viên: Vâng, có ở góc sách mới ạ. Xin dẫn đường.
+Web lời giải ngắn: Đáp án đúng là ③: ございます. ございます: có (kính ngữ). Chọn 3.
+--- Câu 40 ---
+Câu đề: 先生「田中さん、この問題をどうやって( )、みんなの前で説明してください。」
+田中「はい、わかりました。」
+  1. 解いたか
+  2. 解いたのを
+  3. 解いたとは
+  4. 解いたことも
+ĐÁP ÁN CHÍNH THỨC: 1 (解いたか)
+Web dịch câu hỏi: Thầy: Em Tanaka, hãy giải thích trước mọi người em đã giải bài này như thế nào.
+Web lời giải ngắn: Đáp án đúng là ①: 解いたか. どうやって解いたか: cách đã giải. Chọn 1.
+--- Câu 41 ---
+Câu đề: 先生「皆さん、海や川に落ちてしまったときは、無理に( )、仰向けになって、浮かんで助けを待つことが大切です。」
+  1. 泳げなくなると
+  2. 泳ごうとしないので
+  3. 泳げなくなって
+  4. 泳ごうとしないで
+ĐÁP ÁN CHÍNH THỨC: 4 (泳ごうとしないで)
+Web dịch câu hỏi: Thầy: Khi rơi xuống biển hoặc sông, quan trọng là đừng cố bơi mà nằm ngửa nổi chờ cứu.
+Web lời giải ngắn: Đáp án đúng là ④: 泳ごうとしないで. 無理に泳ごうとしないで: đừng cố bơi mà. Chọn 4.
+--- Câu 42 ---
+Câu đề: 春子「えりちゃん、みかん、好き?」
+えり「うん、好きだけど。なんで?」
+春子「親戚がたくさん送ってきてくれたんだけど、一人じゃ食べ切れなくて。よかったら、少し
+( )?」
+えり「いいの?ありがとう。」
+  1. あげない
+  2. くれない
+  3. もらってくれない
+  4. もらってもらわない
+ĐÁP ÁN CHÍNH THỨC: 3 (もらってくれない)
+Web dịch câu hỏi: Haruko: Eri, cậu thích quýt không? Họ hàng gửi nhiều quá, một mình ăn không hết. Nếu được, cậu nhận bớt cho tớ không?
+Web lời giải ngắn: Đáp án đúng là ③: もらってくれない. もらってくれない?: cậu nhận giúp tớ nhé? Chọn 3.
+--- Câu 43 ---
+Câu đề: (夕食時に)
+妻「ねえ、このスープ、レシピ通りに作ったんだけど、どう?味、薄くない?もう少し塩を( )。
+夫「ううん、ちょうどいいよ。」
+  1. 入れたことはよかったね
+  2. 入れたからよかったなあ
+  3. 入れたほうがよかったかな
+  4. 入れたところがよかったよね
+ĐÁP ÁN CHÍNH THỨC: 3 (入れたほうがよかったかな)
+Web dịch câu hỏi: (Bữa tối) Vợ: Canh này em nấu đúng công thức, anh thấy sao? Có nhạt không? Chắc nên cho thêm chút muối. Chồng: Không, vừa rồi.
+Web lời giải ngắn: Đáp án đúng là ③: 入れたほうがよかったかな. 入れたほうがよかったかな: có lẽ nên cho thì tốt hơn. Chọn 3.
+--- Câu 44 ---
+Câu đề: 高校野球全国大会を前に、X高校野球部の南豊選手は「監督やコーチが私たち一人一人に毎日熱心に指導を( )。監督やコーチのためにも、優勝したいです。」と決意を述べた。
+  1. いらっしゃいました
+  2. してくださいました
+  3. まいりました
+  4. していただきました
+ĐÁP ÁN CHÍNH THỨC: 2 (してくださいました)
+Web dịch câu hỏi: Cầu thủ Minami nói: Huấn luyện viên và trợ lý đã tận tình hướng dẫn từng người chúng tôi mỗi ngày. Vì họ nữa, tôi muốn vô địch.
+Web lời giải ngắn: Đáp án đúng là ②: してくださいました. 指導してくださいました: kính ngữ chỉ hành động của người trên. Chọn 2.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

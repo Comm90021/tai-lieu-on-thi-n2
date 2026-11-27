@@ -1,0 +1,171 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2013 (n2-2013-07)
+
+##### Mondai 7: 文の文法1 / Ngữ pháp: chọn hình thức đúng
+Lời dẫn: 次の文の( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 33 ---
+Câu đề: Y遊園地の昨年の入場者数は、1000万人( )上った。
+  1. に
+  2. で
+  3. が
+  4. と
+ĐÁP ÁN CHÍNH THỨC: 1 (に)
+Web dịch câu hỏi: Số người vào khu vui chơi Y trong năm ngoái đã tăng lên đến 10 triệu người.
+Web lời giải ngắn: Chọn に vì phía trước là 1000万人 ( chỉ số lượng, mức độ đạt đến )
+--- Câu 34 ---
+Câu đề: 鉄道会社と自治体による長期間の議論( )、新駅の建設が決定された。
+  1. をめぐり
+  2. を込めて
+  3. の末に
+  4. のことで
+ĐÁP ÁN CHÍNH THỨC: 3 (の末に)
+Web dịch câu hỏi: Việc xây dựng nhà ga mới đã được quyết định sau khi công ty đường sắt và cơ chế tự quản đô thị bàn luận trong một thời gian dài.
+Web lời giải ngắn: のに ”sau rất nhiều …, thì kết quả/ quyết định cuối cùng là … “ (dùng được cả nghĩa tích cực và tiêu cực) Vì có 決定された và 長期間
+をめぐり Xoay quanh (chủ đề gì đó) có nhiều ý kiến, tranh luận, hay tin đồn khác nhau.
+を込めて Gửi gắm, gói ghém, dồn hết (tâm tư, tình cảm, tâm trang) vào việc gì đó. Danh từ phía trước thường là danh từ chỉ cảm xúc, tâm trạng như  愛 (あい: tình yêu)、心 (こころ: tấm lòng)、願い (ねがい: nguyện vọng, mong muốn) v.v
+のことで Diễn tả ý nghĩa “liên quan đến…”. Thường đi kèm với các động từ như “nói, hỏi, tham khảo ý kiến”. Dùng để bắt đầu câu chuyện, bằng cách trình bày lí do, sự tình.
+--- Câu 35 ---
+Câu đề: 今日は午後から晴れるという予報だったが、午後になっても雨はやまず、むしろ( )ばかりだった。
+  1. 強い
+  2. 強く
+  3. 強かった
+  4. 強くなる
+ĐÁP ÁN CHÍNH THỨC: 4 (強くなる)
+Web dịch câu hỏi: Hôm nay dự báo là từ chiều sẽ có năng, thế nhưng đến chiều mưa vẫn không ngớt thậm chí còn mưa to hơn.
+Web lời giải ngắn: Vる ✙ ばかりだCứ…(chỉ sự biến đổi theo chiều hướng xấu), ở đây là ngược lại còn xấu hơn vì có むしろ. Ngữ pháp này đi với Vるnên chọn 強くなる
+--- Câu 36 ---
+Câu đề: 哲学IIの授業は、哲学Iの単位を取得( )、受けることができません。
+  1. してからか
+  2. してからでないと
+  3. してからで
+  4. してからでなくて
+ĐÁP ÁN CHÍNH THỨC: 2 (してからでないと)
+Web dịch câu hỏi: Giờ học môn triết học 2 nếu không học đủ học phần của triết học 1 sẽ không được tham dự.
+Web lời giải ngắn: してからでないとDiễn tả ý trừ khi việc gì đó được thực hiện thì một việc khác mới xảy ra.
+Trừ khi…nếu không…. Ở đây ta thấy vế sau ở dạng phủ định là 受けることができません
+--- Câu 37 ---
+Câu đề: (広告で)
+現在、数量限定半額セールを実施中。商品が( )終了しますので、お早めに。
+  1. なくなり次第
+  2. なくなった以上
+  3. なくなるうちに
+  4. なくなっては
+ĐÁP ÁN CHÍNH THỨC: 1 (なくなり次第)
+Web dịch câu hỏi: Hiện tại chúng tôi đang thực hiện chương trình bán hàng giảm nửa giá với số lượng có hạn. Vì chương trình sẽ kết thúc tùy thuộc khi hết sản phẩm. Chính vì vậy quý khách hãy nhanh chóng  đến mua sắm.
+Web lời giải ngắn: Vます ✙ 次第 Diễn tả một sự việc, hành động xảy ra ngay sau khi một hành động nào đó vừa kết thúc. Vế sau luôn đi cùng với động từ thể hiện ý chí, chủ ý của người nói. Ngay sau khi bán hết sản phầm thì 終了します
+- 以上/上はLà cách nói diễn đạt ý “nhận định,quyết tâm,lời khuyên,cấm đoán…”của người đó.Tương tự với cấu trúc 『からには』Vì là…/Đã là…/Đã…thì nhất định/Một khi đã…
+- うちに Dùng trong trường hợp thực hiện một hành động nào đó trong khoảng thời gian không xác định. Khoảng thời gian không xác định này là khoảng thời gian mà một sự việc, tình trạng nào đó vẫn còn tiếp diễn. Trong lúc/trong khi…
+--- Câu 38 ---
+Câu đề: (花屋のホームページで)
+ご予算に合わせて、花束をお作りします。送料無料で日にち指定の全国発送も( )。
+  1. 申し上げます
+  2. 差し上げます
+  3. いただきます
+  4. うけたまわります
+ĐÁP ÁN CHÍNH THỨC: 4 (うけたまわります)
+Web dịch câu hỏi: Chúng tôi sẽ làm những bó hoa phù hợp với dự toán của quý khách. Và chấp nhận giao hàng miễn phí trên toàn quốc vào ngày chỉ định.
+Web lời giải ngắn: うけたまわります khiêm nhường ngữ của 聞く、引き受ける
+申し上げます Khiêm nhường ngữ của 言います
+差し上げます khiêm nhường ngữ của あげる
+Chồng : “ Anh đi làm đây.”
+Vợ: “ Anh đến công ty? Chẳng phải anh vẫn còn sốt đó sao?”
+--- Câu 39 ---
+Câu đề: 夫「行ってきます。」
+妻「え?会社、行くの?まだ熱があるんでしょう?」
+夫「大事な会議があるから、( )んだ。」
+  1. 休んでもおかしくない
+  2. 休みっこない
+  3. 休むわけにはいかない
+  4. 休むほかない
+ĐÁP ÁN CHÍNH THỨC: 3 (休むわけにはいかない)
+Web dịch câu hỏi: Chồng: Vì hôm nay có cuộc họp quan trọng nên không thể nghỉ được.
+Web lời giải ngắn: わけにはいかない Dùng trong trường hợp muốn biểu lộ cảm xúc bị buộc phải làm một hành động nào đó (dù không muốn), do tình thế bắt buộc. Nên không thể/đành phải…
+Vますっこない Được sử dụng để”phủ định một cách dứt khoát,mạnh mẽ rằng tuyệt đối không có khả năng xảy ra việc đó,không thể nào có chuyện đó(theo ý kiến chủ quan của người nói)”. Tuyệt đối không/không thể/làm gì có chuyện…
+Vる + ほかはない Diễn tả ý nghĩa không thích lắm nhưng không có biện pháp nào khác nên phải làm. Là cách nói có tính chất văn viết. Trong văn nói thường dùng 「…しかない」,「…ほかしかたがない」.
+A: “Này, cậu nhìn xem. Game này trông có vẻ thú vị nên mình chót mua mất rồi.”
+--- Câu 40 ---
+Câu đề: A「ねえ見て、このゲーム。面白そうだから、買っちゃった。」
+B「あ、それって、最近雑誌( )よく取り上げられてるゲームでしょう?」
+  1. か何かを
+  2. や何かで
+  3. か何かか
+  4. や何かは
+ĐÁP ÁN CHÍNH THỨC: 2 (や何かで)
+Web dịch câu hỏi: B: “ À, cái này là Game mà gần đây hay được đề xuất lên mấy cái tạp chí gì đó chứ gì?”
+Web lời giải ngắn: N + やなんか Đại loại là… Dùng để nêu ra ví dụ về một nhóm sự vật, sự việc nào đó. Ở đây dùng で vì vế sau là 取り上げられてるゲーム
+--- Câu 41 ---
+Câu đề: 砂糖、塩、酢、しょうゆ、みそ、これらは日本食を作る( )調味料です。
+  1. のに欠かせない
+  2. ことは欠かさない
+  3. のを欠かさない
+  4. ことも欠かせない
+ĐÁP ÁN CHÍNH THỨC: 1 (のに欠かせない)
+Web dịch câu hỏi: Đường, muối, giấm, xì dầu, mi sô những thứ này là là gia vị không thể thiếu để nấu món ăn Nhật.
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 42 ---
+Câu đề: うちの犬は、私が( )、寂しそうな目で私を見る。
+  1. 出かけるところに
+  2. 出かけようとしたまま
+  3. 出かけるところみたいで
+  4. 出かけようとするたびに
+ĐÁP ÁN CHÍNH THỨC: 4 (出かけようとするたびに)
+Web dịch câu hỏi: Con chó nhà tôi hễ mỗi lần tôi định đi ra ngoài là nó lại nhìn tôi với ánh mắt buồn rười rượi.
+Web lời giải ngắn: ~ようとする : cứ, định…たびに mỗi khi, mỗi lần
+V-ている/ V-た + ところに Diễn tả ý nghĩa “đúng vào lúc một sự việc đang xảy ra thì có một sự việc khác chen vào”.
+--- Câu 43 ---
+Câu đề: 私は、ストレスは悪い( )思っていたので、良いストレスもあると知って驚いた。
+  1. ものだとなんて
+  2. ものだとばかり
+  3. などのことだと
+  4. のみでのことだと
+ĐÁP ÁN CHÍNH THỨC: 2 (ものだとばかり)
+Web dịch câu hỏi: Vì tôi đã nghỉ rằng sự căng thẳng chỉ toàn là không tốt, nên tôi đã ngạc nhiên khi biết rằng cũng có sự căng thẳng tốt.
+Web lời giải ngắn: MC: hai người nghĩ tại sao trẻ đã không ra ngoài chơi?
+Yamada: Tôi nghĩ rằng vì trẻ thấy ở trong nhà yên tâm hơn và địa điểm chơi cũng không có.
+--- Câu 44 ---
+Câu đề: 司会者「お二人は、子供が外で遊ばなくなったのはなぜだと思いますか。」
+山田「子供が安心して遊べる場所がなくなったからだと思います。」
+西川「確かに( )が、遊びの種類が変わったことも理由の一つだと思います。」
+  1. そうします
+  2. そのつもりです
+  3. それもあるかもしれません
+  4. それではありません
+ĐÁP ÁN CHÍNH THỨC: 3 (それもあるかもしれません)
+Web dịch câu hỏi: Nishikawa: Điều đó cũng có thể có, nhưng tôi nghĩ là việc thay đổi thể loại chơi cũng là một trong những lý do.
+Web lời giải ngắn: かもしれません Mẫu câu này diễn đạt sự suy xét, phán đoán của người nói. Nó có nghĩa là có khả năng một sự việc hay tình huống nào đó đã hoặc sẽ xảy ra. So với mẫu câu『でしょう』thì mức độ chắc chắn của mẫu câu này thấp hơn nhiều. Không chừng/có thể…Vì người trả lời không chắc chắn vào câu trả lời
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

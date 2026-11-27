@@ -1,0 +1,183 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2017 (n2-2017-12)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)
+大学で「よく学び、よく遊ぶ」ためには、時間の使い方が重要です。「大学生の楽しさ」に目覚める
+と、本当に忙しくなります。講義だけなら、宿題が出されたり授業中に当てられたりした高校時代のほうが、よほど大変です。大学の講義の多くは、聞いていれば済むし、たまに意見を求める教員がいても、受講する前に勉強してこなかったからと責める教員はいませんから、やりすごしさえすれば終わりです。だから、講義だけ見れば、一定時間教室に「拘束される」ことを除けば、ほとんど苦痛はありません。しかし、こうして講義をただ聴いているだけでは、得られることもごく限られます。ときどき「高校時代の授業のほうが充実していた」と考える人がいるのは、そのためです。しかし、大学で講義している教員は、講義内容よりもはるかにレベルの高い、広い知識を持っているのが普通で、講義ではそのうちの基本的なことだけを伝えているにすぎません。出し惜しみしているのではなく学生の理解力と講義時間の制約によって、そうせざるをえないのです。だから、講義で興味を抱いたり疑問を感じたことがあれば、教員の研究室を訪ねて質問すると、驚くほど豊富な話をしてもらえます。学生らしい大学生活を送るには、こうした「講義からはみだす時間」も必要ですし、将来の就職活動に備えて、在学中にやっておきたいことのための時間も要ります。これらを計画的に組み立てれば、無駄も省け、時間的にも気持ちのうえでも「ゆとり」が生まれます。
+(注1)やりすごす:ここでは、ただ時間が過ぎるのを待つ
+(注2)拘束される:ここでは、いなければならない
+(注3)出し惜しみしている:ここでは、伝えることができるのに伝えない
+(注4)制約:制限 (注5)そうせざるをえない:そうするしかない
+(注6)ゆとり:余裕
+--- Bản dịch tiếng Việt của web ---
+(1) Để "học tốt, chơi tốt" ở đại học, cách dùng thời gian quan trọng. Khi bạn thức tỉnh với "niềm vui của sinh viên", bạn thật sự trở nên bận. Nếu chỉ tính giờ giảng thì thời trung học có bài tập, bị gọi trả lời giữa giờ còn vất vả hơn nhiều. Phần lớn giờ giảng đại học chỉ cần nghe là xong, thỉnh thoảng có giảng viên hỏi ý kiến cũng không ai trách vì chưa học trước, chỉ cần cho qua (chú thích 1) là xong. Nên xét riêng giờ giảng, ngoài việc bị "giam" (chú thích 2) trong lớp một khoảng thời gian, gần như không có đau khổ.
+Nhưng chỉ ngồi nghe giảng như vậy thì thu được cũng rất hạn chế. Có người đôi khi cho rằng "giờ học thời trung học phong phú hơn" là vì thế. Nhưng giảng viên giảng ở đại học thường có kiến thức rộng, trình độ cao hơn nhiều nội dung bài giảng, chỉ truyền đạt phần cơ bản trong đó. Không phải tiếc giữ (chú thích 3) mà vì khả năng hiểu của sinh viên và giới hạn (chú thích 4) thời gian giảng nên đành vậy (chú thích 5). Vì thế nếu hứng thú hay có thắc mắc trong giờ giảng, hãy đến phòng nghiên cứu của giảng viên hỏi, sẽ nghe được những câu chuyện phong phú đến ngạc nhiên.
+Để sống cuộc đời sinh viên đúng nghĩa, cần cả "thời gian vượt ra ngoài giờ giảng" như thế, và cũng cần thời gian cho điều muốn làm trong lúc còn đi học để chuẩn bị xin việc sau này. Nếu sắp xếp có kế hoạch, bớt lãng phí, sẽ sinh ra "sự thư thái" (chú thích 6) cả về thời gian lẫn tinh thần.
+--- Câu 60 ---
+Câu đề: 大学の講義について、筆者の考えに合うのはどれか。
+  1. 出席しなくても責められない。
+  2. 聞いていれば済む講義もある。
+  3. 高校の授業のほうが充実している。
+  4. 講義で意見を求められることはない。
+ĐÁP ÁN CHÍNH THỨC: 2 (聞いていれば済む講義もある。)
+Web dịch câu hỏi: Giảng đại học: phần lớn chỉ cần nghe là xong.
+Web lời giải ngắn: Đáp án đúng là ②: 聞いていれば済む講義もある。. Chọn 2: 聞いていれば済む講義もある.
+--- Câu 61 ---
+Câu đề: こうした「講義からはみだす時間」とは、講義時間外に何をする時間か。
+  1. 教員に将来について相談に乗ってもらう。
+  2. 教員に質問をして講義内容の理解を深める。
+  3. 教員と講義以外のことについての会話を楽しむ。
+  4. 教員から講義内容の基本的なことを教えてもらう。
+ĐÁP ÁN CHÍNH THỨC: 2 (教員に質問をして講義内容の理解を深める。)
+Web dịch câu hỏi: "Thời gian vượt ra ngoài giờ giảng": đến hỏi giảng viên để hiểu sâu hơn nội dung bài.
+Web lời giải ngắn: Đáp án đúng là ②: 教員に質問をして講義内容の理解を深める。. Chọn 2: 教員に質問をして講義内容の理解を深める.
+--- Câu 62 ---
+Câu đề: 筆者の言いたいことは何か。
+  1. 講義より自分のやりたいことに時間を使ったほうがいい。
+  2. 時間を計画的に使って、就職活動に備えたほうがいい。
+  3. 講義にしっかり出て、学生らしい大学生活を送ることが大切だ。
+  4. 大学生活を充実させるには、時間を計画的に使うことが大切だ。
+ĐÁP ÁN CHÍNH THỨC: 4 (大学生活を充実させるには、時間を計画的に使うことが大切だ。)
+Web dịch câu hỏi: Ý chính: để đời sinh viên phong phú, nên sử dụng thời gian có kế hoạch.
+Web lời giải ngắn: Đáp án đúng là ④: 大学生活を充実させるには、時間を計画的に使うことが大切だ。. Chọn 4: 大学生活を充実させるには、時間を計画的に使うことが大切だ.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)以下は、ある作家が書いた文章である。
+人に対して好き嫌いの感情を持つことは誰にもあることだ。それを否定することはない。だが、好き
+な人とばかりつきあってビジネス生活を送ることははっきり言って不可能なのである。分析してみると、好きな人とはつまり話が合う人で、自分と考え方が似ているケースが多い。そして、嫌いな人とは考え方が合わない人がほとんど。嫌い、もしくは考え方が合わない人は、自分とは違う発想をしているわけで、じっくり話を聞いてみると、面白い見方、魅力ある発見を教えてくれることがある。私自身、取材をしていて、最初は「感じ悪いな、こいつは」と思った人物が話をしていくうちに、「なるほど」といった情報を教えてくれたことがある。そうすると、取材が終わったころには、「この人はいい人だ」と判断を変えてしまうのだから、人間の好悪の感情なんて実にいい加減なものだ。初めての人に会ったときは好き嫌いの感情を抜きにすること。素直に人を見て、話を聞いて、そして、面白い話を聞くことができたら相手に共感する。そうすると人は謙虚になっていく。なんといっても仕事に役立つヒントをもらったわけだから、相手を尊敬するようになる。それが続くうちに人は出会った相手を尊重し、関係を大切にする人間に変わっていく。そういった人間になってしまえば、他人からも信頼されるし親しまれるだろう。
+(注1)もしくは:または (注2)~に共感する:~と同じように感じる
+--- Bản dịch tiếng Việt của web ---
+(2) Dưới đây là bài viết của một nhà văn. Có tình cảm yêu ghét với người khác là điều ai cũng có. Không cần phủ nhận. Nhưng nói thẳng ra thì chỉ giao thiệp với người mình thích mà sống đời kinh doanh là không thể. Phân tích thì thấy người mình thích tức là người hợp chuyện, thường có cách nghĩ giống mình. Còn người ghét phần nhiều là người không hợp cách nghĩ. Người ghét, hoặc không hợp cách nghĩ, có cách nảy ý tưởng khác mình, nên nếu nghe kỹ thì có khi cho ta biết cách nhìn thú vị, khám phá hấp dẫn.
+Chính tôi khi phỏng vấn, có người lúc đầu tôi nghĩ "người này khó chịu" nhưng trong lúc nói chuyện họ cho thông tin khiến tôi gật đầu. Rồi đến khi phỏng vấn xong tôi đổi nhận định thành "người này tốt", thế nên tình cảm yêu ghét của con người thật là bấp bênh. Khi gặp người lần đầu hãy gạt tình cảm yêu ghét sang một bên. Hãy nhìn người một cách thẳng thắn, lắng nghe, và nếu nghe được chuyện thú vị thì đồng cảm với đối phương. Khi đó con người trở nên khiêm tốn. Vì dù sao đã nhận được gợi ý có ích cho công việc nên ta tôn trọng đối phương.
+Nếu điều đó tiếp tục, con người thay đổi thành người tôn trọng người mình gặp và coi trọng quan hệ. Khi trở thành người như thế, họ cũng được người khác tin cậy và quý mến.
+--- Câu 63 ---
+Câu đề: 嫌いな人と話すことについて、筆者はどのように述べているか。
+  1. 話してみると、自身とは違う見方や発見を得られる。
+  2. 話す機会が増えるにつれて、だんだん考え方が似てくる。
+  3. 好き嫌いの感情を持つのは当然なので、積極的に話す必要はない。
+  4. 自身の考え方の間違いを指摘してくれるので、話したほうがいい。
+ĐÁP ÁN CHÍNH THỨC: 1 (話してみると、自身とは違う見方や発見を得られる。)
+Web dịch câu hỏi: Nói chuyện với người mình ghét có thể có cách nhìn và khám phá khác mình.
+Web lời giải ngắn: Đáp án đúng là ①: 話してみると、自身とは違う見方や発見を得られる。. Chọn 1: 話してみると、自身とは違う見方や発見を得られる.
+--- Câu 64 ---
+Câu đề: 筆者が取材の体験を通してわかったことは何か。
+  1. 話を聞くうちに、どんな相手もいい人だと思えるようになる。
+  2. いい人だと思って話せば、相手から役立つ情報が得られる。
+  3. 相手に対する好き嫌いの感情は人それぞれだ。
+  4. 相手に対する好き嫌いの感情は変わることがある。
+ĐÁP ÁN CHÍNH THỨC: 4 (相手に対する好き嫌いの感情は変わることがある。)
+Web dịch câu hỏi: Qua trải nghiệm phỏng vấn, tác giả nhận ra tình cảm yêu ghét đối với người khác có thể thay đổi.
+Web lời giải ngắn: Đáp án đúng là ④: 相手に対する好き嫌いの感情は変わることがある。. Chọn 4: 相手に対する好き嫌いの感情は変わることがある.
+--- Câu 65 ---
+Câu đề: 筆者の言いたいこと何か。
+  1. 謙虚な態度でつきあっていれば、相手から尊敬されるようになる。
+  2. 相手から信頼されるには好き嫌いの感情を素直に表すことが必要だ。
+  3. 初対面のときは相手に好き嫌いの感情を持たないほうがいい。
+  4. 初対面のときの感情を大切にしなければ、相手といい関係を築けない。
+ĐÁP ÁN CHÍNH THỨC: 3 (初対面のときは相手に好き嫌いの感情を持たないほうがいい。)
+Web dịch câu hỏi: Khi gặp lần đầu, không nên có tình cảm yêu ghét với đối phương.
+Web lời giải ngắn: Đáp án đúng là ③: 初対面のときは相手に好き嫌いの感情を持たないほうがいい。. Chọn 3: 初対面のときは相手に好き嫌いの感情を持たないほうがいい.
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)
+「鉛筆でかいたのになぜ消えないの。」小学校の写生大会で、画用紙に鉛筆で下書きをし、水性絵の
+具で色をぬった後、下書きを消しゴムで消そうとしたのに消えなかったときに思ったことだ。不思議だと思うと同時に、絵が思ったように仕上げられずがっかりした。この疑問に対する答えを、最近、あるホームページで見付けた。そのページには、まず普通の鉛筆は消しゴムで消せるのに、なぜ色鉛筆は消せないのかという説明が書いてあった。その説明によると、それは普通の鉛筆と色鉛筆の芯の材料が異なっているためだそうだ。鉛筆は黒鉛と粘土から、色鉛筆は顔料とロウ(油分)からできている。黒鉛と顔料は、色の元になるものである。紙に書かれた文字の状態をそれぞれ簡単に説明すると、前者は細かくくだかれた黒鉛が紙の表面にくっついている状態であり、後者は顔料が紙の中に油とともにしみ込んでいる状態だそうだ。したがって、表面にくっついているだけの黒鉛は、消しゴムでこすることで、紙から引き離すことができる。一方、しみ込んだ顔料は引き離すことができない。そして最後に、鉛筆の下書きが水性絵の具で色をぬった後に消せない理由が説明されていた。鉛筆の下書きが消せないのは、水性絵の具を溶かすのに使う水のせいだそうだ。この水が、色鉛筆の芯の油分と同じ役割を果たすという。水も油も紙にしみ込みやすいのだ。
+--- Bản dịch tiếng Việt của web ---
+(3) "Rõ ràng viết bằng bút chì mà sao không xóa được?" Đó là điều tôi từng nghĩ ở cuộc thi vẽ ký họa tiểu học, khi tôi phác thảo bằng bút chì trên giấy vẽ, tô màu nước rồi định tẩy nét phác thảo thì không xóa được. Vừa thấy kỳ lạ, vừa thất vọng vì tranh không hoàn thành như ý. Gần đây tôi tìm thấy câu trả lời cho thắc mắc này trên một trang web.
+Trang đó trước hết giải thích vì sao bút chì thường tẩy được mà bút chì màu thì không. Theo giải thích, đó là vì vật liệu ruột bút chì và bút chì màu khác nhau. Bút chì làm từ than chì và đất sét, bút chì màu làm từ thuốc màu và sáp (dầu). Than chì và thuốc màu là nguồn của màu. Nói đơn giản về trạng thái chữ viết trên giấy: loại trước là than chì nghiền mịn bám trên bề mặt giấy, loại sau là thuốc màu thấm vào trong giấy cùng với dầu. Vì vậy than chì chỉ bám bề mặt có thể kéo ra khỏi giấy bằng cách chà tẩy. Còn thuốc màu đã thấm thì không kéo ra được.
+Cuối cùng giải thích lý do nét phác thảo bút chì không xóa được sau khi tô màu nước. Nguyên nhân là nước dùng để hòa màu nước. Nước này có vai trò giống dầu trong ruột bút chì màu. Cả nước lẫn dầu đều dễ thấm vào giấy.
+--- Câu 66 ---
+Câu đề: がっかりしたとあるが、なぜか。
+  1. 不思議だと思ったことの理由がわからなかったから
+  2. 水性絵の具で思ったように色がぬれなかったから
+  3. 鉛筆で絵が上手にかけなかったから
+  4. 鉛筆の下書きが消せなかったから
+ĐÁP ÁN CHÍNH THỨC: 4 (鉛筆の下書きが消せなかったから)
+Web dịch câu hỏi: Thất vọng vì sau khi tô màu nước thì không xóa được nét chì phác thảo.
+Web lời giải ngắn: Đáp án đúng là ④: 鉛筆の下書きが消せなかったから. Chọn 4: 鉛筆の下書きが消せなかったから.
+--- Câu 67 ---
+Câu đề: 普通の鉛筆で書いた文字を消しゴムで消すとは、どうすることか。
+  1. 紙の表面にくっついた黒鉛を、紙から引き離す。
+  2. 紙の表面にくっついた黒鉛を、細かくくだいて見えなくする。
+  3. 紙の中にしみ込んだ黒鉛を、紙から引き離す。
+  4. 紙の中にしみ込んだ黒鉛を、さらにしみ込ませて見えなくする。
+ĐÁP ÁN CHÍNH THỨC: 1 (紙の表面にくっついた黒鉛を、紙から引き離す。)
+Web dịch câu hỏi: Tẩy chữ bút chì: gỡ than chì bám trên bề mặt giấy ra khỏi giấy.
+Web lời giải ngắn: Đáp án đúng là ①: 紙の表面にくっついた黒鉛を、紙から引き離す。. Chọn 1: 紙の表面にくっついた黒鉛を、紙から引き離す.
+--- Câu 68 ---
+Câu đề: 水性絵の具で色をぬった後に、鉛筆の下書きが消せないのはなぜか。
+  1. 黒鉛が細かくくだかれていて取り除けないから
+  2. 絵の具で黒鉛が紙の表面にくっついたから
+  3. 水によって黒鉛が紙にしみ込んだから
+  4. 黒鉛が油分と同じ働きをしていたから
+ĐÁP ÁN CHÍNH THỨC: 3 (水によって黒鉛が紙にしみ込んだから)
+Web dịch câu hỏi: Vì nước thấm làm than chì thấm vào giấy.
+Web lời giải ngắn: Đáp án đúng là ③: 水によって黒鉛が紙にしみ込んだから. Chọn 3: 水によって黒鉛が紙にしみ込んだから.
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A
+子どもを育てるときは、悪いところをしかるのではなく、よいところをほめるほうがいいと思いま
+す。子どもはすなおですから、ほめられたことをそのまま受け入れ、行動や態度に自信を持つことができます。そしてそれが成長につながっていくのです。ただし、ほめるときにも注意が必要です。「いい成績をとって、偉いね。」と結果だけをほめるのは好ましくありません。そうではなく、「毎日漢字の練習をしてがんばったから、いい成績がとれたんだね。すごいね。」とか「今日の試合は負けてしまったけど、いいプレーをしていたね。練習の成果が見られたよ。」というように、それまでの取り組みをほめるようにすると、子どものやる気を引き出すことができます。B
+よく「子どもはほめて育てよう」と言われるが、実行するのはなかなか難しい。特別なことができたらほ
+めようと思っていると、どうしてもほめる機会が少なくなってしまう。それに、大人にとってはできるのが当たり前だということでも、成長過程にある子どもにとってはそうではないことも多い。だから、子どもが普段からしていることでも、よいと思ったことや長所はどんどんほめるようにしたほうがいい。誰でもほめられるとうれしいし、ほめられたことは続けていこうと思うものだ。親として伸ばしてあげたいと思うことは、どんな小さいことでも積極的にほめることが大切だ。
+--- Bản dịch tiếng Việt của web ---
+A
+Khi nuôi dạy trẻ, tôi nghĩ nên khen điểm tốt hơn là mắng điểm xấu. Trẻ ngoan ngoãn nên đón nhận điều được khen và có thể tự tin trong hành vi, thái độ. Và điều đó dẫn đến trưởng thành. Tuy nhiên khi khen cũng cần chú ý. Chỉ khen kết quả như "đạt điểm cao, giỏi quá" thì không tốt. Thay vào đó, hãy khen quá trình nỗ lực, như "mỗi ngày con luyện chữ Hán chăm nên được điểm cao, giỏi lắm" hay "hôm nay trận đấu thua nhưng con chơi hay, thấy rõ thành quả luyện tập", thì có thể khơi dậy động lực của trẻ.
+B
+Người ta thường nói "hãy khen để nuôi dạy trẻ" nhưng thực hiện khá khó. Nếu nghĩ chỉ khen khi trẻ làm được điều đặc biệt thì cơ hội khen ít đi. Hơn nữa, điều người lớn cho là đương nhiên làm được lại thường không như vậy với trẻ đang lớn. Vì thế, dù là việc trẻ thường làm, hễ thấy điều tốt hay ưu điểm thì nên khen nhiều. Ai được khen cũng vui và sẽ muốn tiếp tục điều được khen. Với điều cha mẹ muốn bồi đắp cho trẻ, dù nhỏ đến mấy, khen tích cực là quan trọng.
+--- Câu 69 ---
+Câu đề: 子どものほめ方について、AとBはどのように述べているか。
+  1. AもBも、結果がよければ積極的にほめたほうがいいと述べている。
+  2. AもBも、当たり前のことではなく特別なことができたらほめたほうがいいと述べている。
+  3. Aはどんな場合でもほめたほうがいいと述べ、Bはよいと思ったことは積極的にほめたほうがいいと述べている。
+  4. Aは結果だけではなく努力もほめたほうがいいと述べ、Bは普段からしていることでもほめた
+ĐÁP ÁN CHÍNH THỨC: 4 (Aは結果だけではなく努力もほめたほうがいいと述べ、Bは普段からしていることでもほめた)
+Web dịch câu hỏi: A: nên khen cả quá trình nỗ lực; B: điều gì tốt cũng nên khen tích cực (theo đáp án đề).
+Web lời giải ngắn: Đáp án đúng là ④: Aは結果だけではなく努力もほめたほうがいいと述べ、Bは普段からしていることでもほめた. Chọn 4.
+--- Câu 70 ---
+Câu đề: AとBは、ほめることで子どもはどのようになると述べているか。
+  1. AもBも、親の愛情を感じるようになると述べている。
+  2. AもBも、努力の大切さを理解できるようになると述べている。
+  3. Aは自信を持つようになると述べ、Bはほめられたことを続けようとすると述べている。
+  4. Aはすなおに親の言うことを受け入れるようになると述べ、Bは積極的に物事に取り組むよう
+ĐÁP ÁN CHÍNH THỨC: 3 (Aは自信を持つようになると述べ、Bはほめられたことを続けようとすると述べている。)
+Web dịch câu hỏi: A: trẻ tự tin; B: trẻ sẽ tiếp tục điều được khen.
+Web lời giải ngắn: Đáp án đúng là ③: Aは自信を持つようになると述べ、Bはほめられたことを続けようとすると述べている。. Chọn 3: Aは自信を持つようになると述べ、Bはほめられたことを続けようとすると述べている.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

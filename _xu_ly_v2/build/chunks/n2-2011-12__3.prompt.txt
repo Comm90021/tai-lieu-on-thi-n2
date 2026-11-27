@@ -1,0 +1,134 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2011 (n2-2011-12)
+
+##### Mondai 5: 言い換え類義 / Từ đồng nghĩa
+Lời dẫn: ____の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。
+--- Câu 23 ---
+Câu đề: 真夏の屋外でずっと仕事をしたら、<u>くたくた</u>になった。
+  1. ひどく疲れた
+  2. のどがかわいた
+  3. お腹が空いた
+  4. 汗をかいた
+ĐÁP ÁN CHÍNH THỨC: 1 (ひどく疲れた)
+Web dịch câu hỏi: Nếu mà cứ làm việc bên ngoài trời vào mùa hè thì mệt lả người.
+Web lời giải ngắn: くたくた: lả người, muốn chết, mệt phờ phạc, mệt đứt hơi; 私は徹夜の仕事でくたくたに疲れた。Tôi mệt lả người vì đã làm việc suốt đêm. (= へたへた／ぐったり)
+--- Câu 24 ---
+Câu đề: この10年で、この島の自然環境は<u>わずかに</u>変化した。
+  1. 急に
+  2. ゆっくり
+  3. 大きく
+  4. 少し
+ĐÁP ÁN CHÍNH THỨC: 4 (少し)
+Web dịch câu hỏi: Trong 10 đã có sự thay đổi một chút về môi trường tự nhiên của loài chim này.
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 25 ---
+Câu đề: 田中さんは子供のころから<u>優秀だった</u>らしい。
+  1. あたまがよかった
+  2. 体が丈夫だった
+  3. 話がおもしろかった
+  4. 人気があった
+ĐÁP ÁN CHÍNH THỨC: 1 (あたまがよかった)
+Web dịch câu hỏi: Anh Tanaka ngay từ thủa nhỏ có vẻ là người xuất sắc.
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 26 ---
+Câu đề: 鈴木さんは恥ずかしそうに<u>うつむい</u>ていた。
+  1. 横を向いて
+  2. 下を向いて
+  3. 頭をかいて
+  4. 鼻をかいて
+ĐÁP ÁN CHÍNH THỨC: 2 (下を向いて)
+Web dịch câu hỏi: Chị Suzuki cúi đầu có vẻ như đang xấu hổ.
+Web lời giải ngắn: Đáp án đúng là ②.
+--- Câu 27 ---
+Câu đề: 学生時代の友人が<u>いきなり</u>訪ねてきた。
+  1. つぎつぎ
+  2. やっと
+  3. とつぜん
+  4. いちどに
+ĐÁP ÁN CHÍNH THỨC: 3 (とつぜん)
+Web dịch câu hỏi: Người bạn thân thời sinh viên bất ngờ đến thăm.
+Web lời giải ngắn: いきなり:thình lình, đột ngột, bất ngờ; いきなり名前を呼ばれて、まごついた。Đột nhiên bị gọi tên khiến mất bình tĩnh.
+##### Mondai 6: 用法 / Cách dùng từ
+Lời dẫn: 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 28 ---
+Câu đề: 世間
+  1. この映画は動物の<u>世間</u>を描いた作品だ。
+  2. あの政党は、よりよい<u>世間</u>の実現を目指している。
+  3. 田中さんは数学の<u>世間</u>では有名だ。
+  4. その事件は<u>世間</u>の注目を集めた。
+ĐÁP ÁN CHÍNH THỨC: 4 (その事件は<u>世間</u>の注目を集めた。)
+WEB CHƯA CÓ BẢN DỊCH câu đề: BẮT BUỘC thêm trường "dich" cho câu này.
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 29 ---
+Câu đề: 違反
+  1. ルールに<u>違反</u>して退場になった選手が3人もいる。
+  2. 子供のころは皆、親に<u>違反</u>する時期があるものだ。
+  3. 彼の意見に<u>違反</u>する人はあまりいなかった。
+  4. 見た目がよくないが、予想に<u>違反</u>しておいしかった。
+ĐÁP ÁN CHÍNH THỨC: 1 (ルールに<u>違反</u>して退場になった選手が3人もいる。)
+Web dịch câu hỏi: Sự việc đó đã thu hút sự chú ý của dân chúng.
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 30 ---
+Câu đề: 質素
+  1. この文章は<u>質素</u>で、とてもわかりやすい。
+  2. もう少し値段の<u>質素</u>なツアーはありませんか。
+  3. 経験は<u>質素</u>でも、やる気がある人を採用したい。
+  4. 無駄なものを買わずに、<u>質素</u>な生活を送っている。
+ĐÁP ÁN CHÍNH THỨC: 4 (無駄なものを買わずに、<u>質素</u>な生活を送っている。)
+Web dịch câu hỏi: Có đến 3 cậu thủ bị đuổi khỏi sân do vi phạm quy tắc.
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 31 ---
+Câu đề: とっくに
+  1. この辺には、<u>とっくに</u>大きいお寺があった。
+  2. 山田さんなら<u>とっくに</u>帰りましたよ。
+  3. あの時のことを今ごろ謝っても<u>とっくに</u>遅いよ。
+  4. さっきから電話が<u>とっくに</u>鳴りっぱなしだ。
+ĐÁP ÁN CHÍNH THỨC: 2 (山田さんなら<u>とっくに</u>帰りましたよ。)
+Web dịch câu hỏi: Sống một sống đơn giản không mua những đồ lãng phí.
+Web lời giải ngắn: Đáp án đúng là ②.
+--- Câu 32 ---
+Câu đề: 受け入れる
+  1. チケットのお申し込みは電話で<u>受け入れて</u>います。
+  2. 入口でパンフレットを<u>受け入れて</u>から席にお座りください。
+  3. 私の大学では毎年大勢の留学生を<u>受け入れて</u>います。
+  4. 最新の技術を<u>受け入れた</u>製品について説明してもらいました。
+ĐÁP ÁN CHÍNH THỨC: 3 (私の大学では毎年大勢の留学生を<u>受け入れて</u>います。)
+Web dịch câu hỏi: Nếu là chị Yamada thì chị ấy đã về lâu lắm rồi.
+Web lời giải ngắn: Trường đại học của tôi hàng năm tiếp nhận rất nhiều du học sinh.
+NGỮ PHÁP
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

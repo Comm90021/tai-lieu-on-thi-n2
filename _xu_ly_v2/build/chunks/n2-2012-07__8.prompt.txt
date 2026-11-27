@@ -1,0 +1,167 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2012 (n2-2012-07)
+
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: AとBの両方を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A
+逃げたくなるほどつらいことがあっても、逃げられない人がいる。スピードや効率性ばかりを求められ、自己責任が声高に問われる現代社会に、とことん追い詰められながらも、過剰なまでに踏ん張り続けている人がいる。
+そういう人たちは、「耐える」「踏ん張る」という選択肢のほかに、「逃げる」という
+選択肢を持っておくことも大切だと思う。
+どうしようもない時には、逃げればいい。いつもいつも逃げてばかりいては、どうにもならないけれど、逃げるというカードを 1
+枚だけ持っておいてもいいのではないか。
+(河合日経ビジネスONLINE)
+<http://business.nikkeibp.co.jp/article/nanage/20110215/218446/?P=4&rt=noont>
+2011年3月7日取得による)
+B
+「逃げることは負けることだ」「逃げることは恥だ」という考え方がある。一方、現代は「自分の好きなように生きる」ことが許され、「逃げる」ことも否定されなくなってきた。そのため、仕事などで壁にぶつかったとき、自分の選んだ生き方は正しかったのか、もうやめた方がいいのではないかと迷い、今自分が置かれている道から逃げたいと思う人も増えている。
+「逃げたい」と思う人はそこでよく考えてほしい。「逃げる」ことが解決の道なのだろうかと。どんな仕事も大変なときはあり、時が解決してくれることもある。逃げたいと思ったときこそ、その気持ちとしっかり向き合うことが大切だ。それでも逃げることが正しいと確信したなら、逃げることは負けることではなくなる。
+(注1) 効率性:ここでは、一定の時間に水準の高い多くの仕事ができること
+(注2) 声高に:声を大きくして
+(注3) とことん追い詰められる:逃げる道のないところまで追われる
+(注4) 踏ん張る:ここでは、我慢する
+の気持ちをよく見つめた方がよいと述べている。
+--- Bản dịch tiếng Việt của web ---
+A
+Cho dù gặp phải những chuyện khó khăn tưởng chừng như chỉ muốn trốn thoát nhưng vẫn có người không thể chạy trốn được. Trong cái xã hội hiện đại chỉ toàn yêu cầu về tốc độ và năng suất, đòi hỏi trách nhiệm cá nhân cao thì dù đang bị theo đuổi đến những nơi tưởng chừng như không có lối thoát nhưng vẫn có người chịu đựng bước tiếp để vượt qua.
+Những người như thế họ nghĩ rằng ngoài lựa chọn “chịu đựng”, “nhẫn nhịn” thì việc có một lựa chọn là “bỏ trốn” cũng quan trọng.
+Khi không còn cách nào khác thì bỏ trốn cũng được.
+Nếu mà lúc nào cũng chỉ muốn bỏ trốn thì sẽ chẳng thể đi đến đâu cả, nhưng nếu mình có chỉ một chiếc thẻ cho phép mình bỏ trốn thì chẳng phải tốt hơn không.
+B
+Có những cách suy nghĩ rằng là “chạy trốn là thua cuộc”, “chạy trốn là điều đáng xấu hổ”. Trái lại, ở xã hội hiện đại thì lại cho phép việc “sống theo những gì mình thích”, ngay cả việc “bỏ trốn” cũng không bị bác bỏ. Chính vì thế, chẳng hạn trong công việc nếu chúng ta gặp phải khó khăn chúng ta sẽ bối rối rằng không biết cách sống mà bản thân mình lựa chọn là đúng hay mình nên từ bỏ là đúng, và hiện nay số người nghĩ rằng muốn chạy trốn khỏi con đường mà mình đã đặt chân vào đang tăng lên.
+Tôi muốn người “muốn chạy trốn” hãy suy nghĩ kỹ hơn ở điều đó. Việc “chạy trốn” có phải là con đường giải quyết vấn đề không? Và bất cứ công việc nào cũng sẽ có lúc gặp khó khăn, có lúc thời gian sẽ là thứ giải quyết được vấn đề. Chính lúc chúng ta nghĩ muốn chạy trốn thì chúng ta cần thiết phải đối diện với trạng thái đó. Tuy nhiên, nếu chúng ta tin tưởng vào việc chạy trốn là đúng thì việc chạy trốn đó không phải là sự thua cuộc.
+Điều gì được nêu ra ở trong cả đoạn văn A và B?
+Bất cứ công việc nào cũng vậy đều có lúc muốn chạy trốn.
+Nếu cảm thấy quá mệt mỏi thì không cần do dự chạy trốn cũng được.
+Việc chạy trốn chưa hẳn đã là điều xấu.
+Từ khoá nằm ở:
+Nếu lựa chọn việc chạy trốn sẽ có cách sống thoải mái hơn.
+Đối với suy nghĩ chạy trốn thì A và B bày tỏ như thế nào?
+A cho rằng việc quyết định chạy trốn thì không nên vội vàng, B cho rằng nên nhắc nhở bản thân mình việc chạy trốn là bỏ cuộc.
+A cho rằng những lúc quá mệt mỏi thì bỏ trốn cũng được, B cho rằng nếu không thể giải quyết sự phiền não thì bỏ trốn cũng được.
+A cho rằng lúc nào cũng nên lựa chọn việc chạy trốn, B cho rằng chính thời điểm muốn chạy trốn thì nên suy nghĩ kỹ cho tương lai của mình sẽ tốt hơn.
+A cho rằng cần mang tâm trạng muốn bỏ trốn, B cho rằng nên nhìn kỹ vào cảm xúc của bản thân khi muốn chạy trốn.
+Từ khoá nằm ở câu :
+--- Câu 69 ---
+Câu đề: AとBの文章で共通して述べられていることは何か。
+  1. どんな仕事でも逃げたいと思うことがある。
+  2. つらいと思ったら迷わず逃げても構わない。
+  3. 逃げることは必ずしも悪いことではない。
+  4. 逃げるという選択をすれば楽な生き方ができる。
+ĐÁP ÁN CHÍNH THỨC: 3 (逃げることは必ずしも悪いことではない。)
+Web dịch câu hỏi: A và B cùng nói: chạy trốn không nhất thiết là xấu.
+Web lời giải ngắn: Đáp án đúng là ③: 逃げることは必ずしも悪いことではない。. Chọn 3: 逃げることは必ずしも悪いことではない.
+--- Câu 70 ---
+Câu đề: 逃げたいと思うことについて、AとBはどのように述べているか。
+  1. Aは逃げる決断を急がないほうがよいと述べ、Bは逃げることは負けることだと自分に言い聞かせたほうがよいと述べている。
+  2. Aはとてもつらいときなどには逃げてもよいと述べ、Bは悩みが解決できないなら逃げてもよいと述べている。
+  3. Aはいつでも逃げるという選択をしたほうがよいと述べ、Bは逃げたくなったときこそ自分の将来をよく考えるとよいと述べている。
+  4. Aは逃げたいという気持ちを持ってもよいと述べ、Bは逃げたいと思っている自分
+ĐÁP ÁN CHÍNH THỨC: 4 (Aは逃げたいという気持ちを持ってもよいと述べ、Bは逃げたいと思っている自分)
+Web dịch câu hỏi: A: có thể có cảm giác muốn chạy trốn; B: (theo đáp án đề) thừa nhận bản thân muốn trốn.
+Web lời giải ngắn: Đáp án đúng là ④: Aは逃げたいという気持ちを持ってもよいと述べ、Bは逃げたいと思っている自分. Chọn 4.
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+これは僕の個人的な意見だが、「悩み」と無縁の幸せは存在しないと思う。ものづくり
+でも「悩み」はとても重要で、悩みをどう解決するか、どう昇華させるかが、作った成果、物の存在感や主張に直結する。
+その観点で言うと、最近の日本の製品には「悩み」が見えない。悩みに取り組まずに切
+り捨ててしまうからだと思う。日本人は「シンプル」に強いあこがれを持っているが、いつの頃からか「要素が少なくて単純なことがシンプルだ」という誤った思い込みを抱いてしまっている。だから<u>重要なもの</u>を切り捨ててしまって平気なのだ。
+そういう思いつきと勢いだけで作られた商品を「チューインガム商品」と僕は呼ぶ。作
+られたものが薄っぺらで、すぐに味がなくなって捨てられるからだ。
+日本人の多くは「日本文化の神髄はシンプルさだ」と思っているようだが、僕は完
+全には同意できない。日本文化にはいろいろな相反する要素が複雑に絡みあって、それらを生かしたまま歴史の中で洗練された結果、一見シンプルに見えているだけなのだ。その深い部分を理解できずに、切り捨てて単純化したものを簡単に製品にしているから味が出てこない。
+日本文化と同様に、切り捨てではなく洗練によってシンプルに見えるものは、ヨーロッ
+パのブランド商品などにもよくある。内在していた相反する要素がうまく噛み合って(注4)いるから、シンプルに見えるだけなのだ。
+要素が少なくて単純なものと、洗練によってシンプルに見えるものを比較すると、内包
+されている複雑さが全然違う。しかも後者には、作った人たちのいろいろな悩みも見える。最初のうちはうまく隠されていて見えないが、使っているうちに「あ、こうやって悩んで、それでその結果こういう処理をして、それでこの製品ができてきたのか」ということがわかってくる。だから奥が深い商品が生まれ、使っていても色んな側面が次々と現れてくるので飽きが来ないのだ。
+悩みを避けて切り捨てた「もの」や「ひと」には、そういう面白みが存在しない。
+(奥山清行『ムーンショットデザイン幸福論』による)
+(注1)昇華する:一段と高度なものにする
+(注2) 神髄:中心となる本来の性質
+(注3)相反する:互いに対立する
+(注4) 噛み合う:ここでは、ぴったり合う
+--- Bản dịch tiếng Việt của web ---
+Đây là ý kiến mang tính cá nhân của tôi, tôi nghĩ rằng không tồn tại hạnh phúc không liên quan đến “sự lo lắng”. Việc chế tạo ra đồ vật cũng vậy “sự lo lắng” vô cùng quan trọng, làm thế nào để có thể giải quyết sự phiền não, làm thế nào để cho sản phẩm đạt được trạng thái đỉnh cao, kết quả đó có liên quan trực tiếp đến sức ảnh hưởng và quan điểm về đồ vật.
+Nếu nói dựa trên quan điểm này những sản phẩm của Nhật bản gần đây không thấy sự lo lắng. Tôi nghĩ rằng vì họ đã nỗ lực vứt bỏ hết sự lo lắng. Người Nhật họ mang ước mơ mạnh mẽ về sự chân phương, nhưng không biết từ khi nào mà họ đã mang định kiến sai lầm rằng “ít yếu tố và đơn giản chính là sự chân phương”. Chính vì vậy vứt bỏ đi thứ quan trọng thì cảm thấy thật dửng dưng.
+Tôi gọi sản phẩm được làm dựa trên ý tưởng đó là “sản phẩm kẹo cao su”. Kẹo cao su đã được ăn thì mỏng, ngay lập tức hết vị và có thể vứt.
+Nhiều người Nhật hình như suy nghĩ rằng “bản tính tự nhiên của văn hóa Nhật bản là sự đơn giản chân phương”, nhưng tôi không hoàn toàn đồng ý. Nhiều yếu tố mang tính đối lập trong văn hóa Nhật bản có liên quan đến sự phức tạp, kết quả được mài giũa trong lịch sử khi đã phát huy những yếu tố đó thoạt nhìn chỉ thấy là sự đơn giản. Không thể lý giải phần sâu sắc đó, cắt bỏ đi, dễ dàng chuyển những thứ đơn giản hóa thành sản phẩm nên sẽ không có mùi vị xuất hiện.
+Giống với văn hóa của Nhật, thứ người ta nhìn thấy một cách đơn giản chân phương từ việc chọn lọc không loại bỏ thì cũng có rất nhiều trong sản phẩm có thương hiệu ở bên Châu Âu. Vì các yếu tố đối lập nội tại được kết hợp chặt chẽ nên chỉ nhìn thấy được sự đơn giản.
+Nếu so sánh sản phẩm đơn giản ít yếu tố với những sản phẩm nhìn đơn giản do chọn lọc thì sự phức tạp được bao hàm bên trong hoàn toàn khác biệt. Hơn nữa, ở cái sau thì họ cũng thấy được nhiều sự lo lắng của những người tạo ra sản phẩm. Ban đầu sự lo lắng ấy được che giấu đi nên không nhìn thấy, nhưng trong lúc sử dụng dần dần nhận thấy “à, họ đã lo lắng như thế này đây, họ đã xử lý kết quả bằng cách đó, và tạo ra được sản phẩm nhờ cách đó chăng”. Chính vì thế, một sản phẩm có chiều sâu ra đời, ngay cả khi bạn sử dụng nó, các khía cạnh khác nhau của chúng sẽ lần lượt xuất hiện, vì vậy sẽ không cảm thấy chán nản.
+Không tồn tại sự thú vị như vậy bên trong “sản phẩm” và “con người” lẩn tránh và vứt bỏ sự lo lắng.
+神髄 tinh hoa, tinh tuý
+Thứ quan trọng ở đây là thứ gì?
+Sự lo lắng     2. Định kiến        3. Sự gản dị          4. Ước mơ mạnh mẽ
+Tác giả nghĩ văn hóa Nhật Bản là thứ như thế nào?
+Là thứ nhìn thì đơn giản nhưng thực tế thì rất phức tạp.
+Là thứ đơn giản nhưng không chán.
+Là thứ ít yếu tố và đơn giản.
+Là thứ không được chọn lọc nhưng có vị sâu sắc.
+Đối với việc chế tạo đồ vật, tác giải muốn nói thứ gì là quan trọng?
+Cố gắng làm phức tạp cách chế tạo.
+Không quá lo lắng, tìm kiếm sự đơn giản.
+Vừa suy nghĩ kỹ càng vừa hợp chặt chẽ các yếu tố đối lập.
+Cho dù do dự nhưng cũng sẽ loại bỏ các yếu tố liên quan đến sự phức tạp.
+--- Câu 71 ---
+Câu đề: ここでの重要なものとは何か。
+  1. 悩み
+  2. 思い込み
+  3. シンプルさ
+  4. 強いあこがれ
+ĐÁP ÁN CHÍNH THỨC: 1 (悩み)
+Web dịch câu hỏi: Điều quan trọng ở đây là nỗi băn khoăn (phiền não).
+Web lời giải ngắn: Đáp án đúng là ①: 悩み. Chọn 1: 悩み.
+--- Câu 72 ---
+Câu đề: 筆者は、日本文化をどのようなものだと考えているか。
+  1. 単純に見えて実は複雑なもの
+  2. 単純であるが飽きが来ないもの
+  3. 要素が少なくシンプルなもの
+  4. 洗練されていないが深い味があるもの
+ĐÁP ÁN CHÍNH THỨC: 1 (単純に見えて実は複雑なもの)
+Web dịch câu hỏi: Tác giả cho văn hóa Nhật nhìn đơn giản nhưng thực ra phức tạp.
+Web lời giải ngắn: Đáp án đúng là ①: 単純に見えて実は複雑なもの. Chọn 1: 単純に見えて実は複雑なもの.
+--- Câu 73 ---
+Câu đề: ものづくりについて、筆者はどのようなことが必要だと言いたいのか。
+  1. できるだけ作り方を複雑にしていくこと
+  2. あまり悩まずにシンプルさを求めていくこと
+  3. 深く考えながら対立する要素をうまく合わせていくこと
+  4. 迷いながらも複雑に絡みあった要素をうまく切り捨てていくこと
+ĐÁP ÁN CHÍNH THỨC: 3 (深く考えながら対立する要素をうまく合わせていくこと)
+Web dịch câu hỏi: Về chế tác, cần vừa suy nghĩ sâu vừa khéo hòa các yếu tố đối lập.
+Web lời giải ngắn: Đáp án đúng là ③: 深く考えながら対立する要素をうまく合わせていくこと. Chọn 3: 深く考えながら対立する要素をうまく合わせていくこと.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

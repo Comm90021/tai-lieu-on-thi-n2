@@ -1,0 +1,153 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2022 (n2-2022-12)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(1)
+人物の情報を集めるときはひとりの意見だけでなく、複数の意見を聞くのは、そうしないと、人物の全体像がわからないからだ。情景や物体を眺める時、人の判断はあまり変わらない。しかし、人物を見る時、人が感じる印象はかなり違うのである。ある人物のプロフィール (注)を書くのならば、ひとりが会いに行っただけでは不完全だ。ふたりで会いに行って、それぞれがどういう印象を持ったのかを合わせた方がいい。採用の面接を複数で行うのも、同じ理由からだと思う。
+(注)プロフィール: ここでは、紹介
+--- Bản dịch tiếng Việt của web ---
+Khi thu thập thông tin về một con người, việc nghe nhiều ý kiến khác nhau thay vì chỉ một ý kiến duy nhất là cần thiết, bởi nếu không làm như vậy, chúng ta sẽ không thể nắm bắt được toàn diện về người đó. Khi quan sát cảnh vật hay đồ vật, nhận định của con người thường không khác biệt nhiều. Tuy nhiên, khi đánh giá về một con người, ấn tượng mà mỗi người cảm nhận lại khá khác biệt. Nếu viết hồ sơ giới thiệu (chú thích: ở đây chỉ phần giới thiệu) về một người nào đó, chỉ gặp họ một lần duy nhất sẽ không đủ. Tốt hơn nên có hai người cùng gặp và tổng hợp những ấn tượng khác nhau mà mỗi người có được. Tôi nghĩ lý do tương tự cũng áp dụng cho việc phỏng vấn tuyển dụng với nhiều người cùng tham gia.
+52: Ý nào sau đây phù hợp với quan điểm của tác giả?
+Cả với đồ vật lẫn con người, đều cần nghe nhiều ý kiến để đánh giá.
+Khi quan sát con người, ấn tượng mà người ta có thường chính xác hơn khi quan sát đồ vật.
+Ấn tượng về một người sẽ khác nhau tùy theo hoàn cảnh quan sát.
+Để đánh giá về một người, chỉ dựa trên ấn tượng của một người là không đủ.
+--- Câu 52 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 物も人物も、複数の意見を聞いて判断することが必要だ。
+  2. 物を見る時より人物を見る時の方が、人が持つ印象は正確だ。
+  3. 人物の印象は、見る状況によって異なる。
+  4. 人物を判断するには、ひとりが持つ印象だけでは不十分だ。
+ĐÁP ÁN CHÍNH THỨC: 4 (人物を判断するには、ひとりが持つ印象だけでは不十分だ。)
+Web dịch câu hỏi: Tác giả cho rằng để đánh giá một người, ấn tượng của một người là chưa đủ.
+Web lời giải ngắn: Đáp án đúng là ④: 人物を判断するには、ひとりが持つ印象だけでは不十分だ。. Chọn 4: 人物を判断するには、ひとりが持つ印象だけでは不十分だ.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(2)
+以下は、ある大学のホームページに掲載されたお知らせである。山森大学> お知らせ
+8月10日
+移転作業に伴うパソコン自習室の利用について
+先日お知らせしたように、キャンパスの整備にあたり、現在2号館のパソコン自習室が4 号館に移転します。移転作業に伴い、利用は 9月 5 日までになるとお知らせしましたが、工事期間の変更により8月31日に閉室することになりました。移転先の利用開始は10月1日で変更ありません。移転が完了するまでは、6号館のパソコン自習室、および図書館の情報検索室をご利用ください。
+問い合わせ先:情報支援センター
+電話: 071-992-8555
+--- Bản dịch tiếng Việt của web ---
+(2) Dưới đây là thông báo đăng trên trang web của một trường đại học. Đại học Yamamori > Thông báo. Ngày 10/8. Về việc sử dụng phòng tự học máy tính do công tác chuyển dời.
+Như đã thông báo trước đây, nhân việc chỉnh trang khuôn viên, phòng tự học máy tính ở tòa nhà số 2 hiện nay sẽ chuyển sang tòa số 4. Chúng tôi đã báo việc sử dụng được đến ngày 5/9 do công tác chuyển dời, nhưng do thay đổi thời gian thi công nên sẽ đóng cửa vào ngày 31/8. Nơi mới bắt đầu dùng từ ngày 1/10, không đổi. Cho đến khi chuyển xong, xin sử dụng phòng tự học máy tính ở tòa số 6 và phòng tra cứu thông tin ở thư viện. Liên hệ: Trung tâm Hỗ trợ Thông tin. Điện thoại: 071-992-8555.
+--- Câu 53 ---
+Câu đề: このお知らせで伝えたいことは何か。
+  1. 9月5日から2号館のパソコン自習室が利用できなくなること。
+  2. 10月1日から6号館のパソコン自習室が利用できること。
+  3. 2号館のパソコン自習室の閉室日が早まったこと。
+  4. 4号館のパソコン自習室の利用開始日が早まったこと。
+ĐÁP ÁN CHÍNH THỨC: 3 (2号館のパソコン自習室の閉室日が早まったこと。)
+Web dịch câu hỏi: Thông báo: phòng tự học máy tính tòa 2 sẽ đóng cửa sớm hơn (ngày 31/8 thay vì 5/9); ngày bắt đầu ở nơi mới 1/10 không đổi.
+Web lời giải ngắn: Đáp án đúng là ③: 2号館のパソコン自習室の閉室日が早まったこと。. Chọn 3: 2号館のパソコン自習室の閉室日が早まったこと.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(3)
+以下は、金魚の飼い方について書かれた文章である。
+水温が下がると消化機能も低下するので、えさをあまり多く与えると消化不良を起こして体調をくずしてしまいます。
+屋内の水槽 (注1)で飼育(注2)している場合でも、水温が10度以下になると金魚の動きは鈍くなり、えさもあまりほしがらなくなります。
+ヒーターを入れて、飼育水の温度を18~20度に保てば、金魚は活発に泳いでえさもよく食べるようになり、一年中元気な金魚と接することができます。
+(注1) 水槽: 生物を飼うために水を入れた容器
+(注2) 飼育する: 飼う
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là bản dịch toàn bộ nội dung về cách nuôi cá vàng sang tiếng Việt:
+Khi nhiệt độ nước giảm xuống, chức năng tiêu hóa của cá cũng suy yếu theo. Nếu cho cá ăn quá nhiều trong điều kiện này, cá có thể bị rối loạn tiêu hóa và sức khỏe sẽ suy giảm.
+Ngay cả khi nuôi trong bể kính (chú thích 1: bể chứa nước để nuôi sinh vật) trong nhà, khi nhiệt độ nước xuống dưới 10°C, cá vàng sẽ trở nên chậm chạp và ít có nhu cầu ăn hơn.
+Nếu sử dụng máy sưởi để duy trì nhiệt độ nước ở mức 18-20°C, cá vàng sẽ bơi lội hoạt bát hơn và ăn uống tốt hơn, giúp bạn có thể chăm sóc những chú cá vàng khỏe mạnh quanh năm.
+(chú thích 2: nuôi - chăm sóc và cho ăn)
+54: Theo giải thích của tác giả, ý nào sau đây đúng về cách nuôi cá vàng?
+Nếu điều chỉnh lượng thức ăn phù hợp, cá vàng sẽ bơi lội hoạt bát.
+Nuôi cá ngoài trời sẽ giúp cá vàng ăn tốt hơn so với nuôi trong nhà.
+Nếu duy trì nhiệt độ nước thích hợp, cá vàng sẽ ăn uống tốt.
+Nếu giữ nhiệt độ nước và lượng thức ăn ổn định, cá vàng sẽ bơi lội hoạt bát.
+--- Câu 54 ---
+Câu đề: 金魚の飼い方について、筆者の説明に合うのはどれか。
+  1. えさの量を適切に調整すれば、金魚は活発に泳ぐ。
+  2. 屋内より屋外で飼ったほうが、金魚はえさをよく食べる。
+  3. 水温を適切にしておけば、金魚はえさをよく食べる。
+  4. 水温とえさの量を一定に保てば、金魚は活発に泳ぐ。
+ĐÁP ÁN CHÍNH THỨC: 3 (水温を適切にしておけば、金魚はえさをよく食べる。)
+Web dịch câu hỏi: Tác giả giải thích: nếu giữ nhiệt độ nước thích hợp thì cá vàng ăn nhiều.
+Web lời giải ngắn: Đáp án đúng là ③: 水温を適切にしておけば、金魚はえさをよく食べる。. Chọn 3: 水温を適切にしておけば、金魚はえさをよく食べる.
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(4)
+以下は、ある会社の社員が、別の課の社員から受け取ったメールである。
+営業課高原様
+企画課の山下です。
+部長から発表がありましたとおり、12 日から新モデル発売に向けての営業課・企画課合同の会議を始めます。12 日は初回となりますので、営業課では旧モデルの売り上げについての資料をご準備ください。昨年度分だけでなく、販売開始以降のものすべてをお願いします。
+初回の会議では、まずこちらから新モデルの概要と今後のスケジュール案を示しご説明しますので、営業課の皆さんのご意見をお聞かせください。どうぞよろしくお願いします。
+企画課山下
+--- Bản dịch tiếng Việt của web ---
+Gửi anh Takahara – Phòng Kinh doanh,
+Tôi là Yamashita của Phòng Kế hoạch.
+Như trưởng phòng đã thông báo, từ ngày 12 sẽ bắt đầu cuộc họp chung giữa Phòng Kinh doanh và Phòng Kế hoạch để chuẩn bị cho việc ra mắt mẫu sản phẩm mới. Vì ngày 12 là buổi họp đầu tiên, xin Phòng Kinh doanh vui lòng chuẩn bị tài liệu liên quan đến doanh số của mẫu cũ. Không chỉ số liệu của năm tài chính trước, mà xin cung cấp tất cả số liệu kể từ khi bắt đầu bán sản phẩm.
+Trong buổi họp đầu tiên, phía chúng tôi sẽ trình bày tổng quan về mẫu mới và dự thảo lịch trình sắp tới, sau đó mong nhận được ý kiến từ các anh chị bên Phòng Kinh doanh.
+Rất mong nhận được sự hợp tác.
+— Yamashita, Phòng Kế hoạch
+--- Câu 55 ---
+Câu đề: 高原さんは、初回の会議までに何をしなければならないか。
+  1. 旧モデルのこれまでの販売実績が分かる資料を作成する。
+  2. 旧モデルと新モデルの相違点をまとめた資料を作成する。
+  3. 新モデルの概要と今後のスケジュール案を作成する。
+  4. 企画課が作成したスケジュール案について、営業課の意見をまとめる。
+ĐÁP ÁN CHÍNH THỨC: 1 (旧モデルのこれまでの販売実績が分かる資料を作成する。)
+Web dịch câu hỏi: Takahara phải chuẩn bị trước cuộc họp đầu tiên tài liệu cho thấy thành tích bán hàng của mẫu cũ cho đến nay.
+Web lời giải ngắn: Đáp án đúng là ①: 旧モデルのこれまでの販売実績が分かる資料を作成する。. Chọn 1: 旧モデルのこれまでの販売実績が分かる資料を作成する.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(5)
+自分がのめりこんだ(注1)ことが、仕事として成立したなら、これほど楽しいことはないだろう。もしかしたらその感覚は、世の中の常識とは順番が逆なのかもしれない。本来はまず仕事ありき(注2) なのだろう。与えられた仕事をどう楽しめるかと考えるのがふつうなのかもしれない。
+でも仕事がただ与えられるだけのものだったら、やっぱり面白くするにも限界がある。自分が何を面白いと感じるか。まずそれありきで仕事を考えた方がいいと思うのだ。
+(注1) のめりこむ: 熱中する (注2) ~ありき: ここでは、優先
+--- Bản dịch tiếng Việt của web ---
+Nếu điều mình say mê (chú thích 1) lại có thể trở thành công việc, thì không còn gì vui sướng hơn thế.
+Có lẽ cảm giác đó ngược lại với lẽ thường trong xã hội. Vốn dĩ, thông thường là công việc được đặt lên hàng đầu (chú thích 2).
+Việc suy nghĩ làm thế nào để tận hưởng công việc được giao có lẽ là điều bình thường.
+Tuy nhiên, nếu công việc chỉ đơn thuần là thứ được giao cho mình, thì việc khiến nó trở nên thú vị cũng có giới hạn.
+Cảm nhận của bản thân về điều gì là thú vị — tôi nghĩ nên bắt đầu từ điều đó rồi mới nghĩ đến công việc.
+--- Câu 56 ---
+Câu đề: 筆者が言いたいことは何か。
+  1. 与えられた仕事を楽しむことが大切だ。
+  2. 興味のあることを仕事にするのがいい。
+  3. 面白い仕事を与えられることが重要だ。
+  4. どんな仕事でも続けていれば楽しくなる。
+ĐÁP ÁN CHÍNH THỨC: 2 (興味のあることを仕事にするのがいい。)
+Web dịch câu hỏi: Tác giả muốn nói nên biến việc mình quan tâm thành công việc.
+Web lời giải ngắn: Đáp án đúng là ②: 興味のあることを仕事にするのがいい。. Chọn 2: 興味のあることを仕事にするのがいい.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

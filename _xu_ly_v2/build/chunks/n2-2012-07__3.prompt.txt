@@ -1,0 +1,152 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2012 (n2-2012-07)
+
+##### Mondai 5: 言い換え類義 / Từ đồng nghĩa
+Lời dẫn: ____の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。
+--- Câu 23 ---
+Câu đề: この問題は、<u>ただちに</u>部長に報告しなければならない。
+  1. あとで
+  2. すぐに
+  3. くわしく
+  4. きちんと
+ĐÁP ÁN CHÍNH THỨC: 2 (すぐに)
+Web dịch câu hỏi: Vấn đề này phải báo cáo ngay với trưởng phòng.
+Web lời giải ngắn: ずぐに = ただちに ngay lập tức, tức thì
+あとで chốc nữa, lát nữa / きちんと nghiêm chỉnh, hẳn hoi, đứng đắn / くわしくbiết rõ, tường tận, chi tiết…
+--- Câu 24 ---
+Câu đề: 隣の部屋がら<u>奇妙な</u>音が聞こえる。
+  1. 変な
+  2. にぎやかな
+  3. 大きな
+  4. 嫌な
+ĐÁP ÁN CHÍNH THỨC: 1 (変な)
+Web dịch câu hỏi: Tôi nghe thấy âm thanh kỳ lạ từ phòng bên cạnh.
+Web lời giải ngắn: 奇妙 きみょう「KÌ DIỆU」Kỳ diệu; lạ lùng; kỳ lạ; kỳ dị = 変な へん「BIẾN」
+--- Câu 25 ---
+Câu đề: 明日までに、この資料を<u>仕上げて</u>おいてください。
+  1. 出して
+  2. 直して
+  3. 完成させて
+  4. 移動させて
+ĐÁP ÁN CHÍNH THỨC: 3 (完成させて)
+Web dịch câu hỏi: Đến ngày mai anh phải hoàn thành xong tài liệu này.
+Web lời giải ngắn: 仕上げて しあげる「SĨ THƯỢNG」hoàn thiện; hoàn thành = 完成する かんせいする「HOÀN THÀNH」
+--- Câu 26 ---
+Câu đề: <u>日中</u>はアルバイトに行っています。
+  1. 平日
+  2. 休日
+  3. 夜間
+  4. 昼間
+ĐÁP ÁN CHÍNH THỨC: 4 (昼間)
+Web dịch câu hỏi: Ban ngày tôi đi làm thêm.
+Web lời giải ngắn: にっちゅう「NHẬT TRUNG」Ban ngày, thời gian trong ngày = 昼間 ひるま「TRÚ GIAN」
+平日 へいじつ「BÌNH NHẬT」Ngày thường; hàng ngày
+夜間 やかん「DẠ GIAN」 buổi tối, ban đềm
+休日:Ngày nghỉ きゅうじつ「HƯU NHẬT」
+--- Câu 27 ---
+Câu đề: このタオルとシャツは<u>しめっている</u>ね。
+  1. まだきれいになっていない
+  2. まだ乾いていない
+  3. もうきれいになっている
+  4. もう乾いている
+ĐÁP ÁN CHÍNH THỨC: 2 (まだ乾いていない)
+Web dịch câu hỏi: Chiếc khăn mặt và chiếc áo này vẫn còn ẩm nhỉ.
+Web lời giải ngắn: しめっている 湿る/しめる「THẤP」ẩm ướt = まだ乾いていない 乾く かわく「KIỀN」khô, héo, cạn
+##### Mondai 6: 用法 / Cách dùng từ
+Lời dẫn: 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 28 ---
+Câu đề: とぼしい
+  1. このスープは塩味が<u>とぼしい</u>。
+  2. この国は天然資源に<u>とぼしい</u>。
+  3. 音量が<u>とぼしく</u>て聞こえにくい。
+  4. この商品には<u>とぼしい</u>需要しかない。
+ĐÁP ÁN CHÍNH THỨC: 2 (この国は天然資源に<u>とぼしい</u>。)
+WEB CHƯA CÓ BẢN DỊCH câu đề: BẮT BUỘC thêm trường "dich" cho câu này.
+Web lời giải ngắn: Đất nước này khan hiếm tài nguyên thiên nhiên.
+とぼしい 乏しい 「PHẠP」nghèo nàn, bần cùng, thiếu sót, không đủ
+--- Câu 29 ---
+Câu đề: 矛盾
+  1. 山田さんはみんなで決めたことに<u>矛盾</u>している。
+  2. 北半球と商半球では夏と冬が<u>矛盾</u>している。
+  3. あの人の言ったことは、この前の話と<u>矛盾</u>している。
+  4. 穏やかな彼女がロックを聞くなんて、<u>矛盾</u>している。
+ĐÁP ÁN CHÍNH THỨC: 3 (あの人の言ったことは、この前の話と<u>矛盾</u>している。)
+Web dịch câu hỏi: 1.Món súp này nghèo gia vị/ 3. Âm lượng nghèo nên khó nghe/ 4. Sản phẩm này chỉ có nghèo nhu cầu
+Web lời giải ngắn: Điều mà người đó nó ra thì mâu thuẫn với câu chuyện trước đó.
+矛盾 むじゅん「MÂU THUẪN」mâu thuẫn, xung đột, trái ngược
+1. Anh Yamada mâu thuẫn với những gì mọi người đã quyết định
+2. Mùa hè và mùa đông đang mâu thuẫn ở Bắc Bán cầu và Nam Bán Cầu.
+--- Câu 30 ---
+Câu đề: 問い合わせる
+  1. ご質問はこの電話番号にお<u>問い合わせ</u>ください。
+  2. 街で知らない人に道を<u>問い合わせ</u>られた。
+  3. 週末は映画を見に行かないかと、妹に<u>問い合わせた</u>。
+  4. 言葉の正確な意味は辞書に<u>問い合わせ</u>よう。
+ĐÁP ÁN CHÍNH THỨC: 1 (ご質問はこの電話番号にお<u>問い合わせ</u>ください。)
+Web dịch câu hỏi: 4. Một cô gái có tính cách ôn hoà nghe nhạc rock đã thấy mâu thuẫn rồi
+Web lời giải ngắn: Câu hỏi của quý khách vui lòng gọi đến số điện thoại này.
+問い合わせる hỏi, liên hệ, truy vấn
+2. Một người lạ hỏi tôi đường trên phố
+3. Tôi liên hệ với chị gái xem có đi xem phim vào cuối tuần không
+--- Câu 31 ---
+Câu đề: 交代
+  1. 時計の電池が切れてしまったので、新しいのに<u>交代</u>した。
+  2. 少し疲れたので、友達に運転を<u>交代</u>してもらった。
+  3. 用事ができて、待ち合わせの時間を1時から3時に<u>交代</u>してもらった。
+  4. 今年の4月に前の会社をやめて、会社に<u>交代</u>した。
+ĐÁP ÁN CHÍNH THỨC: 2 (少し疲れたので、友達に運転を<u>交代</u>してもらった。)
+Web dịch câu hỏi: 4. Xác nhận nghĩa chính xác của từ vựng đó bằng cách liên hệ từ điển nào
+Web lời giải ngắn: Vì tôi hơi mệt một chút nên đã được bạn lái xe thay cho.
+交代 こうたい「GIAO ĐẠI」luân phiên, thay ca, giao ca
+1. Đồng hồ hết pin nên tôi đã thay phiên pin mới
+3. Có chút việc bận nên đã được đổi phiên giờ hẹn từ 1h sang 3h chiều
+--- Câu 32 ---
+Câu đề: 合同
+  1. 複数の大学が<u>合同</u>でスポーツ大会を行った。
+  2. みんなの<u>合同</u>で、イベントの準備は着々と進んでいる。
+  3. 三つの市の<u>合同</u>で、県で一番大きな市が誕生した。
+  4. 寮ではみんなが<u>合同</u>でシャワールームを使っている。
+ĐÁP ÁN CHÍNH THỨC: 1 (複数の大学が<u>合同</u>でスポーツ大会を行った。)
+Web dịch câu hỏi: 4. Tôi nghỉ việc ở công ty cũ tháng 4 năm nay để thay bằng công ty bây giờ
+Web lời giải ngắn: Nhiều trường đại học đã kết hợp tổ chức đại hội thể thao.
+合同 ごうどう「HỢP ĐỒNG」Sự kết hợp; sự chung; sự cùng nhau (làm)
+2. Công tác chuẩn bị đang dần tiến triển nhờ sự kết hợp của mọi người
+3. Thành phố lớn nhất trong tỉnh đã được thành lập bằng sự kết hợp của 3 thành phố
+4. Mọi người cùng nhau sử dụng phòng tắm trong ký túc xá
+NGỮ PHÁP
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

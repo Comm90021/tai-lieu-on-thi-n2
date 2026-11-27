@@ -1,0 +1,184 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2014 (n2-2014-07)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 45 ---
+Câu đề: A「じゃあ、そろそろ帰るね。お茶、ごちそうさまでした。」
+B「え、もう帰るの? せっかく_____ __★__ _____ _____いいのに。」
+  1. もう少し
+  2. いけば
+  3. 来たんだから
+  4. ゆっくりして
+ĐÁP ÁN CHÍNH THỨC: 1 (もう少し)
+Web dịch câu hỏi: A: “vậy thì, về nhà thôi nhỉ. Cảm ơn bạn vì ly trà”
+B: “Ế, đã về rồi à? Vì đã mất công đến rồi thì giá mà có thể từ từ ở lại thêm chút nữa rồi rời đi thì tốt nhỉ.”
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 46 ---
+Câu đề: レポートを作成_____ _____ __★__ _____ことは、事実なのか意見なのかを明確にすることだ。
+  1. 注意
+  2. 上で
+  3. する
+  4. すべき
+ĐÁP ÁN CHÍNH THỨC: 1 (注意)
+Web dịch câu hỏi: Sau khi soạn thảo xong bản báo cáo, việc nên chú ý là việc làm rõ đâu là sự thật, đâu là ý kiến.
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 47 ---
+Câu đề: 私は、どんなに_____ _____ __★__ _____。
+  1. つらいことがあっても
+  2. いつもにこにこしている
+  3. 石川さんを尊敬している
+  4. そんな様子を全く見せず
+ĐÁP ÁN CHÍNH THỨC: 2 (いつもにこにこしている)
+Web dịch câu hỏi: Tôi luôn tôn trọng Ishikawa, người mà luôn mỉm cười chứ không để lộ tình hình như vậy dù cho nó có đau đớn đến thế đâu.
+Web lời giải ngắn: Đáp án đúng là ②.
+--- Câu 48 ---
+Câu đề: A「サラリーマンから農家_____ _____ __★__ _____があるんだね。」
+B「自分の夢をどうしてもあきらめきれなくてね。」
+  1. 勇気
+  2. とは
+  3. ずいぶん
+  4. になる
+ĐÁP ÁN CHÍNH THỨC: 3 (ずいぶん)
+Web dịch câu hỏi: A: “Từ một người làm công ăn lương trở thành một người nông dân thì cũng phải có kha khá dung cảm đó nhỉ”
+B: “Dù có thế nào cũng không thể nào từ bỏ giấc mơ của bản thân nhỉ”
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 49 ---
+Câu đề: A「昨日、また仕事で失敗しちゃったんだよね。この仕事、私には向いていないんだろうね。
+やっぱり転職しようかな。」
+B「私は反対しないよ。本当に向いていないと_____ _____ __★__ _____思うからね。」
+  1. こともないと
+  2. 思う
+  3. んだったら
+  4. 続ける
+ĐÁP ÁN CHÍNH THỨC: 4 (続ける)
+Web dịch câu hỏi: A: “Hôm qua, tôi lại thất bại trong công việc. Công việc này có lẽ không dành cho tôi đâu nhỉ. Quả nhiên là tôi nên chuyển việc nhỉ”
+B: “Tôi sẽ không phản đối. Sau khi đã nghĩ thực sự đã không dành cho mình thì tôi nghĩ không cần phải tiếp tục nữa.”
+Web lời giải ngắn: Đáp án đúng là ④.
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、「（50）」から「（54）」の中に入る最もよいものを、1・2・3・4 から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+以下は、ある雑誌に寄せられた質問と、質問に対する回答である。
+田舎にキャンプに行ったとき、夜空には無数の星があり、本当にきれいでした。毎晩あん
+な空が見たいと思っても、私の街では月しか見えません。都会で星は見られないのでしょうか。(東京・14歳女子)
+回答都会で星が見えないのは、夜の街の照明が空気中のちりなどに当たって起こる「光害」とい
+う公害によるものです。「『光害』と言われても、夜は照明なしで生活できないから、都会で星を見るのはあきらめよう」とあなたは(（50）)。
+しかし、あきらめる前に少し考えてみてください。照明の登場で夜も明るくなり、人々の生
+活は安全で便利になりましたが、都会の夜の明るさは必要以上だと思いませんか。また、
+(（51）)を受けているのは人間だけです。昼は明るく、夜は暗いという自然のリズムがくずれ、植物や動物に大きな影響を与えています。
+夜、照明を使わなければ、光害はなくなります。(（52）)、東京のような大都会で夜にまった
+く照明を使わずに生活するのは現実的に不可能です。そこで、照明を目的に合わせて適切に使うことが、光害対策として重要になります。すでに現在、環境省が定めた光害対策の方針の下、道を照らすなら上方向に光がもれないようにするなどの取り組みが(（53）)。
+私たちも不要な照明はすぐに消すなど、常に適切な量の光を使おうと意識して行動していく
+必要があります。時間はかかるかもしれませんが、あなたの街でもキャンプの夜に見たような星が見られるように(（54）)。
+--- Bản dịch tiếng Việt của web ---
+Câu hỏi: Khi đi cắm trại ở nông thôn, bầu trời đêm có vô số vì sao, thực sự đẹp. Dù cho tôi nghĩ muốn nhìn thấy bầu trời như thế mỗi tối, ở thành phố của tôi cũng chỉ có thể nhìn được mặt trăng. Bạn không thể được ngắm nhìn những vì sao ở trong những thành phố phải không? (Tokyo, cô gái 14 tuổi)
+Đáp án: Lý do không thể nhìn thấy được những vì sao ở thành phố là do ô nhiễm, gọi là “ô nhiễm ánh sáng” xảy ra khi mà ánh sáng của thành phố vào buổi tối chiếu vào các hạt bụi trong không khí. Có thể bạn sẽ nghĩ rằng dù cho nói là “ô nhiễm ánh sáng thì vì sẽ không thể sống mà không có ánh sáng, nên chúng ta hãy bỏ việc ngắm sao ở thành phố thôi”.
+Tuy nhiên, hãy suy nghĩ thêm chút trước khi từ bỏ. Việc sự ra đời của hệ thống chiếu sáng mà trời tối cũng trở nên sáng, cuộc sống của nhiều người an toàn và tiện lợi nhưng bạn có nghĩ rằng ánh sáng vào buổi tối ở các thành phố quá mức cần thiết hay không. Ngoài ra, người nhận được những lợi ích đó chỉ có con người. Nhịp độ tự nhiên buổi sáng thì sáng, buổi tối thì tối đã bị rối loạn, gây ảnh hưởng lớn cho động vật và thực vật.
+Buổi tối, nếu không sử dụng chiếu sáng thì không có ô nhiễm ánh sáng. Tuy nhiên, thực tế là không thể sống mà hoàn toàn không sử dụng hệ thống chiếu sáng vào buổi tối ở đô thị lớn giống như Tokyo. Vì vậy, việc sử dụng hệ thống chiếu sáng đúng mục đích là rất quan trọng được xem như một đối sách cho ô nhiễm ánh sáng. Hiện tại, theo chính sách đối phó với ô nhiễm ánh sáng do Bộ Môi trường thiết lập, thực hiện các nỗ lực để ánh sáng không bị rò rỉ lên trên khi chiếu sáng đường.
+Chúng ta cần có ý thức, hành động thường xuyên sử dụng lượng sáng phù hợp chẳng hạn như là tắt ngay những bóng đèn không cần thiết. Có thể mất thời gian nhưng nếu ngay cả thành phố bạn cũng bắt đầu có thể nhìn thấy được các vì sao giống như đã nhìn thấy vào buổi đêm hôm cắm trại thì tốt sao.
+1
+1: có thể nghĩ
+2: không thể nghĩ
+3: phải nghĩ
+4: không nên suy nghĩ
+4
+1: cái nào cũng ảnh hưởng
+2: hại như thế
+3: chiếu sáng này
+3: lợi ích đó
+2
+1: tóm lại
+2: tuy nhiên
+3: nhân tiện, nhân đây
+4: đã vậy lại còn
+2
+1: để được tiến hành
+2: được tiến hành
+3: điểm gọi là được tiện hành
+3: giả sử nó được thực hiện
+3
+1: x
+2: x
+3: khi … thì tốt nhỉ
+4: muốn trở nên
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 思うかもしれません
+  2. 思ってはいけません
+  3. 思わねばなりません
+  4. 思わなくてもいいです
+ĐÁP ÁN CHÍNH THỨC: 1 (思うかもしれません)
+Web dịch câu hỏi: Chỗ trống 50 là lời nhận định nhẹ nhàng của người viết: "có thể nghĩ như vậy".
+Web lời giải ngắn: Đáp án đúng là ①: 思うかもしれません. 思うかもしれません: có lẽ sẽ nghĩ. Chọn 1.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. どちらも影響
+  2. あのような害
+  3. こちらの照明
+  4. その恩恵
+ĐÁP ÁN CHÍNH THỨC: 4 (その恩恵)
+Web dịch câu hỏi: Chỉ lợi ích vừa nêu: "những lợi ích đó".
+Web lời giải ngắn: Đáp án đúng là ④: その恩恵. その恩恵: ân huệ, lợi ích đó. Chọn 4.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. つまり
+  2. とはいえ
+  3. ところで
+  4. しかも
+ĐÁP ÁN CHÍNH THỨC: 2 (とはいえ)
+Web dịch câu hỏi: Chuyển ý nhượng bộ sang ý khác: "tuy vậy".
+Web lời giải ngắn: Đáp án đúng là ②: とはいえ. とはいえ: tuy nói vậy. Chọn 2.
+--- Câu 53 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 行われるためです
+  2. 行われています
+  3. 行われるという点です
+  4. 行われているとします
+ĐÁP ÁN CHÍNH THỨC: 2 (行われています)
+Web dịch câu hỏi: Giải thích việc đang được tiến hành.
+Web lời giải ngắn: Đáp án đúng là ②: 行われています. 行われています: đang được thực hiện. Chọn 2.
+--- Câu 54 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. なると言えるでしょうか
+  2. なっているとよかったのです
+  3. なるといいですね
+  4. なってほしかったのでしょう
+ĐÁP ÁN CHÍNH THỨC: 3 (なるといいですね)
+Web dịch câu hỏi: Câu kết nguyện vọng nhẹ: "nếu trở thành... thì tốt nhỉ".
+Web lời giải ngắn: Đáp án đúng là ③: なるといいですね. なるといいですね: nếu thành như vậy thì tốt. Chọn 3.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

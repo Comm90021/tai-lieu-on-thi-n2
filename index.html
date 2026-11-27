@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn thi JLPT N2</title>
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('n2de:theme');
+    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="JLPT%20N2%20-%2032%20%C4%91%E1%BB%81%20web/assets/base.css">
+<style>
+  body { min-height: 100vh; }
+  .brand { font-weight: 700; font-size: 1.15rem; color: var(--text); white-space: nowrap; }
+  .brand:hover { text-decoration: none; }
+  .brand span { color: var(--muted); font-weight: 500; }
+  .topbar .wrap { gap: 10px; }
+  .spacer { flex: 1; }
+  #themeBtn { font-size: 1.2rem; line-height: 1; padding: 6px 12px; }
+
+  #app { padding-top: 26px; padding-bottom: 60px; }
+  .hero { display: flex; gap: 28px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    padding: 30px 32px; border-radius: 16px; background: var(--accent-soft); }
+  .hero h1 { font-size: 2rem; margin-bottom: .25em; color: var(--text); }
+  .hero p { margin: 0; color: var(--muted); }
+  .count { min-width: 200px; }
+  .cdn { font-size: 2.1rem; font-weight: 700; color: var(--accent); line-height: 1.15; }
+  .cdn-sub { font-size: var(--fs-small); color: var(--muted); margin-top: 4px; }
+
+  .hub { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 26px; }
+  .hcard { display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 20px; color: var(--text);
+    text-decoration: none !important; transition: border-color .15s, transform .15s; }
+  .hcard:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .hcard.big { grid-column: span 2; background: var(--accent-soft); border-color: var(--accent); }
+  .hcard .ico { font-size: 2rem; line-height: 1; }
+  .hcard .ht { font-size: 1.18rem; font-weight: 700; line-height: 1.35; color: var(--text); }
+  .hcard.big .ht { font-size: 1.4rem; }
+  .hcard .hd { font-size: .95rem; color: var(--muted); line-height: 1.55; margin: 0; }
+  .hcard .go { margin-top: auto; padding-top: 6px; font-size: var(--fs-small); color: var(--accent); font-weight: 600; }
+
+  .foot { margin-top: 36px; font-size: var(--fs-small); color: var(--muted); text-align: center; }
+
+  @media (max-width: 999px) {
+    .hub { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hcard.big { grid-column: span 2; }
+    .hcard.last { grid-column: span 2; }
+  }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 16px; }
+    #app { padding-top: 16px; }
+    .hero { padding: 20px; }
+    .hero h1 { font-size: 1.6rem; }
+    .hub { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 18px; }
+    .hcard.big, .hcard.last { grid-column: auto; }
+    .hcard.big .ht { font-size: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#">Ôn thi JLPT N2</a>
+    <span class="spacer"></span>
+    <button class="btn ghost" id="themeBtn" type="button" aria-label="Đổi sáng/tối" title="Đổi sáng/tối">◐</button>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <section class="hero">
+    <div>
+      <h1>Ôn thi JLPT N2</h1>
+      <p>Kỳ thi 06/12/2026</p>
+    </div>
+    <div class="count" aria-live="polite">
+      <div class="cdn" id="countdown">…</div>
+      <div class="cdn-sub" id="countSub"></div>
+    </div>
+  </section>
+
+  <nav class="hub" aria-label="Tài liệu ôn thi">
+    <a class="card hcard big" href="JLPT%20N2%20-%2032%20%C4%91%E1%BB%81%20web/index.html">
+      <div class="ico" aria-hidden="true">📚</div>
+      <div class="ht">32 đề thi thật · Đọc + Nghe</div>
+      <p class="hd">32 kỳ 7/2010 → 7/2026: 文字・語彙・文法・読解 có giải thích từng phương án, 聴解 nghe từng câu có script + dịch. Làm bài có giờ, bốc đề ngẫu nhiên theo từng 問題.</p>
+      <div class="go">Mở tài liệu →</div>
+    </a>
+    <a class="card hcard" href="Du%20doan%20N2/index.html">
+      <div class="ico" aria-hidden="true">🎯</div>
+      <div class="ht">Dự đoán đề 12/2026</div>
+      <p class="hd">Quy luật ra đề rút từ 32 kỳ, đề dự đoán và báo cáo chứng minh.</p>
+      <div class="go">Mở →</div>
+    </a>
+    <a class="card hcard" href="Meo%20khoanh%20N2/index.html">
+      <div class="ico" aria-hidden="true">🃏</div>
+      <div class="ht">Mẹo khoanh khi bí</div>
+      <p class="hd">Thống kê vị trí đáp án 32 đề: nên khoanh gì khi không biết.</p>
+      <div class="go">Mở →</div>
+    </a>
+    <a class="card hcard last" href="Sach%20kaiwa%20v2/index.html">
+      <div class="ico" aria-hidden="true">💬</div>
+      <div class="ht">Sách kaiwa</div>
+      <p class="hd">48 bài hội thoại có audio, để học sau kỳ thi.</p>
+      <div class="go">Mở →</div>
+    </a>
+  </nav>
+
+  <p class="foot">Tài liệu cũ (docx, md, xlsx): thư mục <a href="Tai%20lieu%20cu/">Tai lieu cu</a></p>
+</main>
+
+<script>
+(function () {
+  var EXAM = new Date(2026, 11, 6); // 06/12/2026, giờ địa phương
+  var cd = document.getElementById('countdown');
+  var sub = document.getElementById('countSub');
+
+  function todayMidnight() {
+    var n = new Date();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+  function renderCountdown() {
+    var diff = Math.round((EXAM - todayMidnight()) / 86400000);
+    if (diff > 0) { cd.textContent = 'Còn ' + diff + ' ngày'; sub.textContent = ''; }
+    else if (diff === 0) { cd.textContent = 'Hôm nay thi!'; sub.textContent = ''; }
+    else { cd.textContent = 'Đã qua kỳ thi'; sub.textContent = ''; }
+  }
+  renderCountdown();
+  setInterval(renderCountdown, 60 * 1000);
+
+  var btn = document.getElementById('themeBtn');
+  function currentTheme() {
+    var t = document.documentElement.dataset.theme;
+    if (t === 'light' || t === 'dark') return t;
+    return (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  btn.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('n2de:theme', next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

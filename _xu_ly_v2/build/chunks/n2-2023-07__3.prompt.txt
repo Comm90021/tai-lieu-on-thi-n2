@@ -1,0 +1,86 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2023 (n2-2023-07)
+
+##### Mondai 6: 用法 / Cách dùng từ
+Lời dẫn: 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 26 ---
+Câu đề: 早期
+  1. 夏休みの<u>早期</u>は旅行をして、その後は試験勉強をする予定だ。
+  2. 明日の飛行機は<u>早期</u>の便だから、朝5時に家を出なければならない。
+  3. 一人暮らしの<u>早期</u>は、料理などの失敗も多くて苦労した。
+  4. 医学の進歩によって、病気を<u>早期</u>の段階で見つけられるようになった。
+ĐÁP ÁN CHÍNH THỨC: 4 (医学の進歩によって、病気を<u>早期</u>の段階で見つけられるようになった。)
+Web dịch câu hỏi: Nhờ tiến bộ y học, người ta có thể phát hiện bệnh ở giai đoạn sớm.
+Web lời giải ngắn: Đáp án đúng là ④: 医学の進歩によって、病気を早期の段階で見つけられるようになった。. 早期（そうき）: giai đoạn sớm. Câu khác nên dùng 初め, 早朝, 初期.
+--- Câu 27 ---
+Câu đề: 偉大
+  1. 山川さんのフランス語のスピーチはとても<u>偉大</u>だった。
+  2. この国には<u>偉大</u>な画家がたくさんいる。
+  3. あの家は、この辺りでいちばん<u>偉大</u>な家です。
+  4. あの人は<u>偉大</u>な馬を何頭も飼っている。
+ĐÁP ÁN CHÍNH THỨC: 2 (この国には<u>偉大</u>な画家がたくさんいる。)
+Web dịch câu hỏi: Đất nước này có nhiều họa sĩ vĩ đại.
+Web lời giải ngắn: Đáp án đúng là ②: この国には偉大な画家がたくさんいる。. 偉大（いだい）な: vĩ đại (người, thành tựu). Các câu khác dùng sai.
+--- Câu 28 ---
+Câu đề: 印
+  1. 復習するときのために、大切な単語に赤のペンで<u>印</u>をつけた。
+  2. 係員が旗を上げたのを<u>印</u>に、選手たちは一斉に走りだした。
+  3. 角に病院がありますから、それを<u>印</u>に私の家まで来てください。
+  4. 運転する人は、交通の<u>印</u>の意味を全部知っていなければならない。
+ĐÁP ÁN CHÍNH THỨC: 1 (復習するときのために、大切な単語に赤のペンで<u>印</u>をつけた。)
+Web dịch câu hỏi: Để dùng khi ôn tập, tôi đánh dấu những từ quan trọng bằng bút đỏ.
+Web lời giải ngắn: Đáp án đúng là ①: 復習するときのために、大切な単語に赤のペンで印をつけた。. 印（しるし）をつける: đánh dấu. Câu khác nên dùng 合図, 目印, 標識.
+--- Câu 29 ---
+Câu đề: 続出
+  1. 昨日からの雪で、転んでけがをする人が<u>続出</u>している。
+  2. ゆうべはせきが<u>続出</u>して、あまりよく眠れなかった。
+  3. 鈴木アナウンサーは、このテレビ番組に5年間<u>続出</u>している。
+  4. この映画に関係する本や商品が、来週から<u>続出</u>するらしい。
+ĐÁP ÁN CHÍNH THỨC: 1 (昨日からの雪で、転んでけがをする人が<u>続出</u>している。)
+Web dịch câu hỏi: Từ hôm qua có tuyết, những người bị ngã bị thương xuất hiện hàng loạt.
+Web lời giải ngắn: Đáp án đúng là ①: 昨日からの雪で、転んでけがをする人が続出している。. 続出（ぞくしゅつ）する: xuất hiện liên tiếp, hàng loạt.
+--- Câu 30 ---
+Câu đề: さまたげる
+  1. 掲示板のポスターが取れそうになっていたので、テープで<u>さまたげた</u>。
+  2. 原材料が高くなったが、製造方法を変えて、製品の値上げを<u>さまたげた</u>。
+  3. 関係のない発言で、会議の進行を<u>さまたげないで</u>ください。
+  4. 工場内の事故を<u>さまたげる</u>ために、作業の前に安全確認を行う。
+ĐÁP ÁN CHÍNH THỨC: 3 (関係のない発言で、会議の進行を<u>さまたげないで</u>ください。)
+Web dịch câu hỏi: Xin đừng cản trở tiến trình cuộc họp bằng những phát biểu không liên quan.
+Web lời giải ngắn: Đáp án đúng là ③: 関係のない発言で、 会議の進行をさまたげないでください。. 妨げる（さまたげる）: cản trở, làm gián đoạn.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

@@ -1,0 +1,33 @@
+Đã thống kê **2.347 câu đọc và 986 câu nghe**, từ 32 kỳ cho mỗi nguồn. Cả hai kiểm tra đều đạt. Tỷ lệ các vị trí cộng lại bằng 100% trong từng dạng, và khi đổi đáp án câu giả, mẹo đếm vị trí vẫn chọn như cũ nếu đáp án các câu khác giữ nguyên.
+
+[Trang mở trực tiếp bằng file://](<D:/N2/Meo khoanh N2/index.html>) · [Kết quả JSON](D:/N2/_thong_ke/ket_qua.json) · [Script Python](D:/N2/_thong_ke/thong_ke.py)
+
+### Khi bí thì khoanh gì
+
+| Dạng | Mẹo đạt tiêu chí và hơn nhiều nhất | Đúng / ngẫu nhiên | Nửa đầu / sau |
+|---|---|---:|---:|
+| D1 Cách đọc Kanji | Ô ít gặp cả phần | 74,7% / 25% | 84,4% / 65,0% |
+| D2 Viết Kanji | Ô ít gặp cả phần | 73,0% / 25% | 84,4% / 61,7% |
+| D3 Tạo từ ghép | Ô ít gặp cả phần | 76,9% / 25% | 85,6% / 63,5% |
+| D4 Điền từ theo ngữ cảnh | Ô ít gặp cả phần | 75,9% / 25% | 85,3% / 66,4% |
+| D5 Từ đồng nghĩa | Ô ít gặp cả phần | 74,2% / 25% | 85,0% / 63,3% |
+| D6 Cách dùng từ | Ô ít gặp cả phần | 73,5% / 25% | 83,8% / 63,3% |
+| D7 Chọn ngữ pháp | Ô ít gặp trong mondai, ưu tiên phương án giống nhất | 68,2% / 25% | 64,1% / 72,4% |
+| D8 Sắp xếp câu ★ | Ô ít gặp trong mondai | 59,4% / 25% | 55,6% / 63,1% |
+| D9 Ngữ pháp đoạn văn | Ô ít gặp trong mondai, ưu tiên phương án giống nhất | 69,9% / 25% | 65,1% / 75,8% |
+| D10 Đọc đoạn ngắn | Ô ít gặp cả phần | 53,6% / 25% | 58,1% / 49,2% |
+| D11 Đọc đoạn trung | Ô ít gặp cả phần | 55,3% / 25% | 56,8% / 53,7% |
+| D12 Đọc tổng hợp | Ô ít gặp cả phần | 48,8% / 25% | 52,3% / 45,3% |
+| D13 Nắm chủ trương | Ô ít gặp cả phần | 50,7% / 25% | 53,6% / 47,7% |
+| D14 Tìm kiếm thông tin | Khoanh ô 3 | 45,3% / 25% | 43,8% / 46,9% |
+| N1 Hiểu vấn đề | Loại từ tuyệt đối, chọn ô ít gặp trong mondai | 35,6% / 25% | 36,3% / 34,8% |
+| N2 Nắm điểm chính | Khoanh ô 3 | 33,2% / 25% | 35,8% / 30,4% |
+| N3 Nắm ý chính | Ô ít gặp trong mondai, ưu tiên phương án giống nhất | 43,7% / 25% | 48,7% / 38,8% |
+| N4 Phản xạ tức thời | Chọn phương án lặp lời mở ít nhất | 54,0% / 33,3% | 48,6% / 59,6% |
+| N5 Nghe tổng hợp | Né ô đúng của câu trước | 29,4% / 25% | 29,2% / 29,6% |
+| **Tất cả đọc** | Ô ít gặp cả phần | 62,9% / 25% | 65,5% / 60,1% |
+| **Tất cả nghe** | Lặp lời mở ít nhất, chỉ áp dụng cho N4 | 54,0% / 33,3% | 48,6% / 59,6% |
+
+**Các mẹo đạt tiêu chí khi chưa biết đáp án câu khác** gồm khoanh ô 3 ở D14, N1 và N2, khoanh ô 2 ở N1, chọn phương án dài nhất ở D1, ngắn nhất ở D9, giống các phương án khác nhất ở D10, D11 và N3, hoặc lặp lời mở ít nhất ở N4. Riêng **loại từ tuyệt đối** cho kết quả sát ngẫu nhiên khi tính gộp, với 24,8% ở đọc và 25,1% ở nghe, so với mốc 25%.
+
+**Điểm chưa chắc.** Mẹo đếm ô và né câu trước giả định biết đáp án đúng của các câu liên quan. Kết quả lặp lời mở chỉ dựa trên **117/364 câu N4**, do 247 câu thiếu dòng phù hợp theo quy tắc nhãn `ナ`. Khoảng tin cậy dùng xấp xỉ chuẩn theo từng câu, chưa tính phụ thuộc trong cùng kỳ hoặc hiệu chỉnh việc thử nhiều mẹo. Phần lọc, sắp xếp và đổi giao diện đã được kiểm bằng JavaScript với DOM mô phỏng.

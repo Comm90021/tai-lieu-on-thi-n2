@@ -1,0 +1,162 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2023 (n2-2023-12)
+
+##### Mondai 1: 漢字読み / Cách đọc Kanji
+Lời dẫn: の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 1 ---
+Câu đề: 昨日から<u>腕</u>が痛くて困っている。
+  1. こし
+  2. うで
+  3. かた
+  4. ひざ
+ĐÁP ÁN CHÍNH THỨC: 2 (うで)
+Web dịch câu hỏi: Từ hôm qua cánh tay tôi đau nên đang rất khó chịu.
+Web lời giải ngắn: Đáp án đúng là ②: うで. 腕（うで）: cánh tay. こし: eo; かた: vai; ひざ: đầu gối.
+--- Câu 2 ---
+Câu đề: 青木さんは<u>善良</u>な人です。
+  1. せんりょう
+  2. ぜんりゅう
+  3. ぜんりょう
+  4. せんりゅう
+ĐÁP ÁN CHÍNH THỨC: 3 (ぜんりょう)
+Web dịch câu hỏi: Anh Aoki là người lương thiện.
+Web lời giải ngắn: Đáp án đúng là ③: ぜんりょう. 善良（ぜんりょう）: lương thiện, tốt bụng.
+--- Câu 3 ---
+Câu đề: 丸山さんは意外に<u>幼い</u>ところがある。
+  1. おさない
+  2. するどい
+  3. かしこい
+  4. しつこい
+ĐÁP ÁN CHÍNH THỨC: 1 (おさない)
+Web dịch câu hỏi: Anh Maruyama có phần non nớt, trẻ con một cách bất ngờ.
+Web lời giải ngắn: Đáp án đúng là ①: おさない. 幼い（おさない）: non nớt, ấu trĩ. 鋭い: sắc bén; 賢い: thông minh; しつこい: dai dẳng.
+--- Câu 4 ---
+Câu đề: 古いデータを<u>削除</u>した。
+  1. そくよ
+  2. さくよ
+  3. そくじょ
+  4. さくじょ
+ĐÁP ÁN CHÍNH THỨC: 4 (さくじょ)
+Web dịch câu hỏi: Tôi đã xóa dữ liệu cũ.
+Web lời giải ngắn: Đáp án đúng là ④: さくじょ. 削除（さくじょ）: xóa bỏ.
+--- Câu 5 ---
+Câu đề: 私たちは働く機会の<u>平等</u>を求めています。
+  1. へいど
+  2. びょうどう
+  3. びょうど
+  4. へいどう
+ĐÁP ÁN CHÍNH THỨC: 2 (びょうどう)
+Web dịch câu hỏi: Chúng tôi yêu cầu sự bình đẳng về cơ hội làm việc.
+Web lời giải ngắn: Đáp án đúng là ②: びょうどう. 平等（びょうどう）: bình đẳng.
+##### Mondai 2: 表記 / Viết Kanji / Biểu ký
+Lời dẫn: の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。
+--- Câu 6 ---
+Câu đề: お金の<u>かんり</u>は、きちんとしてください。
+  1. 管利
+  2. 官理
+  3. 管理
+  4. 官利
+ĐÁP ÁN CHÍNH THỨC: 3 (管理)
+Web dịch câu hỏi: Hãy quản lý tiền bạc cho cẩn thận.
+Web lời giải ngắn: Đáp án đúng là ③: 管理. 管理（かんり）: quản lý.
+--- Câu 7 ---
+Câu đề: 今日から2週間の<u>けんしゅう</u>を行います。
+  1. 演習
+  2. 研習
+  3. 研修
+  4. 演修
+ĐÁP ÁN CHÍNH THỨC: 3 (研修)
+Web dịch câu hỏi: Từ hôm nay sẽ tiến hành đợt tập huấn 2 tuần.
+Web lời giải ngắn: Đáp án đúng là ③: 研修. 研修（けんしゅう）: tập huấn, đào tạo nội bộ.
+--- Câu 8 ---
+Câu đề: 社会は<u>たえず</u>変化している。
+  1. 完えず
+  2. 絶えず
+  3. 停えず
+  4. 滞えず
+ĐÁP ÁN CHÍNH THỨC: 2 (絶えず)
+Web dịch câu hỏi: Xã hội không ngừng thay đổi.
+Web lời giải ngắn: Đáp án đúng là ②: 絶えず. 絶えず（たえず）: không ngừng, liên tục.
+--- Câu 9 ---
+Câu đề: 選挙で誰に<u>とうひょう</u>するかまだ決めていない。
+  1. 投票
+  2. 当票
+  3. 投標
+  4. 当標
+ĐÁP ÁN CHÍNH THỨC: 1 (投票)
+Web dịch câu hỏi: Tôi vẫn chưa quyết định sẽ bỏ phiếu cho ai trong cuộc bầu cử.
+Web lời giải ngắn: Đáp án đúng là ①: 投票. 投票（とうひょう）する: bỏ phiếu.
+--- Câu 10 ---
+Câu đề: 中島さんは何かを<u>かかえて</u>部屋に入ってきた。
+  1. 押えて
+  2. 捕えて
+  3. 握えて
+  4. 抱えて
+ĐÁP ÁN CHÍNH THỨC: 4 (抱えて)
+Web dịch câu hỏi: Anh Nakajima ôm theo thứ gì đó và bước vào phòng.
+Web lời giải ngắn: Đáp án đúng là ④: 抱えて. 抱える（かかえる）: ôm, mang theo (trong tay).
+##### Mondai 3: 語形成 / Tạo từ ghép
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 11 ---
+Câu đề: 彼は兄に対抗( )を持っているようだ。
+  1. 心
+  2. 欲
+  3. 願
+  4. 熱
+ĐÁP ÁN CHÍNH THỨC: 1 (心)
+Web dịch câu hỏi: Có vẻ anh ấy có lòng đối kháng với anh trai.
+Web lời giải ngắn: Đáp án đúng là ①: 心. 対抗心（たいこうしん）: tinh thần đối đầu, ganh đua; 心 chỉ tâm lý.
+--- Câu 12 ---
+Câu đề: 引っ越しのための( )手続きをしなければならない。
+  1. 総
+  2. 複
+  3. 多
+  4. 諸
+ĐÁP ÁN CHÍNH THỨC: 4 (諸)
+Web dịch câu hỏi: Tôi phải làm các thủ tục khác nhau cho việc chuyển nhà.
+Web lời giải ngắn: Đáp án đúng là ④: 諸. 諸手続き（しょてつづき）: các thủ tục (khác nhau); 諸 nghĩa là "nhiều, các".
+--- Câu 13 ---
+Câu đề: 買い物をしている二人( )にインタビューをしました。
+  1. 出かけ
+  2. 連れ
+  3. 会い
+  4. 集まり
+ĐÁP ÁN CHÍNH THỨC: 2 (連れ)
+Web dịch câu hỏi: Chúng tôi đã phỏng vấn hai người đi mua sắm cùng nhau.
+Web lời giải ngắn: Đáp án đúng là ②: 連れ. 二人連れ: hai người đi cùng nhau; 連れ chỉ người đồng hành.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

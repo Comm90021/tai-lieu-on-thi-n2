@@ -1,0 +1,228 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2014 (n2-2014-07)
+
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から1つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A
+最近、人工知能を持ったロボットを見た。まぶたや目を動かすだけでなく、言葉を理解し返事をし
+てくれるロボットだ。ほかにも、動物の姿をしたロボットで、呼びかけると生きているかのような愛らしいしぐさで反応するものもある。もし私のそばにそのようなロボットがいたら、穏やかな気持ちで毎日を楽しんで過ごすことができるだろう。
+人形や動物のようなロボットの心理的効果は科学的にも証明されていて、児童施設や病院でも利用
+されているそうだ。今後価格が下がったら、私も購入したいと思う。B
+これまでロボットといえば産業用ロボットが中心だったが、最近家庭向けロボットが販売される
+ようになった。よく目にするのは自動で床掃除をする円形のロボットだが、機能を一つに絞ったおかげで価格が下がり、消費者も買い求めやすくなっている。
+「掃除のために高いロボットを買わなくても」とか「今のロボットではまだかんペきな仕事ができ
+ないのだから意味がない」と考える人もいるだろう。しかし、忙しい現代は、ロボットに少しでも家事を負担してもらうことで空いた時間を、他のことに活用したいという人が多いのではないか。私もロボットを利用することによって得られた時間を家族と一緒に楽しみ、充実した生活を送りたいと考えている一人だ。
+--- Bản dịch tiếng Việt của web ---
+A
+Gần đây, tôi đã nhìn thấy Robot có trí tuệ nhân tạo. Nó là con robot không chỉ hoạt động mắt hay mí mắt, mà còn hiểu từ ngữ và trả lời lại. Ngoài ra, những con robot có hình dáng các loài động vật, khi được gọi chúng cũng có thể phản ứng với cử chỉ đáng yêu giống như thật. Nếu có những con robot như thế ở cạnh tôi, có lẽ mỗi ngày tôi đều có thể tận hưởng, trải qua với cảm xúc bình yên.
+Hiệu quả tâm lý của những con robot hình động vật hay hình người được chứng minh cả về mặt khoa học, nghe nói nó được sử dụng ngay cả ở bệnh viện hay các cơ sở dành cho trẻ nhỏ. Giá thành nếu sau này mà giảm, tôi nghĩ cũng muốn mua nó.
+B
+Từ trước tới nay, nếu nhắc đến robot thì đó là robot dùng cho sản xuất là chủ yếu nhưng robot dành cho gia đình, gần đây cũng bắt đầu được bán. Loại thường trông thấy là loại robot hình tròn dọn dẹp sàn nhà tự động nhưng nhờ vào việc tập trung vào một tính năng mà giá đã giảm, người tiêu dùng cũng dễ kiếm mua.
+Cũng có những người suy nghĩ “dù gì cũng không mua robot đắt tiền để dọn nhà” hay “với robot hiện nay thì vì vẫn chưa thể hoàn thành công việc một cách hoàn hảo nên cũng không có ý nghĩa gì”. Tuy nhiên, thời đại bận rộn, với việc được trợ giúp việc nhà bởi robot dù chỉ là ít ỏi thôi, thì chẳng phải là có nhiều người muốn tận dụng thời gian trống của mình cho những việc khác hay sao. Tôi cũng là một người đang suy nghĩ muốn sống cuộc sống đầy đủ và tận hưởng khoảng thời gian có được cùng với gia đình nhờ việc sử dụng robot.
+Tác giả A và B, trình bày như thế nào rằng robot mà bản thân họ muốn là loại như thế nào?
+1: A và B cùng bày tỏ là robot nhiều tính năng và giá rẻ
+2: A và B cùng bày tỏ là robot giống như có thể đi chơi cùng gia đình
+3: A bày tỏ là loại robot có thể hiểu được cảm xúc của con người, B thì bày tỏ robot giúp anh ta công việc nhà khó khăn
+4: A bày tỏ là loại robot có thể khiến họ có sự gắn kết với con tim, B thì bày tỏ là loại robot trợ giúp được công việc nhà
+Tác giả A và B thì loại robot nào cũng muốn nhưng lý do điểm chung đó là gì?
+1: Vì muốn tận hưởng cuộc sống
+2: Vì muốn có nhiều thời gian rảnh
+3: Vì giá đã thấp hơn trước
+4: Vì muốn sống được áp dụng công nghệ tân tiến nhất
+--- Câu 69 ---
+Câu đề: AとBの筆者は、自身が欲しいロボットはどのようなものだと述べているか。
+  1. AもBも、多機能で値段が安いロボットだと述べている。
+  2. AもBも、家庭で一緒に遊べるようなロボットだと述べている。
+  3. Aは人間の気持ちが理解できるロボットだと述べ、Bは面倒な仕事をしてくれるロボットだと述べている。
+  4. Aは心のふれ合いを感じさせてくれるロボットだと述べ、Bは家事を助けてくれるロボットだと述べている
+ĐÁP ÁN CHÍNH THỨC: 4 (Aは心のふれ合いを感じさせてくれるロボットだと述べ、Bは家事を助けてくれるロボットだと述べている)
+Web dịch câu hỏi: A: muốn robot hiểu được cảm xúc con người; B: muốn robot làm giúp việc phiền phức (đáp án đề).
+Web lời giải ngắn: Đáp án đúng là ④: Aは心のふれ合いを感じさせてくれるロボットだと述べ、Bは家事を助けてくれる ロボットだと述べている. Chọn 4: Aは人間の気持ちが理解できるロボットだと述べ、Bは面倒な仕事をしてくれるロボットだと述べている.
+--- Câu 70 ---
+Câu đề: AとBの筆者はどちらもロボットを欲しがっているが、その共通する理由は何か。
+  1. 生活を楽しみたいから。
+  2. 時間に余裕が欲しいから。
+  3. 以前より価格が下がったから。
+  4. 最新技術を取り入れた生活をしたいから。
+ĐÁP ÁN CHÍNH THỨC: 1 (生活を楽しみたいから。)
+Web dịch câu hỏi: Lý do chung khiến cả hai muốn robot: muốn tận hưởng cuộc sống.
+Web lời giải ngắn: Đáp án đúng là ①: 生活を楽しみたいから。. Chọn 1: 生活を楽しみたいから.
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+以下は、目標に向かう姿勢について、ある将棋のプロが書いた文章である。勝った将棋と負けた将棋。どちらがより忘れられないかと問われれば—どちらもあまり覚えていない。
+勝った喜び、負けた悔しさともに体内に残らない。必要でないと感じられることはどんどん忘れていってしまう性質なのだ。
+もちろん、何年の誰との将棋について語らなければならないということがあれば、記憶の糸口さ
+え見つかれば、いつか対戦したそのとき手順をスラスラと思い出すことができる。
+しかし、通常はそんなことはしない。それを思い返したところで、先へとつながるものだとは思えな
+いからだ。
+必要なのは、前に進んでいくこと、そのための歩みを刻んでいくことだ。これからの道のりも長い。それを進んでいくために必要とされるのは、マラソン選手のような意識と
+でもいうのだろうか。一気にダッシュするのではなく、瞬間的に最高スピードを出そうとするのでもなく、正確にラップを刻んでいくことだ。1キロを4分で走るとしたら、次の1キロも、そのまた次の1キロも・・・と、同じようにラップを刻むこと。それを意識的に続けていくことだ。
+それには、<u>「長い距離をずっと走り続けねばならない」と考えるのではなく</u>、すぐそこの、あの角ま
+でを目標に、そこまではとりあえず走ってみようといった小さな目標を定めながら走るのがいいと思う。
+ゴールまであと 200 キロあると言われたら、たいていの人はイヤになる。走るのをやめてしまうだ
+ろう。しかし、あと1キロだけ、あと1キロ走れば・・・と思えば続けられる。この1キロ、今度の1キロ・・・と繰り返すうちに気がついたら200キロになっていることもあるだろう。そうなっていることを目指したい。
+歩けない距離は走れない、という話を聞いたこともある。なるほど、たしかにそうだと思った。歩け
+るかどうかは、スピードとか記録とかの前にベースとなる最低限の保証だ。まずはその距離を歩いてみる。そこで無理だと思うなら、走るなど到底できないことだ。他の誰かが隣を駆け抜けていったとしても、自分には無理なことなのだ。だから、まずは歩いてみる。そして、歩けそうならば走ってみる。急ぐ必要はない。同じペースでラップを刻みながら行けばいい。それは、無理をしないことだ。自然にできることを続けていくという健全さなのだ。
+(羽生善治『直感力』による)
+(注1) 糸口:きっかけ (注2) 手順:ここでは、試合の進み方
+(注3) 歩みを刻む:ここでは、一歩を確実に進める
+(注4) ラップを刻む:ここでは、一定の距離を同じスピードで走る
+(注5) ベース:土台 (注6) 健全さ:ここでは、当たり前で、いいこと
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là một bài văn được viết bởi một người chơi cờ tướng chuyên nghiệp về thái độ hướng đến mục tiêu.
+Chơi cờ tướng thắng và chơi cờ tướng rồi bị thua. Nếu được hỏi cái nào khó có thể quên được hơn thì cái nào tôi cũng không nhớ lắm. Niềm vui chiến thắng, hay sự cay cú khi thua cũng đều không còn lại gì/không đọng lại gì trong tôi. Tôi có bản chất là cái việc gì mà mình cảm thấy không cần thiết thì mình sẽ quên đi nhanh chóng.
+Dĩ nhiên, nếu phải kể về chuyện bản thân đã chơi cờ tướng với ai vào năm nào thì chỉ cần tìm thấy manh mối khơi gợi trí nhớ là tôi có thể nhớ ra làu làu về việc mình đã chơi trận đó vào khi nào và về diễn biến trận đấu đã từng chơi lúc đó.
+Tuy nhiên, thông thường thì tôi sẽ không làm như vậy vì dù nghĩ lại cái chuyện đó thì tôi thấy nó chẳng đi đến đâu trong tương lai (chẳng giúp ích gì cho tương lai. Điều cần thiết là việc tiến về . phía trước và xây dựng các bước vững chắc để tiến về phía trước.
+Chặng đường từ giờ đến sau này vẫn còn dài. Việc được cho là cần thiết để tiến bước trên đó có lẽ cũng cần cái gọi là ý thức giống như một vận động viên marathon. Không phải là đâm đầu lao đi một mạch/cắm đầu cắm cổ lao đi, cũng không phải cố đạt tốc độ tối đa trong khoảnh khắc mà cần vạch ra một vòng chạy một cách chính xác.
+Giả sử bạn chạy 1km trong 4 phút thì 1 km tiếp theo, sau đó là 1 km tiếp theo nữa, … bạn cũng cần tạo vòng chạy giống như vậy. Cần phải liên tục duy trì điều đó một cách có ý thức.
+Hơn nữa, thay vì suy nghĩ “mình phải tiếp tục chạy miệt mài một cự ly dài”, tôi nghĩ tốt hơn là nên vừa chạy vừa xác định mục tiêu nhỏ, chẳng hạn như tạm thời mình thử chạy đến ngay chỗ đó, mục tiêu là chạy đến chỗ góc đó...
+Hầu hết mọi người sẽ ngán ngẩm khi bị nói rằng còn 200 km nữa là tới đích rồi. Có lẽ sẽ ngừng chạy mất. Tuy nhiên, nếu nghĩ rằng chỉ còn 1km nữa thôi, chỉ cần chạy 1 km nữa thôi, … nếu suy nghĩ như thế thì có thể tiếp tục. Trong lúc cứ lẩm bẩm lặp đi lặp lại kiểu như là 1km này, 1km tiếp theo này, … thì khi nhận ra có khi đã thấy mình chạy được 200 km rồi. Tôi  muốn nhắm đến việc như thế.
+Tôi cũng từng nghe người ta nói rằng không thể chạy hết một quãng đường mà quãng đường đó không thể đi bộ. Thì ra là vậy, tôi đã nghĩ đúng là như vậy. Bạn có thể đi bộ được hay không là sự đảm bảo tối thiểu trở thành cơ sở/nền tảng trước khi đạt được tốc độ hay kỷ lục.  Đầu tiên, chúng ta thử đi bộ quãng đường đó. Nếu đi bộ thử và thấy mình không thể, thì việc chạy tuyệt đối không thể nào thực hiện được. Ngay cả khi người khác chạy vượt qua bên cạnh bạn thì đối với bản thân bạn, bạn vẫn là không thể. Vì vậy, đầu tiên thử đi bộ. Sau đó, nếu thấy có vẻ chạy được thì hãy chạy thử . Không cần phải vội vàng. Bạn có thể vừa đi vừa vẽ ra một vòng chạy với nhịp độ giống nhau. Bạn không nên quá sức. Đó là sự khỏe mạnh được gọi là duy trì tiếp tục những việc có thể/những việc mình làm được một cách tự nhiên.
+Đối với thi đấu trong quá khứ, tác giả có thái độ như thế nào?
+1: sau khi suy nghĩ lại có thể dẫn đến tiếp theo
+2: cuộc thi đấu mà đã thua thì không nên suy nghĩ lại
+3: chỉ suy xét lại sự cạnh tranh mà có ích
+4: nếu không cần thiết thì không cân nhắc lại
+Không suy nghĩ “Phải tiếp tục chạy những quãng đường dài”, lí do cho điều đó là gì?
+1: việc chạy có thể cảm nhận được niềm vui
+2: vì như thế thì mình sẽ dễ dàng tiếp tục chạy đến đích
+3: vì không trở nên bất an khi chạy
+4: vì có thể tiếp tục chạy với tốc độ như nhau
+Điều tác giả muốn nói nhất trong đoạn văn này là gì?
+1: duy trì tiếp tục phạm vi mà bản thân có thể và tiến lên phía trước là rất quan trọng
+2: ngay cả những việc không thể, nếu cố gắng hết sức mình thì lúc nào đó cũng có thể thành công
+3: mục tiêu dù nhỏ thì vẫn có thể tiến lên phía trước nhờ việc tìm kiếm nó
+4: trước khi lập mục tiêu, việc biết được năng lực của bản thân là quan trọng
+--- Câu 71 ---
+Câu đề: 過去の対戦に対して、筆者はどのような態度をとっているか。
+  1. 思い返して次につなげる。
+  2. 負けた対戦は思い返さない。
+  3. 役に立つ対戦だけを思い返す。
+  4. 必要がなければ思い返さない。
+ĐÁP ÁN CHÍNH THỨC: 4 (必要がなければ思い返さない。)
+Web dịch câu hỏi: Với các trận đấu trong quá khứ, tác giả nhìn lại để nối tiếp cho lần sau.
+Web lời giải ngắn: Đáp án đúng là ④: 必要がなければ思い返さない。. Chọn 4: 必要がなければ思い返さない.
+--- Câu 72 ---
+Câu đề: <u>「長い距離をずっと走り続けねばならない」と考えるのではなく</u>とあるが、その理由は何か。
+  1. 走ることが楽しく感じられるから。
+  2. ゴールまで走り続けやすくなるから。
+  3. 走っているときの不安がなくなるから。
+  4. 同じペースで走り続けることができるから。
+ĐÁP ÁN CHÍNH THỨC: 2 (ゴールまで走り続けやすくなるから。)
+Web dịch câu hỏi: Không nghĩ "phải chạy mãi quãng đường dài" vì như vậy dễ chạy đến đích hơn.
+Web lời giải ngắn: Đáp án đúng là ②: ゴールまで走り続けやすくなるから。. Chọn 2: ゴールまで走り続けやすくなるから.
+--- Câu 73 ---
+Câu đề: この文章で筆者が最も言いたいことは何か。
+  1. できる範囲のことを続け、前に進んでいくことが大切だ。
+  2. できないことでも、必死に頑張ればいつか達成できる。
+  3. 目標は小さくても、それを見つけることで前進できる。
+  4. 目標を立てる前に、自身の能力を知ることが重要だ。
+ĐÁP ÁN CHÍNH THỨC: 1 (できる範囲のことを続け、前に進んでいくことが大切だ。)
+Web dịch câu hỏi: Ý chính: quan trọng là tiếp tục làm điều trong khả năng và tiến lên.
+Web lời giải ngắn: Đáp án đúng là ①: できる範囲のことを続け、前に進んでいくことが大切だ。. Chọn 1: できる範囲のことを続け、前に進んでいくことが大切だ.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 右の内容はデパートの通信販売の案内である。下の問いに対する答えとして最もよいものを、1・2・3・4 から一つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+いずみデパート通信販売ショップガイド
+ご注文 :ご注文は以下の方法からお選びいただけます。・インターネット <u>http://www.izumi-shopping.jp</u>・電話 0121-333-444(通話料無料)・ファックス 0121-333-665(通信料無料)送料
+1回のご注文金額 送料
+5,250円(税込)以上の場合 全国どこでも送料無料5,250円(税込)未満の場合 350円
+・複数のお届け先に商品を発送することもできます〔一件あたりのお届け商品が5,250円(税込)未満となった場合、お届け先ごとに送料 350円が必要になります。〕お届け:ご注文受付後、2~5日でお届けします。以下をご指定いただくことができます。(手数料無料)・お届け先・・・ご自宅 /指定のお届け先・お届け日・・・ご注文日の 6日後から30日後まで・お届け時間帯・・・午前中 /12~18時 /18~21時お支払い:ご注文時に以下の方法の中からご指定ください。クレジットカード /現金振り込み (手数料無料) /代金引換*(手数料 300円)
+*商品お届け時に代金と手数料をお支払いください。返品・交換
+返品・交換をご希望のお客様は、返品・交換係にまずご連絡ください。ご連絡は、商品到着後 14日以内にお願いします。
+商品を返送する際には、商品と一緒に納品書を返送してください。納品書の返品理由欄には、返品理由をご記入ください。
+なお、お客様のご都合による返品・交換の場合、返送料はお客様負担となります。
+商品代金の返金は商品の到着確認後となりますので、2週間前後お時間をいただきます。お支払いにクレジットカードをご利用の場合、翌月または翌々月になる場合もございますので、ご了承ください。連絡先 0121-333-555 (通話料無料)返送先 000-123 やなぎ市北町 5- いずみデパート 返品・交換係
+--- Bản dịch tiếng Việt của web ---
+khi mua sản phẩm, không cần trả tiền hoa hồng và phí vận chuyển là ai trong 4 người dưới đây?
+Việc phải chú ý với người muốn trả hàng, đổi hàng là gì?
+1: liên lạc trước hoặc ngay sau khi trả hàng
+2: trả hàng sẽ thực hiện trong vòng 14 ngày sau khi hàng đến
+3: sản phẩm sẽ hoàn trả cùng với phiếu giao hàng đã ghi lý do trả hàng
+4: phí vận chuyển trở lại chính bạn sẽ đóng không liên quan đến lý do đổi trả hàng
+Cửa hàng bách hóa Izumi
+Đặt hàng: Đặt hàng sẽ chọn từ các cách dưới đây
+Internet / http://www.izumi-shoppong.jp
+Phí vận chuyển
+Có thể vận chuyển các mặt hàng đến nhiều địa (trường hợp sản phẩm trong 1 lần chưa đạt 5250 yên (đã bao gồm thuế) thì cần thiết nộp 350 yên phí vận chuyển với mỗi địa chỉ gửi đến)
+Gửi đến: sau khi tiếp nhận đặt hàng, sẽ vận chuyển từ 2-5 ngày)
+Có thể xác định dưới đây (miễn phí phí vận chuyển)
+Địa chỉ gửi đến … địa chỉ nhà người đặt / địa chỉ gửi được chỉ định
+Ngày gửi đến … sau ngày đặt hàng từ 6 đến 30 ngày
+Khung giờ đến … Trong buổi sáng / 12 -18h / 18 – 21h
+Thanh toán: hãy xác định trong các cách thức dưới đây khi đặt hàng
+Thẻ tín dụng / thanh toán tiền mặt (không mất phí thu hộ) / thanh toán khi nhận hàng – ship COD (phí thu hộ 300 yên)
+Hãy thanh toán phí thu hồ và tiền hàng khi hàng đến
+Trả hàng – đổi hàng
+Những khách mong muốn trả hàng – đổi hàng đầu tiên hãy liên lạc người phụ trách đổi – trả hàng. Việc liên lạc trong vòng 14 ngày sau ngày hàng đến.
+Khi trả hàng, hãy gửi trả lại phiếu giao hàng cùng với sản phẩm. Cột lý do trả hàng ở phiếu giao hàng, hãy viết lý do trả hàng. Ngoài ra, trường hợp trả hàng là nguyên nhân do khách hàng thì phí vận chuyển lại sẽ do khách hàng chịu.
+Chi phí hàng trả lại sẽ được xác nhận sau khi hàng đến, thời gian sẽ là 2 tuần sau. Trường hợp sử dụng thẻ tín dụng cho việc thanh toán là tháng sau đó, hoặc cũng có những trường hợp tháng sau đó nữa nên mong quý khách hiểu cho.
+--- Câu 74 ---
+Câu đề: 商品を購入する際に、送料と手数料を払わなくてもいいのは次の4人のうち誰か。
+____
+一回の注金額
+名前 届け先数 届け先/日時 支払方法
+(税込)
+____
+ヘサル 3,150円 1 指定する 現金振り込み
+____
+山田 4,200円 1 指定しない クレジットカード
+____
+ジョンソン 6,300円 1 指定する 現金振り込み
+____
+シン 10,500円 1 指定しない 代金引換
+____
+  1. へサルさん
+  2. 山田さん
+  3. ジョンソンさん
+  4. シンさん
+ĐÁP ÁN CHÍNH THỨC: 3 (ジョンソンさん)
+Web dịch câu hỏi: Người không phải trả phí vận chuyển và phí xử lý: người có điều kiện đơn hàng và thanh toán phù hợp trong bảng (đáp án đề).
+Web lời giải ngắn: Đáp án đúng là ③: ジョンソンさん. Chọn 3 (đối chiếu bảng phí trong đề gốc).
+--- Câu 75 ---
+Câu đề: 返品・交換をしたい人が注意しなければならないことはどれか。
+  1. 連絡は、商品を返送する前か返送直後にする。
+  2. 返送は、商品到着後14日以内に行う。
+  3. 商品は、返品理由を書いた納品書と一緒に返送する。
+  4. 返送料は、返品・交換理由にかかわらず自身が負担する。
+ĐÁP ÁN CHÍNH THỨC: 3 (商品は、返品理由を書いた納品書と一緒に返送する。)
+Web dịch câu hỏi: Người muốn trả/đổi hàng cần lưu ý: gửi trả trong vòng 14 ngày sau khi hàng đến? (theo đáp án đề chọn 3: gửi cùng phiếu giao hàng ghi lý do).
+Web lời giải ngắn: Đáp án đúng là ③: 商品は、返品理由を書いた納品書と一緒に返送する。. Chọn 3: 商品は、返品理由を書いた納品書と一緒に返送する.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

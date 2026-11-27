@@ -1,0 +1,150 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2016 (n2-2016-12)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・ 4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)「ルール」はなぜあるのでしょうか?
+スポーツを理解するために最初に確認しておきますが、「スポーツは人間が楽しむためのもの」です。これが出発点です。決して「世の中に無ければならないモノ」でもなければ、生きるためにどうしても「必要なモノ」でもありませんが、楽しむためのモノであり、その「スポーツで楽しむ」ために「ルール」があるのです。
+そして、ルールのもとで勝敗を競いますが、このことが楽しくないのであれば、スポーツをする価値はありません。
+(高峰修『スポーツ教養入門』による)
+--- Bản dịch tiếng Việt của web ---
+Tại sao lại có「Quy tắc」?
+Để hiểu được thể thao là gì thì tôi muốn xác nhận vs các bạn đầu tiên một điều rằng. “Thể thao là để con người được vui vẻ”. Cái này chính là điểm xuất phát. Dù thế nào thì nó không phải là thứ “ không thể không có trong thế giới này” và cũng chẳng phải là “thứ cần thiết” bằng mọi giá phải có để sống nhưng đó chính là thứ để cho chúng ta vui vẻ tận hưởng, và để chúng ta vui chơi bằng thứ thể thao đó thành ra phải có 「Quy tắc」(luật chơi) .
+Và chúng ta cạnh tranh thắng thua vs nhau dựa trên những quy tắc. Nếu điều này không thú vị thì việc chơi thể thao không còn có giá trị, tác dụng.
+--- Câu 55 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. ルールのないスポーツにも価値がある。
+  2. ルールはスポーツで楽しむためのものだ。
+  3. スポーツはルールを理解してから始めるべきだ。
+  4. スポーツを通して、ルールの重要さが理解できる。
+ĐÁP ÁN CHÍNH THỨC: 2 (ルールはスポーツで楽しむためのものだ。)
+Web dịch câu hỏi: 55. Câu nào đúng với suy nghĩ của tác giả
+Web lời giải ngắn: Đáp án đúng là ②: Quy tắc là thứ để chúng ta vui chơi thể thao..
+Web dịch phương án: 1. Trong thể thao không có quy tắc vẫn có giá trị. | 2. Quy tắc là thứ để chúng ta vui chơi thể thao. | 3. Thể thao thì nên bắt đầu chơi khi đã hiểu quy tắc. | 4. Thông qua thể thao chúng ta có thể lý giải được độ quan trọng của quy tắc.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)以下は、ある会社の社内文書である。
+平成28年1月12日
+社員各位
+総務課長
+暖房使用についてのお願い
+本格的な冬を迎え、暖房の使用が増加しており、12月の電気代は前月に比べて約30%増となりました。節電のため、室内温度は22度以下に設定するとともに、使用していない場所の暖房を切ること、退社時の切り忘れをなくすことなどを徹底してください。
+また、服装で調整するなど各自で工夫し、暖房に頼りすぎないようご協力をお願いいたします。
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là văn bản nội bộ của một công ty.
+Ngày 12 tháng 1 năm 2016
+Kính gửi các cán bộ nhân viên
+Trưởng phòng tổng vụ
+Thỉnh cầu về việc sử dụng máy sưởi.
+Chúng ta đã đón một mùa đông chính thức, việc sử dụng điều hòa ấm đang tăng lên, tiền điện tháng 12 đã tăng lên 30% so với tháng trước. Để tiết kiệm điện thì cùng với việc thiết đặt nhiệt độ trong phòng luôn để dưới 22 độ, chúng ta hãy thực hiện triệt để các việc như là tắt máy sưởi ở những nơi không sử dụng hay là không được quên tắt máy sưởi khi ra về.
+Hơn nữa, tôi mong mỗi người hãy tự mình cố gắng ví dụ như điều chỉnh trang phục để sao cho không phải phụ thuộc quá nhiều vào điều hòa nóng.
+--- Câu 56 ---
+Câu đề: この文書を書いた、一番の目的は何か。
+  1. 暖房の使用を減らす工夫について意見を求める。
+  2. 暖房を使用せず、服装で調整することを求める。
+  3. 暖房を無駄に使用しないことを求める。
+  4. 暖房の温度を変更しないことを求める。
+ĐÁP ÁN CHÍNH THỨC: 3 (暖房を無駄に使用しないことを求める。)
+Web dịch câu hỏi: 56. Mục đích đầu tiên khi viết văn bản này là điều gì ? (3)
+Web lời giải ngắn: Đáp án đúng là ③: Yêu cầu không sử dụng máy sưởi một cách lãng phí..
+Web dịch phương án: 1. Trưng cầu ý kiến về việc tìm ra phương hướng giảm sử dụng máy sưởi. | 2. Yêu cầu điều chỉnh bằng trang phục, không sử dụng máy sưởi. | 3. Yêu cầu không sử dụng máy sưởi một cách lãng phí. | 4. Yêu cầu không thay đổi nhiệt độ máy sưởi.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)
+実は「やりたいことをやる」ためには、シンプルに間近の目標を達成していくだけで十分だと思います。「いつか大きな仕事を成し遂げたい」と思っていても、実際にそれがどんなものかはわかりようがないし、本当に自分が望んでいるものが何なのかもわかりません。
+それより「目の前のやりたいこと」を見つけ、それに集中できるようなプログラムを組んでいけば、自然に「自分のやっていること」が「自分の望んでいること」に近づいていく可能性が高いような気がします。
+(榊原英資『榊原式スピード思考力』による)
+(注)成し遂げる:達成する
+--- Bản dịch tiếng Việt của web ---
+Thực sự là để “ Làm những điều mình muốn làm” thì tôi nghĩ rằng đơn giản chỉ cần chúng ta đạt được những mục tiêu trước mắt, cận kề là đủ. Mặc dù chúng ta nghĩ rằng “ Đến một lúc nào đó muốn làm được những công việc lớn lao” nhưng thực tế là chúng ta đang không rõ những công việc lớn lao đó là những thứ như thế nào và chúng ta cũng không biết điều mà chúng ta thật sự mong muốn là cái gì.
+Thay vì những điều trên, tôi đã nghiệm ra một điều là nếu có thể lập ra một kế hoạch, chương trình tim ra những diều bản thân muốn làm trước mắt và sao cho có thể tập trung vào nó (目の前のやりたいこと)thì tự nhiên chúng ta có cảm giác cái khả năng “ Việc chúng ta đang làm” đang tiến lại gần “ Điều mà chúng ta đang mong muốn” sẽ cao.
+--- Câu 57 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 「やりたいことをやる」には、大きな目標を立てることが大切だ。
+  2. 「自分の望んでいること」を知れば、今何をすべきかがわかるようになる。
+  3. 「自分のやっていること」が「自分の望んでいること」だと気づくことが大切だ。
+  4. 「目の前のやりたいこと」を続ければ、それが「自分の望んでいること」になり得る。
+ĐÁP ÁN CHÍNH THỨC: 4 (「目の前のやりたいこと」を続ければ、それが「自分の望んでいること」になり得る。)
+Web dịch câu hỏi: 57. Câu nào gần với suy nghĩ của tác giả?
+Web lời giải ngắn: Đáp án đúng là ④: Nếu chúng ta tiếp tục làm “ Việc mình muốn làm trước mắt” thì điều đó sẽ trở thành “ Điều mình đang mong muốn”..
+Web dịch phương án: 1. Cần thiết phải lập ra những mục tiêu to lớn khi “ Làm những việc mình muốn”. | 2. Nếu có thể cho biết “Điều mình đang mong muốn” thì sẽ có thể hiểu được việc mình nên làm bây giờ. | 3. Cần thiết nhận ra “Việc mình đang làm” là “ Điều mình mong muốn”. | 4. Nếu chúng ta tiếp tục làm “ Việc mình muốn làm trước mắt” thì điều đó sẽ trở thành “ Điều mình đang mong muốn”.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)以下は、コーヒー豆の販売会社から届いたはがきである。
+189-6715
+東京都橋谷市南3-15-8-302
+マリア・スミス様
+割引フェアのご案内
+いつも「野田コーヒー」をご愛飲くださいまして、ありがとうございます。
+コーヒー豆を定期購入されているお客様に、お得な割引フェアについてご案内いたします。
+当社ではこの冬、新商品「冬の味わい」を発売します。定期購入をされているお客様には、この商品を15%割引の特別価格でご提供いたします。購入を希望される方は、10月中にご予約ください。
+なお、すでにご案内しておりますとおり、定期購入をされているお客様は、その他の全商品がいつでも10%割引でお求めいただけます。あわせてご利用ください。
+商品の詳細・ご注文方法につきましては、裏面をご覧ください。
+--- Bản dịch tiếng Việt của web ---
+Tokyo – Hashitani – Minami 3-15-8-302
+Gửi chị Maria Smith
+Bản hướng dẫn phiếu giảm giá
+Cảm ơn chị đã luôn yêu thích “Cafe Noda” của chúng tôi. Chúng tôi xin phép hướng dẫn về phiếu giảm giá đặc biệt dành cho những vị khách đang mua định kỳ sản phẩm cafe hạt của chúng tôi.Vào mùa đông này công ty chúng tôi sẽ ra mắt sản phẩm mới “hương vị mùa đông”. Chúng tôi sẽ cung cấp sản phẩm này cho những khách hàng đang mua định kỳ với mức giá ưu đãi giảm 15%. Những khách hàng có nhu cầu mua sản phẩm xin vui lòng đặt trước trong tháng 10.
+Ngoài ra, như chúng tôi đã giới thiệu ở trên thì đối với những khách mua hàng định kỳ khi mua toàn bộ các sản phẩm khác luôn được ưu đãi giảm 10%. Quý khách hãy mua hàng của chúng tôi để nhận được những ưu đãi trên.
+Về chi tiết sản phẩm – cách thức đặt hàng vui lòng tham khảo mặt sau bản hướng dẫn.
+--- Câu 58 ---
+Câu đề: このはがきで紹介されている割引サービスについて正しいものはどれか。
+  1. コーヒー豆を定期購入している人は、10月中だけ「冬の味わい」を 10%割引で買うことができる。
+  2. コーヒー豆を定期購入している人が 10月中に「冬の味わい」を予約すれば、15%割引で買うことができる。
+  3. 「冬の味わい」を 10月中に予約すれば、その他の商品をすべて 15%割引で買うことができる。
+  4. 「冬の味わい」を買った人は、10月中だけその他の商品をすべて 10%割引で買うことができる。
+ĐÁP ÁN CHÍNH THỨC: 2 (コーヒー豆を定期購入している人が 10月中に「冬の味わい」を予約すれば、15%割引で買うことができる。)
+Web dịch câu hỏi: 58. Về dịch vụ giám giá được giới thiệu trong tờ bưu thiếp này thì đáp án nào là phù hợp?
+Web lời giải ngắn: Đáp án đúng là ②: Người đang mua định kỳ sản phẩm cafe hạt nếu đặt trước sản phẩm mới “hương vị mùa đông” trong tháng 10 có thể mua với giá ưu đãi giảm15%..
+Web dịch phương án: 1. Người đang mua định kỳ sản phẩm cafe hạt có thể mua sản phẩm mới “hương vị mùa đông” với giá ưu đãi giảm 10% chỉ trong tháng 10. | 2. Người đang mua định kỳ sản phẩm cafe hạt nếu đặt trước sản phẩm mới “hương vị mùa đông” trong tháng 10 có thể mua với giá ưu đãi giảm15%. | 3. Nếu đặt trước sản phẩm mới “hương vị mùa đông” trong tháng 10 có thể mua tất cả các sản phẩm khác với giá ưu đãi giảm 15%. | 4. Người đã mua sản phẩm “hương vị mùa đông” thì chỉ trong tháng 10 có thể mua tất cả các sản phẩm khác với giá ưu đãi giảm 10%.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)
+どういう日が「いい一日」であるかは人によって異なるだろうが、日記を書き続けることで、自分にとっての「いい一日」というものの構成要件がわかってくる。どうすれば「いい一日」になるかがわかってくるということだ。そうなれば「いい一日」がたまたま訪れるのをただ待つのではなく、「今日」が「いい一日」になるように、「今日はいい一日だった」と日記に書けるように、主体的に行動するようになるだろう。
+(大久保孝治『日常生活の探究―ライフスタイルの社会学』による)
+(注)構成要件:構成するのに必要な条件
+--- Bản dịch tiếng Việt của web ---
+Một ngày như thế nào thì được coi là “ một ngày tốt lành” thì tùy vào mỗi người có lẽ là khác nhau nhưng nhờ vào việc viết nhật ký hàng ngày mà tôi đã hiểu ra đươc yếu tố cần thiết cấu thành nên “ một ngày tốt lành” đối với bản thân mình. Và tôi nhận ra được là làm thế nào để có được “một ngày tốt lành”. Để được như vậy, chúng ta không phải chỉ đơn giản là ngồi đợi cái “ngày tốt lành” đó tình cờ xuất hiện mà chúng ta phải chủ động hành động để sao cho cho ngày hôm nay sẽ trở thành “một ngày tốt lành” và có thể viết vào nhật ký là “ hôm nay đã là một ngày tốt lành”.
+--- Câu 59 ---
+Câu đề: 筆者によると、日記を書き続けるとどうなるか。
+  1. 毎日を「いい一日」にしようとするようになる。
+  2. 毎日が「いい一日」だと思えるようになる。
+  3. 「いい一日」が訪れるのを楽しみにするようになる。
+  4. 「いい一日」をいつまでも忘れないようになる。
+ĐÁP ÁN CHÍNH THỨC: 1 (毎日を「いい一日」にしようとするようになる。)
+Web dịch câu hỏi: 59. Theo tác giả nếu liên tục viết nhật ký sẽ như thế nào?
+Web lời giải ngắn: Đáp án đúng là ①: Giúp chúng ta muốn làm cho mọi ngày đều trở thành “ngày tốt lành”.
+Web dịch phương án: 1. Giúp chúng ta muốn làm cho mọi ngày đều trở thành “ngày tốt lành” | 2. Giúp chúng ta có thể nghĩ mỗi ngày đều là “ ngày tốt lành”. | 3. Giúp chúng ta vui vẻ đợi “ ngày tốt lành” đến. | 4. Giúp chúng ta mãi không quên “ngày tốt lành” đó.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

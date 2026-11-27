@@ -1,0 +1,143 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2023 (n2-2023-12)
+
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・ 3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 14) tiếng Nhật ===
+人間というのは1<u>奇妙な生き物である</u>。自分の力を使って自分の利益になることを行い、それがうまくいけば嬉しいというのは、個体が生き残っていくために当然のことだが、自分の力を使って何かをやって、他者、とりわけ(注1)身近な他者が喜んでくれると、それがまた嬉しい。そういう生き物なのである。これもまた人間の自然であって、ほかの生き物にはあまり例がない。思えば、親が子どもを喜ばせようと、美味しいものを食べさせたり、面白いおもちゃを買いあたえたりすること自体が、この人間的な喜びよう(注2)の典型である。子どもの笑顔を見たい親たちにとって、子どもを守ることそのもの(注3)が子育ての喜びとなる。教師もまた、子どもの喜ぶ姿を見ることを教育の喜びにしている。では、子どもの方はどうなのだろうか。
+子どもたちが周囲から守られて、喜びをあたえられる機会は、昔に比べて圧倒的に増えている。逆に、2<u>何かを任されて、相手を喜ばせる機会や体験</u>を、いまの子どもたちはどれくらい味わっているだろうか。まだ社会全体が貧しくて、子どもが一人の生活者として働かなければ家(注4)が回っていかなかった時代には、子どもたちは否応(注5)なくそうした体験を味わった。子どもが働くのが当然というなかでは、親が誉めてくれるわけでも、喜びをおもてに表してくれるわけでもないのだが、それでも子どものなかには、自分が役立っているという感覚が確実にあって、それが生活者としての子どもの自信となった。(中略)
+しかし、今日のように経済的に豊かな社会になって、生活のほとんどが貨幣でまかなわれる(注6)ようになると、子どもに頼り、子どもに任せる領域(注7)がどんどんと減ってくる。それにつれて、子どもたちは自分の力を使って役立つ機会を失い、結果として子どもは<ひたすら守られる存在>にされてきた。「子どもを守れ」というのは当然のことである。しかしおとなたちが善意で子どもたちを<ひたすら守る>とき、それはかえって子どもたちから、相手に役立ち、相手を喜ばせて喜ぶという人間の自然を奪うことになる。
+(注1) とりわけ:特に
+(注2) 喜びよう:喜び方
+(注3) そのもの:自体
+(注4) 家が回っていかない:ここでは、生活ができない
+(注5) 否応なく:嫌でも嫌でなくても
+(注6) まかなう:ここでは、済ませる
+(注7)領域 : 範囲
+--- Bản dịch tiếng Việt của web ---
+Con người là sinh vật kỳ lạ (chú thích: 奇妙な生き物). Dùng sức mình làm điều có lợi cho bản thân và vui khi thành công là điều đương nhiên để cá thể sinh tồn, nhưng dùng sức mình làm điều gì đó mà người khác, nhất là (chú thích 1) những người gần gũi, vui thì mình lại càng vui. Con người là sinh vật như vậy. Đây cũng là bản tính tự nhiên của con người, ít có ở sinh vật khác. Nghĩ lại, việc cha mẹ cho con ăn món ngon hay mua đồ chơi thú vị để làm con vui chính là điển hình của niềm vui kiểu con người (chú thích 2). Với cha mẹ muốn thấy nụ cười của con, chính việc (chú thích 3) bảo vệ con trở thành niềm vui nuôi dạy. Giáo viên cũng lấy việc nhìn thấy dáng vẻ vui của trẻ làm niềm vui của giáo dục. Vậy còn phía trẻ em thì sao?
+Cơ hội để trẻ được bảo vệ và được cho niềm vui từ xung quanh đã tăng áp đảo so với ngày xưa. Ngược lại, ngày nay trẻ em được trải nghiệm bao nhiêu những cơ hội và trải nghiệm được giao việc gì đó và làm đối phương vui? Thời xã hội còn nghèo, trẻ em không làm việc như một người sinh hoạt thì gia đình không duy trì được (chú thích 4), trẻ em bất kể muốn hay không (chú thích 5) đều phải trải qua những trải nghiệm đó. Trong hoàn cảnh trẻ làm việc là đương nhiên, cha mẹ không khen hay bộc lộ niềm vui ra ngoài, nhưng trong lòng trẻ vẫn chắc chắn có cảm giác mình có ích, và điều đó trở thành sự tự tin của trẻ với tư cách người sinh hoạt. (Lược bỏ)
+Tuy nhiên, trong xã hội giàu có về kinh tế như ngày nay, khi hầu hết sinh hoạt được đáp ứng (chú thích 6) bằng tiền, phạm vi (chú thích 7) dựa vào và giao việc cho trẻ ngày càng giảm. Theo đó, trẻ mất cơ hội dùng sức mình để có ích, và kết quả là trẻ bị biến thành "đối tượng chỉ được bảo vệ". "Hãy bảo vệ trẻ em" là điều đương nhiên. Nhưng khi người lớn với thiện ý chỉ "một mực bảo vệ" trẻ, thì ngược lại điều đó tước đi của trẻ bản tính tự nhiên của con người là có ích cho người khác, làm người khác vui rồi mình cũng vui.
+--- Câu 67 ---
+Câu đề: <u>1奇妙な生き物である</u>とあるが、筆者はなぜそう考えるのか。
+  1. 自分の力で自分の利益になることができれば嬉しいから。
+  2. 自分の喜びより他者の喜びを優先させるから。
+  3. 他者を養うことが自分の利益になることだと思うから。
+  4. 他者を喜ばせることが自分の喜びとなるから。
+ĐÁP ÁN CHÍNH THỨC: 4 (他者を喜ばせることが自分の喜びとなるから。)
+Web dịch câu hỏi: Tác giả nói con người là sinh vật kỳ lạ vì làm người khác vui thì mình cũng vui.
+Web lời giải ngắn: Đáp án đúng là ④: 他者を喜ばせることが自分の喜びとなるから。. Chọn 4: 他者を喜ばせることが自分の喜びとなるから.
+--- Câu 68 ---
+Câu đề: <u>2何かを任されて、相手を喜ばせる機会や体験</u>は、昔の子どもたちにどのような影響をあたえたか。
+  1. 自分が役立っていると実感でき、自信が持てるようになった。
+  2. 自分が働くのが当然だと考えるようになった。
+  3. 生活に役立つ能力が向上していった。
+  4. 周囲から守られなくてもいいと思えるようになった。
+ĐÁP ÁN CHÍNH THỨC: 1 (自分が役立っていると実感でき、自信が持てるようになった。)
+Web dịch câu hỏi: Trước đây, trẻ em được giao việc và làm người khác vui nên cảm thấy mình có ích, từ đó có tự tin.
+Web lời giải ngắn: Đáp án đúng là ①: 自分が役立っていると実感でき、自信が持てるようになった。. Chọn 1: 自分が役立っていると実感でき、自信が持てるようになった.
+--- Câu 69 ---
+Câu đề: 筆者がおとなたちに言いたいことは何か。
+  1. 子ども自身にどうしたら人の役に立てるか考えさせるべきだ。
+  2. 子どもが人の役に立てる機会をなくさないほうがいい。
+  3. 子どもは守られる存在だという考えは誤りだ。
+  4. 親自身が人の役に立っている姿を子どもに見せるべきだ。
+ĐÁP ÁN CHÍNH THỨC: 2 (子どもが人の役に立てる機会をなくさないほうがいい。)
+Web dịch câu hỏi: Tác giả nói nếu người lớn chỉ một mực bảo vệ trẻ thì tước mất cơ hội có ích cho người khác.
+Web lời giải ngắn: Đáp án đúng là ②: 子どもが人の役に立てる機会をなくさないほうがいい。. Chọn 2: 子どもが人の役に立てる機会をなくさないほうがいい.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 右のページは、ある着物レンタル店のホームページに載っている内容である。下の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 15) tiếng Nhật ===
+着物レンタル はなかわ
+着物レンタルのご案内
+着物を着て水森市を観光しませんか。「はなかわ」では、山林店、古寺店、森島店の三つの店で、レンタルの着物をご用意しております。<着物レンタルの流れ>
+1 ご利用になりたい店に電話でご予約ください。
+2 ご予約の日時にご来店になり、お好きな着物にお着替えください。必要な方には
+無料でお手伝いいたします。
+3 お支払いのあと、着物で観光をお楽しみください。
+4 各店の最終返却時間までに借りた店に戻り、当日中に着物をご返却ください
+(翌日返却も可能です。ご希望の方は、<翌日返却について>をお読みください)。<料金(1名様)>
+基本料金:3,500円<割引について>
+・早期予約割引:1週間前までのご予約で基本料金から300円割引します。
+・学生割引:学生の方は基本料金から200円割引します。
+※早期予約割引を使う場合は、学生割引は使えません。<お持ちになる物>
+特にありません。はき物などもセットでお貸しします。<翌日返却について>
+►ご予約時の申し込み
+1,200円の翌日返却料金で、返却時間を翌日の正午までに延長できます。
+►ご来店時の申し込み、またはお出かけ後の変更
+翌日返却料金は1,500円になります。
+お出かけ後の変更の場合は、借りた日の最終返却時間までに借りた店にお電話
+ください。翌日返却料金は、返却の際にお支払いください。
+※ 返却が翌日の正午を過ぎる場合、追加料金1,000円をいただきます。その後は、
+1日遅れるごとに3,000円を請求いたします。<各店の営業・返却時間>
+__
+営業開始時間 最終返却時間
+__
+山林店、古寺店 18時30分
+9時
+森島店 18時
+__
+※電話番号など、詳細はホームページ内の各店のページをご覧ください。
+--- Bản dịch tiếng Việt của web ---
+Thuê kimono Hanakawa. Hướng dẫn thuê kimono. Bạn có muốn mặc kimono đi tham quan thành phố Mizumori không? Tại "Hanakawa", chúng tôi chuẩn bị kimono cho thuê ở ba cửa hàng: Sanrin, Koderа và Morishima.
+<Quy trình thuê kimono> 1 Hãy đặt trước qua điện thoại tại cửa hàng muốn dùng. 2 Đến cửa hàng vào ngày giờ đã đặt và thay kimono yêu thích. Người cần sẽ được hỗ trợ miễn phí. 3 Sau khi thanh toán, hãy thưởng thức chuyến tham quan bằng kimono. 4 Hãy quay lại cửa hàng đã mượn trước giờ trả cuối cùng của mỗi cửa hàng và trả kimono trong ngày (cũng có thể trả vào hôm sau. Ai muốn vậy xin đọc <Về việc trả vào hôm sau>).
+<Giá (1 người)> Giá cơ bản: 3.500 yên. <Về giảm giá> Giảm giá đặt sớm: đặt trước từ 1 tuần trở lên thì giảm 300 yên so với giá cơ bản. Giảm giá sinh viên: sinh viên giảm 200 yên so với giá cơ bản. * Nếu dùng giảm giá đặt sớm thì không dùng được giảm giá sinh viên.
+<Đồ cần mang> Không có gì đặc biệt. Giày dép cũng được cho thuê kèm bộ. <Về việc trả vào hôm sau> Khi đăng ký lúc đặt chỗ: với phí trả hôm sau 1.200 yên, có thể kéo dài giờ trả đến trưa ngày hôm sau. Khi đăng ký lúc đến cửa hàng, hoặc thay đổi sau khi đã ra ngoài: phí trả hôm sau là 1.500 yên. Trường hợp thay đổi sau khi ra ngoài, hãy gọi điện cho cửa hàng đã mượn trước giờ trả cuối cùng của ngày mượn. Phí trả hôm sau xin thanh toán lúc trả. * Nếu quá trưa hôm sau mới trả, thu thêm 1.000 yên. Sau đó mỗi ngày trễ tính 3.000 yên.
+<Giờ mở cửa, giờ trả của các cửa hàng> Giờ mở cửa: 9 giờ. Giờ trả cuối: Sanrin, Kodera: 18 giờ 30; Morishima: 18 giờ. * Số điện thoại và chi tiết xin xem trang của từng cửa hàng trên trang chủ.
+--- Câu 70 ---
+Câu đề: 大学生のリンさんは、2週間後の日曜日に山林店で着物をレンタルしたいと思っている。
+着物は当日中に返却する予定だ。今日、予約をする場合、料金はいくらになるか。
+  1. 3,500円
+  2. 3,500円から200円が割引された金額
+  3. 3,500円から300円が割引された金額
+  4. 3,500円から200円と300円が割引された金額
+ĐÁP ÁN CHÍNH THỨC: 3 (3,500円から300円が割引された金額)
+Web dịch câu hỏi: 2 tuần sau là đặt trước hơn 1 tuần nên giảm 300 yên; sinh viên giảm 200 yên nhưng không dùng chung, chọn mức giảm cao hơn.
+Web lời giải ngắn: Đáp án đúng là ③: 3,500円から300円が割引された金額. Chọn 3: 3,500 yên giảm 300 yên (3.200 yên).
+--- Câu 71 ---
+Câu đề: ローザさんは、今日、森島店で着物を借りた。今日中に返却する予定だったが、店を出た
+あとで翌日返却に変更したくなった。今は14時である。明日の午前中に返却する場合、
+どうすればいいか。
+  1. 今日の18時までに森島店に電話をして、返却の際に1,200円を支払う。
+  2. 今日の18時までに森島店に電話をして、返却の際に1,500円を支払う。
+  3. 今日の18時までに森島店に電話をして、返却の際に1,500円と1,000円を支払う。
+  4. 今日の18時30分までに森島店に電話をして、返却の際に1,500円を支払う。
+ĐÁP ÁN CHÍNH THỨC: 2 (今日の18時までに森島店に電話をして、返却の際に1,500円を支払う。)
+Web dịch câu hỏi: Rosa thuê ở cửa hàng Morishima, thay đổi sau khi ra ngoài: phải gọi điện trước giờ trả cuối cùng (18 giờ) và trả phí hôm sau 1.500 yên.
+Web lời giải ngắn: Đáp án đúng là ②: 今日の18時までに森島店に電話をして、返却の際に1,500円を支払う。. Chọn 2: 今日の18時までに森島店に電話をして、返却の際に1,500円を支払う.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

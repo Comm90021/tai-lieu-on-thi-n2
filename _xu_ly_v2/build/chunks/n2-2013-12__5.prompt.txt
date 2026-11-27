@@ -1,0 +1,179 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2013 (n2-2013-12)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 45 ---
+Câu đề: A 「夏休み、あしたで終わりだね」
+B 「そうだね。でもまだ _____ _____ __★__ _____休みたいよね。」
+  1. ぐらい
+  2. 1週間
+  3. あと
+  4. は
+ĐÁP ÁN CHÍNH THỨC: 1 (ぐらい)
+Web dịch câu hỏi: A: “Kỳ nghỉ hè, ngày mai là sẽ kết thúc nhỉ?”
+B: “Vậy à. Nhưng tôi vẫn muốn nghỉ thêm khoảng 1 tuần nữa”
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 46 ---
+Câu đề: (北川先生へのメールで)
+昨日無事に帰国しました。
+日本滞在中は_____ _____ __★__ _____お世話になり、本当にありがとうございました。
+  1. をはじめ
+  2. 北川先生
+  3. に
+  4. 多くの方々
+ĐÁP ÁN CHÍNH THỨC: 4 (多くの方々)
+Web dịch câu hỏi: (Mail gửi thầy Kitagawa)
+“Hôm qua em đã trở về nước an toàn rồi ạ.
+Trong thời gian ở Nhật, em thực sự cảm ơn thầy vì đã nhận được nhiều sự giúp đỡ từ mọi người, đầu tiên phải kể đến thầy Kitagawa”
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 47 ---
+Câu đề: 私の祖父は、風邪をひいても、「風邪のときはあたたかく_____ _____ __★__ _____と言って病院に行かない。
+  1. に限る
+  2. 早く
+  3. 寝る
+  4. して
+ĐÁP ÁN CHÍNH THỨC: 3 (寝る)
+Web dịch câu hỏi: Ông của tôi dù bị cảm nhưng lại nói là “Khi cảm thì chỉ cần làm cho mình ấm lên rồi ngủ sớm” và không đi đến bệnh viện.
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 48 ---
+Câu đề: 留学中、自分の国のことを聞かれて初めて、今まで_____ _____ __★__ _____ことが多いのに気づいた。
+  1. 思って
+  2. 疑問にすら
+  3. 思っていなかった
+  4. 当たり前だと
+ĐÁP ÁN CHÍNH THỨC: 2 (疑問にすら)
+Web dịch câu hỏi: Khi du học, sau khi tôi bị hỏi về đất nước mình rồi thì tôi mới nhận ra nhiều việc cho đến bây giờ tôi nghĩ nó là đương nhiên, thậm chí đến cả nghi vấn cũng chưa từng nghĩ tới.
+Web lời giải ngắn: Đáp án đúng là ②.
+--- Câu 49 ---
+Câu đề: 彼が描いたライオンの絵は、_____ _____ __★__ _____いる。
+  1. 今にも動き出して
+  2. 近づいてきそうなほど
+  3. 描かれて
+  4. 本物そっくりに
+ĐÁP ÁN CHÍNH THỨC: 4 (本物そっくりに)
+Web dịch câu hỏi: Bức tranh sư tử mà anh ấy vẽ được vẽ như thật đến mức trông như sắp2ef  đang bước đến gần mình.
+Web lời giải ngắn: Đáp án đúng là ④.
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、「（50）」から「（54）」の中に入る最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+以下は、留学生が書いた文章である
+ポケットティッシュ
+今日も新宿駅前でティッシュをもらった。小さな袋の中に10枚ほどのティッシュ
+が入っていて、ポケットなどに入れて持ち歩けるポケットティッシュだ。
+新宿や渋谷などの大きな駅を出て少し歩くと、ポケットティッシュを配っている
+人にあちこちで(（50）)。彼らが配るのは、ティッシュでもあり広告でもある。受け取るティッシュの袋には、旅行会社の名前が印刷されていたり、美容院や居酒屋の広告の紙が入っていたりする。最初は無料で配っているとは知らなかったので、渡されたときは驚いた。
+ティッシュペーパーが日本で使われるようになったのは、1950年代。その十数年
+後、(（51）)が広告宣伝用に配るためのポケットティッシュを開発した。そして、1970年ごろにそれを道で配り始めた会社があり、それ以来、ポケットティッシュを道で配ることが定着していったらしい。
+確かに、ポケットティッシュは優れた宣伝グッズだ。まず、道で直接配るから、歩
+いている人の性別・年齢を見て、渡すことができる。個人情報を集めなくても、宣伝したい相手に宣伝できる効果的な(（52）)。また、ティッシュなら実用的で、ちらしだけよりも受け取ってもらいやすいし、使うたびに広告を見てもらえるという利点もある。
+(（53）)、私はポケットティッシュの広告を見て行動を起こしたことはない。もら
+う広告には全く興味がないが、無料だからついもらってしまい、たまっていく一方だ。だから、帰国したら友達に配りたい。日本文化の一つとして(（54）)。
+--- Bản dịch tiếng Việt của web ---
+Túi giấy nhỏ
+Ngày hôm nay cũng đã nhận gói giấy ăn ở trước nhà ga Shinjuku. Khoảng 10 tờ giấy ăn sẽ được cho vào trong một túi nhỏ, loại giấy này thì có thể cho vào túi quần hoặc túi áo và mang theo bên người.
+Sau khi ra những ga tàu lớn chẳng hạn như ga Shinjuku hay ga Shibuya sẽ bắt gặp ở khắp nơi những người phát những gói giấy ăn. Việc phân phát này vừa là phát giấy ăn song cũng vừa là quảng cáo. Trên những gói giấy mà mọi người được nhận nào là in tên của những công ty du lịch, nào là cho những tờ giấy quảng cáo của bênh viên mỹ phẩm hay những quán nhậu. Đầu tiên vì không biết họ phát miễn phí nên khi được nhận tôi đã rất ngạc nhiên.
+Việc giấy ăn Tissue bắt đầu được sử dụng ở Nhật Bản là vào những năm 1950. Sau nhiều năm sau đó, một công ty nọ đã phát triển gói giấy ăn để phát nhằm sử dụng cho tuyên truyền quảng cáo. Và rồi vào khoảng năm 1970 có công ty đã bắt đầu phát nó, từ đó trở đi, dường như đã định hình việc phát gói giấy ăn trên đường.
+Quả thật, gói giấy ăn là một sản phẩm tuyên truyền tuyệt vời. Đầu tiên, vì phát trực tiếp trên đường nên có thể xem được tuổi tác, giới tính của những người đi bộ rồi mới phát tặng. Dù không thu thập được thông tin cá nhân nhưng có thể nói là phương pháp hiệu quả có thể tuyên truyền cho những người mình muốn tuyên truyền. Hơn nữa, nếu như là giấy ăn thì sẽ có tính sử dụng cao nên sẽ dễ được nhận hơn là chỉ có tờ rơi, nên điểm lợi thế là sẽ được người nhận nhìn vào quảng cáo cứ mỗi khi sử dụng.
+Mặc dù vậy, sẽ không có chuyện sau khi nhìn quảng cáo của gói giấy ăn rồi tôi mới sử dụng. Đối với quảng cáo nhận được thì hoàn toàn tôi sẽ không có sự hứng thú nhưng vì miễn phí nên tôi sẽ vô tư nhận nó và ngày càng nhiều gói giấy tôi tích lại. Vì vậy, sau khi trở về nước thì tôi rất muốn cho lại cho bạn bè. Tôi nghĩ rằng đây sẽ được giới thiệu như một trong những nét văn hóa của Nhật Bản.
+1: bắt gặp, gặp gỡ
+2: đã tình cờ gặp gỡ hả
+3: thỉnh thoảng sẽ bắt gặp
+4: lẽ ra thì sẽ bắt gặp nhưng lại không
+1: công ty đó
+2: công ty nọ
+3: công ty của họ
+4: công ty như này
+1: nên
+2: có thể nói là phương pháp
+3: có thể trở thành phương pháp
+4: chính là phương pháp
+1: thay vào đó
+2: tóm lại
+3: theo đó, theo như…
+4: dù vây, dẫu vậy thì
+1: đó là lí do / nghĩa là
+2: vì được giới thiệu
+3: tôi nghĩ sẽ giới thiệu
+4: tôi nghĩ việc được giới thiệu
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 出会う
+  2. 出会ったのか
+  3. 出会うこともあった
+  4. 出会うはずだった
+ĐÁP ÁN CHÍNH THỨC: 1 (出会う)
+Web dịch câu hỏi: Chỗ trống 50 trong câu chuyện gặp gỡ: dạng "gặp" ở thì hiện tại.
+Web lời giải ngắn: Đáp án đúng là ①: 出会う. 出会う. Chọn 1.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. その会社
+  2. ある会社
+  3. 彼らの会社
+  4. こういう会社
+ĐÁP ÁN CHÍNH THỨC: 2 (ある会社)
+Web dịch câu hỏi: Chỉ một công ty chưa xác định được giới thiệu lần đầu.
+Web lời giải ngắn: Đáp án đúng là ②: ある会社. ある会社: một công ty nào đó. Chọn 2.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 方法にするべきだ
+  2. 方法だと言える
+  3. 方法になりかねない
+  4. 方法があるに違いない
+ĐÁP ÁN CHÍNH THỨC: 2 (方法だと言える)
+Web dịch câu hỏi: Kết câu nhận định về phương pháp.
+Web lời giải ngắn: Đáp án đúng là ②: 方法だと言える. 方法だと言える: có thể nói là phương pháp. Chọn 2.
+--- Câu 53 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. むしろ
+  2. 要するに
+  3. したがって
+  4. とはいえ
+ĐÁP ÁN CHÍNH THỨC: 4 (とはいえ)
+Web dịch câu hỏi: Nối ý nhượng bộ: "tuy nói vậy".
+Web lời giải ngắn: Đáp án đúng là ④: とはいえ. とはいえ: tuy vậy. Chọn 4.
+--- Câu 54 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 紹介されたわけだ
+  2. ご紹介したからだ
+  3. 紹介しようと思う
+  4. 紹介されるのだと思う<u>読解</u>
+ĐÁP ÁN CHÍNH THỨC: 3 (紹介しようと思う)
+Web dịch câu hỏi: Cuối bài: ý định giới thiệu.
+Web lời giải ngắn: Đáp án đúng là ③: 紹介しようと思う. 紹介しようと思う: tôi định giới thiệu. Chọn 3.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

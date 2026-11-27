@@ -1,0 +1,165 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2020 (n2-2020-12)
+
+##### Mondai 7: 文の文法1 / Ngữ pháp: chọn hình thức đúng
+Lời dẫn: 次の文の( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 31 ---
+Câu đề: 明日、海外に留学中の友人が1年( )帰国する。会って話を聞くのが楽しみだ。
+  1. おきに
+  2. たびに
+  3. ぶりに
+  4. いちに
+ĐÁP ÁN CHÍNH THỨC: 3 (ぶりに)
+Web dịch câu hỏi: Ngày mai, người bạn đang du học sẽ về nước sau tròn 1 năm. Tôi đang mong đợi để nghe những câu chuyện khi gặp.
+Web lời giải ngắn: Đáp án đúng là ③: cách sau bao nhiêu năm mới lại làm lại việc gì.
+Web dịch phương án: 1. cứ cách | 2. cứ mỗi | 3. cách sau bao nhiêu năm mới lại làm lại việc gì | 4. trong khi đang
+--- Câu 32 ---
+Câu đề: 12年間付き合っている彼女に、今年( )結婚を申し込もうと思っている。
+  1. こそ
+  2. さえ
+  3. すら
+  4. のみ
+ĐÁP ÁN CHÍNH THỨC: 1 (こそ)
+Web dịch câu hỏi: Tôi đang nghĩ sẽ đăng ký kết hôn đúng năm nay với người bạn gái mà tôi quen 12 năm
+Web lời giải ngắn: Đáp án đúng là ①: chính.
+Web dịch phương án: 1. chính | 2. ngay cả, thậm chí | 3. thậm chí | 4. chỉ
+--- Câu 33 ---
+Câu đề: 腰が曲がった老人に似ている( )エビは「海老」とも書かれると聞いた。
+  1. ものを
+  2. とともに
+  3. うえで
+  4. ところから
+ĐÁP ÁN CHÍNH THỨC: 4 (ところから)
+Web dịch câu hỏi: Tôi nghe nói con tôm còn được viết là “LÃO HẢI” vì nó giống một ông già còng lưng
+Web lời giải ngắn: Đáp án đúng là ④: vì điểm.
+Web dịch phương án: 1. — | 2. cùng với | 3. — | 4. vì điểm
+--- Câu 34 ---
+Câu đề: 上司:「セミナー会場の準備はどう?順調?」
+部下:「ええ、いすも並べ終わりましたし、( )資料を受付に運ぶだけです。」
+  1. 特に
+  2. あとは
+  3. 少しも
+  4. あまりに
+ĐÁP ÁN CHÍNH THỨC: 2 (あとは)
+Web dịch câu hỏi: Cấp dưới: “Vâng. Ghế ngồi cũng đã xếp xong rồi ạ. Còn lại thì chỉ còn chuyển tài liệu đến quầy lễ tân thôi ạ”
+Web lời giải ngắn: Đáp án đúng là ②: còn lại thì.
+Web dịch phương án: 1. đặc biệt | 2. còn lại thì | 3. một chút cũng không | 4. quá, rất
+--- Câu 35 ---
+Câu đề: このテニスコートの利用料金は2時間1000円で、1時間しかつかわない( )、
+1000円支払わなければならない。
+  1. 場合でも
+  2. 点でも
+  3. 場合には
+  4. 場合では
+ĐÁP ÁN CHÍNH THỨC: 1 (場合でも)
+Web dịch câu hỏi: Phí sử dụng sân tenis này 2 giờ là 1000 yên, ngay cả trường hợp chỉ sử dụng 1h đồng hồ cũng sẽ phải trả 1000 yên.
+Web lời giải ngắn: Đáp án đúng là ①: ngay cả trường hợp.
+Web dịch phương án: 1. ngay cả trường hợp | 2. ngay cả điểm | 3. đối với trường hợp thì | 4. với điểm thì
+--- Câu 36 ---
+Câu đề: 毎日日記を書き続けることは、( )、けっこう難しいことだ。
+  1. 簡単らしいし
+  2. 簡単なようであれば
+  3. 簡単らしくて
+  4. 簡単なようでいて
+ĐÁP ÁN CHÍNH THỨC: 4 (簡単なようでいて)
+Web dịch câu hỏi: Mỗi ngày việc đều đặn viết nhật ký, có vẻ như đơn giản nhưng lại là việc khá là khó
+Web lời giải ngắn: Đáp án đúng là ④: có vẻ như đơn giản.
+Web dịch phương án: 1. — | 2. — | 3. — | 4. có vẻ như đơn giản
+--- Câu 37 ---
+Câu đề: 梅雨に入ってもほとんど雨が降らないので、庭の花が( )心配だ。
+  1. 枯れていないことで
+  2. 枯れてしまわないか
+  3. 枯れていないからと
+  4. 枯れてしようもうのだ。
+ĐÁP ÁN CHÍNH THỨC: 2 (枯れてしまわないか)
+Web dịch câu hỏi: Dù đã vào mùa mưa nhưng trời gần như không mưa nên tôi lo lắng hoa trong vườn có héo hết không?
+Web lời giải ngắn: Đáp án đúng là ②: có héo hết không.
+Web dịch phương án: 1. vì việc không héo | 2. có héo hết không | 3. vì không héo | 4. việc sẽ không héo hết
+--- Câu 38 ---
+Câu đề: 今日は、本当は映画を( )が、雪が降ってきたのでやめた。
+  1. 見に行ってばかりだ
+  2. 見に行ったばかりだ
+  3. 見に行くつもりだった
+  4. 見に行ったつもりだった
+ĐÁP ÁN CHÍNH THỨC: 3 (見に行くつもりだった)
+Web dịch câu hỏi: Hôm nay thực sự đã định đi xem phim nhưng vì trời mưa nên tôi đã hủy
+Web lời giải ngắn: Đáp án đúng là ③: đã định đi xem.
+Web dịch phương án: 1. suốt ngày đi xem | 2. vừa mới đi xem | 3. đã định đi xem | 4. —
+--- Câu 39 ---
+Câu đề: 今回の戦略が有効であったかどうかは、まだ結果が出ていない現時点では( )。
+  1. 判断すべきだ
+  2. 判断しかねる
+  3. 判断したに過ぎない
+  4. 判断ざるを得ない
+ĐÁP ÁN CHÍNH THỨC: 2 (判断しかねる)
+Web dịch câu hỏi: Chiến lược của ngày hôm nay có hiệu quả hay không thể quyết định ở điểm hiện thời mà chưa có kết quả
+Web lời giải ngắn: Đáp án đúng là ②: không thể quyết định.
+Web dịch phương án: 1. nên quyết định | 2. không thể quyết định | 3. chỉ là suy đoán | 4. buộc phải suy đoán
+--- Câu 40 ---
+Câu đề: この馬の絵は本物そっくりに描かれていて( )。
+  1. 走っていたい
+  2. 走っているようだ
+  3. 走り出しそうだ
+  4. 走りだしたがる
+ĐÁP ÁN CHÍNH THỨC: 3 (走り出しそうだ)
+Web dịch câu hỏi: Bức tranh chú ngựa này được vẻ giống hệt con ngựa thật, trông có vẻ như đang sắp chạy ra tới nơi ấy
+Web lời giải ngắn: Đáp án đúng là ③: trông có vẻ như chạy ra.
+Web dịch phương án: 1. muốn chạy | 2. như đang chạy | 3. trông có vẻ như chạy ra | 4. muốn chạy ra
+--- Câu 41 ---
+Câu đề: 私たちが旅館に着くと、従業員たちが笑顔で「ようこそ( )」と挨拶してくれた。
+  1. お越しくださいました
+  2. お伺いしました
+  3. お呼びいただきました
+  4. お迎えしました
+ĐÁP ÁN CHÍNH THỨC: 1 (お越しくださいました)
+Web dịch câu hỏi: Khi chúng tôi đến với nhà trọ kiểu Nhật thì sẽ được những người nhận viên chào “Chào mừng quý khách đã đến” bằng một khuôn mặt cười
+Web lời giải ngắn: Đáp án đúng là ①: đi theo cụm.
+Web dịch phương án: 1. đi theo cụm | 2. — | 3. — | 4. —
+--- Câu 42 ---
+Câu đề: 木村「田中君、アルバイトを探してるんだって?」
+田中「うん、そうなんだ。」
+木村「私が働いている店がアルバイトを募集しているから応募してみない?もちろん田中さんが( )。」
+  1. いいなんで
+  2. よかったっけ
+  3. いいからだよね
+  4. よければだけど
+ĐÁP ÁN CHÍNH THỨC: 4 (よければだけど)
+Web dịch câu hỏi: Kimura: “Cừa hàng mà tôi đang làm tuyển làm thêm nên anh thử ứng tuyển xem? Dĩ nhiên anh Tanaka được thì tốt nhưng…
+Web lời giải ngắn: Đáp án đúng là ④: nếu được thì tốt nhưng….
+Web dịch phương án: 1. — | 2. — | 3. vì tốt đấy nhỉ | 4. nếu được thì tốt nhưng…
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

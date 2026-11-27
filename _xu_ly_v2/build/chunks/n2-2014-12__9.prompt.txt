@@ -1,0 +1,168 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2014 (n2-2014-12)
+
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 下は、ある団体のホームページに載っている海岸清掃活動の参加者募集の案内である。下の問いに対する答えとして最もよいものを、1・2・3・4から1つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+美木海の会
+ご家族で、仲間で、美木の海をきれいにしよう!
+今年も美木市内の海岸の清掃活動を実施します。皆様のご協力をお願いします。
+5月15日(日)9時〜12時
+日時 *雨天中止(中止の場合、ホームページにて当日6時までにお知らせします。)
+お電話でのお問い合わせはご遠慮お願いします。
+実施会場 緑浜海水浴場、白波海水浴場、みなと海浜公園
+原則、中学生以上*小学生以下のお子さんは保護者が一緒の場合に限りご
+参加資格
+参加いただけます。
+「参加方法」
+a. 団体(20名以上)で参加する場合
+下記123をイーメールに書き、4月23日(金)までに事務局へお申し込みください。
+1 代表者氏名および連絡先 2参加希望会場 3参加者の人数
+b. 個人で参加する場合
+事前申し込みは不要です。当日直接会場でお申し込みください。
+同時募集前日と当日の準備・片付けもお手伝いいただく臨時スタッフも同時に募集しています。
+(5月14日13〜15時、および15日8〜15時の両参加できる方に限ります。)ご協力いただける方は4月23日(金)17時までに事務局へお電話でお申し込みください。
+「当日の流れ」
+_ _
+1,受付 2、清掃 3,分別ゴミ袋を受け取る ゴミをひろい 分別スペースにて、 ゴ
+ゴミ袋に入れる ミを分別する_ _
+「注意事項」・けがや急病の場合に備え、健康保険証を忘れずにお持ちください。・長袖シャツと長ズボンでの参加をお勧めします。作業用手袋をお持ちの場合はご持参くだ
+さい。
+・強い日ざしに備え、帽子、タオル、飲み物などをご用意ください。体調管理はご自身で
+お願いいたします。
+・駐車スペースには限りがありますので、できるだけ公共交通期間をご利用ください。
+「美木 海の会」事務局 電話:01-4321-5577
+Eメール:eco-sea@miki-city.com
+<u>聴解</u>
+問題1 では、まず質問を聞いてください。それから話を聞いて、問題用紙の(1)から(4)の中
+から、最もよいものを一つ選んでください。
+1 番
+1 ホテルの予約のへんこう 2 会議室の予約のへんこう
+3 工場へのれんらく 4 しりょうのじゅんび2 番
+1 対象者の年代を変える 2 対象者数を増やす3 質問内容を変える 4 質問のこうもく数を増やす
+3 番
+1 リハーサルをする 2 いしょうを作る3 発表会の会場を見に行く 4 プロから手品の技術を習う
+4 番
+1 窓口に申込書をていしゅつする2 インターネットでしんせいする3 しんせいのじょうけんを確かめる4 窓口に理由書をていしゅつする
+5 番
+1 ニーズ調査を行う 2 試作品の量を見直す
+3 試作品の調理法を見直す 4 試食会のじゅんびをする問題2 では、まず質問を聞いてください。そのあと、問題用紙のせんたくしを読んでください。読む時間があります。それから話を聞いて、問題用紙の(1)から(4)の中から、最もよいものを一つ選んでください。
+1 番
+1 おふろに入るときの手伝いが上手にできない
+2 おとしよりと何を話したらいいか分からない
+3 食事をするときの手伝いが上手にできない
+4 しょくいんとの人間関係がうまくいかない
+2 番
+1 指定されたしりょうを使用していないから2 自分自身の考えをのべているから3 しりょうの内容を正しく理解していないから4 指定された文字数に足りていないから
+3 番
+1 役のイメージに合っていて、えんぎも上手だ2 役のイメージに合っているが、えんぎが下手だ3 役のイメージに合っていないが、えんぎが上手だ4 役のイメージに合っていなくて、えんぎも下手だ
+4 番
+1 自分の記録をこうしんするため2 せいしん力をきたえるため3 病気になりにくい体を作るため4 仲間といっしょに走るため
+5 番
+1 親の個性が反映されていて、いい2 漢字の読み方がむしされていて、よくない3 子どもがいやな思いをするから、よくない4 人に覚えてもらいやすいから、いい
+6 番
+1:若者に働く場所をていきょうするため2:のうさくぶつの生産量を増やすため3:村の人たちのしゅうにゅうを増やすため4:新しいビジネスモデルを示すため
+問題3 では、問題用紙に何も印されていません。この問題は、全体としてどんな内容かを聞く問題です。話の前に質問はありません。まず話を聞いてください。それから、質問とせんたくしを聞いて、
+(1)から(4)の中から、最もよいものを一つ選んでください。
+―メモ―
+____
+1 2 3 4 5
+________
+問題4 では、問題用紙に何も印刷されていません。まず文を聞いてください。それから、それに対する返事を聞いて、(1)から(3)の中から、最もよいものを一つ選んでください。
+―メモ―
+_____
+1 2 3 4 5 6
+__________
+7 8 9 10 11 12
+__________
+問題5 では長めの話を聞きます。この問題には練習はありません。メモをとってもかまいません。1 番、2 番問題用紙に何も印刷されていません。まず話を聞いてください。それから、質問とせんたくしを聞いて、(1)から(4)の中から、最もよいものを一つ選んでください。
+―メモ―
+1 2
+3 番まず話を聞いてください。それから、二つの質問を聞いて、それぞれ問題用紙の(1)から(4)の中から、最もよいものを一つ選んでください。質問1
+1 一つ目の方法 2 二つ目の方法3 三つ目の方法 4 四つ目の方法
+質問2
+1 一つ目の方法 2 二つ目の方法3 三つ目の方法 4 四つ目の方法
+--- Bản dịch tiếng Việt của web ---
+Hãy cùng gia đình, bạn bè dọn dẹp biển Miki nhé! 清掃
+Năm nay chúng tôi cũng sẽ thực hiện các hoạt động dọn bờ biển trong thành phố Miki. Rất mong sự hợp tác của tất cả mọi người.
+“Cách thức tham gia”
+Trường hợp tham gia với nhóm (trên 20 người)
+Hãy viết đủ các mục 1,2,3 dưới đây vào email, nộp cho văn phòng trước ngày 23/4 (Thứ 6)
+1: Địa chỉ liên lạc và tên người đại diện
+2: Địa điểm mong muốn tham gia
+3: Số lượng người tham gia
+Trường hợp cá nhân tham gia
+Không cần thiết phải đăng ký trước. Hãy đăng ký trực tiếp tại địa điểm ngày hôm đó.
+Tuyển dụng đồng thời
+Chúng tôi đồng thời cũng đang tuyển dụng nhân viên thời vụ giúp chuẩn bị, dọn dẹp vào trước ngày hôm đó và hôm đó. (Chỉ giới hạn với những bạn có thể tham gia vào cả hai ngày 14/5, 13-15h và ngày 15 lúc 8-15h). Những bạn hợp tác hãy đăng ký bằng điện thoại đến văn phòng trước 17h (Thứ 6) ngày 23/4.
+“Lịch trong ngày”
+“Các điều khoản chú ý”
+Không quên mang theo bảo hiểm y tế để phòng trường hợp bị thương hay bị bệnh cấp cứu
+Khuyến khích tham gia với trang phục áo sơ mi dài tay và quần dài. Trường hợp có bao tay để làm việc thì hãy tự mang theo nhé.
+Hãy chuẩn bị những thứ chẳng hạn như mũ, khăn, đồ uống để phòng ngày nắng gắt. Mỗi người hãy tự chăm sóc sức khỏe cho bản thân.
+Vì chỗ để xe có hạn nên hãy sử dụng phương tiện giao thông công cộng nhiều nhất có thể.
+74. Hai người オーりゃさん và 山下さん đang muốn trở thành nhân viên thời vụ và tham gia vào hoạt động dọn dẹp bờ biển. Hai người phải làm gì?
+1: Đăng ký bằng E-mail đến ngày 23/4
+2: Đăng ký bằng điện thoại trước 17h ngày 23/4
+3: Đi đến địa điểm trước 13h ngày 14/5 để đăng ký
+4: Đi đến địa điểm trước 8h ngày 15/5 để đăng ký
+75. Việc được thông báo nhất định người tham gia ngày hôm đó sẽ làm khi đến với hoạt động dọn dẹp bờ biển là gì?
+1: tự mang túi đựng rác và mang túi rác sau khi dọn dẹp xong về
+2: mang theo BHYT để phòng khi bị thương
+3: mặc áo sơ mi dài tay và quần dài, tự mang theo bao tay để làm việc
+4: sử dụng phương tiện giao thông công cộng khi đến địa điểm
+--- Câu 74 ---
+Câu đề: オーリャさんと山下さんの二人は臨時スタッフになって、海岸清掃活動に参加したいと思って
+いる。二人はどうしなければならないか。
+  1. 4月23日までEメールで申し込む。
+  2. 4月23日の17時までに電話で申し込む。
+  3. 5月14日の13時までに会場に行って、申し込む。
+  4. 5月15日の8時までに会場に行って、申し込む。
+ĐÁP ÁN CHÍNH THỨC: 2 (4月23日の17時までに電話で申し込む。)
+Web dịch câu hỏi: Olya và Yamashita muốn làm nhân viên tạm thời dọn bờ biển: đăng ký qua điện thoại trước 17 giờ ngày 23/4.
+Web lời giải ngắn: Đáp án đúng là ②: 4月23日の17時までに電話で申し込む。. Chọn 2: 4月23日の17時までに電話で申し込む.
+--- Câu 75 ---
+Câu đề: 海岸清掃活動への参加者が当日必ずするように言われていることはどれか。
+  1. ゴミ袋を持参し、清掃活動後のゴミを持ち帰る。
+  2. けがをしたときのために健康保険証を持参する。
+  3. 長袖シャツと長ズボンを着て、作業用手袋を持参する。
+  4. 会場に来るときに公共交通機関を利用する。
+ĐÁP ÁN CHÍNH THỨC: 2 (けがをしたときのために健康保険証を持参する。)
+Web dịch câu hỏi: Người tham gia hôm đó bắt buộc mang theo thẻ bảo hiểm y tế phòng khi bị thương.
+Web lời giải ngắn: Đáp án đúng là ②: けがをしたときのために健康保険証を持参する。. Chọn 2: けがをしたときのために健康保険証を持参する.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

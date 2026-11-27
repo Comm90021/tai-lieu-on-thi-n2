@@ -1,0 +1,175 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2019 (n2-2019-12)
+
+##### Mondai 1: 漢字読み / Cách đọc Kanji
+Lời dẫn: ____の読み方として最もよいものを1・2・3・4から一つ選びなさい。
+--- Câu 1 ---
+Câu đề: 木村さんは誰に対しても<u>等しく</u>接する人だ。
+  1. やさしく
+  2. ひとしく
+  3. したしく
+  4. きびしく
+ĐÁP ÁN CHÍNH THỨC: 2 (ひとしく)
+Web dịch câu hỏi: Kimura là người đối xử với ai cũng như nhau
+Web lời giải ngắn: Đáp án đúng là ②: tương đương, như nhau, bằng nhau.
+Web dịch phương án: 1. hiền lành, dịu dàng, tinh tế, tốt bụng | 2. tương đương, như nhau, bằng nhau | 3. thân thiết | 4. khắc nghiệt, nghiêm chỉnh
+--- Câu 2 ---
+Câu đề: 石川さんのけがは、<u>軽傷</u>だったらしい。
+  1. けいしょう
+  2. けいそう
+  3. けそう
+  4. けしょう
+ĐÁP ÁN CHÍNH THỨC: 1 (けいしょう)
+Web dịch câu hỏi: Vết thương của Ishikawa có vẻ như là vết thương nhẹ
+Web lời giải ngắn: Đáp án đúng là ①: vết thương nhẹ.
+Web dịch phương án: 1. vết thương nhẹ | 2. — | 3. — | 4. —
+--- Câu 3 ---
+Câu đề: 費用はみんなで<u>負担</u>した。
+  1. ぶんてん
+  2. ふてん
+  3. ぶんたん
+  4. ふたん
+ĐÁP ÁN CHÍNH THỨC: 4 (ふたん)
+Web dịch câu hỏi: Chi phí tất cả mọi người đều chịu
+Web lời giải ngắn: Đáp án đúng là ④: trách nhiệm, chịu (chi phí), gánh vác.
+Web dịch phương án: 1. — | 2. — | 3. — | 4. trách nhiệm, chịu (chi phí), gánh vác
+--- Câu 4 ---
+Câu đề: 湖に<u>映った</u>夕日がきれいだ。
+  1. あたった
+  2. ひかった
+  3. てった
+  4. うつった
+ĐÁP ÁN CHÍNH THỨC: 4 (うつった)
+Web dịch câu hỏi: Hoàng hôn phản chiếu trên hồ rất đẹp
+Web lời giải ngắn: Đáp án đúng là ④: soi (gương), phản ánh.
+Web dịch phương án: 1. tương đương với, trùng với, ứng với | 2. lấp lánh | 3. chiếu (sáng) | 4. soi (gương), phản ánh
+--- Câu 5 ---
+Câu đề: 9月の<u>下旬</u>に旅行に行く予定です。
+  1. げしゅん
+  2. かじゅん
+  3. げじゅん
+  4. かしゅん
+ĐÁP ÁN CHÍNH THỨC: 3 (げじゅん)
+Web dịch câu hỏi: Dự định đi du lịch vào cuối tháng 9
+Web lời giải ngắn: Đáp án đúng là ③: 10 ngày cuối tháng.
+Web dịch phương án: 1. — | 2. — | 3. 10 ngày cuối tháng | 4. —
+##### Mondai 2: 表記 / Viết Kanji / Biểu ký
+Lời dẫn: ____の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。
+--- Câu 6 ---
+Câu đề: その行為は交通ルールに<u>いはん</u>します。
+  1. 偉判
+  2. 偉反
+  3. 違判
+  4. 違反
+ĐÁP ÁN CHÍNH THỨC: 4 (違反)
+Web dịch câu hỏi: Hành vi đó sẽ vi phạm luật lệ giao thông
+Web lời giải ngắn: Đáp án đúng là ④: vi phạm.
+Web dịch phương án: 1. — | 2. — | 3. — | 4. vi phạm
+--- Câu 7 ---
+Câu đề: <u>いさましい</u>声が聞こえてきた。
+  1. 戦ましい
+  2. 勇ましい
+  3. 騒ましい
+  4. 勢ましい
+ĐÁP ÁN CHÍNH THỨC: 2 (勇ましい)
+Web dịch câu hỏi: Nghe thấy giọng mạnh mẽ
+Web lời giải ngắn: Đáp án đúng là ②: dũng mãnh, mạnh mẽ, dũng cảm.
+Web dịch phương án: 1. — | 2. dũng mãnh, mạnh mẽ, dũng cảm | 3. — | 4. —
+--- Câu 8 ---
+Câu đề: その店には<u>ようき</u>な音楽が流れていた。
+  1. 揚起
+  2. 揚気
+  3. 陽気
+  4. 陽起
+ĐÁP ÁN CHÍNH THỨC: 3 (陽気)
+Web dịch câu hỏi: Ở các tiệm đó âm nhạc tươi vui
+Web lời giải ngắn: Đáp án đúng là ③: hồ hởi, cởi mở, tươi vui, thư thái.
+Web dịch phương án: 1. — | 2. — | 3. hồ hởi, cởi mở, tươi vui, thư thái | 4. —
+--- Câu 9 ---
+Câu đề: 楽しみにしていたドラマを<u>みのがして</u>しまった。
+  1. 見逃して
+  2. 見延して
+  3. 見欠して
+  4. 見去して
+ĐÁP ÁN CHÍNH THỨC: 1 (見逃して)
+Web dịch câu hỏi: Tôi đã bỏ mất bộ tập đang theo dõi
+Web lời giải ngắn: Đáp án đúng là ①: bỏ qua, làm ngơ.
+Web dịch phương án: 1. bỏ qua, làm ngơ | 2. — | 3. — | 4. —
+--- Câu 10 ---
+Câu đề: 来月から、道路を<u>かくちょう</u>するための工事が始まる。
+  1. 拡張
+  2. 広張
+  3. 拡長
+  4. 広長
+ĐÁP ÁN CHÍNH THỨC: 1 (拡張)
+Web dịch câu hỏi: Từ tháng sau, sẽ bắt đầu thi công để mở rộng đường xá
+Web lời giải ngắn: Đáp án đúng là ①: mở rộng, giải tỏa.
+Web dịch phương án: 1. mở rộng, giải tỏa | 2. — | 3. — | 4. —
+##### Mondai 3: 語形成 / Tạo từ ghép
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4・から一つ選びなさい。
+--- Câu 11 ---
+Câu đề: この建物は( ) 町長の時代に建てられたものだ。
+  1. 先
+  2. 古
+  3. 前
+  4. 昔
+ĐÁP ÁN CHÍNH THỨC: 3 (前)
+Web dịch câu hỏi: Tòa nhà này được xây vào thời thị trưởng trước
+Web lời giải ngắn: Đáp án đúng là ③: cựu thị trưởng.
+Web dịch phương án: 1. — | 2. — | 3. cựu thị trưởng | 4. —
+--- Câu 12 ---
+Câu đề: 池田さんには何度も助けてもらっているので、今回は頼み( ) 。
+  1. づらい
+  2. わるい
+  3. きつい
+  4. よわい
+ĐÁP ÁN CHÍNH THỨC: 1 (づらい)
+Web dịch câu hỏi: Vì được Ikeda giúp đỡ nhiều lần nên lần này khó nhờ vả được
+Web lời giải ngắn: Đáp án đúng là ①: khó.
+Web dịch phương án: 1. khó | 2. xấu | 3. chật chội, chặt chẽ | 4. yếu đuối, kém cỏi
+--- Câu 13 ---
+Câu đề: この歌の歌詞は政治 ( )が強いように感じられる。
+  1. 香
+  2. 風
+  3. 味
+  4. 色
+ĐÁP ÁN CHÍNH THỨC: 4 (色)
+Web dịch câu hỏi: Ca từ của hát bài này được cảm nhận dường như mang rõ màu sắc chính trị
+Web lời giải ngắn: Đáp án đúng là ④: màu sắc chính trị.
+Web dịch phương án: 1. — | 2. — | 3. — | 4. màu sắc chính trị
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

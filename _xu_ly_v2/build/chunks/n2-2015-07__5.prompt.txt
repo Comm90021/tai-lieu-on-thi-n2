@@ -1,0 +1,169 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2015 (n2-2015-07)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 45 ---
+Câu đề: 優しい子になってほしい。娘の ＿ ＿ ★ ＿ 込めたからだ。
+  1. 優子に
+  2. そういった願いを
+  3. 名前を
+  4. したのは
+ĐÁP ÁN CHÍNH THỨC: 4 (したのは)
+Web dịch câu hỏi: Vì muốn nó trở thành một đứa trẻ ngoan nên việc đặt tên cho đứa con gái cũng đã chứa đựng mong muốn đó.
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 46 ---
+Câu đề: 日本で携帯電話が発売されて約20年。いまや携帯電話は ＿ ＿ ★ ＿ 定着したといえるのではないか。
+  1. に欠かせない
+  2. 道具
+  3. として
+  4. 生活
+ĐÁP ÁN CHÍNH THỨC: 2 (道具)
+Web dịch câu hỏi: Điện thoại di động ở Nhật Bản bắt đầu được bản khoảng 20 năm. Mà bây giờ điện thoại di động chẳng phải có thể nói là đã định hình như là một công cụ không thể thiếu trong cuộc sống.
+Web lời giải ngắn: Đáp án đúng là ②.
+--- Câu 47 ---
+Câu đề: 私は、スケジュール ＿ ＿ ★ ＿ 常に考えながら作業をしている。
+  1. どうすればいいか
+  2. どおりに
+  3. には
+  4. 仕事を進める
+ĐÁP ÁN CHÍNH THỨC: 3 (には)
+Web dịch câu hỏi: Tôi vừa làm việc vừa luôn suy nghĩ nên làm như thế nào để thúc đẩy công việc theo đúng kế hoạch.
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 48 ---
+Câu đề: 筋肉トレーニングを ＿ ＿ ★ ＿ 効果は全く違います。
+  1. 今自分がどこを鍛えているのか
+  2. しているとき
+  3. しないのでは
+  4. 意識するのと
+ĐÁP ÁN CHÍNH THỨC: 4 (意識するのと)
+Web dịch câu hỏi: Khi rèn luyện cơ bắp, hiểu quả sẽ hoàn toàn khác nếu như bạn không biết hiện tại bản thân bạn đang rèn luyện ở đâu
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 49 ---
+Câu đề: 「みるく屋」は、A市に ＿ ＿ ★ ＿ です。
+  1. 有名な
+  2. 住んでいる人なら
+  3. 知らない人はいないくらい
+  4. お菓子屋さん
+ĐÁP ÁN CHÍNH THỨC: 1 (有名な)
+Web dịch câu hỏi: Tiệm Miruku là một cửa hàng bánh kẹo nổi tiếng đến mức không có ai là không biết nếu là những người đang sống ở thành phố A.
+Web lời giải ngắn: Đáp án đúng là ①.
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、「（50）」から「（54）」の中に入る最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+以下は、留学生が書いた文章である。
+「のぼり」
+シルバジョゼ
+それを見たのは、日本に着いた日、空港からホテルへバスで向かっているときだった。高さは（50）。
+青い布に白い字で「夏祭り」と書かれた大きな長方形の旗が道路沿いに一定間隔で何本も立っていたのだ。初めて見る、面白い光景だった。
+このとき、「この旗は何だ?」と思った。しかし、街を歩くと、あちこちに似たような旗があり、それ
+らを見ているうちに、「これは広告だ。」と気づいた。旗にはそれぞれ、「お弁当」、「食べ放題」、「本日特売日」といった短い言葉が書かれている。（51）旗も色が派手で高さがあり、1本でもよく目立つ。そのため自然と目が行く。また、何本か同じ旗が並んで立っていると、まるで一つの大きな看板のように見える。さらに、旗はどこにでも簡単に立てられるから、街のあちこちで（52）。私はこの旗に強い関心を持った。
+（53）、この旗は「のぼり」というそうだ。サイズは縦180センチ、横60センチのものが多い。布の上
+部と片方の端に棒が通してあり、風が吹かなくても見えるようになっている。今の形ののぼりは、600年ぐらい前にはすでにあり、当時は戦いで自分の軍と敵の軍とを見分けるために使われていたらしい。時代は変わり、今はそのような目的で使われることはない。だが、今も、情報を一瞬ではっきりと伝えたいときにのぼりを使うのは _（54）。のぼりの特徴をとらえ、広告に応用した発想に感心した。
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là bài văn của một du học sinh đã viết.
+Nobori
+Ngày mà tôi nhìn thấy nó là ngày tôi đến Nhật, khi tôi đang đi từ sân bay đến khách sạn bằng xe buýt. Chiều cao chắc khoảng tầm 2m. Các lá cờ lớn hình chữ nhật với dòng chữ “Lễ hội mùa hè” đươc viết bằng chữ màu trắng trên nền vải màu xanh, cái nào cũng đứng cách nhau một khoảng cách nhất định dọc theo con đường. Nhìn lần đầu tiên, đó là một cảnh tượng thật thú vị.
+Lúc này, tôi đã nghĩ “Cờ này là cái gì vậy”. Tuy nhiên, khi đi bộ trên đường, đều có những lá cờ giống như vậy ở khắp mọi nơi, trong khi đang nhìn vào chúng, tôi chợt nhận ra “đây là quảng cáo”. Mỗi lá cờ đều được viết các cụm từ ngắn gọn như là “Cơm hộp”, “Buffet”, “Ngày bán hàng siêu rẻ hôm nay”. Lá cờ nào cũng đều cao và màu sắc sặc sỡ, thậm chí chỉ một cái cũng rất nổi bật. Do đó mắt sẽ nhìn theo một cách tự nhiên. Ngoài ra, một số lá cờ giống nhau được xếp thành hàng, có thể thấy nó giống hệt như một bảng hiệu quảng cáo lớn. Hơn nữa, vì những lá cờ cso thể được dựng lên một cách dễ dàng ở bất cứ đâu nên nó được sử dụng ở khắp nơi trên đường phố. Tôi có sự quan tâm mạnh mẽ đến những lá cờ này.
+Sau khi thử tìm hiểu, lá cờ này nghe nói tên là “Nobori”. Hầu hết chúng dài 180 cm và rộng 60 cm. Một cây gậy được luồn qua 1 đầu với đầu phía trên của tấm vải để có thể ngắm nhìn ngay cả khi không có gió. Hình thức hiện tại của Nobori đã tồn tại cách đây khoảng 600 năm, đương thời dường như nó cũng được sử dụng để phân biệt quân địch với quân ta trong chiến tranh. Thời đại thay đổi, hiện nay nó đã không được sử dụng với mục đích như vậy nữa, tuy nhiên, việc sử dụng Nobori khi muốn truyền tải rõ ràng thông tin trong một thời gian ngắn dường như vẫn không thay đổi. Tôi rất ngưỡng mộ ý tưởng ứng dụng Nobori vào quảng cao sau khi nắm bắt được đặc trưng của nó.
+1: có lẽ khoảng 2m
+2: thường nó khoảng 2m không?
+3: nghe bảo rằng khoảng 2m
+4: được cho là khoảng 2m
+1: như này
+2: như kia
+3: nào
+4: ở đó
+1: đang được sử dụng
+2: sử dụng
+3: hãy sử dụng
+4: có thể sử dụng
+1: vì như trên
+2: nói về cờ
+3: tuy nhiên, thế nhưng
+4: sau khi thử tìm hiểu
+1: không phải là không thay đổi
+2: dường như không thay đổi
+3: muốn để nguyên không thay đổi
+4: phải thay đổi
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 2メートルくらいだっただろうか
+  2. 2メートルくらいだったものなのか
+  3. 2メートルくらいだと言われたそうだ
+  4. 2メートルくらいだと思われていたことだ
+ĐÁP ÁN CHÍNH THỨC: 1 (2メートルくらいだっただろうか)
+Web dịch câu hỏi: Chỗ trống 50 là câu nghi vấn về ước lượng chiều cao/ độ dài khoảng 2 mét.
+Web lời giải ngắn: Đáp án đúng là ①: 2メートルくらいだっただろうか. 2メートルくらいだっただろうか: không biết có phải khoảng 2 mét không. Chọn 1.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. このように
+  2. あのように
+  3. どの
+  4. そちらの
+ĐÁP ÁN CHÍNH THỨC: 3 (どの)
+Web dịch câu hỏi: Câu: "○○ cờ nào cũng màu sặc sỡ, cao nên một cái cũng nổi bật" – chỉ toàn thể các lá cờ.
+Web lời giải ngắn: Đáp án đúng là ③: どの. どの旗も: cờ nào cũng. Chọn 3.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 使われている
+  2. 使っていく
+  3. 使おう
+  4. 使わせる
+ĐÁP ÁN CHÍNH THỨC: 1 (使われている)
+Web dịch câu hỏi: Cờ có thể dựng ở bất cứ đâu nên khắp phố đang được sử dụng.
+Web lời giải ngắn: Đáp án đúng là ①: 使われている. 街のあちこちで使われている. Chọn 1.
+--- Câu 53 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 以上から
+  2. 旗といえば
+  3. しかしながら
+  4. 調べてみたところ
+ĐÁP ÁN CHÍNH THỨC: 4 (調べてみたところ)
+Web dịch câu hỏi: Sau khi tò mò về lá cờ, tác giả tìm hiểu và biết tên của nó là "nobori".
+Web lời giải ngắn: Đáp án đúng là ④: 調べてみたところ. 調べてみたところ: khi tìm hiểu thì. Chọn 4.
+--- Câu 54 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 変わらないこともない
+  2. 変わらないようだ
+  3. 変えないでおきたい
+  4. 変えなければならない
+ĐÁP ÁN CHÍNH THỨC: 2 (変わらないようだ)
+Web dịch câu hỏi: Dù thời đại đổi, việc dùng nobori khi muốn truyền thông tin nhanh và rõ vẫn không thay đổi.
+Web lời giải ngắn: Đáp án đúng là ②: 変わらないようだ. 変わらないようだ: có vẻ vẫn không thay đổi. Chọn 2.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

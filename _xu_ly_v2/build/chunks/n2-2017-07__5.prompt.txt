@@ -1,0 +1,159 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2017 (n2-2017-07)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 45 ---
+Câu đề: 良い ＿ ＿ ★ ＿ 増加は期待できない。
+  1. その良さが
+  2. 客に伝わらなければ
+  3. 売り上げの
+  4. 商品やサービスであっても
+ĐÁP ÁN CHÍNH THỨC: 1 (その良さが)
+Web dịch câu hỏi: Sản phẩm hay dịch vụ dù có tốt, nhưng nếu những cái tốt đó không truyền đạt được tới khách hàng, thì không thể kì vọng việc tăng doanh thu.
+Web lời giải ngắn: 4-1-2-3
+--- Câu 46 ---
+Câu đề: 先輩の家にはオルガンがある。5年前に ＿ ＿ ★ ＿ だと言っていた。
+  1. もらったときに
+  2. 一度弾いたきり
+  3. 海外に引っ越した
+  4. 友達からもらったもので
+ĐÁP ÁN CHÍNH THỨC: 4 (友達からもらったもので)
+Web dịch câu hỏi: Có 1 cây đàn Organ ở nhà tiền bối. Anh ấy nói rằng anh ấy nhận nó từ người bạn do bạn chuyển nhà  ra nước ngoài 5 năm trước và anh ấy mới chỉ đánh 1 lần duy nhất từ lúc nhận
+Web lời giải ngắn: 3-4-1-2
+--- Câu 47 ---
+Câu đề: 雑誌か ＿ ＿ ★ ＿ 人との出会いだとインタビューに答えていたのを見て、本当にそうだなと思った。
+  1. 自分にとって
+  2. 何かで
+  3. 人生で一番大切なのは
+  4. 誰かが
+ĐÁP ÁN CHÍNH THỨC: 4 (誰かが)
+Web dịch câu hỏi: Khi xem ai đó trả lời trong cuộc phỏng vấn của 1 tạp chí nào đó, họ cho rằng điều quan trọng nhất trong cuộc đời đó là gặp gỡ ai đó, thì tôi nghĩ rằng thực sự là như vậy sao
+Web lời giải ngắn: 2-4-1-3
+--- Câu 48 ---
+Câu đề: なかなか ＿ ＿ ★ ＿ 行けることになった。
+  1. ようやく
+  2. 行けなかった
+  3. レストランに
+  4. 予約がとれなくて
+ĐÁP ÁN CHÍNH THỨC: 3 (レストランに)
+Web dịch câu hỏi: Vì không đặt được trước nên mãi mà tôi không đến được, nhưng cuối cùng tôi đã đến được nhà hàng
+Web lời giải ngắn: 4-2-3-1
+--- Câu 49 ---
+Câu đề: なぜときどき駅ですれ違う ＿ ＿ ★ ＿ 自分でもよくわからない。
+  1. だけの
+  2. こんなに気になる
+  3. のか
+  4. 彼女のことが
+ĐÁP ÁN CHÍNH THỨC: 2 (こんなに気になる)
+Web dịch câu hỏi: Ngay cả tôi cũng k hiểu dc chính mình là tại sao tôi lại để ý đến cô ấy đến như vậy dù chỉ thỉnh thảng đi lướt qua nhau ở nhà ga.
+Web lời giải ngắn: 1-4-2-3
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、(（50）)から(（54）)の中に入る最もよいものを、1・2・3・ 4から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+高齢化社会におけるスポーツ
+105歳の日本人男性が、陸上競技の100メートルで世界記録を出した。2015年に行われたある陸上の
+世界大会でのことだ。
+「マスターズ」と呼ばれる(（50）)。日本ではまだあまり知られていないが、スポーツをいくつになって
+も楽しむことを目的とした大会で、陸上、水泳、テニスなど様々な競技の大会が世界中で開催されている。陸上の大会では通常5歳ごとに分けられたクラスで同年代と競う。そのため、体力が落ちて若いころのように走れなくても対等に競うことができる。つまり、105歳の男性が出した世界記録は、彼が参加したクラスにおける世界記録(（51）)。
+ある調査によると、マスターズに参加している高齢者は心と体の健康を維持しているという。運動は
+心に活気を生み、記録という目標は生活の中で感じる不安やストレスを少なくするそうだ。 13 / 101
+心も体も元気な高齢者の多い社会は、高齢化社会の一つの理想である。マスターズに参加する高齢者が
+増えれば、この理想に近づくことができる。(（52）)、マスターズの存在が影響を与えるのは、参加者にとどまらない。参加者以外の高齢者も、同年代が記録を目指す姿を目にすることで、体を動かすきっかけや心の活力が得られるに違いない。(（53）)、マスターズが広く知られる必要がある。
+テレビなどで目にする機会が増えるといい。いつまでも心身ともに元気でいられる(（54）)。その社会の
+実現に向けて、マスターズの今後の発展が期待される。
+<u>読解</u>
+--- Bản dịch tiếng Việt của web ---
+Thể thao tại xã hội già hóa dân số
+Một người đàn ông 105 tuổi tại nhật đã ghi vào kỉ lục thế giới ở môn điền kinh 100m. Đây là đại hội điền kinh thế giới được tổ chức vào năm 2015.
+Có 1 đại hội  được gọi là “ Master” ( 2) . Tại Nhật mặc dù vẫn chưa được biết đến lắm, nhưng đại hội này được tổ chưc trên toàn thế giới vs nhiều cuộc thi khác nhau như điền kinh, bơi lội, quần vợt... với mục đích dù bao nhiêu tuổi đi nữa vẫn có thể vui chơi thể thao. Tại đại hội thi đấu này, sẽ thi đấu cùng nhóm tuổi,  ( thứ hạng ) mỗi nhóm tuổi được chia cách nhau thông thường là 5 tuổi. Chính vì vậy, bạn có thể cạnh tranh ngang bằng cho dù thể lực của bạn không thể chạy như thời còn trẻ.
+Tóm lại là, kỷ lục thế giới được thiết lập bởi người đàn ông 105 tuổi là kỉ lục thế giới ở thứ hạng mà ông ấy tham gia. ( 1)
+Theo kết quả điều tra, những người cao tuổi đang tham gia cuộc thi Master này đang duy trì cả sức khỏe tinh thần và thể chất. Vận động mang lại sức sống cho tinh thần và mục tiêu của việc lập kỉ lục là để giảm bớt sự lo lắng và căng thẳng trong cuộc sống. Một xã hội có nhiều người cao tuổi khỏe mạnh cả về thể chất lẫn tinh thần là một trong những điều lí tưởng ở một xã hội dân số già. Nếu số người cao tuổi tham gia giải Master tăng lên thì chúng ta có thể tiến gần với lí tưởng này.
+Hơn nữa, Điều khiến giải Master có sức gây ảnh hưởng đó là không giới hạn người tham gia ( 3)
+Những người cao tuổi mà không tham gia đại hội, họ chắc chắn cũng sẽ có động lực vận động cơ thể và sức sống tinh thần khi nhìn thấy những người tầm tuổi như mình đang tìm nhắm đến mục tiêu lập kỉ lục.
+Để làm dc điều đó, giải Master cần được biết đến rộng rãi. Tôi nghĩ nếu có nhiều cơ hội được xem trên tivi thì tốt. ( 4)
+Đó là một xã hội nơi mà bạn có thể luôn khỏe mạnh cả về thể chất lẫn tinh thần.( 2)
+Sự phát triển trong tương lai của giải Master đang được kỳ vọng sẽ hiện thực hóa được xã hội đó.
+( Làm xong đến đây )
+ĐỌC HIỂU
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 大会はある
+  2. 大会がある
+  3. 大会はあるのか
+  4. 大会があるのか
+ĐÁP ÁN CHÍNH THỨC: 2 (大会がある)
+Web dịch câu hỏi: Câu cuối đoạn nêu ví dụ: "có đại hội".
+Web lời giải ngắn: Đáp án đúng là ②: 大会がある. 大会がある. Chọn 2.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. というわけだ
+  2. と言えないこともない
+  3. というだけではない
+  4. と言ってもいいぐらいだ
+ĐÁP ÁN CHÍNH THỨC: 1 (というわけだ)
+Web dịch câu hỏi: Câu tổng kết nêu kết luận.
+Web lời giải ngắn: Đáp án đúng là ①: というわけだ. というわけだ: tức là, nói cách khác. Chọn 1.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. とすると
+  2. とはいえ
+  3. さらに
+  4. このように
+ĐÁP ÁN CHÍNH THỨC: 3 (さらに)
+Web dịch câu hỏi: Mở đầu câu tổng hợp ý đoạn trên.
+Web lời giải ngắn: Đáp án đúng là ③: さらに. さらに: hơn nữa. Chọn 3.
+--- Câu 53 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. そうやって
+  2. そうなったら
+  3. それでも
+  4. それには
+ĐÁP ÁN CHÍNH THỨC: 4 (それには)
+Web dịch câu hỏi: Nối với câu trước chỉ điều kiện.
+Web lời giải ngắn: Đáp án đúng là ④: それには. それには: để làm điều đó. Chọn 4.
+--- Câu 54 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 社会
+  2. 社会だ
+  3. 社会とは
+  4. 社会だから
+ĐÁP ÁN CHÍNH THỨC: 1 (社会)
+Web dịch câu hỏi: Cuối câu: "xã hội".
+Web lời giải ngắn: Đáp án đúng là ①: 社会. 社会. Chọn 1.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

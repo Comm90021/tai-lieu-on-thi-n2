@@ -1,0 +1,161 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2010 (n2-2010-12)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 45 ---
+Câu đề: (テレビドラマを見ながら)
+弟「このドラマの犯人、誰だと思う?」
+兄「_____ _____ __★__ _____と思うんだけど、ほかの人もみんな怪しいんだよなあ。」
+  1. 中の
+  2. じゃないか
+  3. 誰か
+  4. 三姉妹の
+ĐÁP ÁN CHÍNH THỨC: 3 (誰か)
+WEB CHƯA CÓ BẢN DỊCH câu đề: BẮT BUỘC thêm trường "dich" cho câu này.
+Web lời giải ngắn: (đang xem phim truyền hình)
+Em trai: Tên tội phạm trong bộ phim này anh nghĩ là ai?
+--- Câu 46 ---
+Câu đề: 新しいパソコンが欲しいが、_____ _____ __★__ _____、しばらく様子を見ようと思う。
+  1. 悔しいから
+  2. 新しいのが出たりしたら
+  3. 今慌てて買って
+  4. 何カ月もしないうちに
+ĐÁP ÁN CHÍNH THỨC: 2 (新しいのが出たりしたら)
+Web dịch câu hỏi: Anh trai: anh thì nghĩ chắc là một ai đó trong ba chị em, nhưng mà mọi người cũng đang nghi ngờ của người khác nữa.  (4 – 1 – 3 – 2 )
+Web lời giải ngắn: Tôi muốn có một cái máy tính mới, nhưng nếu bây giờ vội vàng mua rồi bỏ ra khi còn mới mà mấy tháng không sử dụng đến thì sẽ rất phí nên tôi nghĩ tạm thời xem xét tình hình đã.
+( 3 – 4 – 2 – 1)
+Vないうちに: trong lúc chưa (diễn tả ý nghĩa “trong lúc trạng thái nào đó còn chưa diễn ra)
+--- Câu 47 ---
+Câu đề: お互い感情的になっていると、_____ _____ __★__ _____ものだ。
+  1. うまく
+  2. 冷静に話そう
+  3. いかない
+  4. としても
+ĐÁP ÁN CHÍNH THỨC: 1 (うまく)
+Web dịch câu hỏi: 暗くないうちに買い物に行ってこよう。Trong lúc trời chưa tối chúng ta đi mua đồ thôi.
+Web lời giải ngắn: Nếu cả hai bên cùng thể hiện cảm tính của mình thì dẫu có cố gắng nói chuyện một cách bình tĩnh cũng không đi đến đâu cả. (2 – 4 – 1 – 3)
+としても:cho dù dẫu có
+--- Câu 48 ---
+Câu đề: 彼がそんなことをする人間でないことは、あなたが_____ _____ __★__ _____だ。
+  1. はず
+  2. ご存じ
+  3. いちばん
+  4. の
+ĐÁP ÁN CHÍNH THỨC: 4 (の)
+Web dịch câu hỏi: たとえ賛成してくれる人が一人もいないとしても、自分の意見を最後まで主張するつもりだ。Cho dù dẫu không có 1 ai tán thành đi nữa, tôi vẫn quyết bảo vệ ý kiến của mình.
+Web lời giải ngắn: Anh là người hiểu rõ nhất việc cậu ấy không phải là loại người làm những điều như thế.
+--- Câu 49 ---
+Câu đề: 田中監督が選手たちに厳しくするのは、一度は優勝を_____ _____ __★__ _____だ。
+  1. と
+  2. 経験させたい
+  3. からこそ
+  4. 願う
+ĐÁP ÁN CHÍNH THỨC: 4 (願う)
+Web dịch câu hỏi: ( 3 – 2 – 4 – 1)
+Web lời giải ngắn: Việc huấn luyện viên Tanaka nghiêm khắc với các cậu thủ chính là vì ông mong muốn được một lần được nếm trải mùi vị chiến thắng.
+からこそ:chính vì
+これは運じゃない。努力したからこそ成功したんだ。Đây không phải là may rủi. Chính vì đã nỗ lực nên mới thành công đấy.
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、「1」から「5」の中に入る最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+以下は、雑誌のコラムである。
+花粉症とうまく付き合う
+春が訪れ、過ごしやすい季節になりました。しかし最近、(（50）)花粉症に悩まされる人が増え
+ています。春は花粉症の季節でもあるのです。
+花粉症とは何でしょうか。花粉症は花粉に対するアレルギー反応で、アレルギー体質の人は花粉
+症になりやすいといわれています。花粉は体にとって有害なものではありません。
+しかし、花粉症になりやすい人の体に花粉が入ると、体は花粉を侵入者だと思って、花粉に対し
+てガードマンのような働きをする「抗体」を作り出します。この「抗体」が蓄積されて一定の水準になると、花粉を追い出すためにくしゃみや鼻水などのアレルギー症状が現れます。そのくしゃみや鼻水によって花粉を追い出そうとするのです。(（51）)、花粉に対して体が過剰に反応して症状が出る
+のが花粉症というわけです。
+花粉が多く飛ぶ季節を快適に過ごすために、花粉症の人は規則正しい生活をして、体調管理に努
+め、とにかく花粉に接しないようにしなければなりません。外出時には、マスクやメガネで花粉が体に入るのを防ぎ、帰宅時には服に付いた花粉を落としてから、家に(（52）)。
+実は、今花粉症ではない人も、今後症状が現れる可能性があります。花粉症にならないようにするためには、花粉症の人と同じようになるべく花粉に接しないことが重要です。生活空間に花粉を持ち込まないようにしてください。いつ誰が花粉症になっても不思議ではありません。誰も自分には関係がないとは言えないもの、それが(（53）)です。
+花粉症の人もそうではない人も、春は過ごし方に少し(（54）)。
+--- Bản dịch tiếng Việt của web ---
+Mùa xuân ghé cửa, đó là cái thời tiết rất dễ chịu. Tuy nhiên, gần đây số người đang bị chứng dị ứng phấn hoa làm cho khổ sở phiền não ngày càng tăng lên. Mùa xuân cũng được gọi là mùa của chứng dị ứng phấn hoa.
+Vậy dị ứng phấn hoa là cái gì vậy? Dị ứng phấn hoa là sự phản ứng dị ứng đối với phấn hoa, người ta nói người có thể trạng dị ứng sẽ dễ mắc chứng dị ứng phấn hoa. Phấn hoa không phải là thứ gây hại cho cơ thể.  50 – (3)
+Tuy nhiên, tôi nghĩ rằng nếu phấn hoa đi vào trong cơ thể của người dễ bị dị ứng phấn hoa thì cơ thể đó đã bị phấn hoa xâm nhập vào và tạo ra “ kháng thể” hoạt động giống như vệ sĩ chống lại phấn hoa.  Nếu “kháng thể” này được tích trữ và trở thành tiêu chuẩn nhất định sẽ xuất hiện triệu chứng dị ứng như hắt hơi, sổ mũi để đẩy phấn hoa ra. Nhờ sự hắt hơi, sỏ mũi này dường như tống khứ được phấn hoa ra ngoài cơ thể. Như vậy, việc cơ thể có những triệu chứng phản ứng với sự dư thừa của phấn hoa đó được gọi là chứng dị ứng phấn hoa. 51 – (1)
+Để chúng ta có thể trải qua cái mùa ngập tràn phấn hoa này một cách thoải mái thì chúng ta phải sinh hoạt theo một quy chuẩn, cố gắng quản lý trình trạng cơ thể và bằng cách nào đó không để tiếp xúc với phấn hoa. Khi đi ra ngoài phải đeo khẩu trang và kính để phòng phấn hoa vào trong cơ thể, khi trở về phải vào nhà khi đã được phủi hết phấn hoa bám ở trên quần áo. 52 -  (4)
+Thực tế là, ngay cả những người không bị chứng dị ứng phấn hoa sau này cũng có khả năng xuất hiện triệu chứng đó. Để không bị dị ứng phấn hoa thì cần thiết phải cố gắng không tiếp xúc với phấn hoa giống nhưng người đang mắc chứng dị ứng phấn hoa. Cố gắng không để cho phấn hoa bay vào không gian nơi làm việc. Khi nào có ai đó bị mắc chứng dị ứng phấn hoa thì đó không phải là điều kỳ lạ. Không ai có thể nói trước là nó sẽ không bám vào mình, vì nó có thể vào cơ thể mình bất cứ lức nào, đó chính là chứng dị ứng phấn hoa. Người đang mắc cũng như người không mắc chứng dị ứng phấn hoa vào mùa xuân nếu chúng ta chú ý hơn một chút trong cách sinh hoạt thì sẽ thế nào nhỉ. 53 – (3)  54 – (1)
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. そういう
+  2. それの
+  3. この季節に
+  4. この夏に
+ĐÁP ÁN CHÍNH THỨC: 3 (この季節に)
+Web dịch câu hỏi: "Vào mùa này..." chỉ khoảng thời gian đang nói tới.
+Web lời giải ngắn: Đáp án đúng là ③: この季節に. この季節に: vào mùa này. Chọn 3.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. このように
+  2. いっぽうで
+  3. ちなみに
+  4. それどころか
+ĐÁP ÁN CHÍNH THỨC: 1 (このように)
+Web dịch câu hỏi: Mở đầu đoạn kết luận: "Như vậy,".
+Web lời giải ngắn: Đáp án đúng là ①: このように. このように: như vậy. Chọn 1.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 入ってあげるのでしょう
+  2. 入れてあげましょう
+  3. 入れるのでしょう
+  4. 入りましょう
+ĐÁP ÁN CHÍNH THỨC: 4 (入りましょう)
+Web dịch câu hỏi: Rủ người đọc cùng làm.
+Web lời giải ngắn: Đáp án đúng là ④: 入りましょう. 入りましょう: hãy cùng vào nào. Chọn 4.
+--- Câu 53 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 規則
+  2. 有害
+  3. 花粉症
+  4. 抗体
+ĐÁP ÁN CHÍNH THỨC: 3 (花粉症)
+Web dịch câu hỏi: Danh từ chỉ bệnh liên quan mùa phấn hoa.
+Web lời giải ngắn: Đáp án đúng là ③: 花粉症. 花粉症: dị ứng phấn hoa. Chọn 3.
+--- Câu 54 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 気をつけてみたらどうでしょうか
+  2. 気をつけた方がいいのでしょうか
+  3. きをつけているそうです
+  4. 気をつければよかったです
+ĐÁP ÁN CHÍNH THỨC: 1 (気をつけてみたらどうでしょうか)
+Web dịch câu hỏi: Câu kết gợi ý: "thử để ý xem sao".
+Web lời giải ngắn: Đáp án đúng là ①: 気をつけてみたらどうでしょうか. 気をつけてみたらどうでしょうか: thử chú ý xem sao. Chọn 1.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

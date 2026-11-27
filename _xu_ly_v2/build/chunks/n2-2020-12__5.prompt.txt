@@ -1,0 +1,139 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2020 (n2-2020-12)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 43 ---
+Câu đề: 昨日、初めてパンを作ってみた。料理雑誌の ＿ ＿ ★ ＿ 、うまく膨らまなかった。
+  1. のに
+  2. レシピに書いてある
+  3. とおりに
+  4. 作った
+ĐÁP ÁN CHÍNH THỨC: 3 (とおりに)
+Web dịch câu hỏi: Tôi đã thử làm bánh mỳ lần đầu ngày hôm qua. Tôi đã làm theo như những gì viết trong công thức của một tạp chí nấu ăn ấy vậy mà bánh lại không phồng thành công
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 44 ---
+Câu đề: 「10倍がゆ」とは ＿ ＿ ★ ＿ おかゆのことです。
+  1. 作った
+  2. 水で
+  3. 10倍の
+  4. 4 米1に対して
+ĐÁP ÁN CHÍNH THỨC: 2 (水で)
+Web dịch câu hỏi: “Cháo gấp 10” là cháo mà sẽ nấu với nước gấp 10 lần gạo”
+Web lời giải ngắn: Đáp án đúng là ②.
+--- Câu 45 ---
+Câu đề: 私が就職した商社は大手の ＿ ＿ ★ ＿ 新人でも大きな仕事を任せてもらえるので、やりがいがある。
+  1. 決して
+  2. 商社に比べると
+  3. やる気があれば
+  4. 規模は大きくないが
+ĐÁP ÁN CHÍNH THỨC: 4 (規模は大きくないが)
+Web dịch câu hỏi: Công ty mà tôi đã xin việc, so với các ông lớn thì chắc chắn quy mô không lớn đâu nhưng vì được giao những công việc lớn ngay cả với những người mới nên rất đáng làm
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 46 ---
+Câu đề: 彼女は1970年代に活躍したジャンズピアニストで、この人 ＿ ＿ ★ ＿ 大きな存在だった。
+  1. 語れない
+  2. 日本のジャンズは
+  3. 抜きには
+  4. というほど
+ĐÁP ÁN CHÍNH THỨC: 1 (語れない)
+Web dịch câu hỏi: Cô ấy là một nghệ sĩ Piano nổi tiếng vào những năm 1970 là một người có tầm ảnh hướng lớn đến mức thiếu cô này thì nhạc Jazz Nhật Bản sẽ chẳng còn gì để nói
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 47 ---
+Câu đề: 送りものするときは、自分の勝手な ＿ ＿ ★ ＿ 、相手の趣味や都合をよく考えて決めましょう。
+  1. 思い込みだけで
+  2. 喜ばれるどころか
+  3. 迷惑をかけることもあるので
+  4. 品物を選ぶと
+ĐÁP ÁN CHÍNH THỨC: 2 (喜ばれるどころか)
+Web dịch câu hỏi: Khi tặng quà thì hãy chọn mà nghĩ thật kỹ về tình trạng hay sở thích của đối phương vì cũng có nhiều khi chọn quà mà chỉ vì sự tin tưởng ích kỷ của bản thân mà chẳng nhưng không vui đâu, mà con gây khó chịu đấy
+Web lời giải ngắn: Đáp án đúng là ②.
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、「（48）」から「（51）」の中に入る最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+以下は留学生がスピーチのために書いた文章である。ロポット・セラピープリュースタージョン私はロボット工学を専攻しています。将来は医療分野でのロボット活用に関わる仕
+事をするのが夢です。今は「ロボット・セラピー」というものに興味があります。最近、介護の現場で注目されているものですが、みなさん、(（48）) 。
+「ロボット・セラピー」なら聞いたことのある人も多いかもしれません。動物と触
+れ合うことで穏やかな気持ちになり、ストレスが減るなどの医療効果で知られています。しかし、実際に介護施設などで動物を飼おうとすると、アレルギーや世話の問題など、難しい面もあります (（49）) 、マニアル・セラピーに替わるものとして、最近、ロポット・セラピーが注目されるようになりました。
+ロボット・セラピーのロボットには動物型、赤ちゃん型などがあり、それらに共
+通するのはコミュニケーションが可能だということです。どの型のロボットも、感覚機能を持っており、触れ合う人の様子や周囲の状況を判断して、様々な感情を表現することができます。例えば、だっこされたり、なでられたりすると、可愛い声を出して喜んだり、気持ち良さそうな表情をしたりします。こういったロボットとの触れ合いによって、精神的安定やコミュニケーション能力の改善などの効果が (（50）) 。
+私が今学んでいるのはロボット工学の基礎です。将来こういったロボットの研究、
+開発に参加するために、これからも勉強を続けます。そして、医療分野に (（51）) 。
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là bài văn du học sinh viết để phát biểu. Liệu pháp robot. Brewster John
+Tôi chuyên ngành kỹ thuật robot. Ước mơ tương lai là làm công việc liên quan đến ứng dụng robot trong y tế. Hiện giờ tôi quan tâm đến "liệu pháp robot". Gần đây nó được chú ý ở các cơ sở chăm sóc, các bạn có biết không?
+Có lẽ nhiều người từng nghe "liệu pháp động vật". Tiếp xúc với động vật giúp tâm trạng dịu lại, giảm căng thẳng, và được biết đến nhờ hiệu quả y tế. Tuy nhiên, thực tế khi nuôi động vật ở cơ sở chăm sóc cũng có điều khó như dị ứng và việc chăm sóc. Do đó, gần đây liệu pháp robot được chú ý như thứ thay thế liệu pháp động vật.
+Robot dùng trong liệu pháp có loại hình động vật, hình em bé... Điểm chung là có thể giao tiếp. Loại nào cũng có chức năng cảm giác, phán đoán trạng thái người tiếp xúc và hoàn cảnh xung quanh, biểu hiện nhiều cảm xúc. Ví dụ khi được bế, được vuốt ve thì phát ra tiếng dễ thương vui mừng, hoặc có biểu cảm thoải mái. Nhờ tiếp xúc với robot như vậy, nghe nói có thể nhận được hiệu quả như ổn định tinh thần và cải thiện khả năng giao tiếp.
+Điều tôi đang học là nền tảng kỹ thuật robot. Để sau này tham gia nghiên cứu, phát triển robot như vậy, tôi sẽ tiếp tục học. Và tôi muốn có thể đóng góp cho lĩnh vực y tế.
+--- Câu 48 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. ご存知でしょう
+  2. ご存知だと思います
+  3. ご存知でしょうか
+  4. ご存知だと思いますか
+ĐÁP ÁN CHÍNH THỨC: 3 (ご存知でしょうか)
+Web dịch câu hỏi: "Chắc quý vị cũng biết ... không?" – câu hỏi hướng tới người đọc, kết thúc bằng ご存知でしょうか.
+Web lời giải ngắn: Đáp án đúng là ③: ご存知でしょうか. ご存知でしょうか: quý vị có biết không. Chọn 3.
+--- Câu 49 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. そこで
+  2. そのうえ
+  3. それなのに
+  4. そういえば
+ĐÁP ÁN CHÍNH THỨC: 1 (そこで)
+Web dịch câu hỏi: Câu trước nêu vấn đề, câu sau đưa ra cách giải quyết.
+Web lời giải ngắn: Đáp án đúng là ①: そこで. そこで: vì vậy, do đó. Chọn 1.
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 得られる点です
+  2. 得られてもかまいません
+  3. 得られるのだそうです
+  4. 得られなければなりません
+ĐÁP ÁN CHÍNH THỨC: 3 (得られるのだそうです)
+Web dịch câu hỏi: Dùng dạng truyền đạt thông tin nghe được: "nghe nói có thể nhận được".
+Web lời giải ngắn: Đáp án đúng là ③: 得られるのだそうです. 得られるのだそうです: nghe nói có thể nhận được. Chọn 3.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 試してもいいですか
+  2. 試したらいいのでしょうか
+  3. 貢献できるようにしています
+  4. 貢献できるようになりたいです
+ĐÁP ÁN CHÍNH THỨC: 4 (貢献できるようになりたいです)
+Web dịch câu hỏi: Câu kết kiểu phát biểu: "muốn có thể đóng góp".
+Web lời giải ngắn: Đáp án đúng là ④: 貢献できるようになりたいです. 貢献できるようになりたいです: tôi muốn trở nên có thể đóng góp. Chọn 4.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

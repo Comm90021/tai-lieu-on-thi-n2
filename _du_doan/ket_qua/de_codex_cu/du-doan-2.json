@@ -1,0 +1,3159 @@
+{
+  "id": "du-doan-2",
+  "label": "Dự đoán 2",
+  "du_doan": true,
+  "ky": "2026-12",
+  "ghi_chu": "Câu xếp tiếp theo, chia đều cho 3 đề. 問題4: biểu hiện hay ra lại nhất (kiểm chứng ngược 5 kỳ gần nhất: danh sách đứng đầu trúng 40% biểu hiện của đề thật). 問題1–3, 5: tình huống điển hình của 12 kỳ gần nhất.",
+  "status": {
+    "audio": true,
+    "script": true,
+    "answers": true,
+    "vi": true
+  },
+  "mondai": [
+    {
+      "n": 1,
+      "kind": "課題理解",
+      "kind_vi": "Hiểu vấn đề",
+      "intro_audio": "audio/2026-07/m1-intro.mp3",
+      "instr_ja": "問題1では、まず質問を聞いてください。それから話を聞いて、問題用紙の1から4の中から、最もよいものを一つ選んでください。",
+      "items": [
+        {
+          "id": "du-doan-2-m1-1",
+          "no": "1",
+          "audio": "audio/2013-12/m1-1.mp3",
+          "dur": 77.528,
+          "answer_gap": 12.0,
+          "question_ja": "男の学生はこの後、まず何をしなければなりませんか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "事務所で教室使用願の紙をもらう",
+              "vi": "Lấy giấy xin sử dụng phòng học ở văn phòng khoa",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "クラブのミーティングに出席する",
+              "vi": "Tham dự buổi họp câu lạc bộ",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "先生にはんこを押してもらう",
+              "vi": "Xin đóng dấu của thầy/cô",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "女の学生にレシートを渡す",
+              "vi": "Đưa hóa đơn cho bạn nữ",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "大学で女の学生と男の学生が話しています。男の学生はこの後、まず何をしなければなりませんか。",
+              "vi": "Tại trường đại học, một bạn nữ và một bạn nam đang nói chuyện với nhau. Bạn nam sau đây trước tiên phải làm gì?"
+            },
+            {
+              "sp": "女",
+              "ja": "斉藤君、事務所に教室の使用願い出してくれた?",
+              "vi": "Saito này, cậu đã nộp đơn xin sử dụng phòng học ở văn phòng khoa chưa đấy?"
+            },
+            {
+              "sp": "男",
+              "ja": "えつ、使用願い?なんだっけ?",
+              "vi": "Ủa, đơn xin sử dụng phòng học á? Là cái gì thế nhỉ?"
+            },
+            {
+              "sp": "女",
+              "ja": "ほら、周のクラブのミーティングで使う教室よ。結構出席者多いから、大きい教室借りないと。",
+              "vi": "Thì cái phòng học để dùng cho buổi họp câu lạc bộ tuần tới đó mà. Lần này khá đông người tham gia nên phải mượn phòng học lớn chứ."
+            },
+            {
+              "sp": "男",
+              "ja": "ごめん、ごめん。忘れるところだった。えーと、手続きって?",
+              "vi": "Thôi chết, xin lỗi cậu nhé. Tớ suýt nữa thì quên mất. Mà này, thủ tục làm thế nào ấy nhỉ?"
+            },
+            {
+              "sp": "女",
+              "ja": "事務所で用紙をもらってね。申し込む時は、先生のはんこもいるよ。それから斉藤君、新入生歓迎会の準備でお金立て替えてくれてたでしよう?その分返すから、レシートくれる?",
+              "vi": "Cậu ra văn phòng khoa lấy mẫu đơn nhé. Lúc nộp đơn thì cần cả con dấu của thầy cô nữa đấy. À còn nữa, hôm trước Saito ứng tiền ra chuẩn bị cho buổi tiệc chào đón tân sinh viên đúng không? Tớ trả lại tiền đó cho cậu đây, cậu đưa tớ hóa đơn được không?"
+            },
+            {
+              "sp": "男",
+              "ja": "今日は持ってないから、来週のミーティングの時持ってくる。",
+              "vi": "Hôm nay tớ không mang theo rồi, để buổi họp tuần sau tớ mang đến nhé."
+            },
+            {
+              "sp": "ナ",
+              "ja": "男の学生はこの後、まず何をしなければなりませんか。",
+              "vi": "Bạn nam sau đây trước tiên phải làm gì?"
+            }
+          ],
+          "explain_vi": "Đáp án đúng là phương án số 1. Trong đoạn hội thoại, bạn nam hỏi về thủ tục mượn phòng và bạn nữ hướng dẫn bước đầu tiên: 「事務所で用紙をもらってね」 (Cậu ra văn phòng khoa lấy mẫu đơn nhé). Sau đó bạn nữ mới nói bước tiếp theo khi nộp đơn là cần con dấu của giáo viên 「申し込む時は、先生のはんこもいるよ」. Vì vậy, việc cần làm ngay trước mắt chính là ra văn phòng lấy giấy xin phép.",
+          "traps_vi": "Phương án 2: Buổi họp câu lạc bộ là sự kiện diễn ra vào tuần tới chứ không phải việc làm ngay sau cuộc nói chuyện.\nPhương án 3: Việc xin con dấu chỉ làm khi nộp đơn, sau khi đã lấy giấy và điền thông tin.\nPhương án 4: Bạn nam nói hôm nay không mang hóa đơn và hẹn tuần sau mới mang tới (「今日は持ってないから、来週のミーティングの時持ってくる」).",
+          "vocab": [
+            {
+              "w": "使用願い",
+              "r": "しようねがい",
+              "vi": "đơn xin sử dụng"
+            },
+            {
+              "w": "忘れるところだった",
+              "r": "わすれるところだった",
+              "vi": "suýt nữa thì quên"
+            },
+            {
+              "w": "手続き",
+              "r": "てつづき",
+              "vi": "thủ tục"
+            },
+            {
+              "w": "立て替える",
+              "r": "たてかえる",
+              "vi": "trả tiền hộ, ứng tiền trước"
+            },
+            {
+              "w": "新入生歓迎会",
+              "r": "しんにゅうせいかんげいかい",
+              "vi": "tiệc chào đón tân sinh viên"
+            }
+          ],
+          "src": {
+            "id": "n2-2013-12-m1-1",
+            "ky": "2013-12",
+            "label": "12/2013",
+            "n": 1,
+            "no": "1"
+          },
+          "ly_do": "Nghe điển hình 問題1 · truong_hoc · ban_be · su_kien_chuan_bi · lam_gi_truoc (0.304)"
+        },
+        {
+          "id": "du-doan-2-m1-2",
+          "no": "2",
+          "audio": "audio/2024-07/m1-4.mp3",
+          "dur": 89.092,
+          "answer_gap": 8.679,
+          "question_ja": "女の職員はこの後まず、何をしますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "記念品をふくろに入れる",
+              "vi": "Cho quà lưu niệm vào túi",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "かびんをステージの上に運ぶ",
+              "vi": "Bê bình hoa lên sân khấu",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "いすに出席者の名前の紙をはる",
+              "vi": "Dán giấy ghi tên người tham dự lên ghế",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "代表者とあいさつの練習をする",
+              "vi": "Luyện tập chào hỏi với đại diện học sinh",
+              "img": null
+            }
+          ],
+          "answer": 3,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "日本語学校で女の職員と男の課長が話しています。女の職員はこの後まず、何をしますか。",
+              "vi": "Ở trường tiếng Nhật, một nữ nhân viên và nam trưởng phòng đang nói chuyện với nhau. Nữ nhân viên sau đây sẽ làm gì trước tiên?"
+            },
+            {
+              "sp": "女",
+              "ja": "課長、明日の卒業パーティについてですけど、あとは何をしましょうか。",
+              "vi": "Trưởng phòng ơi, về buổi tiệc tốt nghiệp ngày mai thì sau đây cần làm gì nữa ạ?"
+            },
+            {
+              "sp": "男",
+              "ja": "卒業生の皆さんに渡す記念品は袋に入れてくれた?",
+              "vi": "Quà lưu niệm tặng cho các bạn tốt nghiệp em đã cho vào túi chưa?"
+            },
+            {
+              "sp": "女",
+              "ja": "まだ届いていないんですよ。",
+              "vi": "Dạ vẫn chưa được giao đến đâu ạ."
+            },
+            {
+              "sp": "男",
+              "ja": "あ、記念品の納品は3時だったね。あと1時間か⋯⋯それじゃ、会場の入り口の花瓶、あれをステージの上に運んでくれる?",
+              "vi": "À, đồ lưu niệm thì 3 giờ mới giao nhỉ. Còn 1 tiếng nữa cơ à... Vậy thì bình hoa ở lối vào hội trường, em bê cái đó lên sân khấu giúp tôi được không?"
+            },
+            {
+              "sp": "女",
+              "ja": "はい、花瓶ですね。",
+              "vi": "Vâng, bình hoa ạ."
+            },
+            {
+              "sp": "男",
+              "ja": "それと記念品の到着を待ってる間、出席者の名前を書いた紙を椅子に貼ってくれない?そうだ、忘れないうちに言っとくけど明日の朝一番に卒業生代表のグエンさんと挨拶のリハーサルをお願いね。",
+              "vi": "Với lại trong lúc chờ quà lưu niệm đến, em dán giấy ghi tên người tham dự lên ghế giúp tôi nhé? À phải rồi, tiện lúc chưa quên tôi dặn luôn là đầu giờ sáng mai nhờ em tổng duyệt lời chào mừng với bạn Nguyen đại diện học sinh tốt nghiệp nhé."
+            },
+            {
+              "sp": "女",
+              "ja": "はい、わかりました。",
+              "vi": "Vâng, em hiểu rồi ạ."
+            },
+            {
+              "sp": "男",
+              "ja": "あ、花瓶の移動なんだけど、落とすといけないから記念品の準備の後で私と一緒にやりましょうか。",
+              "vi": "À, việc chuyển bình hoa thì lỡ làm rơi vỡ thì nguy hiểm nên sau khi chuẩn bị quà lưu niệm xong tôi sẽ làm cùng em nhé."
+            },
+            {
+              "sp": "女",
+              "ja": "はい。",
+              "vi": "Dạ vâng."
+            },
+            {
+              "sp": "ナ",
+              "ja": "女の職員はこの後まず、何をしますか。",
+              "vi": "Nữ nhân viên sau đây sẽ làm gì trước tiên?"
+            }
+          ],
+          "explain_vi": "Ban đầu nam trưởng phòng định nhờ bê bình hoa, nhưng sau đó đã đổi ý bảo 「花瓶の移動なんだけど、落とすといけないから記念品の準備の後で私と一緒にやりましょうか」 (Bê bình hoa thì sợ rơi vỡ nên để sau khi chuẩn bị quà lưu niệm tôi làm cùng em nhé). Về quà lưu niệm thì 1 tiếng nữa mới giao tới, và trưởng phòng đã dặn 「記念品の到着を待ってる間、出席者の名前を書いた紙を椅子に貼ってくれない?」 (Trong lúc đợi quà lưu niệm đến, em dán giấy ghi tên người tham dự lên ghế giúp tôi nhé). Do đó, việc nữ nhân viên phải làm ngay trước mắt trong lúc chờ đợi là dán giấy tên lên ghế, đáp án đúng là phương án số 3.",
+          "traps_vi": "Phương án 1: Quà lưu niệm 1 tiếng nữa mới giao đến (「記念品の納品は3時だったね。あと1時間か」), nên chưa thể cho vào túi ngay bây giờ.\nPhương án 2: Việc bê bình hoa ban đầu được nhắc đến nhưng trưởng phòng đã đổi ý, để lát nữa sau khi chuẩn bị quà xong hai người sẽ cùng bê vì sợ làm rơi vỡ (「記念品の準備の後で私と一緒にやりましょうか」).\nPhương án 4: Việc luyện tập màn chào hỏi với đại diện tốt nghiệp được giao làm vào sáng sớm ngày mai (「明日の朝一番に卒業生代表のグエンさんと挨拶のリハーサルをお願いね」).",
+          "vocab": [
+            {
+              "w": "記念品",
+              "r": "きねんひん",
+              "vi": "quà lưu niệm"
+            },
+            {
+              "w": "納品",
+              "r": "のうひん",
+              "vi": "việc giao hàng"
+            },
+            {
+              "w": "花瓶",
+              "r": "かびん",
+              "vi": "bình hoa"
+            },
+            {
+              "w": "リハーサル",
+              "r": "リハーサル",
+              "vi": "buổi tổng duyệt, tập dượt"
+            },
+            {
+              "w": "朝一番",
+              "r": "あさいちばん",
+              "vi": "đầu giờ sáng, việc làm đầu tiên vào buổi sáng"
+            }
+          ],
+          "src": {
+            "id": "n2-2024-07-m1-4",
+            "ky": "2024-07",
+            "label": "7/2024",
+            "n": 1,
+            "no": "4"
+          },
+          "ly_do": "Nghe điển hình 問題1 · truong_hoc · cap_tren_cap_duoi · su_kien_chuan_bi · lam_gi_truoc (0.296)"
+        },
+        {
+          "id": "du-doan-2-m1-3",
+          "no": "3",
+          "audio": "audio/2022-07/m1-2.mp3",
+          "dur": 85.819,
+          "answer_gap": 12.0,
+          "question_ja": "男の人はこれからまず何をしなければなりませんか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "前回のアンケートをまとめる",
+              "vi": "Tổng hợp phiếu khảo sát lần trước",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "次会の申し込みの対応をする",
+              "vi": "Xử lý việc đăng ký cho buổi lần tới",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "次回の資料を発行する",
+              "vi": "Phát hành tài liệu cho buổi lần tới",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "前回の参加者のおれいのメールを送る",
+              "vi": "Gửi email cảm ơn đến người tham gia lần trước",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "会社で女の人と男の人が話しています。男の人はこれからまず何をしなければなりませんか。",
+              "vi": "Tại công ty, một người phụ nữ và một người đàn ông đang nói chuyện với nhau. Người đàn ông từ bây giờ trước tiên phải làm gì?"
+            },
+            {
+              "sp": "女",
+              "ja": "山下さん前回の会紅説明会の参加者アンケートなんだけど結果をまとめる作業は終わった?明日の会議で舎するんで今日中に見ときたいんだけど",
+              "vi": "Anh Yamashita này, phiếu khảo sát người tham gia buổi giới thiệu công ty lần trước ấy, công việc tổng hợp kết quả đã xong chưa? Vì cuộc họp ngày mai cần dùng nên tôi muốn xem qua trong ngày hôm nay."
+            },
+            {
+              "sp": "男",
+              "ja": "え!今日中ですか。すみません、次回の説明会の申し込みの対応と参加者への事月リの発の準備で忙しくて。",
+              "vi": "Ơ! Trong hôm nay ạ? Xin lỗi chị, vì em đang bận xử lý việc đăng ký buổi giới thiệu tiếp theo và chuẩn bị phát tài liệu cho người tham gia nên..."
+            },
+            {
+              "sp": "女",
+              "ja": "そう。うん~、対応のほうが私がやるから。資料の発のほうは、まだ時間があるから、今日じゃなくても大丈夫でしよう。とりあえず結果のほうに集中してくれるかな?あ、そうだ。参加者へのお礼のメールはもう送った?",
+              "vi": "Thế à. Ừm, phần tiếp nhận đăng ký thì tôi sẽ làm cho. Còn phần tài liệu thì vẫn còn thời gian, không phải hôm nay cũng được. Tạm thời cậu có thể tập trung vào phần kết quả khảo sát giúp tôi được không? À đúng rồi, email cảm ơn người tham gia cậu đã gửi chưa?"
+            },
+            {
+              "sp": "男",
+              "ja": "あ、それはもう。",
+              "vi": "À, việc đó thì em gửi rồi ạ."
+            },
+            {
+              "sp": "女",
+              "ja": "そう!じゃ、よろしくね。",
+              "vi": "Thế à! Vậy nhờ cậu nhé."
+            },
+            {
+              "sp": "男",
+              "ja": "はい。",
+              "vi": "Vâng ạ."
+            },
+            {
+              "sp": "ナ",
+              "ja": "男の人はこれからまず何をしなければなりませんか。",
+              "vi": "Người đàn ông từ bây giờ trước tiên phải làm gì?"
+            }
+          ],
+          "explain_vi": "Người phụ nữ cần xem kết quả khảo sát trong hôm nay cho cuộc họp ngày mai nên đã yêu cầu người đàn ông ưu tiên: 「とりあえず結果のほうに集中してくれるかな」. Việc tiếp nhận đăng ký buổi tới đã được người phụ nữ nhận làm giúp, việc chuẩn bị tài liệu thì chưa gấp, còn email cảm ơn thì người đàn ông đã gửi xong rồi. Do đó, việc người đàn ông phải làm trước tiên là hoàn thành tổng hợp khảo sát. Vì vậy, đáp án đúng là phương án số 1.",
+          "traps_vi": "Phương án 2: Người phụ nữ đã bảo sẽ làm giúp việc xử lý đăng ký này (「対応のほうが私がやるから」).\nPhương án 3: Việc chuẩn bị tài liệu vẫn còn thời gian nên chưa cần làm trong hôm nay.\nPhương án 4: Email cảm ơn người tham gia thì người đàn ông đã hoàn thành từ trước đó rồi.",
+          "vocab": [
+            {
+              "w": "アンケート",
+              "r": "アンケート",
+              "vi": "phiếu khảo sát"
+            },
+            {
+              "w": "まとめる",
+              "r": "まとめる",
+              "vi": "tổng hợp, gom lại"
+            },
+            {
+              "w": "対応",
+              "r": "たいおう",
+              "vi": "xử lý, tiếp nhận"
+            },
+            {
+              "w": "とりあえず",
+              "r": "とりあえず",
+              "vi": "trước mắt, tạm thời"
+            },
+            {
+              "w": "お礼",
+              "r": "おれい",
+              "vi": "lời cảm ơn"
+            }
+          ],
+          "src": {
+            "id": "n2-2022-07-m1-2",
+            "ky": "2022-07",
+            "label": "7/2022",
+            "n": 1,
+            "no": "2"
+          },
+          "ly_do": "Nghe điển hình 問題1 · cong_ty · dong_nghiep · kinh_doanh_tiep_thi · lam_gi_truoc (0.258)"
+        },
+        {
+          "id": "du-doan-2-m1-4",
+          "no": "4",
+          "audio": "audio/2016-12/m1-4.mp3",
+          "dur": 91.483,
+          "answer_gap": 11.969,
+          "question_ja": "女の人はこの後まず、何をしますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "インターネットで店をさがす",
+              "vi": "Tìm kiếm cửa hàng trên internet",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "木村さんに道具を借りる",
+              "vi": "Mượn dụng cụ từ Kimura",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "アウトドア用品の店で道具を買う",
+              "vi": "Mua dụng cụ ở cửa hàng đồ dã ngoại",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "初心者向けのこうざに参加する",
+              "vi": "Tham gia khóa học dành cho người mới bắt đầu",
+              "img": null
+            }
+          ],
+          "answer": 4,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "女の人と男の人が話しています。女の人はこの後まず、何をしますか。どうぐ",
+              "vi": "Một người phụ nữ và một người đàn ông đang nói chuyện. Người phụ nữ sau đây trước tiên sẽ làm gì?"
+            },
+            {
+              "sp": "女",
+              "ja": "木村さん、夏休みに家族でキャンプに行きたいんですが、初めてなんで、道具とかどうしたらいいかわからなくて、木村さんはよく行かれいるんですよね。何かアドバイスいただけませんか0",
+              "vi": "Anh Kimura, nghỉ hè này tôi muốn cùng gia đình đi cắm trại, nhưng vì là lần đầu nên dụng cụ các thứ tôi không biết phải làm sao cả, anh Kimura hay đi đúng không. Anh có thể cho tôi vài lời khuyên được không?"
+            },
+            {
+              "sp": "男",
+              "ja": "うん、最近はインターネットにいろんな情報が載ってるから、まずはネットで調べてみ",
+              "vi": "Ừm, gần đây trên mạng có rất nhiều thông tin, trước hết thử tra trên mạng xem sao..."
+            },
+            {
+              "sp": "女",
+              "ja": "そう思って調べてみたんですけど、情報が多すぎでよくわからなかったんです。",
+              "vi": "Tôi cũng nghĩ thế và đã thử tra rồi, nhưng nhiều thông tin quá nên tôi không hiểu rõ được."
+            },
+            {
+              "sp": "男",
+              "ja": "そっか、僕のを貸してあげてもいいんだけど、一人用のたからなあ。",
+              "vi": "Thế à, đồ của tôi cho mượn cũng được nhưng toàn là đồ cho một người thôi."
+            },
+            {
+              "sp": "女",
+              "ja": "そうですか0",
+              "vi": "Vậy ạ."
+            },
+            {
+              "sp": "男",
+              "ja": "あ、アウトドア用品の専門店が企画してるキャンプの講座があるんだけど、お店、紹介しようか。初めての人対象でキャンプのべテランがいろいろ教えてくれるよ。",
+              "vi": "A, có một khóa học cắm trại do cửa hàng chuyên bán đồ dã ngoại tổ chức đấy, để tôi giới thiệu tiệm đó cho nhé? Khóa học dành cho người mới bắt đầu và được các chuyên gia cắm trại dày dặn kinh nghiệm chỉ bảo nhiều điều lắm."
+            },
+            {
+              "sp": "女",
+              "ja": "ええ、でもそれに出たらその店でキャンプの道具を買わされたりしないですか0",
+              "vi": "Ồ, nhưng tham gia khóa học đó thì có bị bắt ép mua dụng cụ cắm trại ở cửa hàng đó không ạ?"
+            },
+            {
+              "sp": "男",
+              "ja": "まあ、宣伝もかねてるんだろうけど、むりやりなんてことはないよ。",
+              "vi": "À, chắc cũng kết hợp quảng cáo thôi nhưng không có chuyện bị ép buộc đâu."
+            },
+            {
+              "sp": "女",
+              "ja": "それならいいですね。じゃそうします。",
+              "vi": "Nếu thế thì tốt quá. Vậy tôi sẽ làm thế."
+            },
+            {
+              "sp": "ナ",
+              "ja": "女の人はこの後まず、何をしますか。",
+              "vi": "Người phụ nữ sau đây trước tiên sẽ làm gì?"
+            }
+          ],
+          "explain_vi": "Đáp án đúng là phương án số 4. Sau khi các cách tra mạng hay mượn đồ không khả thi, người đàn ông giới thiệu một khóa học cắm trại do cửa hàng dã ngoại tổ chức dành riêng cho người mới: 「アウトドア用品の専門店が企画してるキャンプの講座があるんだけど、お店、紹介しようか。初めての人対象でキャンプのべテランがいろいろ教えてくれるよ」. Sau khi nghe giải thích không lo bị ép mua hàng, người phụ nữ đã đồng ý: 「じゃそうします」 (Vậy tôi sẽ làm thế). Do đó, cô sẽ đăng ký tham gia khóa học này.",
+          "traps_vi": "Phương án 1: Người phụ nữ đã tự tra cứu thông tin trên mạng trước rồi nhưng vì có quá nhiều thông tin hỗn loạn nên không giải quyết được: 「そう思って調べてみたんですけど、情報が多すぎでよくわからなかったんです」.\nPhương án 2: Dụng cụ của Kimura chỉ là bộ dành cho một người dùng nên không thể cho cả gia đình người phụ nữ mượn: 「僕のを貸してあげてもいいんだけど、一人用のたからなあ」.\nPhương án 3: Người phụ nữ lo lắng bị ép mua đồ khi tham gia khóa học, nhưng người đàn ông khẳng định không bị bắt mua và cô chưa có kế hoạch đi mua ngay lúc này: 「むりやりなんてことはないよ」.",
+          "vocab": [
+            {
+              "w": "アウトドア",
+              "r": "アウトドア",
+              "vi": "hoạt động dã ngoại ngoài trời"
+            },
+            {
+              "w": "講座",
+              "r": "こうざ",
+              "vi": "khóa học, lớp học"
+            },
+            {
+              "w": "企画",
+              "r": "きかく",
+              "vi": "lên kế hoạch, tổ chức"
+            },
+            {
+              "w": "ベテラン",
+              "r": "ベテラン",
+              "vi": "người kỳ cựu, người dày dặn kinh nghiệm"
+            },
+            {
+              "w": "宣伝",
+              "r": "せんでん",
+              "vi": "quảng cáo, tuyên truyền"
+            },
+            {
+              "w": "兼ねる",
+              "r": "かねる",
+              "vi": "kết hợp, kiêm luôn"
+            }
+          ],
+          "src": {
+            "id": "n2-2016-12-m1-4",
+            "ky": "2016-12",
+            "label": "12/2016",
+            "n": 1,
+            "no": "4"
+          },
+          "ly_do": "Nghe điển hình 問題1 · khac · ban_be · du_lich_giai_tri · lam_gi_truoc (0.238)"
+        },
+        {
+          "id": "du-doan-2-m1-5",
+          "no": "5",
+          "audio": "audio/2012-12/m1-3.mp3",
+          "dur": 91.691,
+          "answer_gap": 11.85,
+          "question_ja": "男の人はまず、何をしなければなりませんか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "家で本をさがす",
+              "vi": "Tìm sách ở nhà",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "本の代金を払う",
+              "vi": "Trả tiền sách",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "同じ本を買う",
+              "vi": "Mua cuốn sách giống hệt",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "相談カウンターへ行く",
+              "vi": "Đi đến quầy tư vấn",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "図書館で男の人と図書館の人が話しています。男の人はまず、何をしなければなりませんか。",
+              "vi": "Tại thư viện, một người đàn ông và nhân viên thư viện đang nói chuyện với nhau. Người đàn ông trước tiên phải làm gì?"
+            },
+            {
+              "sp": "男",
+              "ja": "あのうビジネス新時代という本前に他の本と一緒に返したつもりなんてすけど。返してないっていう連絡が来たんてすてて、ドビジ",
+              "vi": "Xin lỗi, cuốn sách tên là \"Kỷ nguyên kinh doanh mới\", trước đó tôi cứ ngỡ là đã trả cùng các cuốn khác rồi. Thế nhưng tôi lại nhận được liên lạc báo là chưa trả sách."
+            },
+            {
+              "sp": "女",
+              "ja": "あっ、そうすか。ちょっと確認しますの、図書館カーをお貸りしますね。ああ、ネス新時代てすね。",
+              "vi": "À, vậy ạ. Tôi sẽ kiểm tra lại một chút nên xin phép mượn thẻ thư viện của anh nhé. À, cuốn \"Kỷ nguyên kinh doanh mới\" đúng không ạ."
+            },
+            {
+              "sp": "男",
+              "ja": "はい。",
+              "vi": "Vâng."
+            },
+            {
+              "sp": "女",
+              "ja": "たしかに、戻って来てないみたいてすね。こちらのミスということも考えられますのて、ちょっとこちらても確認してみます。すみませんかご自宅の方てももう一度お探しになってみてください。",
+              "vi": "Đúng là có vẻ sách vẫn chưa được trả lại thật. Cũng có thể là sai sót từ phía chúng tôi nên tôi cũng sẽ kiểm tra lại ở đây xem sao. Phiền anh về nhà tìm kiếm lại một lần nữa giúp tôi nhé."
+            },
+            {
+              "sp": "男",
+              "ja": "はい。て、てど",
+              "vi": "Vâng. Nhưng mà..."
+            },
+            {
+              "sp": "女",
+              "ja": "それ、もし探しても見つからないということになりますと、申し訳ないんすけ..",
+              "vi": "Và sau đó, nếu anh tìm mà vẫn không thấy thì rất tiếc nhưng..."
+            },
+            {
+              "sp": "男",
+              "ja": "あ、本の代金払うことになるんてすね。",
+              "vi": "À, tôi sẽ phải đền tiền sách đúng không ạ?"
+            },
+            {
+              "sp": "女",
+              "ja": "あっ、いいえ。同し本を買って返していただく決まりになってるんてす。細かい手続きはその時あちらの相談カウンターてご説明します。",
+              "vi": "À không. Quy định là anh sẽ mua cuốn sách giống hệt để gửi trả lại ạ. Thủ tục chi tiết thì lúc đó quầy tư vấn đằng kia sẽ hướng dẫn cho anh."
+            },
+            {
+              "sp": "男",
+              "ja": "はい。",
+              "vi": "Vâng."
+            },
+            {
+              "sp": "ナ",
+              "ja": "男の人はまず、何をしなければなりませんか。",
+              "vi": "Người đàn ông trước tiên phải làm gì?"
+            }
+          ],
+          "explain_vi": "Nhân viên thư viện sau khi kiểm tra đã yêu cầu người đàn ông: 「すみませんかご自宅の方てももう一度お探しになってみてください」 (Phiền anh về nhà tìm kiếm lại một lần nữa giúp tôi nhé). Người nhân viên cũng nói thêm việc mua sách đền bù và đến quầy tư vấn làm thủ tục chỉ thực hiện sau đó nếu về nhà tìm mà không thấy (「もし探しても見つからないということになりますと」). Do đó, hành động đầu tiên người đàn ông phải thực hiện là về nhà tìm lại sách. Vì vậy, đáp án đúng là phương án số 1.",
+          "traps_vi": "Phương án 2: Quy định của thư viện không nhận tiền đền bù sách mà yêu cầu mua lại đúng cuốn sách đó (「同し本を買って返していただく決まりになってるんてす」).\nPhương án 3: Việc mua lại sách chỉ phải làm nếu sau khi tìm ở nhà mà vẫn không thấy sách.\nPhương án 4: Việc đến quầy tư vấn làm thủ tục bồi thường chỉ diễn ra vào lúc không tìm thấy sách (「細かい手続きはその時あちらの相談カウンターてご説明します」).",
+          "vocab": [
+            {
+              "w": "ミス",
+              "r": "ミス",
+              "vi": "sai sót, lỗi"
+            },
+            {
+              "w": "代金",
+              "r": "だいきん",
+              "vi": "tiền thanh toán, tiền hàng"
+            },
+            {
+              "w": "決まり",
+              "r": "きまり",
+              "vi": "quy định"
+            },
+            {
+              "w": "手続き",
+              "r": "てつづき",
+              "vi": "thủ tục"
+            }
+          ],
+          "src": {
+            "id": "n2-2012-12-m1-3",
+            "ky": "2012-12",
+            "label": "12/2012",
+            "n": 1,
+            "no": "3"
+          },
+          "ly_do": "Nghe điển hình 問題1 · co_quan_cong · khach_nhan_vien · hoc_tap_nghien_cuu · lam_gi_truoc (0.196)"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "kind": "ポイント理解",
+      "kind_vi": "Hiểu điểm chính",
+      "intro_audio": "audio/2026-07/m2-intro.mp3",
+      "instr_ja": "問題2では、まず質問を聞いてください。そのあと、問題用紙を見てください。読時間があります。それから話を聞いて、問題用紙の1から4の中から、最もよいものを一つ選んでください。",
+      "items": [
+        {
+          "id": "du-doan-2-m2-1",
+          "no": "1",
+          "audio": "audio/2024-12/m2-5.mp3",
+          "dur": 98.16,
+          "answer_gap": 8.598,
+          "question_ja": "選手はどうして今日、勝つことができたと言っていますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "最後に十分加速できたから",
+              "vi": "Vì ở đoạn cuối đã tăng tốc đầy đủ",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "最初から最後まで自分のペースで走れたから",
+              "vi": "Vì đã chạy theo nhịp độ của bản thân từ đầu đến cuối",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "とちゅうで一度スピードを落としたから",
+              "vi": "Vì ở giữa chặng đã giảm tốc độ một lần",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "早めに先頭に立てたから",
+              "vi": "Vì đã sớm vươn lên dẫn đầu",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "陸上競技の大会でアナウンサーが選手にインタビューしています。選手はどうして今日、勝つことができたと言っていますか。",
+              "vi": "Tại một đại hội điền kinh, phát thanh viên đang phỏng vấn một vận động viên. Vận động viên nói vì sao hôm nay mình giành chiến thắng?"
+            },
+            {
+              "sp": "男",
+              "ja": "女子5000メートル優勝の酒井選手です。おめでとうございます。今日の試合、ご自身で振り返っていかがでしたか?",
+              "vi": "Đây là vận động viên Sakai, nhà vô địch nội dung 5000 mét nữ. Xin chúc mừng chị. Nhìn lại trận đấu hôm nay, bản thân chị cảm thấy thế nào?"
+            },
+            {
+              "sp": "女",
+              "ja": "そうですね。最後はきつかったんですけど、思い切ってスピードを上げて、それが効いたんだと思います。もっと早い段階で前に出て自分のペースを維持できればよかったんですけど、今回の試合は風が強かったのでスピードを落とさずにいる自信がなくて・・・。それで途中まではほかの選手についていきました。次の試合は早めに先頭を取りに行きたいです。",
+              "vi": "Dạ vâng. Đoạn cuối tuy rất mệt, nhưng tôi đã quyết tâm tăng tốc, và tôi nghĩ điều đó đã đem lại hiệu quả. Giá như tôi có thể bứt lên sớm hơn và duy trì được nhịp độ của mình thì tốt hơn, nhưng trận hôm nay gió mạnh quá nên tôi không tự tin giữ được tốc độ mà không bị đuối... Vì thế đến tận giữa chặng tôi chỉ bám theo các vận động viên khác. Trận đấu tới, tôi muốn nhanh chóng vươn lên dẫn đầu sớm hơn."
+            },
+            {
+              "sp": "ナ",
+              "ja": "選手はどうして今日、勝つことができたと言っていますか。",
+              "vi": "Vận động viên nói vì sao hôm nay mình giành chiến thắng?"
+            }
+          ],
+          "explain_vi": "Khi được hỏi về lý do chiến thắng, vận động viên khẳng định yếu tố quyết định là cú bứt tốc ở chặng cuối: 「最後はきつかったんですけど、思い切ってスピードを上げて、それが効いたんだと思います」 (Đoạn cuối tuy rất mệt nhưng tôi đã dứt khoát tăng tốc, và tôi nghĩ điều đó đã phát huy hiệu quả). Cụm 「スピードを上げて」 (tăng tốc) chính là 「加速できた」 (đã có thể tăng tốc). Vì vậy, đáp án đúng là phương án số 1. Các phương án khác đều là những điều cô chưa làm được trong trận đấu này.",
+          "traps_vi": "Phương án 2: Dễ nhầm vì cô nhắc đến 「自分のペース」, nhưng cô tiếc vì không làm được điều đó do gió quá to (「維持できればよかったんですけど」).\nPhương án 3: Dễ nhầm vì có từ 「スピードを落とさず」, nhưng cô sợ bị giảm tốc độ chứ không phải cô chủ động giảm tốc để chiến thắng.\nPhương án 4: Dễ nhầm vì có cụm 「先頭を取りに行きたい」, nhưng đây là mục tiêu mà cô muốn làm ở trận thi đấu tiếp theo (「次の試合は」).",
+          "vocab": [
+            {
+              "w": "振り返る",
+              "r": "ふりかえる",
+              "vi": "nhìn lại, hồi tưởng"
+            },
+            {
+              "w": "思い切って",
+              "r": "おもいきって",
+              "vi": "dứt khoát, quyết tâm"
+            },
+            {
+              "w": "効く",
+              "r": "きく",
+              "vi": "phát huy hiệu quả"
+            },
+            {
+              "w": "維持",
+              "r": "いじ",
+              "vi": "duy trì"
+            },
+            {
+              "w": "先頭",
+              "r": "せんとう",
+              "vi": "dẫn đầu, vị trí đầu"
+            }
+          ],
+          "src": {
+            "id": "n2-2024-12-m2-5",
+            "ky": "2024-12",
+            "label": "12/2024",
+            "n": 2,
+            "no": "5"
+          },
+          "ly_do": "Nghe điển hình 問題2 · truyen_thong · khac · suc_khoe_the_thao · ly_do (0.253)"
+        },
+        {
+          "id": "du-doan-2-m2-2",
+          "no": "2",
+          "audio": "audio/2015-12/m2-2.mp3",
+          "dur": 120.997,
+          "answer_gap": 11.716,
+          "question_ja": "監督は、どうして今のチームの監督を引き受けたと言っていますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "選手時代にしょぞくしていたから",
+              "vi": "Vì từng thuộc biên chế đội bóng này thời làm cầu thủ",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "若い選手でチームをこうせいできるから",
+              "vi": "Vì có thể xây dựng đội bóng với những cầu thủ trẻ",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "ベテランの選手が集まっているから",
+              "vi": "Vì nơi đây tập hợp các cầu thủ kỳ cựu",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "常にゆうしょうをあらそう強いチームだから",
+              "vi": "Vì đây là một đội bóng mạnh luôn cạnh tranh chức vô địch",
+              "img": null
+            }
+          ],
+          "answer": 3,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "テレビで、アナウンサーがサッカーの監督にインタビューをしています。監督は、どうして今のチームの監督を引き受けたと言っていますか。",
+              "vi": "Trên truyền hình, phát thanh viên đang phỏng vấn huấn luyện viên bóng đá. Huấn luyện viên nói tại sao ông lại nhận lời dẫn dắt đội bóng hiện tại?"
+            },
+            {
+              "sp": "ナ",
+              "ja": "女・監行このたび山下サッカークラブの監督を引き受けられた理由を伺えますか選手時代に所属していたチームからも誘いがあり、そちらを断って、ということですが",
+              "vi": "Thưa huấn luyện viên, ông có thể chia sẻ lý do ông nhận lời làm huấn luyện viên cho câu lạc bộ bóng đá Yamashita lần này được không ạ? Nghe nói đội bóng ông từng khoác áo thời cầu thủ cũng có lời mời, nhưng ông đã từ chối để chọn nơi đây phải không ạ?"
+            },
+            {
+              "sp": "男",
+              "ja": "まあ、監督をつとめるのに、慣れ親しんだチームがいいってことはないんでね。理由ですかうん、監督というのは、若くて将来性のある選手を育てたいという人も多いんだけど、逆にべテラン選手の今ある力を最大限に発揮させて、チームカアップをはかりたいっていうタイナくわりプもいて、わたしは後者のほうなんですよ。経験豊富な選手は若い選手を育てる役割も果たしてくれるしね。そういう選手がそろってますよ。このチームは。",
+              "vi": "À, làm huấn luyện viên thì đâu nhất thiết cứ phải là đội bóng mình gắn bó quen thuộc mới tốt. Về lý do ư... Huấn luyện viên thì có nhiều người thích nuôi dưỡng các cầu thủ trẻ đầy triển vọng, nhưng ngược lại, cũng có kiểu người muốn phát huy tối đa sức mạnh hiện có của các cầu thủ kỳ cựu để nâng cao sức mạnh toàn đội, và tôi chính là thuộc vế sau. Những cầu thủ dày dạn kinh nghiệm còn đóng vai trò dìu dắt lứa trẻ nữa. Đội bóng này đang hội tụ đầy đủ những cầu thủ như thế đấy."
+            },
+            {
+              "sp": "女",
+              "ja": "山下サッカークラブは優勝回数も多い、名門クラブですね。",
+              "vi": "Câu lạc bộ bóng đá Yamashita là một câu lạc bộ danh tiếng từng nhiều lần vô địch đúng không ạ?"
+            },
+            {
+              "sp": "男",
+              "ja": "こ数年は優勝争いに笳わわ。ていないんて今シーズンはチームで団結して優勝を目拓します。い",
+              "vi": "Vài năm gần đây đội bóng không tham gia vào cuộc đua vô địch, nên mùa giải năm nay cả đội sẽ đoàn kết hướng tới mục tiêu giành ngôi vương."
+            },
+            {
+              "sp": "ナ",
+              "ja": "監督は、どうして今のチームの監督を引き受けたと言っていますか。",
+              "vi": "Huấn luyện viên nói tại sao ông lại nhận lời dẫn dắt đội bóng hiện tại?"
+            }
+          ],
+          "explain_vi": "Khi được hỏi về lý do nhận lời dẫn dắt đội bóng, huấn luyện viên chia sẻ rằng ông thuộc tuýp muốn phát huy tối đa khả năng của các cựu binh để nâng tầm tập thể: 「べテラン選手の今ある力を最大限に発揮させて、チームカアップをはかりたい」 và khẳng định đội bóng này đang quy tụ đủ những nhân tố dày dạn kinh nghiệm đó qua câu 「そういう選手がそろってますよ。このチームは」(Đội bóng này đang hội tụ đầy đủ những cầu thủ như thế đấy). Ông cũng nói rõ mình không chọn đội bóng cũ thời thi đấu và đội này mấy năm gần đây không hề đua vô địch. Do đó, đáp án đúng là phương án số 3.",
+          "traps_vi": "Phương án 1: Đội bóng ông từng thi đấu thời trẻ có mời nhưng ông đã từ chối (「選手時代に所属していたチームからも誘いがあり、そちらを断って」).\nPhương án 2: Ông nêu việc đào tạo cầu thủ trẻ là phong cách của người khác, còn bản thân ông thuộc tuýp sau (「わたしは後者のほう」), tập trung vào các cựu binh.\nPhương án 4: Ông nhắc rõ rằng vài năm gần đây đội bóng không hề tham gia vào cuộc đua vô địch (「ここ数年は優勝争いに加わっていない」).",
+          "vocab": [
+            {
+              "w": "引き受ける",
+              "r": "ひきうける",
+              "vi": "đảm nhận, nhận lời"
+            },
+            {
+              "w": "所属",
+              "r": "しょぞく",
+              "vi": "trực thuộc, thuộc biên chế"
+            },
+            {
+              "w": "慣れ親しむ",
+              "r": "なれしたしむ",
+              "vi": "thân thuộc, quen thuộc"
+            },
+            {
+              "w": "ベテラン",
+              "r": "ベテラン",
+              "vi": "kỳ cựu, người dày dạn kinh nghiệm"
+            },
+            {
+              "w": "発揮",
+              "r": "はっき",
+              "vi": "phát huy"
+            },
+            {
+              "w": "団結",
+              "r": "だんけつ",
+              "vi": "đoàn kết"
+            }
+          ],
+          "src": {
+            "id": "n2-2015-12-m2-2",
+            "ky": "2015-12",
+            "label": "12/2015",
+            "n": 2,
+            "no": "2"
+          },
+          "ly_do": "Nghe điển hình 問題2 · truyen_thong · khac · suc_khoe_the_thao · ly_do (0.253)"
+        },
+        {
+          "id": "du-doan-2-m2-3",
+          "no": "3",
+          "audio": "audio/2012-07/m2-3.mp3",
+          "dur": 90.928,
+          "answer_gap": 9.714,
+          "question_ja": "男の学生はどうしてクラブの部長になることにしましたか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "人をまとめるのが好きだから",
+              "vi": "Vì thích tập hợp, dẫn dắt mọi người",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "しゅうしょく活動に役に立つから",
+              "vi": "Vì có ích cho hoạt động tìm việc",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "みんなにすいせんされたから",
+              "vi": "Vì được mọi người tiến cử",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "いい経験になるから",
+              "vi": "Vì sẽ là một trải nghiệm tốt",
+              "img": null
+            }
+          ],
+          "answer": 3,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "大学で女の学生と男の学生が話しています。男の学生はどうしてクラブの部長になるこ",
+              "vi": "Tại trường đại học, một nữ sinh và một nam sinh đang nói chuyện với nhau. Vì sao nam sinh lại quyết định trở thành giám đốc bộ phận (trưởng ban) của câu lạc bộ?"
+            },
+            {
+              "sp": "女",
+              "ja": "ねね、山田さん、聞いたよ。今度部長になるんだって。すごいね。",
+              "vi": "Này này Yamada, tớ nghe rồi nhé. Nghe nói đợt tới cậu làm giám đốc bộ phận câu lạc bộ đấy à. Đỉnh thế!"
+            },
+            {
+              "sp": "男",
+              "ja": "うふん、引き受けることになっちゃって、部員も多いし、たくさんの人をまとめるリーダーなんて苦手なんだけどね。今、就職活動もあるし。",
+              "vi": "Ừ, tớ lỡ nhận lời mất rồi, thành viên thì đông mà tớ lại rất dở việc làm thủ lĩnh dẫn dắt nhiều người. Bây giờ tớ lại còn đang phải đi tìm việc nữa."
+            },
+            {
+              "sp": "女",
+              "ja": "そんなことないよ。山田さんは部長に向いていると思うよ。",
+              "vi": "Không có chuyện đó đâu. Tớ nghĩ Yamada rất hợp làm giám đốc bộ phận đấy."
+            },
+            {
+              "sp": "男",
+              "ja": "そうかな。みんなにぜひやってくれって言われて、それなら、やるしかないと思ったんだ",
+              "vi": "Thế à? Mọi người cứ tha thiết bảo tớ nhất định hãy làm đi, nên tớ nghĩ nếu thế thì chỉ còn cách làm thôi."
+            },
+            {
+              "sp": "女",
+              "ja": "そう、たいへんかもしれないけど、きっといい経験になるんじゃない~",
+              "vi": "Vậy à, có thể sẽ vất vả nhưng chắc chắn sẽ là một trải nghiệm tốt đấy chứ nhỉ?"
+            },
+            {
+              "sp": "男",
+              "ja": "とにかく、やれるだけやってみるよ。",
+              "vi": "Dù sao thì tớ cũng sẽ cố hết sức trong khả năng xem sao."
+            },
+            {
+              "sp": "ナ",
+              "ja": "男の学生はどうしてクラブの部長になることにしましたか。",
+              "vi": "Vì sao nam sinh lại quyết định trở thành giám đốc bộ phận (trưởng ban) của câu lạc bộ?"
+            }
+          ],
+          "explain_vi": "Nam sinh viên tâm sự rằng bản thân không hề giỏi việc làm thủ lĩnh và hiện tại cũng đang bận rộn tìm việc làm. Tuy nhiên, lý do khiến cậu quyết định nhận chức là do: 「みんなにぜひやってくれって言われて、それなら、やるしかないと思ったんだ」(Mọi người cứ tha thiết bảo tớ nhất định hãy làm đi, nên tớ nghĩ nếu thế thì chỉ còn cách làm thôi). Việc đây là một trải nghiệm tốt chỉ là lời động viên sau đó của bạn nữ. Vì vậy, nguyên nhân thực sự là do được mọi người tin tưởng tiến cử, đáp án đúng là phương án số 3.",
+          "traps_vi": "Phương án 1: Cậu bạn thừa nhận bản thân rất dở khoản làm người dẫn dắt, gắn kết mọi người 「たくさんの人をまとめるリーダーなんて苦手なんだけどね」.\nPhương án 2: Chuyện tìm việc làm 「今、就職活動もあるし」 là trở ngại, khó khăn về thời gian đối với cậu ấy chứ không phải lý do nhận chức.\nPhương án 4: Ý kiến cho rằng đây sẽ là trải nghiệm tốt 「きっといい経験になるんじゃない」 là lời nhận xét, khích lệ của bạn nữ chứ không phải lý do ban đầu của cậu bạn.",
+          "vocab": [
+            {
+              "w": "引き受ける",
+              "r": "ひきうける",
+              "vi": "nhận, đảm nhận"
+            },
+            {
+              "w": "まとめる",
+              "r": "まとめる",
+              "vi": "tập hợp, dẫn dắt"
+            },
+            {
+              "w": "向いている",
+              "r": "むいている",
+              "vi": "phù hợp, thích hợp"
+            },
+            {
+              "w": "就職活動",
+              "r": "しゅうしょくかつどう",
+              "vi": "hoạt động tìm việc"
+            }
+          ],
+          "src": {
+            "id": "n2-2012-07-m2-3",
+            "ky": "2012-07",
+            "label": "7/2012",
+            "n": 2,
+            "no": "3"
+          },
+          "ly_do": "Nghe điển hình 問題2 · truong_hoc · ban_be · cong_viec · ly_do (0.240)"
+        },
+        {
+          "id": "du-doan-2-m2-4",
+          "no": "4",
+          "audio": "audio/2025-07/m2-4.mp3",
+          "dur": 117.081,
+          "answer_gap": 12.0,
+          "question_ja": "男の人が公園ボランティアを始めた理由は何ですか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "花を育てるのにきょうみがあったから",
+              "vi": "Vì có hứng thú với việc trồng hoa",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "町の人がよろこんでくれるから",
+              "vi": "Vì được người dân trong thị trấn vui mừng đón nhận",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "いろいろな人と交流したいから",
+              "vi": "Vì muốn giao lưu với nhiều người",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "バスで通いやすいから",
+              "vi": "Vì đi lại bằng xe buýt thuận tiện",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "女の人と男の人が公園ボランティアを始めた理由は何ですか。",
+              "vi": "Lý do người đàn ông bắt đầu làm tình nguyện viên ở công viên là gì?"
+            },
+            {
+              "sp": "女",
+              "ja": "最近何か週末にできることを新しく始めたいと思っているんですけど、山田さんは特に何かしてます?",
+              "vi": "Dạo này em đang muốn bắt đầu làm một điều gì đó mới vào cuối tuần, anh Yamada có đang làm gì đặc biệt không ạ?"
+            },
+            {
+              "sp": "男",
+              "ja": "ええ。実はね、3ヶ月前から公園ボランティアをしてるんですよ。",
+              "vi": "Có đấy. Thật ra từ 3 tháng trước anh đã tham gia làm tình nguyện viên ở công viên rồi."
+            },
+            {
+              "sp": "女",
+              "ja": "いいですね。どんなことをするんですか?",
+              "vi": "Hay quá ạ. Anh làm những công việc như thế nào vậy?"
+            },
+            {
+              "sp": "男",
+              "ja": "花を植えたり、雑草を抜いたり、掃除をしたり。うちはアパートなんで、庭がないんですが、花を育ててみたいとずっとすっと思ってたんですよ。それを友達に話したら、紹介してくれたんです。きれいになると町の人にも喜んでもらえて、やりがいもありま",
+              "vi": "Trồng hoa, nhổ cỏ dại, dọn vệ sinh. Nhà anh là căn hộ chung cư nên không có vườn, mà anh thì cứ luôn muốn thử trồng hoa. Khi kể chuyện đó với bạn bè thì được giới thiệu cho chỗ này. Công viên sạch đẹp được người dân trong thị trấn vui mừng đón nhận nên cũng thấy rất ý nghĩa."
+            },
+            {
+              "sp": "女",
+              "ja": "そうだったんですかどのくらいの年齢の方が多いんですか?",
+              "vi": "Ra là vậy ạ. Tình nguyện viên ở đó chủ yếu ở độ tuổi nào vậy anh?"
+            },
+            {
+              "sp": "男",
+              "ja": "思ったより色々な年齢の方がいらしてて。普段はあまり話す機会のない世代の方とも話せて、それも楽しみなんです。",
+              "vi": "Nhiều lứa tuổi khác nhau hơn anh nghĩ đấy. Được trò chuyện với những thế hệ mà bình thường hiếm có cơ hội tiếp xúc cũng là niềm vui của anh."
+            },
+            {
+              "sp": "女",
+              "ja": "近所なんですか?",
+              "vi": "Chỗ đó ở gần nhà anh ạ?"
+            },
+            {
+              "sp": "男",
+              "ja": "いいえ、電車だと乗り換えもあって面倒なんですけど、バスなら思ったより近いで",
+              "vi": "Không, đi tàu điện thì phải chuyển tuyến phiền phức, nhưng đi bằng xe buýt thì gần hơn anh tưởng."
+            },
+            {
+              "sp": "ナ",
+              "ja": "男の人が公園ボランティアを始めた理由は何ですか。",
+              "vi": "Lý do người đàn ông bắt đầu làm tình nguyện viên ở công viên là gì?"
+            }
+          ],
+          "explain_vi": "Trọng điểm cần nắm là nguyên nhân khởi đầu khiến người đàn ông tham gia làm tình nguyện viên, do đó đáp án đúng là phương án số 1. Người đàn ông giải thích lý do bắt nguồn từ mong muốn từ lâu của bản thân: 「うちはアパートなんで、庭がないんですが、花を育ててみたいとずっとすっと思ってたんですよ。それを友達に話したら、紹介してくれたんです」 (Nhà tôi là chung cư nên không có vườn, nhưng tôi cứ luôn muốn thử trồng hoa; khi kể chuyện đó với bạn bè thì được giới thiệu). Động lực ban đầu chính là việc muốn thử sức trồng hoa. Các niềm vui khác chỉ xuất hiện sau khi anh đã bắt đầu tham gia hoạt động.",
+          "traps_vi": "Phương án 2: Việc được người dân vui mừng 「町の人にも喜んでもらえて」 là cảm nhận về ý nghĩa công việc sau khi làm sạch đẹp công viên chứ không phải lý do bắt đầu.\nPhương án 3: Việc được trò chuyện với nhiều thế hệ khác nhau 「それも楽しみなんです」 là niềm vui nảy sinh trong quá trình tham gia thực tế, không phải động cơ lúc đầu.\nPhương án 4: Việc đi lại bằng xe buýt gần hơn tưởng tượng 「バスなら思ったより近い」 chỉ là câu trả lời khi người phụ nữ hỏi thăm về khoảng cách địa lý.",
+          "vocab": [
+            {
+              "w": "雑草",
+              "r": "ざっそう",
+              "vi": "cỏ dại"
+            },
+            {
+              "w": "抜く",
+              "r": "ぬく",
+              "vi": "nhổ, kéo ra"
+            },
+            {
+              "w": "やりがい",
+              "r": "やりがい",
+              "vi": "động lực, ý nghĩa công việc"
+            },
+            {
+              "w": "世代",
+              "r": "せだい",
+              "vi": "thế hệ"
+            },
+            {
+              "w": "乗り換え",
+              "r": "のりかえ",
+              "vi": "chuyển tàu, đổi chuyến"
+            }
+          ],
+          "src": {
+            "id": "n2-2025-07-m2-4",
+            "ky": "2025-07",
+            "label": "7/2025",
+            "n": 2,
+            "no": "4"
+          },
+          "ly_do": "Nghe điển hình 問題2 · khac · ban_be · xa_hoi_moi_truong · ly_do (0.222)"
+        },
+        {
+          "id": "du-doan-2-m2-5",
+          "no": "5",
+          "audio": "audio/2014-07/m2-6.mp3",
+          "dur": 127.408,
+          "answer_gap": 10.979,
+          "question_ja": "女の人はどうして、アルバイトの人数を増やしたいと言ってますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "入力するデータの量が予定より増えたから",
+              "vi": "Vì lượng dữ liệu cần nhập tăng lên so với dự kiến",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "早くぶんせきを始めたいから",
+              "vi": "Vì muốn nhanh chóng bắt đầu công việc phân tích",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "アルバイトの人に、ぶんせきもたのみたいから",
+              "vi": "Vì muốn nhờ người làm thêm làm cả công việc phân tích",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "アルバイトのための予算が増えたから",
+              "vi": "Vì ngân sách dành cho người làm thêm đã tăng lên",
+              "img": null
+            }
+          ],
+          "answer": 2,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "会社で、女の人と課長が話しています。女の人は、どうして、アルバイトの人数を増やしたいと言っていますか。",
+              "vi": "Tại công ty, một người phụ nữ và trưởng phòng đang nói chuyện với nhau. Người phụ nữ nói tại sao lại muốn tăng số lượng nhân viên làm thêm?"
+            },
+            {
+              "sp": "女",
+              "ja": "課長、来週データ入力をしてもらうアルバイトのことで、ご相談があるんですが。",
+              "vi": "Thưa trưởng phòng, em muốn trao đổi một chút về việc nhân viên làm thêm nhập dữ liệu vào tuần tới ạ."
+            },
+            {
+              "sp": "男",
+              "ja": "ああ、三人に頼むことにしてるって聞きましたけど。何か問題がありますか。",
+              "vi": "À, tôi nghe nói là định nhờ ba người rồi mà. Có vấn đề gì phát sinh à?"
+            },
+            {
+              "sp": "女",
+              "ja": "はい、あのう、できれば、あと二人増やしていただけませんか。",
+              "vi": "Dạ vâng, nếu có thể thì nhờ sếp tăng thêm hai người nữa được không ạ?"
+            },
+            {
+              "sp": "男",
+              "ja": "そんなに大変なんですか。確かに、今回は、データの量がかなり多いですが。",
+              "vi": "Công việc vất vả đến mức đó cơ à? Đúng là lần này lượng dữ liệu khá nhiều thật."
+            },
+            {
+              "sp": "女",
+              "ja": "人が足りないわけではないんです。ただ、人数を増やせば、一日の作業量が増え、結果として、早く入力を済ますことができます。テータの入力を終わらせて、こちらで早急に分析に取り掛かりたいんです。",
+              "vi": "Không phải là do thiếu người đâu ạ. Chỉ là nếu tăng số người thì khối lượng công việc hoàn thành trong một ngày sẽ tăng lên, kết quả là có thể hoàn tất việc nhập liệu sớm hơn. Em muốn kết thúc khâu nhập dữ liệu để bên mình nhanh chóng bắt tay vào phân tích ạ."
+            },
+            {
+              "sp": "男",
+              "ja": "うん、でも、予算に余裕があるかな。今から、予算を増やすと。",
+              "vi": "Ừm, nhưng ngân sách liệu có dư dả không nhỉ? Nếu bây giờ mà tăng ngân sách thì..."
+            },
+            {
+              "sp": "女",
+              "ja": "あのう、今は三人で五日という予定なんですが、五人に増やせれば、何とか三日で終わる計算になります。予算をオーバーする心配はないだろうと思うんですが。",
+              "vi": "Dạ, hiện tại dự tính là 3 người làm trong 5 ngày, nhưng nếu tăng lên 5 người thì tính ra sẽ hoàn thành trong 3 ngày ạ. Em nghĩ là không lo bị vượt quá ngân sách đâu ạ."
+            },
+            {
+              "sp": "男",
+              "ja": "そうですか。わかりました。",
+              "vi": "Vậy à. Tôi hiểu rồi."
+            },
+            {
+              "sp": "ナ",
+              "ja": "女の人はどうして、アルバイトの人数を増やしたいと言ってますか。",
+              "vi": "Người phụ nữ nói tại sao lại muốn tăng số lượng nhân viên làm thêm?"
+            }
+          ],
+          "explain_vi": "Đáp án đúng là phương án số 2. Khi giải thích lý do xin tăng người làm thêm, nhân viên nữ nêu rõ mục đích là muốn rút ngắn thời gian nhập liệu để phía mình sớm bắt đầu phân tích: 「テータの入力を終わらせて、こちらで早急に分析に取り掛かりたいんです」 (Tôi muốn hoàn thành xong khâu nhập dữ liệu để bên mình có thể nhanh chóng bắt tay vào phân tích). Việc tăng từ 3 lên 5 người giúp giảm thời gian nhập từ 5 ngày xuống còn 3 ngày để khâu phân tích được diễn ra sớm hơn.",
+          "traps_vi": "Phương án 1: Trưởng phòng có nhận xét là dữ liệu nhiều (「データの量がかなり多いですが」), nhưng lượng dữ liệu này đã được xác định từ trước chứ không phải phát sinh thêm so với dự định.\nPhương án 3: Người phụ nữ nói 「こちらで早急に分析に取り掛かりたい」, tức là công việc phân tích do nhân viên công ty bên cô thực hiện, người làm thêm chỉ phụ trách nhập dữ liệu.\nPhương án 4: Ngân sách không hề tăng thêm; nhân viên nữ giải thích tổng ngày công không đổi (3 người x 5 ngày = 5 người x 3 ngày = 15 công) nên không lo bị vượt ngân sách (「予算をオーバーする心配はない」).",
+          "vocab": [
+            {
+              "w": "相談",
+              "r": "そうだん",
+              "vi": "trao đổi, thảo luận"
+            },
+            {
+              "w": "済ます",
+              "r": "すます",
+              "vi": "làm xong, hoàn tất"
+            },
+            {
+              "w": "早急",
+              "r": "さっきゅう",
+              "vi": "khẩn trương, nhanh chóng"
+            },
+            {
+              "w": "分析",
+              "r": "ぶんせき",
+              "vi": "phân tích"
+            },
+            {
+              "w": "取り掛かる",
+              "r": "とりかかる",
+              "vi": "bắt tay vào làm"
+            },
+            {
+              "w": "予算",
+              "r": "よさん",
+              "vi": "ngân sách"
+            }
+          ],
+          "src": {
+            "id": "n2-2014-07-m2-6",
+            "ky": "2014-07",
+            "label": "7/2014",
+            "n": 2,
+            "no": "6"
+          },
+          "ly_do": "Nghe điển hình 問題2 · cong_ty · cap_tren_cap_duoi · cong_viec · ly_do (0.205)"
+        },
+        {
+          "id": "du-doan-2-m2-6",
+          "no": "6",
+          "audio": "audio/2021-07/m2-4.mp3",
+          "dur": 124.8,
+          "answer_gap": 11.919,
+          "question_ja": "い女の人はどうして応募しないことにしましたか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "きんむちが自宅から遠いから2仕事の内容がきぼうと違ったから3車の運転めんきょを持っていないから4きんむびがきぼうと合わないから",
+              "vi": "Vì nơi làm việc xa nhà",
+              "img": "audio/2021-07/img/m2-4.png"
+            },
+            {
+              "so": 2,
+              "text": "(hình 2)",
+              "vi": "Vì nội dung công việc khác với nguyện vọng",
+              "img": "audio/2021-07/img/m2-4.png"
+            },
+            {
+              "so": 3,
+              "text": "(hình 3)",
+              "vi": "Vì không có bằng lái xe ô tô",
+              "img": "audio/2021-07/img/m2-4.png"
+            },
+            {
+              "so": 4,
+              "text": "(hình 4)",
+              "vi": "Vì ngày làm việc không phù hợp với nguyện vọng",
+              "img": "audio/2021-07/img/m2-4.png"
+            }
+          ],
+          "answer": 1,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "女の人がスーパーの求人のチラシを見て、電話しています。女の人はどうして応募しないことにしましたか。きゅうじんうけつけ",
+              "vi": "Một người phụ nữ xem tờ rơi tuyển dụng của siêu thị và đang gọi điện thoại. Người phụ nữ tại sao quyết định không ứng tuyển? Bộ phận tiếp nhận tuyển dụng."
+            },
+            {
+              "sp": "男",
+              "ja": "はい、スーパー山田、求人受付です。",
+              "vi": "Vâng, siêu thị Yamada, bộ phận tiếp nhận tuyển dụng xin nghe."
+            },
+            {
+              "sp": "女",
+              "ja": "点人のチラシを見てお電話したんですが居のレジのアルバイトはまた募彙していますか",
+              "vi": "Tôi xem tờ rơi tuyển dụng nên gọi điện tới, không biết vị trí làm thêm thu ngân ở chi nhánh Sakura còn tuyển không ạ?"
+            },
+            {
+              "sp": "男",
+              "ja": "えーと実は店はすでに操用が決まりまして募集を終了いたしました同じ市内のみなみてんぼしゅうはいたっ南店でも募集していますが、そちらはいかがでしようか。仕事はレジの他に車での配達もお願いすることになるんですが。",
+              "vi": "À, thực ra chi nhánh Sakura đã tuyển đủ người và kết thúc đợt tuyển rồi ạ. Chi nhánh Minami trong cùng thành phố cũng đang tuyển, không biết chị thấy thế nào ạ? Công việc ngoài thu ngân thì sẽ nhờ chị lái xe đi giao hàng nữa."
+            },
+            {
+              "sp": "女",
+              "ja": "そうですか。桜店はうちから近いのでお電話したんですが、南店だとちょっと遠いけど、何とかなるかなあ。仕事はレジでも配達でもいいんですが。",
+              "vi": "Vậy sao ạ. Vì chi nhánh Sakura gần nhà nên tôi mới gọi điện, chi nhánh Minami thì hơi xa một chút nhưng chắc vẫn xoay xở được. Công việc thì thu ngân hay giao hàng đều được ạ."
+            },
+            {
+              "sp": "男",
+              "ja": "自動車の免許は持ってますかふつうじよーようしやめんきよ",
+              "vi": "Chị có bằng lái xe ô tô không ạ?"
+            },
+            {
+              "sp": "女",
+              "ja": "トラックとかではなく普通用車の免許ですが。",
+              "vi": "Tôi không có bằng xe tải hay gì đâu mà chỉ là bằng xe con thông thường thôi ạ."
+            },
+            {
+              "sp": "男",
+              "ja": "それで大丈夫ですそれと南店は主に週条務となりますが",
+              "vi": "Bằng đó là được rồi ạ. Thêm nữa là ở chi nhánh Minami thì chủ yếu làm việc vào cuối tuần..."
+            },
+            {
+              "sp": "女",
+              "ja": "勗務日はその方がありがたいですがん一ただや。ばりもともと通いやすい場所でしていたので、すみません、今回はやめておきます。",
+              "vi": "Ngày làm việc như thế thì tôi còn thấy mừng hơn, ừm... nhưng mà xét cho cùng tôi vốn dĩ tìm nơi nào đi lại thuận tiện, nên xin lỗi anh, lần này tôi xin phép thôi ạ."
+            },
+            {
+              "sp": "男",
+              "ja": "そうですか。またご縁があれば、よろしくお願いします。い女の人はどうして応募しないことにしましたか。",
+              "vi": "Vậy ạ. Lần sau nếu có duyên rất mong được hợp tác với chị. Người phụ nữ tại sao quyết định không ứng tuyển?"
+            }
+          ],
+          "explain_vi": "Người phụ nữ gọi điện muốn làm ở chi nhánh gần nhà nhưng nơi đó đã hết chỗ, nhân viên gợi ý sang chi nhánh Minami với yêu cầu giao hàng bằng xe ô tô và làm cuối tuần. Cô đều chấp nhận được các điều kiện về bằng lái xe lẫn lịch làm việc, nhưng trở ngại lớn nhất vẫn là khoảng cách đi lại. Cuối cùng cô quyết định từ chối vì: 「ただや。ばりもともと通いやすい場所でしていたので、すみません、今回はやめておきます」 (Nhưng mà xét cho cùng tôi vốn dĩ tìm nơi nào đi lại thuận tiện, nên xin lỗi anh, lần này tôi xin thôi ạ). Do đó, đáp án đúng là phương án số 1.",
+          "traps_vi": "Phương án 2: Bị loại vì người phụ nữ khẳng định làm thu ngân hay giao hàng đều được 「仕事はレジでも配達でもいいんですが」 chứ không phản đối nội dung công việc.\nPhương án 3: Bị loại vì người phụ nữ có bằng lái xe ô tô thông thường 「普通用車の免許」 và nhân viên xác nhận bằng đó hoàn toàn đủ điều kiện 「それで大丈夫です」.\nPhương án 4: Dễ nhầm vì có trao đổi về ngày làm việc cuối tuần, nhưng cô nói rõ nếu làm ngày đó thì cô càng hoan nghênh và cảm ơn hơn 「勗務日はその方がありがたいですが」.",
+          "vocab": [
+            {
+              "w": "求人",
+              "r": "きゅうじん",
+              "vi": "tuyển dụng"
+            },
+            {
+              "w": "チラシ",
+              "r": "チラシ",
+              "vi": "tờ rơi"
+            },
+            {
+              "w": "応募",
+              "r": "おうぼ",
+              "vi": "ứng tuyển"
+            },
+            {
+              "w": "採用",
+              "r": "さいよう",
+              "vi": "tuyển dụng, tiếp nhận"
+            },
+            {
+              "w": "配達",
+              "r": "はいたつ",
+              "vi": "giao hàng, chuyển phát"
+            }
+          ],
+          "src": {
+            "id": "n2-2021-07-m2-4",
+            "ky": "2021-07",
+            "label": "7/2021",
+            "n": 2,
+            "no": "4"
+          },
+          "ly_do": "Nghe điển hình 問題2 · cua_hang_dich_vu · khach_nhan_vien · cong_viec · ly_do (0.170)"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "kind": "概要理解",
+      "kind_vi": "Hiểu khái quát",
+      "intro_audio": "audio/2026-07/m3-intro.mp3",
+      "instr_ja": "問題3では、問題用紙に何もいんさつされていません。この問題は、全体としてどんな内容かを聞く問題です。話の前に質問はありません。まず話を聞いてください。それから、質問とせんたくしを聞いて、1から4の中から、最もよいものを一つえらんでください。",
+      "items": [
+        {
+          "id": "du-doan-2-m3-1",
+          "no": "1",
+          "audio": "audio/2021-07/m3-4.mp3",
+          "dur": 89.438,
+          "answer_gap": 7.896,
+          "question_ja": "この話のテーマは何ですか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "植物の種の運ばれ方",
+              "vi": "Cách thức phát tán hạt giống của thực vật",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "植物の種に含まれる成分",
+              "vi": "Thành phần chứa trong hạt giống thực vật",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "タンポポの種の飛び方",
+              "vi": "Cách bay của hạt bồ công anh",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "アリが植物の種を運ぶ理由",
+              "vi": "Lý do loài kiến tha hạt giống thực vật",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "テレビの子供向けの番組でアナウンサーが話しています。",
+              "vi": "Một phát thanh viên đang nói chuyện trong chương trình truyền hình dành cho trẻ em."
+            },
+            {
+              "sp": "ナ",
+              "ja": "アナウンサー:春に野原や公園で咲く、タンポポの花、可愛いですよね。咲き終わると真っ白な綿尾にな。て種をつけてふわふわ飛んでいきますいので風に乗。てくまで運ばれます植惕は動物のように歩けないのでいろいろな方法で仲間を増やすんです他にも種に甘い豌がついていてつられてや。てきたアリに運んでもらう植物あるいは身にがあり、動物の体にく。付きやすくな。ていて、種の移動を助けてもらうものなどもあります。",
+              "vi": "Phát thanh viên: Hoa bồ công anh nở trên cánh đồng hay công viên vào mùa xuân trông thật đáng yêu phải không nào. Khi hoa tàn, chúng sẽ biến thành những túm lông tơ trắng muốt mang theo hạt rồi bay lơ lửng, vì nhẹ nên chúng nương theo gió bay đi rất xa. Thực vật không thể đi lại như động vật nên chúng phát tán nòi giống bằng nhiều cách khác nhau. Ngoài ra, cũng có loài thực vật có chất ngọt gắn trên hạt để nhờ những chú kiến bị thu hút tìm đến tha hạt đi, hoặc có loài hạt có gai dễ bám dính vào thân động vật để nhờ chúng giúp di chuyển hạt đi nơi khác."
+            },
+            {
+              "sp": "ナ",
+              "ja": "この話のテーマは何ですか。",
+              "vi": "Chủ đề của câu chuyện này là gì?"
+            },
+            {
+              "sp": "ナ",
+              "ja": "1. 植物の種の運ばれ方",
+              "vi": "1. Cách thức phát tán hạt giống của thực vật."
+            },
+            {
+              "sp": "ナ",
+              "ja": "2. 植物の種に含まれる成分",
+              "vi": "2. Thành phần chứa trong hạt giống thực vật."
+            },
+            {
+              "sp": "ナ",
+              "ja": "3. タンポポの種の飛び方",
+              "vi": "3. Cách bay của hạt bồ công anh."
+            },
+            {
+              "sp": "ナ",
+              "ja": "4. アリが植物の種を運ぶ理由",
+              "vi": "4. Lý do loài kiến tha hạt giống thực vật."
+            }
+          ],
+          "explain_vi": "Người nói bắt đầu bằng ví dụ về hạt bồ công anh bay theo gió, sau đó khái quát lên chủ đề chính: 「植物は動物のように歩けないのでいろいろな方法で仲間を増やすんです」 (Thực vật không thể đi lại như động vật nên chúng nhân giống bằng rất nhiều cách khác nhau). Tiếp theo, phát thanh viên liệt kê thêm các cách khác như nhờ kiến tha hạt hoặc hạt có gai bám vào lông thú. Như vậy, toàn bộ bài nói bàn về các cách thức mà hạt thực vật được di chuyển, phát tán đi xa. Do đó, đáp án đúng là phương án số 1.",
+          "traps_vi": "Phương án 2: Đoạn băng chỉ nhắc sơ qua việc trên hạt có chất ngọt thu hút kiến, hoàn toàn không bàn về các thành phần dinh dưỡng hay hóa học của hạt giống.\nPhương án 3: Hạt bồ công anh chỉ là một ví dụ dẫn nhập ban đầu để mở ra chủ đề chung cho các loài thực vật.\nPhương án 4: Việc kiến tha hạt chỉ là một trong các phương thức phát tán hạt được nhắc đến như một ví dụ minh họa.",
+          "vocab": [
+            {
+              "w": "綿毛",
+              "r": "わたげ",
+              "vi": "lông tơ (của hoa bồ công anh)"
+            },
+            {
+              "w": "つられる",
+              "r": "つられる",
+              "vi": "bị lôi cuốn, bị dụ dỗ, bị cuốn theo"
+            },
+            {
+              "w": "くっ付く",
+              "r": "くっつく",
+              "vi": "dính chặt, bám vào"
+            },
+            {
+              "w": "仲間を増やす",
+              "r": "なかまをふやす",
+              "vi": "sinh sôi nảy nở, nhân giống"
+            }
+          ],
+          "src": {
+            "id": "n2-2021-07-m3-4",
+            "ky": "2021-07",
+            "label": "7/2021",
+            "n": 3,
+            "no": "4"
+          },
+          "ly_do": "Nghe điển hình 問題3 · truyen_thong · mot_nguoi_noi · khac · chu_de_noi_dung (0.608)"
+        },
+        {
+          "id": "du-doan-2-m3-2",
+          "no": "2",
+          "audio": "audio/2015-12/m3-5.mp3",
+          "dur": 90.064,
+          "answer_gap": 7.596,
+          "question_ja": "りんご農家の人はりんごの何について話していますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "改良の苦労",
+              "vi": "Những gian nan trong việc cải tiến",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "収穫を増やす方法",
+              "vi": "Phương pháp để tăng lượng thu hoạch",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "今年の収穫の見通し",
+              "vi": "Triển vọng thu hoạch của năm nay",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "収穫の仕方",
+              "vi": "Cách thức thu hoạch",
+              "img": null
+            }
+          ],
+          "answer": 3,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "テレビでりんご農家の人が話しています。",
+              "vi": "Một người nông dân trồng táo đang nói chuyện trên truyền hình."
+            },
+            {
+              "sp": "男",
+              "ja": "うちは長年りんごを作っていますが、今年はいつもと比べて天候が悪く収穫がどうなるかなかなか見通しが立たなくて。もちろん天候に左右されにくくするために、これまでさまざまかいりうはるさきな改莨を重ねてきましたが春先は雨がかなり降りましたからねでもまあその後は天候もよく、何とか無収できそうです。心配したわりには見事に実り、今年は去年を上回りそうです。もうまもなく収穫が始まります。心を込めて作ったりんごを多くの方に食べていただきたいと思っています0",
+              "vi": "Nhà tôi đã trồng táo nhiều năm rồi, nhưng năm nay thời tiết xấu hơn bình thường nên mãi mà không thể đoán định được việc thu hoạch sẽ ra sao. Đương nhiên để giảm bớt ảnh hưởng của thời tiết, từ trước đến nay chúng tôi đã nhiều lần tiến hành các cải tiến khác nhau, thế nhưng vào đầu mùa xuân thì mưa lại đổ xuống khá nhiều. Tuy nhiên, sau đó thì thời tiết lại đẹp nên bằng cách nào đó có vẻ chúng tôi sẽ thu hoạch được thuận lợi. Trái ngược với những lo lắng ban đầu, cây đã cho quả rất tuyệt vời và năm nay có khả năng sẽ vượt qua sản lượng của năm ngoái. Sắp tới việc thu hoạch sẽ bắt đầu. Tôi rất mong muốn nhiều người có thể thưởng thức những quả táo được làm bằng cả tấm lòng này."
+            },
+            {
+              "sp": "ナ",
+              "ja": "りんご農家の人はりんごの何について話していますか。",
+              "vi": "Người nông dân trồng táo đang nói về điều gì của quả táo?"
+            },
+            {
+              "sp": "ナ",
+              "ja": "1. 改良の苦労",
+              "vi": "1. Những gian nan trong việc cải tiến"
+            },
+            {
+              "sp": "ナ",
+              "ja": "2. 収穫を増やす方法",
+              "vi": "2. Phương pháp để tăng lượng thu hoạch"
+            },
+            {
+              "sp": "ナ",
+              "ja": "3. 今年の収穫の見通し",
+              "vi": "3. Triển vọng thu hoạch của năm nay"
+            },
+            {
+              "sp": "ナ",
+              "ja": "4. 収穫の仕方",
+              "vi": "4. Cách thức thu hoạch"
+            }
+          ],
+          "explain_vi": "Mở đầu bài nói, người nông dân băn khoăn về tình hình mùa vụ do thời tiết bất lợi 「収穫がどうなるかなかなか見通しが立たなくて」. Tiếp theo, ông trình bày diễn biến thời tiết được cải thiện và kết luận về dự báo sản lượng táo năm nay: 「心配したわりには見事に実り、今年は去年を上回りそうです」. Toàn bộ đoạn văn xoay quanh việc dự báo và nhận định về tình hình thu hoạch vụ táo năm nay. Do đó, đáp án đúng là phương án số 3.",
+          "traps_vi": "Phương án 1: Việc cải tiến để chống chọi thời tiết chỉ được nhắc lướt qua như một nỗ lực trong quá khứ, không phải trọng tâm bài nói.\nPhương án 2: Người nông dân nói sản lượng năm nay vượt năm ngoái nhờ thời tiết chuyển tốt sau đó chứ không truyền đạt phương pháp làm tăng sản lượng.\nPhương án 4: Bài nói chỉ đề cập việc thu hoạch sắp sửa bắt đầu 「もうまもなく収穫が始まります」 chứ không hề trình bày cách hái hay thu hoạch táo.",
+          "vocab": [
+            {
+              "w": "見通し",
+              "r": "みとおし",
+              "vi": "tầm nhìn, triển vọng, dự đoán"
+            },
+            {
+              "w": "左右",
+              "r": "さゆう",
+              "vi": "chi phối, ảnh hưởng"
+            },
+            {
+              "w": "春先",
+              "r": "はるさき",
+              "vi": "đầu xuân"
+            },
+            {
+              "w": "実る",
+              "r": "みのる",
+              "vi": "kết trái, đơm hoa kết trái"
+            },
+            {
+              "w": "上回る",
+              "r": "うわまわる",
+              "vi": "vượt quá, nhiều hơn"
+            }
+          ],
+          "src": {
+            "id": "n2-2015-12-m3-5",
+            "ky": "2015-12",
+            "label": "12/2015",
+            "n": 3,
+            "no": "5"
+          },
+          "ly_do": "Nghe điển hình 問題3 · truyen_thong · mot_nguoi_noi · khac · chu_de_noi_dung (0.608)"
+        },
+        {
+          "id": "du-doan-2-m3-3",
+          "no": "3",
+          "audio": "audio/2014-07/m3-4.mp3",
+          "dur": 95.56,
+          "answer_gap": 8.059,
+          "question_ja": "女の人は主に何について話していますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "目で料理を楽しむ方法",
+              "vi": "Phương pháp thưởng thức món ăn bằng mắt",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "舌の感覚の鋭さ",
+              "vi": "Sự nhạy bén của vị giác",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "見た目と料理の味は関係がないこと",
+              "vi": "Việc vẻ bề ngoài và hương vị món ăn không liên quan đến nhau",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "見た目が味の感じ方に影響すること",
+              "vi": "Việc vẻ bề ngoài ảnh hưởng đến cảm nhận về hương vị",
+              "img": null
+            }
+          ],
+          "answer": 4,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "ラジオで女の人が話しています。皆さんは「目で料理を味わう」という言葉を聞いたことがありますか本来料理は舌で味わって食べるものですが、ほんとうに目で味わうことはできるのでしようか。実は、見た目と味には関係があるということを証明した実験があります。まったく同じ味のコーヒーを、異なる色の容器に入れて飲んでもらったところ。多くの人が、味が異なると答えました。また、色が異なる同じ味のあめを食べてもらったところ、半数以上の人が、味が異なると答えたそうです。おもしろいと思いませんか",
+              "vi": "Trên đài phát thanh, một người phụ nữ đang nói chuyện. Mọi người đã bao giờ nghe cụm từ 'thưởng thức món ăn bằng mắt' chưa? Vốn dĩ món ăn là thứ để nếm bằng lưỡi và ăn, nhưng liệu ta có thực sự nếm được bằng mắt không? Thực ra, có một thí nghiệm đã chứng minh rằng vẻ bề ngoài và hương vị có mối liên hệ với nhau. Khi cho mọi người uống cà phê có vị hoàn toàn giống nhau nhưng đựng trong các ly có màu sắc khác nhau, nhiều người đã trả lời rằng vị của chúng khác nhau. Hơn nữa, khi cho ăn những viên kẹo có cùng một vị nhưng màu sắc khác nhau, người ta cho biết hơn một nửa số người cũng trả lời rằng vị khác nhau. Quý vị có thấy thú vị không nào?"
+            },
+            {
+              "sp": "ナ",
+              "ja": "女の人は主に何について話していますか。",
+              "vi": "Người phụ nữ chủ yếu đang nói về điều gì?"
+            },
+            {
+              "sp": "ナ",
+              "ja": "1. 目で料理を楽しむ方法",
+              "vi": "1. Phương pháp thưởng thức món ăn bằng mắt"
+            },
+            {
+              "sp": "ナ",
+              "ja": "2. 舌の感覚の鋭さ",
+              "vi": "2. Sự nhạy bén của vị giác"
+            },
+            {
+              "sp": "ナ",
+              "ja": "3. 見た目と料理の味は関係がないこと",
+              "vi": "3. Việc vẻ bề ngoài và hương vị món ăn không liên quan đến nhau"
+            },
+            {
+              "sp": "ナ",
+              "ja": "4. 見た目が味の感じ方に影響すること",
+              "vi": "4. Việc vẻ bề ngoài ảnh hưởng đến cảm nhận về hương vị"
+            }
+          ],
+          "explain_vi": "Người phụ nữ mở đầu bằng câu hỏi gợi mở về việc thưởng thức món ăn bằng mắt và khẳng định: 「実は、見た目と味には関係があるということを証明した実験があります」. Để chứng minh cho nhận định này, cô dẫn chứng hai thí nghiệm cho thấy cùng một loại cà phê hoặc kẹo nhưng khi đổi màu ly hoặc màu kẹo thì người ăn lại cảm nhận vị giác hoàn toàn khác nhau. Điều này chứng tỏ yếu tố nhìn (thị giác) tác động trực tiếp đến cách con người cảm nhận hương vị. Do đó, đáp án đúng là phương án số 4.",
+          "traps_vi": "Phương án 1: Dễ nhầm vì đoạn mở đầu nhắc đến câu thành ngữ 「目で料理を味わう」, nhưng bài nói không hề đưa ra phương pháp hay bí quyết trình bày món ăn sao cho đẹp mắt.\nPhương án 2: Dễ nhầm vì có nhắc tới việc cảm nhận hương vị bằng lưỡi (「舌で味わって」), nhưng các thí nghiệm lại cho thấy vị giác dễ bị thị giác chi phối chứ không nhấn mạnh sự sắc bén của đầu lưỡi.\nPhương án 3: Ngược hoàn toàn với nội dung bài nói, vì thí nghiệm chỉ ra diện mạo và mùi vị có mối liên hệ mật thiết (「見た目と味には関係がある」), trái với việc không có quan hệ gì.",
+          "vocab": [
+            {
+              "w": "味わう",
+              "r": "あじわう",
+              "vi": "thưởng thức, nếm"
+            },
+            {
+              "w": "本来",
+              "r": "ほんらい",
+              "vi": "vốn dĩ, bản chất"
+            },
+            {
+              "w": "見た目",
+              "r": "みため",
+              "vi": "vẻ bề ngoài, diện mạo"
+            },
+            {
+              "w": "証明",
+              "r": "しょうめい",
+              "vi": "chứng minh"
+            },
+            {
+              "w": "容器",
+              "r": "ようき",
+              "vi": "đồ đựng, hộp/ly chứa"
+            },
+            {
+              "w": "異なる",
+              "r": "ことなる",
+              "vi": "khác nhau"
+            }
+          ],
+          "src": {
+            "id": "n2-2014-07-m3-4",
+            "ky": "2014-07",
+            "label": "7/2014",
+            "n": 3,
+            "no": "4"
+          },
+          "ly_do": "Nghe điển hình 問題3 · truyen_thong · mot_nguoi_noi · khac · chu_de_noi_dung (0.608)"
+        },
+        {
+          "id": "du-doan-2-m3-4",
+          "no": "4",
+          "audio": "audio/2020-12/m3-2.mp3",
+          "dur": 105.747,
+          "answer_gap": 8.228,
+          "question_ja": "女の人は何について話していますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "山に登ることの",
+              "vi": "Việc leo núi...",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "血を成坊させる方法",
+              "vi": "Phương pháp để thành công...",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "写家にな。たき。かけ",
+              "vi": "Cơ duyên trở thành nhiếp ảnh gia",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "珍しい花の写真を撮る古労",
+              "vi": "Sự vất vả khi chụp ảnh những loài hoa quý hiếm",
+              "img": null
+            }
+          ],
+          "answer": 3,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "講演会で女の人が話しています。",
+              "vi": "Một người phụ nữ đang phát biểu tại buổi diễn thuyết."
+            },
+            {
+              "sp": "女",
+              "ja": "私は今は山に登。て自然の写真を撮る仕事をしているんですがもともとは花屋で働いてたんです。ある日、通勤の途中、駅に貼られた大きなポスターを見たんですが、それが見たさめすらこともない美しい花の写真だったんです。調べたら外国の山に咲いている珍しい花で山専門の写責家が撮影したものでした花屋の私が知らない花がこの世界にはたくさんあるその事実に気づいて雷に打たれたようになりましたそれですぐにその写責家に連絡して、弟子にしてくださいってお願いしたんです。どんな古労が待っているかも知らずに。どうしてもあの花を自分の目で見たいと思った、あの時の気持ちは今もよく覚えています。。",
+              "vi": "Hiện tại tôi đang làm công việc leo núi và chụp ảnh thiên nhiên, nhưng ban đầu tôi từng làm việc ở một tiệm hoa. Một ngày nọ, trên đường đi làm, tôi nhìn thấy một tấm áp phích lớn dán ở nhà ga, và đó là bức ảnh chụp một loài hoa tuyệt đẹp mà tôi chưa từng thấy dù chỉ một lần. Khi tìm hiểu, tôi biết đó là loài hoa quý hiếm nở trên núi ở nước ngoài, do một nhiếp ảnh gia chuyên về núi chụp lại. Nhận ra sự thật rằng trên thế giới này còn có biết bao nhiêu loài hoa mà một người làm ở tiệm hoa như tôi chưa từng biết tới, tôi cảm giác như bị sét đánh trúng. Thế là tôi lập tức liên lạc với nhiếp ảnh gia đó và xin được làm đệ tử, mà chẳng màng biết trước những nỗi gian khổ nào đang đón đợi. Cảm xúc lúc ấy, khao khát mãnh liệt muốn được tận mắt chiêm ngưỡng bông hoa đó, đến tận bây giờ tôi vẫn còn nhớ rất rõ."
+            },
+            {
+              "sp": "ナ",
+              "ja": "女の人は何について話していますか。",
+              "vi": "Người phụ nữ đang nói về điều gì?"
+            },
+            {
+              "sp": "ナ",
+              "ja": "1. 山に登ることの",
+              "vi": "1. Việc leo núi..."
+            },
+            {
+              "sp": "ナ",
+              "ja": "2. 血を成坊させる方法",
+              "vi": "2. Phương pháp để thành công..."
+            },
+            {
+              "sp": "ナ",
+              "ja": "3. 写家にな。たき。かけ",
+              "vi": "3. Cơ duyên trở thành nhiếp ảnh gia"
+            },
+            {
+              "sp": "ナ",
+              "ja": "4. 珍しい花の写真を撮る古労",
+              "vi": "4. Sự vất vả khi chụp ảnh những loài hoa quý hiếm"
+            }
+          ],
+          "explain_vi": "Người phụ nữ thuật lại hành trình từ khi còn là nhân viên tiệm hoa, tình cờ nhìn thấy bức ảnh hoa lạ ở nhà ga và quyết định xin theo học nghề nhiếp ảnh gia. Câu then chốt thể hiện khoảnh khắc bước ngoặt đưa cô đến với nghề nghiệp hiện tại: 「その事実に気づいて雷に打たれたようになりましたそれですぐにその写真家に連絡して、弟子にしてくださいってお願いしたんです」 (Nhận ra sự thật đó, tôi như bị sét đánh trúng, thế là lập tức liên lạc với nhiếp ảnh gia đó xin làm đệ tử). Toàn bộ nội dung tập trung vào động lực và hoàn cảnh thúc đẩy cô chuyển nghề thành nhiếp ảnh gia chụp ảnh tự nhiên. Do đó, đáp án đúng là phương án số 3.",
+          "traps_vi": "Phương án 1: Người phụ nữ chỉ nhắc qua việc hiện tại công việc của cô là leo núi chụp ảnh 「山に登って自然の写真を撮る」, chứ bài nói không chia sẻ về lợi ích hay trải nghiệm leo núi.\nPhương án 2: Toàn bộ bài nói không đề cập đến bí quyết hay phương pháp để đạt được thành công trong công việc.\nPhương án 4: Người nói chỉ cảm thán rằng lúc đó dám xin học việc mà chẳng hề biết trước những vất vả 「どんな苦労が待っているかも知らずに」, chứ không miêu tả hay kể về những khó khăn khi chụp ảnh.",
+          "vocab": [
+            {
+              "w": "きっかけ",
+              "r": "きっかけ",
+              "vi": "cơ duyên, bước ngoặt"
+            },
+            {
+              "w": "弟子",
+              "r": "でし",
+              "vi": "đệ tử, học trò"
+            },
+            {
+              "w": "苦労",
+              "r": "くろう",
+              "vi": "gian khổ, vất vả"
+            },
+            {
+              "w": "撮影",
+              "r": "さつえい",
+              "vi": "chụp ảnh, quay phim"
+            },
+            {
+              "w": "通勤",
+              "r": "つうきん",
+              "vi": "đi làm"
+            }
+          ],
+          "src": {
+            "id": "n2-2020-12-m3-2",
+            "ky": "2020-12",
+            "label": "12/2020",
+            "n": 3,
+            "no": "2"
+          },
+          "ly_do": "Nghe điển hình 問題3 · khac · mot_nguoi_noi · khac · chu_de_noi_dung (0.521)"
+        },
+        {
+          "id": "du-doan-2-m3-5",
+          "no": "5",
+          "audio": "audio/2024-12/m3-1.mp3",
+          "dur": 80.1,
+          "answer_gap": 4.767,
+          "question_ja": "部長は何について話していますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "採用の面接で重視すること",
+              "vi": "Điều được chú trọng trong buổi phỏng vấn tuyển dụng",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "今年の応募者の特徴",
+              "vi": "Đặc điểm của các ứng viên năm nay",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "採用人数を増やした理由",
+              "vi": "Lý do tăng số lượng người tuyển dụng",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "入社後の新入社員の活躍",
+              "vi": "Sự tỏa sáng của nhân viên mới sau khi vào công ty",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "会社の人事部の会議で部長が話しています。",
+              "vi": "Tại cuộc họp phòng nhân sự của công ty, giám đốc bộ phận đang phát biểu."
+            },
+            {
+              "sp": "男",
+              "ja": "えー、今年度は実務経験のある方の採用を大幅に増やす予定ですが、応募者数がかなり多いのでしっかり選考してください。面接では専門的な知識や経験の有無はもちろんのこと、いろいろな環境に柔軟に対応できる力があるかを見てください。それから、応募者がわが社での活躍をどのようにイメージできているかという点も見てください。",
+              "vi": "À, năm nay chúng ta dự định tăng mạnh việc tuyển dụng những người đã có kinh nghiệm làm việc thực tế, tuy nhiên vì số lượng ứng viên khá đông nên mọi người hãy tuyển chọn thật kỹ lưỡng nhé. Trong buổi phỏng vấn, ngoài những kiến thức chuyên môn và kinh nghiệm thực tế là điều đương nhiên ra, hãy xem xét xem họ có khả năng thích ứng linh hoạt với nhiều môi trường khác nhau hay không. Sau đó, cũng hãy chú ý đến điểm là ứng viên hình dung về sự đóng góp, phát huy năng lực của mình tại công ty chúng ta như thế nào."
+            },
+            {
+              "sp": "ナ",
+              "ja": "部長は何について話していますか。",
+              "vi": "Giám đốc bộ phận đang nói về điều gì?"
+            },
+            {
+              "sp": "ナ",
+              "ja": "1. 採用の面接で重視すること",
+              "vi": "1. Điều được chú trọng trong buổi phỏng vấn tuyển dụng"
+            },
+            {
+              "sp": "ナ",
+              "ja": "2. 今年の応募者の特徴",
+              "vi": "2. Đặc điểm của các ứng viên năm nay"
+            },
+            {
+              "sp": "ナ",
+              "ja": "3. 採用人数を増やした理由",
+              "vi": "3. Lý do tăng số lượng người tuyển dụng"
+            },
+            {
+              "sp": "ナ",
+              "ja": "4. 入社後の新入社員の活躍",
+              "vi": "4. Sự tỏa sáng của nhân viên mới sau khi vào công ty"
+            }
+          ],
+          "explain_vi": "Người nói là giám đốc bộ phận nhân sự, ông yêu cầu cấp dưới khi phỏng vấn tuyển dụng ngoài kiến thức chuyên môn thì cần chú ý đánh giá sự linh hoạt và khả năng hình dung công việc của ứng viên. Ông nhấn mạnh cụ thể qua câu: 「面接では専門的な知識や経験の有無はもちろんのこと、いろいろな環境に柔軟に対応できる力があるかを見てください。それから、応募者がわが社での活躍をどのようにイメージできているかという点も見てください。」(Trong buổi phỏng vấn, ngoài kiến thức và kinh nghiệm, hãy xem ứng viên có năng lực thích ứng linh hoạt hay không, và xem họ hình dung về sự phát huy năng lực tại công ty ra sao). Toàn bộ bài nói tập trung vào các tiêu chí cần đánh giá khi phỏng vấn. Do đó, đáp án đúng là phương án số 1.",
+          "traps_vi": "Phương án 2: Đoạn băng chỉ nhắc qua việc số lượng ứng viên khá đông (「応募者数がかなり多い」), chứ không phân tích sâu về đặc điểm của các ứng viên năm nay.\nPhương án 3: Giám đốc bộ phận chỉ thông báo sẽ tăng tuyển dụng người có kinh nghiệm (「採用を大幅に増やす予定」), hoàn toàn không giải thích lý do vì sao lại tăng.\nPhương án 4: Cụm từ 「わが社での活躍」 là yêu cầu ứng viên hình dung về định hướng đóng góp trong phỏng vấn, chứ không phải nói về thành tích thực tế của nhân viên mới sau khi vào công ty.",
+          "vocab": [
+            {
+              "w": "実務",
+              "r": "じつむ",
+              "vi": "công việc thực tế"
+            },
+            {
+              "w": "大幅",
+              "r": "おおはば",
+              "vi": "mạnh mẽ, đáng kể"
+            },
+            {
+              "w": "選考",
+              "r": "せんこう",
+              "vi": "tuyển chọn"
+            },
+            {
+              "w": "柔軟",
+              "r": "じゅうなん",
+              "vi": "mềm dẻo, linh hoạt"
+            },
+            {
+              "w": "活躍",
+              "r": "かつやく",
+              "vi": "hoạt động tích cực, phát huy năng lực"
+            }
+          ],
+          "src": {
+            "id": "n2-2024-12-m3-1",
+            "ky": "2024-12",
+            "label": "12/2024",
+            "n": 3,
+            "no": "1"
+          },
+          "ly_do": "Nghe điển hình 問題3 · cong_ty · cap_tren_cap_duoi · cong_viec · chu_de_noi_dung (0.271)"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "kind": "即時応答",
+      "kind_vi": "Phản xạ tức thời",
+      "intro_audio": "audio/2026-07/m4-intro.mp3",
+      "instr_ja": "問題4では、問題用紙に何もいんさつされていません。まず文を聞いてください。それから、それに対する返事を聞いて、1から3の中から、最もよいものを一つ選んでください。",
+      "items": [
+        {
+          "id": "du-doan-2-m4-1",
+          "no": "1",
+          "audio": "audio/2023-07/m4-3.mp3",
+          "dur": 32.99,
+          "answer_gap": 7.985,
+          "question_ja": "一人暮らしを始めてから、野菜が不足しがちなんだよね。",
+          "options": [
+            {
+              "so": 1,
+              "text": "野菜をとりたくないんだね。",
+              "vi": "Cậu không muốn ăn rau nhỉ.",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "野菜十分足りてていいね。",
+              "vi": "Rau củ đầy đủ thế thì tốt quá rồi.",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "気をつけて野菜も食べないとね。",
+              "vi": "Phải chú ý ăn cả rau củ nữa đấy nhé.",
+              "img": null
+            }
+          ],
+          "answer": 3,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "一人暮らしを始めてから、野菜が不足しがちなんだよね。",
+              "vi": "Từ khi bắt đầu sống một mình, tôi hay bị thiếu rau củ ghê."
+            },
+            {
+              "sp": "ナ",
+              "ja": "1. 野菜をとりたくないんだね。",
+              "vi": "1. Cậu không muốn ăn rau nhỉ."
+            },
+            {
+              "sp": "ナ",
+              "ja": "2. 野菜十分足りてていいね。",
+              "vi": "2. Rau củ đầy đủ thế thì tốt quá rồi."
+            },
+            {
+              "sp": "ナ",
+              "ja": "3. 気をつけて野菜も食べないとね。",
+              "vi": "3. Phải chú ý ăn cả rau củ nữa đấy nhé."
+            }
+          ],
+          "explain_vi": "Người nói than thở về tình trạng dinh dưỡng của bản thân qua câu 「野菜が不足しがちなんだよね」, sử dụng đuôi 「がち」 để chỉ xu hướng tiêu cực là thường xuyên bị thiếu rau. Trước lời chia sẻ đó, người nghe nên đưa ra lời khuyên nhủ quan tâm sức khỏe. Do đó, đáp án đúng là phương án số 3 khi nhắc nhở 「気をつけて野菜も食べないとね」.",
+          "traps_vi": "Phương án 1: Bắt nhầm nguyên nhân, người nói bị thiếu rau do thói quen ăn uống khi sống một mình chứ không phải do không muốn ăn.\nPhương án 2: Hiểu ngược nghĩa hoàn toàn của từ 「不足」 (thiếu hụt) thành 「十分足りてて」 (đầy đủ).",
+          "vocab": [
+            {
+              "w": "一人暮らし",
+              "r": "ひとりぐらし",
+              "vi": "sống một mình"
+            },
+            {
+              "w": "不足",
+              "r": "ふそく",
+              "vi": "thiếu hụt"
+            },
+            {
+              "w": "がち",
+              "r": "がち",
+              "vi": "thường hay, có xu hướng (xấu)"
+            },
+            {
+              "w": "気をつける",
+              "r": "きをつける",
+              "vi": "chú ý, cẩn thận"
+            }
+          ],
+          "src": {
+            "id": "n2-2023-07-m4-3",
+            "ky": "2023-07",
+            "label": "7/2023",
+            "n": 4,
+            "no": "3"
+          },
+          "ly_do": "〜がち · ra 4 lần (7/2016, 12/2020, 7/2023, 12/2024) · điểm 4.144 · than_tho_cam_than"
+        },
+        {
+          "id": "du-doan-2-m4-2",
+          "no": "2",
+          "audio": "audio/2024-07/m4-10.mp3",
+          "dur": 32.4,
+          "answer_gap": 4.874,
+          "question_ja": "店長。山田さん、配達の仕事、頼まれたらやらないこともないって言ってました。",
+          "options": [
+            {
+              "so": 1,
+              "text": "他の人を探さないとだめだね。",
+              "vi": "Thế thì phải tìm người khác rồi nhỉ.",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "山田さんに断られたか。",
+              "vi": "Bị anh Yamada từ chối rồi à.",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "じゃ、お願いしてみようかな。",
+              "vi": "Vậy để tôi thử nhờ cậu ấy xem sao.",
+              "img": null
+            }
+          ],
+          "answer": 3,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "店長。山田さん、配達の仕事、頼まれたらやらないこともないって言ってました。",
+              "vi": "Quản lý ơi. Anh Yamada bảo là công việc giao hàng nếu được nhờ thì không phải là anh ấy không nhận đâu ạ."
+            },
+            {
+              "sp": "ナ",
+              "ja": "1. 他の人を探さないとだめだね。",
+              "vi": "1. Thế thì phải tìm người khác rồi nhỉ."
+            },
+            {
+              "sp": "ナ",
+              "ja": "2. 山田さんに断られたか。",
+              "vi": "2. Bị anh Yamada từ chối rồi à."
+            },
+            {
+              "sp": "ナ",
+              "ja": "3. じゃ、お願いしてみようかな。",
+              "vi": "3. Vậy để tôi thử nhờ cậu ấy xem sao."
+            }
+          ],
+          "explain_vi": "Nhân viên báo cáo lại với quản lý lời của đồng nghiệp có dùng dạng phủ định kép N2 「〜ないこともない」 (không phải là không... / có thể...): 「店長。山田さん、配達の仕事、頼まれたらやらないこともないって言ってました。」 (Quản lý ơi. Anh Yamada bảo là công việc giao hàng nếu được nhờ thì không phải là anh ấy không nhận đâu ạ). Câu nói này ngụ ý Yamada hoàn toàn có thể làm nếu được quản lý đích thân ngỏ lời nhờ vả. Do đó, người quản lý quyết định sẽ thử nhờ Yamada nhận việc, đáp án đúng là phương án số 3: 「じゃ、お願いしてみようかな。」 (Vậy để tôi thử nhờ cậu ấy xem sao).",
+          "traps_vi": "Phương án 1: Cho rằng phải đi tìm người khác (「他の人を探さないと」), hiểu sai thành Yamada dứt khoát không nhận việc.\nPhương án 2: Hiểu lầm là đã bị Yamada từ chối (「断られた」), trong khi Yamada vẫn sẵn lòng làm nếu được nhờ.",
+          "vocab": [
+            {
+              "w": "ないこともない",
+              "r": "ないこともない",
+              "vi": "không phải là không (khẳng định nhẹ nhàng hoặc có điều kiện)"
+            },
+            {
+              "w": "配達",
+              "r": "はいたつ",
+              "vi": "việc giao hàng, phân phát"
+            },
+            {
+              "w": "店長",
+              "r": "てんちょう",
+              "vi": "quản lý cửa hàng, cửa hàng trưởng"
+            }
+          ],
+          "src": {
+            "id": "n2-2024-07-m4-10",
+            "ky": "2024-07",
+            "label": "7/2024",
+            "n": 4,
+            "no": "10"
+          },
+          "ly_do": "〜こともない · ra 4 lần (7/2011, 12/2017, 7/2019, 7/2024) · điểm 4.095 · thong_bao_ke"
+        },
+        {
+          "id": "du-doan-2-m4-3",
+          "no": "3",
+          "audio": "audio/2019-12/m4-3.mp3",
+          "dur": 32.702,
+          "answer_gap": 8.147,
+          "question_ja": "社長がお呼びですので、至急お越しいただけますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "じゃ、すぐ社長を呼んできます。",
+              "vi": "Vậy tôi sẽ đi gọi giám đốc đến đây ngay nhé.",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "えっ~なんだろう。すぐ行きます。",
+              "vi": "Ơ~ có chuyện gì thế nhỉ. Tôi sẽ sang ngay đây.",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "すぐに電話するようにします。",
+              "vi": "Tôi sẽ gọi điện thoại ngay bây giờ.",
+              "img": null
+            }
+          ],
+          "answer": 2,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "社長がお呼びですので、至急お越しいただけますか。",
+              "vi": "Giám đốc đang gọi anh/chị đấy ạ, anh/chị có thể qua gặp ngay được không?"
+            },
+            {
+              "sp": "ナ",
+              "ja": "1. じゃ、すぐ社長を呼んできます。",
+              "vi": "1. Vậy tôi sẽ đi gọi giám đốc đến đây ngay nhé."
+            },
+            {
+              "sp": "ナ",
+              "ja": "2. えっ~なんだろう。すぐ行きます。",
+              "vi": "2. Ơ~ có chuyện gì thế nhỉ. Tôi sẽ sang ngay đây."
+            },
+            {
+              "sp": "ナ",
+              "ja": "3. すぐに電話するようにします。",
+              "vi": "3. Tôi sẽ gọi điện thoại ngay bây giờ."
+            }
+          ],
+          "explain_vi": "Người nói truyền đạt lại lệnh triệu tập khẩn cấp của giám đốc và dùng kính ngữ yêu cầu đối phương tới gặp 「至急お越しいただけますか」. Khi được thông báo sếp tìm gấp, người nghe vừa ngạc nhiên thắc mắc việc gì vừa đáp lại rằng mình sẽ qua ngay 「すぐ行きます」 là cách phản hồi rất tự nhiên. Vì vậy, đáp án đúng là phương án số 2.",
+          "traps_vi": "Phương án 1: Nhầm lẫn đối tượng và hành vi của kính ngữ 「お呼び」, người cần đi gặp là bản thân mình chứ không phải mình đi gọi giám đốc đến.\nPhương án 3: Sai hình thức tương tác; giám đốc yêu cầu gặp mặt trực tiếp 「お越しいただけますか」 chứ không phải bảo gọi điện thoại.",
+          "vocab": [
+            {
+              "w": "お呼び",
+              "r": "および",
+              "vi": "lời gọi, sự triệu tập"
+            },
+            {
+              "w": "至急",
+              "r": "しきゅう",
+              "vi": "khẩn cấp, ngay lập tức"
+            },
+            {
+              "w": "お越しいただく",
+              "r": "おこしいただく",
+              "vi": "đến (kính ngữ của 「来る」)"
+            }
+          ],
+          "src": {
+            "id": "n2-2019-12-m4-3",
+            "ky": "2019-12",
+            "label": "12/2019",
+            "n": 4,
+            "no": "3"
+          },
+          "ly_do": "お越しいただく · ra 4 lần (7/2014, 12/2019, 12/2020, 7/2025) · điểm 4.015 · ra ở kỳ cách 3 lượt (nhịp 3 kỳ) · moi_ru_de_nghi"
+        },
+        {
+          "id": "du-doan-2-m4-4",
+          "no": "4",
+          "audio": "audio/2022-12/m4-5.mp3",
+          "dur": 33.88,
+          "answer_gap": 8.099,
+          "question_ja": "今度、初めて海外勤務になるんだけど、うまくやれるか不安でしょうがないよ。",
+          "options": [
+            {
+              "so": 1,
+              "text": "うまくいきそうなんだね。",
+              "vi": "Có vẻ mọi chuyện sẽ suôn sẻ đấy nhỉ.",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "大変かもしれないけど、頑張って。",
+              "vi": "Có thể sẽ vất vả đấy, nhưng cố gắng lên nhé.",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "少しは心配したら~",
+              "vi": "Cậu lo lắng một chút đi xem nào?",
+              "img": null
+            }
+          ],
+          "answer": 2,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "今度、初めて海外勤務になるんだけど、うまくやれるか不安でしょうがないよ。",
+              "vi": "Sắp tới tôi lần đầu ra nước ngoài làm việc, không biết có làm tốt được không nên lo lắng không chịu nổi."
+            },
+            {
+              "sp": "ナ",
+              "ja": "1. うまくいきそうなんだね。",
+              "vi": "1. Có vẻ mọi chuyện sẽ suôn sẻ đấy nhỉ."
+            },
+            {
+              "sp": "ナ",
+              "ja": "2. 大変かもしれないけど、頑張って。",
+              "vi": "2. Có thể sẽ vất vả đấy, nhưng cố gắng lên nhé."
+            },
+            {
+              "sp": "ナ",
+              "ja": "3. 少しは心配したら~",
+              "vi": "3. Cậu lo lắng một chút đi xem nào?"
+            }
+          ],
+          "explain_vi": "Người nói tâm sự về cảm xúc trước chuyến công tác nước ngoài lần đầu bằng cấu trúc 「～てしょうがない」, diễn tả sự bất an, lo lắng đến mức không kiềm chế được. Khi nghe người khác bộc bạch sự hoang mang trước thử thách mới, phản ứng đúng mực là thấu hiểu và cổ vũ tinh thần họ. Do đó, đáp án đúng là phương án số 2. Lời động viên 「大変かもしれないけど、頑張って」 vừa đồng cảm với khó khăn phía trước vừa tiếp thêm động lực cho người đang lo lắng 「不安でしょうがない」.",
+          "traps_vi": "Phương án 1: Sai vì người nói đang bất an cực độ chứ không hề có dấu hiệu hay suy nghĩ rằng mọi việc sẽ diễn ra suôn sẻ.\nPhương án 3: Sai vì bản thân người nói đã và đang lo lắng tột cùng rồi, không thể bảo họ 「少しは心配したら」 (lo lắng một chút đi xem nào).",
+          "vocab": [
+            {
+              "w": "海外勤務",
+              "r": "かいがいきんむ",
+              "vi": "làm việc ở nước ngoài"
+            },
+            {
+              "w": "不安",
+              "r": "ふあん",
+              "vi": "bất an, lo lắng"
+            },
+            {
+              "w": "～てしょうがない",
+              "r": "てしょうがない",
+              "vi": "vô cùng, không chịu nổi"
+            }
+          ],
+          "src": {
+            "id": "n2-2022-12-m4-5",
+            "ky": "2022-12",
+            "label": "12/2022",
+            "n": 4,
+            "no": "5"
+          },
+          "ly_do": "〜て仕方がない · ra 3 lần (12/2013, 12/2015, 12/2022) · điểm 3.144 · than_tho_cam_than"
+        },
+        {
+          "id": "du-doan-2-m4-5",
+          "no": "5",
+          "audio": "audio/2016-12/m4-4.mp3",
+          "dur": 32.84,
+          "answer_gap": 7.96,
+          "question_ja": "佐藤さん、日曜のバイト、私と時間かわってもらうわけにいかない?",
+          "options": [
+            {
+              "so": 1,
+              "text": "別にかまいませんけど。",
+              "vi": "Cũng không phiền gì đâu, được chứ.",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "えっ~かわってませんけど",
+              "vi": "Ơ, đã đổi đâu nào.",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "僕、お願いしてませんけど。",
+              "vi": "Tôi đâu có nhờ bạn đâu.",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "佐藤さん、日曜のバイト、私と時間かわってもらうわけにいかない?",
+              "vi": "Sato này, ca làm thêm chủ nhật bạn đổi giờ làm với tôi có được không?"
+            },
+            {
+              "sp": "ナ",
+              "ja": "1. 別にかまいませんけど。",
+              "vi": "1. Cũng không phiền gì đâu, được chứ."
+            },
+            {
+              "sp": "ナ",
+              "ja": "2. えっ~かわってませんけど",
+              "vi": "2. Ơ, đã đổi đâu nào."
+            },
+            {
+              "sp": "ナ",
+              "ja": "3. 僕、お願いしてませんけど。",
+              "vi": "3. Tôi đâu có nhờ bạn đâu."
+            }
+          ],
+          "explain_vi": "Người nói đưa ra lời nhờ vả đổi ca làm việc: 「佐藤さん、日曜のバイト、私と時間かわってもらうわけにいかない?」(Sato này, ca làm thêm chủ nhật bạn đổi giờ làm với tôi có được không?). Cấu trúc ngữ pháp 「〜てもらうわけにいかない？」 là một cách thỉnh cầu, nhờ vả đối phương giúp mình một cách lịch sự, khéo léo. Để đồng ý với lời nhờ này, câu trả lời tự nhiên và thiện chí là: 「別にかまいませんけど。」(Cũng không phiền gì đâu, được chứ). Vì vậy, đáp án đúng là phương án số 1.",
+          "traps_vi": "Phương án 2: Dùng thì quá khứ phủ định 「かわってませんけど」 (Đã đổi đâu) do hiểu nhầm rằng việc đổi ca đã xảy ra.\nPhương án 3: Hiểu nhầm thành người kia đang bảo mình nhờ vả nên gắt gỏng 「僕、お願いしてませんけど」 (Tôi đâu có nhờ), không nhận thức được mình mới là đối tượng đang được nhờ giúp.",
+          "vocab": [
+            {
+              "w": "バイト",
+              "r": "バイト",
+              "vi": "công việc làm thêm"
+            },
+            {
+              "w": "かまわない",
+              "r": "かまわない",
+              "vi": "không bận tâm / không phiền"
+            },
+            {
+              "w": "わけにいかない",
+              "r": "わけにいかない",
+              "vi": "không thể (về mặt đạo lý, tình thế)"
+            }
+          ],
+          "src": {
+            "id": "n2-2016-12-m4-4",
+            "ky": "2016-12",
+            "label": "12/2016",
+            "n": 4,
+            "no": "4"
+          },
+          "ly_do": "〜わけにはいかない · ra 3 lần (7/2013, 7/2015, 12/2016) · điểm 3.053 · nho_va"
+        },
+        {
+          "id": "du-doan-2-m4-6",
+          "no": "6",
+          "audio": "audio/2021-07/m4-11.mp3",
+          "dur": 38.074,
+          "answer_gap": 10.109,
+          "question_ja": "うわぁ、見て、この北海道ツアー、安い。休みさえあれば絶対行くのにね。",
+          "options": [
+            {
+              "so": 1,
+              "text": "今休むのは難しいよね。",
+              "vi": "Tầm này mà xin nghỉ thì khó khăn thật nhỉ.",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "いいなあ、旅行に行くんだね。",
+              "vi": "Thích thật đấy, cậu được đi du lịch cơ à.",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "本当、料金が安ければね。",
+              "vi": "Thật đấy, giá mà chi phí rẻ hơn thì tốt.",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "うわぁ、見て、この北海道ツアー、安い。休みさえあれば絶対行くのにね。",
+              "vi": "Oa, nhìn này, tour du lịch Hokkaido này rẻ thật đấy. Giá mà có ngày nghỉ thì tớ nhất định sẽ đi."
+            },
+            {
+              "sp": "ナ",
+              "ja": "1. 今休むのは難しいよね。",
+              "vi": "1. Tầm này mà xin nghỉ thì khó khăn thật nhỉ."
+            },
+            {
+              "sp": "ナ",
+              "ja": "2. いいなあ、旅行に行くんだね。",
+              "vi": "2. Thích thật đấy, cậu được đi du lịch cơ à."
+            },
+            {
+              "sp": "ナ",
+              "ja": "3. 本当、料金が安ければね。",
+              "vi": "3. Thật đấy, giá mà chi phí rẻ hơn thì tốt."
+            }
+          ],
+          "explain_vi": "Người nói sử dụng mẫu câu điều kiện đi kèm tiếc nuối trái thực tế 「〜さえ...ば...のに」: 「休みさえあれば絶対行くのにね」 (Chỉ cần có ngày nghỉ là nhất định tớ đi rồi đấy, tiếc thật), ngụ ý rằng hiện tại họ rất bận và không thể xin nghỉ được. Do đó, đáp án đúng là phương án số 1: 「今休むのは難しいよね。」 (Bây giờ mà nghỉ thì khó khăn thật nhỉ), thấu hiểu và đồng cảm với nguyên nhân khiến đối phương không thể đi.",
+          "traps_vi": "Phương án 2: Nói 「いいなあ、旅行に行くんだね」 (Thích thế, cậu được đi du lịch cơ à) hiểu sai rằng người kia sắp đi du lịch, trong khi thực tế họ không thể xin nghỉ.\nPhương án 3: Câu 「本当、料金が安ければね」 (Thật đấy, giá mà rẻ hơn thì tốt) sai hoàn toàn vì người nói vừa mới khen tour này rẻ 「この北海道ツアー、安い」 chứ không hề chê giá đắt.",
+          "vocab": [
+            {
+              "w": "さえ〜ば",
+              "r": "さえ〜ば",
+              "vi": "chỉ cần... là..."
+            },
+            {
+              "w": "のに",
+              "r": "のに",
+              "vi": "thế mà, giá mà (tiếc nuối trái thực tế)"
+            },
+            {
+              "w": "ツアー",
+              "r": "ツアー",
+              "vi": "tour du lịch"
+            }
+          ],
+          "src": {
+            "id": "n2-2021-07-m4-11",
+            "ky": "2021-07",
+            "label": "7/2021",
+            "n": 4,
+            "no": "11"
+          },
+          "ly_do": "〜さえあれば · ra 2 lần (12/2012, 7/2021) · điểm 2.144 · than_tho_cam_than"
+        },
+        {
+          "id": "du-doan-2-m4-7",
+          "no": "7",
+          "audio": "audio/2017-07/m4-10.mp3",
+          "dur": 35.908,
+          "answer_gap": 8.098,
+          "question_ja": "石田監督が作った最新の映画見ましたけど、今一つでしたよ。",
+          "options": [
+            {
+              "so": 1,
+              "text": "今までで一番よかったんですね。",
+              "vi": "Là phim hay nhất từ trước đến nay đấy nhỉ.",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "え、見に行こうと思ってたんですけど。",
+              "vi": "Ơ, tôi đang tính đi xem thế mà...",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "そんなに面白いなら、見に行ってみます。",
+              "vi": "Nếu thú vị đến thế thì tôi sẽ đi xem thử.",
+              "img": null
+            }
+          ],
+          "answer": 2,
+          "script": [
+            {
+              "sp": "男",
+              "ja": "石田監督が作った最新の映画見ましたけど、今一つでしたよ。",
+              "vi": "Tôi đã xem bộ phim mới nhất của đạo diễn Ishida rồi, nhưng mà thấy chưa tới đâu cả."
+            },
+            {
+              "sp": "ナ",
+              "ja": "1. 今までで一番よかったんですね。",
+              "vi": "1. Là phim hay nhất từ trước đến nay đấy nhỉ."
+            },
+            {
+              "sp": "ナ",
+              "ja": "2. え、見に行こうと思ってたんですけど。",
+              "vi": "2. Ơ, tôi đang tính đi xem thế mà..."
+            },
+            {
+              "sp": "ナ",
+              "ja": "3. そんなに面白いなら、見に行ってみます。",
+              "vi": "3. Nếu thú vị đến thế thì tôi sẽ đi xem thử."
+            }
+          ],
+          "explain_vi": "Người nói đánh giá tiêu cực nhẹ nhàng về bộ phim bằng cụm từ then chốt 「今一つでしたよ」 (chưa thỏa mãn lắm, còn thiếu một chút mới hay). Người nghe khi biết phim bị chê trong khi bản thân đang định đi xem sẽ có phản ứng hụt hẫng, bất ngờ bằng câu 「え、見に行こうと思ってたんですけど」. Vì thế, đáp án đúng là phương án số 2.",
+          "traps_vi": "Phương án 1: Hiểu sai hoàn toàn cụm 「今一つ」 thành xuất sắc nhất từ trước đến giờ qua câu 「今までで一番よかったんですね」.\nPhương án 3: Hiểu ngược nghĩa thành phim rất hay qua câu 「そんなに面白いなら」 (nếu thú vị đến vậy thì tôi sẽ đi xem).",
+          "vocab": [
+            {
+              "w": "監督",
+              "r": "かんとく",
+              "vi": "đạo diễn"
+            },
+            {
+              "w": "最新",
+              "r": "さいしん",
+              "vi": "mới nhất"
+            },
+            {
+              "w": "今一つ",
+              "r": "いまひとつ",
+              "vi": "chưa tới, chưa hay lắm, còn thiếu một chút"
+            },
+            {
+              "w": "見に行く",
+              "r": "みにいく",
+              "vi": "đi xem"
+            }
+          ],
+          "src": {
+            "id": "n2-2017-07-m4-10",
+            "ky": "2017-07",
+            "label": "7/2017",
+            "n": 4,
+            "no": "10"
+          },
+          "ly_do": "今一つ · ra 2 lần (7/2017, 7/2021) · điểm 2.095 · thong_bao_ke"
+        },
+        {
+          "id": "du-doan-2-m4-8",
+          "no": "8",
+          "audio": "audio/2011-12/m4-2.mp3",
+          "dur": 35.49,
+          "answer_gap": 8.24,
+          "question_ja": "ご注文の商品が用意できましたので、ご自宅に送らせていただきたいんですが。",
+          "options": [
+            {
+              "so": 1,
+              "text": "えつ、まだ届いていないようですが",
+              "vi": "Hả, hình như vẫn chưa tới nơi mà.",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "わざわざ用意していただかなくても。",
+              "vi": "Không cần phiền bạn phải cất công chuẩn bị đâu.",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "届くのいつごろになりますか。",
+              "vi": "Khoảng khi nào thì hàng tới nơi vậy ạ?",
+              "img": null
+            }
+          ],
+          "answer": 3,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "ご注文の商品が用意できましたので、ご自宅に送らせていただきたいんですが。",
+              "vi": "Hàng quý khách đặt đã chuẩn bị xong rồi, nên chúng tôi xin phép được gửi đến nhà cho quý khách ạ."
+            },
+            {
+              "sp": "ナ",
+              "ja": "1. えつ、まだ届いていないようですが",
+              "vi": "1. Hả, hình như vẫn chưa tới nơi mà."
+            },
+            {
+              "sp": "ナ",
+              "ja": "2. わざわざ用意していただかなくても。",
+              "vi": "2. Không cần phiền bạn phải cất công chuẩn bị đâu."
+            },
+            {
+              "sp": "ナ",
+              "ja": "3. 届くのいつごろになりますか。",
+              "vi": "3. Khoảng khi nào thì hàng tới nơi vậy ạ?"
+            }
+          ],
+          "explain_vi": "Câu nói đầu là lời thông báo đã chuẩn bị xong hàng và xin phép gửi về nhà cho khách: 「ご注文の商品が用意できましたので、ご自宅に送らせていただきたいんですが。」. Khi người bán đề nghị gửi hàng đến nhà, phản xạ phù hợp nhất của người mua là hỏi thời gian dự kiến nhận được hàng. Vì vậy, đáp án đúng là phương án số 3: 「届くのいつごろになりますか。」 (Khoảng khi nào thì hàng tới nơi vậy ạ?).",
+          "traps_vi": "Phương án 1: Nhầm lẫn về mặt thời điểm, tưởng rằng hàng đã gửi đi rồi và thắc mắc tại sao chưa tới, trong khi người bán mới chỉ chuẩn bị gửi.\nPhương án 2: Dùng cấu trúc 「わざわざ...なくても」 (không cần cất công...) là không hợp lý, vì đây là hàng khách đặt mua nên cửa hàng chuẩn bị là điều đương nhiên.",
+          "vocab": [
+            {
+              "w": "ご注文",
+              "r": "ごちゅうもん",
+              "vi": "đơn đặt hàng, việc đặt hàng"
+            },
+            {
+              "w": "送らせていただく",
+              "r": "おくらせていただく",
+              "vi": "xin phép được gửi"
+            },
+            {
+              "w": "わざわざ",
+              "r": "わざわざ",
+              "vi": "cất công, mất công"
+            },
+            {
+              "w": "届く",
+              "r": "とどく",
+              "vi": "đến nơi, tới nơi"
+            }
+          ],
+          "src": {
+            "id": "n2-2011-12-m4-2",
+            "ky": "2011-12",
+            "label": "12/2011",
+            "n": 4,
+            "no": "2"
+          },
+          "ly_do": "〜させていただく · ra 2 lần (7/2011, 12/2011) · điểm 2.095 · thong_bao_ke"
+        },
+        {
+          "id": "du-doan-2-m4-9",
+          "no": "9",
+          "audio": "audio/2024-12/m4-4.mp3",
+          "dur": 33.22,
+          "answer_gap": 4.781,
+          "question_ja": "もうすぐ会議の時間ですけど山本課長、昼ごはん食べに行ったきりですね。",
+          "options": [
+            {
+              "so": 1,
+              "text": "まだ戻られてないんですか?",
+              "vi": "Vẫn chưa thấy trưởng phòng quay lại sao ạ?",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "課長、これから昼食ですか?",
+              "vi": "Trưởng phòng, bây giờ đi ăn trưa ạ?",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "あ、もう帰ってこられたんですか?",
+              "vi": "A, trưởng phòng đã về rồi đấy ạ?",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "もうすぐ会議の時間ですけど山本課長、昼ごはん食べに行ったきりですね。",
+              "vi": "Sắp đến giờ họp rồi mà trưởng phòng Yamamoto đi ăn trưa xong vẫn chưa thấy về nhỉ."
+            },
+            {
+              "sp": "ナ",
+              "ja": "1. まだ戻られてないんですか?",
+              "vi": "1. Vẫn chưa thấy trưởng phòng quay lại sao ạ?"
+            },
+            {
+              "sp": "ナ",
+              "ja": "2. 課長、これから昼食ですか?",
+              "vi": "2. Trưởng phòng, bây giờ đi ăn trưa ạ?"
+            },
+            {
+              "sp": "ナ",
+              "ja": "3. あ、もう帰ってこられたんですか?",
+              "vi": "3. A, trưởng phòng đã về rồi đấy ạ?"
+            }
+          ],
+          "explain_vi": "Người nói nhận xét về sự vắng mặt của cấp trên khi cuộc họp sắp bắt đầu: 「山本課長、昼ごはん食べに行ったきりですね」 (Trưởng phòng Yamamoto đi ăn trưa xong mãi chưa thấy về nhỉ). Mẫu câu 「V-たきり」 diễn tả một hành động đã diễn ra và duy trì nguyên trạng thái đó, không thấy có sự việc tiếp theo xảy ra (đi ăn rồi bặt tăm chưa về). Người nghe cần phản hồi bằng sự lo lắng hoặc ngạc nhiên trước việc đối tượng vẫn chưa có mặt tại văn phòng. Do đó, đáp án đúng là phương án số 1, dùng dạng tôn kính ngữ 「戻られてない」 để xác nhận lại việc trưởng phòng vẫn chưa trở về.",
+          "traps_vi": "Phương án 2: Nhầm lẫn đối tượng giao tiếp, nói như thể đang nói chuyện trực tiếp với trưởng phòng và hỏi đi ăn trưa.\nPhương án 3: Nói rằng trưởng phòng đã về rồi, mâu thuẫn trực tiếp với ý 「行ったきり」 (vẫn đi chưa về).",
+          "vocab": [
+            {
+              "w": "課長",
+              "r": "かちょう",
+              "vi": "trưởng phòng"
+            },
+            {
+              "w": "たきり",
+              "r": "たきり",
+              "vi": "suốt từ khi làm V đến giờ (không có biến chuyển tiếp theo)"
+            },
+            {
+              "w": "戻る",
+              "r": "もどる",
+              "vi": "quay trở lại"
+            }
+          ],
+          "src": {
+            "id": "n2-2024-12-m4-4",
+            "ky": "2024-12",
+            "label": "12/2024",
+            "n": 4,
+            "no": "4"
+          },
+          "ly_do": "〜たきり · ra 2 lần (12/2024, 7/2025) · điểm 2.053 · ra ở kỳ cách 3 lượt (nhịp 3 kỳ) · phan_nan_trach"
+        },
+        {
+          "id": "du-doan-2-m4-10",
+          "no": "10",
+          "audio": "audio/2021-12/m4-10.mp3",
+          "dur": 32.379,
+          "answer_gap": 8.102,
+          "question_ja": "君の企画書、興味深く読ませてもらったよ。",
+          "options": [
+            {
+              "so": 1,
+              "text": "何かご意見いただければ嬉しいです。",
+              "vi": "Nếu nhận được ý kiến đóng góp từ anh thì em rất vui ạ.",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "すぐに書き直してお持ちします。",
+              "vi": "Em sẽ sửa lại ngay rồi mang đến ạ.",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "せひこ覧になってみてください。",
+              "vi": "Xin mời anh nhất định xem thử qua ạ.",
+              "img": null
+            }
+          ],
+          "answer": 1,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "君の企画書、興味深く読ませてもらったよ。",
+              "vi": "Bản kế hoạch của cậu, tôi đã đọc với sự hứng thú rất lớn đấy."
+            },
+            {
+              "sp": "ナ",
+              "ja": "1. 何かご意見いただければ嬉しいです。",
+              "vi": "1. Nếu nhận được ý kiến đóng góp từ anh thì em rất vui ạ."
+            },
+            {
+              "sp": "ナ",
+              "ja": "2. すぐに書き直してお持ちします。",
+              "vi": "2. Em sẽ sửa lại ngay rồi mang đến ạ."
+            },
+            {
+              "sp": "ナ",
+              "ja": "3. せひこ覧になってみてください。",
+              "vi": "3. Xin mời anh nhất định xem thử qua ạ."
+            }
+          ],
+          "explain_vi": "Cấp trên hoặc đối tác đưa ra nhận xét tích cực về bản kế hoạch mà họ đã đọc qua câu 「君の企画書、興味深く読ませてもらったよ。」 (Bản kế hoạch của cậu, tôi đã đọc một cách rất hứng thú). Khi đối phương đã đọc xong và đánh giá tích cực, người viết kế hoạch nên nhân cơ hội đó xin thêm ý kiến đóng góp chuyên môn. Do đó, đáp án đúng là phương án số 1 「何かご意見いただければ嬉しいです。」 (Nếu nhận được ý kiến đóng góp từ anh thì em rất vui ạ).",
+          "traps_vi": "Phương án 2: Nghĩ rằng kế hoạch bị chê trách nên vội vàng nhận viết lại 「書き直してお持ちします」, trái ngược với phản hồi tích cực của người đọc.\nPhương án 3: Mời đối phương xem 「ご覧になってみてください」 trong khi họ vừa bảo là đã đọc xong rồi 「読ませてもらった」.",
+          "vocab": [
+            {
+              "w": "企画書",
+              "r": "きかくしょ",
+              "vi": "bản đề án, bản kế hoạch"
+            },
+            {
+              "w": "興味深い",
+              "r": "きょうみぶかい",
+              "vi": "vô cùng thú vị, đầy hứng thú"
+            },
+            {
+              "w": "書き直す",
+              "r": "かきなおす",
+              "vi": "viết lại, sửa lại"
+            }
+          ],
+          "src": {
+            "id": "n2-2021-12-m4-10",
+            "ky": "2021-12",
+            "label": "12/2021",
+            "n": 4,
+            "no": "10"
+          },
+          "ly_do": "〜ませてもらう · ra 2 lần (12/2014, 12/2021) · điểm 2.034 · khen_ngoi"
+        },
+        {
+          "id": "du-doan-2-m4-11",
+          "no": "11",
+          "audio": "audio/2022-07/m4-9.mp3",
+          "dur": 38.44,
+          "answer_gap": 8.032,
+          "question_ja": "山田さん、週末のみどり公園でのイベントですが、雨だった場合に備えて、予備日を設定しましょうか?",
+          "options": [
+            {
+              "so": 1,
+              "text": "天気のことは考えなくていいですか?",
+              "vi": "Không cần nghĩ đến chuyện thời tiết có được không?",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "あらかじめ決めておくと安心ですね。",
+              "vi": "Quyết định sẵn từ trước thì yên tâm hơn nhỉ.",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "雨になってから、考えればいいんですね。",
+              "vi": "Cứ đợi đến khi trời mưa rồi tính cũng được nhỉ.",
+              "img": null
+            }
+          ],
+          "answer": 2,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "山田さん、週末のみどり公園でのイベントですが、雨だった場合に備えて、予備日を設定しましょうか?",
+              "vi": "Anh Yamada này, về sự kiện ở công viên Midori cuối tuần, chúng ta có nên ấn định một ngày dự phòng để đề phòng trường hợp trời mưa không?"
+            },
+            {
+              "sp": "ナ",
+              "ja": "1. 天気のことは考えなくていいですか?",
+              "vi": "1. Không cần nghĩ đến chuyện thời tiết có được không?"
+            },
+            {
+              "sp": "ナ",
+              "ja": "2. あらかじめ決めておくと安心ですね。",
+              "vi": "2. Quyết định sẵn từ trước thì yên tâm hơn nhỉ."
+            },
+            {
+              "sp": "ナ",
+              "ja": "3. 雨になってから、考えればいいんですね。",
+              "vi": "3. Cứ đợi đến khi trời mưa rồi tính cũng được nhỉ."
+            }
+          ],
+          "explain_vi": "Đáp án đúng là phương án số 2. Người nói đưa ra một đề xuất mang tính cẩn thận, chuẩn bị trước qua cấu trúc 「〜に備えて」 trong câu 「雨だった場合に備えて、予備日を設定しましょうか?」. Phương án 2 đồng tình ngay với ý kiến chuẩn bị trước chu đáo này bằng phó từ 「あらかじめ」 (sẵn từ trước) trong câu 「あらかじめ決めておくと安心ですね」.",
+          "traps_vi": "Phương án 1: Sai vì việc thiết lập ngày dự phòng chính là vì đang lo lắng cho thời tiết, không thể nói là không cần bận tâm đến thời tiết (「天気のことは考えなくていい」).\nPhương án 3: Sai vì mục đích của 「備える」 là lo liệu trước khi sự việc xảy ra, chứ không phải đợi đến khi mưa thật rồi mới bắt đầu tính (「雨になってから、考えればいい」).",
+          "vocab": [
+            {
+              "w": "備える",
+              "r": "そなえる",
+              "vi": "chuẩn bị, đề phòng"
+            },
+            {
+              "w": "予備日",
+              "r": "よびび",
+              "vi": "ngày dự phòng"
+            },
+            {
+              "w": "設定",
+              "r": "せってい",
+              "vi": "thiết lập, cài đặt"
+            },
+            {
+              "w": "あらかじめ",
+              "r": "あらかじめ",
+              "vi": "sẵn, từ trước"
+            }
+          ],
+          "src": {
+            "id": "n2-2022-07-m4-9",
+            "ky": "2022-07",
+            "label": "7/2022",
+            "n": 4,
+            "no": "9"
+          },
+          "ly_do": "〜に備えて · ra 2 lần (12/2019, 7/2022) · điểm 2.019 · hoi_y_kien"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "kind": "統合理解",
+      "kind_vi": "Hiểu tổng hợp",
+      "intro_audio": "audio/2026-07/m5-intro.mp3",
+      "instr_ja": "問題5では、長めの話を聞きます。この問題には練習はありません。問題用紙にメモをとってもかまいません。",
+      "items": [
+        {
+          "id": "du-doan-2-m5-1",
+          "no": "1",
+          "audio": "audio/2014-12/m5-1.mp3",
+          "dur": 147.04,
+          "answer_gap": 7.953,
+          "question_ja": "男の人はどのコースにしますか。",
+          "options": [
+            {
+              "so": 1,
+              "text": "海岸コース",
+              "vi": "Cung đường ven biển",
+              "img": null
+            },
+            {
+              "so": 2,
+              "text": "有料道路コース",
+              "vi": "Cung đường có thu phí",
+              "img": null
+            },
+            {
+              "so": 3,
+              "text": "山頂コース",
+              "vi": "Cung đường đỉnh núi",
+              "img": null
+            },
+            {
+              "so": 4,
+              "text": "山の麓コース",
+              "vi": "Cung đường chân núi",
+              "img": null
+            }
+          ],
+          "answer": 3,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "観光案内所で、地図を見ながら、男の人と係りの人が話しています。",
+              "vi": "Tại quầy thông tin du lịch, một người đàn ông và nhân viên đang vừa xem bản đồ vừa nói chuyện."
+            },
+            {
+              "sp": "男",
+              "ja": "近くをドライプしたいんですが、いいコースを教えていただけませんか。海が見えてできるだけ込んでないコースがいいんです。あと、どこか1つぐらい観光できるところがほしいな。",
+              "vi": "Tôi muốn lái xe dạo quanh khu vực gần đây, bạn có thể chỉ cho tôi cung đường nào đẹp không? Tôi thích cung đường nhìn thấy biển và càng ít đông đúc càng tốt. Ngoài ra, tôi cũng muốn có khoảng một điểm nào đó để tham quan nữa."
+            },
+            {
+              "sp": "女",
+              "ja": "うん、そうですね。この辺りのドライプコースとしては、4つございます。ます、海岸コースですが、こちらは海が見渡せますし、途中に花の公園があって、季節の花を楽しむことができる人気のコースですよ。ただ、今日は休日だから、込んでますね。",
+              "vi": "Vâng, để tôi xem. Quanh khu vực này có bốn cung đường lái xe ngắm cảnh. Đầu tiên là cung đường ven biển, cung đường này có thể phóng tầm mắt ngắm biển, dọc đường lại có công viên hoa nên là một cung đường rất được yêu thích để thưởng ngoạn các loài hoa theo mùa. Chỉ có điều hôm nay là ngày nghỉ nên khá đông đấy ạ."
+            },
+            {
+              "sp": "男",
+              "ja": "ああ、そうですか。",
+              "vi": "À, vậy à."
+            },
+            {
+              "sp": "女",
+              "ja": "ほかに海が見えるのは有料道路コース。こちらは海岸コースと並んて走っていて、眺めもとてもいいですし、空いています。たた、途中に車をとめて見るようなところはありませ",
+              "vi": "Cung đường khác cũng nhìn thấy biển là cung đường đường có thu phí. Cung đường này chạy song song với cung đường ven biển, tầm nhìn cũng rất tuyệt vời và đường lại vắng. Tuy nhiên, dọc đường thì không có chỗ nào để đỗ xe ngắm cảnh cả."
+            },
+            {
+              "sp": "男",
+              "ja": "うん。車に乗ってるだけなのはちょっとね。",
+              "vi": "Ừm. Chỉ ngồi suốt trên xe thì hơi chán nhỉ."
+            },
+            {
+              "sp": "女",
+              "ja": "そうですか。ではこの山コースはいかがですか。途中にいい美術館もありますよ。海からすこし離れてしまいますが、空いていますし、山頂からの海の景色は最高ですよ。あとは。",
+              "vi": "Vậy sao ạ. Thế thì cung đường núi này thì sao? Dọc đường có một bảo tàng mỹ thuật rất hay đấy ạ. Tuy hơi xa biển một chút nhưng đường vắng, và khung cảnh biển nhìn từ đỉnh núi thì trên cả tuyệt vời. Ngoài ra thì..."
+            },
+            {
+              "sp": "男",
+              "ja": "はい。",
+              "vi": "Vâng."
+            },
+            {
+              "sp": "女",
+              "ja": "海は見えないんですが、お勧めのコースがありますよ。山の麓コースで、山の上のほうには行きませんが、混雑もなく快適ですし、今は菜の花畑が続いていてきれいですよ。それに途中に有名な神社もあります。",
+              "vi": "Tuy không nhìn thấy biển nhưng có một cung đường này tôi cũng rất muốn gợi ý. Đó là cung đường chân núi, cung đường này không đi lên phía trên núi nhưng không hề ùn tắc, đi rất dễ chịu, hiện tại hoa cải dầu đang nở rộ trải dài rất đẹp. Thêm vào đó, dọc đường còn có một ngôi đền thần nổi tiếng nữa."
+            },
+            {
+              "sp": "男",
+              "ja": "そうですか。やつばり込んでいるのは嫌だし、海の眺めも捨てがたいな。観光もしたいし。じゃ、このコースにします。",
+              "vi": "Vậy à. Quả nhiên đông đúc thì tôi không thích rồi, mà cảnh biển thì cũng khó lòng bỏ qua. Tôi lại còn muốn đi tham quan nữa chứ. Vậy tôi chọn cung đường này."
+            },
+            {
+              "sp": "ナ",
+              "ja": "男の人はどのコースにしますか。",
+              "vi": "Người đàn ông sẽ chọn cung đường nào?"
+            },
+            {
+              "sp": "ナ",
+              "ja": "1. 海岸コース",
+              "vi": "1. Cung đường ven biển"
+            },
+            {
+              "sp": "ナ",
+              "ja": "2. 有料道路コース",
+              "vi": "2. Cung đường có thu phí"
+            },
+            {
+              "sp": "ナ",
+              "ja": "3. 山頂コース",
+              "vi": "3. Cung đường đỉnh núi"
+            },
+            {
+              "sp": "ナ",
+              "ja": "4. 山の麓コース",
+              "vi": "4. Cung đường chân núi"
+            }
+          ],
+          "explain_vi": "Đáp án đúng là phương án số 3. Người đàn ông đưa ra ba tiêu chí rõ ràng ngay từ đầu: ngắm được biển, đường vắng và có ít nhất một điểm tham quan. Nhân viên tư vấn gợi ý cung đường núi: 「途中にいい美術館もありますよ。海からすこし離れてしまいますが、空いていますし、山頂からの海の景色は最高ですよ」(Dọc đường có bảo tàng mỹ thuật rất hay. Tuy hơi xa biển một chút nhưng đường vắng, và cảnh biển từ đỉnh núi thì trên cả tuyệt vời). Sau khi cân nhắc kỹ, người đàn ông chốt lại: 「やつばり込んでいるのは嫌だし、海の眺めも捨てがたいな。観光もしたいし。じゃ、このコースにします」(Đông đúc thì tôi không thích rồi, mà cảnh biển thì cũng khó bỏ qua, lại còn muốn tham quan nữa. Vậy tôi chọn cung đường này). Do đó, cung đường đỉnh núi đáp ứng đầy đủ cả ba nguyện vọng của người đàn ông.",
+          "traps_vi": "Phương án 1: Cung đường ven biển nhìn thấy biển và có công viên hoa, nhưng bị loại vì nhân viên thông báo hôm nay là ngày nghỉ nên rất đông (「今日は休日だから、込んでますね」).\nPhương án 2: Cung đường có thu phí nhìn thấy biển và vắng xe, nhưng bị loại vì dọc đường không có chỗ dừng đỗ xe tham quan (「途中に車をとめて見るようなところはありません」).\nPhương án 4: Cung đường chân núi tuy vắng và có đền thần nổi tiếng nhưng bị loại vì không nhìn thấy biển (「海は見えないんですが」), trái với mong muốn ngắm biển của người đàn ông.",
+          "vocab": [
+            {
+              "w": "見渡す",
+              "r": "みわたす",
+              "vi": "nhìn bao quát, phóng tầm mắt ngắm nhìn"
+            },
+            {
+              "w": "混雑",
+              "r": "こんざつ",
+              "vi": "đông đúc, hỗn tạp, ùn tắc"
+            },
+            {
+              "w": "捨てがたい",
+              "r": "すてがたい",
+              "vi": "khó lòng từ bỏ, không nỡ bỏ qua"
+            },
+            {
+              "w": "麓",
+              "r": "ふもと",
+              "vi": "chân núi"
+            },
+            {
+              "w": "菜の花",
+              "r": "なのはな",
+              "vi": "hoa cải dầu"
+            }
+          ],
+          "src": {
+            "id": "n2-2014-12-m5-1",
+            "ky": "2014-12",
+            "label": "12/2014",
+            "n": 5,
+            "no": "1"
+          },
+          "ly_do": "Nghe điển hình 問題5 · du_lich_giai_tri (0.222)"
+        },
+        {
+          "id": "du-doan-2-m5-2-1",
+          "no": "2-1",
+          "audio": "audio/2022-12/m5-2.mp3",
+          "dur": 136.65,
+          "answer_gap": 9.851,
+          "question_ja": "二人は、サークルのみんなと一緒に、いつさくら遊園地に行こうとしていますか?",
+          "options": [
+            {
+              "so": 1,
+              "text": "10月211月312月41月",
+              "vi": "Tháng 10 (1: Tháng 10, 2: Tháng 11, 3: Tháng 12, 4: Tháng 1)",
+              "img": "audio/2022-12/img/m5-2-1.png"
+            },
+            {
+              "so": 2,
+              "text": "(hình 2)",
+              "vi": "Tháng 11 (hình 2)",
+              "img": "audio/2022-12/img/m5-2-1.png"
+            },
+            {
+              "so": 3,
+              "text": "(hình 3)",
+              "vi": "Tháng 12 (hình 3)",
+              "img": "audio/2022-12/img/m5-2-1.png"
+            },
+            {
+              "so": 4,
+              "text": "(hình 4)",
+              "vi": "Tháng 1 (hình 4)",
+              "img": "audio/2022-12/img/m5-2-1.png"
+            }
+          ],
+          "answer": 2,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "ラジオを聴いて、女の学生と男の学生が話しています。さくら遊園地では、お客さまへの感謝の気持ちを込めて、来月10月から12月まで、月毎に特別サービスをご用意しています。10月は、入り口で学生証を提示すると、入場料が半額になります。学生の皆さん、チャンスですよ。11月は、売店とレストランで使える500円分の割引券を一人一枚差し上げます。12月は入口でお客さまにクジを配り毎日抽選会を行います。さくら遊園地の年間パスポートや、オリジナルグッズなど、豪華な景品をこ用意しています。また、毎年人気のスケート場を、今年も12月と1月の2ヶ月間オープンします。皆様、さくら遊園地に素敵な思い出を作りにきてください。お待ちしています。",
+              "vi": "Một bạn nữ sinh và một bạn nam sinh đang nghe radio rồi nói chuyện với nhau. Tại công viên giải trí Sakura, để bày tỏ lòng tri ân sâu sắc tới quý khách, từ tháng 10 tới đến tháng 12, chúng tôi sẽ mang đến các dịch vụ đặc biệt theo từng tháng. Trong tháng 10, khi xuất trình thẻ sinh viên ở cổng vào, quý khách sẽ được giảm nửa giá vé vào cổng. Các bạn sinh viên ơi, cơ hội đây rồi nhé! Vào tháng 11, chúng tôi sẽ tặng mỗi người một phiếu giảm giá 500 yên dùng được tại quầy bán hàng và nhà hàng. Vào tháng 12, chúng tôi sẽ phát vé số cho quý khách ở cổng vào và tổ chức rút thăm trúng thưởng mỗi ngày. Chúng tôi đã chuẩn bị những phần thưởng vô cùng sang xịn như vé năm của công viên Sakura hay các món đồ lưu niệm độc quyền. Ngoài ra, sân trượt băng vốn được yêu thích hàng năm cũng sẽ mở cửa trong 2 tháng là tháng 12 và tháng 1 năm nay. Kính mời mọi người hãy đến công viên giải trí Sakura để tạo nên những kỷ niệm thật đẹp nhé. Chúng tôi rất hân hạnh được đón tiếp quý khách."
+            },
+            {
+              "sp": "女",
+              "ja": "サークルのみんなで、どっか遊びに行きたいねって話してたよね。さくら遊園地、いいんじゃない~",
+              "vi": "Nhóm câu lạc bộ chúng mình từng nói là muốn đi đâu đó chơi cùng nhau nhỉ. Công viên Sakura chẳng phải rất tuyệt sao~"
+            },
+            {
+              "sp": "男",
+              "ja": "いいね。学生割引のある月が良かったけど、僕その頃ちょうどアルバイトが忙しいんだよね。",
+              "vi": "Hay đấy. Tháng có giảm giá cho sinh viên thì thích thật, nhưng tầm đó tớ lại bận đi làm thêm mất rồi."
+            },
+            {
+              "sp": "女",
+              "ja": "無理しなくていいよ。その後はる00円分の割引券がみんなもらえるなら、いいよね",
+              "vi": "Cậu không cần phải cố quá đâu. Sau đó nếu ai cũng được nhận phiếu giảm giá 500 yên thì cũng tốt mà."
+            },
+            {
+              "sp": "男",
+              "ja": "うん。じゃあみんなに声かけてみよう。スケートも行きたいなあ。スケートもできる時に、二人で行こうよ。",
+              "vi": "Ừ. Vậy để tớ rủ mọi người xem sao. Tớ cũng muốn đi trượt băng nữa. Lúc nào trượt băng được thì hai đứa mình cùng đi nhé."
+            },
+            {
+              "sp": "女",
+              "ja": "いいよ。あ、あそこの遊園地の抽選会って、景品が豪華だから人気あるんだよ。混みそうだから、その時期はやめて、次の月にしよう~",
+              "vi": "Được thôi. À, buổi rút thăm trúng thưởng ở công viên đó giải thưởng xịn xò nên hút khách lắm đấy. Chắc sẽ đông đúc lắm, nên thôi tránh đợt đó ra, để tháng sau đi nhé~"
+            },
+            {
+              "sp": "男",
+              "ja": "うん、いいよ",
+              "vi": "Ừ, nhất trí."
+            },
+            {
+              "sp": "ナ",
+              "ja": "二人は、サークルのみんなと一緒に、いつさくら遊園地に行こうとしていますか?",
+              "vi": "Hai người định cùng mọi người trong câu lạc bộ đi công viên giải trí Sakura vào khi nào?"
+            }
+          ],
+          "explain_vi": "Phát thanh giới thiệu các chương trình ưu đãi gồm: tháng 10 giảm nửa giá vé sinh viên, tháng 11 tặng phiếu giảm giá 500 yên, tháng 12 rút thăm trúng thưởng. Khi bàn về kế hoạch đi chơi cùng cả câu lạc bộ, nam sinh nói tháng 10 giảm giá sinh viên thì anh bận làm thêm (「学生割引のある月が良かったけど、僕その頃ちょうどアルバイトが忙しいんだよね」). Nữ sinh liền khuyên không cần gượng ép và gợi ý lùi sang tháng sau để mọi người cùng nhận phiếu giảm giá 500 yên (「その後500円分の割引券がみんなもらえるなら、いいよね」), và nam sinh đồng ý mở lời rủ mọi người (「じゃあみんなに声かけてみよう」). Như vậy thời điểm cả nhóm đi là tháng 11, nên đáp án đúng là phương án số 2.",
+          "traps_vi": "Phương án 1: Tháng 10 có ưu đãi giảm nửa giá vé cho sinh viên xuất trình thẻ, nam sinh cũng rất thích tháng này nhưng vì trùng lịch làm thêm bận rộn (「僕その頃ちょうどアルバイトが忙しいんだよね」) nên hai người đã quyết định bỏ qua.\nPhương án 3: Tháng 12 có hội rút thăm trúng thưởng lớn, nhưng hai người chỉ nhắc đến thời điểm này khi nói chuyện đi trượt băng riêng chứ không chọn để đi cùng câu lạc bộ.\nPhương án 4: Tháng 1 chỉ còn mở sân trượt băng chứ không còn chương trình ưu đãi đặc biệt nào, đây là thời điểm hai người rủ nhau đi trượt băng riêng chứ không phải đi cùng cả câu lạc bộ.",
+          "vocab": [
+            {
+              "w": "提示する",
+              "r": "ていじする",
+              "vi": "xuất trình, đưa ra cho xem"
+            },
+            {
+              "w": "割引券",
+              "r": "わりびきけん",
+              "vi": "phiếu giảm giá"
+            },
+            {
+              "w": "抽選会",
+              "r": "ちゅうせんかい",
+              "vi": "buổi rút thăm trúng thưởng"
+            },
+            {
+              "w": "アルバイト",
+              "r": "アルバイト",
+              "vi": "việc làm thêm"
+            },
+            {
+              "w": "声をかける",
+              "r": "こえをかける",
+              "vi": "rủ rê, ngỏ lời, cất tiếng gọi"
+            }
+          ],
+          "src": {
+            "id": "n2-2022-12-m5-2-1",
+            "ky": "2022-12",
+            "label": "12/2022",
+            "n": 5,
+            "no": "2-1"
+          },
+          "ly_do": "Nghe điển hình 問題5 · du_lich_giai_tri (0.222)"
+        },
+        {
+          "id": "du-doan-2-m5-2-2",
+          "no": "2-2",
+          "audio": "audio/2022-12/m5-2.mp3",
+          "dur": 136.65,
+          "answer_gap": 9.851,
+          "question_ja": "二人はいつさくら遊園地にスケートをしにいくつもりですか?",
+          "options": [
+            {
+              "so": 1,
+              "text": "10月211月312月41月",
+              "vi": "Tháng 10 (1: Tháng 10, 2: Tháng 11, 3: Tháng 12, 4: Tháng 1)",
+              "img": "audio/2022-12/img/m5-2-2.png"
+            },
+            {
+              "so": 2,
+              "text": "(hình 2)",
+              "vi": "Tháng 11 (hình 2)",
+              "img": "audio/2022-12/img/m5-2-2.png"
+            },
+            {
+              "so": 3,
+              "text": "(hình 3)",
+              "vi": "Tháng 12 (hình 3)",
+              "img": "audio/2022-12/img/m5-2-2.png"
+            },
+            {
+              "so": 4,
+              "text": "(hình 4)",
+              "vi": "Tháng 1 (hình 4)",
+              "img": "audio/2022-12/img/m5-2-2.png"
+            }
+          ],
+          "answer": 4,
+          "script": [
+            {
+              "sp": "ナ",
+              "ja": "ラジオを聴いて、女の学生と男の学生が話しています。さくら遊園地では、お客さまへの感謝の気持ちを込めて、来月10月から12月まで、月毎に特別サービスをご用意しています。10月は、入り口で学生証を提示すると、入場料が半額になります。学生の皆さん、チャンスですよ。11月は、売店とレストランで使える500円分の割引券を一人一枚差し上げます。12月は入口でお客さまにクジを配り毎日抽選会を行います。さくら遊園地の年間パスポートや、オリジナルグッズなど、豪華な景品をこ用意しています。また、毎年人気のスケート場を、今年も12月と1月の2ヶ月間オープンします。皆様、さくら遊園地に素敵な思い出を作りにきてください。お待ちしています。",
+              "vi": "Một bạn nữ sinh và một bạn nam sinh đang nghe radio rồi nói chuyện với nhau. Tại công viên giải trí Sakura, để bày tỏ lòng tri ân sâu sắc tới quý khách, từ tháng 10 tới đến tháng 12, chúng tôi sẽ mang đến các dịch vụ đặc biệt theo từng tháng. Trong tháng 10, khi xuất trình thẻ sinh viên ở cổng vào, quý khách sẽ được giảm nửa giá vé vào cổng. Các bạn sinh viên ơi, cơ hội đây rồi nhé! Vào tháng 11, chúng tôi sẽ tặng mỗi người một phiếu giảm giá 500 yên dùng được tại quầy bán hàng và nhà hàng. Vào tháng 12, chúng tôi sẽ phát vé số cho quý khách ở cổng vào và tổ chức rút thăm trúng thưởng mỗi ngày. Chúng tôi đã chuẩn bị những phần thưởng vô cùng sang xịn như vé năm của công viên Sakura hay các món đồ lưu niệm độc quyền. Ngoài ra, sân trượt băng vốn được yêu thích hàng năm cũng sẽ mở cửa trong 2 tháng là tháng 12 và tháng 1 năm nay. Kính mời mọi người hãy đến công viên giải trí Sakura để tạo nên những kỷ niệm thật đẹp nhé. Chúng tôi rất hân hạnh được đón tiếp quý khách."
+            },
+            {
+              "sp": "女",
+              "ja": "サークルのみんなで、どっか遊びに行きたいねって話してたよね。さくら遊園地、いいんじゃない~",
+              "vi": "Nhóm câu lạc bộ chúng mình từng nói là muốn đi đâu đó chơi cùng nhau nhỉ. Công viên Sakura chẳng phải rất tuyệt sao~"
+            },
+            {
+              "sp": "男",
+              "ja": "いいね。学生割引のある月が良かったけど、僕その頃ちょうどアルバイトが忙しいんだよね。",
+              "vi": "Hay đấy. Tháng có giảm giá cho sinh viên thì thích thật, nhưng tầm đó tớ lại bận đi làm thêm mất rồi."
+            },
+            {
+              "sp": "女",
+              "ja": "無理しなくていいよ。その後はる00円分の割引券がみんなもらえるなら、いいよね",
+              "vi": "Cậu không cần phải cố quá đâu. Sau đó nếu ai cũng được nhận phiếu giảm giá 500 yên thì cũng tốt mà."
+            },
+            {
+              "sp": "男",
+              "ja": "うん。じゃあみんなに声かけてみよう。スケートも行きたいなあ。スケートもできる時に、二人で行こうよ。",
+              "vi": "Ừ. Vậy để tớ rủ mọi người xem sao. Tớ cũng muốn đi trượt băng nữa. Lúc nào trượt băng được thì hai đứa mình cùng đi nhé."
+            },
+            {
+              "sp": "女",
+              "ja": "いいよ。あ、あそこの遊園地の抽選会って、景品が豪華だから人気あるんだよ。混みそうだから、その時期はやめて、次の月にしよう~",
+              "vi": "Được thôi. À, buổi rút thăm trúng thưởng ở công viên đó giải thưởng xịn xò nên hút khách lắm đấy. Chắc sẽ đông đúc lắm, nên thôi tránh đợt đó ra, để tháng sau đi nhé~"
+            },
+            {
+              "sp": "男",
+              "ja": "うん、いいよ",
+              "vi": "Ừ, nhất trí."
+            },
+            {
+              "sp": "ナ",
+              "ja": "二人はいつさくら遊園地にスケートをしにいくつもりですか?",
+              "vi": "Hai người dự định đi trượt băng ở công viên giải trí Sakura vào khi nào?"
+            }
+          ],
+          "explain_vi": "Theo thông báo trên radio, sân trượt băng tại công viên Sakura chỉ mở cửa trong hai tháng là tháng 12 và tháng 1 (「今年も12月と1月の2ヶ月間オープンします」). Khi nam sinh rủ đi trượt băng riêng (「スケートもできる時に、二人で行こうよ」), nữ sinh lo ngại tháng 12 có hội rút thăm trúng quà sang xịn nên rất đông khách, vì vậy cô đề xuất tránh thời điểm đó và lùi sang tháng kế tiếp: 「混みそうだから、その時期はやめて、次の月にしよう」, nam sinh cũng hoàn toàn tán thành 「うん、いいよ」. Tháng sau của tháng 12 chính là tháng 1, do đó đáp án đúng là phương án số 4.",
+          "traps_vi": "Phương án 1: Tháng 10 sân trượt băng hoàn toàn chưa hoạt động, vì đoạn phát thanh nêu rõ sân trượt băng chỉ mở cửa trong 2 tháng là tháng 12 và tháng 1 (「12月と1月の2ヶ月間オープンします」).\nPhương án 2: Tháng 11 sân trượt băng vẫn chưa mở cửa; đây chỉ là tháng hai bạn dự định đi chơi cùng cả câu lạc bộ để nhận phiếu giảm giá nhà hàng.\nPhương án 3: Tháng 12 sân trượt băng có mở cửa, nhưng vì trùng với sự kiện rút thăm trúng thưởng đông người nên nữ sinh đã chủ động đề xuất bỏ qua tháng này để đi vào tháng sau (「混みそうだから、その時期はやめて、次の月にしよう」).",
+          "vocab": [
+            {
+              "w": "景品",
+              "r": "けいひん",
+              "vi": "phần thưởng, quà tặng khuyến mãi"
+            },
+            {
+              "w": "豪華",
+              "r": "ごうか",
+              "vi": "sang trọng, xa hoa, hoành tráng"
+            },
+            {
+              "w": "オープンする",
+              "r": "オープンする",
+              "vi": "mở cửa khai trương, mở cửa hoạt động"
+            },
+            {
+              "w": "感謝の気持ちを込める",
+              "r": "かんしゃのきもちをこめる",
+              "vi": "gửi gắm lòng biết ơn sâu sắc"
+            },
+            {
+              "w": "時期",
+              "r": "じき",
+              "vi": "thời điểm, khoảng thời gian"
+            }
+          ],
+          "src": {
+            "id": "n2-2022-12-m5-2-2",
+            "ky": "2022-12",
+            "label": "12/2022",
+            "n": 5,
+            "no": "2-2"
+          },
+          "ly_do": "Nghe điển hình 問題5 · du_lich_giai_tri (0.222)"
+        }
+      ]
+    }
+  ]
+}

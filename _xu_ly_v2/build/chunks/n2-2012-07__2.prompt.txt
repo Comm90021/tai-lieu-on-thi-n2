@@ -1,0 +1,168 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2012 (n2-2012-07)
+
+##### Mondai 3: 語形成 / Tạo từ ghép
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4・から一つ選びなさい。
+--- Câu 11 ---
+Câu đề: その事件の犯人は、ビジネスマン ( ) の男だったらしい。
+  1. 状
+  2. 式
+  3. 風
+  4. 流
+ĐÁP ÁN CHÍNH THỨC: 3 (風)
+Web dịch câu hỏi: Nghe nói tên tội phạm trong vụ việc lần này là một người đàn ông có phong cách của một doanh nhân.
+Web lời giải ngắn: ビジネスマン風 「PHONG」 phong cách doanh nhân
+N+風 mang nghĩa Theo Phong Cách N, Kiểu mẫu N. Ví dụ như ヨーロッパ風 : theo phong cách Châu Âu. 現代風: kiểu hiện đại.
+--- Câu 12 ---
+Câu đề: 今はまだ( )採用だが、いずれ本採用になるはずだ。
+  1. 副
+  2. 短
+  3. 仮
+  4. 半
+ĐÁP ÁN CHÍNH THỨC: 3 (仮)
+Web dịch câu hỏi: Hiện tại vẫn là tuyển dụng tạm thời nhưng một ngày nào đó chắc chắn sẽ là tuyển dụng chính thức.
+Web lời giải ngắn: 仮採用 「GIẢ THẢI DỤNG」かりさいようtuyển dụng tạm thời
+--- Câu 13 ---
+Câu đề: ここは国際( )の豊かな都市として知られている。
+  1. 質
+  2. 香
+  3. 気
+  4. 色
+ĐÁP ÁN CHÍNH THỨC: 4 (色)
+Web dịch câu hỏi: Ở đây được biết đến như là một đô thị mang nhiều màu sắc quốc tế.
+Web lời giải ngắn: 国際色 「QUỐC TẾ SẮC」こくさいしょくNét đặc sắc quốc tế
+風俗・習慣などの違った国々の人や物が集まってかもし出される雰囲気
+--- Câu 14 ---
+Câu đề: レポートの課題で、( ) 外国の教育事情を調べて、違いを表にまとめた。
+  1. 数
+  2. 多
+  3. 総
+  4. 諸
+ĐÁP ÁN CHÍNH THỨC: 4 (諸)
+Web dịch câu hỏi: Tôi đã điều tra tình hình giáo dục của nhiều quốc gia khác nhau dựa theo đề tài của bản báo cáo rồi tổng hợp điểm khác nhau vào một bảng .
+Web lời giải ngắn: 諸外国 「CHƯ NGOẠI QUỐC」しょがいこくTất cả các nước khác, ngoại trừ Nhật Bản
+--- Câu 15 ---
+Câu đề: A社は、( ) 価格の商品で市場の拡大を狙っている。
+  1. 低
+  2. 安
+  3. 小
+  4. 下
+ĐÁP ÁN CHÍNH THỨC: 1 (低)
+Web dịch câu hỏi: Công ty A đang hướng đến việc mở rộng thị trường bằng cách hạ giá sản phẩm
+Web lời giải ngắn: 低価格 「ĐÊ GIÁ CÁCH」ていかかくGiá thấp, sản phẩm có mức giá thấp
+##### Mondai 4: 文脈規定 / Điền từ theo ngữ cảnh
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 16 ---
+Câu đề: 子どもが遊んだあとは、おもちゃが ( ) いる。
+  1. 飛び起えて
+  2. 散らかって
+  3. 見わたして
+  4. 落ち込んで
+ĐÁP ÁN CHÍNH THỨC: 2 (散らかって)
+Web dịch câu hỏi: Lũ trẻ sau khi nghịch xong đồ chơi vất tứ lung tung.
+Web lời giải ngắn: 散らかって ちらかる「TÁN」Lung tung; vương vãi; không gọn gàng
+飛び起えて nhảy lên / 見わたして nhìn quanh / 落ち込んで buồn bã; suy sụp
+--- Câu 17 ---
+Câu đề: 田中選手はサッカーの日本代表に選ばれたが、けがを理由に代表を ( ) した。
+  1. 避難
+  2. 逃避
+  3. 退場
+  4. 辞退
+ĐÁP ÁN CHÍNH THỨC: 4 (辞退)
+Web dịch câu hỏi: Cậu thủ Tanaka đã được bầu chọn làm đại biểu cho đất nước Nhật Bản về môn bóng đá. Tuy nhiên, vì lý do bị thương nên anh đã từ chối.
+Web lời giải ngắn: 辞退 じたい「TỪ THỐI」Sự khước từ; sự từ chối; không chấp nhận; từ chối; rút lui (ví dụ: ứng cử)
+避難 ひなん「TỊ NAN」Sự lánh nạn; sự tị nạn
+退場 たいじょう「THỐI TRÀNG」Sự rời khỏi sân thi đấu, hội trường hoặc nơi làm việc..
+逃避 とうひ「ĐÀO TỊ」trốn tránh, thoát khỏi
+--- Câu 18 ---
+Câu đề: 今回の調査で ( ) 結果は、今後のサービス向上に生かしていきたい。
+  1. にぎった
+  2. はさんだ
+  3. 得た
+  4. 込めた
+ĐÁP ÁN CHÍNH THỨC: 3 (得た)
+Web dịch câu hỏi: Kết quả thu được từ cuộc điều tra lần này tôi muốn sẽ vận dụng nó vào việc nâng cao dịch vụ trong tương lai.
+Web lời giải ngắn: 得る える/うる「ĐẮC」lĩnh hội, đạt được – thu được
+にぎった nắm, cầm, giữ, thâu tóm / はさんだ kẹp, chen ngang / 込めた gồm, dành hết cho, bằng tất cả…
+--- Câu 19 ---
+Câu đề: 大きな荷物を ( ) いたので、携帯電話に出られなかった。
+  1. だいて
+  2. いだいて
+  3. かかえて
+  4. だきしめて
+ĐÁP ÁN CHÍNH THỨC: 3 (かかえて)
+Web dịch câu hỏi: Vì tôi vác hành lý to quá nên không nghe điện thoại được.
+Web lời giải ngắn: 抱えて かかえる「BÃO」mang, ôm, cầm trong tay/ vướng phải – đối mặt với
+抱きしめて ôm chặt / 抱く(いだく): ấp ủ, ôm ấp、chứa đựng
+Vì pháp luật đã được sửa đổi nên phương pháp đăng ký đã thay đổi khá nhiều so với trước đây. (1)  改正 かいせい「CẢI CHÁNH」sửa đổi, thay đổi, chỉnh sửa
+改造 かいぞう「CẢI TẠO」Sự cải tạo; sự chỉnh sửa lại; sự sửa lại
+転換 てんかん「CHUYỂN HOÁN」chuyển đổi
+交換 こうかん「GIAO HOÁN」 thay thế, trao đổi
+--- Câu 20 ---
+Câu đề: 法律が ( ) されて、申請方法が以前とは大幅に変わりました。
+  1. 改正
+  2. 改造
+  3. 転換
+  4. 交換
+ĐÁP ÁN CHÍNH THỨC: 1 (改正)
+Web dịch câu hỏi: Luật được sửa đổi nên cách làm đơn đã thay đổi lớn so với trước.
+Web lời giải ngắn: Đáp án đúng là ①: 改正. 改正（かいせい）する: sửa đổi (luật).
+--- Câu 21 ---
+Câu đề: 読書に( ) なっていて、友達との約束の時間を忘れていた。
+  1. 好調に
+  2. 夢中に
+  3. 頑固に
+  4. 強引に
+ĐÁP ÁN CHÍNH THỨC: 2 (夢中に)
+Web dịch câu hỏi: Do say sưa đọc sách nên tôi đã quên mất tiêu giờ hẹn với đứa bạn.
+Web lời giải ngắn: 夢中に むちゅう「MỘNG TRUNG」say sưa, chú tâm, miệt mài
+好調 こうちょう「HẢO ĐIỀU」thuận lợi, tình hình tốt, có triển vọng
+頑固 がんこ「NGOAN CỐ」ngoan cố, bảo thủ, cứng đầu
+強引 ごういん「CƯỜNG DẪN」cưỡng chế, miễn cưỡng, cậy quyền, ép bằng vũ lực…
+--- Câu 22 ---
+Câu đề: 目が覚めたが、まだ時間が早かったので、しばらくベッドで ( ) していた。
+  1. ごろごろ
+  2. ぶらぶら
+  3. ゆらゆら
+  4. うろうろ
+ĐÁP ÁN CHÍNH THỨC: 1 (ごろごろ)
+Web dịch câu hỏi: Mặc dù tôi đã tỉnh giấc rồi nhưng do vẫn còn sớm nên tôi đã nằm ì trên giường một lúc.
+Web lời giải ngắn: ごろごろする:lêu lổng không làm gì, vô công rồi nghề, tình trạng lười biếng,
+彼は休み中家でごろごろしていた。Cậu ta chỉ quanh quẩn ở nhà trong suốt kỳ nghỉ.
+ぶらぶら lông bông, đung đưa / ゆらゆら phất phơ, lắc lư / うろうろ tha thẩn, lượn lờ
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

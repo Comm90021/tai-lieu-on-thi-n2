@@ -1,0 +1,214 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2019 (n2-2019-12)
+
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から1つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A
+会話が上手な人とはどんな人だろうか。話題や知識が豊富な人だろうか。確かにそういう人と話していると、知らなかった話や興味深い話が聞けて、話がうまいと思うことも多い。しかしそれは話すのが上手だということで、会話が上手だということではない。ただ一方的に自分の得意な分野やしたい話をしているだけという場合も多いのだ。
+私が会話が上手だと思う人は、誰と話していても話を広げていくのが上手な人だ。相手の関心のあ
+りそうな話題について、まず自分が話を始めてきっかけを作る。そして相手が話し出したら、それを広げていくような質問をする。このように相手が話しやすいように、うまく会話の流れを作り出していける人が、会話が上手な人だと思う。
+B会話で大切なのは、まず相手の話をよく聞くことだ。まだ相手が話しているのに自分の話を始める
+人がいるが、これではうまく会話が続かない。
+しかし、それ以上に私が気になるのは、聞いているだけで何も話さない人だ。質問をしても「そう
+ですね」と言うだけで次が続かない。こういう相手では、楽しく会話しようとしても難しい。
+会話はお互いに話すことで成立するものだから、自分から話をしようとする態度が必要ではないか。
+たとえ、この話題については自分の話はしたくないと思っても、世の中や他の人のことなど、関連のある話で話をふくらませていくことはできる。自ら参加し、ともに会話を進めていこうとする姿勢が大切だ。
+--- Bản dịch tiếng Việt của web ---
+A
+Người giỏi hội thoại là người thế nào? Có phải người có nhiều chủ đề và kiến thức? Quả thật nói chuyện với người như vậy ta nghe được chuyện chưa biết, chuyện thú vị và hay nghĩ họ nói hay. Nhưng đó là giỏi nói, không phải giỏi hội thoại. Nhiều khi chỉ là đơn phương nói về lĩnh vực sở trường hoặc điều mình muốn nói.
+Người tôi cho là giỏi hội thoại là người nói chuyện với ai cũng biết mở rộng câu chuyện. Với chủ đề đối phương có vẻ quan tâm, trước hết mình mở lời tạo cơ hội. Rồi khi đối phương bắt đầu nói thì đặt câu hỏi mở rộng. Người biết khéo tạo dòng chảy hội thoại để đối phương dễ nói như vậy là người giỏi hội thoại.
+B
+Điều quan trọng trong hội thoại là trước hết lắng nghe kỹ đối phương. Có người đối phương còn đang nói mà đã bắt đầu nói chuyện của mình, như vậy hội thoại không tiếp tục tốt.
+Nhưng điều tôi để ý hơn là người chỉ nghe mà không nói gì. Hỏi thì chỉ đáp "vâng nhỉ" rồi không tiếp. Với đối phương như vậy, dù muốn nói chuyện vui cũng khó.
+Hội thoại hình thành khi cả hai cùng nói nên cần thái độ chủ động nói. Dù không muốn nói chuyện của mình về chủ đề này, vẫn có thể mở rộng bằng chuyện liên quan như thế giới hay người khác. Tư thế tự tham gia và cùng tiến hành hội thoại là quan trọng.
+--- Câu 66 ---
+Câu đề: 会話をする際の問題点として、AとBが指摘している点は何か。
+  1. A は相手が興味を持っているかどうかを気にしないことだと述べ、Bは自分の聞きたい話しか聞かないことだと述べている。
+  2. A は相手の話を聞こうとしないことだと述べ、Bは相手に質問されても返事をしないことだと述べている。
+  3. A は自分の知識を自慢することだと述べ、B は相手が話している途中で話を始めることだと述べている。
+  4. A は自分の話ばかりすることだと述べ、Bは相手の話を聞いてばかりいることだと述べて
+ĐÁP ÁN CHÍNH THỨC: 4 (A は自分の話ばかりすることだと述べ、Bは相手の話を聞いてばかりいることだと述べて)
+Web dịch câu hỏi: A: vấn đề là nói toàn chuyện mình; B: chỉ nghe mà không nói. (Đề gốc: A nói toàn chuyện của mình, B chỉ nghe chuyện của đối phương.)
+Web lời giải ngắn: Đáp án đúng là ④: A は自分の話ばかりすることだと述べ、Bは相手の話を聞いてばかりいることだと述べて. Chọn 4.
+--- Câu 67 ---
+Câu đề: 会話をうまく進めていくために、AとBが共通して必要だと述べていることは何か。
+  1. 相手に的確な質問をすること
+  2. 相手の話を正確に理解しようとすること
+  3. 相手と一緒に話を展開していこうとすること
+  4. 相手と自分が共通して話せる話題を提供すること
+ĐÁP ÁN CHÍNH THỨC: 3 (相手と一緒に話を展開していこうとすること)
+Web dịch câu hỏi: A và B cùng cho rằng cần tiến triển hội thoại cùng đối phương.
+Web lời giải ngắn: Đáp án đúng là ③: 相手と一緒に話を展開していこうとすること. Chọn 3: 相手と一緒に話を展開していこうとすること.
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 12) tiếng Nhật ===
+人の能力は多様です。研究の仕事に適性をもっている人もいれば、動物の世話をしているときが何より充実していると
+いう人もいる。そういう自分の関心や能力に見合った領域の仕事をすることは、たしかに人の幸福の大きな部分を占めています。
+しかし、最初から自分に合った仕事に就けるとは限らないし、それがすぐに見つかるとも限らない。
+自分に合った仕事や好きな仕事を見つけるのは時間がかかることであり、だから、そうした仕事を欲している人はそれに出会うまでは多少の回り道を覚悟すべきだと思います。(中略)
+仕事や生き方というのはあせって決めても仕方がないし、決めようと思って決められるものでもあり
+ません。いま、それが見つからないのなら、多少遠回りしてもいいから、じっくり腰を据えて探してみるのがいいのではないでしょうか。
+夢や個性についても同じです。最近では、中学校や小学校のころから、将来の夢をもちなさい、個性的であれといわれるそうで
+す。人生のずいぶん早い時期から、将来の設計図を描け、たしかな自分をもてと迫られるわけです。しかし、夢や個性というのは荷物じゃないのだから、「もて」といわれて、もてるものでもありません。夢や目標などは時期がくれば自然に抱くようになるものなのです。
+個性も主張するから身につくものではありません。個性などということはちっとも考えず、自分の好き
+なこと、やりたいことをなりふりかまわず、必死で追いかけるうちに、おのずとにじみ出てくるのが個性なのです。
+私が自分の娘から唯一、感謝されているのは、いつか彼女に対していった<u>「夢なんかあえてもつ</u><u>必要</u>
+<u>はない」</u>という言葉です。娘は学校の先生から「夢をもちなさい」といわれて、「夢をもたなきゃ」と強迫観念を抱いていたが、父親のその言葉で気が楽になったといいます。
+ゆっくり育てた果実は大きいといいますから、夢も仕事も、じっくり探して育てていけばいいのです。
+回り道や道草が栄養になるのは、自分自身の経験からもいえます。
+(注1) 適性: ある物事をするのに適した性質や能力 (注2) 領域: 分野
+(注3) 腰を据えて: ここでは、落ち着いて (注4) 個性的であれ: 個性的になりなさい
+(注5) なりふりかまわず: ここでは、他のことを気にせずに
+(注6) おのずとにじみ出てくる: 自然に表れ出る (注7) 強迫観念: ここでは、強い不安
+--- Bản dịch tiếng Việt của web ---
+Năng lực con người vốn đa dạng
+Có người có năng khiếu phù hợp với công việc nghiên cứu, lại có người cảm thấy mãn nguyện nhất khi được chăm sóc động vật. Việc tìm được công việc phù hợp với sở thích và năng lực bản thân quả thực chiếm phần lớn yếu tố hạnh phúc của mỗi người.
+Tuy nhiên, không phải ai cũng may mắn tìm được công việc phù hợp ngay từ đầu, cũng không phải lúc nào cũng dễ dàng phát hiện ra nó ngay lập tức. Việc tìm kiếm công việc yêu thích và phù hợp với bản thân cần thời gian, vì vậy những ai đang khao khát điều này nên chuẩn bị tinh thần sẽ phải đi một chút đường vòng trước khi gặp được nó.
+(...)
+Công việc và cách sống không phải thứ có thể vội vàng quyết định, cũng không phải cứ muốn là có thể quyết định ngay được. Nếu hiện tại bạn chưa tìm thấy nó, thì việc đi đường vòng một chút cũng không sao, hãy kiên nhẫn tìm kiếm một cách cẩn thận.
+Giấc mơ và cá tính cũng tương tự như vậy.
+Ngày nay, ngay từ cấp tiểu học và trung học cơ sở, học sinh đã được yêu cầu phải có ước mơ tương lai và phải thể hiện cá tính. Ở giai đoạn rất sớm của cuộc đời, các em đã bị ép phải vẽ ra bản thiết kế tương lai và phải có một cái tôi rõ ràng.
+Nhưng giấc mơ và cá tính không phải là hành lý, không thể cứ bảo "phải có" là có ngay được. Ước mơ và mục tiêu sẽ tự nhiên xuất hiện khi thời điểm chín muồi.
+Cá tính cũng không phải thứ có được nhờ cố gắng thể hiện. Đừng quá bận tâm về khái niệm cá tính, cứ theo đuổi những gì mình thích, những gì mình muốn làm một cách nhiệt thành không quan tâm đến xung quanh, rồi cá tính sẽ tự nhiên bộc lộ.
+Điều duy nhất con gái tôi cảm ơn tôi là câu nói: "Con không cần phải cố gắng có ước mơ làm gì". Cô bé từng bị giáo viên ở trường nói "Phải có ước mơ đi" nên mang trong mình ám ảnh "phải có ước mơ", nhưng lời nói của bố đã khiến con cảm thấy nhẹ nhõm hơn.
+Người ta thường nói trái cây chín từ từ sẽ ngọt ngào hơn, vì vậy ước mơ hay công việc cũng vậy, cứ từ từ tìm kiếm và nuôi dưỡng nó. Từ chính trải nghiệm của bản thân, tôi có thể khẳng định rằng những bước đi vòng và những lần dừng chân nghỉ ngơi đều sẽ trở thành chất dinh dưỡng cho cuộc sống.
+Từ vựng khó kèm phiên âm:
+Bài học cuộc sống:
+Quá trình quan trọng hơn đích đến: Những trải nghiệm "đường vòng" giúp ta trưởng thành
+Sự chín muồi tự nhiên: Đừng ép bản thân phải có câu trả lời ngay lập tức
+Cá tính chân thật: Không cần phô trương, nó sẽ tự thể hiện qua hành động
+→ Thông điệp phản ánh triết lý "Ikigai" (生き甲斐) của Nhật: Hạnh phúc đến từ quá trình kiên nhẫn tìm kiếm ý nghĩa cuộc sống.
+68. Về công việc, tác giả bày tỏ như thế nào?
+1: Công việc yêu thích hay công việc phù hợp với bản thân có trường hợp sẽ không tìm thấy ngay
+2: việc tìm kiếm được công việc yêu thích hoặc công việc phù hợp với bản thân hay không sẽ tùy thuộc vào năng lực
+3: Dù không có được công việc yêu thích hay công việc phù hợp với bản thân cũng sẽ trở nên hạnh phúc
+4: Công việc yêu thích hay công việc phù hợp với bản thân chưa chắc đã là công việc tốt
+69. Tại sao tác giả nói “Không cần phải có một giấc mơ”?
+1: vì đang nghĩ không biết có thể thực hiện ước mơ hay không
+2: vì đang suy nghĩ ước mơ là thứ có thể tự nhiên thay đổi nếu trưởng thành
+3: vì đang suy nghĩ nên có ước mơ sau khi trường thành
+4: vì đang suy nghĩ ước mơ là thứ có thể có một cách tự nhiên
+70. Điều tác giả muốn nói nhất trong đoạn văn này là gì?
+1: để mở rộng triển vọng tương lại, không nên có ước mơ lớn quá
+2: để tìm kiếm việc muốn làm mà phù hợp với bản thân thì cũng nên đi đường vòng
+3: khi còn trẻ nên làm những việc phù hợp với cá tính của bản thân
+4: nhờ vào việc tích lũy nhiều kinh nghiệm sẽ có thể thực hiện ước mơ tương lai
+--- Câu 68 ---
+Câu đề: 仕事について、筆者はどのように述べているか。
+  1. 自分に合った仕事や好きな仕事は、すぐに見つからない場合がある。
+  2. 自分に合った仕事や好きな仕事が見つかるかどうかは、能力次第だ。
+  3. 自分に合った仕事や好きな仕事に就けなくても、幸福になれる。
+  4. 自分に合った仕事や好きな仕事が、いい仕事だとは限らない。
+ĐÁP ÁN CHÍNH THỨC: 1 (自分に合った仕事や好きな仕事は、すぐに見つからない場合がある。)
+Web dịch câu hỏi: Tác giả: công việc phù hợp/yêu thích có khi không tìm thấy ngay.
+Web lời giải ngắn: Đáp án đúng là ①: 自分に合った仕事や好きな仕事は、すぐに見つからない場合がある。. Chọn 1: 自分に合った仕事や好きな仕事は、すぐに見つからない場合がある.
+--- Câu 69 ---
+Câu đề: 筆者はなぜ「夢なんかあえてもつ必要はない」と言ったのか。
+  1. 夢を実現できるかどうか分からないと考えているから
+  2. 夢は大人になると自然に変わるものだと考えているから
+  3. 夢は大人になってからもつべきだと考えているから
+  4. 夢は自然にもつようになるものだと考えているから
+ĐÁP ÁN CHÍNH THỨC: 4 (夢は自然にもつようになるものだと考えているから)
+Web dịch câu hỏi: Tác giả nói không cần cố có ước mơ vì ước mơ là thứ tự nhiên mà có.
+Web lời giải ngắn: Đáp án đúng là ④: 夢は自然にもつようになるものだと考えているから. Chọn 4: 夢は自然にもつようになるものだと考えているから.
+--- Câu 70 ---
+Câu đề: この文章で筆者が最も言いたいことは何か。
+  1. 将来の可能性を広げるには、あまり大きな夢をもたないほうがいい。
+  2. 自分に合ったやりたいことを探すには、遠回りをしてもいい。
+  3. 若いうちは、自分の個性に合ったことをしたほうがいい。
+  4. 多くの経験を積むことによって、将来夢が実現できる。
+ĐÁP ÁN CHÍNH THỨC: 2 (自分に合ったやりたいことを探すには、遠回りをしてもいい。)
+Web dịch câu hỏi: Ý chính: để tìm điều muốn làm hợp với mình, đi đường vòng cũng được.
+Web lời giải ngắn: Đáp án đúng là ②: 自分に合ったやりたいことを探すには、遠回りをしてもいい。. Chọn 2: 自分に合ったやりたいことを探すには、遠回りをしてもいい.
+##### Mondai 14: 情報検索 / Tìm kiếm thông tin
+Lời dẫn: 下のページは、ある文化祭の参加者募集の案内である。下の問いに対する答えとして、最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 13) tiếng Nhật ===
+朝田市文化祭 参加者募集
+11月2日(土)から11月4日(月)まで朝田市民文化会館で行われる 「朝田市文化祭」に参加しませんか。1. 募集内容について
+__
+内容 開催日時 注意
+___11月2日 (土) ~ 絵画 72cm×65cm まで
+__
+11月4日 (月) 書道 150cm×95cm まで
+__
+作品展示
+10時~17時 写真 41cm×60cmまで___
+※作品は1人1点のみです。 未発表作品に限ります。
+__
+ダンス 11月2日 (土) • 5人以上の団体でのみ出演可
+13時~17時 • 発表時間は4分以内__
+音楽 11月3日 (日) • 1人でも団体でも出演可
+13時~17時 • 発表時間は10分以内__
+応募資格:市内在住の方、 市内に勤務先のある方、 市内で文化活動を行っている方2. 申し込みについて申し込み受付期間:2019年9月2日(月)~9月13日 (金)・指定の申込書にご記入の上、事務所にご持参くださるか、ファクスまたは郵送でお願いします。
+(申込書は下記のウェブページからダウンロードが可能です。)
+・ダンス、音楽に団体でお申し込みの場合、 申込書に出演者全員の氏名を記入し、ご提出ください。
+申込書は1団体につき1枚です。 なお、 舞台リハーサルをご希望の場合は、3.の2の表をご覧ください。
+3. 文化祭までの流れ1説明会(参加者ご本人、 または団体の代表の方は必ずご出席ください。)月日 : 作品展示 10月4日(金) ダンス 10月5日(土) 音楽 10月6日(日)時間: いずれも19時から 場所: 朝田市民文化会館3階研修室2 準備・片付け、リハーサル
+作品は11月2日 (土) 7時~9時に運び入れ、 11月4日 (月)
+作品展示
+17時15分~19時に片付けてください。
+ダンス 舞台リハーサルは、以下の日に15分以内でお願いします。
+音楽 11月1日 (金) 9時~17時
+朝田市文化祭実行委員会事務所 (朝田市民文化会館内)〒320-2745 朝田市広山 30-1 電話 08-6400-500 ファクス 08-6400-5001http://www.asada.lg.jp/cdteikyo/bunkasai
+--- Bản dịch tiếng Việt của web ---
+Thành phố Asada, Lễ hội văn hóa. Tuyển người tham gia. Từ thứ Bảy 2/11 đến thứ Hai 4/11 tại Hội trường Văn hóa thị dân Asada, bạn có muốn tham gia "Lễ hội văn hóa Asada" không? 1. Nội dung tuyển.
+Trưng bày tác phẩm, 2/11 (T7) – 4/11 (T2), 10–17 giờ: tranh tối đa 72cm×65cm; thư pháp tối đa 150cm×95cm; ảnh tối đa 41cm×60cm. Mỗi người chỉ 1 tác phẩm, chỉ tác phẩm chưa công bố. Khiêu vũ, 2/11 (T7) 13–17 giờ: chỉ nhóm từ 5 người trở lên được biểu diễn; thời gian trình diễn trong 4 phút. Âm nhạc, 3/11 (CN) 13–17 giờ: một người hoặc nhóm đều được; thời gian trình diễn trong 10 phút. Điều kiện: người sống trong thành phố, người có nơi làm việc trong thành phố, người hoạt động văn hóa trong thành phố.
+2. Về đăng ký. Thời gian nhận: 2/9 (T2) – 13/9 (T6) năm 2019. Điền đơn quy định rồi mang đến văn phòng, hoặc gửi fax hoặc thư (có thể tải đơn từ trang web bên dưới). Nếu đăng ký theo nhóm khiêu vũ, âm nhạc, ghi họ tên toàn bộ người biểu diễn trên đơn. Mỗi nhóm một đơn. Nếu muốn tập duyệt sân khấu, xem bảng ở mục 3.2.
+3. Quy trình đến lễ hội. 1 Buổi giải thích (người tham gia hoặc đại diện nhóm bắt buộc có mặt). Trưng bày: 4/10 (T6); Khiêu vũ: 5/10 (T7); Âm nhạc: 6/10 (CN); đều từ 19 giờ, tại phòng nghiên cứu tầng 3 Hội trường Văn hóa thị dân Asada. 2 Chuẩn bị, dọn dẹp, tập duyệt. Trưng bày: mang tác phẩm vào lúc 7–9 giờ ngày 2/11 (T7), dọn lúc 17:15–19 giờ ngày 4/11 (T2). Khiêu vũ, âm nhạc: tập duyệt sân khấu trong 15 phút vào ngày 1/11 (T6), 9–17 giờ. Văn phòng Ban tổ chức: trong Hội trường Văn hóa Asada, điện thoại 08-6400-500, fax 08-6400-5001.
+--- Câu 71 ---
+Câu đề: ポリーさんは、朝田市のダンス教室の仲間と文化祭でダンスの発表をしたいと考えてい
+る。申し込みにあたって、注意しなければならないこととして合っているのはどれか。
+  1. 10 分以内の発表時間で申し込まなければならない。
+  2. 事務所に直接行って申込書を提出しなければならない。
+  3. 1 枚の申込書に出演者全員の名前を書かなければならない。
+  4. 事前の舞台リハーサルに出なければならない。
+ĐÁP ÁN CHÍNH THỨC: 3 (1 枚の申込書に出演者全員の名前を書かなければならない。)
+Web dịch câu hỏi: Khiêu vũ: đơn đăng ký mỗi nhóm một tờ, ghi họ tên toàn bộ người biểu diễn.
+Web lời giải ngắn: Đáp án đúng là ③: 1 枚の申込書に出演者全員の名前を書かなければならない。. Chọn 3: 1枚の申込書に出演者全員の名前を書かなければならない.
+--- Câu 72 ---
+Câu đề: ザーリンさんは文化祭に申し込みをし、写真作品を展示することになった。この
+後、文化祭が始まるまでに、何をしなければならないか。
+  1. 10月4日の説明会に行き、文化祭初日の前日の9時から 17 時の間に作品を運び入れる。
+  2. 10月4日の説明会に行き、文化祭初日の7時から9時の間に作品を運び入れる。
+  3. 10月4日から6日のどれかの説明会に行き、文化祭初日の前日の9時から17時の間に作品運び入れる。
+  4. 10月4日から6日のどれかの説明会に行き、文化祭初日の7時から9時の間に作品を運び入れる。
+ĐÁP ÁN CHÍNH THỨC: 2 (10月4日の説明会に行き、文化祭初日の7時から9時の間に作品を運び入れる。)
+Web dịch câu hỏi: Triển lãm ảnh: phải dự buổi giải thích ngày 4/10 (dành cho trưng bày), mang tác phẩm vào lúc 7–9 giờ ngày 2/11.
+Web lời giải ngắn: Đáp án đúng là ②: 10月4日の説明会に行き、文化祭初日の7時から9時の間に作品を運び入れる。. Chọn 2: 10月4日の説明会に行き、文化祭初日の7時から9時の間に作品を運び入れる.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

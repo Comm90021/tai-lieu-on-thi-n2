@@ -1,0 +1,132 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2024 (n2-2024-07)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 2) tiếng Nhật ===
+(1)
+自分の言葉は自分の頭の中にしかなく、相手の言葉は相手の頭の中にしかあり
+ません。抽象的な言葉の場合には、まったく同じ意味で使用していることのほうが少ないと言えるでしょう。したがって、議論をする際には、言葉の定義づけ(注)が重要になってきます。相手がどういう意味でその言葉を使用しているのか、自分と同じ意味で使用しているのかを確認することは大切なことです。これは、論理的に会話をするうえでの大前提となるものです。
+(注)定義づけ:ここでは、意味を決めること
+--- Bản dịch tiếng Việt của web ---
+(1) Lời của mình chỉ có trong đầu mình, lời của người khác chỉ có trong đầu họ. Với những từ trừu tượng, có thể nói trường hợp dùng với ý nghĩa hoàn toàn giống nhau là ít hơn. Vì vậy, khi thảo luận, việc định nghĩa (chú thích) từ ngữ trở nên quan trọng. Xác nhận đối phương dùng từ đó với ý nghĩa gì và có dùng cùng ý nghĩa với mình hay không là điều quan trọng. Đây là tiền đề lớn của việc nói chuyện một cách logic.
+(Chú thích) 定義づけ: ở đây là quyết định ý nghĩa.
+--- Câu 52 ---
+Câu đề: 筆者によると、論理的な会話をするのに必要なことは何か。
+  1. 抽象的な言葉をできるだけ使用しないようにする。
+  2. 抽象的な言葉を、正しい意味かどうかを確認してから使用する。
+  3. 同じ言葉を、相手と自分が同じ意味で使用しているかを確認する。
+  4. 相手の知らない言葉は、自分がどういう意味で使用しているかを説明する。
+ĐÁP ÁN CHÍNH THỨC: 3 (同じ言葉を、相手と自分が同じ意味で使用しているかを確認する。)
+Web dịch câu hỏi: Tác giả nói quan trọng là xác nhận đối phương có dùng từ cùng ý nghĩa với mình hay không để nói chuyện logic.
+Web lời giải ngắn: Đáp án đúng là ③: 同じ言葉を、相手と自分が同じ意味で使用しているかを確認する。. Chọn 3: 同じ言葉を、相手と自分が同じ意味で使用しているかを確認する.
+=== BÀI ĐỌC (mã 3) tiếng Nhật ===
+(2)以下は、ある鉄道会社がホームページに掲載したお知らせである。トップ>お知らせ>定期システム点検実施のお知らせ
+6月の定期システム点検実施のお知らせ
+いつも北坂鉄道をご利用いただきまして、ありがとうございます。当社では情報管理システムの安全性向上のため、第4土曜日の夜間にシステム点検を
+実施しております。
+今月の作業は6月23日(土)午前2時から4時までとなります。この間は、予約
+システムを休止いたします。インターネットでの特急券予約がご利用いただけなくなりますので、ご注意ください。なお、ホームページ内の時刻表や運賃表は通常どおり閲覧が可能です。
+ご不便をおかけいたしますが、ご理解くださいますようお願い申し上げます。
+北坂鉄道株式会社
+--- Bản dịch tiếng Việt của web ---
+(2) Dưới đây là thông báo một công ty đường sắt đăng trên trang chủ. Trang chủ > Thông báo > Thông báo thực hiện kiểm tra hệ thống định kỳ. Thông báo thực hiện kiểm tra hệ thống định kỳ tháng 6. Cảm ơn quý khách luôn sử dụng đường sắt Kitazaka. Để nâng cao tính an toàn của hệ thống quản lý thông tin, công ty chúng tôi thực hiện kiểm tra hệ thống vào đêm thứ Bảy tuần thứ tư.
+Công việc tháng này diễn ra từ 2 giờ đến 4 giờ sáng thứ Bảy 23/6. Trong thời gian này hệ thống đặt chỗ sẽ ngừng hoạt động. Xin lưu ý vì không thể đặt vé tàu tốc hành qua Internet. Ngoài ra, bảng giờ tàu và bảng giá vé trên trang chủ vẫn xem được như bình thường.
+Chúng tôi xin lỗi vì sự bất tiện này và mong quý khách thông cảm. Công ty cổ phần đường sắt Kitazaka.
+--- Câu 53 ---
+Câu đề: このお知らせで伝えたいことは何か。
+  1. 6月23日の午前2時から4時までは、インターネットで特急券が予約できない。
+  2. 6月23日の午前2時から4時までは、ホームページで時刻表や運賃表が見られない。
+  3. 6月23日の午前4時以降インターネットで特急券が予約できるようになる。
+  4. 6月23日の午前4時以降、ホームページで時刻表や運賃表が見られるようになる。
+ĐÁP ÁN CHÍNH THỨC: 1 (6月23日の午前2時から4時までは、インターネットで特急券が予約できない。)
+Web dịch câu hỏi: Thông báo cho biết từ 2 giờ đến 4 giờ sáng 23/6 hệ thống đặt chỗ ngừng nên không đặt được vé tàu tốc hành qua Internet.
+Web lời giải ngắn: Đáp án đúng là ①: 6月23日の午前2時から4時までは、インターネットで特急券が予約できない。. Chọn 1. Bảng giờ tàu và giá vé vẫn xem được bình thường nên các đáp án 2, 4 sai.
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(3)
+新緑の時期に森を歩くと、地面に小さなロールキャベツ(注1)状の物体が落ちている
+のを見かけます。しばしばーか所に大量に落ちていて、とてもよく目立ちます。これはオトシブミという小さな甲虫(注2)の仲間が、自分の幼虫のためにつくったものです。この虫のメスは、数分の間に産んだ卵を木の葉で丁寧に包んでから地面に落とす習性(注3)をもちます。中で孵った(注4)幼虫は、内側からこの巻いた葉を食べて成長します。幼虫にとっては、この葉巻きは隠れ家であるとともに食料なわけです。
+(注1)ロールキャベツ:キャベツで肉を包んだ料理
+(注2)甲虫:虫の一種
+(注3)習性:ここでは、特徴的な性質
+(注4)孵った:ここでは、卵から生まれた
+--- Bản dịch tiếng Việt của web ---
+(3) Khi đi bộ trong rừng vào mùa lá non, bạn sẽ thấy những vật thể nhỏ hình cuộn bắp cải (chú thích 1) rơi trên mặt đất. Nhiều khi rơi hàng loạt ở một chỗ và rất nổi bật. Đây là thứ do loài bọ cánh cứng (chú thích 2) nhỏ có tên Otoshibumi làm cho ấu trùng của chúng. Con cái của loài bọ này có tập tính (chú thích 3) gói cẩn thận quả trứng đã đẻ trong vài phút bằng lá cây rồi thả xuống đất. Ấu trùng nở (chú thích 4) bên trong ăn chiếc lá cuộn từ phía trong để lớn lên. Với ấu trùng, cuộn lá này vừa là chỗ ẩn náu vừa là thức ăn.
+--- Câu 54 ---
+Câu đề: オトシブミという虫について、筆者はどのように述べているか。
+  1. 食料を木の葉で包んで落とし、幼虫はそれを見つけて食べる。
+  2. 木の葉と卵を落とし、生まれた幼虫は食料をその葉で巻いて隠す。
+  3. 卵を木の葉で包んで落とし、生まれた幼虫はその中でその葉を食べる。
+  4. 落ちている木の葉に卵を産んで包み、幼虫はその中で生まれて育つ。
+ĐÁP ÁN CHÍNH THỨC: 3 (卵を木の葉で包んで落とし、生まれた幼虫はその中でその葉を食べる。)
+Web dịch câu hỏi: Oshibumi: con cái gói trứng bằng lá cây rồi thả xuống đất, ấu trùng nở ra ăn chiếc lá cuộn từ bên trong.
+Web lời giải ngắn: Đáp án đúng là ③: 卵を木の葉で包んで落とし、生まれた幼虫はその中でその葉を食べる。. Chọn 3: 卵を木の葉で包んで落とし、生まれた幼虫はその中でその葉を食べる.
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(4)以下は、ある会社に届いたメールである。
+コイノ株式会社営業部島川英一様お世話になっております。JC文具の池西です。昨日、商品「軽量ホチキスcx35」の見本が2個届きました。機能性とシンプルなデザインは社内で評価が高く、取り扱い商品に加える方向で検討を進めております。同封されていた最新のカタログによると、来月から新色として3色が追加で発売され、全部で 5 色になるとのことですので、新色の見本も送付していただけないでしょうか。代金が必要な場合は、お支払いします。取り扱うことが正式に決定しましたら、まずは5色を20個ずつ注文する予定です。よろしくお願いいたします。JC 文具池西秋子ikenishi_a@jcbungu.co.jp
+--- Bản dịch tiếng Việt của web ---
+(4) Dưới đây là email gửi đến một công ty. Gửi anh Shimakawa Eiichi, phòng kinh doanh, công ty cổ phần Koino. Xin cảm ơn sự giúp đỡ của anh. Tôi là Ikenishi ở JC Văn phòng phẩm. Hôm qua đã nhận được 2 mẫu sản phẩm "Dập ghim nhẹ cx35". Tính năng và thiết kế đơn giản được đánh giá cao trong công ty, và chúng tôi đang xem xét theo hướng thêm vào các sản phẩm kinh doanh. Theo catalogue mới nhất kèm theo, từ tháng sau sẽ phát hành thêm 3 màu mới, tổng cộng 5 màu, nên anh có thể gửi cả mẫu màu mới được không? Nếu cần trả tiền chúng tôi sẽ thanh toán. Nếu chính thức quyết định kinh doanh, trước hết chúng tôi dự định đặt mỗi màu 20 chiếc trong 5 màu. Rất mong được giúp đỡ. Ikenishi Akiko, JC Văn phòng phẩm.
+--- Câu 55 ---
+Câu đề: このメールの用件は何か。
+  1. 見本として5色すべての商品を送ってほしい。
+  2. 見本として新色の3個を追加で送ってほしい。
+  3. 見本の代金としていくら支払えばいいか教えてほしい。
+  4. 商品5色を20個ずつ注文できるかどうか教えてほしい。
+ĐÁP ÁN CHÍNH THỨC: 2 (見本として新色の3個を追加で送ってほしい。)
+Web dịch câu hỏi: Người gửi xin gửi mẫu cho 3 màu mới (bổ sung vào 2 mẫu đã nhận); sẽ trả tiền nếu cần.
+Web lời giải ngắn: Đáp án đúng là ②: 見本として新色の3個を追加で送ってほしい。. Chọn 2: 見本として新色の3個を追加で送ってほしい.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(5)
+競争や出世にはあまり関係のない、たとえばだれかを支えたり育んだり(注1)
+する仕事に喜びを感じる人もいるでしょう。仕事はそこそこに(注2)、趣味に生きることを楽しむ人もいるでしょう。たとえ、受験や就職、あるいは出世などの過酷な(注3)競争ゲームのただ中(注4)にあったとしても、そしてそれにある時、敗れてしまったとしても、わたしたちの人生の選択肢はそれだけではないし、「それで終わり」というわけでもありません。視点を変えれば、現代社会にはさまざまな生き方の世界が広がっているのです。
+(注1)育む:育てる
+(注2)そこそこに:適度に
+(注3)過酷な:非常に厳しい
+(注4)ただ中:最中
+--- Bản dịch tiếng Việt của web ---
+(5) Có người cảm thấy niềm vui ở những công việc không liên quan nhiều đến cạnh tranh hay thăng tiến, chẳng hạn công việc nâng đỡ, nuôi dưỡng (chú thích 1) ai đó. Cũng có người làm việc vừa phải (chú thích 2) và sống vui với sở thích. Dù đang ở giữa (chú thích 4) cuộc cạnh tranh khốc liệt (chú thích 3) như thi cử, xin việc hay thăng tiến, và dù có lúc thua cuộc, thì lựa chọn của đời người chúng ta không chỉ có vậy và cũng không phải "thế là hết". Nếu đổi góc nhìn, xã hội hiện đại có trải rộng nhiều thế giới sống khác nhau.
+--- Câu 56 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 他人と競争せずに、自分の生き方を見つければいい。
+  2. 人生の選択肢は多様であり、生き方は一つではない。
+  3. 人生の選択肢が多ければ多いほど、世界が広がっていく。
+  4. 仕事や趣味を通して、さまざまな生き方を知ることができる。
+ĐÁP ÁN CHÍNH THỨC: 2 (人生の選択肢は多様であり、生き方は一つではない。)
+Web dịch câu hỏi: Tác giả nói dù thua trong cạnh tranh thì lựa chọn của đời người không chỉ có vậy; xã hội có nhiều cách sống.
+Web lời giải ngắn: Đáp án đúng là ②: 人生の選択肢は多様であり、生き方は一つではない。. Chọn 2: 人生の選択肢は多様であり、生き方は一つではない.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

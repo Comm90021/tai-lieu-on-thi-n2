@@ -1,0 +1,128 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2024 (n2-2024-12)
+
+##### Mondai 10: 内容理解(短文) / Đọc hiểu đoạn ngắn
+Lời dẫn: 次の(1)から(5)の文章を読んで、後の問いに対する答えとして最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 4) tiếng Nhật ===
+(1)
+以下は、将棋のプロが書いた文章である。物事を推し進めていくうえで、その土台となるのは創造力でも企画力でもない。いくら創造力や企画力を働かせようとしても、道具となる知識や材料となる情報がなければ何も始まらないのだ。知識は、頭の中に貯えられた記憶や体験が土台になるのである。つまり、創造力やアイデアの源は、頭の中の記憶の組み合わせから生まれるもので、その土台がしっかりしていなければ、良いアイデアが閃くわけがないのだ。
+(注1)推し進める:進める
+(注2) 源 :もと
+--- Bản dịch tiếng Việt của web ---
+(1) Dưới đây là bài viết của một kỳ thủ shogi chuyên nghiệp. Nền tảng để thúc đẩy (chú thích 1) công việc không phải là sức sáng tạo hay khả năng lập kế hoạch. Dù có cố phát huy sức sáng tạo hay lập kế hoạch đến đâu, nếu không có kiến thức làm công cụ và thông tin làm nguyên liệu thì không thể bắt đầu gì cả. Kiến thức lấy nền tảng từ ký ức và trải nghiệm được tích lũy trong đầu. Tức là nguồn (chú thích 2) của sức sáng tạo và ý tưởng được sinh ra từ sự kết hợp các ký ức trong đầu, nếu nền tảng đó không vững thì ý tưởng hay không thể lóe lên.
+--- Câu 52 ---
+Câu đề: 筆者の考えに合うのはどれか。
+  1. 記憶力を高めることによって、物事がうまく進められる。
+  2. 記憶されている知識や情報がもとになって、良いアイデアが生まれる。
+  3. 知識や情報をたくさん集めれば、創造力や企画力が発揮できる。
+  4. どんなことでも記憶しておけば、創造力やアイデアの土台になる。
+ĐÁP ÁN CHÍNH THỨC: 2 (記憶されている知識や情報がもとになって、良いアイデアが生まれる。)
+Web dịch câu hỏi: Tác giả nói nền tảng của ý tưởng là kiến thức và ký ức được tích lũy trong đầu, từ đó ý tưởng hay mới được sinh ra.
+Web lời giải ngắn: Đáp án đúng là ②: 記憶されている知識や情報がもとになって、良いアイデアが生まれる。. Chọn 2: 記憶されている知識や情報がもとになって、良いアイデアが生まれる. Đáp án 4 sai vì tác giả không nói "bất cứ điều gì cũng cần ghi nhớ".
+=== BÀI ĐỌC (mã 5) tiếng Nhật ===
+(2)
+以下は、ある不動産管理会社に届いたメールである。らくらくルーム社青寺店森田様花西マンション302号室に入居予定の木村です。引っ越し当日の3月20日の金曜日、午前中に貴店で新居の鍵を受け取る約束でしたが、荷物が10時に到着することになりました。そのため、前日19日の午後に鍵を受け取りたいと思いホームページを確認したところ、貴店は木曜日が定休日でした。鍵の受け取り日が定休日の場合は、ほかの支店で受け取れると書いてありましたので、仕事の帰りに中央駅前店に寄りたいと思いますが、鍵を受け取ることは可能でしょうか。お返事をお待ちしております。木村ゆり
+--- Bản dịch tiếng Việt của web ---
+(2) Dưới đây là email gửi đến một công ty quản lý bất động sản. Gửi anh Morita, chi nhánh Aodera, công ty Rakuraku Room. Tôi là Kimura, người sắp dọn vào căn phòng 302 chung cư Hananishi. Vào ngày chuyển nhà thứ Sáu 20/3, tôi đã hẹn nhận chìa khóa nhà mới tại quý cửa hàng vào buổi sáng, nhưng hành lý sẽ đến lúc 10 giờ. Vì vậy, tôi muốn nhận chìa khóa vào chiều hôm trước 19/3, nhưng khi xem trang chủ thì thấy cửa hàng nghỉ cố định vào thứ Năm. Trang chủ có ghi nếu ngày nhận chìa khóa trùng ngày nghỉ thì có thể nhận ở chi nhánh khác, nên tôi muốn ghé chi nhánh Chuo Ekimae trên đường đi làm về, không biết có nhận chìa khóa được không? Tôi chờ hồi âm. Kimura Yuri
+--- Câu 53 ---
+Câu đề: 新居の鍵について、木村さんが問い合わせていることは何か。
+  1. 3月19日の午後に青寺店で受け取れるか。
+  2. 3月19日の午後に中央駅前店で受け取れるか。
+  3. 3月20日の午前中に青寺店で受け取れるか。
+  4. 3月20日の午前中に中央駅前店で受け取れるか。
+ĐÁP ÁN CHÍNH THỨC: 2 (3月19日の午後に中央駅前店で受け取れるか。)
+Web dịch câu hỏi: Kimura muốn nhận chìa khóa vào chiều 19/3 vì sáng 20/3 hành lý đến lúc 10 giờ; cửa hàng Aodera nghỉ thứ Năm (19/3) nên muốn ghé chi nhánh Chuo Ekimae.
+Web lời giải ngắn: Đáp án đúng là ②: 3月19日の午後に中央駅前店で受け取れるか。. Chọn 2: 3月19日の午後に中央駅前店で受け取れるか.
+=== BÀI ĐỌC (mã 6) tiếng Nhật ===
+(3)
+以下は、美術作品の見方について書かれた文章である。もし、何かの作品を見て、最初は「どうかな?」と感じたとしても、ふと「もしかしたら面白いかも」と思うことを私は「肯定のカケラ」と呼んでいます。「肯定のカケラ」を感じた時、その自分の変化を「見方がブレたのでは?」と思ってしまう場合がありますが、気の迷いとしてすませてしまっては、とてももったいないことです。それまで自分が認められなかったことを認めるのは、自分の可能性が広がることです。決してブレではありません。自分の変化に柔軟であることが大事です。
+(注1)カケラ:ここでは、小さな部分
+(注2)ブレる:ここでは、不安定になる
+(注3)気の迷い:ここでは、間違った判断
+--- Bản dịch tiếng Việt của web ---
+(3) Dưới đây là bài viết về cách nhìn tác phẩm mỹ thuật. Giả sử khi xem một tác phẩm nào đó, lúc đầu bạn cảm thấy "có ổn không nhỉ?", nhưng bỗng nghĩ "biết đâu lại thú vị", tôi gọi đó là "mảnh ghép khẳng định" (chú thích 1). Khi cảm nhận được "mảnh ghép khẳng định", có người nghĩ sự thay đổi của mình là "cách nhìn bị dao động (chú thích 2) chăng?", nhưng nếu bỏ qua như một sự phân vân (chú thích 3) thì rất đáng tiếc. Việc công nhận điều mà đến lúc đó mình chưa thể công nhận là mở rộng khả năng của bản thân. Nó tuyệt đối không phải là dao động. Điều quan trọng là linh hoạt với sự thay đổi của chính mình.
+--- Câu 54 ---
+Câu đề: 美術作品の見方について、筆者はどのように考えているか。
+  1. 自分の見方の変化を受け入れることが大事だ。
+  2. 自分の可能性を広げるために、いろいろな見方をすべきだ。
+  3. よい作品を通して自分の見方を変えていくべきだ。
+  4. ほかの人が認めなくても、自分の見方を大事にすべきだ。
+ĐÁP ÁN CHÍNH THỨC: 1 (自分の見方の変化を受け入れることが大事だ。)
+Web dịch câu hỏi: Tác giả nói nếu cảm thấy "mảnh ghép khẳng định" thì đừng coi là dao động mà nên linh hoạt chấp nhận sự thay đổi của bản thân.
+Web lời giải ngắn: Đáp án đúng là ①: 自分の見方の変化を受け入れることが大事だ。. Chọn 1: 自分の見方の変化を受け入れることが大事だ.
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(4)
+以下は、ある会社の社内文書である。
+10月15日
+担当者各位
+商品管理部長
+納品時の確認について
+先週千川営業所で、注文とは違う商品を納品するというミスが発生しました。原因を調査したところ、当日、納品が重なったため、商品配送時の最終確認をしていなかったとのことです。
+最終確認では、倉庫から商品を取り出した人とは別の人が、注文書と商品の内容・個数に間違いがないか確認することになっています。
+どんな状況でもミスが起こらないように確認を徹底してください。
+よろしくお願いします。
+以上
+--- Bản dịch tiếng Việt của web ---
+(4) Dưới đây là văn bản nội bộ của một công ty. Ngày 15/10. Gửi các nhân viên phụ trách. Trưởng phòng quản lý hàng hóa. Về việc kiểm tra khi giao hàng. Tuần trước tại chi nhánh Sengawa đã xảy ra sai sót giao sản phẩm khác với đơn đặt hàng. Qua điều tra nguyên nhân, được biết hôm đó việc giao hàng dồn lại nên đã không thực hiện kiểm tra cuối cùng khi giao hàng. Trong kiểm tra cuối, người khác với người lấy hàng từ kho phải đối chiếu đơn hàng với nội dung và số lượng hàng hóa xem có sai sót không. Hãy thực hiện kiểm tra triệt để để không xảy ra sai sót trong bất kỳ tình huống nào. Xin cảm ơn. Hết.
+--- Câu 55 ---
+Câu đề: 社員が求められていることは何か。
+  1. ミスが起きた原因を調べ直すこと。
+  2. 最終確認をする人数を増やすこと。
+  3. 今までの最終確認の方法を見直すこと。
+  4. 決められている最終確認の方法を守ること。
+ĐÁP ÁN CHÍNH THỨC: 4 (決められている最終確認の方法を守ること。)
+Web dịch câu hỏi: Văn bản yêu cầu thực hiện triệt để việc kiểm tra cuối theo quy định (người khác với người lấy hàng đối chiếu).
+Web lời giải ngắn: Đáp án đúng là ④: 決められている最終確認の方法を守ること。. Chọn 4: 決められている最終確認の方法を守ること.
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(5)
+親子はもっとも身近でありながら、ときにもっとも遠くなってしまう存在かもしれない。私も母とは「わかり合えない」と悟ったときに、ある一定の距離ができたことは否めない。だが、そのことで愛情がなくなるとか、関係が冷えるとかそういう感覚は一切なかった。むしろ「わかり合えない」とわかることは相手を理解しようとするための最初の一歩なのではないかと思う。もし「子どものことはなんでも自分が一番よくわかっている」と思っている親がいるとしたら、それはとても怖いことだと思う。
+(注1)悟る:気づく
+(注2)否めない:否定できない
+(注3)一切:全く
+--- Bản dịch tiếng Việt của web ---
+(5) Cha mẹ và con cái là mối quan hệ gần gũi nhất, nhưng đôi khi cũng có thể trở thành mối quan hệ xa cách nhất. Bản thân tôi, khi nhận ra (chú thích 1) mình và mẹ "không thể hiểu nhau", cũng không thể phủ nhận (chú thích 2) rằng đã hình thành một khoảng cách nhất định. Nhưng không hề (chú thích 3) có cảm giác tình cảm mất đi hay quan hệ lạnh nhạt. Ngược lại, tôi nghĩ việc hiểu ra "không thể hiểu nhau" chính là bước đầu tiên để cố gắng hiểu đối phương. Nếu có bậc cha mẹ nghĩ "về con cái thì mình hiểu rõ nhất", tôi nghĩ điều đó rất đáng sợ.
+--- Câu 56 ---
+Câu đề: 親子について、筆者はどのように考えているか。
+  1. わかり合えないと思うところから、お互いの理解が始まる。
+  2. わかり合えないということとに、お互いが気づくのは難しい。
+  3. わかり合うためには、一定の距離を保つことが大切だ。
+  4. 身近な存在だからこそ、いつかはわかり合えるものだ。
+ĐÁP ÁN CHÍNH THỨC: 1 (わかり合えないと思うところから、お互いの理解が始まる。)
+Web dịch câu hỏi: Tác giả cho rằng hiểu ra "không thể hiểu nhau" là bước đầu để cố gắng hiểu đối phương.
+Web lời giải ngắn: Đáp án đúng là ①: わかり合えないと思うところから、お互いの理解が始まる。. Chọn 1: わかり合えないと思うところから、お互いの理解が始まる.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

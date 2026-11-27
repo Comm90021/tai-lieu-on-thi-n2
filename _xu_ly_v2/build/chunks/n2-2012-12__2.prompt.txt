@@ -1,0 +1,180 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2012 (n2-2012-12)
+
+##### Mondai 3: 語形成 / Tạo từ ghép
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4・から一つ選びなさい。
+--- Câu 11 ---
+Câu đề: 昨日、( )夜中に電話で起こされた。
+  1. 正
+  2. 実
+  3. 本
+  4. 真
+ĐÁP ÁN CHÍNH THỨC: 4 (真)
+Web dịch câu hỏi: Hôm qua tôi đã bị đánh thức dậy bởi cuộc điện thoại lúc nửa đêm.
+Web lời giải ngắn: 真夜中  まよなか「CHÂN DẠ TRUNG」Nửa đêm; giữa đêm
+正 せい「CHÁNH」Sự đúng; sự chính xác
+実 じつ「THỰC」Sự chân thực; bản chất, thực tế / 実(み): quả 実る みのるquả chín
+本 もと「BỔN」Nguồn; nguồn gốc; căn nguyên - 本 ほんSách
+--- Câu 12 ---
+Câu đề: 昨日の選挙の投票( )は非常に高かった。
+  1. 割
+  2. 率
+  3. 値
+  4. 比
+ĐÁP ÁN CHÍNH THỨC: 2 (率)
+Web dịch câu hỏi: Tỷ lệ bỏ phiếu của cuộc bầu cử hôm qua đã rất cao.
+Web lời giải ngắn: 投票率 とうひょうりつ「ĐẦU PHIẾU SUẤT」Tỷ lệ bỏ phiếu
+割  わり「CÁT」Tỉ lệ; tỉ lệ phần trăm; đơn vị 10%
+比 ひ「BỈ」Tỷ lệ / 値 ね「TRỊ」Giá trị; giá cả
+--- Câu 13 ---
+Câu đề: この本棚の本は、作家名のアルファベット( )に並んでいます。
+  1. 順
+  2. 番
+  3. 序
+  4. 位
+ĐÁP ÁN CHÍNH THỨC: 1 (順)
+Web dịch câu hỏi: Những cuốn sách trên giá sách này được xếp theo thứ tự chữ bảng chữ cái của tên tác giả.
+Web lời giải ngắn: アルファベット順 Thứ tự bảng chữ cái
+順 じゅん「THUẬN」Trật tự; lượt, thứ tự
+番 ばん「PHIÊN」lần, lượt, số
+序 じょ「TỰ」Lời nói đầu; mở đầu
+位 くらい「VỊ」Khoảng; chừng; cỡ độ; xấp xỉ; mức; vị trí- thứ hạng
+--- Câu 14 ---
+Câu đề: 外からあまり見えないように、この窓は( )透明のガラスにしてある
+  1. 弱
+  2. 中
+  3. 低
+  4. 半
+ĐÁP ÁN CHÍNH THỨC: 4 (半)
+Web dịch câu hỏi: Cửa sổ này bị mờ nên từ ngoài nhìn vào không được rõ.
+Web lời giải ngắn: 半透明 はんとうめい「BÁN THẤU MINH」 1 mặt trong 1 mặt mờ; kính 1 chiều ( từ bên ngoài không nghìn vào được )
+弱 「NHƯỢC」 / 低 – ĐÊ / 中 - TRUNG, TRÚNG
+--- Câu 15 ---
+Câu đề: 海外のホテルでも日本( )のサービスを取り入れるところが増えているらしい。
+  1. 似
+  2. 流
+  3. 類
+  4. 法
+ĐÁP ÁN CHÍNH THỨC: 2 (流)
+Web dịch câu hỏi: Nghe nói ngay cả ở các khách sạn nước ngoài những nơi áp dụng dịch vụ theo phong cách của Nhật ngày càng tăng lên.
+Web lời giải ngắn: 日本流 りゅう「LƯU」Dòng; phong cách; văn hoá
+似 - TỰ に / 法 – ほう PHÁP / 類 - るい LOẠI
+##### Mondai 4: 文脈規定 / Điền từ theo ngữ cảnh
+Lời dẫn: ( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 16 ---
+Câu đề: 栄養が( )ように、いろいろな食品をたべたほうがいい。
+  1. はぶかれない
+  2. はずされない
+  3. かたよらない
+  4. かたむかない
+ĐÁP ÁN CHÍNH THỨC: 3 (かたよらない)
+Web dịch câu hỏi: Để không bị mất cân bằng dinh dưỡng nên ăn nhiều loại thực phẩm.
+Web lời giải ngắn: 栄養 (えいよう)が偏る(かたよる)thiếu chất dinh dưỡng
+偏る かたよる「THIÊN」Nghiêng; lệch; không cân bằng
+外す はずす「NGOẠI」Loại bỏ, bỏ ra / 傾く かたむく「KHUYNH」Nghiêng về; có thiên hướng / 省く はぶく「TỈNH」Loại bỏ; lược bớt
+--- Câu 17 ---
+Câu đề: ダムの建設は計画通り( )進んでいる。
+  1. さらさら
+  2. すらすら
+  3. 着々と
+  4. 続々と
+ĐÁP ÁN CHÍNH THỨC: 3 (着々と)
+Web dịch câu hỏi: Việc xây dựng đập đang được xúc tiến một cách vững chắc theo như kế hoạch.
+Web lời giải ngắn: 着々と ちゃくちゃく「TRỨ」Một cách vững chắc, ổn định, dần dần
+さらさら Sự xào xạc, sự sột soạt; mượt mà; róc rách
+すらすら Trươn tru; trôi chảy / 続々 ぞくぞく「TỤC」Sự liên tục; sự kế tiếp;
+--- Câu 18 ---
+Câu đề: 急いでいるのに、渋滞のせいで車が前に進まなくて( )した。
+  1. いらいら
+  2. わくわく
+  3. すっきり
+  4. うっかり
+ĐÁP ÁN CHÍNH THỨC: 1 (いらいら)
+Web dịch câu hỏi: Mặc dù tôi đang rất vội nhưng do tắc đường nên xe không tiến lên phía trước được, làm tôi cảm thấy suốt ruột.
+Web lời giải ngắn: いらいら Nóng ruột, thiếu kiên nhẫn, sốt ruột
+すっきり Khoan khoái; sảng khoái; dễ chịu; thoải mái
+わくわく Háo hức, ngóng đợi / うっかり Lơ đễnh, sơ ý…
+--- Câu 19 ---
+Câu đề: 兄は「残業が多い、給料が安い」と会社の( )ばかり言っている。
+  1. ゆううつ
+  2. ぐち
+  3. 苦情
+  4. 非難
+ĐÁP ÁN CHÍNH THỨC: 2 (ぐち)
+Web dịch câu hỏi: Anh trai tôi suốt ngày than phiền về công ty “ tăng ca nhiều mà lương thấp”.
+Web lời giải ngắn: ぐち Sự than thở; sự than vãn; sự cằn nhằn
+ゆううつ Buồn rầu; u sầu; chán nản
+非難する ひなんする「PHI NAN」Trách móc, đổ lỗi, chỉ trích
+苦情 くじょう「KHỔ TÌNH」Than phiền, khiếu nại
+--- Câu 20 ---
+Câu đề: あのドラマは、最後に主人公が恋人と再会する( )が感動的だった。
+  1. 要所
+  2. 名所
+  3. 場面
+  4. 画面
+ĐÁP ÁN CHÍNH THỨC: 3 (場面)
+Web dịch câu hỏi: Trong bộ phim đó cảnh nhân vật chính và người yêu được gặp lại nhau rất cảm động.
+Web lời giải ngắn: 場面 ばめん「TRÀNG DIỆN」Cảnh (kịch); tình trạng; bối cảnh, tình huống
+要所 ようしょ「YẾU SỞ」Nơi nòng cốt; nơi mấu chốt; vị trí quan trọng
+名所 めいしょ「DANH SỞ」Nơi nổi tiếng; thắng cảnh
+画面 がめん「HỌA DIỆN」Màn hình; màn ảnh
+--- Câu 21 ---
+Câu đề: A社はこの10年で、社員一万人の大企業に( )した。
+  1. 発達
+  2. 展開
+  3. 上昇
+  4. 成長
+ĐÁP ÁN CHÍNH THỨC: 4 (成長)
+Web dịch câu hỏi: Công ty A trong 10 năm trở lại đây đã phát triển thành một doanh nghiệp lớn vói 10.000 cán bộ công nhân viên.
+Web lời giải ngắn: 成長 せいちょう「THÀNH TRƯỜNG」Sự trưởng thành; sự tăng trưởng
+発達 はったつ「PHÁT ĐẠT」Sự phát triển
+展開imageてんかい「TRIỂN KHAI」Sự triển khai; sự khám phá, mở rộng; diễn biến
+上昇 じょうしょう「THƯỢNG THĂNG」Sự tăng lên cao; sự tiến lên 急上昇 (thịnh hành trong youtube)
+--- Câu 22 ---
+Câu đề: 激しい運動をたまにするより、( )運動を毎日続ける方が体にはいいらしい。
+  1. 適度な
+  2. 簡略な
+  3. 好調な
+  4. 対等な
+ĐÁP ÁN CHÍNH THỨC: 1 (適度な)
+Web dịch câu hỏi: Hàng ngày chúng ta duy trì vận động một cách thích hợp thì có vẻ cơ thể sẽ khỏe mạnh hơn là việc thi thoảng chúng ta mới vận động nhưng lại vận động quá nhiều.
+Web lời giải ngắn: 適度な てきど「THÍCH ĐỘ」Mức độ vừa phải; mức độ thích hợp; chừng mực; điều độ
+簡略な かんりゃく「GIẢN LƯỢC」Đơn giản; giản lược
+好調な こうちょう「HẢO ĐIỀU」Có trạng thái tốt; hứa hẹn; có triển vọng, thuận lợi
+対等な たいとう「ĐỐI ĐẲNG」Sự tương đương; sự ngang bằng
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

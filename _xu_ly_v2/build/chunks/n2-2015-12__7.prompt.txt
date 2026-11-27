@@ -1,0 +1,206 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2015 (n2-2015-12)
+
+##### Mondai 11: 内容理解(中文) / Đọc hiểu đoạn trung
+Lời dẫn: 次の(1)から(3)の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 7) tiếng Nhật ===
+(1)
+人間というのは、自分でわかっていることに関しては手早くポイントだけを取り出して相手に教
+えて、たくさんの説明をつい省略してしまいがちだ。そのせいで、教わる側が理解しにくくなってしまうこともある。人に教える時には、自分が理解した時点まで戻ってていねいに相手に伝えないと、うまく理解してもらえないのではないか。
+また、そのプロセスのなかで、教わる側が積極的に質問することがとても重要だと思う。質問を
+すれば、何を理解していないのか。何を誤解しているのかが、教える側にとてもよくわかるからだ。それに、同じことでも繰り返し説明されることによって、理解が深まるケースも多い。
+個人的には、一回だけの説明で理解してもらえるケースというのは、実はとても少ないのではな
+いかと思っている。
+また、すべてを教えるのではなく大部分を伝え、最後の部分は自分で考えて理解させるようにす
+るのが、理想的な教え方ではないかと考えている。
+一方的に入ってきた知識は、一方的に出て行きやすい。しかし、自分で体得したものは出て行
+きにくい。
+小学生に大学の講義を聞かせてもチンプンカンプンなように、相手のレベルに合わせて、相
+手が必要としていることを教えなければ意味はない。それは、非常に微妙な調整を必要とする、<u>ある</u><u>種の職人技</u>だ。そんなところが、教える側の大きなやり甲斐ではないかと考えている。
+(羽生善治『大局観一自分と闘って負けない心』による)
+(注1) ケース: 場合 (注2) 体得する:身につける
+(注3) チンプンカンプンな:全くわからない
+--- Bản dịch tiếng Việt của web ---
+Con người liên quan đến những gì bản thân biết thì có xu hướng nhanh chóng lôi ra những điểm mấu chốt và chỉ cho người khác và hay vô tình lược bỏ đi nhiều lời giải thích. Chính vì điều đó, đôi khi phía được hướng dẫn, dc dạy bảo cũng trở nên khó hiểu. Khi chỉ bảo cho người khác, nếu không quay lại thời điểm bản thân mình hiểu để truyền đạt cho đối phương một cách cẩn thận, thì chẳng phải đối phương sẽ không hiểu rõ ràng hay sao.
+Hơn nữa, trong quá trình đó, tôi nghĩ rằng việc phía người được hướng dẫn hỏi một cách tích cực cũng là điều quan trọng. Khi đưa ra câu hỏi như vậy, thì người hướng dẫn sẽ hiểu được người hỏi đang chưa hiểu điều gì hay có hiểu sai gì không. Bên cạnh đó, nhờ việc giải thích lặp đi lặp lại những việc cho dù giống nhau thì nhiều trường hợp đối phương sẽ hiểu sâu hơn điều ta hướng dẫn.
+Theo quan điểm cá nhân tôi, thì trường hợp hiểu ngay chỉ bằng 1 lần giải thích trong thực tế khá ít.
+Thêm vào đó, tôi nghĩ rằng cách truyền dạy lí tưởng chẳng phải là không hướng dẫn toàn bộ mọi thứ mà truyền tải phần lớn nội dung, phần còn lại thì bắt đối phương tự mình suy nghĩ và hiểu hay sao?
+Kiến thức đi vào một chiều, thì cũng dễ đi ra một chiều. Tuy nhiên, những cái mà tự bản thân mình lĩnh hội được thì rất khó ra đi.
+Giống như việc dù bắt một học sinh tiểu học nghe bài giảng đại học, nó sẽ hoàn toàn không hiểu mô tê gì, nếu bạn không truyền dạy những điều đối phương cần, phù hợp với trình độ của đối phương thì cũng ko có ý nghĩa gì. Đó là một dạng, một loại kỹ nghệ thủ công đòi hỏi sự điều chỉnh rất tinh tế. Tôi nghĩ rằng đó chẳng phải là một việc rất đáng làm của người hướng dẫn hay sao.
+--- Câu 60 ---
+Câu đề: 教える側がよくしてしまうことは何か。
+  1. 自分がわかっていることは相手にすべて教える。
+  2. 自分がわかっていることは簡単な説明で済ませる。
+  3. 自分がよく理解していないことは説明を省略する。
+  4. 自分が理解したのと同じやり方で相手に理解させる。
+ĐÁP ÁN CHÍNH THỨC: 2 (自分がわかっていることは簡単な説明で済ませる。)
+Web dịch câu hỏi: Việc gì mà người hướng dẫn thường hay làm?
+Web lời giải ngắn: Đáp án đúng là ②: Những việc mình biết kết thúc bằng sự giải thích đơn giản
+--- Câu 61 ---
+Câu đề: 理想的な教え方とはどのようにすることか。
+  1. 教わる側に質問をして、理解できたかを確認すること
+  2. 教わる側と一緒に考えながら、理解させるようにすること
+  3. 最後にそれまでの内容をまとめて説明し、理解を深めさせること
+  4. 最後の部分は、教わる側に自分で考えて理解させるようにすること
+ĐÁP ÁN CHÍNH THỨC: 4 (最後の部分は、教わる側に自分で考えて理解させるようにすること)
+Web dịch câu hỏi: Người hướng dẫn lí tưởng là người nên làm thế nào ?
+Web lời giải ngắn: Đáp án đúng là ④: Phần cuối cùng người hướng dẫn sẽ cho đối phương tự nghĩ và hiểu.
+--- Câu 62 ---
+Câu đề: <u>ある種の職人技</u>とあるが、どのようなことか。
+  1. 相手が覚えるまで繰り返し教えられること
+  2. 相手のレベルを超えた内容も教えられること
+  3. 内容や教え方を相手に応じて変えられること
+  4. 誰でも理解できるような知識だけを選べること
+ĐÁP ÁN CHÍNH THỨC: 3 (内容や教え方を相手に応じて変えられること)
+Web dịch câu hỏi: Có ある種の職人技 nghĩa là thế nào ?
+Web lời giải ngắn: Đáp án đúng là ③: Có thể thay đổi nội dung, cách hướng dẫn tương ứng với từng đối tượng
+=== BÀI ĐỌC (mã 8) tiếng Nhật ===
+(2)
+近年、おもちゃメーカーが大人向けのおもちゃに力を入れ、売り上げを伸ばしている。少子化に
+伴い、マーケットを大人にまで広げる必要性が出てきたという事情もあるが、この売り上げの伸び方はそれだけでは説明できない。その裏には、大人に「おもちゃを買いたい」と思わせたおもちゃメーカーの戦略がある。
+子供の時に欲しいおもちゃをすべて買ってもらえたという人はいないだろう。買ってもらいたかった
+のにという思いを忘れられず、今でもおもちゃに思いを寄せる大人は意外と多い。おもちゃメーカーは<u>そこに注目した</u>。しかし、大人が子供向けのおもちゃを買うことには抵抗感があると同時に、物足りなさも感じる。大人向けのおもちゃには、大人が買いたくなる工夫が必要だ。例えば、鉄道模型には特殊な素材を使用し、完成後にインテリアとして飾ることができる。組み立て式のミニギターは組み立て後に本格的な演奏も楽しめるし、色使いが落ち着いたカードのゲームは気持ちをリラックスさせる。このように、大人向けのおもちゃには単におもちゃとして遊ぶだけではない他の魅力がある。
+また、大人向けのおもちゃは高いものが多い。高くしたほうが価値があると考えられて人気が出
+ることさえある。一般的にメーカーは商品価格をあまり高く設定できないものだが、大人向けのおもちゃならできる。おもちゃメーカーにとっては魅力的なマーケットである。
+--- Bản dịch tiếng Việt của web ---
+Những năm gần đây, những nhà sản xuất đồ chơi đang dồn lực vào sản xuất những đồ chơi dành cho người lớn, và nâng cao doanh thu. Cùng với tỉ lệ sinh thấp cũng dẫn đến sự tình, hoàn cảnh về tính cần thiết phải mở rộng thị trường đến cả đối tượng là người lớn, nhưng sự tăng trưởng về doanh thu này không thể chỉ giải thích bằng điều đó. Đằng sau đó là cả chiến lược của các nhà sản xuất đồ chơi khiến người lớn nghĩ rằng "Tôi muốn mua đồ chơi".
+Có lẽ khi còn nhỏ không có ai là được mua cho tất cả những đồ chơi mà mình muốn. Cho đến giờ những người lớn mà ko quên được cái tâm trạng hồi bé muốn được mua cho đồ chơi mà ko đc và gửi gắm nỗi lòng đó vào những món đồ chơi thì nhiều một cách bất ngờ. Các nhà sản xuất đồ chơi đã chú ý đến điều đó. Thế nhưng, người lớn cảm thấy ko thoải mái khi mua đồ chơi của trẻ em và đồng thời cảm thấy không thỏa mãn. Đồ chơi người lớn cần phải có sự dày công thiết kế để người lớn muốn mua. Ví dụ, một mô hình đường sắt có thể sử dụng vật liệu đặc biệt và có thể trưng bày như một đồ nội thất sau khi hoàn thành. Đàn guitar mini kiểu lắp ráp sau khi lắp ráp người lớn cũng có thể được tận hưởng niềm vui với màn trình diễn chuyên nghiệp, hay một trò chơi thẻ có màu sắc nhã nhặn làm cho bạn cảm thấy thư giãn. Như thế thì đồ chơi người lớn sẽ có những điểm hấp dẫn khác ko chỉ là chơi như đồ chơi đơn thuần.
+Bên cạnh đó, đồ chơi dành cho người lớn thì nhiều đồ giá thành cao. Để giá cao thì sẽ được cho là đồ có giá trị và thậm chí còn được yêu thích nữa. Bình thường thì các nhà sản xuất không thể đặt giá sản phẩm cao mấy nhưng nếu là đồ chơi người lớn thì lai có thể đặt giá cao được. Đối vs các nhà sản xuất đồ chơi thì đây là một thị trường hấp dẫn.
+りない:không thỏa mãn, ko vừa lòng
+--- Câu 63 ---
+Câu đề: <u>そこに注目した</u>とあるが、何に注目したのか。
+  1. 子供の時にあまりおもちゃで遊ばなかった大人が多くいること
+  2. 子供の時に遊んでいたおもちゃを大人が欲しがっていること
+  3. おもちゃへの思いを持ち続けている大人が多くいること
+  4. おもちゃの中には大人でも楽しめるものがあること
+ĐÁP ÁN CHÍNH THỨC: 3 (おもちゃへの思いを持ち続けている大人が多くいること)
+Web dịch câu hỏi: そこに注目したとあるが, là chú ý vào cái gì?
+Web lời giải ngắn: Đáp án đúng là ③: Có nhiều người lớn vẫn có suy nghĩ về đồ chơi
+--- Câu 64 ---
+Câu đề: 大人向けのおもちゃには、どのような工夫があるか。
+  1. 遊ぶ目的以外の違ったよさが感じられるようにしてある。
+  2. 大人に合わせた高度な遊びができるようにしてある。
+  3. 二つ以上の遊び方ができるようにしてある。
+  4. 何度でも飽きずに遊べるようにしてある。
+ĐÁP ÁN CHÍNH THỨC: 1 (遊ぶ目的以外の違ったよさが感じられるようにしてある。)
+Web dịch câu hỏi: Đối với đồ chơi người lớn cần có sự dày công như thế nào?
+Web lời giải ngắn: Đáp án đúng là ①: Có thể cảm nhận được mục đích khác ngoài mục đích chơi
+--- Câu 65 ---
+Câu đề: メーカーにとって大人向けのおもちゃマーケットの何が魅力的なのか。
+  1. 子供向けのおもちゃと同様に多く売れる点
+  2. 昔と同じおもちゃを作れば売れる点
+  3. 工夫が多ければ多いほど売れる点
+  4. 価格を高くしても売れる点
+ĐÁP ÁN CHÍNH THỨC: 4 (価格を高くしても売れる点)
+Web dịch câu hỏi: Theo các nhà sản xuất thị trường đồ chơi người lớn có điều gì hấp dẫn?
+Web lời giải ngắn: Đáp án đúng là ④: Cho dù giá bán cao vẫn có thể bán được
+=== BÀI ĐỌC (mã 9) tiếng Nhật ===
+(3)
+今の若い人は、ある程度完備した科学社会に生まれている。携帯電話もカーナビも当たり前に
+なった社会である。発展の過程を見ていない彼らは、どういった原理でそれらが機能しているのかを知らない。知らなくても、その恩恵を受けることができる。充電さえしていれば、誰とでもいつでも連絡がつくと信じている。電波がどんなもので、どのような設備によって成り立っているのかを知らない人が多い。十数メートルしか離れていない場所なのに、携帯電話が通じなくなることがあるなんて、考えてもいないだろう。
+こういった「科学離れ」については、昔から問題意識はあった。だから、子供たち向けに科学を教育
+するシステムをいろいろな形で模索してきた。けれども、<u>僕が感じることが一つある</u>。そういう教育をしているのは、科学が好きな人たちだ。だから、口を揃えてこう言う、「科学の楽しさを子供たちに知ってもらいたい」と。この言葉を聞くたびに、「楽しさ」を押しつけている姿勢を感じずにはいられない。読書の楽しみを知ってもらいたい。スポーツの楽しさを感じてもらいたい。ほかの分野でも、こういった姿勢は根強い。しかし、科学の場合は、そんな悠長な問題ではない、と思うのだ。読書やスポーツが嫌いな人は、それをしなくても良いだろう。楽しみは、ほかにいくらでもある。しかし、科学を避けることは、この現代に生きていくうえではほとんど無理なのである。(中略)もはや、好きとか嫌いで片づけら
+れるものではない、ということだ。
+(森博嗣『科学的とはどういう意味か』による)
+(注1) カーナビ:自分の車の位置を知らせながら道案内する装置 (注2) 模索する: 探し求める
+(注3) 悠長な:のんびりした (注4) もはや:今ではもう (注5) 片づける:済ます
+--- Bản dịch tiếng Việt của web ---
+Giới trẻ ngày nay sinh ra trong một xã hội khoa học mà đã dc hoàn thiện ở một mức độ nào đó. Đó là một xã hội mà trong đó điện thoại di động và hệ thống định vị xe hơi tồn tại là một sự đương nhiên. Họ không nhìn thấy quá trình, tiến trình của sự phát triển nên họ không hiểu được những cái đó (điện thoại di động và hệ thống định vị xe hơi) hoạt động theo nguyên lý nào. Cho dù không biết điều đó nhưng họ vẫn có thể được hưởng lợi từ những điều đó. Họ tin rằng chỉ cần sạc điện là có thể liên lạc vs bất cứ ai vào bất cứ lúc nào. Nhiều người không biết sóng vô tuyến là thứ như thế nào và  nó được hình thành bởi loại thiết bị như thế nào. Dù ở một nơi chỉ cách có mười mấy mét thui nhưng điện thoại di động của bạn có thể không bắt sóng được, ko kết nối được, cái chuyện này có lẽ dù nghĩ đến thui cũng chẳng có ai nghĩ đến.
+Về việc “ xa rời” khoa học này, từ xa xưa người ta đã có ý thức về vấn đề này. Bởi thế mà chúng tôi đã tìm kiếm bằng nhiều hình thức khác nhau một hệ thống giáo dục khoa học dành cho trẻ em. Nhưng tôi có một cảm nhận. Những ng đang làm công việc giáo dục đó là những người yêu thích khoa học. Vì thế họ đều đồng thanh nói như thế này. "Chúng tôi muốn trẻ em biết về niềm vui của khoa học". Mỗi lần tôi nghe thấy điều này, tôi thật sự cảm thấy người ta đang áp đặt niềm vui. Tôi muốn bạn biết đến niềm vui của việc đọc sách. Tôi muốn các bạn cảm thấy niềm vui thích thể thao. Bất kể là lĩnh vực khác, thái độ này như thế này nó đã ăn sâu bén rễ, ăn sâu vào tiềm thức của mọi người. Thế nhưng trong trường hợp của khoa học, tôi nghĩ đó không phải là một vấn đề đơn giản ung dung như vậy. Những người không thích đọc sách hoặc chơi thể thao có thể không cần phải làm điều đó cũng được. Có rất nhiều những niềm vui khác. Tuy nhiên, việc trốn tránh khoa học là điều gần như không thể khi chúng ta đang sống trong thời đại hiện đại này. Nó không còn là thứ bạn có thể thích hay  ghét là xong, vấn đề ko đơn giản như vậy.
+--- Câu 66 ---
+Câu đề: 筆者は、今の若者をどのように見ているか。
+  1. 科学が発展した社会に生まれたので、携帯電話などの機器のない不便さを知らない。
+  2. 科学社会で育っていても、携帯電話などの機器の原理を知らないで使っている。
+  3. 科学の発展過程を知らないため、携帯電話などの機器の進歩が実感できない。
+  4. 科学に関心がないので、携帯電話などの機器を十分に活用していない。
+ĐÁP ÁN CHÍNH THỨC: 2 (科学社会で育っていても、携帯電話などの機器の原理を知らないで使っている。)
+Web dịch câu hỏi: Tác giả nhìn thấy giới trẻ hiện nay như thế nào ?
+Web lời giải ngắn: Đáp án đúng là ②: Mặc dù được nuôi dưỡng trong xã hội khoa học, nhưng không cảm nhận thực sự được tiến bộ của các thiết bị như điện thoại di động.
+--- Câu 67 ---
+Câu đề: <u>僕が感じることが一つある</u>とあるが、何を感じているのか。
+  1. 科学が好きな人たちだけが、科学の楽しさを教えられるわけではない。
+  2. 「科学離れ」を防ぐには、科学の楽しさを教えることが大切だ。
+  3. 科学の楽しさは、子供が簡単に理解できるものではない。
+  4. 科学教育は、科学の楽しさばかりを強調している。
+ĐÁP ÁN CHÍNH THỨC: 4 (科学教育は、科学の楽しさばかりを強調している。)
+Web dịch câu hỏi: Có 1 điều mà tác giả cảm nhận được đó là điều gì?
+Web lời giải ngắn: Đáp án đúng là ④: Việc giáo dục khoa học chỉ nhấn mạnh niềm vui khoa học
+--- Câu 68 ---
+Câu đề: 筆者の考えに合っているのはどれか。
+  1. 現代は科学とかかわらずに生きていくことはできない。
+  2. 現代は科学を無理に好きになる必要はない。
+  3. 科学が読書やスポーツより楽しくないのは当然だ。
+  4. これからは科学嫌いをなくさなければならない。
+ĐÁP ÁN CHÍNH THỨC: 1 (現代は科学とかかわらずに生きていくことはできない。)
+Web dịch câu hỏi: Đáp án nào dưới đây phù hợp với suy nghĩ của tác giả?
+Web lời giải ngắn: Đáp án đúng là ①: Thời đại hiện nay không thể sống mà không quan tâm tới khoa học
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から1つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A仕事で成果を出すにはノートの活用がお勧めです。ノートにはスケジュール管理や収集した情報の
+記録だけでなく、日々の仕事に関する気づきや考えをいつでもどこでも書くことが可能だからです。毎日仕事で忙しいときちんと記録することが面倒になりがちですが、メモのように書くことなら気楽にできます。また、ノートに書いておけば、自分の考えを後から見直すこともできます。
+では、どのように書いたらいいのでしょうか。テーマ別に分類したり、整理して書こうとすると負
+担となり続けられないので、日付の順で構いません。仕事に関することは何でも一冊のノートに書き込んでいくのがいいでしょう。Bノートとは新しい情報を記録するためのものだ。必死にノートに書いて覚えたという学生時代の記
+憶からか、そんな思い込みがあるかもしれない。
+しかしノートの利用法はそれだけではない。ノートをうまく利用すれば、自身の考えを改めて検討
+することができる。仕事では、新しいアイデアを提示したり、困難な課題を解決したりする能力が求められる。そのような力を養うために、ノートには情報を記録するだけでなく、自身の気づきや考えを書いて整理するという方法が有効だ。情報のメモと考えはノートを別にするのがよいだろう。そうすることで集めた情報の中におぼれず、どう考えるかを自身に問いかける姿勢が身についていく。
+--- Bản dịch tiếng Việt của web ---
+Để đạt được kết quả trong công việc tôi khuyên các bạn nên sử dụng sổ ghi chép. Vì sổ ghi chép không chỉ để ghi thông tin thu thập được hay quản lý lịch trình, mà mình còn có khả năng viết ở khắp nơi, bất kì lúc nào những suy nghĩ hay những điều mình nhận ra được liên quan đến công việc hàng ngày. Nếu hàng ngày công việc bận rộn thì việc ghi chép cẩn thận dễ trở nên phiền hà nhưng nếu viết theo kiểu ghi chú thì chúng ta có thể thực hiện được một cách đơn giản dễ dàng. Bên cạnh đó, nếu viết vào sổ ghi chép, thì chúng ta có thể xem lại những suy nghĩ của mình sau đó.
+Vậy thì, chúng ta nên viết như thế nào ? Nó sẽ không là gánh nặng nếu bạn cố gắng phân loại hoặc sắp xếp theo các chủ đề khi viết vì thế bạn viết theo thứ tự ngày tháng cũng được, ko vấn đề gì. Những chuyện liên quan đến công việc thì dù bất cứ là gì tốt hơn hết chúng ta nên viết vào một cuốn sổ ghi chép.
+Sổ ghi chép là thứ để ghi chép những thông tin mới. Có lẽ có những suy nghĩ như thế ngấm vào máu là từ kí ức thời học sinh rằng phải ghi vào vở và nhớ.
+Thế nhưng, cách sử dụng sổ ghi chép không chỉ có thế. Nếu sử dụng tốt sổ ghi chép, thì chúng ta có thể kiểm tra, xem xét lại suy nghĩ của mình. Trong công việc, cần đòi hỏi khả năng trình bày những ý tưởng mới, hay năng lực giải quyết các vấn đề khó khăn. Để trau dồi bồi dưỡng năng lực như vậy, thì sổ ghi chép không chỉ đơn thuần là ghi lại thông tin mà còn là phương pháp hiệu quả để ghi lại và sắp xếp nhận thức và suy nghĩ của bản thân. Việc ghi chép riêng biệt giữa ý tưởng và ghi chú tin tức thì có lẽ là tốt hơn. Nhờ làm như vậy, chúng ta sẽ không bị ngập chìm trong những thông tin thu thập được, và trang bị được tư thế, thái độ biết tự đăt câu hỏi cho bản thân rằng mình nên suy nghĩ thế nào?
+B: Nên phân chia ghi chú về thông tin với ghi chú về ý tưởng
+--- Câu 69 ---
+Câu đề: ノートに書く利点について、AとBの考え方で共通していることは何か。
+  1. 自分の考えを後から振り返ることができること
+  2. 時間や場所を問わず気軽に書けること
+  3. 新しいアイデアを見つけ出せること
+  4. 情報をうまく整理できること
+ĐÁP ÁN CHÍNH THỨC: 1 (自分の考えを後から振り返ることができること)
+Web dịch câu hỏi: Khi nói về ưu điểm của việc viết ghi chú thì suy nghĩ của đoạn A, B có chung điểm gì?
+Web lời giải ngắn: Đáp án đúng là ①: Có thể nhìn nhận lại suy nghĩ của bản thân sau này.
+--- Câu 70 ---
+Câu đề: ノートの書き方について、AとBはどのように述べているか。
+  1. AもBも、気づいたことをどんどん書いていくといいと述べている。
+  2. AもBも、情報と自身の考えを整理しながら書くといいと述べている。
+  3. Aはテーマ別に一冊のノートに書くといいと述べ、Bは情報を何冊かのノートに分けて書くといいと述べている。
+  4. Aは何でも一冊のノートに書くといいと述べ、Bは情報と自身の考えはノートを分けて書くといいと述べている。
+ĐÁP ÁN CHÍNH THỨC: 4 (Aは何でも一冊のノートに書くといいと述べ、Bは情報と自身の考えはノートを分けて書くといいと述べている。)
+Web dịch câu hỏi: Về cách viết ghi chú, A và B suy nghĩ thế nào?
+Web lời giải ngắn: Đáp án đúng là ④: A: Nên viết tất cả vào một quyển sổ tay
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

@@ -1,0 +1,177 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2014 (n2-2014-12)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 45 ---
+Câu đề: X社から新しく発売される腕時計は、これまでのどの時計にも_____ _____ __★__ _____そうで、非常に楽しみだ。
+  1. なっている
+  2. デザインに
+  3. なかった
+  4. 全く新しい
+ĐÁP ÁN CHÍNH THỨC: 2 (デザインに)
+Web dịch câu hỏi: Đồng hồ đeo tay mới được phát hành từ công ty X, nghe nói cho đến bây giờ vẫn chưa từng có đồng hồ nào như này nên đây trở thành mẫu thiết kế hoàn toàn mới, tôi rất vui sướng.
+Web lời giải ngắn: Đáp án đúng là ②.
+--- Câu 46 ---
+Câu đề: 姉の_____ _____ __★__ _____私にはとてもできない。
+  1. 欠かさず
+  2. ように
+  3. 10年以上一日も
+  4. 日記を書くなんて
+ĐÁP ÁN CHÍNH THỨC: 1 (欠かさず)
+Web dịch câu hỏi: Việc mà viết nhật ký 1 ngày cũng chưa từng bỏ sót trong hơn 10 năm qua giống như chị gái tôi, tôi tuyệt đối không thể nào làm được.
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 47 ---
+Câu đề: 朝、開花したときには_____ _____ __★__ _____珍しい花があります。」
+  1. 花が
+  2. 真っ白だった
+  3. 次第にピンクへと変化していく
+  4. 夕方が近づくにつれて
+ĐÁP ÁN CHÍNH THỨC: 4 (夕方が近づくにつれて)
+Web dịch câu hỏi: Có một loại hoa hiếm, khi nở vào buổi sáng thì có màu trắng nhưng càng về chiều tối càng dần chuyển sang màu hồng.
+Web lời giải ngắn: Đáp án đúng là ④.
+--- Câu 48 ---
+Câu đề: 部下の作った書類にミスがあるとき、部下にもう一度_____ _____ __★__ _____多い。
+  1. 書き直させるより
+  2. つい自分で直してしまうことも
+  3. 早いと思って
+  4. 自分でやってしまったほうが
+ĐÁP ÁN CHÍNH THỨC: 3 (早いと思って)
+Web dịch câu hỏi: Khi có lỗi ở tài liệu mà cấp dưới làm, nhiều khi chính bản thân sẽ tự sửa vì nghĩ là tự bản thân làm sẽ nhanh hơn là bắt cấp dưới viết lại thêm lần nữa.
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 49 ---
+Câu đề: 友人に_____ _____ __★__ _____が、やってみたら意外に面白くて、自分に向いていると感じた。
+  1. 塾講師の仕事だった
+  2. どうしても
+  3. 引き受けた
+  4. と頼まれて
+ĐÁP ÁN CHÍNH THỨC: 3 (引き受けた)
+Web dịch câu hỏi: Đó là công việc của một giảng viên tư được một người bạn nhờ đảm nhận nhưng sau khi thử làm thì lại thú vị bất ngờ, tôi cảm thấy nó phù hợp với bản thân.
+Web lời giải ngắn: Đáp án đúng là ③.
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、「（50）」から「（54）」の中に入る最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+以下は、留学生の作文である。
+日本の「大人」
+チャンエディー
+商品名や商品の説明などで「大人の旅」「大人のパスタ」「大人のピアノ教室」といった表現をよく目にする。「大人」とあるが、成人用ではなく年齢制限はない。とすると、こうした表現で使われている「大人」とは(（50）)を指しているのだろうか。気になって調べてみた。
+ある旅行会社は、「大人の旅」を企画している。これは、高級な旅館に泊まったり、時間をかけて旅行したり(（51）)。私はずっと、旅行会社が企画するのは低価格で短時間に多くの観光地に行く忙しい旅行というイメージを持っていたが、「大人の旅」は違っていた。
+また、先日読んだ記事によると、「大人のパスタ」というのは、素材にこだわった商品らしい。価値があれば価格はあまり気にしないという人を対象として開発された。だから、良い素材を使うことによって多少価格が高くなっても(（52）)。
+駅にはられていた「大人のピアノ教室」のポスターで募集していた生徒は、昔習っていたピアノをまた習いたいという人や、仕事や家事以外に何か趣味を見つけたいという人だった。
+(（53）)経済的、時間的、精神的に余裕がある人が「大人」なのだろう。私は、旅行
+はお金をかけないで行きたいし、食事は質より量だ。勉強とアルバイトで精いっぱいだから、何かを習う余裕もない。「大人」の価値観がわからない私は、まだ「大人」ではなさそうだ。「大人」の商品の価値がわかるようになったら、「大人」に(（54）)。
+--- Bản dịch tiếng Việt của web ---
+Dưới đây là bài văn của một du học sinh
+“Người lớn” ở Nhật
+Chúng ta thường thấy các cách diễn đạt như “Chuyến đi dành cho người lớn”, “mỳ ống cho người lớn”, “lớp học đàn Piano người lớn” ở tên các sản phẩm hay giải thích các sản phẩm. Dù nói là người lớn nhưng nó lại không dành cho người lớn và không giới hạn độ tuổi. Nếu vậy thì “người lớn” được sử dụng trong các cách diễn đạt này đang chỉ đến kiểu người như thế nào nhỉ? Vì quan tâm nên tôi đã thử tìm hiểu.
+Một công ty du lịch nọ đang có kế hoạch cho “chuyến du lịch của người lớn”. Đây là chuyến đi sẽ ở khách sản kiểu Nhật cao cấp, dành thời gian đi du lịch. Tôi luôn mang hình ảnh của hình ảnh cho những kế hoạch của các công ty du lịch là những chuyến du lịch đến nhiều điểm thăm quan vôi vàng trong thời gian ngắn với chi phí rẻ những “chuyến du lịch của người lớn” đã khác.
+Ngoài ra, nhờ vào bài báo tôi đã đọc hôm trước, “mì ống dành cho người lớn” dường như là một sản phẩm có sự chọn lọc kỹ nguyên liệu. Nó được triển khai cho những người không quan tâm đến giá cả nếu nó đáng giá. Vì vậy, tùy thuộc vào việc sử dụng nguyên liệu tốt thì dù có giá mắc một chút thì cũng không vấn đề gì.
+Những sinh viên được tuyển dụng bởi tấm áp phích “Lớp học piano dành cho người lớn”, cái được dán tại nhà ga là những người muốn học lại piano đã từng học từ ngày xưa hay những người muốn tìm thấy sợ thích nào đó ngoài công việc và việc nhà.
+Tóm lại, người mà có dư giả về mặt tinh thần, mặt thời gian hay kinh tế có lẽ là “người lớn”. Tôi thì muốn đi du lịch mà không mất tiền, ăn uống thì lượng hơn chất. Vì tôi luôn dồn hết sức mình trong việc học tập và làm thêm, cũng không có thời gian rảnh để học cái gì đó. Tôi, người mà không hiểu giá trị quan của “người lớn” thì trông có vẻ vẫn chưa là “người lớn”. Sau khi hiểu được giá trị của sản phẩm của “người lớn” thì có thể trở thành “người lớn”.
+3
+1: đến thời điểm này
+2: người lớn như vậy
+3: người như thế nào
+4: ít hơn vậy
+1
+1: là thứ (bản chất)
+2: dự định
+3: học
+4: nên
+2
+1: có ổn hay không
+2: nghe nói không có vấn đề
+3: có thể xem như là không có vấn đề gì
+4: đã nghĩ là không có vấn đề gì
+3
+1: đã vậy lại còn
+2: tuy nhiên, có điều là
+3: tóm lại, nói cách khác
+4: không chỉ thế, trái lại, ngược lại
+4
+1: đáng lẽ sẽ có thể trở thành
+2: muốn trở nên
+3: không nhất thiết là, không có nghĩa là trở nên
+4: có thể trở nên
+ĐỌC HIỂU
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. ここまで
+  2. そういう大人
+  3. どのような人
+  4. それ以下
+ĐÁP ÁN CHÍNH THỨC: 3 (どのような人)
+Web dịch câu hỏi: Câu chỉ đối tượng nói trong đoạn trước.
+Web lời giải ngắn: Đáp án đúng là ③: どのような人. どのような人: người như thế nào. Chọn 3.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. するものだ
+  2. するつもりだ
+  3. するほうだ
+  4. するべきだ
+ĐÁP ÁN CHÍNH THỨC: 1 (するものだ)
+Web dịch câu hỏi: Kết câu nói về điều nên làm/ lẽ thường.
+Web lời giải ngắn: Đáp án đúng là ①: するものだ. するものだ: là điều (thường) phải làm. Chọn 1.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 問題ないかどうかだ
+  2. 問題ないということだ
+  3. 問題ないとするだろうか
+  4. 問題ないのだと思っていた
+ĐÁP ÁN CHÍNH THỨC: 2 (問題ないということだ)
+Web dịch câu hỏi: Kết câu giải thích: "có nghĩa là không có vấn đề".
+Web lời giải ngắn: Đáp án đúng là ②: 問題ないということだ. 問題ないということだ. Chọn 2.
+--- Câu 53 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. しかも
+  2. ただし
+  3. 要するに
+  4. するべきだ
+ĐÁP ÁN CHÍNH THỨC: 3 (要するに)
+Web dịch câu hỏi: Tóm lại ý ở đoạn trước.
+Web lời giải ngắn: Đáp án đúng là ③: 要するに. 要するに: tóm lại. Chọn 3.
+--- Câu 54 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. なれるはずだった
+  2. なりたくなってきた
+  3. なるわけではない
+  4. なれるのかもしれない<u>読解</u>
+ĐÁP ÁN CHÍNH THỨC: 4 (なれるのかもしれない<u>読解</u>)
+Web dịch câu hỏi: Kết câu phỏng đoán khả năng: có lẽ có thể trở thành.
+Web lời giải ngắn: Đáp án đúng là ④: なれるのかもしれない 読解. なれるのかもしれない: có lẽ có thể trở thành. Chọn 4.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

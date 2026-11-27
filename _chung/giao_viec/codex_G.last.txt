@@ -1,0 +1,18 @@
+**Hoàn tất 14 script mới và 90 bản dịch kèm giải thích.** Kỳ 2025-12 có **30/30 script**, `status.script = true`. Đã giữ nguyên 16 script đạt từ trước ở 問題1–3 và bản sao lưu `.before_asr.json`.
+
+| Kỳ | Câu dịch mới |
+|---|---:|
+| 2025-12 | 30 |
+| 2023-07 | 1 |
+| 2019-12 | 1 |
+| 2019-07 | 30 |
+| 2018-07 | 1 |
+| 2013-12 | 9 |
+| 2012-12 | 9 |
+| 2010-12 | 3 |
+| 2011-12 | 3 |
+| 2018-12 | 3 |
+
+[Script kiểm tra](/D:/N2/_xu_ly_nghe/scripts/llm_tay_thieu.py) báo **0 câu thiếu**. Cả 10 bản gộp `.vi.json` đều đọc được bằng `json.load` và đủ ID hiện hành. Đã trả lời **23 prompt** gồm 2 prompt script và 21 prompt dịch. Không còn prompt chờ, và `loi.tsv` của 2025-12 đã rỗng.
+
+Bản Whisper cũ của 問題5 lặp lời hướng dẫn, nên tôi chép lại hai đoạn bằng Whisper cục bộ và xử lý các kỳ kế tiếp trong lúc chờ. Máy không có lệnh `py`, nên tôi chạy [wrapper](/D:/N2/_xu_ly_nghe/scripts/llm_tay.py) bằng Python 3.11 có sẵn với `-I -X utf8`.

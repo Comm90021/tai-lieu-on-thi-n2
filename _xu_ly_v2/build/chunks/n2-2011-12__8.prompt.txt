@@ -1,0 +1,142 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2011 (n2-2011-12)
+
+##### Mondai 12: 統合理解 / Đọc hiểu tổng hợp (so sánh A, B)
+Lời dẫn: 次のAとBの文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4 から1つ選びなさい。
+=== BÀI ĐỌC (mã 10) tiếng Nhật ===
+A
+100 メートルを速く走るためには最高速度を長く維持すればよいわけだが、世界トップ
+クラスの選手でもそんなことは不可能である。そのため、加速、最高速度の維持、減速というそれぞれの段階に合った走り方をコントロールすることが大切だ。
+まず、スタートから 60 メートル付近までは上半身を前に倒すようにして一気に加速す
+る、そして最高速度に達したら残りの距離はできるだけそのペースを守る。しかし、ゴールが近くなったら無理な動きにならないように力を抜いて走る。B足を速く動かすことは加速の必要条件ではあるが、体力の消耗が激しいため、意識しすぎると後半のスピートが落ちてしまい、よい記録が出にくい。
+スタート時は足を前に出す気持ちで走り出し、加速している間は歩幅を広げることを意識して最高速度に達するまで走る。その後はスピードが落ちてきても、それまでのペースを意識することで減速が抑えられる。ゴール直前では決して余計な力は使わず、走り抜けるイメージでゴールする。どんな選手でも減速は避けられないが、それをどれだけ最小限に抑えられるかで勝負が決まると言ってもいい。
+--- Bản dịch tiếng Việt của web ---
+(A)
+Để chạy xa được 100m thì nếu duy trì tốc độ cao nhất được lâu thì càng tốt. Tuy nhiên, vận động viên bậc nhất thế giới cũng không thể làm được điều này. Để làm được điều đó thì cần phải kiểm soát cách chạy sao cho phù hợp với từng giai đoạn như tăng tốc độ, duy trì tốc độ cao nhất, giảm tốc độ.
+Trước hết, từ lúc bắt đầu gần 60m đầu chúng ta sẽ gia tăng tốc độ chạy một mạch như kiểu đổ nửa thân trên về phía trước. Và khi đã đạt được tốc độ cao nhất thì cự ly còn lại chúng ta cố gắng duy trì tốc độ đó. Tuy nhiên, nếu gần tới đích chúng ta sẽ thả lỏng sức ra để chạy và cố gắng sao cho không bị vận động quá sức.
+(B)
+Việc điều khiển cho chân nhanh hơn là điều kiện cần thiết trong gia tăng tốc độ. Nhưng do sự tiêu hao của thể lực rất lớn, nếu chúng ta càng cố gắng chạy nhanh thì tốc độ của một nửa về sau sẽ bị giảm xuống khó có thể đạt được kỷ lục tốt.
+Khi bắt đầu sẽ chạy như cảm giác chân đưa về phía trước, trong lúc gia tăng tốc độ ý thức được việc mở rộng bước chạy, chạy đến khi đạt được tốc độ cao nhất. Sau đó, cho dù tốc độ có bị giảm đi nhưng nhờ việc ý thức được nhịp độ chạy từ lúc bắt đầu chạy nên có thể kiềm chế được việc giảm tốc độ. Chúng ta tuyệt đối không sử dụng sức lực dư ở ngay trước khi tới đích mà sẽ chạy nhẹ nhàng vượt qua đích. Bất kỳ vận động viên nào cũng vậy không thể tránh được việc bị giảm tốc độ, nhưng có thể nói rằng nhờ vào việc kiềm chế sự giảm tốc độ đó ở mức tối thiểu như thế nào mà nó quyết định sự thắng bại.
+A và B cùng chung ý kiến nào?
+Về tư thế lúc bắt đầu chạy.
+Về cách sử dụng chân khi đang chạy.
+Về cách chạy khi đã gia tốc.
+Về cách sử dụng lực ngay trước khi về đích.
+A và B cho rằng điều gì là quan trọng khi chạy nhanh 100m.
+Cả A và B đều cho rằng việc tăng tốc độ chạy thẳng một mạch khi mới bắt đầu là quan trọng.
+Cả A và B cho rằng từ đầu đến cuối vừa chạy vừa ý thức được bề rộng đường chạy.
+A cho rằng việc điều chỉnh cách chạy là quan trọng, B cho rằng làm thế nào để không bị giảm tốc độ nhiều ở nửa sau.
+A cho rằng việc liên tục duy trì tốc độ tối đa cho đến phút cuối là quan trọng, B cho rằng việc không để tiêu hao thể lực đến cuối cùng là quan trọng.
+--- Câu 69 ---
+Câu đề: AとBの意見が一致しているのはどれか。
+  1. スタート時の姿勢について
+  2. 走っている時の足の使い方について
+  3. 加速した時の走り方について
+  4. ゴール直前の力の使い方について
+ĐÁP ÁN CHÍNH THỨC: 4 (ゴール直前の力の使い方について)
+Web dịch câu hỏi: A và B nhất trí về cách dùng sức ngay trước vạch đích.
+Web lời giải ngắn: Đáp án đúng là ④: ゴール直前の力の使い方について. Chọn 4: ゴール直前の力の使い方について.
+--- Câu 70 ---
+Câu đề: AとBは、100メートルを速く走るためには、どのようなことが大切だと述べているか。
+  1. AもBも、スタート時から一気に加速することが大切だと述べている。
+  2. AもBも、最初から最後まで歩幅を意識して走ることが大切だと述べている。
+  3. Aは走り方を調節することが大切だと述べ、Bは後半にどれだけスピードが落ちないようにできるかが大切だと述べている。
+  4. Aは最後まで最高速度を保ち続けることが大切だと述べ、Bは最後まで体力を消耗させないことが大切だと述べている。
+ĐÁP ÁN CHÍNH THỨC: 3 (Aは走り方を調節することが大切だと述べ、Bは後半にどれだけスピードが落ちないようにできるかが大切だと述べている。)
+Web dịch câu hỏi: A: điều chỉnh cách chạy; B: giữ không để tốc độ giảm nhiều ở nửa sau.
+Web lời giải ngắn: Đáp án đúng là ③: Aは走り方を調節することが大切だと述べ、Bは後半にどれだけスピードが落ち ないようにできるかが大切だと述べている。. Chọn 3: Aは走り方を調節することが大切だと述べ、Bは後半にどれだけスピードが落ちないようにできるかが大切だと述べている.
+##### Mondai 13: 主張理解(長文) / Đọc hiểu đoạn dài (nắm chủ trương)
+Lời dẫn: 次の文書を読んで、後の問いに対する答えとして最もよいものを、1・2・3・ 4から一つ選びなさい。
+=== BÀI ĐỌC (mã 11) tiếng Nhật ===
+小説家で自作解説をする人がたまにいる。ぼくは「ちょっとな⋯⋯」と思う。なぜそんなに思うのかと言うと、一つは「ぼくの自由に読ませてよ」と言いたいからだ。もう一つは自作解説ができるほど言いたいことがはっきりしているなら、なにも小説などという回りくどい(注1)表現形式をとる必要はなかったではないかと思うからだ、はじめから評論を書けばよかったのだ。
+小説は言葉を使ってこの世界に似せたイメージを作る表現形式である。世界はそれ自身では主張を持たないから、ぼくたちは小説を「自由」に解釈できる。それが小説を読む楽しみだ。ところが、評論はそうではない。古典的名著ともなれば評論でもさまざまな解釈が競われることがあるが、ふつうは評論の主張ははっきりしている。「自由」に解釈すれば「誤読」となることが多い。
+では、ぼくたちはなぜ評論を読むのかと言えば、それは自分の知らないことやわからないことを、知りたいしわかりたいからだ。それが知的な虚栄心というもので、これがなくなったら精神的な「老人」である。精神的な「若者」は、友人が本を読んだと聞けば、たとえ自分が読んでない本であっても「読んだよ」と答えるものだ。そして、あわてふためいて本屋さんか図書館に行って、わかってもわからなくても一晩でそれを読んで、翌日には涼しい顔をして『そう言えば、あれはたいした本じゃないね」なんて言ってみるものだ、そんなふうにして、ぼくたちは教養を身につける。
+ぼくは「教養」という言葉を二つの意味でとらえている。一つは知識の量で、これは多ければ多いほどいい。しかし、これは少し古風な教養のとらえ方である、現代ではあまりに多くの情報があふれているからとても追いつけない。その上に過去のことまで知っていなければならないとしたら大変だ。もちろんそのための努力は大切だが、限りがある。そこで二つめの教養の意味が必要だと考えている。それは、物事を考えるための座標軸をできるだけたくさん持つことだ。「たくさん」とは言っても、ぼくたちの思考方法にはその時代ごとに流行があるから、これは無限というわけではない。ぼくは、その時代に必要な思考方法を身につけることを第二の教養、そして現代の教養と呼んでおきたい。この現代の教養を身につけるために評論を読むのである。
+(石原千秋「未来形の読書術」による)
+(注1) 回りくどい:直接的でなくわかりにくい
+(注2) 虚栄心:実際以上によく見せたいと思う心
+(注3) あわてふためいて:とてもあわてて
+(注4) 座標軸:ここでは、基準
+--- Bản dịch tiếng Việt của web ---
+Trong số các tiểu thuyết gia thi thoảng vẫn có những người tự diễn giải tác phẩm. Tôi nghĩ là “hơi...”. Nếu nói rằng tại sao lại có suy nghĩ như vậy thì vì một là tôi muốn nói rằng “Hãy để cho tôi đọc một cách tự do đi”. Và thêm một điều nữa là vì tôi nghĩ rằng chẳng phải là nếu những điều muốn nói lại làm cho nó rõ ràng đến mức có thể tự diễn giải thì đã đã chẳng cần cái hình thức diễn đạt vòng vo khó hiểu không đi thẳng vấn đề giống như tiểu thuyết. Như thế thì ngay từ ban đầu họ nên ghi là bình luận thôi.
+Tiểu thuyết là hình thức diễn tả dùng ngôn ngữ để tạo ra hình ảnh giống với thế giới này. Vì thế giới tự nó không có quan điểm nên chúng tôi (những người đọc) mới giải thích cái tiểu thuyết một cách tự do. Điều đó mới là niềm vui khi đọc tiểu thuyết. Nhưng bình luận không phải là như vậy (không thể tự do như vậy). Một khi đã là những tác phẩm mang tính cổ điển thì dù là bình luận cũng có lúc gặp phải việc tranh cãi, những ý kiến trái chiều về các cách giải thích. Bình thường quan điểm về bình luận phải rõ ràng. Nếu như giải thích một cách tự do có nhiều trường hợp sẽ bị “hiểu sai”.
+Vì vậy, chúng tôi nếu nói đến việc tại sao lại đọc lời bình luận vậy thì chúng tôi sẽ trả lời là vì chúng tôi muốn biết và muốn hiểu về những điều chúng tôi chưa biết và chưa hiểu. Điều đó chính là sự hão huyền, sống ảo mang tính tri thức, điều này nếu mất đi thì sẽ là một “người già” về mặt tinh thần. “Người trẻ” về mặt tinh thần là người mà nếu bạn bè hỏi đã đọc cuốn sách đó chưa thì dù là cuốn sách bản thân mình chưa đọc thì vẫn sẽ trả lời là “tôi đã đọc rồi”. Và đó là những người vội vàng đến hiệu sách hoặc thư viện, dù hiểu hay không hiểu thì trong 1 tối cũng phải đọc xong, đến ngày hôm sau vẻ mặt tỏ ra rất thản nhiên và nói “nếu là cái quyển sách ấy, thì nó cũng chẳng phải là quyển sách gì ghê gớm nhỉ”. Kiểu như vậy chính là cách mà chúng ta có được sự giáo dục.
+Từ “giáo dục” tôi nhận thức theo hai nghĩa. Một là lượng tri thức càng nhiều càng tốt. Tuy nhiên, đây là cách nhận thức về giáo dục theo kiểu cổ xưa. Còn thời hiện đại do tràn ngập quá nhiều thông tin nên không thể bắt kịp được. Chính vì vậy, nếu phải biết về những điều trong quá khứ thôi cũng đã đủ mệt mỏi rồi. Tất nhiên để nỗ lực làm được điều đó sẽ rất vất vả. Nhưng mà nó có giới hạn. Do đó tôi nghĩ là cần phải có ý nghĩa thứ hai của từ “giáo dục”. Điều đó là cố gắng làm sao có thật nhiều tiêu chuẩn để suy nghĩ về sự vật sự việc. Cho dù nói là “thật nhiều ” nhưng trong phương pháp tư duy của chúng tôi thì nó chỉ thịnh hành ở mỗi thời đại nhất định mà thôi. Điều đó không có nghĩa là không có giới hạn. Tôi muốn gọi việc trang bị cho mình phương pháp tư duy cần thiết cho cái thời đại mà mình đang sống là ý nghĩa thứ hai của “giáo dục” và là giáo dục mang tính hiện đại. Để trang bị cho mình sự giáo dục thời hiện đại này thì phải đọc lời bình luận.
+Theo tác giả thì tiểu thuyết là thứ như thế nào?
+Là thứ người đọc sẽ đọc theo đúng như cách chú giải của nhà văn về hình tượng xã hội.
+Là thứ người đọc đọc quan điểm từ xã hội mà nhà văn sáng tạo ra.
+Là thứ mà người đọc giải thích cái thế giới mà tác giả đã vẽ ra đúng như đã biểu hiện.
+Là thứ mà người đọc giải thích cái thế giới mà tác giả đã thể hiện theo cách mà người đọc muốn. (giải thích một cách tự do)
+“Người trẻ” về mặt tinh thần là người như thế nào?
+Là người có giáo dục nhưng lại giả vờ như không có.
+Là người đọc lời bình luận để cho người khác nghĩ mình có giáo dục.
+Là người không cảm thấy xấu hổ về việc không có kiến thức.
+Là người tự ý thức được việc thiếu kiến thức và đọc bình luận.
+Giáo dục thứ 2 mà tác giải nói đến là cái gì?
+Là việc trang bị rất nhiều kiến thức cho bản thân.
+Là việc hình thành cách suy nghĩ theo thời đại.
+Là việc hình thành cách suy nghĩ sao cho dự đoán được tình trạng trong tương lai.
+Trang bị kiến thức cho bản thân để không bị sự chi phối của những thứ đang thịnh hành.
+--- Câu 71 ---
+Câu đề: 筆者によると、小説は読者にとってどのようなものか。
+  1. イメージの世界の作家の解説どおり読むもの
+  2. 作家の作り出した世界から主張を読み取るもの
+  3. 作家が描いた世界を表現どおり解釈するもの
+  4. 作家が表現した世界を好きなように解釈するもの
+ĐÁP ÁN CHÍNH THỨC: 4 (作家が表現した世界を好きなように解釈するもの)
+Web dịch câu hỏi: Với người đọc, tiểu thuyết là thế giới nhà văn biểu đạt, được diễn giải tùy thích.
+Web lời giải ngắn: Đáp án đúng là ④: 作家が表現した世界を好きなように解釈するもの. Chọn 4: 作家が表現した世界を好きなように解釈するもの.
+--- Câu 72 ---
+Câu đề: 精神的な「若者」とはどういう人か。
+  1. 教養があるのにないふりをする人
+  2. 教養があると思われるように評論を読む人
+  3. 知識のないことを恥ずかしいと思わない人
+  4. 知識の不足を自覚して評論を読む人
+ĐÁP ÁN CHÍNH THỨC: 2 (教養があると思われるように評論を読む人)
+Web dịch câu hỏi: "Người trẻ" về tinh thần là người đọc bình luận để được cho là có học thức.
+Web lời giải ngắn: Đáp án đúng là ②: 教養があると思われるように評論を読む人. Chọn 2: 教養があると思われるように評論を読む人.
+--- Câu 73 ---
+Câu đề: 筆者の言う第二の教養とは何か。
+  1. 多くの知識を身につけていること
+  2. 時代に沿った考え方ができること
+  3. 将来の状況を予測するような考え方ができること
+  4. 流行に左右されない知識を身につけていること。
+ĐÁP ÁN CHÍNH THỨC: 2 (時代に沿った考え方ができること)
+Web dịch câu hỏi: Học thức thứ hai là có thể suy nghĩ phù hợp thời đại.
+Web lời giải ngắn: Đáp án đúng là ②: 時代に沿った考え方ができること. Chọn 2: 時代に沿った考え方ができること.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

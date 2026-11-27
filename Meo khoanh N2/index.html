@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khi bí thì khoanh gì? · JLPT N2</title>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <script defer src="data.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap"><a href="#top">JLPT N2</a><button id="theme" class="btn ghost" type="button">Đổi giao diện</button></div>
+  </header>
+  <div class="wrap layout" id="top">
+    <nav class="sidebar" aria-label="Mục lục">
+      <a href="#o-nhanh">Bí thì khoanh ô mấy</a>
+      <a href="#tom-tat">Quy tắc khi bí</a>
+      <a href="#khuyen-nghi">Mẹo tốt nhất từng dạng</a>
+      <a href="#phan-bo">Phân bố đáp án</a>
+      <a href="#chi-tiet">Bảng chi tiết</a>
+      <a href="#chu-thich">Cách tính</a>
+    </nav>
+    <main class="stack">
+      <header>
+        <h1>Khi bí thì khoanh gì?</h1>
+        <p class="muted" id="sample"></p>
+      </header>
+      <section class="card" id="o-nhanh">
+        <h2>Bảng nhanh: bí thì khoanh ô mấy?</h2>
+        <p class="muted">Số % = tỷ lệ đáp án đúng rơi vào ô đó (khoanh bừa = 25%, 問題4 nghe = 33%). Nửa đầu = 16 kỳ 2010–2017, nửa sau = 16 kỳ 2018–2026, gần nhất = 6 kỳ 12/2023–7/2026. <b>Mức</b>: <span class="ok">rõ</span> = hơn hẳn ngẫu nhiên ở cả hai nửa; nhẹ = chỉ nhỉnh 1–4%; ≈ = coi như khoanh bừa → dùng mẹo ở cột cuối.</p>
+        <div class="scroll" tabindex="0">
+        <table class="nhanh"><thead><tr><th>Dạng</th><th>Khoanh</th><th>Nửa đầu</th><th>Nửa sau</th><th>Gần nhất</th><th>Mức</th><th>Ghi chú / mẹo mạnh hơn</th></tr></thead><tbody>
+          <tr class="nhom"><td colspan="7">文字・語彙 — dùng ĐẾM Ô (mục ① bên dưới), vị trí cố định không giúp</td></tr>
+          <tr><td>問題1 漢字読み</td><td class="o">4</td><td>28%</td><td>26%</td><td>23%</td><td>≈</td><td>Đếm ô</td></tr>
+          <tr><td>問題2 表記</td><td class="o">1</td><td>26%</td><td>26%</td><td>27%</td><td>≈</td><td>Đếm ô</td></tr>
+          <tr><td>問題3 語形成</td><td class="o">4</td><td>31%</td><td>25%</td><td>28%</td><td>≈</td><td>Đếm ô</td></tr>
+          <tr><td>問題4 文脈規定</td><td class="o">1</td><td>29%</td><td>25%</td><td>26%</td><td>≈</td><td>Đếm ô</td></tr>
+          <tr><td>問題5 言い換え類義</td><td class="o">4</td><td>26%</td><td>25%</td><td>27%</td><td>≈</td><td>Đếm ô</td></tr>
+          <tr><td>問題6 用法</td><td class="o">3</td><td>29%</td><td>28%</td><td>33%</td><td>nhẹ</td><td>Đếm ô; hòa thì chọn 3</td></tr>
+          <tr class="nhom"><td colspan="7">文法</td></tr>
+          <tr><td>問題7 文の文法1</td><td class="o">3</td><td>27%</td><td>27%</td><td>28%</td><td>nhẹ</td><td>Đếm ô; hòa thì chọn 3</td></tr>
+          <tr><td>問題8 ★ sắp xếp</td><td class="o">2</td><td>20%</td><td>31%</td><td>30%</td><td>≈</td><td>Đếm ô; từ 2018 ô 2 hay ra hơn</td></tr>
+          <tr><td>問題9 文章の文法</td><td class="o">3</td><td>26%</td><td>28%</td><td>25%</td><td>≈</td><td>Chọn phương án <b>ngắn nhất</b> (37%)</td></tr>
+          <tr class="nhom"><td colspan="7">読解</td></tr>
+          <tr><td>問題10 短文</td><td class="o">2</td><td>29%</td><td>30%</td><td>30%</td><td class="ok">rõ</td><td>Phương án trung tâm (44%); cùng điểm thì chọn 2</td></tr>
+          <tr><td>問題11 中文</td><td class="o">1</td><td>26%</td><td>29%</td><td>27%</td><td>nhẹ</td><td>Phương án trung tâm (40%)</td></tr>
+          <tr><td>問題12 統合理解</td><td class="o">3</td><td>34%</td><td>31%</td><td>33%</td><td class="ok">rõ</td><td><b>Tránh ô 1</b> (từ 2018 chỉ 12%; gần nhất 8%)</td></tr>
+          <tr><td>問題13 長文</td><td class="o">2</td><td>29%</td><td>25%</td><td>33%</td><td>≈</td><td>Phương án trung tâm; loại phương án lạc loài (đúng 4%)</td></tr>
+          <tr><td>問題14 情報検索</td><td class="o">3</td><td>44%</td><td>47%</td><td>50%</td><td class="ok">rõ</td><td><b>Không bao giờ ô 1</b> (0 câu từ 2018)</td></tr>
+          <tr class="nhom"><td colspan="7">聴解</td></tr>
+          <tr><td>問題1 課題理解</td><td class="o">2</td><td>32%</td><td>35%</td><td>43%</td><td class="ok">rõ</td><td><b>Tránh ô 1 và 4</b> (cộng lại ~1/3); ô 3 cũng tốt (36/30/27%)</td></tr>
+          <tr><td>問題2 ポイント理解</td><td class="o">3</td><td>36%</td><td>30%</td><td>31%</td><td class="ok">rõ</td><td>Tránh ô 1 (13/21/19%)</td></tr>
+          <tr><td>問題3 概要理解</td><td class="o">1</td><td>25%</td><td>30%</td><td>37%</td><td>≈</td><td>Từ 2018 ô 1 và 4 hay ra (30/30%); phương án trung tâm (35%)</td></tr>
+          <tr><td>問題4 即時応答</td><td class="o">2</td><td>35%</td><td>37%</td><td>38%</td><td>nhẹ</td><td>Chọn phương án <b>ít lặp từ</b> câu vừa nghe (54%)</td></tr>
+          <tr><td>問題5 統合理解</td><td class="o">3</td><td>39%</td><td>19%</td><td>28%</td><td>≈</td><td>Không ổn định: nửa sau lại là ô 2 (37%)</td></tr>
+        </tbody></table>
+        </div>
+      </section>
+      <section class="card tom-tat" id="tom-tat">
+        <h2>Quy tắc khi bí (dùng ngay trong phòng thi)</h2>
+        <p class="muted">Rút từ 2.347 câu đọc + 986 câu nghe của 32 kỳ thật (2010–2026). Chỉ ghi mẹo đúng hơn ngẫu nhiên ở <b>cả hai nửa</b> dữ liệu (2010–2017 và 2018–2026). Luôn làm bằng kiến thức trước; mẹo chỉ để gỡ câu bí.</p>
+
+        <h3>① 文字・語彙 + 文法 (問題1–9): ĐẾM Ô</h3>
+        <p>Đề chia đều đáp án: phần 文字・語彙 có <b>27/32 kỳ</b> chia gần tuyệt đối (vd 7/2026: ô1 = 8, ô2 = 7, ô3 = 8, ô4 = 7); phần 文法 19/32 kỳ.</p>
+        <ol>
+          <li>Làm hết câu chắc trước, để trống câu bí.</li>
+          <li>Câu bí: đếm số lần ô 1/2/3/4 trong các câu chắc <b>cùng mondai</b> → khoanh ô <b>xuất hiện ít nhất</b> (hòa thì chọn bất kỳ trong nhóm hòa).</li>
+          <li>Khi đã làm xong cả phần, chỉ còn 1–2 câu bí: đếm trên <b>cả phần</b> 文字・語彙 (問題1–6) thay vì từng mondai.</li>
+        </ol>
+        <table class="mini"><thead><tr><th>Bạn chắc bao nhiêu câu khác</th><th>文字・語彙</th><th>文法</th><th>Khoanh bừa</th></tr></thead>
+          <tbody>
+            <tr><td>50%</td><td>38%</td><td>38%</td><td>25%</td></tr>
+            <tr><td>70%</td><td>46%</td><td>45%</td><td>25%</td></tr>
+            <tr><td>90%</td><td>54%</td><td>56%</td><td>25%</td></tr>
+            <tr><td>Gần hết cả phần (đếm cả phần)</td><td>75%</td><td>56%</td><td>25%</td></tr>
+          </tbody></table>
+        <p class="small muted">Tỷ lệ đúng mô phỏng: câu chắc được giả định là đúng. Nếu câu "chắc" của bạn sai thì mẹo yếu đi.</p>
+        <div class="vd"><b>Ví dụ thật — đề 7/2026, 問題1 (5 câu), đáp án 4 · 1 · 1 · 2 · 3.</b><br>
+          Bạn chắc câu 1–4: <b>4, 1, 1, 2</b>. Câu 5 bí.<br>
+          Đếm: ô1 = 2 lần, ô2 = 1, <b>ô3 = 0</b>, ô4 = 1 → ô 3 chưa xuất hiện lần nào → khoanh <b>3</b> → <b>đúng</b>.<br>
+          Cả phần 文字・語彙 kỳ này (30 câu) có ô1 = 8, ô2 = 7, ô3 = 8, ô4 = 7. Làm xong 29 câu mà thấy một ô chỉ có 6 lần → câu bí gần như chắc là ô đó.</div>
+        <p>Thêm: <b>問題9 文章の文法</b> — phương án <b>ngắn nhất</b> đúng 37% (vs 25%).</p>
+
+        <h3>② Đọc hiểu (問題10–14): CHỌN PHƯƠNG ÁN "TRUNG TÂM"</h3>
+        <p>Vì sao: người ra đề viết đáp án đúng trước, rồi chế 3 phương án sai bằng cách <b>sửa từng mảnh của đáp án</b> (bỏ nửa sau, đổi một ý, đảo chủ ngữ). Nên đáp án đúng thường <b>chứa mảnh của nhiều phương án khác</b>; phương án chẳng giống ai là phương án "điền cho đủ 4".</p>
+        <p><b>Cách làm 30 giây:</b> (1) gạch chân các cụm từ xuất hiện ở từ 2 phương án trở lên; (2) phương án ít cụm chung nhất → gạch bỏ; (3) phương án chứa nhiều cụm chung nhất → khoanh.</p>
+        <div class="vd"><b>Ví dụ thật — đề 7/2024, 問題11 câu 63:</b> 筆者によると、「できる人」とはどのような人か。<br>
+          1. マニュアルの<u>問題点</u>を見つけて<u>改善</u>できる人 → cụm 問題点, 改善 không ai có → <b>lạc loài, loại</b><br>
+          2. マニュアルを<b>よく理解し</b>、マニュアルどおりに<b>対応できる人</b><br>
+          3. マニュアルを<b>よく理解した</b>うえで、自分が置かれた<b>状況に対応できる人</b> → có 「よく理解」 của 2 + 「状況に対応できる人」 của 4 → <b>trung tâm</b><br>
+          4. マニュアルがなくても、自分のやり方で<b>状況に対応できる人</b><br>
+          Đáp án: <b>3</b>. (2 = đáp án bỏ nửa sau, 4 = đáp án bỏ nửa đầu.)</div>
+        <ul>
+          <li><b>Loại phương án lạc loài</b>: chỉ đúng 4–14%.</li>
+          <li>Chọn phương án <b>trung tâm</b>: đúng <b>44%</b> ở 短文, <b>40%</b> ở 中文 (vs 25%).</li>
+          <li>Đừng chọn phương án ít dùng chữ trong bài: chỉ đúng 15–17%.</li>
+          <li><b>問題14 情報検索</b>: đáp án gần như <b>không bao giờ là ô 1</b> (2/64 câu); bí thì khoanh <b>ô 3</b> (đúng 45%).</li>
+          <li>Đếm ô ở đọc hiểu chỉ giúp ít (~32–38% khi chắc 70% số câu).</li>
+        </ul>
+
+        <h3>③ Nghe</h3>
+        <ul>
+          <li><b>問題1 課題理解, 問題2 ポイント理解</b>: đáp án hiếm khi là ô 1 hoặc ô 4 (2 ô này cộng lại chỉ ~1/3 số câu). Bí thì khoanh <b>ô 2 hoặc ô 3</b> (mỗi ô ~33%).</li>
+          <li><b>問題3 概要理解</b>: như đọc hiểu — loại phương án lạc loài (đúng 11%), chọn phương án "trung tâm" (35%).</li>
+          <li><b>問題4 即時応答</b>: phương án <b>lặp lại từ trong câu người kia vừa nói là bẫy</b> (chỉ đúng 18%). Chọn phương án <b>ít lặp từ nhất</b>: đúng <b>54%</b> (vs 33%). Đếm ô trong 問題4 cũng có ích (~45% khi chắc 70% số câu).
+            <div class="vd"><b>Ví dụ thật — đề 12/2024, 問題4 số 2:</b> 「伊藤さん。<u>2時から</u>予定してた<u>打ち合わせ</u>だけど、<u>時間</u>ずらしてもらえない？」 (dời giờ họp được không?)<br>
+              1. あ、私はいつでも構いません → không lặp từ nào → <b>đúng</b><br>
+              2. <u>打ち合わせ</u>の<u>時間</u>を長くするんですか？ → lặp 打ち合わせ, 時間 → bẫy<br>
+              3. <u>2時から</u>で大丈夫です → lặp 2時から → bẫy (nghe quen tai nên dễ chọn)</div></li>
+          <li><b>問題5 統合理解</b>: không có mẹo nào đáng tin → khoanh theo hiểu biết tốt nhất.</li>
+          <li><b>KHÔNG đếm ô</b> ở 問題1, 2, 5 phần nghe: đề nghe không chia đều đáp án, đếm ô còn tệ hơn khoanh bừa (18–24%).</li>
+        </ul>
+
+        <h3>④ Mẹo truyền miệng nhưng SAI</h3>
+        <ul>
+          <li>"Loại phương án có từ tuyệt đối (必ず, すべて, だけ, 決して…)": phương án loại này đúng ~25%, <b>y như ngẫu nhiên</b> → không dùng được.</li>
+          <li>"Đáp án đúng luôn diễn đạt lại, không chép chữ trong bài": ngược lại, phương án ít chữ trong bài lại hay sai.</li>
+          <li>"Luôn khoanh một ô cố định" ở phần đọc: không ô nào hơn 25% một cách đáng tin (trừ 問題14 ô 3).</li>
+        </ul>
+        <p class="small muted">Lưu ý: số liệu 32 kỳ; mẹo 問題4 nghe đo trên 117/364 câu tách được câu nói đầu; mẹo vị trí là thói quen ra đề trong quá khứ, có thể thay đổi. Chi tiết từng mẹo ở các bảng bên dưới.</p>
+      </section>
+      <section class="card" id="khuyen-nghi">
+        <h2>Khi bí thì khoanh gì</h2>
+        <p class="muted">Các mẹo đếm vị trí và né câu trước giả định biết đáp án đúng của những câu khác. Tỷ lệ trong bảng đo kết quả theo giả định đó.</p>
+        <div class="scroll" tabindex="0" aria-label="Bảng mẹo tốt nhất">
+          <table><thead><tr><th scope="col">Dạng</th><th scope="col">Mẹo tốt nhất</th><th scope="col">Đúng vs ngẫu nhiên</th><th scope="col">Nửa đầu</th><th scope="col">Nửa sau</th></tr></thead><tbody id="summary"></tbody></table>
+        </div>
+      </section>
+      <section class="card" id="phan-bo">
+        <h2>Phân bố vị trí đáp án</h2>
+        <p class="muted">p-value từ kiểm định khi bình phương so với phân bố đều theo vị trí.</p>
+        <div id="positions" class="grid"></div>
+      </section>
+      <section class="card" id="chi-tiet">
+        <h2>Bảng chi tiết</h2>
+        <div class="row filters">
+          <label>Nguồn <select id="source"><option value="">Tất cả</option><option value="doc">Đọc</option><option value="nghe">Nghe</option></select></label>
+          <label><input type="checkbox" id="trusted"> Chỉ mẹo đáng tin</label>
+          <span id="result-count" class="muted" aria-live="polite"></span>
+        </div>
+        <p class="small"><span class="ok">Xanh · đạt tiêu chí đáng tin.</span> <span class="bad">Đỏ · thấp hơn ngẫu nhiên trong mẫu, đừng làm.</span></p>
+        <div class="scroll" tabindex="0" aria-label="Bảng kết quả chi tiết">
+          <table><thead><tr><th scope="col">Dạng</th><th scope="col">Mẹo</th><th scope="col">n</th><th scope="col">Đúng</th><th scope="col">Ngẫu nhiên</th><th scope="col" id="delta-head" aria-sort="descending"><button class="btn ghost" id="sort" type="button">Hơn (đpt) ↓</button></th><th scope="col">KTC 95%</th><th scope="col">Đầu</th><th scope="col">Sau</th></tr></thead><tbody id="details"></tbody></table>
+        </div>
+        <details class="fold">
+          <summary>Tỷ lệ trùng đáp án câu trước và tỷ lệ đúng của phương án tuyệt đối</summary>
+          <div class="scroll" tabindex="0" aria-label="Bảng tỷ lệ bổ sung">
+            <table><thead><tr><th scope="col">Dạng</th><th scope="col">Chỉ số</th><th scope="col">n</th><th scope="col">Tỷ lệ vs ngẫu nhiên</th></tr></thead><tbody id="diagnostics"></tbody></table>
+          </div>
+        </details>
+      </section>
+      <section class="card" id="chu-thich">
+        <h2>Cách đọc kết quả</h2>
+        <p>Hai nửa chia tại 12/2017 và 07/2018. Khi hòa, điểm là xác suất đúng nếu chọn đều trong nhóm hòa. Mỗi dòng dùng các câu áp dụng được cho mẹo đó, với mốc ngẫu nhiên là trung bình 1/k.</p>
+        <p>Mẹo đáng tin khi có ít nhất 40 câu, cận dưới KTC 95% cao hơn mốc ngẫu nhiên và tỷ lệ ở mỗi nửa cao hơn mốc đó trên 3 điểm phần trăm. KTC chuẩn dùng sai số chuẩn của điểm từng câu, chưa tính phụ thuộc trong cùng kỳ hay hiệu chỉnh việc thử nhiều mẹo.</p>
+        <p id="coverage" class="muted"></p>
+        <p class="muted">Độ lặp trên bài nghe dùng toàn bộ lời thoại, có thể bao gồm các phương án được đọc. D8 tính đáp án ở ô ★.</p>
+        <dl id="glossary"></dl>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

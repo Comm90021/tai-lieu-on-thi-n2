@@ -1,0 +1,86 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2025 (n2-2025-07)
+
+##### Mondai 6: 用法 / Cách dùng từ
+Lời dẫn: 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 26 ---
+Câu đề: 潰す
+  1. ガラスのコップを落として、<u>潰して</u>しまった。
+  2. 空き缶は、<u>潰して</u>からごみ箱に入れてください。
+  3. 洗濯物が乾いたので、きれいに<u>潰して</u>たんすにしまった。
+  4. いらなくなった書類をびりびりと細かく<u>潰して</u>捨てた。
+ĐÁP ÁN CHÍNH THỨC: 2 (空き缶は、<u>潰して</u>からごみ箱に入れてください。)
+Web dịch câu hỏi: Lon rỗng thì hãy làm bẹp rồi bỏ vào thùng rác.
+Web lời giải ngắn: Đáp án đúng là ②: 空き缶は、潰してからごみ箱に入れてください。. 潰す（つぶす）: làm bẹp, nghiền nát. Cốc thủy tinh rơi thì 割る; giấy thì 破る/切る; quần áo thì 畳む.
+--- Câu 27 ---
+Câu đề: 粗末
+  1. 昔の学校給食は、おかずの種類も少なく、今と比べると<u>粗末</u>なものだった。
+  2. 言葉遣いが<u>粗末</u>だったので、友達を怒らせてしまった。
+  3. 風邪をひいてしまい、声が<u>粗末</u>で上手に歌えない。
+  4. お金がないので、友人がくれた古くて機能の<u>粗末</u>なパソコンを使っている。
+ĐÁP ÁN CHÍNH THỨC: 1 (昔の学校給食は、おかずの種類も少なく、今と比べると<u>粗末</u>なものだった。)
+Web dịch câu hỏi: Bữa ăn học đường ngày xưa ít món ăn, so với bây giờ thì đạm bạc, sơ sài.
+Web lời giải ngắn: Đáp án đúng là ①: 昔の学校給食は、おかずの種類も少なく、今と比べると粗末なものだった。. 粗末（そまつ）な: sơ sài, tồi tàn. Các câu khác dùng sai.
+--- Câu 28 ---
+Câu đề: 熱中
+  1. ごみ処理の問題に関して、市民から担当者に批判が<u>熱中</u>した。
+  2. 学生のときは野球に<u>熱中</u>していて、毎日遅くまで練習していた。
+  3. うちの娘はこの服に<u>熱中</u>していて、毎日こればかり着たがります。
+  4. オリンピックの期間中、世界の関心が開催地に<u>熱中</u>している。
+ĐÁP ÁN CHÍNH THỨC: 2 (学生のときは野球に<u>熱中</u>していて、毎日遅くまで練習していた。)
+Web dịch câu hỏi: Thời sinh viên tôi mê mải bóng chày, ngày nào cũng tập đến khuya.
+Web lời giải ngắn: Đáp án đúng là ②: 学生のときは野球に熱中していて、毎日遅くまで練習していた。. 熱中（ねっちゅう）する: say mê, mải mê.
+--- Câu 29 ---
+Câu đề: 和やか
+  1. 火事や地震のときは、慌てずに<u>和やか</u>な行動を取ることが重要だ。
+  2. この地方は、一年中気候が<u>和やか</u>なので暮らしやすい。
+  3. この店のスープは、<u>和やか</u>な味で飲むとほっとする。
+  4. 代表者同士の話し合いは、<u>和やか</u>な雰囲気で行われた。
+ĐÁP ÁN CHÍNH THỨC: 4 (代表者同士の話し合いは、<u>和やか</u>な雰囲気で行われた。)
+Web dịch câu hỏi: Cuộc thảo luận giữa các đại diện diễn ra trong bầu không khí hòa nhã.
+Web lời giải ngắn: Đáp án đúng là ④: 代表者同士の話し合いは、和やかな雰囲気で行われた。. 和やか（なごやか）: hòa nhã, ấm áp. Hành động lúc hỏa hoạn nên dùng 冷静; khí hậu là 穏やか; vị súp là 優しい.
+--- Câu 30 ---
+Câu đề: 愛着
+  1. いろいろな靴をはいてみたが、どれも<u>愛着</u>がなかったので買わなかった。
+  2. スーパーで、地元の人か<u>愛着</u>を入れて育てた野菜を買った。
+  3. この机はもう使っていないのだが、<u>愛着</u>があってなかなか捨てられない。
+  4. 弟は教師になるという夢に<u>愛着</u>を持ち、教育学部に進学した。
+ĐÁP ÁN CHÍNH THỨC: 3 (この机はもう使っていないのだが、<u>愛着</u>があってなかなか捨てられない。)
+Web dịch câu hỏi: Chiếc bàn này tôi không dùng nữa nhưng vì có tình cảm gắn bó nên mãi không nỡ vứt.
+Web lời giải ngắn: Đáp án đúng là ③: この机はもう使っていないのだが、愛着があってなかなか捨てられない。. 愛着（あいちゃく）がある: có tình cảm gắn bó (với đồ vật).
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

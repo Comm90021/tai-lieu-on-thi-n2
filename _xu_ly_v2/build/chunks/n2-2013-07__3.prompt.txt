@@ -1,0 +1,156 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 7/2013 (n2-2013-07)
+
+##### Mondai 5: 言い換え類義 / Từ đồng nghĩa
+Lời dẫn: ____の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。
+--- Câu 23 ---
+Câu đề: できるだけ早く仕事を<u>済ます</u>ようにします。
+  1. 覚える
+  2. 終える
+  3. 始める
+  4. 教える
+ĐÁP ÁN CHÍNH THỨC: 2 (終える)
+Web dịch câu hỏi: Cố gắng hoàn thành công việc nhanh nhất có thể.
+Web lời giải ngắn: ます = 終える おえる「CHUNG」 hoàn thành, kết thúc
+覚える おぼえる「GIÁC」nhớ; cảm thấy / 教える おしえる「GIÁO」dạy; chỉ dẫn; cho biết/
+始める はじめる「THỦY」bắt đầu; khởi đầu; mở màn
+--- Câu 24 ---
+Câu đề: 昨日のあの人の態度は<u>あいまいだった</u>。
+  1. ていねいだった
+  2. はっきりしなかった
+  3. りっぱだった
+  4. なさけなかった
+ĐÁP ÁN CHÍNH THỨC: 2 (はっきりしなかった)
+Web dịch câu hỏi: Thái độ của người đó hôm qua rất mập mờ.
+Web lời giải ngắn: あいまい= はっきりしない mơ hồ, không rõ ràng; mập mờ; khó hiểu
+丁寧 ていねい「ĐINH NINH」 cẩn thận; lịch sự / 立派 りっぱ「LẬP PHÁI」hoành tráng; lộng lẫy / 情ない なさけない「TÌNH」nhục nhã; xấu hổ; thảm hại
+--- Câu 25 ---
+Câu đề: 昨日、学校で<u>思いがけない</u>出来事があった。
+  1. おもしろい
+  2. 悲しい
+  3. 意外な
+  4. ふしぎな
+ĐÁP ÁN CHÍNH THỨC: 3 (意外な)
+Web dịch câu hỏi: Hôm qua ở trường đã gặp một biến cố không ngờ đến.
+Web lời giải ngắn: 思いがけない = 意外 いがい「Ý NGOẠI」ngoài sức tưởng tượng; không dự tính
+不思議 ふしぎ「BẤT TƯ NGHỊ」bí ẩn; kỳ lạ / 悲しい かなしい「BI」buồn thương
+--- Câu 26 ---
+Câu đề: 彼は大学を卒業した後、<u>みずから</u>会社を立ち上げる。
+  1. 自分で
+  2. すぐに
+  3. 仲間と
+  4. しばらくして
+ĐÁP ÁN CHÍNH THỨC: 1 (自分で)
+Web dịch câu hỏi: Cậu ấy sau khi tốt nghiệp đại học đã tự mình thành lập công ty.
+Web lời giải ngắn: 自ら みずから「TỰ」= 自分 じぶん「TỰ PHÂN」bản thân; tự mình
+仲間 なかま「TRỌNG GIAN」bạn bè; đồng nghiệp;
+--- Câu 27 ---
+Câu đề: もう全員<u>そろいました</u>か。
+  1. 集まりました
+  2. 訪ねました
+  3. 出発しました
+  4. 案内しました
+ĐÁP ÁN CHÍNH THỨC: 1 (集まりました)
+Web dịch câu hỏi: Tất cả các thành viên đã có mặt hết chưa?
+Web lời giải ngắn: 揃う そろう「TIỄN」= 集まる あつまる「TẬP」tập hợp lại; thu thập; gom lại
+出発 しゅっぱつ「XUẤT PHÁT」/ 案内 あんない「ÁN NỘI」hướng dẫn; giải thích
+訪ねる たずねる「PHÓNG」thăm hỏi; ghé thăm
+##### Mondai 6: 用法 / Cách dùng từ
+Lời dẫn: 次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 28 ---
+Câu đề: 掲示
+  1. 山田氏は有名な科学者で、いくつもの本に研究論文を<u>掲示</u>している。
+  2. テレビでよく<u>掲示</u>されている洗剤が安くなっていたので、試しに買ってみた。
+  3. 最近は名刺に自分の写真を<u>掲示</u>しているビジネスマンも多い。
+  4. マンションの入り口に、水道工事のお知らせが<u>掲示</u>されていた。
+ĐÁP ÁN CHÍNH THỨC: 4 (マンションの入り口に、水道工事のお知らせが<u>掲示</u>されていた。)
+Web dịch câu hỏi: 掲示 けいじ「YẾT KÌ」thông báo
+Web lời giải ngắn: Trước cửa vào của căn hộ có bản thông báo về sửa chữa đường nước.
+1. Yamada là một nhà khoa học nổi tiếng, người đã thông báo luận án nghiên cứu trong một số cuốn sách.
+2. Do loại bột giặt thường xuyên được thông báo trên TV rẻ nên tôi đã mua về dùng thử.
+3. Thời gian gần đây, nhiều doanh nhân đã thông báo ảnh danh thiếp của mình.
+--- Câu 29 ---
+Câu đề: 快い
+  1. 要らないパソコンでしたら、<u>快く</u>もらっていきます。
+  2. 遠慮しないでいつでも<u>快く</u>遊びに来てください。
+  3. 急な仕事だったが、彼が<u>快く</u>引き受けてくれて助かった。
+  4. 親友の森さんには、どんな悩みも<u>快く</u>打ち明けられる。
+ĐÁP ÁN CHÍNH THỨC: 3 (急な仕事だったが、彼が<u>快く</u>引き受けてくれて助かった。)
+Web dịch câu hỏi: 快い こころよい「KHOÁI」sẵn lòng; thoải mái; dễ chịu
+Web lời giải ngắn: Mặc dù đó là một công việc cấp bách nhưng cậu ấy đã nhận làm giúp một cách vui vẻ, thật là đã cứu giúp tôi.
+1. Nếu là chiếc máy tính bạn không cần đến nữa thì tôi sẽ rất sẵn lòng để nhận nó.
+2. Đừng ngại, hãy thoải mái đến chơi bất cứ lúc nào.
+4. Tôi có thể sẵn lòng tâm sự mọi ưu phiền với anh bạn thân Mori.
+--- Câu 30 ---
+Câu đề: 分野
+  1. 保証の<u>分野</u>を超えた修理に関しては、費用がかかります。
+  2. 明日は朝から冷え込んで、山に近い<u>分野</u>では雪になるそうだ。
+  3. セミナーには心理学や言語学の<u>分野</u>から多数の専門家が参加した。
+  4. 小説のこの<u>分野</u>には筆者の実際の体験が書かれている。
+ĐÁP ÁN CHÍNH THỨC: 3 (セミナーには心理学や言語学の<u>分野</u>から多数の専門家が参加した。)
+Web dịch câu hỏi: 分野 ぶんや「PHÂN DÃ」lĩnh vực; ngành
+Web lời giải ngắn: Trong buổi hội thảo có nhiều nhà chuyên môn từ các lĩnh vực tâm lý học, ngôn ngữ học đã tham dự.
+1. Về vấn đề sửa chữa thì bạn sẽ phải mất thêm chi phí nếu nó nằm ngoài lình vực bảo hành.
+2. Ngày mai thì có vẻ như trời sẽ lạnh dần từ sáng sớm và có tuyết rơi ở những lĩnh vực gần núi.
+4. Lĩnh vực này của cuốn tiểu thuyết được viết dựa trên trải nghiệm thực tế của tác giả.
+--- Câu 31 ---
+Câu đề: 生き生き
+  1. 私は体が<u>生き生き</u>しているうちに、あちこち旅行をしたいと思う。
+  2. 子供が熱を出したが、薬を飲ませたらだんだん<u>生き生き</u>してきた。
+  3. 彼は、好きなサッカーをしているときが一番<u>生き生き</u>している。
+  4. 記憶が<u>生き生き</u>しているので、今なら間違えずに答えることができる。
+ĐÁP ÁN CHÍNH THỨC: 3 (彼は、好きなサッカーをしているときが一番<u>生き生き</u>している。)
+Web dịch câu hỏi: 生き生き いきいき「SANH SANH」mạnh mẽ; tràn trề sức sống
+Web lời giải ngắn: Cậu ấy tràn đầy năng lượng nhất là khi chơi bóng đá môn thể thao mà cậu yêu thích.
+1. Tôi muốn đi du lịch mọi nơi khi cơ thể vần còn tràn trề sức sống
+2. Đứa trẻ bị sốt nhưng sau khi uống thuốc thì nó dần dần tràn trề sức sống.
+4. Trí nhớ của tôi rất mạnh mẽ nên giờ tôi có thể trả lời mà không có sai xót nào.
+--- Câu 32 ---
+Câu đề: 隔てる
+  1. この二つの問題は<u>隔てて</u>考えるべきだ。
+  2. 大きな川が二つの市を<u>隔てて</u>いる。
+  3. 5分ほど休憩を<u>隔てて</u>、11時から再開します。
+  4. 試験のときは、隣の人と<u>隔てて</u>座ってください。
+ĐÁP ÁN CHÍNH THỨC: 2 (大きな川が二つの市を<u>隔てて</u>いる。)
+Web dịch câu hỏi: 隔てる へだてる「CÁCH」phân chia; ngăn cách
+Web lời giải ngắn: Khi thi hãy ngồi cách xa người bên cạnh ra.
+1. Hai vấn đề này cần được xem xét riêng biệt.
+2. Con sông lớn ngăn cách thành phố thành 2 phần.
+3. Chúng ta sẽ bắt đầu lại sau khi tạm cách ra nghỉ khoảng 5 phút
+NGỮ PHÁP
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

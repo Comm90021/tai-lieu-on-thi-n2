@@ -1,0 +1,154 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2011 (n2-2011-12)
+
+##### Mondai 7: 文の文法1 / Ngữ pháp: chọn hình thức đúng
+Lời dẫn: 次の文の( )に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 33 ---
+Câu đề: 今まで何人( )の人に成功の理由を聞かれましたが、決して特別なことをしてきたのではありません。
+  1. と
+  2. も
+  3. だけ
+  4. きり
+ĐÁP ÁN CHÍNH THỨC: 2 (も)
+Web dịch câu hỏi: Cho đến bây giờ tôi đã được một vài người hỏi về lý do thành công, nhưng mà tôi không hề làm điều gì đặc biệt cả.
+Web lời giải ngắn: けっして…Vません:Không khi nào, không bao giờ; 彼女は決して約束を破りません:cô ấy không bao giờ thất hứa đâu.
+--- Câu 34 ---
+Câu đề: 野党の追及に対し、大臣は満足な回答できなかったどころか、質問の内容( )
+理解できていなかった。
+  1. すら
+  2. こそ
+  3. のみ
+  4. ほど
+ĐÁP ÁN CHÍNH THỨC: 1 (すら)
+Web dịch câu hỏi: Đối với việc điều tra Đảng đối lập, ngay cả nội dung câu hỏi có thể trả lời một cách thỏa đáng hay không bộ trưởng cũng không thể nắm bắt được.
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 35 ---
+Câu đề: テレビゲームなんて子供の遊び( )に思っていたのだが、やってみたら、面白くて夢中になってしまった。
+  1. まで
+  2. ぬき
+  3. どおり
+  4. くらい
+ĐÁP ÁN CHÍNH THỨC: 4 (くらい)
+Web dịch câu hỏi: Mặc dù tôi đã nghĩ là cái thứ game truyền hình nó chỉ để cho trẻ con chơi thôi, ấy vậy mà khi chơi thử, nó quá thú vị khiến tôi cũng bị nghiện luôn.
+Web lời giải ngắn: Chị Yamada: “ Trưởng phòng, bản báo cáo tôi viết lúc nãy, tôi rất lấy làm xin lỗi vì hình như bị sai số trong bảng biểu.”
+--- Câu 36 ---
+Câu đề: 山田「課長、先ほど出した報告書なのですが、表の数字が( )間違っていたようなんです、申し訳ありません。」
+課長「そうか、じゃ、もう一度計算して出して。」
+  1. どうか
+  2. どうも
+  3. どうにか
+  4. どうでも
+ĐÁP ÁN CHÍNH THỨC: 2 (どうも)
+Web dịch câu hỏi: Trưởng phòng: “Vậy à, vậy bạn hãy tính toán lại một lần nữa đi.”
+Web lời giải ngắn: Đáp án đúng là ②.
+--- Câu 37 ---
+Câu đề: この美術館では、利用者の声に( )、夏期の開館時間を1時間延長することにします。
+  1. いたって
+  2. むけて
+  3. こたえて
+  4. かかわって
+ĐÁP ÁN CHÍNH THỨC: 3 (こたえて)
+Web dịch câu hỏi: Viện bảo tàng này đã quyết định kéo dài thời gian mở cửa thêm 1 tiếng vào mùa hè để đáp ứng nhu cầu của người dùng.
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 38 ---
+Câu đề: この曲は、最初はあまり好きではなかったが、何度も聞いている( )だんだん好きになってきた。
+  1. なかに
+  2. うちに
+  3. ついでに
+  4. とたんに
+ĐÁP ÁN CHÍNH THỨC: 2 (うちに)
+Web dịch câu hỏi: Bản nhạc này ban đầu tôi cũng không thích lắm, nhưng trong khi nghe đi nghe lại nhiều lần dần dần trở lên thích.
+Web lời giải ngắn: Đáp án đúng là ②.
+--- Câu 39 ---
+Câu đề: このサイトでは、ご自宅からインターネットで本が注文できます。午後4時以前にご注文いただければ数量や合計金額( )、翌日中にお届けします。
+  1. をのぞき
+  2. を含めず
+  3. によらず
+  4. にかぎり
+ĐÁP ÁN CHÍNH THỨC: 3 (によらず)
+Web dịch câu hỏi: Trang web này quý khách ở nhà vẫn có thể đặt mua sách. Nếu đặt mua trước 4h chiều thì không liên quan đến số lượng và tổng tiền hàng sẽ đến vào ngày hôm sau.
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 40 ---
+Câu đề: 彼の論文は、構成にはまだ少し問題がある気が( )、内容自体はだいぶ良くなったと思う。
+  1. することはないが
+  2. しないでもないが
+  3. するよりほかないが
+  4. しないのではないが
+ĐÁP ÁN CHÍNH THỨC: 2 (しないでもないが)
+Web dịch câu hỏi: Luận văn của cậu ấy tôi vẫn cảm thấy có chút vấn đề, tuy nhiên tôi nghĩ rằng tổng thể nội dung cũng khá hơn rất nhiều.
+Web lời giải ngắn: A: “ Vì nhà hàng này rất được ưa chuộng, nên đặt chỗ trước rồi đến nhỉ”.
+--- Câu 41 ---
+Câu đề: A 「このレストラン、すごく人気があるから、予約して行ったほうがいいね。
+B「うん、かなり早めに、予約( )だめかもしれないね。」
+  1. しとかなくちゃ
+  2. しなきゃって
+  3. してるんじゃ
+  4. しちゃうって
+ĐÁP ÁN CHÍNH THỨC: 1 (しとかなくちゃ)
+Web dịch câu hỏi: B: “Vâng, nếu không đặt chỗ sớm từ trước có thể sẽ không còn chỗ đâu”
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 42 ---
+Câu đề: 母によく「部屋を片付けなさい」としかられるのだが、片づけたら( )今度「片付けられるならどうして普段から片付けないの」と、またしかられる。
+  1. 片付けるまで
+  2. 片付けたが
+  3. 片付けるのに
+  4. 片付けたで
+ĐÁP ÁN CHÍNH THỨC: 4 (片付けたで)
+Web dịch câu hỏi: Tôi hay bị mẹ mắng là “ hãy dọn phòng đi” , nhưng nếu mà dọn thì lần sau lại bị mắng là “nếu mà được dọn thì tại sao bình thường lại không dọn”.
+Web lời giải ngắn: Vたら…Vたで: Nếu V thì theo kiểu V
+彼女はメールの返事が遅いと文句と言うし、早かったら早かったで「ちゃんと読んでないじゃない？」って疑うんだ。Cô ấy mà hễ trả lời mail trễ là lại phàn nàn, mà trả lời mail sớm thì lại ngờ vực là “ chắc chưa đọc kỹ mail đúng không?”.
+--- Câu 43 ---
+Câu đề: 台風が近づいているので、明日からの旅行は、残念だが( )。
+  1. 延期しないわけではない
+  2. 延期せざるを得ない
+  3. 延期しうるはずもない
+  4. 延期すべきものではない
+ĐÁP ÁN CHÍNH THỨC: 2 (延期せざるを得ない)
+Web dịch câu hỏi: Do bão đến gần, rất tiếc chuyến du lịch từ ngày mai buộc phải hoãn lại.
+Web lời giải ngắn: Người phỏng vấn: “Xin lỗi, bạn có bằng cấp phù hợp với công việc này không?”
+--- Câu 44 ---
+Câu đề: 面接官「恐れ入りますが、この仕事に向ける資格は( )。」
+応募者「はい、電力エンジニアの資格を持っております。」
+  1. お持ちしますか
+  2. お持ちですか
+  3. お持ちになりますか
+  4. お持ちいますか
+ĐÁP ÁN CHÍNH THỨC: 3 (お持ちになりますか)
+Web dịch câu hỏi: Người ứng tuyển: “ Vâng, tôi có bằng kỹ sư điện”.
+Web lời giải ngắn: Đáp án đúng là ③.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.

@@ -1,0 +1,176 @@
+Bạn là giáo viên tiếng Nhật luyện thi JLPT N2, đang viết lời giải chi tiết cho người Việt tự học (họ chỉ ĐỌC để hiểu, không thể hỏi lại).
+Nhiệm vụ: với từng câu bên dưới, phân tích đúng/sai của TỪNG phương án bằng tiếng Việt.
+
+QUY TẮC BẮT BUỘC
+- KHÔNG dùng công cụ, KHÔNG đọc/ghi file, KHÔNG tìm kiếm. Chỉ trả lời bằng văn bản.
+- ĐÁP ÁN CHÍNH THỨC là cuối cùng, tuyệt đối không được cãi. Nếu thật sự nghi ngờ đáp án thì VẪN giải thích theo đáp án chính thức và thêm trường "nghi_van" (chuỗi, nêu nghi vấn ngắn).
+- Bản dịch/lời giải của web chỉ để tham khảo (có thể sơ sài); bạn viết lời giải đầy đủ hơn, nhưng không mâu thuẫn đáp án.
+- Mỗi câu có đúng 4 phần tử trong "pa" (so = 1..4, đúng thứ tự phương án đề cho). Đúng một phần tử có "dung": true (phương án là đáp án chính thức), ba phần tử còn lại "dung": false.
+- "ly_do": 1-3 câu tiếng Việt, ngắn gọn, đúng trọng tâm: vì sao đúng / vì sao sai. Mọi từ tiếng Nhật có chữ Hán trong "ly_do" phải ghi kèm cách đọc hiragana trong ngoặc full-width, ví dụ 濃い（こい）.
+- "nghia": nghĩa tiếng Việt ngắn của phương án (với câu đọc/kanji: nghĩa/cách đọc của phương án; với câu đọc hiểu: tóm tắt ý phương án bằng tiếng Việt).
+
+ĐẦU RA: DUY NHẤT một đối tượng JSON hợp lệ, không markdown, không ```, không lời dẫn, theo mẫu:
+{"q":[{"no":N,"pa":[{"so":1,"nghia":"...","dung":false,"ly_do":"..."},{"so":2,...},{"so":3,...},{"so":4,...}],"thu_tu":[...],"cau_dung":"...","can_cu":"...","ghi_nho":"..."}]}
+Trường tùy chọn theo dạng câu:
+- "thu_tu": CHỈ câu sắp xếp ★: mảng 4 số phương án theo thứ tự đúng của 4 ô TỪ TRÁI SANG PHẢI trong câu hoàn chỉnh. LƯU Ý: vị trí ký hiệu ★ in trong đề số hoá có thể bị in sai ô; ô ★ thật là ô chứa ĐÁP ÁN CHÍNH THỨC. Hãy xác định thứ tự đúng của 4 phương án theo ngữ pháp. Trong "ly_do" chỉ gọi vị trí là "ô ★" hoặc theo thứ tự trong câu hoàn chỉnh (ô thứ 1/2/3/4); TUYỆT ĐỐI không nhắc chuyện đề in sai vị trí ★ và không dùng "nghi_van" cho chuyện vị trí ★.
+- "cau_dung": chỉ câu điền chỗ trống / ★ / 文章の文法: câu tiếng Nhật hoàn chỉnh sau khi điền đáp án đúng.
+- "can_cu": chỉ câu đọc hiểu và 文章の文法: câu tiếng Nhật trích NGUYÊN VĂN từ bài làm căn cứ.
+- "ghi_nho": mọi câu: 1 dòng, từ/ngữ pháp cần nhớ, kèm cách đọc hiragana.
+- "nghi_van": chỉ khi thật sự nghi ngờ chính ĐÁP ÁN là sai (không dùng cho vị trí ★).
+- "dich": bản dịch tiếng Việt của câu đề (câu ★/文章の文法 thì dịch câu hoàn chỉnh). CHỈ bắt buộc với câu có ghi chú "WEB CHƯA CÓ BẢN DỊCH" bên dưới; các câu khác không cần.
+Phải trả lời đủ TẤT CẢ các câu có trong đề bên dưới, mỗi câu đúng 1 lần, theo thứ tự.
+
+HƯỚNG DẪN THEO DẠNG BÀI
+- 漢字読み: phương án sai là cách đọc của chữ Hán nào (hoặc từ nào), hoặc bẫy trường âm / âm đục / âm ngắt (っ) / đọc on-kun nhầm.
+- 表記: chữ Hán ở mỗi phương án có nghĩa gì, vì sao không phải từ cần viết (nhầm chữ gần âm/gần hình, nghĩa khác).
+- 語形成: ghép phương án với từ cho trước ra từ gì (có tồn tại không, nghĩa gì), vì sao không ghép được hoặc không hợp nghĩa.
+- 文脈規定 / 言い換え類義: nghĩa từng phương án, vì sao không hợp ngữ cảnh / collocation / không gần nghĩa từ gạch chân.
+- 用法: với mỗi phương án (một câu dùng từ cho trước), nói câu đó dùng từ đúng hay sai; nếu sai thì từ nào mới tự nhiên.
+- 文法形式: nghĩa và cách nối của từng mẫu ngữ pháp, vì sao không hợp với câu.
+- ★ (sắp xếp): thứ tự đúng, câu hoàn chỉnh, mẫu ngữ pháp then chốt, vì sao các cách xếp khác sai.
+- 文章の文法: dựa vào mạch văn quanh chỗ trống; chỉ rõ câu/từ làm căn cứ.
+- 内容理解 / 統合理解 / 主張理解: nêu căn cứ trong bài; mỗi phương án nhiễu sai ở đâu (trái với bài / bài không nói đến / đánh tráo chi tiết / suy diễn quá mức). Với 統合理解 phân biệt rõ ý của A và B.
+- 情報検索: đối chiếu từng điều kiện trong bảng/thông báo với từng phương án, chỉ ra điều kiện bị vi phạm.
+
+
+ĐỀ: N2 12/2018 (n2-2018-12)
+
+##### Mondai 8: 文の文法2(★) / Ngữ pháp: sắp xếp câu (★)
+Lời dẫn: 次の文の <u>★</u> に入る最もよいものを、1・2・3・4から一つ選びなさい。
+--- Câu 43 ---
+Câu đề: 山や植物の写真家 _____ _____ _____ __★__写真展が15日からABCデパートで開催される。
+  1. として
+  2. の
+  3. 岩本まさき氏
+  4. 有名な
+ĐÁP ÁN CHÍNH THỨC: 2 (の)
+Web dịch câu hỏi: Triển lãm ảnh của Masaki Iwamoto nổi tiếng như là một nhiếp ảnh gia về núi hay thực vật sẽ được tổ chức tại Bách hóa ABC từ ngày 15
+Web lời giải ngắn: Đáp án đúng là ②.
+--- Câu 44 ---
+Câu đề: 子供のころは、1年が長く感じられたのに、年をとる_____ _____ __★__ _____だろうか。
+  1. のは
+  2. につれて
+  3. なぜ
+  4. 短く感じるようになる
+ĐÁP ÁN CHÍNH THỨC: 1 (のは)
+Web dịch câu hỏi: Khi còn nhỏ, 1 năm cảm thấy rất dài nhưng càng lớn lại cảm thấy ngắn là tại sao?
+Web lời giải ngắn: Đáp án đúng là ①.
+--- Câu 45 ---
+Câu đề: 情報をどのような_____ _____ __★__ _____が変わってくるので、順番を意識して話す必要がある。
+  1. 相手の受け止め方
+  2. 提示するか
+  3. によって
+  4. 順番で
+ĐÁP ÁN CHÍNH THỨC: 3 (によって)
+Web dịch câu hỏi: Bởi vì phụ thuộc vào việc đưa ra thông tin theo thứ tự như thế nào mà cách đón nhận của đối phương sẽ thay đổi nên cần nói có ý thức về thứ tự.
+Web lời giải ngắn: Đáp án đúng là ③.
+--- Câu 46 ---
+Câu đề: 日本では、99歳のお祝いを「白寿」と言います。
+「百」の字から「一」をとる_____ _____ __★__ _____そう呼ばれています。
+  1. と
+  2. 字になる
+  3. ことから
+  4. 「白」という
+ĐÁP ÁN CHÍNH THỨC: 2 (字になる)
+Web dịch câu hỏi: Ở Nhật Bản, lễ mừng thọ 99 tuổi được gọi là “Bạch Mệnh”
+Vì trở thành chữ “Bạch” khi lấy “Nhất” từ chữ “Bách” ra nên được gọi như thế
+Web lời giải ngắn: Đáp án đúng là ②.
+--- Câu 47 ---
+Câu đề: 講師「最初は_____ _____ __★__ _____気になってくるということはありませんか。このような心理現象を『ザイオンス効果』と言います。」
+  1. うちに
+  2. 全く興味がなかった
+  3. 商品なのに
+  4. CMなどで何度か見ている
+ĐÁP ÁN CHÍNH THỨC: 4 (CMなどで何度か見ている)
+Web dịch câu hỏi: Giảng viên: “Có khi nào một sản phẩm mà ban đầu hoàn toàn không có chút hứng thú nào ấy vậy mà trong lúc xem vài lần ở CM, … thì lại trở nên quan tâm không? Hiện tượng tâm lý như này là “Hiệu ứng Zaionsu”
+Web lời giải ngắn: Đáp án đúng là ④.
+##### Mondai 9: 文章の文法 / Ngữ pháp: điền vào đoạn văn
+Lời dẫn: 次の文章を読んで、文章全体の内容を考えて、「（48）」から「（52）」の中に入る最もよいものを、 1・2・3・4から一つ選びなさい。
+=== BÀI ĐỌC (mã 1) tiếng Nhật ===
+伝統から最新技術へ
+今も昔も、子供たちに親しまれている折り紙。そんな身近な折り紙が今、「折り紙工学」という学
+問となっている。一例を(（48）)。折り紙の「折って畳むこと」と「畳んだものを広げること」を利用した研究がある。大きなものを小さくし、それを簡単に元の大きさに戻す方法として、折るだけで形や大きさが変えられる折り紙が注目されたのだ。ただ折って小さくするのなら、新聞を折り畳むように何回も折ればいい。しかしそれでは、広げるときに、畳んだ分の回数だけ開くことになる。
+(（49）)一気に元の大きさに戻せる折り方を開発するために研究が重ねられた。その結果何回折った
+後でも、折り畳んだ状態から両端を引っ張るだけで、元の平面に戻すことができる方法にたどり着いたのである。
+この折り方を(（50）)、人工衛星に用いる「太陽電池パネル」などの装置が作られている。装置を宇
+宙へ運ぶロケットの容量には限界があり、装置は小さくしなければならない。だからといって分割して部品にすると、宇宙空間で組み立てる技術が必要となる。ここに研究の成果が生かされる。開発された折り方を使えば、装置を折り畳んで小さくすることができ、宇宙空間に出たときには簡単に(（51）)。
+伝統的な遊びが宇宙で使われる最新技術につながっている。子供と折り紙で遊びながらこのような
+科学の話を(（52）)折り紙を通して、宇宙工学や技術開発の分野にも興味を持つかもしれない。
+--- Bản dịch tiếng Việt của web ---
+Từ truyền thống đến công nghệ mới nhất
+Bây giờ cũng như ngày xưa, Origami là luôn rất gần gũi với trẻ nhỏ. Origami quen thuộc như vậy, hiện tại đã trở thành một bộ môn có tên là “Kỹ thuật gấp giấy Origami”. Tôi sẽ đưa ra một ví dụ (48). Có nghiên cứu sử dụng “Việc gấp vào” và “việc mở ra những thứ đã gấp” trong Origami. Origami mà có thể thay đổi được hình dạng hay kích thước chỉ bằng cách gấp nó, đã được chú ý như là một phương pháp làm cho những cái lớn thành nhỏ, rồi đưa nó dễ dàng trở lại kích thước ban đầu. Nếu chỉ muốn gấp cho nhỏ lại, bạn có thể gấp nhiều lần như khi gập báo. Tuy nhiên đó có nghĩa là khi bạn mở ra, thì sẽ mở bấy nhiều lần như khi bạn gấp.
+Vì vậy, nghiên cứu tìm ra phương pháp gấp mà có thể đưa trở lại kích thước ban đầu ngay lập tức được thúc đẩy. Kết quả là, cuối cùng đã tìm ra được cách có thể quay trở lại mặt phẳng ban đầu bằng cách chỉ cần kéo hai đầu từ trạng thái gấp khúc, bất kể nó đã bị gấp bao nhiêu lần.
+Sử dụng phương pháp gấp này, các trang thiết bị như “tấm pin mặt trời” được sử dụng cho vệ tinh nhân tạo đang được chế tạo. Dung lượng của tên lửa vận chuyển thiết bị vào vũ trụ sẽ có hạn chế và thiết bị cũng phải nhỏ. Tuy nhiên nếu nó đươc phân chia thành các bộ phận, thì cần phải có kĩ thuật lắp ráp trong không gian vũ trụ. Kết quả của nghiên cứu sẽ được phát huy ở chỗ này. Nếu sử dụng phương pháp gấp đã được tìm ra, có thể gấp thiết bị và làm cho nhỏ lại và có nghĩa là khi đưa ra ngoài không gian vũ trụ thì sẽ đơn giản hơn.
+Trò chơi truyền thống dẫn đến công nghệ tối tân được sử dụng trong không gian. Thử nói về những câu chuyện khoa học như thế này trong khi chơi với trẻ em trò Origami là một ý tưởng không tồi, thông qua origami, có thể sẽ có sự hứng thú với lĩnh vực phát triển công nghệ hay khoa học vũ trụ.
+48.
+1: đang đưa ra
+2: cố gắng đưa ra
+3: tôi sẽ đưa ra
+4: có thể đưa ra
+49.
+1: tuy nhiên, có điều là
+2: đã vậy lại còn, hơn nữa
+3: vì vậy, do đó
+4: ai ngờ là, ngỡ đâu
+50.
+1: tận dụng
+2: ngoài việc tận dụng
+3: cho đến khi sử dụng
+4: cho dù là đã sử dụng rồi
+51.
+1. x
+2: cứ như thế là
+3: có phải không
+4: điều này có nghĩa là, đây là lý do tại sao
+52.
+1: không muốn thử
+2: thử … cũng không sao
+3: x
+4: dù thử … cũng không chẳng thay đổi được gì / bằng thừa
+--- Câu 48 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 挙げている
+  2. 挙げようとする
+  3. 挙げよう
+  4. 挙げるだろう
+ĐÁP ÁN CHÍNH THỨC: 3 (挙げよう)
+Web dịch câu hỏi: Dạng ý chí/dự đoán: "(ông) sẽ nêu ra".
+Web lời giải ngắn: Đáp án đúng là ③: 挙げよう. 挙げよう (ý chí). Chọn 3.
+--- Câu 49 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. ただし
+  2. しかも
+  3. そこで
+  4. かえって
+ĐÁP ÁN CHÍNH THỨC: 3 (そこで)
+Web dịch câu hỏi: Câu trước nêu vấn đề, câu sau đưa biện pháp.
+Web lời giải ngắn: Đáp án đúng là ③: そこで. そこで: vì vậy. Chọn 3.
+--- Câu 50 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 活用して
+  2. 活用するほかに
+  3. 活用するまで
+  4. 活用したにもかかわらず
+ĐÁP ÁN CHÍNH THỨC: 1 (活用して)
+Web dịch câu hỏi: "(Tận dụng) ... rồi mở rộng" – nối động từ dạng て.
+Web lời giải ngắn: Đáp án đúng là ①: 活用して. 活用して: tận dụng rồi. Chọn 1.
+--- Câu 51 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. 広げられるというのか
+  2. 広げられるかのようだ
+  3. 広げられるのだろうか
+  4. 広がられるというわけだ
+ĐÁP ÁN CHÍNH THỨC: 4 (広がられるというわけだ)
+Web dịch câu hỏi: Cuối là câu nghi vấn tu từ, "có thể mở rộng đến đâu".
+Web lời giải ngắn: Đáp án đúng là ④: 広がられるというわけだ. 広げられるのだろうか. Chọn 3.
+--- Câu 52 ---
+Câu đề: (trống - xem chỗ trống đánh số trong bài)
+  1. してみたがらない
+  2. してみるのも悪くない
+  3. してみそうない
+  4. してみても始まらない
+ĐÁP ÁN CHÍNH THỨC: 2 (してみるのも悪くない)
+Web dịch câu hỏi: "Thử làm cũng không tệ".
+Web lời giải ngắn: Đáp án đúng là ②: してみるのも悪くない. してみるのも悪くない. Chọn 2.
+
+Bây giờ hãy trả về DUY NHẤT JSON như đã nêu.
