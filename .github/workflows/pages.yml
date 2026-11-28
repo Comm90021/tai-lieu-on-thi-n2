@@ -1,0 +1,39 @@
+name: Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            JLPT N2 - 32 đề web
+            Du doan N2
+            Meo khoanh N2
+            Sach kaiwa v2
+      - name: Gom file web
+        run: |
+          mkdir _site
+          cp index.html _site/
+          cp -r "JLPT N2 - 32 đề web" "Du doan N2" "Meo khoanh N2" "Sach kaiwa v2" _site/
+          sed -i 's#href="Tai%20lieu%20cu/"#href="https://github.com/Comm90021/tai-lieu-on-thi-n2/tree/main/Tai%20lieu%20cu"#' _site/index.html
+          touch _site/.nojekyll
+          du -sh _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: dep
+        uses: actions/deploy-pages@v4
