@@ -35,6 +35,7 @@ audio\…, pdf\…
 - Hash chung `#/`, `#/sai`, `#/boc`, `#/lam/<set>[/doc|/nghe]`. Mã bốc `b~<14 mục đọc>~<5 mục nghe>` dùng YYMM hoặc x, phân cách bằng dấu chấm.
 - Bọc mọi thao tác localStorage trong try/catch. Giữ các khóa `n2de:` và `n2nghe:` cũ. Chủ đề dùng `n2de:theme`, đọc khóa nghe cũ khi cần.
 - Khóa mới `n2de:boc:opt`, `n2de:boc:list` (30 bộ), `n2de:lam:<set>:doc|nghe` (bài dở), `n2de:kq:<set>` (các lần nộp), `n2de:ans:<qid>` (lịch sử câu đọc, cùng định dạng với nghe).
+- Vòng luyện nghe có điểm (28/11/2026, `nghe.js`): `n2nghe:vong:<examId>` = `{t0, picks:{itemId: so}, logged}` (lần chọn đầu trong vòng mới tính; tạo lần đầu thì seed từ `ans:`), `n2nghe:vonglog:<examId>` = mảng ≤ 20 `{t, ok, done, max, sc, partial}` mới nhất trước. Điểm /60 = `round(ok/max*60)`, nhãn điểm liệt 19 chỉ hiện khi xong vòng. Hàm thuần `scaled60`, `roundScore` (test: `_chung\kiem_web\test_nghe_vong.js`).
 - `exam_id` dạng `n2-YYYY-MM` (trùng Super Shiken). Kỳ hiển thị “7/2026”. Giao diện tiếng Việt, nội dung đề giữ tiếng Nhật.
 - In/PDF qua `xuat_pdf.ps1` và Edge headless. Dùng `?print=1#/de/<id>` cho đọc và `?print=1#/ky/<id>` cho nghe. Hiện toàn bộ đề, mở hết lời giải, ẩn điều hướng và ngắt trang theo phần đọc hoặc 問題 nghe.
 
