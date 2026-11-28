@@ -116,7 +116,8 @@
   }
   function newVong(ex) {
     var v = getVong(ex);
-    if (roundScore(ex, v.picks).done > 0 && !v.logged) logVong(ex, v, true);
+    var rs = roundScore(ex, v.picks);
+    if (rs.done > 0 && !v.logged) logVong(ex, v, rs.done < rs.max);
     var nv = { t0: Date.now(), picks: {}, logged: false };
     saveVong(ex, nv);
     return nv;
@@ -126,6 +127,7 @@
     var d = new Date(t);
     return pad2(d.getDate()) + "/" + pad2(d.getMonth() + 1) + "/" + d.getFullYear() + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
   }
+  function rateTxt(rs) { return rs.done ? " (đúng " + Math.round(rs.ok / rs.done * 100) + "% số đã làm)" : ""; }
   function scoreTag(sc) {
     return h("span", { class: "tag " + (sc >= 19 ? "yes" : "no") }, sc >= 19 ? "Qua điểm liệt 聴解 (≥19)" : "Dưới điểm liệt 19/60");
   }
@@ -203,12 +205,13 @@
   function vongSum(ex, v) {
     var rs = roundScore(ex, v.picks), fl = flat(ex), first = fl[0];
     var open = fl.filter(function (x) { return v.picks[x.it.id] == null; })[0] || first;
+    if (rs.done === rs.max && !v.logged) logVong(ex, v, false); // xong vòng qua chế độ ngẫu nhiên / câu sai
     var hist = vongLog(ex);
     function go(x) { location.hash = href(ex.id, x.m.n, x.it.no); }
     var box = h("div", { class: "card vong-sum" },
       h("h3", null, "Điểm vòng luyện"),
-      h("div", null, "✔ " + rs.ok + " đúng · đã làm " + rs.done + "/" + rs.max + " · ước tính " + rs.sc + "/60"),
-      rs.done > 0 ? scoreTag(rs.sc) : null,
+      h("div", null, "✔ " + rs.ok + " đúng · đã làm " + rs.done + "/" + rs.max + rateTxt(rs) + " · ước tính " + rs.sc + "/60"),
+      rs.done === rs.max ? scoreTag(rs.sc) : rs.done > 0 ? h("span", { class: "muted small" }, "Điểm /60 tính câu chưa làm là sai — làm hết vòng để biết có qua điểm liệt 19 không.") : null,
       h("div", { class: "row" }, rs.per.map(function (r) { return h("span", { class: "chip" }, "問題" + r.n + ": " + r.ok + "/" + r.done); })),
       h("div", { class: "row" },
         h("button", { class: "btn primary", type: "button", onclick: function () { go(open); } }, "▶ Tiếp tục"),
@@ -341,7 +344,7 @@
         var rs = roundScore(ex, getVong(ex).picks);
         var fill = h("div", { class: "pbar-fill" });
         fill.style.width = (rs.max ? rs.done / rs.max * 100 : 0) + "%";
-        scoreHost.append(h("div", null, "Vòng này: ✔ " + rs.ok + " đúng · " + rs.done + "/" + rs.max + " câu · ước tính " + rs.sc + "/60"),
+        scoreHost.append(h("div", null, "Vòng này: ✔ " + rs.ok + " đúng · " + rs.done + "/" + rs.max + " câu" + rateTxt(rs) + " · ước tính " + rs.sc + "/60"),
           h("div", { class: "pbar" }, fill));
       }
       function drawQ() {
