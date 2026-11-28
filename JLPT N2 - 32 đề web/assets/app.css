@@ -374,3 +374,5 @@ html.is-print #app.nghe { padding: 0 8px; }
   .topbar .brand { font-size: 1rem; }
   .search input { padding: 5px 8px; }
 }
+
+.vong-bar { display: flex; flex-direction: column; gap: 6px; }
