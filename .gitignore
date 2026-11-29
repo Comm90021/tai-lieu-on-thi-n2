@@ -19,3 +19,9 @@ __pycache__/
 *.pyc
 Thumbs.db
 desktop.ini
+
+# 5) PDF gốc sách từ vựng (bản 127 MB vượt giới hạn 100 MB của GitHub) — chỉ đẩy bản .md
+tu vung/*.pdf
+
+# 6) Thư mục tạm Edge khi chụp ảnh kiểm trang từ vựng
+Tu vung N2/_kiem/.edge_tmp/

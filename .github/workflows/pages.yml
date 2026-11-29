@@ -24,11 +24,13 @@ jobs:
             Du doan N2
             Meo khoanh N2
             Sach kaiwa v2
+            Tu vung N2
       - name: Gom file web
         run: |
           mkdir _site
           cp index.html _site/
-          cp -r "JLPT N2 - 32 đề web" "Du doan N2" "Meo khoanh N2" "Sach kaiwa v2" _site/
+          cp -r "JLPT N2 - 32 đề web" "Du doan N2" "Meo khoanh N2" "Sach kaiwa v2" "Tu vung N2" _site/
+          rm -rf "_site/Tu vung N2/_kiem"
           sed -i 's#href="Tai%20lieu%20cu/"#href="https://github.com/Comm90021/tai-lieu-on-thi-n2/tree/main/Tai%20lieu%20cu"#' _site/index.html
           touch _site/.nojekyll
           du -sh _site

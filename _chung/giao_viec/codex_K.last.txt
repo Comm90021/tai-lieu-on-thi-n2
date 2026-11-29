@@ -1,0 +1,5 @@
+Đã hoàn thành [trang Từ vựng N2](<D:/N2/Tu vung N2/index.html>) với 5.801 từ. Trang ôn theo khối Bảng hoặc Lưới, lưu khối đang dở và có Hoàn tác sau khi bấm **Xong khối**. Trong tab **Ôn từ sai**, màu đỏ đánh dấu những từ bạn vẫn chưa chắc ở lượt hiện tại.
+
+Cả hai lệnh kiểm thử đều chạy thành công. Edge xác nhận khối mặc định có đúng 50 từ, giữ nguyên thứ tự và dấu sau khi tải lại, nhận vuốt trái/phải và nhập được tiến độ qua link. Đã xem lại đủ tám ảnh và xác nhận trang không cuộn ngang ở các kích thước chụp.
+
+[Báo cáo đầy đủ](<D:/N2/Tu vung N2/_kiem/bao_cao.md>) có danh sách file, output nguyên văn, liên kết tám ảnh và các quyết định triển khai. Phần kiểm tra dùng `file://` và mô phỏng điện thoại trên Edge. Chưa xác minh trên thiết bị thật, GitHub Pages đã triển khai, hoặc các luồng đọc thành tiếng, chia sẻ hệ điều hành, in và nhập/xuất JSON.
