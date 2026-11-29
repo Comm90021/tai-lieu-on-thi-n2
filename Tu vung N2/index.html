@@ -18,10 +18,10 @@
   <div class="wrap">
     <a class="brand" href="../index.html" aria-label="Về cổng Ôn thi N2"><span class="wide">Ôn thi N2</span><span class="compact" aria-hidden="true">←</span></a>
     <span class="section-name wide">Từ vựng</span>
-    <nav id="tabs" aria-label="Chế độ học">
-      <button data-tab="new">Quét mới</button>
-      <button data-tab="review">Ôn từ sai <span id="review-count"></span></button>
-      <button data-tab="lookup">Tra cứu</button>
+    <nav id="tabs" aria-label="Lọc danh sách">
+      <button data-tab="all">Tất cả</button>
+      <button data-tab="review">Từ đỏ <span id="review-count"></span></button>
+      <button data-tab="unread">Chưa lướt</button>
     </nav>
     <div class="search-box"><input type="search" id="search" aria-label="Tìm từ vựng" placeholder="Tìm từ, cách đọc, nghĩa…"></div>
     <button class="btn ghost compact icon" id="search-toggle" aria-label="Mở tìm kiếm" aria-expanded="false">🔍</button>
@@ -35,7 +35,7 @@
   <div class="settings-shade compact" id="settings-shade" hidden></div>
   <aside class="card sidebar settings" id="settings" aria-labelledby="settings-title">
     <header><h2 id="settings-title">Cài đặt ôn tập</h2><button class="btn ghost compact icon" id="settings-close" aria-label="Đóng cài đặt">×</button></header>
-    <section class="setting"><h3>Sách</h3><div id="books" class="chips"></div><div class="small muted">Tango 3000, Mimikara N1: sách N1 – nâng cao. “Từ đã hỏi”: từ được hỏi ở 文字・語彙 của 32 đề — hay bị hỏi lại (~7 câu/kỳ).</div></section>
+    <section class="setting"><h3>Sách</h3><div id="books" class="chips"></div></section>
     <section class="setting" id="extra-settings"><h3>Lọc thêm</h3><div id="filters" class="chips"></div></section>
     <section class="setting">
       <label for="order">Thứ tự</label><div class="setting-line"><select id="order"></select><button class="btn icon" data-action="shuffle" id="shuffle" aria-label="Đổi hạt giống trộn" title="Trộn lại" hidden>⟳</button></div>
@@ -44,10 +44,10 @@
       <h3>Che cột</h3><div id="masks" class="chips"></div>
       <label class="check"><input type="checkbox" id="flip-miss"> Lật = chưa thuộc</label>
     </section>
-    <section class="setting"><h3>Cỡ khối</h3><div class="chips" id="sizes"></div></section>
+    <section class="setting"><label class="check"><input type="checkbox" id="hide-known"> Ẩn từ đã thuộc</label></section>
     <section class="setting compact" id="voice-mobile-option" hidden><label class="check"><input type="checkbox" id="voice-mobile"> 🔊 Đọc to khi trượt</label></section>
     <section class="setting">
-      <h3>Tiến độ</h3><strong id="scanned"></strong><progress id="progress" value="0" max="1" aria-label="Đã quét"></progress>
+      <h3>Tiến độ</h3><strong id="scanned"></strong><progress id="progress" value="0" max="1" aria-label="Đã lướt"></progress>
       <div class="small" id="totals"></div><div class="small muted" id="today"></div><p class="plan small" id="plan"></p>
     </section>
     <section class="setting">
@@ -55,23 +55,30 @@
       <div class="chips"><button class="btn" data-action="export-link">Tạo link</button><button class="btn" data-action="backup">Tải file sao lưu</button><button class="btn" data-action="file">Nhập file</button></div>
       <input type="file" id="backup-input" accept=".json,application/json" hidden>
     </section>
-    <section class="setting"><button class="btn" data-action="print">In từ chưa thuộc</button></section>
+    <section class="setting"><button class="btn" data-action="print">In từ đỏ</button></section>
     <div class="compact settings-tools"><button class="btn" data-action="theme" aria-label="Đổi sáng/tối">◐ Sáng/tối</button><button class="btn" data-action="shortcuts">? Phím tắt</button></div>
   </aside>
   <main class="study" id="study">
-    <div class="help" id="help"><p>Lướt mắt cả khối · chạm hoặc vuốt trái từ chưa chắc · bấm Xong khối: còn lại tính là thuộc · tab Ôn từ sai chỉ còn từ đỏ.</p><button class="btn ghost icon" data-action="hide-help" aria-label="Đóng hướng dẫn">×</button></div>
-    <div class="block-head">
-      <div><h1 id="block-title"></h1><p class="small muted" id="block-subtitle"></p><p class="small muted compact" id="mobile-progress"></p></div>
-      <label id="lookup-filter" hidden><span class="small muted">Trạng thái</span> <select id="lookup-status"><option value="all">Tất cả</option><option value="0">Chưa quét</option><option value="2">Chưa thuộc</option><option value="1">Thuộc</option></select></label>
+    <div class="help" id="help"><p>Cuộn để lướt · chạm hoặc vuốt trái từ chưa chắc → đỏ · lọc Từ đỏ để ôn lại · thanh bên phải để nhảy nhanh</p><button class="btn ghost icon" data-action="hide-help" aria-label="Đóng hướng dẫn">×</button></div>
+    <div class="list-summary">
+      <p class="small muted" id="list-status"></p>
+      <form class="wide" id="jump"><input type="number" id="jump-number" min="1" aria-label="Nhảy tới số thứ tự" placeholder="Nhảy tới #"><button class="btn" type="submit">Đi</button></form>
     </div>
+    <div id="resume" class="resume small" hidden><span id="resume-label"></span><button class="btn ghost" data-action="top">Về đầu</button></div>
     <div class="study-tools">
       <div id="presets" class="chips" aria-label="Mẫu che cột"></div>
       <div id="layouts" class="segmented" aria-label="Bố cục"><button data-layout="table">Bảng</button><button data-layout="grid">Lưới</button></div>
-      <button class="btn icon wide" id="play-top" data-action="auto" aria-label="Trượt tự động" title="Trượt tự động (A)">▶</button>
     </div>
     <div class="table-head row-columns" id="table-head" aria-hidden="true"><span>Từ</span><span>Đọc</span><span>Hán Việt</span><span>Nghĩa</span><span class="syn-col">Đồng nghĩa</span><span></span></div>
-    <div id="list" aria-label="Danh sách từ vựng"></div>
-    <nav id="pagination" class="pagination" aria-label="Phân trang tra cứu" hidden><button class="btn" data-action="prev">← Trước</button><span id="page-label"></span><button class="btn" data-action="next">Sau →</button></nav>
+    <div class="list-shell">
+      <div id="list" tabindex="0" aria-label="Danh sách từ vựng">
+        <div id="spacer"></div><p class="empty" id="empty" hidden>Không có từ phù hợp.</p>
+      </div>
+      <div id="reading-line" aria-hidden="true" hidden></div>
+      <div id="fast" role="slider" tabindex="0" aria-label="Vị trí trong danh sách" aria-valuemin="1" aria-orientation="vertical" hidden>
+        <span id="fast-thumb"></span><output id="fast-bubble" hidden></output>
+      </div>
+    </div>
     <div class="bottom-actions" id="bottom-actions">
       <div id="auto-controls">
         <button class="btn icon" id="play" data-action="auto" aria-label="Trượt tự động" title="Trượt tự động (A)">▶</button>
@@ -79,10 +86,22 @@
         <label id="voice-option" class="check small" hidden><input type="checkbox" id="voice"> 🔊 Đọc to</label>
         <button class="btn icon quick-miss" id="quick-miss" data-action="auto-miss" aria-label="Đánh chưa thuộc" hidden>✗</button>
       </div>
-      <button class="btn" id="undo" data-action="undo">Hoàn tác</button>
-      <button class="btn primary" id="finish" data-action="finish">Xong khối →</button>
+      <button class="btn" data-action="top">↑ Về đầu</button>
     </div>
   </main>
+  <div id="detail-shade" class="settings-shade compact" hidden></div>
+  <aside class="card detail-panel" id="detail-panel" aria-labelledby="detail-title" hidden>
+    <header><h2 id="detail-title" class="ja" lang="ja"></h2><button class="btn ghost icon" data-action="detail-close" aria-label="Đóng chi tiết">×</button></header>
+    <p class="detail-reading ja muted" id="detail-reading" lang="ja"></p>
+    <p id="detail-meaning"></p>
+    <div class="detail-actions">
+      <button class="btn icon" data-action="detail-prev" aria-label="Từ trước">‹</button>
+      <button class="btn icon bad" data-action="detail-miss" aria-label="Bật/tắt chưa thuộc">✗</button>
+      <button class="btn icon ok" data-action="detail-known" aria-label="Bật/tắt thuộc">✓</button>
+      <button class="btn icon" data-action="detail-next" aria-label="Từ sau">›</button>
+    </div>
+    <div id="detail-content" class="word-detail"></div>
+  </aside>
 </div>
 <p class="wrap" id="missing" hidden>Chưa tải được dữ liệu từ vựng. Hãy kiểm tra file data/tuvung.js và tải lại trang.</p>
 <div id="notice" role="status" hidden></div>

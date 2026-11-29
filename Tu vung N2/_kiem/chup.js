@@ -102,42 +102,41 @@ async function captures() {
     await send('Page.enable');
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] });
     const cases = [
-      ['desktop-quet-moi', 'table', 1366, 900], ['desktop-chi-tiet', 'chitiet', 1366, 900],
-      ['desktop-luoi', 'grid', 1366, 900], ['desktop-on-tu-sai', 'sai', 1366, 900],
-      ['mobile-bang', 'table', 390, 844], ['mobile-luoi', 'luoi', 390, 844],
-      ['mobile-cai-dat', 'caidat', 390, 844], ['desktop-toi', 'dark', 1366, 900]
+      ['desktop-dau', 1366, 900, ''],
+      ['desktop-giua', 1366, 900, 'jump(2000)'],
+      ['desktop-chi-tiet', 1366, 900, 'jump(2000); click(".word.focused [data-word-action=detail]")'],
+      ['desktop-luoi', 1366, 900, 'click("[data-layout=grid]"); document.querySelector(".word .word-body").click()'],
+      ['desktop-toi', 1366, 900, 'click("[data-action=theme]")'],
+      ['mobile-bang', 390, 844, ''],
+      ['mobile-luoi', 390, 844, 'click("[data-layout=grid]"); document.querySelector(".word .word-body").click()'],
+      ['mobile-chi-tiet', 390, 844, 'click(".word.focused [data-word-action=detail]")'],
+      ['mobile-cai-dat', 390, 844, 'click("#settings-toggle")'],
+      ['mobile-tu-dong', 390, 844, 'click("#play")']
     ];
-    for (const [name, demo, width, height] of cases) {
+    for (const [name, width, height, action] of cases) {
       const url = new URL(page);
-      url.searchParams.set('demo', demo);
-      const mobile = width < 760;
-      await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
-      await send('Emulation.setTouchEmulationEnabled', { enabled: mobile, maxTouchPoints: 1 });
-      await send('Page.navigate', { url: url.href });
-      await waitFor(async () => {
-        const result = await evaluate('document.readyState === "complete" && location.href === ' +
-          JSON.stringify(url.href) + ' && document.querySelectorAll("#list .word").length').catch(() => 0);
-        return result === 50;
-      }, 'Expected 50 vocabulary rows for ' + name);
-      const layout = await evaluate('({width:innerWidth,height:innerHeight,scroll:document.documentElement.scrollWidth,' +
-        'grid:getComputedStyle(document.querySelector("#list")).display,detail:!!document.querySelector(".word-detail:not([hidden])"),' +
-        'settings:document.querySelector("#settings").classList.contains("open"),theme:document.documentElement.dataset.theme,' +
-        'review:!!document.querySelector("[data-tab=review][aria-current]")})');
+      url.searchParams.set('demo', name);
+      await emulation(send, width, height);
+      await navigate(client, url.href);
+      await evaluate('(() => {' + helpers + action + '})()');
+      await settle(evaluate);
+      if (name === 'mobile-tu-dong') {
+        await waitFor(() => evaluate('document.querySelector("#list").scrollTop > 8 && document.querySelector(".word.focused .meaning:not(.mask)")'), 'Auto-scroll must move and reveal for capture');
+      }
+      const layout = await evaluate('(() => {' + helpers + 'return checkLayout()})()');
       assert.equal(layout.width, width);
       assert.equal(layout.height, height);
-      assert.equal(layout.scroll, width, 'Page must not scroll horizontally: ' + name);
-      assert.equal(layout.grid === 'grid', ['grid', 'luoi'].includes(demo));
-      if (demo === 'dark') assert.equal(layout.theme, 'dark');
-      if (demo === 'chitiet') assert.ok(layout.detail);
-      if (demo === 'caidat') assert.ok(layout.settings);
-      if (demo === 'sai') assert.ok(layout.review);
-      if (mobile) {
-        assert.equal(await evaluate('document.querySelector("#layouts").getBoundingClientRect().right <= innerWidth'), true);
-        assert.equal(await evaluate('document.querySelector("#finish").getBoundingClientRect().right <= innerWidth'), true);
-      }
+      assert.equal(layout.overflow, false, name + ' must fit horizontally');
+      assert.equal(layout.total, 5796);
+      assert.ok(layout.nodes > 0 && layout.nodes <= 120);
+      if (name.includes('chi-tiet')) assert.equal(layout.detail, true);
+      if (name.includes('cai-dat')) assert.equal(layout.settings, true);
+      if (name.includes('luoi')) assert.equal(layout.grid, true);
+      if (name.includes('toi')) assert.equal(layout.theme, 'dark');
+      if (name.includes('giua')) assert.equal(layout.first, 2000);
       const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
       await fs.writeFile(path.join(shots, name + '.png'), Buffer.from(data, 'base64'));
-      console.log('OK ' + name + '.png (' + width + '×' + height + ', 50 rows, no horizontal overflow)');
+      console.log('OK ' + name + '.png (' + width + '×' + height + ', ' + layout.nodes + ' DOM / ' + layout.total + ' logic, no horizontal overflow)');
     }
     assert.equal(await evaluate('localStorage.length'), 0, 'Demo must not write localStorage');
     await browserChecks(client);
@@ -150,93 +149,232 @@ async function captures() {
   }
 }
 
+const helpers = String.raw`
+  const $ = s => document.querySelector(s);
+  const list = $('#list');
+  const click = s => $(s).click();
+  const jump = n => {
+    $('#jump-number').value = n;
+    $('#jump').requestSubmit();
+  };
+  const search = text => {
+    $('#search').value = text;
+    $('#search').dispatchEvent(new Event('input'));
+  };
+  const state = id => JSON.parse(localStorage.getItem('n2tv:st') || '{}')[N2TVCORE.wordKey(N2TV.words[id])]?.[0];
+  const row = (i = 0) => $('#list .word[data-index="' + i + '"]');
+  const height = () => parseFloat(getComputedStyle(list).getPropertyValue('--row-height'));
+  const first = () => Math.floor(list.scrollTop / height()) + 1;
+  const checkLayout = () => ({
+    width: innerWidth, height: innerHeight,
+    overflow: document.documentElement.scrollWidth > innerWidth || list.scrollWidth > list.clientWidth + 1 ||
+      $('#layouts').getBoundingClientRect().right > innerWidth + 1 ||
+      $('#tabs').getBoundingClientRect().right > innerWidth + 1 ||
+      $('.bottom-actions > :last-child').getBoundingClientRect().right > innerWidth + 1,
+    detail: !$('#detail-panel').hidden, settings: $('#settings').classList.contains('open'),
+    grid: $('#study').classList.contains('grid-layout'), theme: document.documentElement.dataset.theme,
+    total: +list.dataset.total, nodes: list.querySelectorAll('.word').length, first: first()
+  });
+`;
+
+async function emulation(send, width, height) {
+  const mobile = width < 760;
+  await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+  await send('Emulation.setTouchEmulationEnabled', { enabled: mobile, maxTouchPoints: 1 });
+}
+
+async function navigate({ send, evaluate }, url) {
+  await send('Page.navigate', { url });
+  await waitFor(() => evaluate('document.readyState === "complete" && location.href === ' + JSON.stringify(url) +
+    ' && !!document.querySelector("#list[data-total]")').catch(() => false), 'Page did not initialize');
+}
+
+const settle = evaluate => evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
+const run = (evaluate, code) => evaluate('(() => {' + helpers + code + '})()');
+
 async function browserChecks({ send, evaluate }) {
-  await send('Page.navigate', { url: page.href });
-  await waitFor(() => evaluate('location.search === "" && document.querySelectorAll("#list .word").length === 50').catch(() => false),
-    'Expected 50 rows for regular file:// session');
-  const result = await evaluate(`(() => {
-    const find = s => document.querySelector(s);
-    const ids = () => Array.from(document.querySelectorAll('#list .word'), row => row.dataset.id).join(',');
-    const word = () => find('#list .word');
-    const click = s => find(s).click();
-    const initial = ids();
-    const key = N2TVCORE.wordKey(N2TV.words[+word().dataset.id]);
-    const progress = () => JSON.parse(localStorage.getItem('n2tv:st'));
-    const step = (test, label) => { if (!test) throw Error(label); };
-    click('#list [data-word-action="toggle"]');
-    step(word().dataset.state === '2' && progress()[key][1] === 1 && ids() === initial, 'mark keeps block fixed');
-    click('#list [data-word-action="toggle"]');
-    click('#list [data-word-action="toggle"]');
-    step(progress()[key][1] === 1, 'one miss per block');
-    click('#finish');
-    step(ids() !== initial, 'next block');
-    click('#undo');
-    step(ids() === initial && word().dataset.state === '2', 'undo restores marked block');
-    click('[data-tab="review"]');
-    step(find('#list .word').dataset.state === '0', 'review starts awaiting evaluation');
-    click('#list [data-word-action="toggle"]');
-    click('#finish');
-    step(progress()[key][0] === 2 && progress()[key][1] === 2, 'still wrong after review');
-    click('#finish');
-    step(progress()[key][0] === 1, 'untouched review word is now known');
-    return key;
-  })()`);
+  await emulation(send, 1366, 900);
+  await navigate({ send, evaluate }, page.href);
+  const initial = await run(evaluate, 'return checkLayout()');
+  assert.equal(initial.total, 5796);
+  assert.ok(initial.nodes <= 120);
+  await delay(550);
+  await run(evaluate, String.raw`
+    const keys = [0, 1].map(i => N2TVCORE.wordKey(N2TV.words[i]));
+    localStorage.setItem('n2tv:prefs', JSON.stringify({ books: ['M2', 'T25', 'DE'], size: 30 }));
+    localStorage.removeItem('n2tv:prefsVersion');
+    localStorage.setItem('n2tv:blk', '{}');
+    localStorage.setItem('n2tv:undo', '{}');
+    localStorage.setItem('n2tv:st', JSON.stringify({ [keys[0]]: [1, 0, 99], [keys[1]]: [2, 8, 99] }));
+  `);
   await send('Page.reload');
-  await waitFor(() => evaluate('document.querySelector("[data-tab=review][aria-current]") !== null').catch(() => false), 'Review reload');
-  assert.equal(await evaluate('JSON.parse(localStorage.getItem("n2tv:st"))[' + JSON.stringify(result) + '][0]'), 1);
-  console.log('OK file:// interactions (fixed block, miss count, finish, undo, review, reload, demo storage isolation)');
+  await delay(250);
+  await waitFor(() => evaluate('!!document.querySelector("#list[data-total]")').catch(() => false), 'Legacy reload');
+  assert.deepEqual(await run(evaluate, String.raw`
+    const prefs = JSON.parse(localStorage.getItem('n2tv:prefs'));
+    return [state(0), state(1), prefs.books.length, 'size' in prefs,
+      localStorage.getItem('n2tv:blk'), localStorage.getItem('n2tv:undo'), +list.dataset.total];
+  `), [1, 2, 5, false, null, null, 5796]);
+  console.log('OK migration (legacy s=1/2, five default sources, old keys and size removed)');
 
-  await evaluate(`(() => {
-    document.querySelector('[data-tab=new]').click();
-    document.querySelector('#speed').value = '1';
-    document.querySelector('#speed').dispatchEvent(new Event('change'));
-    document.querySelector('#play').click();
-  })()`);
-  await waitFor(() => evaluate('document.querySelector(".word.focused .meaning:not(.mask)") !== null'), 'Auto-scroll reveal');
-  assert.equal(await evaluate('document.querySelector("#quick-miss").hidden'), false);
-  await evaluate('document.querySelector("#play").click()');
-  assert.equal(await evaluate('document.querySelector("#quick-miss").hidden'), true);
-  await evaluate(`(() => {
-    const field = document.querySelector('#search');
-    field.value = N2TV.words[0][0];
-    field.dispatchEvent(new Event('input'));
-  })()`);
-  await waitFor(() => evaluate('document.querySelector("[data-tab=lookup][aria-current]") && [...document.querySelectorAll("#list .word")].some(row => row.dataset.id === "0")'), 'Debounced lookup');
-  assert.equal(await evaluate('document.querySelector("#finish").hidden'), true);
-  await evaluate('document.querySelector("[data-action=export-link]").click()');
-  const link = await evaluate('document.querySelector("#transfer-link").value');
-  assert.ok(link.includes('#nhap='));
-  await evaluate('document.querySelector("#dialog").close()');
-  await send('Page.navigate', { url: link });
-  await waitFor(() => evaluate('document.querySelector("[data-import=merge]") !== null'), 'Link import dialog');
-  await evaluate('document.querySelector("[data-import=merge]").click()');
-  await waitFor(() => evaluate('location.hash === "" && !document.querySelector("#dialog").open'), 'Import should clear the hash');
-  assert.equal(await evaluate('JSON.parse(localStorage.getItem("n2tv:st"))[' + JSON.stringify(result) + '][0]'), 1);
-  console.log('OK auto-scroll reveal/pause, debounced lookup and transfer-link import');
+  const last = await run(evaluate, String.raw`
+    const books = N2TV.books.map(b => b.key);
+    const ids = N2TVCORE.queue(N2TVCORE.indexWords(N2TV.words), {}, { books, order: 'exam' });
+    jump(ids.length);
+    const r = row(ids.length - 1);
+    const box = list.getBoundingClientRect();
+    return [r.querySelector('.term').textContent, N2TV.words[ids.at(-1)][0],
+      r.getBoundingClientRect().top >= box.top && r.getBoundingClientRect().bottom <= box.bottom + 1];
+  `);
+  assert.equal(last[0], last[1]);
+  assert.ok(last[2]);
+  console.log('OK end of list (last word visible: ' + last[0] + ')');
 
-  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
-  await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
-  await evaluate('document.querySelector("[data-tab=new]").click(); window.scrollTo(0, 0)');
-  const getState = () => evaluate('document.querySelector("#list .word").dataset.state');
-  const y = await evaluate('Math.round(document.querySelector("#list .word").getBoundingClientRect().top + 15)');
+  await run(evaluate, 'jump(2000)');
+  const crossing = await run(evaluate, String.raw`
+    const focus = $('.word.focused');
+    const next = row(+focus.dataset.index + 1);
+    list.scrollTop += height();
+    return { id: +next.dataset.id, key: new Date().toLocaleDateString('sv-SE') };
+  `);
+  await waitFor(() => run(evaluate, 'return state(' + crossing.id + ') === 3'), 'Crossed row was not persisted as s=3');
+  assert.ok(await evaluate('JSON.parse(localStorage.getItem("n2tv:log"))[' + JSON.stringify(crossing.key) + '].q > 0'));
+  console.log('OK reading line (crossing persisted as s=3 and counted in daily q)');
+
+  await run(evaluate, 'jump(2000)');
+  const expected = await run(evaluate, 'return [first(), row(first() - 1).dataset.id]');
+  await run(evaluate, 'search("かたかな")');
+  await waitFor(() => run(evaluate, 'return +list.dataset.total < 5796'), 'Search should filter the active list');
+  await run(evaluate, 'search("")');
+  await waitFor(() => run(evaluate, 'return first() === 2000 && +list.dataset.total === 5796'), 'Clearing search restores position');
+  await send('Page.reload');
+  await delay(250);
+  await waitFor(() => run(evaluate, 'return !$("#resume").hidden && first() === 2000').catch(() => false), 'Position not restored');
+  assert.deepEqual(await run(evaluate, 'return [first(), row(first()-1).dataset.id]'), expected);
+  console.log('OK search and reload (restored the same first index and word at #2000)');
+
+  const rail = await run(evaluate, 'const r = $("#fast").getBoundingClientRect(); return { x: r.left + r.width / 2, top: r.top, h: r.height }');
+  const target = 2150;
+  const y = rail.top + 15 + (rail.h - 30) * ((target - 1) / 5795);
+  await send('Input.dispatchMouseEvent', { type: 'mousePressed', button: 'left', clickCount: 1, x: rail.x, y: rail.top + 16 });
+  await send('Input.dispatchMouseEvent', { type: 'mouseMoved', button: 'left', buttons: 1, x: rail.x, y });
+  await settle(evaluate);
+  assert.equal(await run(evaluate, 'return first()'), target);
+  assert.match(await run(evaluate, 'return $("#fast-bubble").textContent'), /^#2\.150 · /);
+  await send('Input.dispatchMouseEvent', { type: 'mouseReleased', button: 'left', clickCount: 1, x: rail.x, y });
+  console.log('OK fast scroll (mouse drag and bubble target #2150)');
+
+  await emulation(send, 390, 844);
+  await settle(evaluate);
+  await run(evaluate, 'click(".bottom-actions [data-action=top]")');
+  const touchTarget = await run(evaluate, 'return { y: row().getBoundingClientRect().top + 16, id: +row().dataset.id }');
   async function swipe(from, to) {
+    const y = touchTarget.y;
     await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: from, y }] });
     for (let i = 1; i <= 5; i++) {
       await send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: from + (to - from) * i / 5, y }] });
     }
     await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   }
-  await swipe(230, 100);
-  assert.equal(await getState(), '2', 'Left swipe should mark wrong');
-  const blockIds = () => evaluate('[...document.querySelectorAll("#list .word")].map(row => row.dataset.id).join(",")');
-  const beforeReload = await blockIds();
-  await send('Page.reload');
-  await waitFor(() => evaluate('document.readyState === "complete" && document.querySelector("#list .word") !== null').catch(() => false), 'Mobile block reload');
-  assert.equal(await blockIds(), beforeReload, 'Reload must preserve the ongoing block order');
-  assert.equal(await getState(), '2', 'Reload must preserve the red mark');
-  await swipe(100, 230);
-  assert.equal(await getState(), '1', 'Right swipe should mark known');
-  console.log('OK mobile touch swipes (left = wrong, right = known) and reload of the in-progress block');
+  await swipe(215, 70);
+  assert.equal(await run(evaluate, 'return row().dataset.state'), '2');
+  await swipe(70, 215);
+  assert.equal(await run(evaluate, 'return row().dataset.state'), '1');
+  console.log('OK mobile touch (left = red, right = known)');
+  const mobileRail = await run(evaluate, 'const r = $("#fast").getBoundingClientRect(); return { width: r.width, x: r.left + r.width / 2, top: r.top, h: r.height }');
+  assert.ok(mobileRail.width >= 28);
+  const touchY = mobileRail.top + 15 + (mobileRail.h - 30) * ((target - 1) / 5795);
+  await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: mobileRail.x, y: mobileRail.top + 16 }] });
+  await send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: mobileRail.x, y: touchY }] });
+  await settle(evaluate);
+  await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  assert.equal(await run(evaluate, 'return first()'), target);
+  console.log('OK fast scroll (mobile touch drag to #2150; touch rail ≥ 28 px)');
+
+  await delay(550);
+  const red = await run(evaluate, String.raw`
+    const expected = Object.values(JSON.parse(localStorage.getItem('n2tv:st'))).filter(([s]) => s === 2).length;
+    click('[data-tab=review]');
+    const count = +list.dataset.total;
+    if (!count) return [expected, count];
+    const target = row();
+    target.querySelector('[data-word-action=known]').click();
+    return [expected, count, +list.dataset.total, target.dataset.state];
+  `);
+  assert.ok(red[0] > 0);
+  assert.deepEqual(red, [red[0], red[0], red[0], '1']);
+  await run(evaluate, 'click("[data-tab=all]"); click("[data-tab=review]")');
+  assert.equal(await run(evaluate, 'return +list.dataset.total'), red[0] - 1);
+  console.log('OK red filter (correct count; known word remains until filter is rebuilt)');
+
+  await run(evaluate, String.raw`
+    click('[data-tab=all]');
+    click('.bottom-actions [data-action=top]');
+    $('#speed').value = '1';
+    $('#speed').dispatchEvent(new Event('change'));
+    click('#play');
+  `);
+  await waitFor(() => run(evaluate, 'return list.scrollTop > 0 && $(".word.focused .meaning:not(.mask)") !== null'), 'Auto-scroll should move and reveal', 6000);
+  await run(evaluate, 'click("#quick-miss")');
+  assert.deepEqual(await run(evaluate, 'return [$(".word.focused").dataset.state, $("#quick-miss").hidden]'), ['2', false]);
+  await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 150, y: 400, deltaX: 0, deltaY: 150 });
+  await waitFor(() => run(evaluate, 'return $("#quick-miss").hidden'), 'Manual scroll must pause auto');
+  console.log('OK auto-scroll (continuous movement, timed reveal, quick red, manual pause)');
+
+  const timing = await evaluate(`(async () => {
+    const native = window.requestAnimationFrame.bind(window);
+    const samples = [];
+    window.requestAnimationFrame = callback => native(time => {
+      const start = performance.now();
+      callback(time);
+      samples.push(performance.now() - start);
+    });
+    const list = document.querySelector('#list');
+    for (let i = 0; i < 100; i++) {
+      list.scrollTop += 45;
+      await new Promise(resolve => native(resolve));
+    }
+    window.requestAnimationFrame = native;
+    samples.sort((a, b) => a - b);
+    return [samples.length, samples[Math.floor(samples.length * .95)], samples.at(-1)];
+  })()`);
+  console.log('Virtual update benchmark (Edge, mobile viewport, ' + timing[0] + ' frames): p95 ' +
+    timing[1].toFixed(2) + ' ms; max ' + timing[2].toFixed(2) + ' ms');
+
+  for (const width of [320, 390, 768, 999, 1000, 1366]) {
+    await emulation(send, width, 844);
+    await settle(evaluate);
+    const layout = await run(evaluate, 'return checkLayout()');
+    assert.equal(layout.overflow, false, 'Horizontal overflow at width ' + width);
+  }
+  console.log('OK no horizontal overflow (320, 390, 768, 999, 1000, 1366 px)');
+
+  await run(evaluate, 'jump(5791); click("#play")');
+  await waitFor(() => run(evaluate, 'return +$(".word.focused").dataset.index === 5795 && $(".word.focused .meaning:not(.mask)") !== null'),
+    'Final word should reach the line and reveal before auto-scroll stops');
+  await waitFor(() => run(evaluate, 'return $("#quick-miss").hidden'), 'Auto-scroll should stop at the end');
+  console.log('OK auto-scroll end (final word reaches the reading line, reveals, then stops)');
+
+  const link = await run(evaluate, 'click("[data-action=export-link]"); return $("#transfer-link").value');
+  assert.ok(link.includes('#nhap='));
+  await run(evaluate, '$("#dialog").close()');
+  await send('Page.navigate', { url: link });
+  await waitFor(() => run(evaluate, 'return !!$("[data-import=merge]")'), 'Transfer link should open the import dialog');
+  await run(evaluate, 'click("[data-import=merge]")');
+  await waitFor(() => evaluate('location.hash === ""'), 'Import should clear the hash');
+  assert.equal(await run(evaluate, 'return state(' + crossing.id + ')'), 3);
+  console.log('OK transfer link and merge preserve s=3');
+
+  await run(evaluate, 'click(".bottom-actions [data-action=top]"); list.focus()');
+  assert.equal(await run(evaluate, `
+    for (let i = 0; i < 5; i++) list.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', bubbles: true }));
+    return +$('.word.focused').dataset.index;
+  `), 0);
+  await run(evaluate, 'click("#play"); $("#quick-miss").focus()');
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: ' ', code: 'Space' });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: ' ', code: 'Space' });
+  assert.equal(await run(evaluate, 'return $("#quick-miss").hidden'), true);
+  console.log('OK keyboard (K reaches first row; Space pauses with quick-red button focused)');
 }
 
 async function dumpCheck() {
@@ -250,8 +388,9 @@ async function dumpCheck() {
     const [status] = await exit;
     assert.equal(status, 0, errors() || 'Edge --dump-dom failed');
     const rows = (html.match(/<article class="word(?:\s|")/g) || []).length;
-    assert.equal(rows, 50, 'Expected --dump-dom to show 50 rows');
-    console.log('OK --dump-dom (50 rendered vocabulary rows)');
+    assert.match(html, /data-total="5796"/);
+    assert.ok(rows > 0 && rows <= 120, 'Expected a virtual window in --dump-dom');
+    console.log('OK --dump-dom (' + rows + ' DOM / 5796 logic)');
   } finally {
     clearTimeout(timer);
   }

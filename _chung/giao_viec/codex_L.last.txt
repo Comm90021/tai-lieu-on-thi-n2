@@ -1,0 +1,7 @@
+Đã thay toàn bộ luồng học theo khối bằng **một danh sách cuộn liền 5.796 từ**, mặc định bật cả 5 nguồn. Bảng và Lưới đều dựng ảo. Trang tự đánh dấu từ đi qua vạch đọc, nhớ vị trí theo bộ lọc, có thanh kéo nhanh và mở chi tiết trong panel riêng. Dữ liệu `data/tuvung.js` giữ nguyên.
+
+Cả hai bộ kiểm thử đều đạt. Edge xác nhận thấy đúng từ cuối, tải lại đúng vị trí #2.000, kéo nhanh bằng chuột và cảm ứng tới #2.150, và không cuộn ngang ở sáu kích thước đã thử. Trong 10 ảnh đã xem lại, DOM có tối đa **88 mục**. Phép đo cuộn ở kích thước điện thoại giả lập đạt **p95 1,40 ms**, tối đa **2,40 ms**.
+
+Bộ lọc **Chưa lướt** giữ các dòng vừa đọc đến khi danh sách được dựng lại để tránh nhảy vị trí. Nhảy nhanh qua một đoạn không tính các từ trong đoạn đó là đã lướt. Âm thanh đọc to chưa được nghe kiểm trên thiết bị thật.
+
+[Báo cáo và output nguyên văn](<D:/N2/Tu vung N2/_kiem/bao_cao.md>) · [Ảnh kiểm thử](<D:/N2/Tu vung N2/_kiem/shots>)

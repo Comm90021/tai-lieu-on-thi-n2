@@ -1,70 +1,65 @@
-# Báo cáo kiểm thử trang Từ vựng N2
+# Báo cáo kiểm thử Từ vựng N2
 
-## File đã tạo
+## Thay đổi
 
-- `index.html` — trang ôn và tra cứu, dùng được với `file://`.
-- `assets/tv.css` — bố cục Bảng/Lưới, ngăn cài đặt, chủ đề và bản in.
-- `assets/tv.js` — luồng học, lưu tiến độ, `window.N2TVCORE` và các thao tác của trang.
-- `_kiem/test_tv.js` — kiểm thử hàm thuần bằng `vm` với bộ dữ liệu thật.
-- `_kiem/chup.js` — kiểm tra tương tác, chụp Edge và đếm dòng bằng `--dump-dom`.
-- `_kiem/shots/` — tám ảnh bên dưới.
-- `_kiem/bao_cao.md` — báo cáo này.
+- `index.html`, `assets/tv.css`, `assets/tv.js` gom toàn bộ 5.796 từ từ M2, T25, T30, M1 và DE vào một vùng cuộn. Bảng dựng ảo theo dòng, Lưới dựng ảo theo hàng ô. Thứ tự mặc định ưu tiên số lần được hỏi trong đề thật và giữ thứ tự dữ liệu khi bằng nhau.
+- Ba bộ lọc Tất cả, Từ đỏ và Chưa lướt dùng chung ô tìm, bộ lọc bổ sung và công tắc Ẩn từ đã thuộc. Trang lưu dòng đầu đang hiện theo cấu hình danh sách và khôi phục vị trí đã lưu khi bỏ tìm kiếm.
+- Vạch đọc đổi từ chưa lướt sang trạng thái 3, cộng nhật ký ngày và gom ghi localStorage khoảng 500 ms. Chạm, vuốt, nút ✗/✓ và phím tắt cập nhật trạng thái. Chuyển máy hỗ trợ đủ 2 bit cho trạng thái và gộp theo ưu tiên 2 > 1 > 3.
+- Thanh kéo nhanh hỗ trợ chuột và màn hình cảm ứng. Máy tính có thêm ô Nhảy tới #. Chi tiết mở ở panel bên phải hoặc ngăn dưới trên điện thoại. Trượt tự động chạy theo pixel, lật ô che theo thời gian, hỗ trợ đánh đỏ trong khi chạy và dừng sau từ cuối.
+- Lần mở đầu nâng phạm vi mặc định cũ lên 5 nguồn, bỏ `size` và dọn `n2tv:blk`, `n2tv:undo`. Kiểm thử xác nhận tiến độ trạng thái 1 và 2 đã lưu vẫn đọc được. SHA-256 của `data/tuvung.js` trước và sau là `FA4F937F7B534007B17B138B8F9282A110EC5D69A0CC4C8354CBF9D265652AFE`.
 
-## Phần đã làm
+## Quyết định triển khai và giới hạn kiểm thử
 
-- Quét mới và Ôn từ sai theo khối 30, 50 hoặc 100 từ. Khối đang dở giữ nguyên thứ tự và dấu khi tải lại. Xong khối cập nhật tiến độ, Hoàn tác phục hồi khối và nhật ký.
-- Bảng và Lưới, bốn cột che, năm mẫu nhanh, chạm hoặc vuốt trái/phải, chi tiết từ và liên kết đề thật. Tra cứu có tìm kiếm bỏ dấu và quy đổi kana, lọc trạng thái và phân trang.
-- Chọn sách, lọc theo nguồn và đặc điểm từ, sắp xếp hoặc trộn theo hạt giống. Tiến độ có nhật ký theo ngày giờ máy và kế hoạch đến kỳ thi.
-- Trượt tự động, hiện chữ sau thời gian tự nhớ, phím tắt, tùy chọn giọng Nhật, in từ chưa thuộc, chuyển tiến độ qua link hoặc file JSON.
-- Đã xem cả tám ảnh cuối. Sau lượt xem đầu, nhóm Bảng/Lưới được ghim trên điện thoại, tùy chọn đọc to được đưa vào ngăn cài đặt và cột Đồng nghĩa trên máy tính hiển thị gọn một dòng. Ảnh cuối và kiểm tra DOM xác nhận khối mặc định 50 từ, không cuộn ngang ở các kích thước chụp.
+- Bộ lọc Chưa lướt chốt thứ tự cho lượt đang cuộn. Các từ vừa được đánh dấu đã lướt rời bộ lọc khi dựng lại danh sách, để dòng kế tiếp và vị trí cuộn ổn định. Từ đỏ cũng giữ vị trí trong lượt ôn như đặc tả.
+- Thanh kéo nhanh, Nhảy tới # và khôi phục vị trí là các lần nhảy trực tiếp. Các từ nằm giữa hai vị trí nhảy chỉ được tính khi thực sự cuộn qua vạch đọc. Trượt tự động dùng chế độ Bảng như đặc tả cũ.
+- Đã xem 10 ảnh Edge và thu gọn thanh bên máy tính sau khi thấy mục chuyển máy bị cắt ở mép dưới. Kiểm thử hiệu năng và thao tác chạm chạy trên Edge headless với kích thước điện thoại giả lập. Âm thanh đọc to chưa được nghe kiểm trên thiết bị thật.
 
-## Phần chưa xác minh
+## Ảnh trong `_kiem/shots/`
 
-- Kiểm thử dùng Edge từ `file://`, với điện thoại mô phỏng qua DevTools. Chưa kiểm tra trên thiết bị thật hoặc trên bản GitHub Pages đã triển khai.
-- Đọc thành tiếng, chia sẻ qua hệ điều hành, hộp thoại in và giao diện tải/nhập file JSON có mã triển khai. Các thao tác đó chưa được xác minh đầu cuối.
+- Máy tính 1366×900 — `desktop-dau.png`, `desktop-giua.png`, `desktop-chi-tiet.png`, `desktop-luoi.png`, `desktop-toi.png`.
+- Điện thoại 390×844 — `mobile-bang.png`, `mobile-luoi.png`, `mobile-chi-tiet.png`, `mobile-cai-dat.png`, `mobile-tu-dong.png`.
 
-## Quyết định triển khai
+## Output nguyên văn
 
-- Tệp dữ liệu kiểm thử có 5.801 từ và thêm nguồn `DE` ngoài bốn sách. Nguồn này có chip riêng, tắt mặc định và không tham gia phép đếm ở bộ lọc Có trong ≥ 2 sách hoặc thứ tự Nhiều sách trước.
-- Trong khối Ôn từ sai, các từ đã sai ở lượt trước chờ đánh giá với nền thường. Màu đỏ trong khối biểu thị các từ vẫn chưa chắc ở lượt hiện tại. Nhờ vậy thao tác Xong khối có thể chuyển các từ không bị đánh lại sang Thuộc.
-- Khi đổi phạm vi, cỡ khối hoặc thứ tự sau khi có đánh dấu, hộp xác nhận cho phép dựng lại khối và giữ các dấu đã ghi.
-- Bản chạy Edge với cơ chế sandbox nội bộ mặc định không trả lời `Page.enable` trong môi trường này. Script chụp chạy được khi thêm `--in-process-gpu` và `--no-sandbox` cho phiên Edge kiểm thử cục bộ. Profile `_kiem/.edge_tmp` đã được xóa.
-
-## Output `node "_kiem\test_tv.js"`
+### `node _kiem/test_tv.js`
 
 ```text
 OK normalize (Vietnamese, kana, dakuten)
-OK pack/unpack (5801 words, malformed codes, runs over 255)
-OK merge (either side only, conflict, max misses, supplied timestamp)
-OK queues (scope, filters, search, status, all sort orders)
+OK pack/unpack (5796 words including s=3, malformed codes, runs over 255)
+OK merge (all state pairs, priority 2 > 1 > 3, max misses)
+OK queues (scope, filters, search in All and Red, Unread, hide known, all sort orders)
 OK plan (29/11, 05/12, 06/12, 07/12)
-Queue benchmark (lookup + review, all books): median 7.68 ms; max 22.70 ms
+OK virtual window (start, partial row, middle, end, trailing space, short/empty, grid)
+Queue benchmark (lookup + review, all books): median 8.88 ms; max 17.31 ms
 All N2TV core checks passed.
 ```
 
-## Output `node "_kiem\chup.js"`
+### `node _kiem/chup.js`
 
 ```text
-OK desktop-quet-moi.png (1366×900, 50 rows, no horizontal overflow)
-OK desktop-chi-tiet.png (1366×900, 50 rows, no horizontal overflow)
-OK desktop-luoi.png (1366×900, 50 rows, no horizontal overflow)
-OK desktop-on-tu-sai.png (1366×900, 50 rows, no horizontal overflow)
-OK mobile-bang.png (390×844, 50 rows, no horizontal overflow)
-OK mobile-luoi.png (390×844, 50 rows, no horizontal overflow)
-OK mobile-cai-dat.png (390×844, 50 rows, no horizontal overflow)
-OK desktop-toi.png (1366×900, 50 rows, no horizontal overflow)
-OK file:// interactions (fixed block, miss count, finish, undo, review, reload, demo storage isolation)
-OK auto-scroll reveal/pause, debounced lookup and transfer-link import
-OK mobile touch swipes (left = wrong, right = known) and reload of the in-progress block
-OK --dump-dom (50 rendered vocabulary rows)
+OK desktop-dau.png (1366×900, 46 DOM / 5796 logic, no horizontal overflow)
+OK desktop-giua.png (1366×900, 76 DOM / 5796 logic, no horizontal overflow)
+OK desktop-chi-tiet.png (1366×900, 76 DOM / 5796 logic, no horizontal overflow)
+OK desktop-luoi.png (1366×900, 88 DOM / 5796 logic, no horizontal overflow)
+OK desktop-toi.png (1366×900, 46 DOM / 5796 logic, no horizontal overflow)
+OK mobile-bang.png (390×844, 40 DOM / 5796 logic, no horizontal overflow)
+OK mobile-luoi.png (390×844, 72 DOM / 5796 logic, no horizontal overflow)
+OK mobile-chi-tiet.png (390×844, 40 DOM / 5796 logic, no horizontal overflow)
+OK mobile-cai-dat.png (390×844, 40 DOM / 5796 logic, no horizontal overflow)
+OK mobile-tu-dong.png (390×844, 41 DOM / 5796 logic, no horizontal overflow)
+OK migration (legacy s=1/2, five default sources, old keys and size removed)
+OK end of list (last word visible: ありとあらゆる)
+OK reading line (crossing persisted as s=3 and counted in daily q)
+OK search and reload (restored the same first index and word at #2000)
+OK fast scroll (mouse drag and bubble target #2150)
+OK mobile touch (left = red, right = known)
+OK fast scroll (mobile touch drag to #2150; touch rail ≥ 28 px)
+OK red filter (correct count; known word remains until filter is rebuilt)
+OK auto-scroll (continuous movement, timed reveal, quick red, manual pause)
+Virtual update benchmark (Edge, mobile viewport, 99 frames): p95 1.40 ms; max 2.40 ms
+OK no horizontal overflow (320, 390, 768, 999, 1000, 1366 px)
+OK auto-scroll end (final word reaches the reading line, reveals, then stops)
+OK transfer link and merge preserve s=3
+OK keyboard (K reaches first row; Space pauses with quick-red button focused)
+OK --dump-dom (34 DOM / 5796 logic)
 ```
-
-## Ảnh đã chụp
-
-| Máy tính 1366 × 900 | Điện thoại 390 × 844 |
-| --- | --- |
-| [Quét mới · Đoán nghĩa](shots/desktop-quet-moi.png) | [Bảng](shots/mobile-bang.png) |
-| [Chi tiết từ](shots/desktop-chi-tiet.png) | [Lưới](shots/mobile-luoi.png) |
-| [Lưới](shots/desktop-luoi.png) | [Ngăn cài đặt](shots/mobile-cai-dat.png) |
-| [Ôn từ sai](shots/desktop-on-tu-sai.png) | |
-| [Chế độ tối](shots/desktop-toi.png) | |

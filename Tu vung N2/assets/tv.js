@@ -4,7 +4,6 @@
   const [W, R, HV, M, SYN, ANT, REL, USE, MX, SRC, DE] = Array.from({ length: 11 }, (_, i) => i);
   const wordKey = word => word[W] + '|' + word[R];
   const entry = (state, key) => state[key] || [0, 0, 0];
-  const tested = word => word[DE].some(item => item[3] === 'a');
 
   function normalize(value) {
     return String(value ?? '').normalize('NFKC')
@@ -38,21 +37,16 @@
     return ranks;
   }
 
-  function queue(index, state, { books, tab, filters = {}, order, ranks, query = '', status = 'all' }) {
+  function queue(index, state, { books, tab = 'all', filters = {}, order, ranks, query = '', hideKnown = false }) {
     const selected = new Set(books);
     const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
     const rows = [];
     for (const item of index) {
       if (!item.books.some(book => selected.has(book))) continue;
       const [s, miss, t] = entry(state, item.key);
-      if (tab === 'review') {
-        if (s === 2) rows.push({ ...item, miss, t });
-        continue;
-      }
-      if (tab === 'new' && s !== 0) continue;
-      if (tab === 'lookup' && status !== 'all' && s !== Number(status)) continue;
+      if ((tab === 'review' && s !== 2) || (tab === 'unread' && s !== 0) || (hideKnown && s === 1)) continue;
       if (filters.multi && item.bookCount < 2 || filters.exam && !item.exams || filters.kata && !item.kata) continue;
-      if (terms.every(term => item.search.includes(term))) rows.push(item);
+      if (terms.every(term => item.search.includes(term))) rows.push(tab === 'review' ? { ...item, miss, t } : item);
     }
     if (tab === 'review') rows.sort((a, b) => (order === 'miss' ? b.miss - a.miss : 0) || a.t - b.t || a.i - b.i);
     else if (order === 'shuffle' && ranks) rows.sort((a, b) => ranks[a.i] - ranks[b.i]);
@@ -125,7 +119,7 @@
     for (let i = 0; i < bytes.length; i += 2) {
       const [length, byte] = [bytes[i], bytes[i + 1]];
       const s = byte & 3;
-      if (!length || s === 3 || (!s && byte) || position + length > words.length) throw new Error('Mã không hợp lệ');
+      if (!length || (!s && byte) || position + length > words.length) throw new Error('Mã không hợp lệ');
       for (let j = 0; j < length; j++, position++) {
         if (s) result[wordKey(words[position])] = [s, byte >> 2, now];
       }
@@ -135,11 +129,12 @@
   }
 
   function merge(left, right, now) {
+    const priority = [0, 2, 3, 1];
     const result = Object.create(null);
     for (const key of new Set([...Object.keys(left), ...Object.keys(right)])) {
       const [a, missesA] = entry(left, key);
       const [b, missesB] = entry(right, key);
-      if (a || b) result[key] = [a && b && a !== b ? 2 : a || b, Math.max(missesA, missesB), now];
+      if (a || b) result[key] = [priority[a] >= priority[b] ? a : b, Math.max(missesA, missesB), now];
     }
     return result;
   }
@@ -148,7 +143,7 @@
     if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Tiến độ không hợp lệ');
     const result = Object.create(null);
     for (const [key, item] of Object.entries(value)) {
-      if (!key.includes('|') || !Array.isArray(item) || ![1, 2].includes(item[0]) ||
+      if (!key.includes('|') || !Array.isArray(item) || ![1, 2, 3].includes(item[0]) ||
           !Number.isSafeInteger(item[1]) || item[1] < 0 || !Number.isFinite(item[2]) || item[2] < 0) {
         throw new Error('Tiến độ không hợp lệ');
       }
@@ -157,7 +152,14 @@
     return result;
   }
 
-  window.N2TVCORE = { wordKey, normalize, indexWords, randomOrder, queue, dayKey, plan, pack, unpack, merge, cleanState };
+  function virtualWindow(scrollTop, height, viewport, total, buffer = 30) {
+    const first = Math.min(total, Math.max(0, Math.floor(scrollTop / height)));
+    const last = Math.min(total, Math.max(first, Math.ceil((scrollTop + viewport) / height)));
+    return [Math.max(0, first - buffer), Math.min(total, last + buffer)];
+  }
+
+  window.N2TVCORE = { wordKey, normalize, indexWords, randomOrder, queue, dayKey, plan, pack, unpack, merge, cleanState, virtualWindow };
+
   if (typeof document === 'undefined' || !document.getElementById('workspace')) return;
 
   const $ = id => document.getElementById(id);
@@ -166,24 +168,20 @@
     $('missing').hidden = false;
     return;
   }
-  $('workspace').hidden = false;
   const words = data.words;
   const index = indexWords(words);
-  const byKey = new Map(index.map(item => [item.key, item.i]));
   const bookNames = new Map(data.books.map(book => [book.key, book.name]));
-  const params = new URLSearchParams(location.search);
-  const demo = params.get('demo');
-  const num = n => n.toLocaleString('vi-VN', { minimumGroupingDigits: 1 });
+  const allBooks = data.books.map(book => book.key);
+  const demo = new URLSearchParams(location.search).has('demo');
+  const num = new Intl.NumberFormat('vi-VN', { minimumGroupingDigits: 1 }).format;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
   const compact = matchMedia('(max-width: 999px)');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const list = $('list');
-  const study = $('study');
-  const dialog = $('dialog');
+  const phone = matchMedia('(max-width: 759px)');
+  const list = $('list'), spacer = $('spacer'), study = $('study'), dialog = $('dialog');
+  const topbar = document.querySelector('.topbar');
   const speeds = [1, 1.5, 2, 3, 5];
-  const sizeOptions = [30, 50, 100];
   const maskOptions = [[W, 'Kanji'], [R, 'Đọc'], [HV, 'Hán Việt'], [M, 'Nghĩa']];
   const presets = [
     ['all', 'Xem hết', 0], ['meaning', 'Đoán nghĩa', 12],
@@ -211,23 +209,32 @@
   try { state = cleanState(load('st', {})); }
   catch (error) { state = Object.create(null); }
   const prefs = Object.assign({
-    books: ['M2', 'T25', 'DE'], filters: {}, order: 'exam', reviewOrder: 'old', mask: 12, preset: 'meaning',
-    size: 50, flipMiss: true, layout: 'table', speed: 2, voice: false
+    books: allBooks, filters: {}, order: 'exam', reviewOrder: 'old', mask: 12, preset: 'meaning',
+    flipMiss: true, layout: 'table', speed: 2, voice: false, hideKnown: false
   }, load('prefs', {}));
-  let seed = load('seed', 20261129);
-  let ranks = randomOrder(seed, words.length);
-  let log = load('log', {});
-  let undo = load('undo', null);
-  let block = load('blk', null);
-  const savedTab = load('tab', 'new');
-  let tab = ['new', 'review', 'lookup'].includes(savedTab) ? savedTab : 'new';
-  let lookupPage = 0, lookupStatus = 'all', query = '', searchTimer;
-  const lookupCounted = new Map();
-  let shown = [], lookupRows = [], rowNodes = new Map(), scoped = [], count = [0, 0, 0];
-  let focus = -1, noticeTimer;
-  const revealed = new Set(), details = new Set(), expanded = new Set();
-  let autoMode = 'off', autoAt = -1, autoReveal = null, nextTimer, revealTimer, autoDone = false;
-  let jaVoice = null;
+  const prefsVersion = load('prefsVersion', 0);
+  const oldDefault = prefsVersion < 2 && [...prefs.books].sort().join(',') === 'DE,M2,T25';
+  if (oldDefault) prefs.books = allBooks;
+  if (oldDefault || 'size' in prefs) {
+    delete prefs.size;
+    save('prefs', prefs);
+  }
+  if (prefsVersion < 2) save('prefsVersion', 2);
+  save('blk', null);
+  save('undo', null);
+
+  let seed = load('seed', 20261129), ranks = randomOrder(seed, words.length);
+  let log = load('log', {}), positions = load('pos', {});
+  const savedTab = load('tab', 'all');
+  let tab = ['review', 'unread'].includes(savedTab) ? savedTab : 'all';
+  let query = '', searchTimer, noticeTimer, persistTimer, listKey, progressDirty = false, positionDirty = false;
+  let helpDismissed = load('help2', false);
+  let shown = [], scoped = [], count = [0, 0, 0, 0], scopeIds = new Set();
+  let height = 40, columns = 1, viewport = 0, offset = 0, railHeight = 0, maxScroll = 0;
+  let focusRow = -1, focusId, keyboardLine, lineY = -1, gridColumn = 0, detailId, frame = 0, renderedRange = [0, 0];
+  let running = false, paused = false, autoReveal, stepTime, previousTime, autoTop, endTime;
+  let jaVoice = null, trackingScroll = 0;
+  const revealed = new Set(), rowNodes = new Map(), groupNodes = new Map();
 
   function notify(message) {
     $('notice').textContent = message;
@@ -236,81 +243,114 @@
     noticeTimer = setTimeout(() => { $('notice').hidden = true; }, 3000);
   }
 
-  function queueFor(mode) {
+  function queueFor() {
     return queue(index, state, {
-      books: prefs.books, tab: mode, filters: prefs.filters,
-      order: mode === 'review' ? prefs.reviewOrder : prefs.order, ranks,
-      query: mode === 'lookup' ? query : '', status: lookupStatus
+      books: prefs.books, tab, filters: prefs.filters, order: tab === 'review' ? prefs.reviewOrder : prefs.order,
+      ranks, query, hideKnown: prefs.hideKnown
     });
   }
 
-  function scopeSignature(mode) {
-    return JSON.stringify([prefs.books, prefs.size, mode === 'review' ? prefs.reviewOrder :
-      [prefs.filters, prefs.order, prefs.order === 'shuffle' ? seed : 0]]);
-  }
-
-  function getBlock(mode) {
-    return block?.[mode];
-  }
-
-  function buildBlock(mode, previous, repeat = false) {
-    const available = queueFor(mode);
-    let visited = mode === 'review' && previous ? previous.visited.filter(key => entry(state, key)[0] === 2) : [];
-    const skip = new Set(visited);
-    let candidates = available.filter(id => !skip.has(index[id].key));
-    if (repeat && !candidates.length) {
-      visited = [];
-      candidates = available;
-    }
-    return {
-      scope: scopeSignature(mode), number: previous ? previous.number + 1 : 1, visited,
-      keys: candidates.slice(0, prefs.size).map(id => index[id].key),
-      marks: {}, counted: {}, dirty: false
-    };
-  }
-
-  function saveBlocks() { save('blk', block); }
-
-  function ensureBlock(mode) {
-    if (!block || typeof block !== 'object') block = {};
-    const current = getBlock(mode);
-    if (!current || current.scope !== scopeSignature(mode) || !Array.isArray(current.keys) ||
-        current.keys.some(key => !byKey.has(key)) || !Array.isArray(current.visited)) {
-      block[mode] = buildBlock(mode, null);
-      saveBlocks();
-    } else if (!current.keys.length && queueFor(mode).length) {
-      block[mode] = buildBlock(mode, null);
-      saveBlocks();
-    }
-    return block[mode];
+  function signature() {
+    const order = tab === 'review' ? prefs.reviewOrder : prefs.order;
+    return JSON.stringify([allBooks.filter(book => prefs.books.includes(book)), tab, order,
+      order === 'shuffle' ? seed : 0, filters.map(([key]) => !!prefs.filters[key]), !!prefs.hideKnown, normalize(query).trim()]);
   }
 
   function recalcScope() {
     const selected = new Set(prefs.books);
     scoped = index.filter(item => item.books.some(book => selected.has(book)));
-    count = [0, 0, 0];
+    scopeIds = new Set(scoped.map(item => item.i));
+    count = [0, 0, 0, 0];
     for (const item of scoped) count[entry(state, item.key)[0]]++;
   }
 
-  function updateProgress() {
-    const [fresh, known, wrong] = count;
-    const done = known + wrong;
-    const daily = log[dayKey(new Date())] || { q: 0, o: 0 };
-    const schedule = plan(fresh, new Date());
-    $('scanned').textContent = 'Đã quét ' + num(done) + ' / ' + num(scoped.length);
+  let summary = '';
+  function updateProgress(first = firstIndex()) {
+    const [fresh, known, wrong, read] = count;
+    const done = known + wrong + read;
+    const now = new Date();
+    const daily = log[dayKey(now)]?.q || 0;
+    const schedule = plan(fresh, now);
+    const remaining = schedule.passed ? 'Đã qua kỳ thi' :
+      'còn ' + num(schedule.days) + ' ngày → ~' + num(schedule.perDay) + ' từ/ngày';
+    $('scanned').textContent = 'Đã lướt ' + num(done) + ' / ' + num(scoped.length);
     $('progress').max = scoped.length || 1;
     $('progress').value = done;
-    $('totals').textContent = 'Thuộc ' + num(known) + ' · Chưa thuộc ' + num(wrong);
-    $('today').textContent = 'Hôm nay · quét ' + num(daily.q) + ' · ôn ' + num(daily.o);
-    $('plan').textContent = schedule.passed ? 'Đã qua kỳ thi' : 'Còn ' + num(schedule.days) + ' ngày · nên quét ~' + num(schedule.perDay) + ' từ/ngày';
-    $('mobile-progress').textContent = $('scanned').textContent + ' · ' + $('totals').textContent;
+    $('totals').textContent = 'Thuộc ' + num(known) + ' · Từ đỏ ' + num(wrong);
+    $('today').textContent = 'Hôm nay đã lướt ' + num(daily);
+    $('plan').textContent = remaining;
     $('review-count').textContent = '(' + num(wrong) + ')';
-    const current = getBlock(tab);
-    if (tab !== 'lookup' && current?.keys.length) {
-      const remaining = tab === 'new' ? fresh : wrong;
-      $('block-subtitle').textContent = num(current.keys.length) + ' từ · còn ' + num(remaining) + (tab === 'new' ? ' từ chưa quét' : ' từ chưa thuộc');
+    summary = ' · đã lướt ' + num(done) + ' · đỏ ' + num(wrong) + ' · hôm nay ' + num(daily) + ' · ' + remaining;
+    updateStatus(first);
+  }
+
+  function firstIndex(top = list.scrollTop) {
+    return Math.min(Math.max(0, shown.length - 1), Math.floor(top / height) * columns);
+  }
+
+  function updateStatus(first) {
+    const text = '#' + num(shown.length ? first + 1 : 0) + ' / ' + num(shown.length) + summary;
+    if ($('list-status').textContent !== text) $('list-status').textContent = text;
+  }
+
+  function flush() {
+    clearTimeout(persistTimer);
+    if (progressDirty) {
+      save('st', state);
+      save('log', log);
+      progressDirty = false;
+    }
+    if (positionDirty) {
+      save('pos', positions);
+      positionDirty = false;
     }
   }
+
+  function deferSave() {
+    clearTimeout(persistTimer);
+    persistTimer = setTimeout(flush, 500);
+  }
+
+  function remember(first = firstIndex()) {
+    if (!listKey || !shown.length) return;
+    if (positions[listKey]?.i === first && positions[listKey]?.key === index[shown[first]].key) return;
+    if (!positions[listKey] && first === 0) return;
+    positions[listKey] = { i: first, key: index[shown[first]].key };
+    positionDirty = true;
+    deferSave();
+  }
+
+  function setState(id, next, now) {
+    const key = index[id].key;
+    const [previous, misses] = entry(state, key);
+    if (next === previous) return false;
+    state[key] = [next, misses + Number(next === 2), now];
+    if (scopeIds.has(id)) {
+      count[previous]--;
+      count[next]++;
+    }
+    if (!previous) {
+      const daily = log[dayKey(new Date(now))] ||= { q: 0 };
+      daily.q = (daily.q || 0) + 1;
+    }
+    progressDirty = true;
+    refreshRow(id);
+    return true;
+  }
+
+  function mark(id, target) {
+    if (id === undefined) return;
+    const previous = entry(state, index[id].key)[0];
+    setState(id, previous === target ? 3 : target, Date.now());
+    deferSave();
+    if (prefs.hideKnown && tab === 'all' && (target === 1 || previous === 1)) {
+      const wasRunning = running;
+      rebuild({ preserve: true, keepDetail: true });
+      if (wasRunning) toggleAuto();
+    } else updateProgress();
+    if (detailId === id) updateDetailMarks();
+  }
+
 
   function chip(label, type, key, on) {
     return '<button class="chip' + (on ? ' on' : '') + '" data-' + type + '="' + esc(key) +
@@ -326,22 +366,20 @@
       esc(book.name) + ' <span>' + num(book.n) + '</span>', 'book', book.key, prefs.books.includes(book.key)
     )).join('');
     $('filters').innerHTML = filters.map(([key, label]) => chip(label, 'filter', key, !!prefs.filters[key])).join('');
-    $('extra-settings').hidden = tab === 'review';
     $('order').replaceChildren(...(tab === 'review' ? reviewOrders : orders).map(([value, title]) => new Option(title, value)));
     $('order').value = tab === 'review' ? prefs.reviewOrder : prefs.order;
     $('shuffle').hidden = tab === 'review' || prefs.order !== 'shuffle';
     $('masks').innerHTML = maskOptions.map(([i, label]) => chip(label, 'mask', i, isMasked(i))).join('');
-    $('sizes').innerHTML = sizeOptions.map(n => chip(n, 'size', n, prefs.size === n)).join('');
     $('presets').innerHTML = presets.map(([key, label]) => chip(esc(label), 'preset', key, prefs.preset === key)).join('');
     for (const button of $('layouts').querySelectorAll('button')) button.setAttribute('aria-pressed', button.dataset.layout === prefs.layout);
     $('flip-miss').checked = prefs.flipMiss;
-    $('lookup-filter').hidden = tab !== 'lookup';
-    $('lookup-status').value = lookupStatus;
-    $('workspace').classList.toggle('lookup', tab === 'lookup');
+    $('hide-known').checked = prefs.hideKnown;
     $('help').hidden = helpDismissed;
     $('speed').value = prefs.speed;
     $('voice').checked = prefs.voice;
     $('voice-mobile').checked = prefs.voice;
+    study.classList.toggle('grid-layout', prefs.layout === 'grid');
+    $('table-head').hidden = prefs.layout === 'grid';
     study.classList.toggle('show-syn', prefs.preset === 'syn');
     updateAutoControls();
   }
@@ -366,28 +404,306 @@
     return [W, R, M].find(field => word[field] && (!isMasked(field) || field === W && kanaOnly(word)));
   }
 
+
+  const badges = index.map(({ i, exams }) => exams ? '<span class="word-badge exam-badge" title="' + esc(
+    [...new Set(words[i][DE].filter(item => item[3] === 'a').map(item => data.exams[item[0]] || item[0]))].join(', ')
+  ) + '">đề</span>' : '');
+  const missBadge = '<span class="word-badge miss-badge" hidden></span>';
+  const actionsHTML = wordActions();
+
   function bodyHTML(id) {
     const word = words[id];
     const open = revealed.has(id) || autoReveal === id;
-    const badge = tested(word) ? '<span class="word-badge exam-badge" title="' + esc(
-      [...new Set(word[DE].filter(item => item[3] === 'a').map(item => data.exams[item[0]] || item[0]))].join(', ')
-    ) + '">đề</span>' : '';
-    const miss = '<span class="word-badge miss-badge" hidden></span>';
     if (prefs.layout === 'table') {
-      return '<span class="term-wrap">' + cell(word, W, 'term ja', open) + badge + miss + '</span>' +
+      return '<span class="term-wrap">' + cell(word, W, 'term ja', open) + badges[id] + missBadge + '</span>' +
         cell(word, R, 'reading ja', open) + cell(word, HV, 'hv muted small', open) +
-        cell(word, M, 'meaning', open) + cell(word, SYN, 'syn-col ja', open, ' title="' + esc(word[SYN]) + '"') + wordActions();
+        cell(word, M, 'meaning', open) + cell(word, SYN, 'syn-col ja', true) + actionsHTML;
     }
-    const face = faceField(word);
+    const face = open ? W : faceField(word);
     const front = face === undefined ? '<span class="mask">□□□□</span>' :
       cell(word, face, face === M ? 'meaning' : 'term ja', true);
-    const rest = [[W, 'ja'], [R, 'ja'], [HV, 'small muted'], [M, 'meaning'], [SYN, 'ja']]
-      .filter(([field]) => field !== face && word[field] && !(field === R && word[R] === word[W]) &&
-        (field !== SYN || prefs.preset === 'syn'))
-      .map(([field, cls]) => cell(word, field, cls, true)).join('');
-    return '<span>' + front + miss + '</span>' + badge + (expanded.has(id) ? '<div class="grid-fields">' + rest +
-      '</div>' + wordActions() : '');
+    return '<span class="grid-front">' + front + missBadge + '</span>' + (open ?
+      '<span class="grid-fields">' + cell(word, R, 'reading ja', true) + cell(word, M, 'meaning', true) + '</span>' : '') +
+      '<button class="grid-detail" data-word-action="detail" aria-label="Chi tiết" title="Chi tiết">▾</button>';
   }
+
+  function refreshRow(id) {
+    const row = rowNodes.get(id);
+    if (!row) return;
+    const [status, misses] = entry(state, index[id].key);
+    row.dataset.state = status;
+    row.classList.toggle('focused', id === focusId);
+    const badge = row.querySelector('.miss-badge');
+    badge.hidden = status !== 2 || misses < 2;
+    if (!badge.hidden) badge.textContent = '×' + num(misses);
+    row.querySelector('[data-word-action="detail"]').setAttribute('aria-expanded', String(id === detailId));
+    row.querySelector('[data-word-action="known"]')?.setAttribute('aria-pressed', String(status === 1));
+    row.querySelector('[data-word-action="toggle"]')?.setAttribute('aria-pressed', String(status === 2));
+  }
+
+  function refreshBody(id) {
+    const row = rowNodes.get(id);
+    if (!row) return;
+    row.firstElementChild.innerHTML = bodyHTML(id);
+    refreshRow(id);
+  }
+
+  function createGroup(n) {
+    const group = document.createElement('div');
+    group.className = 'virtual-row';
+    group.style.transform = 'translateY(' + n * height + 'px)';
+    const first = n * columns;
+    const fragment = document.createDocumentFragment();
+    for (let i = first; i < Math.min(first + columns, shown.length); i++) {
+      const id = shown[i], row = document.createElement('article');
+      row.className = 'word swipe';
+      row.dataset.id = id;
+      row.dataset.index = i;
+      row.innerHTML = '<div class="word-body' + (prefs.layout === 'table' ? ' row-columns' : '') + '">' +
+        bodyHTML(id) + '</div><span class="swipe-feedback" aria-hidden="true"></span>';
+      rowNodes.set(id, row);
+      refreshRow(id);
+      fragment.append(row);
+    }
+    group.append(fragment);
+    groupNodes.set(n, group);
+    return group;
+  }
+
+  function clearRows() {
+    rowNodes.clear();
+    groupNodes.clear();
+    renderedRange = [0, 0];
+    spacer.replaceChildren();
+  }
+
+  function renderWindow(top) {
+    const total = Math.ceil(shown.length / columns);
+    const buffer = columns === 1 ? 30 : Math.max(1, Math.floor((120 / columns - Math.ceil(viewport / height) - 1) / 2));
+    const [start, end] = virtualWindow(top, height, viewport, total, buffer);
+    const [oldStart, oldEnd] = renderedRange;
+    if (start === oldStart && end === oldEnd) return;
+    for (const [n, group] of groupNodes) {
+      if (n >= start && n < end) continue;
+      for (const row of group.children) rowNodes.delete(Number(row.dataset.id));
+      group.remove();
+      groupNodes.delete(n);
+    }
+    const before = document.createDocumentFragment(), after = document.createDocumentFragment();
+    for (let n = start; n < Math.min(end, oldStart); n++) before.append(createGroup(n));
+    for (let n = Math.max(start, oldEnd); n < end; n++) after.append(createGroup(n));
+    spacer.prepend(before);
+    spacer.append(after);
+    renderedRange = [start, end];
+  }
+
+  function updateRail(top, first) {
+    const fast = $('fast');
+    const travel = Math.max(0, railHeight - 30);
+    const y = maxScroll ? Math.round(top / maxScroll * travel) : 0;
+    $('fast-thumb').style.transform = 'translateY(' + y + 'px)';
+    const value = String(shown.length ? first + 1 : 1);
+    if (fast.getAttribute('aria-valuenow') !== value) fast.setAttribute('aria-valuenow', value);
+  }
+
+  function requestFrame() {
+    if (!frame) frame = requestAnimationFrame(updateFrame);
+  }
+
+  function updateFrame(now) {
+    frame = 0;
+    if (running) advance(now);
+    renderScroll();
+    if (running) {
+      if (autoTop >= maxScroll) endTime ??= now;
+      else endTime = undefined;
+      if (endTime !== undefined && now - endTime >= prefs.speed * 1000) stopAuto();
+      else requestFrame();
+    }
+  }
+
+  function renderScroll(track = true) {
+    const top = list.scrollTop;
+    const first = firstIndex(top);
+    if (keyboardLine?.top !== top) keyboardLine = undefined;
+    const line = keyboardLine ? Math.round(keyboardLine.row * height - top + height / 2) : offset;
+    if (line !== lineY) {
+      $('reading-line').style.top = line + 'px';
+      lineY = line;
+    }
+    const nextRow = shown.length ? Math.min(Math.ceil(shown.length / columns) - 1, Math.floor((top + line) / height)) : -1;
+    const previousRow = focusRow;
+    const previousId = focusId;
+    focusRow = nextRow;
+    focusId = nextRow < 0 ? undefined : shown[Math.min(shown.length - 1, nextRow * columns + gridColumn)];
+    if (track && nextRow >= 0 && nextRow !== previousRow) {
+      const from = previousRow < 0 ? (top === 0 ? 0 : nextRow) : previousRow;
+      const now = Date.now();
+      let changed = false;
+      for (let i = Math.min(from, nextRow) * columns; i < Math.min(shown.length, (Math.max(from, nextRow) + 1) * columns); i++) {
+        const id = shown[i];
+        if (!state[index[id].key]) changed = setState(id, 3, now) || changed;
+      }
+      if (changed) {
+        updateProgress(first);
+        deferSave();
+      }
+    }
+    if (previousId !== focusId) {
+      refreshRow(previousId);
+      refreshRow(focusId);
+    }
+    renderWindow(top);
+    updateStatus(first);
+    updateRail(top, first);
+    remember(first);
+  }
+
+  function geometry() {
+    const grid = prefs.layout === 'grid';
+    const width = list.clientWidth;
+    height = grid ? 76 : phone.matches ? prefs.preset === 'syn' ? 82 : 64 : 40;
+    columns = grid ? compact.matches && width < 600 ? 4 : Math.max(4, Math.min(9, Math.round(width / 125))) : 1;
+    viewport = list.clientHeight;
+    const box = list.getBoundingClientRect();
+    const top = box.top;
+    const barBottom = topbar.getBoundingClientRect().bottom;
+    const totalRows = Math.ceil(shown.length / columns);
+    const content = totalRows * height;
+    const desired = Math.round(barBottom + (top + viewport - barBottom) * .35 - top);
+    const shortLimit = Math.floor((totalRows - 1) / 2) * height;
+    offset = Math.max(0, Math.min(viewport - 1, desired, content <= viewport ? shortLimit : Infinity));
+    railHeight = box.height;
+    // A short tail lets the final word reach the reading line.
+    const tail = totalRows > 1 ? Math.max(0, viewport - offset - height) : 0;
+    const total = content + tail;
+    maxScroll = Math.max(0, total - viewport);
+    spacer.style.height = content + 'px';
+    list.style.setProperty('--tail', tail + 'px');
+    list.style.setProperty('--row-height', height + 'px');
+    list.style.setProperty('--columns', columns);
+    $('reading-line').hidden = !shown.length;
+    $('fast').hidden = !maxScroll;
+    $('fast').setAttribute('aria-valuemax', String(shown.length || 1));
+  }
+
+  function reflow(first = firstIndex()) {
+    const oldHeight = height, oldColumns = columns;
+    keyboardLine = undefined;
+    geometry();
+    if (oldHeight !== height || oldColumns !== columns) {
+      clearRows();
+      jumpTo(first, 'top', false);
+    } else {
+      renderScroll(false);
+    }
+  }
+
+  function jumpTo(i, align = 'top', track = true) {
+    if (!shown.length) return;
+    const row = Math.floor(Math.max(0, Math.min(i, shown.length - 1)) / columns);
+    const destination = row * height - (align === 'line' ? offset : 0);
+    const oldFocus = focusId;
+    if (align !== 'line' || !track) focusRow = -1;
+    list.scrollTop = destination;
+    trackingScroll = list.scrollTop;
+    keyboardLine = align === 'line' && track && destination < 0 ? { row, top: trackingScroll } : undefined;
+    renderScroll(track);
+    refreshRow(oldFocus);
+  }
+
+  function rebuild({ preserve = false, initial = false, keepDetail = false } = {}) {
+    const first = firstIndex(), anchor = shown[first];
+    if (!preserve) remember();
+    stopAuto();
+    if (!keepDetail) closeDetail();
+    revealed.clear();
+    listKey = signature();
+    shown = queueFor();
+    list.dataset.total = shown.length;
+    $('jump-number').max = shown.length || 1;
+    $('empty').hidden = !!shown.length;
+    clearRows();
+    geometry();
+    const position = positions[listKey];
+    const restored = preserve ? shown.indexOf(anchor) : position ? shown.findIndex(id => index[id].key === position.key) : -1;
+    const i = Math.min(Math.max(0, shown.length - 1), restored >= 0 ? restored : preserve ? first : position?.i || 0);
+    focusRow = -1;
+    gridColumn = 0;
+    list.scrollTop = 0;
+    if (shown.length) jumpTo(i, 'top', !i && initial && tab === 'all' && !query);
+    else renderScroll(false);
+    $('resume').hidden = !(initial && shown.length && i > 0);
+    if (!$('resume').hidden) {
+      $('resume-label').textContent = 'Tiếp tục từ #' + num(i + 1) + ' · ' + words[shown[i]][W];
+      reflow(i);
+      jumpTo(i, 'top', false);
+    }
+    updateAutoControls();
+    updateProgress();
+  }
+
+  function flip(id) {
+    const word = words[id];
+    const hasMask = maskOptions.some(([field]) => isMasked(field) && word[field] &&
+      !(field === R && word[R] === word[W]) && !(field === W && kanaOnly(word)));
+    if (prefs.layout === 'table' && !hasMask) {
+      mark(id, 2);
+      return;
+    }
+    const open = revealed.has(id);
+    if (open) revealed.delete(id);
+    else revealed.add(id);
+    refreshBody(id);
+    if (!open && prefs.flipMiss && autoReveal !== id && entry(state, index[id].key)[0] !== 2) mark(id, 2);
+  }
+
+  function updateDetailMarks() {
+    const s = entry(state, index[detailId].key)[0];
+    document.querySelector('[data-action="detail-miss"]').setAttribute('aria-pressed', String(s === 2));
+    document.querySelector('[data-action="detail-known"]').setAttribute('aria-pressed', String(s === 1));
+  }
+
+  function showDetail(id) {
+    if (id === undefined) return;
+    stopAuto();
+    if (compact.matches) setSettings(false, false);
+    const previous = detailId;
+    detailId = id;
+    const word = words[id], i = shown.indexOf(id);
+    $('detail-title').textContent = word[W];
+    $('detail-reading').textContent = [word[R] === word[W] ? '' : word[R], word[HV]].filter(Boolean).join(' · ');
+    $('detail-meaning').textContent = word[M];
+    $('detail-content').innerHTML = detailHTML(id);
+    document.querySelector('[data-action="detail-prev"]').disabled = i <= 0;
+    document.querySelector('[data-action="detail-next"]').disabled = i < 0 || i >= shown.length - 1;
+    $('detail-panel').hidden = false;
+    $('detail-shade').hidden = false;
+    $('workspace').classList.add('has-detail');
+    updateDetailMarks();
+    refreshRow(previous);
+    refreshRow(id);
+  }
+
+  function closeDetail() {
+    if (detailId === undefined) return;
+    const previous = detailId;
+    detailId = undefined;
+    $('detail-panel').hidden = true;
+    $('detail-shade').hidden = true;
+    $('workspace').classList.remove('has-detail');
+    refreshRow(previous);
+  }
+
+  function moveDetail(direction) {
+    const i = shown.indexOf(detailId) + direction;
+    if (i < 0 || i >= shown.length) return;
+    const next = shown[i];
+    const top = Math.floor(i / columns) * height;
+    if (top < list.scrollTop || top + height > list.scrollTop + viewport) jumpTo(i, 'line', false);
+    showDetail(next);
+  }
+
 
   function detailHTML(id) {
     const word = words[id];
@@ -404,258 +720,6 @@
     return '<dl>' + entries.join('') + '</dl><button class="btn" data-word-action="speak" aria-label="Đọc từ">🔊 Đọc từ</button>';
   }
 
-  function visualState(id) {
-    const key = index[id].key;
-    const current = getBlock(tab);
-    if (tab === 'review' && !(key in current.marks)) return 0;
-    return entry(state, key)[0];
-  }
-
-  function refreshRow(id) {
-    const row = rowNodes.get(id);
-    if (!row) return;
-    const s = visualState(id);
-    row.dataset.state = s;
-    const misses = entry(state, index[id].key)[1];
-    const badge = row.querySelector('.miss-badge');
-    badge.hidden = s !== 2 || misses < 2;
-    badge.textContent = '×' + num(misses);
-    row.querySelector('[data-word-action="toggle"]')?.setAttribute('aria-pressed', String(s === 2));
-  }
-
-  function refreshBody(id) {
-    const row = rowNodes.get(id);
-    if (!row) return;
-    row.classList.toggle('open-grid', expanded.has(id));
-    row.querySelector('.word-body').innerHTML = bodyHTML(id);
-    row.querySelector('[data-word-action="detail"]')?.setAttribute('aria-expanded', String(details.has(id)));
-    refreshRow(id);
-  }
-
-  function renderList() {
-    if (tab === 'lookup') {
-      lookupRows = queueFor(tab);
-      const lastPage = Math.max(0, Math.ceil(lookupRows.length / prefs.size) - 1);
-      lookupPage = Math.min(lookupPage, lastPage);
-      shown = lookupRows.slice(lookupPage * prefs.size, (lookupPage + 1) * prefs.size);
-      $('block-title').textContent = 'Tra cứu từ vựng';
-      $('block-subtitle').textContent = num(lookupRows.length) + ' từ';
-      $('page-label').textContent = 'Trang ' + num(lookupPage + 1) + ' / ' + num(lastPage + 1);
-      $('pagination').querySelector('[data-action="prev"]').disabled = lookupPage === 0;
-      $('pagination').querySelector('[data-action="next"]').disabled = lookupPage === lastPage;
-      $('pagination').hidden = !lastPage;
-    } else {
-      const current = ensureBlock(tab);
-      shown = current.keys.map(key => byKey.get(key));
-      $('block-title').textContent = shown.length ? 'Khối ' + num(current.number) :
-        (tab === 'new' ? 'Không còn từ mới' : 'Không có từ cần ôn');
-      $('block-subtitle').textContent = '';
-      $('pagination').hidden = true;
-    }
-    const table = prefs.layout === 'table';
-    list.className = table ? 'table-list' : 'grid-list';
-    $('table-head').hidden = !table || !shown.length;
-    list.innerHTML = shown.length ? shown.map(id => '<article class="word' + (expanded.has(id) ? ' open-grid' : '') +
-      '" data-id="' + id + '"><div class="swipe"><span class="swipe-feedback" aria-hidden="true"></span><div class="word-body' +
-      (table ? ' row-columns' : '') + '">' + bodyHTML(id) + '</div></div><div class="word-detail"' +
-      (details.has(id) ? '>' + detailHTML(id) : ' hidden>') + '</div></article>').join('') :
-      '<p class="empty muted">' + (tab === 'lookup' ? 'Không tìm thấy từ phù hợp.' : 'Hãy đổi phạm vi hoặc chuyển sang tab khác.') + '</p>';
-    rowNodes = new Map([...list.querySelectorAll('.word')].map(row => [Number(row.dataset.id), row]));
-    shown.forEach(refreshRow);
-    if (shown.includes(focus)) rowNodes.get(focus).classList.add('focused');
-    $('finish').disabled = !shown.length;
-    $('undo').disabled = !undo;
-    updateProgress();
-    updateAutoControls();
-  }
-
-  function resetView(scroll = false) {
-    stopAuto();
-    if (scroll) lookupCounted.clear();
-    focus = -1;
-    revealed.clear();
-    details.clear();
-    expanded.clear();
-    renderList();
-    if (scroll) window.scrollTo(0, 0);
-  }
-
-  function recordState(key, value) {
-    const old = entry(state, key)[0];
-    if (old !== value?.[0]) {
-      count[old]--;
-      count[value?.[0] || 0]++;
-    }
-    if (value) state[key] = value;
-    else delete state[key];
-  }
-
-  function mark(id, action) {
-    const key = index[id].key;
-    const current = tab === 'lookup' ? null : getBlock(tab);
-    const [s, miss] = entry(state, key);
-    const red = visualState(id) === 2;
-    const now = Date.now();
-    if (action === 'toggle' && red) {
-      if (current) {
-        const [before, priorMiss, priorTime] = current.marks[key]?.before || [s, miss, now];
-        recordState(key, before ? [before, Math.max(priorMiss, miss), priorTime] : null);
-        delete current.marks[key];
-      } else {
-        recordState(key, [1, miss, now]);
-      }
-    } else {
-      const next = action === 'known' ? 1 : 2;
-      if (current && !current.marks[key]) current.marks[key] = { before: entry(state, key).slice() };
-      const counted = current ? current.counted[key] : lookupCounted.get(key);
-      const nextMiss = next === 2 && !counted ? miss + 1 : Math.max(miss, counted || 0);
-      if (current) {
-        if (next === 2) current.counted[key] = nextMiss;
-        current.marks[key].applied = next;
-      } else if (next === 2) lookupCounted.set(key, nextMiss);
-      recordState(key, [next, nextMiss, now]);
-    }
-    if (current) {
-      current.dirty = true;
-      saveBlocks();
-    }
-    save('st', state);
-    refreshRow(id);
-    updateProgress();
-  }
-
-  function finish() {
-    if (tab === 'lookup' || !shown.length) return;
-    const current = getBlock(tab);
-    const now = Date.now(), today = dayKey(new Date(now));
-    const before = Object.fromEntries(current.keys.map(key => [key, state[key] || null]));
-    undo = { tab, block: current, before, today, priorLog: log[today] || null };
-    const daily = { ...(log[today] || { q: 0, o: 0 }) };
-    daily[tab === 'new' ? 'q' : 'o'] += current.keys.length;
-    log[today] = daily;
-    for (const key of current.keys) {
-      const [s, miss] = entry(state, key);
-      state[key] = [current.marks[key]?.applied === 2 && s === 2 ? 2 : 1, Math.max(miss, current.counted[key] || 0), now];
-    }
-    const prior = tab === 'review' ? { ...current, visited: [...new Set([...current.visited, ...current.keys])] } : current;
-    block[tab] = buildBlock(tab, prior, true);
-    save('st', state);
-    save('log', log);
-    save('undo', undo);
-    saveBlocks();
-    recalcScope();
-    resetView(true);
-  }
-
-  function restore() {
-    if (!undo) return;
-    if (Object.values(block || {}).some(item => item.dirty) &&
-        !window.confirm('Khôi phục lần Xong khối gần nhất? Các từ trùng với khối đã xong sẽ trở về trạng thái trước đó.')) return;
-    for (const [key, value] of Object.entries(undo.before)) {
-      if (value) state[key] = value;
-      else delete state[key];
-    }
-    if (undo.priorLog) log[undo.today] = undo.priorLog;
-    else delete log[undo.today];
-    tab = undo.tab;
-    if (undo.block.scope === scopeSignature(tab) && undo.block.keys.every(key => byKey.has(key))) block[tab] = undo.block;
-    else delete block[tab];
-    undo = null;
-    save('st', state);
-    save('log', log);
-    save('undo', null);
-    save('tab', tab);
-    saveBlocks();
-    recalcScope();
-    renderControls();
-    resetView(true);
-  }
-
-  function switchTab(next, scroll = true) {
-    if (next === tab) return;
-    tab = next;
-    save('tab', tab);
-    lookupPage = 0;
-    renderControls();
-    resetView(scroll);
-  }
-
-  function changeScope(affected, apply) {
-    if (affected.some(mode => getBlock(mode)?.dirty) &&
-        !window.confirm('Dựng lại khối đang dở? Các dấu đã lưu vẫn được giữ.')) {
-      $('order').value = tab === 'review' ? prefs.reviewOrder : prefs.order;
-      return;
-    }
-    apply();
-    for (const mode of affected) if (block) delete block[mode];
-    save('prefs', prefs);
-    saveBlocks();
-    lookupPage = 0;
-    recalcScope();
-    renderControls();
-    resetView(true);
-  }
-
-  function applyMasks() {
-    revealed.clear();
-    save('prefs', prefs);
-    renderControls();
-    renderList();
-  }
-
-  function flip(id) {
-    if (prefs.layout === 'grid') {
-      if (expanded.delete(id)) {
-        if (details.has(id)) toggleDetail(id);
-      } else {
-        expanded.add(id);
-        if (prefs.flipMiss) mark(id, 'miss');
-      }
-      refreshBody(id);
-      return;
-    }
-    const word = words[id];
-    const hasMask = maskOptions.some(([field]) => isMasked(field) && word[field] &&
-      !(field === R && word[R] === word[W]) && !(field === W && kanaOnly(word)));
-    if (!hasMask) {
-      mark(id, 'toggle');
-    } else if (revealed.delete(id)) {
-      refreshBody(id);
-    } else {
-      revealed.add(id);
-      if (prefs.flipMiss) mark(id, 'miss');
-      refreshBody(id);
-    }
-  }
-
-  function toggleDetail(id) {
-    if (!rowNodes.has(id)) return;
-    const open = !details.delete(id);
-    if (open) {
-      details.add(id);
-      if (prefs.layout === 'grid' && !expanded.has(id)) {
-        expanded.add(id);
-        refreshBody(id);
-      }
-    }
-    const row = rowNodes.get(id);
-    const panel = row.querySelector('.word-detail');
-    panel.hidden = !open;
-    panel.innerHTML = open ? detailHTML(id) : '';
-    row.querySelector('[data-word-action="detail"]')?.setAttribute('aria-expanded', String(open));
-  }
-
-  function setFocus(id, scroll = false) {
-    rowNodes.get(focus)?.classList.remove('focused');
-    focus = id;
-    const row = rowNodes.get(id);
-    if (!row) return;
-    row.classList.add('focused');
-    if (scroll) {
-      const target = window.scrollY + row.getBoundingClientRect().top - window.innerHeight * .35;
-      window.scrollTo({ top: Math.max(0, target), behavior: reduced.matches ? 'auto' : 'smooth' });
-    }
-  }
 
   function updateVoice() {
     jaVoice = window.speechSynthesis?.getVoices().find(voice => /^ja(?:[-_]|$)/i.test(voice.lang)) || null;
@@ -674,159 +738,180 @@
     window.speechSynthesis.speak(phrase);
   }
 
+
   function updateAutoControls() {
-    const autoAvailable = prefs.layout === 'table' && !!shown.length;
-    const running = autoMode === 'running';
-    $('auto-controls').hidden = !autoAvailable;
-    $('play-top').hidden = !autoAvailable;
+    const available = prefs.layout === 'table' && !!shown.length;
+    $('auto-controls').hidden = !available;
     $('quick-miss').hidden = !running;
-    for (const button of [$('play'), $('play-top')]) {
-      button.textContent = running ? '⏸' : '▶';
-      button.setAttribute('aria-label', running ? 'Tạm dừng trượt' : 'Trượt tự động');
-    }
+    $('play').textContent = running ? '⏸' : '▶';
+    $('play').setAttribute('aria-label', running ? 'Tạm dừng trượt' : 'Trượt tự động');
     $('voice-option').hidden = !jaVoice;
     $('voice-mobile-option').hidden = !jaVoice;
-    $('finish').classList.toggle('ready', autoDone);
-    $('finish').hidden = tab === 'lookup';
-    $('undo').hidden = tab === 'lookup';
-    $('bottom-actions').hidden = tab === 'lookup' && !autoAvailable;
-    $('workspace').classList.toggle('lookup-grid', tab === 'lookup' && !autoAvailable);
   }
 
-  function clearAutoTimers() {
-    clearTimeout(nextTimer);
-    clearTimeout(revealTimer);
-  }
-
-  function clearAutoReveal() {
-    const previous = autoReveal;
-    autoReveal = null;
-    if (previous !== null && !revealed.has(previous)) refreshBody(previous);
-  }
-
-  function stopAuto(done = false) {
-    clearAutoTimers();
-    if (autoMode !== 'off' && prefs.voice) window.speechSynthesis?.cancel();
-    autoMode = 'off';
-    autoDone = done;
-    autoAt = -1;
-    clearAutoReveal();
+  function stopAuto(resume = false) {
+    if (!running && paused === resume) return;
+    running = false;
+    paused = resume;
+    previousTime = stepTime = endTime = undefined;
+    const old = autoReveal;
+    autoReveal = undefined;
+    refreshBody(old);
     updateAutoControls();
-  }
-
-  function runAuto(i) {
-    clearAutoTimers();
-    clearAutoReveal();
-    if (i >= shown.length) {
-      stopAuto(true);
-      return;
-    }
-    autoMode = 'running';
-    autoDone = false;
-    autoAt = i;
-    const id = shown[i];
-    setFocus(id, true);
-    updateAutoControls();
-    const duration = prefs.speed * 1000;
-    revealTimer = setTimeout(() => {
-      autoReveal = id;
-      refreshBody(id);
-      if (prefs.voice) speak(id, true);
-    }, prefs.mask ? duration * .6 : 0);
-    nextTimer = setTimeout(() => runAuto(i + 1), duration);
   }
 
   function toggleAuto() {
-    if (prefs.layout !== 'table' || !shown.length) return;
-    if (autoMode === 'running') {
-      clearAutoTimers();
-      if (prefs.voice) window.speechSynthesis?.cancel();
-      autoMode = 'paused';
-      updateAutoControls();
-    } else {
-      const start = autoMode === 'paused' ? autoAt : autoDone ? 0 : Math.max(0, shown.indexOf(focus));
-      runAuto(start);
+    if (running) {
+      stopAuto(true);
+      return;
+    }
+    if (!shown.length || prefs.layout !== 'table' || (maxScroll > 0 && list.scrollTop >= maxScroll)) return;
+    keyboardLine = undefined;
+    renderScroll();
+    running = true;
+    paused = false;
+    autoTop = list.scrollTop;
+    previousTime = stepTime = endTime = undefined;
+    updateAutoControls();
+    requestFrame();
+  }
+
+  function advance(now) {
+    if (previousTime !== undefined) {
+      const elapsed = Math.min(50, now - previousTime);
+      autoTop = Math.min(maxScroll, autoTop + elapsed * height / (prefs.speed * 1000));
+      list.scrollTop = autoTop;
+      trackingScroll = list.scrollTop;
+    }
+    previousTime = now;
+    const next = Math.min(shown.length - 1, Math.floor((list.scrollTop + offset) / height));
+    const id = shown[next];
+    if (id !== focusId || stepTime === undefined) {
+      stepTime = now;
+      const old = autoReveal;
+      autoReveal = undefined;
+      refreshBody(old);
+      if (prefs.voice) speak(id, true);
+    } else if (autoReveal === undefined && now - stepTime >= prefs.speed * 600) {
+      autoReveal = id;
+      refreshBody(id);
     }
   }
 
   function changeSpeed(speed) {
+    if (!speeds.includes(speed)) return;
     prefs.speed = speed;
     $('speed').value = speed;
     save('prefs', prefs);
-    if (autoMode === 'running') runAuto(autoAt);
   }
 
-  let gesture = null, ignoreClickUntil = 0;
+  list.addEventListener('scroll', () => {
+    if (running && list.scrollTop !== trackingScroll) stopAuto(true);
+    requestFrame();
+  }, { passive: true });
+  list.addEventListener('wheel', () => { if (running) stopAuto(true); }, { passive: true });
+
+  let swipe, suppressClickUntil = 0;
   list.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'touch' || event.target.closest('button, a') || !event.isPrimary) return;
-    const swipe = event.target.closest('.swipe');
-    if (!swipe) return;
-    gesture = { pointerId: event.pointerId, swipe, x: event.clientX, y: event.clientY, axis: null };
+    if (event.pointerType === 'mouse' || event.target.closest('button')) return;
+    const row = event.target.closest('.word');
+    if (row) swipe = { row, pointer: event.pointerId, x: event.clientX, y: event.clientY, active: false };
   });
   list.addEventListener('pointermove', event => {
-    if (!gesture || event.pointerId !== gesture.pointerId) return;
-    const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
-    if (!gesture.axis && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
-      gesture.axis = 'x';
-      gesture.swipe.setPointerCapture(event.pointerId);
-    } else if (!gesture.axis && Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
-      gesture.axis = 'y';
+    if (!swipe || event.pointerId !== swipe.pointer) return;
+    const dx = event.clientX - swipe.x, dy = event.clientY - swipe.y;
+    if (!swipe.active && (Math.abs(dx) <= 10 || Math.abs(dx) <= Math.abs(dy))) {
+      if (running && Math.abs(dy) > 10) stopAuto(true);
+      return;
     }
-    if (gesture.axis !== 'x') return;
-    gesture.swipe.dataset.swipe = dx < 0 ? 'miss' : 'known';
-    gesture.swipe.firstElementChild.textContent = dx < 0 ? '✗' : '✓';
-    gesture.swipe.lastElementChild.style.transform = 'translateX(' + dx + 'px)';
+    swipe.active = true;
+    swipe.row.dataset.swipe = dx < 0 ? 'miss' : 'known';
+    swipe.row.lastElementChild.textContent = dx < 0 ? '✗' : '✓';
+    swipe.row.firstElementChild.style.transform = 'translateX(' + Math.max(-85, Math.min(85, dx)) + 'px)';
   });
   function endSwipe(event) {
-    if (!gesture || event.pointerId !== gesture.pointerId) return;
-    const { swipe, x, axis } = gesture;
-    gesture = null;
-    if (axis !== 'x') return;
-    delete swipe.dataset.swipe;
-    swipe.lastElementChild.style.transform = '';
-    ignoreClickUntil = performance.now() + 350;
+    if (!swipe || event.pointerId !== swipe.pointer) return;
+    const { row, active, x } = swipe;
     const dx = event.clientX - x;
-    if (event.type !== 'pointerup' || Math.abs(dx) < Math.min(70, swipe.offsetWidth * .25)) return;
-    const id = Number(swipe.closest('.word').dataset.id);
-    if (autoMode === 'off') setFocus(id);
-    mark(id, dx < 0 ? 'miss' : 'known');
-    navigator.vibrate?.(10);
+    delete row.dataset.swipe;
+    row.firstElementChild.style.transform = '';
+    swipe = undefined;
+    if (!active || event.type === 'pointercancel') return;
+    suppressClickUntil = performance.now() + 300;
+    if (Math.abs(dx) >= Math.min(70, row.offsetWidth * .25)) {
+      if (running) stopAuto(true);
+      mark(Number(row.dataset.id), dx < 0 ? 2 : 1);
+      try { navigator.vibrate?.(10); } catch (error) {}
+    }
   }
   list.addEventListener('pointerup', endSwipe);
   list.addEventListener('pointercancel', endSwipe);
   list.addEventListener('click', event => {
-    if (performance.now() < ignoreClickUntil || event.target.closest('a')) return;
+    if (performance.now() < suppressClickUntil) return;
     const row = event.target.closest('.word');
-    if (!row) return;
-    const id = Number(row.dataset.id);
-    const action = event.target.closest('[data-word-action]')?.dataset.wordAction;
-    if (action === 'speak') { speak(id); return; }
-    if (action === 'detail') {
-      if (autoMode === 'off') setFocus(id);
-      toggleDetail(id);
+    const action = event.target.closest('button')?.dataset.wordAction;
+    if (running && !action) {
+      stopAuto(true);
       return;
     }
-    if (action) {
-      if (autoMode === 'off') setFocus(id);
-      mark(id, action);
-    } else if (autoMode !== 'off') {
+    if (paused && !action) {
       toggleAuto();
-    } else if (event.target.closest('.word-body')) {
-      setFocus(id);
-      flip(id);
+      return;
     }
+    if (!row) return;
+    const id = Number(row.dataset.id);
+    if (action === 'detail') showDetail(id);
+    else if (action) mark(id, action === 'known' ? 1 : 2);
+    else flip(id);
   });
 
-  function setSettings(open) {
+  const fast = $('fast'), bubble = $('fast-bubble');
+  let drag;
+  function fastMove(event) {
+    if (drag?.pointer !== event.pointerId) return;
+    const ratio = Math.max(0, Math.min(1, (event.clientY - drag.top - 15) / Math.max(1, railHeight - 30)));
+    const i = Math.round(ratio * (shown.length - 1));
+    jumpTo(i, 'top', false);
+    bubble.textContent = '#' + num(i + 1) + ' · ' + words[shown[i]][W];
+    bubble.style.top = Math.max(16, Math.min(railHeight - 16, event.clientY - drag.top)) + 'px';
+  }
+  fast.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    if (running) stopAuto(true);
+    drag = { pointer: event.pointerId, top: fast.getBoundingClientRect().top };
+    fast.setPointerCapture(event.pointerId);
+    bubble.hidden = false;
+    fastMove(event);
+  });
+  fast.addEventListener('pointermove', fastMove);
+  fast.addEventListener('lostpointercapture', () => {
+    drag = undefined;
+    bubble.hidden = true;
+  });
+  fast.addEventListener('keydown', event => {
+    const first = firstIndex();
+    const next = { Home: 0, End: shown.length - 1, ArrowUp: first - columns, ArrowDown: first + columns,
+      PageUp: first - Math.floor(viewport / height) * columns, PageDown: first + Math.floor(viewport / height) * columns };
+    if (!(event.key in next)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    stopAuto();
+    jumpTo(next[event.key], 'top', false);
+  });
+
+  function setSettings(open, focus = true) {
+    if (open) {
+      stopAuto();
+      closeDetail();
+    }
     $('settings').classList.toggle('open', open);
     $('settings-shade').hidden = !open;
     $('settings-toggle').setAttribute('aria-expanded', String(open));
-    document.body.classList.toggle('settings-open', open);
-    if (compact.matches) (open ? $('settings-close') : $('settings-toggle')).focus({ preventScroll: true });
+    if (compact.matches && focus) (open ? $('settings-close') : $('settings-toggle')).focus({ preventScroll: true });
   }
 
   function setSearch(open) {
-    document.querySelector('.topbar').classList.toggle('search-open', open);
+    topbar.classList.toggle('search-open', open);
     $('search-toggle').setAttribute('aria-expanded', String(open));
     if (open) $('search').focus();
     else {
@@ -836,11 +921,12 @@
   }
 
   function searchNow() {
-    query = $('search').value;
-    lookupPage = 0;
-    if (tab === 'lookup') resetView(true);
-    else switchTab('lookup');
+    const next = $('search').value.trim();
+    if (next === query) return;
+    query = next;
+    rebuild();
   }
+
 
   function clearImportHash() {
     if (location.hash.startsWith('#nhap=')) {
@@ -851,6 +937,7 @@
 
   let modalCleanup = null;
   function modal(title, html, cleanup = null) {
+    stopAuto();
     modalCleanup = cleanup;
     $('dialog-title').textContent = title;
     $('dialog-body').innerHTML = html;
@@ -869,13 +956,10 @@
       const mode = event.target.dataset.import;
       if (!mode) return;
       state = mode === 'merge' ? merge(state, incoming, Date.now()) : incoming;
-      block = null;
-      undo = null;
       save('st', state);
-      saveBlocks();
-      save('undo', null);
+      flush();
       recalcScope();
-      resetView(true);
+      rebuild({ preserve: true });
       dialog.close();
       notify('Đã nhập tiến độ.');
     };
@@ -950,7 +1034,7 @@
 
   function showKeys() {
     const commands = [['↓ / J, ↑ / K', 'Di chuyển tiêu điểm'], ['Space', 'Lật từ hoặc tạm dừng / chạy tiếp'],
-      ['X / 2', 'Đánh chưa thuộc'], ['D / 1', 'Đánh thuộc'], ['Enter', 'Mở chi tiết'], ['N', 'Xong khối'],
+      ['X / 2', 'Đánh chưa thuộc'], ['D / 1', 'Đánh thuộc'], ['Enter', 'Mở chi tiết'], ['G', 'Nhảy tới số thứ tự'],
       ['A', 'Bật / tắt trượt tự động'], ['[ / ]', 'Đổi tốc độ'], ['/', 'Tìm từ'], ['Esc', 'Đóng']];
     modal('Phím tắt', '<dl>' + commands.map(([key, label]) => '<dt><kbd class="kbd">' + esc(key) +
       '</kbd></dt><dd>' + label + '</dd>').join('') + '</dl>');
@@ -965,90 +1049,133 @@
     }
   }
 
-  let helpDismissed = !!load('help', false);
+  function changeList(apply) {
+    apply();
+    save('prefs', prefs);
+    renderControls();
+    recalcScope();
+    rebuild();
+  }
+
+  function applyMasks() {
+    stopAuto();
+    revealed.clear();
+    save('prefs', prefs);
+    renderControls();
+    reflow();
+    for (const id of rowNodes.keys()) refreshBody(id);
+  }
+
+  function goTop() {
+    stopAuto();
+    $('resume').hidden = true;
+    reflow(0);
+    jumpTo(0, 'top', false);
+  }
+
   const actions = {
-    theme: toggleTheme, shortcuts: showKeys, finish, undo: restore, auto: toggleAuto,
-    'auto-miss': () => { if (focus !== -1) mark(focus, 'miss'); },
-    shuffle: () => changeScope(['new'], () => {
+    top: goTop,
+    auto: toggleAuto,
+    'auto-miss': () => mark(focusId, 2),
+    'hide-help': () => {
+      helpDismissed = true;
+      $('help').hidden = true;
+      save('help2', true);
+    },
+    shuffle: () => changeList(() => {
       seed = (seed + 1) >>> 0;
       ranks = randomOrder(seed, words.length);
       save('seed', seed);
     }),
-    'hide-help': () => { helpDismissed = true; $('help').hidden = true; save('help', true); },
-    prev: () => { lookupPage--; resetView(true); },
-    next: () => { lookupPage++; resetView(true); },
-    'export-link': exportLink, copy: copyLink,
-    share: async () => {
-      try { await navigator.share({ title: 'Tiến độ Từ vựng N2', url: $('transfer-link').value }); }
-      catch (error) { if (error.name !== 'AbortError') copyLink(); }
-    },
-    backup, file: () => $('backup-input').click(), print: printWords,
+    'detail-close': closeDetail,
+    'detail-prev': () => moveDetail(-1),
+    'detail-next': () => moveDetail(1),
+    'detail-miss': () => mark(detailId, 2),
+    'detail-known': () => mark(detailId, 1),
+    theme: toggleTheme,
+    shortcuts: showKeys,
+    'export-link': exportLink,
+    copy: copyLink,
+    share: () => navigator.share({ title: 'Tiến độ Từ vựng N2', url: $('transfer-link').value }).catch(() => {}),
+    backup,
+    file: () => $('backup-input').click(),
+    print: printWords,
     close: () => dialog.close()
   };
 
   document.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
-    const option = button.dataset;
-    if (option.action) actions[option.action]?.();
-    if (option.tab) switchTab(option.tab);
-    if (option.book) changeScope(['new', 'review'], () => {
-      prefs.books = prefs.books.includes(option.book) ? prefs.books.filter(key => key !== option.book) : [...prefs.books, option.book];
-    });
-    if (option.filter) changeScope(['new'], () => { prefs.filters[option.filter] = !prefs.filters[option.filter]; });
-    if (option.size && Number(option.size) !== prefs.size) changeScope(['new', 'review'], () => { prefs.size = Number(option.size); });
-    if (option.mask) {
-      prefs.mask ^= 1 << Number(option.mask);
-      prefs.preset = 'custom';
-      applyMasks();
-    }
-    if (option.preset && option.preset !== prefs.preset) {
-      const preset = presets.find(item => item[0] === option.preset);
-      prefs.preset = preset[0];
-      prefs.mask = preset[2];
-      applyMasks();
-    }
-    if (option.layout && option.layout !== prefs.layout) {
-      prefs.layout = option.layout;
-      save('prefs', prefs);
+    const { action, book, filter, mask, preset, layout, tab: nextTab, wordAction } = button.dataset;
+    if (action) actions[action]?.();
+    if (wordAction === 'speak' && detailId !== undefined) speak(detailId);
+    if (nextTab && nextTab !== tab) {
+      tab = nextTab;
+      save('tab', tab);
       renderControls();
-      resetView();
+      rebuild();
+    }
+    if (book) changeList(() => {
+      prefs.books = prefs.books.includes(book) ? prefs.books.filter(key => key !== book) : [...prefs.books, book];
+    });
+    if (filter) changeList(() => { prefs.filters[filter] = !prefs.filters[filter]; });
+    if (layout && layout !== prefs.layout) {
+      prefs.layout = layout;
+      applyMasks();
+    }
+    if (mask !== undefined) {
+      prefs.mask ^= 1 << Number(mask);
+      prefs.preset = '';
+      applyMasks();
+    }
+    if (preset) {
+      prefs.preset = preset;
+      prefs.mask = presets.find(([key]) => key === preset)[2];
+      applyMasks();
     }
   });
 
-  $('order').addEventListener('change', event => {
-    const order = event.target.value;
-    const review = tab === 'review';
-    changeScope([review ? 'review' : 'new'], () => { prefs[review ? 'reviewOrder' : 'order'] = order; });
-  });
-  $('lookup-status').addEventListener('change', event => { lookupStatus = event.target.value; lookupPage = 0; resetView(true); });
+  $('order').addEventListener('change', event => changeList(() => {
+    prefs[tab === 'review' ? 'reviewOrder' : 'order'] = event.target.value;
+  }));
+  $('hide-known').addEventListener('change', event => changeList(() => { prefs.hideKnown = event.target.checked; }));
   $('speed').addEventListener('change', event => changeSpeed(Number(event.target.value)));
   $('flip-miss').addEventListener('change', event => { prefs.flipMiss = event.target.checked; save('prefs', prefs); });
   function changeVoice(event) {
     prefs.voice = event.target.checked;
-    $('voice').checked = prefs.voice;
-    $('voice-mobile').checked = prefs.voice;
-    if (!prefs.voice) window.speechSynthesis?.cancel();
+    $('voice').checked = $('voice-mobile').checked = prefs.voice;
     save('prefs', prefs);
+    if (prefs.voice && focusId !== undefined) speak(focusId, true);
   }
   $('voice').addEventListener('change', changeVoice);
   $('voice-mobile').addEventListener('change', changeVoice);
+  $('jump').addEventListener('submit', event => {
+    event.preventDefault();
+    const i = $('jump-number').valueAsNumber;
+    if (!Number.isInteger(i)) return;
+    stopAuto();
+    jumpTo(i - 1, 'top', false);
+    list.focus({ preventScroll: true });
+  });
   $('search').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(searchNow, 150); });
   $('search').addEventListener('keydown', event => {
-    if (event.key === 'Enter') {
-      clearTimeout(searchTimer);
-      searchNow();
-      setSearch(false);
-    }
+    if (event.key !== 'Escape') return;
+    event.stopPropagation();
+    $('search').value = '';
+    searchNow();
+    setSearch(false);
   });
   $('search-toggle').addEventListener('click', () => setSearch($('search-toggle').getAttribute('aria-expanded') !== 'true'));
   $('settings-toggle').addEventListener('click', () => setSettings(true));
   $('settings-close').addEventListener('click', () => setSettings(false));
   $('settings-shade').addEventListener('click', () => setSettings(false));
-  compact.addEventListener('change', event => { if (!event.matches) setSettings(false); });
+  $('detail-shade').addEventListener('click', closeDetail);
+  compact.addEventListener('change', event => {
+    if (!event.matches) setSettings(false, false);
+    if (detailId !== undefined) $('detail-shade').hidden = !event.matches;
+  });
   $('backup-input').addEventListener('change', async event => {
-    const input = event.target;
-    const file = input.files[0];
+    const input = event.target, file = input.files[0];
     if (!file) return;
     try { offerImport(cleanState(JSON.parse(await file.text()))); }
     catch (error) { modal('Không đọc được file', '<p>File phải chứa tiến độ từ bản sao lưu Từ vựng N2.</p>'); }
@@ -1056,63 +1183,64 @@
   });
 
   document.addEventListener('keydown', event => {
+    if (dialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
     const key = event.key.toLowerCase();
-    if (event.altKey || event.ctrlKey || event.metaKey || dialog.open) return;
     if (key === 'escape') {
-      if ($('settings').classList.contains('open')) setSettings(false);
-      else if (document.activeElement === $('search') || $('search-toggle').getAttribute('aria-expanded') === 'true') setSearch(false);
-      else if (details.has(focus)) toggleDetail(focus);
-      else if (expanded.has(focus)) flip(focus);
-      else if (autoMode !== 'off') stopAuto();
+      if (detailId !== undefined) closeDetail();
+      else if ($('settings').classList.contains('open')) setSettings(false);
+      else if (running) stopAuto(true);
       return;
     }
     if (event.target.closest('input, select, textarea, [contenteditable]')) return;
-    if (key === '/') { event.preventDefault(); setSearch(true); return; }
-    if (key === ' ' && autoMode !== 'off') { event.preventDefault(); toggleAuto(); return; }
+    if (key === ' ' && (running || paused) && !event.target.closest('#settings, #detail-panel')) {
+      event.preventDefault();
+      toggleAuto();
+      return;
+    }
     if (event.target.closest('button, a') && [' ', 'enter'].includes(key)) return;
-    if (['arrowdown', 'arrowup', 'j', 'k'].includes(key) && shown.length) {
+    if (['j', 'k', 'arrowdown', 'arrowup'].includes(key)) {
       event.preventDefault();
-      if (autoMode !== 'off') stopAuto();
-      const delta = key === 'arrowdown' || key === 'j' ? 1 : -1;
-      const i = shown.indexOf(focus);
-      setFocus(shown[Math.max(0, Math.min(shown.length - 1, i + delta))], true);
-    } else if (key === 'n') finish();
+      stopAuto();
+      const direction = key === 'j' || key === 'arrowdown' ? 1 : -1;
+      const next = Math.max(0, Math.min(Math.ceil(shown.length / columns) - 1, focusRow + direction));
+      jumpTo(next * columns + gridColumn, 'line');
+    } else if ((key === 'arrowleft' || key === 'arrowright') && columns > 1) {
+      event.preventDefault();
+      gridColumn = Math.min(columns - 1, Math.max(0, gridColumn + (key === 'arrowright' ? 1 : -1)));
+      renderScroll(false);
+    } else if (key === 'enter') showDetail(focusId);
+    else if (key === 'x' || key === '2') mark(focusId, 2);
+    else if (key === 'd' || key === '1') mark(focusId, 1);
     else if (key === 'a') toggleAuto();
-    else if (key === '[' || key === ']') {
-      const i = speeds.indexOf(prefs.speed) + (key === '[' ? -1 : 1);
-      changeSpeed(speeds[Math.min(speeds.length - 1, Math.max(0, i))]);
-    } else if (shown.length && [' ', 'x', '2', 'd', '1', 'enter'].includes(key)) {
+    else if (key === ' ') {
       event.preventDefault();
-      if (focus === -1) setFocus(shown[0]);
-      if (key === ' ') flip(focus);
-      else if (key === 'enter') toggleDetail(focus);
-      else mark(focus, key === 'x' || key === '2' ? 'miss' : 'known');
+      if (focusId !== undefined) flip(focusId);
+    } else if (key === '[' || key === ']') {
+      changeSpeed(speeds[Math.max(0, Math.min(speeds.length - 1, speeds.indexOf(prefs.speed) + (key === '[' ? -1 : 1)))]);
+    } else if (key === '/') {
+      event.preventDefault();
+      setSearch(true);
+    } else if (key === 'g' && !compact.matches) {
+      event.preventDefault();
+      $('jump-number').focus();
+      $('jump-number').select();
     }
   });
 
-  addEventListener('hashchange', checkImportHash);
-  window.speechSynthesis?.addEventListener('voiceschanged', updateVoice);
+  window.addEventListener('pagehide', () => {
+    remember();
+    flush();
+  });
+  const resize = new ResizeObserver(() => reflow());
 
-  if (demo === 'dark') document.documentElement.dataset.theme = 'dark';
-  if (['grid', 'luoi'].includes(demo)) prefs.layout = 'grid';
-  if (demo === 'sai') {
-    tab = 'review';
-    const sample = queueFor('new').slice(0, 65);
-    sample.forEach((id, i) => { state[index[id].key] = [2, i % 4 + 1, i]; });
-    const sampleBlock = ensureBlock(tab);
-    sample.slice(0, 7).forEach(id => {
-      sampleBlock.marks[index[id].key] = { applied: 2, before: state[index[id].key] };
-    });
-  }
-  recalcScope();
-  updateVoice();
+  $('workspace').hidden = false;
   renderControls();
-  renderList();
-  if (demo === 'chitiet' && shown.length) {
-    const best = shown.find(id => words[id][DE].length && words[id][SYN]) ?? shown.find(id => words[id][DE].length) ?? shown[0];
-    toggleDetail(best);
-    if (shown.indexOf(best) > 8) rowNodes.get(best).scrollIntoView({ block: 'center' });
-  }
-  if (demo === 'caidat') setSettings(true);
+  recalcScope();
+  rebuild({ initial: true });
+  resize.observe(list);
+  resize.observe(topbar);
+  updateVoice();
+  window.speechSynthesis?.addEventListener('voiceschanged', updateVoice);
+  window.addEventListener('hashchange', checkImportHash);
   checkImportHash();
 })();
