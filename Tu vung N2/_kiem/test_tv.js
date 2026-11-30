@@ -121,6 +121,31 @@ for (const [top, h, viewport, n, expected] of [
 assert.deepEqual(Array.from(core.virtualWindow(760, 76, 760, 100, 3)), [7, 23]);
 console.log('OK virtual window (start, partial row, middle, end, trailing space, short/empty, grid)');
 
+const uneven = core.makeTops([12.5, 100, 7.5]);
+assert.equal(Object.prototype.toString.call(uneven), '[object Float64Array]');
+assert.deepEqual(Array.from(uneven), [0, 12.5, 112.5, 120]);
+for (const [heights, y, expected] of [
+  [[], -1, -1], [[], 100, -1], [[12], -5, 0], [[12], 50, 0],
+  [[12.5, 100, 7.5], 12.49, 0], [[12.5, 100, 7.5], 12.5, 1],
+  [[12.5, 100, 7.5], 112.5, 2], [[12.5, 100, 7.5], 180, 2]
+]) assert.equal(core.rowAt(core.makeTops(heights), y), expected);
+for (const [heights, top, viewport, buffer, expected] of [
+  [[], 0, 400, 0, [0, 0]], [[30], -10, 20, 0, [0, 1]], [[30], 40, 20, 0, [1, 1]],
+  [[12.5, 100, 7.5], 12.5, 100, 0, [1, 2]], [[12.5, 100, 7.5], 30, 20, 30, [0, 2]],
+  [[12.5, 100, 7.5], 115, 20, 0, [2, 3]]
+]) assert.deepEqual(Array.from(core.virtualWindowVar(core.makeTops(heights), top, viewport, buffer)), expected);
+console.log('OK variable heights (prefix sums, binary search and viewport boundaries)');
+
+const before = { layout: 'grid', preset: 'reading', mask: 14, books: ['M2'], order: 'shuffle', speed: 3 };
+const migrated = core.migratePrefs(before, 2, ['M2', 'DE']);
+assert.deepEqual(plain([migrated.layout, migrated.preset, migrated.mask, migrated.books, migrated.order, migrated.speed,
+  migrated.fields, migrated.scale]), ['card', 'all', 0, ['M2'], 'shuffle', 3, 2036, 1]);
+const customized = core.migratePrefs({ ...migrated, layout: 'table', preset: 'meaning', mask: 12, fields: 0, scale: 1.5 }, 3, []);
+assert.deepEqual(plain([customized.layout, customized.preset, customized.mask, customized.fields, customized.scale]),
+  ['table', 'meaning', 12, 0, 1.5]);
+assert.equal(before.layout, 'grid');
+console.log('OK preferences v2 → v3 (preserves books and order, applies defaults once)');
+
 const timings = [];
 for (let i = 0; i < 20; i++) {
   const t = performance.now();

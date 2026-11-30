@@ -158,7 +158,54 @@
     return [Math.max(0, first - buffer), Math.min(total, last + buffer)];
   }
 
-  window.N2TVCORE = { wordKey, normalize, indexWords, randomOrder, queue, dayKey, plan, pack, unpack, merge, cleanState, virtualWindow };
+  function makeTops(heights) {
+    const tops = new Float64Array(heights.length + 1);
+    for (let n = 0; n < heights.length; n++) tops[n + 1] = tops[n] + heights[n];
+    return tops;
+  }
+
+  function rowAt(tops, y) {
+    let low = 0, high = tops.length - 1;
+    if (high <= 0) return -1;
+    while (low + 1 < high) {
+      const mid = (low + high) >>> 1;
+      if (tops[mid] <= y) low = mid;
+      else high = mid;
+    }
+    return low;
+  }
+
+  function virtualWindowVar(tops, scrollTop, viewport, buffer = viewport * 1.25) {
+    if (tops.length <= 1) return [0, 0];
+    const startY = scrollTop - buffer;
+    if (startY >= tops[tops.length - 1]) return [tops.length - 1, tops.length - 1];
+    const start = rowAt(tops, startY);
+    const edge = scrollTop + viewport + buffer;
+    const end = rowAt(tops, edge);
+    return [start, Math.max(start, end + Number(tops[end] < edge))];
+  }
+
+  const cardFields = [[HV, 'Hán Việt'], [SYN, 'Đồng nghĩa'], [ANT, 'Trái nghĩa'], [REL, 'Liên quan'],
+    [USE, 'Cách dùng'], [MX, 'Nghĩa khác'], [DE, 'Đã ra đề'], [SRC, 'Nguồn']];
+  const allFields = cardFields.reduce((bits, [field]) => bits | (1 << field), 0);
+  const compactFields = 1 << HV;
+  const scales = [.85, 1, 1.15, 1.3, 1.5];
+
+  function migratePrefs(saved, version, books) {
+    const prefs = Object.assign({
+      books, filters: {}, order: 'exam', reviewOrder: 'old', mask: 0, preset: 'all',
+      flipMiss: true, layout: 'card', speed: 2, voice: false, hideKnown: false, fields: allFields, scale: 1
+    }, saved);
+    if (version < 2 && [...prefs.books].sort().join(',') === 'DE,M2,T25') prefs.books = books;
+    if (version < 3) Object.assign(prefs, { layout: 'card', preset: 'all', mask: 0 });
+    delete prefs.size;
+    return prefs;
+  }
+
+  window.N2TVCORE = {
+    wordKey, normalize, indexWords, randomOrder, queue, dayKey, plan, pack, unpack, merge, cleanState,
+    virtualWindow, makeTops, rowAt, virtualWindowVar, migratePrefs
+  };
 
   if (typeof document === 'undefined' || !document.getElementById('workspace')) return;
 
@@ -208,18 +255,13 @@
   let state;
   try { state = cleanState(load('st', {})); }
   catch (error) { state = Object.create(null); }
-  const prefs = Object.assign({
-    books: allBooks, filters: {}, order: 'exam', reviewOrder: 'old', mask: 12, preset: 'meaning',
-    flipMiss: true, layout: 'table', speed: 2, voice: false, hideKnown: false
-  }, load('prefs', {}));
+  const savedPrefs = load('prefs', {});
   const prefsVersion = load('prefsVersion', 0);
-  const oldDefault = prefsVersion < 2 && [...prefs.books].sort().join(',') === 'DE,M2,T25';
-  if (oldDefault) prefs.books = allBooks;
-  if (oldDefault || 'size' in prefs) {
-    delete prefs.size;
+  const prefs = migratePrefs(savedPrefs, prefsVersion, allBooks);
+  if (prefsVersion < 3 || 'size' in savedPrefs) {
     save('prefs', prefs);
   }
-  if (prefsVersion < 2) save('prefsVersion', 2);
+  if (prefsVersion < 3) save('prefsVersion', 3);
   save('blk', null);
   save('undo', null);
 
@@ -230,11 +272,13 @@
   let query = '', searchTimer, noticeTimer, persistTimer, listKey, progressDirty = false, positionDirty = false;
   let helpDismissed = load('help2', false);
   let shown = [], scoped = [], count = [0, 0, 0, 0], scopeIds = new Set();
-  let height = 40, columns = 1, viewport = 0, offset = 0, railHeight = 0, maxScroll = 0;
+  let heights = [], tops = makeTops(heights), columns = 1, viewport = 0, offset = 0, railHeight = 0, maxScroll = 0;
+  let width = 0, fixedHeight = 40;
   let focusRow = -1, focusId, keyboardLine, lineY = -1, gridColumn = 0, detailId, frame = 0, renderedRange = [0, 0];
   let running = false, paused = false, autoReveal, stepTime, previousTime, autoTop, endTime;
   let jaVoice = null, trackingScroll = 0;
   const revealed = new Set(), rowNodes = new Map(), groupNodes = new Map();
+  const unmeasured = new Map();
 
   function notify(message) {
     $('notice').textContent = message;
@@ -284,8 +328,8 @@
     updateStatus(first);
   }
 
-  function firstIndex(top = list.scrollTop) {
-    return Math.min(Math.max(0, shown.length - 1), Math.floor(top / height) * columns);
+  function firstIndex() {
+    return focusRow < 0 ? 0 : Math.min(shown.length - 1, focusRow * columns + gridColumn);
   }
 
   function updateStatus(first) {
@@ -371,6 +415,15 @@
     $('shuffle').hidden = tab === 'review' || prefs.order !== 'shuffle';
     $('masks').innerHTML = maskOptions.map(([i, label]) => chip(label, 'mask', i, isMasked(i))).join('');
     $('presets').innerHTML = presets.map(([key, label]) => chip(esc(label), 'preset', key, prefs.preset === key)).join('');
+    $('preset-select').value = prefs.preset;
+    $('card-fields').innerHTML = cardFields.map(([field, label]) => chip(label, 'field', field, fieldShown(field))).join('');
+    $('card-density').hidden = prefs.layout !== 'card';
+    const full = !!(prefs.fields & ~compactFields);
+    $('card-density').textContent = full ? 'Đầy đủ' : 'Gọn';
+    $('card-density').setAttribute('aria-pressed', full);
+    $('scale-down').disabled = prefs.scale === scales[0];
+    $('scale-up').disabled = prefs.scale === scales.at(-1);
+    list.style.setProperty('--tv-scale', prefs.scale);
     for (const button of $('layouts').querySelectorAll('button')) button.setAttribute('aria-pressed', button.dataset.layout === prefs.layout);
     $('flip-miss').checked = prefs.flipMiss;
     $('hide-known').checked = prefs.hideKnown;
@@ -379,13 +432,15 @@
     $('voice').checked = prefs.voice;
     $('voice-mobile').checked = prefs.voice;
     study.classList.toggle('grid-layout', prefs.layout === 'grid');
-    $('table-head').hidden = prefs.layout === 'grid';
+    study.classList.toggle('card-layout', prefs.layout === 'card');
+    $('table-head').hidden = prefs.layout !== 'table';
     study.classList.toggle('show-syn', prefs.preset === 'syn');
     updateAutoControls();
   }
 
   const isMasked = field => !!(prefs.mask & (1 << field));
   const kanaOnly = word => !/\p{Script=Han}/u.test(word[W]);
+  const fieldShown = field => !!(prefs.fields & (1 << field));
 
   function cell(word, field, cls, open, extra = '') {
     const content = field === R && word[R] === word[W] ? '' : word[field];
@@ -394,10 +449,13 @@
       (field === W || field === R || field === SYN ? ' lang="ja"' : '') + '>' + esc(content) + '</span>';
   }
 
-  function wordActions() {
-    return '<span class="word-actions"><button data-word-action="known" aria-label="Đánh thuộc" title="Đánh thuộc">✓</button>' +
+  function wordActions(card = false) {
+    const extra = card ? '<button data-word-action="speak" aria-label="Đọc từ" title="Đọc từ">🔊</button>' :
+      '';
+    const detail = card ? '' : '<button data-word-action="detail" aria-label="Chi tiết" aria-expanded="false" title="Chi tiết">▾</button>';
+    return '<span class="word-actions">' + extra + '<button data-word-action="known" aria-label="Đánh thuộc" title="Đánh thuộc">✓</button>' +
       '<button data-word-action="toggle" aria-label="Bật/tắt chưa thuộc" title="Bật/tắt chưa thuộc">✗</button>' +
-      '<button data-word-action="detail" aria-label="Chi tiết" aria-expanded="false" title="Chi tiết">▾</button></span>';
+      detail + '</span>';
   }
 
   function faceField(word) {
@@ -410,10 +468,18 @@
   ) + '">đề</span>' : '');
   const missBadge = '<span class="word-badge miss-badge" hidden></span>';
   const actionsHTML = wordActions();
+  const cardActionsHTML = wordActions(true);
 
   function bodyHTML(id) {
     const word = words[id];
     const open = revealed.has(id) || autoReveal === id;
+    if (prefs.layout === 'card') {
+      return '<div class="card-heading"><div class="card-terms">' + cell(word, W, 'term ja', open) +
+        (word[R] !== word[W] && word[R] ? cell(word, R, 'reading ja', open) : '') +
+        (word[HV] && fieldShown(HV) ? cell(word, HV, 'hv muted', open) : '') +
+        (fieldShown(DE) ? badges[id] : '') + missBadge + '</div>' + cardActionsHTML + '</div>' +
+        cell(word, M, 'meaning', open) + detailHTML(id, true, open);
+    }
     if (prefs.layout === 'table') {
       return '<span class="term-wrap">' + cell(word, W, 'term ja', open) + badges[id] + missBadge + '</span>' +
         cell(word, R, 'reading ja', open) + cell(word, HV, 'hv muted small', open) +
@@ -434,9 +500,13 @@
     row.dataset.state = status;
     row.classList.toggle('focused', id === focusId);
     const badge = row.querySelector('.miss-badge');
-    badge.hidden = status !== 2 || misses < 2;
-    if (!badge.hidden) badge.textContent = '×' + num(misses);
-    row.querySelector('[data-word-action="detail"]').setAttribute('aria-expanded', String(id === detailId));
+    const missLabel = status === 2 && misses >= 2 ? '×' + num(misses) : '';
+    if (badge.textContent !== missLabel) {
+      badge.textContent = missLabel;
+      badge.hidden = !missLabel;
+      if (prefs.layout === 'card' && row.parentElement) scheduleMeasure(Number(row.dataset.index), row.parentElement);
+    }
+    row.querySelector('[data-word-action="detail"]')?.setAttribute('aria-expanded', String(id === detailId));
     row.querySelector('[data-word-action="known"]')?.setAttribute('aria-pressed', String(status === 1));
     row.querySelector('[data-word-action="toggle"]')?.setAttribute('aria-pressed', String(status === 2));
   }
@@ -446,41 +516,47 @@
     if (!row) return;
     row.firstElementChild.innerHTML = bodyHTML(id);
     refreshRow(id);
+    if (prefs.layout === 'card') scheduleMeasure(Math.floor(Number(row.dataset.index) / columns), row.parentElement);
   }
 
   function createGroup(n) {
     const group = document.createElement('div');
     group.className = 'virtual-row';
-    group.style.transform = 'translateY(' + n * height + 'px)';
+    group.style.transform = 'translateY(' + tops[n] + 'px)';
     const first = n * columns;
     const fragment = document.createDocumentFragment();
     for (let i = first; i < Math.min(first + columns, shown.length); i++) {
       const id = shown[i], row = document.createElement('article');
-      row.className = 'word swipe';
+      row.className = 'word';
       row.dataset.id = id;
       row.dataset.index = i;
       row.innerHTML = '<div class="word-body' + (prefs.layout === 'table' ? ' row-columns' : '') + '">' +
-        bodyHTML(id) + '</div><span class="swipe-feedback" aria-hidden="true"></span>';
+        bodyHTML(id) + '</div>';
       rowNodes.set(id, row);
       refreshRow(id);
       fragment.append(row);
     }
     group.append(fragment);
     groupNodes.set(n, group);
+    if (prefs.layout === 'card') {
+      group.classList.add('awaiting-height');
+      scheduleMeasure(n, group);
+    }
     return group;
   }
 
   function clearRows() {
     rowNodes.clear();
     groupNodes.clear();
+    unmeasured.clear();
     renderedRange = [0, 0];
     spacer.replaceChildren();
   }
 
   function renderWindow(top) {
-    const total = Math.ceil(shown.length / columns);
-    const buffer = columns === 1 ? 30 : Math.max(1, Math.floor((120 / columns - Math.ceil(viewport / height) - 1) / 2));
-    const [start, end] = virtualWindow(top, height, viewport, total, buffer);
+    const buffer = prefs.layout === 'grid' ? Math.min(viewport * 1.25, Math.max(0,
+      (Math.floor(120 / columns) - Math.ceil(viewport / fixedHeight) - 2) * fixedHeight / 2)) : viewport * 1.25;
+    const [start, end] = virtualWindowVar(tops, top, viewport, buffer);
     const [oldStart, oldEnd] = renderedRange;
     if (start === oldStart && end === oldEnd) return;
     for (const [n, group] of groupNodes) {
@@ -488,6 +564,7 @@
       for (const row of group.children) rowNodes.delete(Number(row.dataset.id));
       group.remove();
       groupNodes.delete(n);
+      unmeasured.delete(n);
     }
     const before = document.createDocumentFragment(), after = document.createDocumentFragment();
     for (let n = start; n < Math.min(end, oldStart); n++) before.append(createGroup(n));
@@ -510,12 +587,43 @@
     if (!frame) frame = requestAnimationFrame(updateFrame);
   }
 
+  function scheduleMeasure(n, group) {
+    unmeasured.set(n, group);
+    requestFrame();
+  }
+
+  function measureRows() {
+    if (!unmeasured.size) return;
+    let changed = false;
+    const top = list.scrollTop, anchor = focusRow;
+    const inset = anchor < 0 ? 0 : Math.max(0, top + lineY - tops[anchor]);
+    for (const [n, group] of unmeasured) {
+      const measured = group.offsetHeight;
+      if (measured && measured !== heights[n]) {
+        heights[n] = measured;
+        changed = true;
+      }
+    }
+    for (const group of unmeasured.values()) group.classList.remove('awaiting-height');
+    unmeasured.clear();
+    if (!changed) return;
+    tops = makeTops(heights);
+    sizeSpacer();
+    for (const [n, group] of groupNodes) group.style.transform = 'translateY(' + tops[n] + 'px)';
+    if (anchor >= 0) {
+      scrollToLine(anchor, tops[anchor] + Math.min(inset, heights[anchor] - 1));
+      if (running) autoTop = list.scrollTop;
+    }
+    renderScroll(false);
+  }
+
   function updateFrame(now) {
     frame = 0;
     if (running) advance(now);
     renderScroll();
+    measureRows();
     if (running) {
-      if (autoTop >= maxScroll) endTime ??= now;
+      if (focusRow === heights.length - 1) endTime ??= now;
       else endTime = undefined;
       if (endTime !== undefined && now - endTime >= prefs.speed * 1000) stopAuto();
       else requestFrame();
@@ -524,18 +632,18 @@
 
   function renderScroll(track = true) {
     const top = list.scrollTop;
-    const first = firstIndex(top);
     if (keyboardLine?.top !== top) keyboardLine = undefined;
-    const line = keyboardLine ? Math.round(keyboardLine.row * height - top + height / 2) : offset;
+    const line = keyboardLine ? keyboardLine.y - top : offset;
     if (line !== lineY) {
       $('reading-line').style.top = line + 'px';
       lineY = line;
     }
-    const nextRow = shown.length ? Math.min(Math.ceil(shown.length / columns) - 1, Math.floor((top + line) / height)) : -1;
+    const nextRow = rowAt(tops, top + line);
     const previousRow = focusRow;
     const previousId = focusId;
     focusRow = nextRow;
     focusId = nextRow < 0 ? undefined : shown[Math.min(shown.length - 1, nextRow * columns + gridColumn)];
+    const first = firstIndex();
     if (track && nextRow >= 0 && nextRow !== previousRow) {
       const from = previousRow < 0 ? (top === 0 ? 0 : nextRow) : previousRow;
       const now = Date.now();
@@ -559,62 +667,99 @@
     remember(first);
   }
 
-  function geometry() {
+  const cardText = words.map(word => cardFields.map(([field]) => {
+    if (field === DE) return word[DE].length;
+    if (field === SRC) return word[SRC].map(([key, n]) => (bookNames.get(key) || key) + ' · ' + n).join(', ').length;
+    return field === MX ? word[MX].join('; ').length : word[field]?.length || 0;
+  }));
+
+  function estimateCard(id) {
+    const word = words[id], scale = prefs.scale;
+    const body = Math.max(1, width - 21);
+    const lines = (length, available, charWidth) => Math.max(1, Math.ceil(length * charWidth * scale / Math.max(1, available)));
+    const heading = word[W].length * 1.35 + (word[R] === word[W] ? 0 : word[R].length) +
+      (fieldShown(HV) ? (word[HV]?.length || 0) * .45 : 0);
+    let estimate = 23 + Math.max(32, lines(heading + 2, body - 96, 15) * 27 * scale);
+    estimate += lines(word[M].length, body, 7.5) * 21 * scale;
+    let half = 0;
+    for (let i = 1; i < cardFields.length; i++) {
+      const [field] = cardFields[i], length = cardText[id][i];
+      if (!length || !fieldShown(field)) continue;
+      const wide = !compact.matches && field !== USE && field !== DE;
+      const available = (wide ? (body - 16) / 2 : body) - (innerWidth < 420 ? 79 : 95) * scale;
+      const size = field === DE ? lines(length, available, 112) * 23 * scale :
+        lines(length, available, field <= REL ? 15 : 7) * 20 * scale;
+      if (!wide || half) {
+        estimate += wide ? Math.max(half, size) : half + size;
+        half = 0;
+      } else half = size;
+    }
+    return Math.ceil(estimate + half);
+  }
+
+  function geometry(reset = false) {
     const grid = prefs.layout === 'grid';
-    const width = list.clientWidth;
-    height = grid ? 76 : phone.matches ? prefs.preset === 'syn' ? 82 : 64 : 40;
+    const oldWidth = width, oldColumns = columns, oldHeight = fixedHeight;
+    width = list.clientWidth;
+    fixedHeight = Math.ceil((grid ? 76 : phone.matches ? prefs.preset === 'syn' ? 82 : 64 : 40) * prefs.scale);
     columns = grid ? compact.matches && width < 600 ? 4 : Math.max(4, Math.min(9, Math.round(width / 125))) : 1;
     viewport = list.clientHeight;
     const box = list.getBoundingClientRect();
-    const top = box.top;
-    const barBottom = topbar.getBoundingClientRect().bottom;
-    const totalRows = Math.ceil(shown.length / columns);
-    const content = totalRows * height;
-    const desired = Math.round(barBottom + (top + viewport - barBottom) * .35 - top);
-    const shortLimit = Math.floor((totalRows - 1) / 2) * height;
-    offset = Math.max(0, Math.min(viewport - 1, desired, content <= viewport ? shortLimit : Infinity));
+    const desired = Math.round(topbar.getBoundingClientRect().bottom * .65 + (box.top + viewport) * .35 - box.top);
+    if (reset || width !== oldWidth || columns !== oldColumns || fixedHeight !== oldHeight) {
+      clearRows();
+      heights = Array.from({ length: Math.ceil(shown.length / columns) }, (_, n) =>
+        prefs.layout === 'card' ? estimateCard(shown[n]) : fixedHeight);
+      tops = makeTops(heights);
+    }
+    const shortLimit = tops[Math.max(0, Math.floor((heights.length - 1) / 2))];
+    offset = Math.max(0, Math.min(viewport - 1, desired, tops[heights.length] <= viewport ? shortLimit : Infinity));
     railHeight = box.height;
-    // A short tail lets the final word reach the reading line.
-    const tail = totalRows > 1 ? Math.max(0, viewport - offset - height) : 0;
-    const total = content + tail;
-    maxScroll = Math.max(0, total - viewport);
-    spacer.style.height = content + 'px';
-    list.style.setProperty('--tail', tail + 'px');
-    list.style.setProperty('--row-height', height + 'px');
+    list.style.setProperty('--row-height', fixedHeight + 'px');
     list.style.setProperty('--columns', columns);
     $('reading-line').hidden = !shown.length;
-    $('fast').hidden = !maxScroll;
     $('fast').setAttribute('aria-valuemax', String(shown.length || 1));
+    sizeSpacer();
   }
 
-  function reflow(first = firstIndex()) {
-    const oldHeight = height, oldColumns = columns;
-    keyboardLine = undefined;
-    geometry();
-    if (oldHeight !== height || oldColumns !== columns) {
-      clearRows();
-      jumpTo(first, 'top', false);
-    } else {
-      renderScroll(false);
-    }
+  function sizeSpacer() {
+    const content = tops[heights.length];
+    // The last row can reach the reading line even when it is shorter than the viewport.
+    const last = heights.length > 1 ? tops[heights.length - 1] + 1 - offset : 0;
+    maxScroll = Math.max(0, content - viewport, last);
+    spacer.style.height = content + 'px';
+    list.style.setProperty('--tail', Math.max(0, maxScroll + viewport - content) + 'px');
+    $('fast').hidden = !maxScroll;
   }
 
-  function jumpTo(i, align = 'top', track = true) {
-    if (!shown.length) return;
-    const row = Math.floor(Math.max(0, Math.min(i, shown.length - 1)) / columns);
-    const destination = row * height - (align === 'line' ? offset : 0);
-    const oldFocus = focusId;
-    if (align !== 'line' || !track) focusRow = -1;
-    list.scrollTop = destination;
+  function reflow(first = firstIndex(), reset = false) {
+    const inset = focusRow < 0 ? 1 : Math.max(1, list.scrollTop + lineY - tops[focusRow]);
+    geometry(reset);
+    jumpTo(first, false, inset);
+    if (running) autoTop = list.scrollTop;
+  }
+
+  function scrollToLine(row, y) {
+    list.scrollTop = Math.round(y - offset);
     trackingScroll = list.scrollTop;
-    keyboardLine = align === 'line' && track && destination < 0 ? { row, top: trackingScroll } : undefined;
-    renderScroll(track);
-    refreshRow(oldFocus);
+    keyboardLine = rowAt(tops, trackingScroll + offset) === row ? undefined : { y, top: trackingScroll };
   }
 
-  function rebuild({ preserve = false, initial = false, keepDetail = false } = {}) {
-    const first = firstIndex(), anchor = shown[first];
-    if (!preserve) remember();
+  function jumpTo(i, track = true, inset = 1) {
+    if (!shown.length) {
+      renderScroll(false);
+      return;
+    }
+    i = Math.max(0, Math.min(i, shown.length - 1));
+    const row = Math.floor(i / columns);
+    gridColumn = i % columns;
+    scrollToLine(row, tops[row] + Math.min(inset, heights[row] - 1));
+    renderScroll(track);
+  }
+
+  function rebuild({ preserve = false, initial = false, keepDetail = false, restore = false } = {}) {
+    const first = firstIndex(), anchor = focusId;
+    remember();
     stopAuto();
     if (!keepDetail) closeDetail();
     revealed.clear();
@@ -623,21 +768,20 @@
     list.dataset.total = shown.length;
     $('jump-number').max = shown.length || 1;
     $('empty').hidden = !!shown.length;
-    clearRows();
-    geometry();
+    geometry(true);
     const position = positions[listKey];
-    const restored = preserve ? shown.indexOf(anchor) : position ? shown.findIndex(id => index[id].key === position.key) : -1;
+    const anchored = initial || restore && position ? -1 : shown.indexOf(anchor);
+    const restored = anchored >= 0 ? anchored : position ? shown.findIndex(id => index[id].key === position.key) : -1;
     const i = Math.min(Math.max(0, shown.length - 1), restored >= 0 ? restored : preserve ? first : position?.i || 0);
     focusRow = -1;
     gridColumn = 0;
     list.scrollTop = 0;
-    if (shown.length) jumpTo(i, 'top', !i && initial && tab === 'all' && !query);
+    if (shown.length) jumpTo(i, !i && initial && tab === 'all' && !query);
     else renderScroll(false);
     $('resume').hidden = !(initial && shown.length && i > 0);
     if (!$('resume').hidden) {
       $('resume-label').textContent = 'Tiếp tục từ #' + num(i + 1) + ' · ' + words[shown[i]][W];
       reflow(i);
-      jumpTo(i, 'top', false);
     }
     updateAutoControls();
     updateProgress();
@@ -645,17 +789,14 @@
 
   function flip(id) {
     const word = words[id];
-    const hasMask = maskOptions.some(([field]) => isMasked(field) && word[field] &&
-      !(field === R && word[R] === word[W]) && !(field === W && kanaOnly(word)));
-    if (prefs.layout === 'table' && !hasMask) {
-      mark(id, 2);
-      return;
-    }
+    const hasMask = prefs.layout === 'grid' ? maskOptions.some(([field]) => isMasked(field) && word[field]) :
+      !!rowNodes.get(id)?.querySelector('.mask');
     const open = revealed.has(id);
+    if (!open && !hasMask && prefs.layout !== 'grid') return;
     if (open) revealed.delete(id);
     else revealed.add(id);
     refreshBody(id);
-    if (!open && prefs.flipMiss && autoReveal !== id && entry(state, index[id].key)[0] !== 2) mark(id, 2);
+    if (!open && hasMask && prefs.flipMiss && autoReveal !== id && entry(state, index[id].key)[0] !== 2) mark(id, 2);
   }
 
   function updateDetailMarks() {
@@ -665,7 +806,7 @@
   }
 
   function showDetail(id) {
-    if (id === undefined) return;
+    if (id === undefined || prefs.layout === 'card') return;
     stopAuto();
     if (compact.matches) setSettings(false, false);
     const previous = detailId;
@@ -699,30 +840,42 @@
     const i = shown.indexOf(detailId) + direction;
     if (i < 0 || i >= shown.length) return;
     const next = shown[i];
-    const top = Math.floor(i / columns) * height;
-    if (top < list.scrollTop || top + height > list.scrollTop + viewport) jumpTo(i, 'line', false);
+    const row = Math.floor(i / columns);
+    if (tops[row] < list.scrollTop || tops[row + 1] > list.scrollTop + viewport) jumpTo(i, false);
     showDetail(next);
   }
 
 
-  function detailHTML(id) {
+  function detailHTML(id, card = false, open = true) {
     const word = words[id];
-    const entries = [[SYN, 'Đồng nghĩa'], [ANT, 'Trái nghĩa'], [REL, 'Liên quan'], [USE, 'Cách dùng']]
-      .filter(([field]) => word[field]).map(([field, label]) =>
-        '<dt>' + label + '</dt><dd' + (field === USE ? '' : ' class="ja" lang="ja"') + '>' + esc(word[field]) + '</dd>');
-    if (word[MX].length) entries.push('<dt>Nghĩa khác</dt><dd>' + word[MX].map(esc).join('<br>') + '</dd>');
-    if (word[SRC].length) entries.push('<dt>Nguồn</dt><dd>' + word[SRC].map(([key, n]) =>
-      esc(bookNames.get(key) || key) + ' · ' + num(n)).join(', ') + '</dd>');
-    if (word[DE].length) entries.push('<dt>Đã ra đề</dt><dd class="chips">' + word[DE].map(([exam, q, mon, type]) =>
-      '<a class="chip' + (type === 'a' ? ' on' : ' exam-other') + '" href="../JLPT%20N2%20-%2032%20%C4%91%E1%BB%81%20web/index.html#/de/' +
-      encodeURIComponent(exam) + '/moji/' + encodeURIComponent(q) + '">Đề ' + esc(data.exams[exam] || exam) +
-      ' · 問題' + esc(mon) + '</a>').join('') + '</dd>');
+    const fields = card ? cardFields : [...cardFields.slice(0, 6), cardFields[7], cardFields[6]];
+    const entries = [];
+    for (const [field, label] of fields) {
+      if (field === HV || (card && !fieldShown(field)) || !word[field]?.length) continue;
+      const ja = field === SYN || field === ANT || field === REL;
+      const hidden = card && !open && prefs.preset === 'syn';
+      let content;
+      if (field === DE) content = word[DE].map(([exam, q, mon, type]) =>
+        '<a class="chip' + (type === 'a' ? ' on' : ' exam-other') + '" href="../JLPT%20N2%20-%2032%20%C4%91%E1%BB%81%20web/index.html#/de/' +
+        encodeURIComponent(exam) + '/moji/' + encodeURIComponent(q) + '"' + (hidden ? ' tabindex="-1"' : '') +
+        '>Đề ' + esc(data.exams[exam] || exam) + ' · 問題' + esc(mon) + '</a>').join('');
+      else if (field === SRC) content = word[SRC].map(([key, n]) => esc(bookNames.get(key) || key) + ' · ' + num(n)).join(', ');
+      else if (field === MX) content = word[MX].map(esc).join(card ? '; ' : '<br>');
+      else content = esc(word[field]);
+      const pair = '<dt>' + label + '</dt><dd class="' + (ja ? 'ja ' : '') +
+        (field === DE ? 'chips ' : '') + (hidden ? 'mask' : '') + '"' + (ja ? ' lang="ja"' : '') + '>' + content + '</dd>';
+      entries.push(card ? '<div class="card-field' + (field === USE || field === DE ? ' card-wide' : '') +
+        (field === SRC ? ' card-source' : '') + '">' + pair + '</div>' : pair);
+    }
+    if (card) return entries.length ? '<dl class="card-details">' + entries.join('') + '</dl>' : '';
     return '<dl>' + entries.join('') + '</dl><button class="btn" data-word-action="speak" aria-label="Đọc từ">🔊 Đọc từ</button>';
   }
 
 
   function updateVoice() {
     jaVoice = window.speechSynthesis?.getVoices().find(voice => /^ja(?:[-_]|$)/i.test(voice.lang)) || null;
+    study.classList.toggle('has-ja-voice', !!jaVoice);
+    if (prefs.layout === 'card' && rowNodes.size) reflow(firstIndex(), true);
     updateAutoControls();
   }
 
@@ -740,7 +893,7 @@
 
 
   function updateAutoControls() {
-    const available = prefs.layout === 'table' && !!shown.length;
+    const available = prefs.layout !== 'grid' && !!shown.length;
     $('auto-controls').hidden = !available;
     $('quick-miss').hidden = !running;
     $('play').textContent = running ? '⏸' : '▶';
@@ -765,7 +918,7 @@
       stopAuto(true);
       return;
     }
-    if (!shown.length || prefs.layout !== 'table' || (maxScroll > 0 && list.scrollTop >= maxScroll)) return;
+    if (!shown.length || prefs.layout === 'grid') return;
     keyboardLine = undefined;
     renderScroll();
     running = true;
@@ -778,13 +931,25 @@
 
   function advance(now) {
     if (previousTime !== undefined) {
-      const elapsed = Math.min(50, now - previousTime);
-      autoTop = Math.min(maxScroll, autoTop + elapsed * height / (prefs.speed * 1000));
+      let elapsed = Math.min(100, now - previousTime);
+      let y = autoTop + offset;
+      const duration = prefs.speed * 1000;
+      while (elapsed > 0 && autoTop < maxScroll) {
+        const row = rowAt(tops, y);
+        const rate = heights[row] / duration;
+        const remaining = Math.max(0, Math.min(tops[row + 1] - y, maxScroll - autoTop));
+        if (!remaining) break;
+        const distance = Math.min(remaining, elapsed * rate);
+        elapsed -= distance / rate;
+        y += distance;
+        autoTop = Math.min(maxScroll, y - offset);
+        if (distance < remaining) break;
+      }
       list.scrollTop = autoTop;
       trackingScroll = list.scrollTop;
     }
     previousTime = now;
-    const next = Math.min(shown.length - 1, Math.floor((list.scrollTop + offset) / height));
+    const next = rowAt(tops, list.scrollTop + offset);
     const id = shown[next];
     if (id !== focusId || stepTime === undefined) {
       stepTime = now;
@@ -811,43 +976,9 @@
   }, { passive: true });
   list.addEventListener('wheel', () => { if (running) stopAuto(true); }, { passive: true });
 
-  let swipe, suppressClickUntil = 0;
-  list.addEventListener('pointerdown', event => {
-    if (event.pointerType === 'mouse' || event.target.closest('button')) return;
-    const row = event.target.closest('.word');
-    if (row) swipe = { row, pointer: event.pointerId, x: event.clientX, y: event.clientY, active: false };
-  });
-  list.addEventListener('pointermove', event => {
-    if (!swipe || event.pointerId !== swipe.pointer) return;
-    const dx = event.clientX - swipe.x, dy = event.clientY - swipe.y;
-    if (!swipe.active && (Math.abs(dx) <= 10 || Math.abs(dx) <= Math.abs(dy))) {
-      if (running && Math.abs(dy) > 10) stopAuto(true);
-      return;
-    }
-    swipe.active = true;
-    swipe.row.dataset.swipe = dx < 0 ? 'miss' : 'known';
-    swipe.row.lastElementChild.textContent = dx < 0 ? '✗' : '✓';
-    swipe.row.firstElementChild.style.transform = 'translateX(' + Math.max(-85, Math.min(85, dx)) + 'px)';
-  });
-  function endSwipe(event) {
-    if (!swipe || event.pointerId !== swipe.pointer) return;
-    const { row, active, x } = swipe;
-    const dx = event.clientX - x;
-    delete row.dataset.swipe;
-    row.firstElementChild.style.transform = '';
-    swipe = undefined;
-    if (!active || event.type === 'pointercancel') return;
-    suppressClickUntil = performance.now() + 300;
-    if (Math.abs(dx) >= Math.min(70, row.offsetWidth * .25)) {
-      if (running) stopAuto(true);
-      mark(Number(row.dataset.id), dx < 0 ? 2 : 1);
-      try { navigator.vibrate?.(10); } catch (error) {}
-    }
-  }
-  list.addEventListener('pointerup', endSwipe);
-  list.addEventListener('pointercancel', endSwipe);
+
   list.addEventListener('click', event => {
-    if (performance.now() < suppressClickUntil) return;
+    if (event.target.closest('a')) return;
     const row = event.target.closest('.word');
     const action = event.target.closest('button')?.dataset.wordAction;
     if (running && !action) {
@@ -861,6 +992,7 @@
     if (!row) return;
     const id = Number(row.dataset.id);
     if (action === 'detail') showDetail(id);
+    else if (action === 'speak') speak(id);
     else if (action) mark(id, action === 'known' ? 1 : 2);
     else flip(id);
   });
@@ -870,13 +1002,15 @@
   function fastMove(event) {
     if (drag?.pointer !== event.pointerId) return;
     const ratio = Math.max(0, Math.min(1, (event.clientY - drag.top - 15) / Math.max(1, railHeight - 30)));
-    const i = Math.round(ratio * (shown.length - 1));
-    jumpTo(i, 'top', false);
+    keyboardLine = undefined;
+    list.scrollTop = Math.round(ratio * maxScroll);
+    renderScroll();
+    const i = firstIndex();
     bubble.textContent = '#' + num(i + 1) + ' · ' + words[shown[i]][W];
     bubble.style.top = Math.max(16, Math.min(railHeight - 16, event.clientY - drag.top)) + 'px';
   }
   fast.addEventListener('pointerdown', event => {
-    if (event.button !== 0) return;
+    if (event.button !== 0 || !shown.length) return;
     if (running) stopAuto(true);
     drag = { pointer: event.pointerId, top: fast.getBoundingClientRect().top };
     fast.setPointerCapture(event.pointerId);
@@ -890,13 +1024,14 @@
   });
   fast.addEventListener('keydown', event => {
     const first = firstIndex();
+    const y = list.scrollTop + lineY;
     const next = { Home: 0, End: shown.length - 1, ArrowUp: first - columns, ArrowDown: first + columns,
-      PageUp: first - Math.floor(viewport / height) * columns, PageDown: first + Math.floor(viewport / height) * columns };
+      PageUp: rowAt(tops, y - viewport) * columns, PageDown: rowAt(tops, y + viewport) * columns };
     if (!(event.key in next)) return;
     event.preventDefault();
     event.stopPropagation();
     stopAuto();
-    jumpTo(next[event.key], 'top', false);
+    jumpTo(next[event.key]);
   });
 
   function setSettings(open, focus = true) {
@@ -924,7 +1059,7 @@
     const next = $('search').value.trim();
     if (next === query) return;
     query = next;
-    rebuild();
+    rebuild({ restore: !query });
   }
 
 
@@ -1034,7 +1169,7 @@
 
   function showKeys() {
     const commands = [['↓ / J, ↑ / K', 'Di chuyển tiêu điểm'], ['Space', 'Lật từ hoặc tạm dừng / chạy tiếp'],
-      ['X / 2', 'Đánh chưa thuộc'], ['D / 1', 'Đánh thuộc'], ['Enter', 'Mở chi tiết'], ['G', 'Nhảy tới số thứ tự'],
+      ['X / 2', 'Đánh chưa thuộc'], ['D / 1', 'Đánh thuộc'], ['Enter', 'Mở chi tiết trong Bảng/Lưới'], ['G', 'Nhảy tới số thứ tự'],
       ['A', 'Bật / tắt trượt tự động'], ['[ / ]', 'Đổi tốc độ'], ['/', 'Tìm từ'], ['Esc', 'Đóng']];
     modal('Phím tắt', '<dl>' + commands.map(([key, label]) => '<dt><kbd class="kbd">' + esc(key) +
       '</kbd></dt><dd>' + label + '</dd>').join('') + '</dl>');
@@ -1062,19 +1197,44 @@
     revealed.clear();
     save('prefs', prefs);
     renderControls();
-    reflow();
-    for (const id of rowNodes.keys()) refreshBody(id);
+    reflow(firstIndex(), true);
   }
 
   function goTop() {
     stopAuto();
     $('resume').hidden = true;
     reflow(0);
-    jumpTo(0, 'top', false);
+  }
+
+  function changeFields(fields) {
+    prefs.fields = fields;
+    save('prefs', prefs);
+    renderControls();
+    if (prefs.layout === 'card') reflow(firstIndex(), true);
+  }
+
+  function changeScale(direction) {
+    const next = scales[scales.indexOf(prefs.scale) + direction];
+    if (next === undefined) return;
+    prefs.scale = next;
+    save('prefs', prefs);
+    renderControls();
+    reflow(firstIndex(), true);
+  }
+
+  function selectPreset(preset) {
+    const match = presets.find(([key]) => key === preset);
+    if (!match) return;
+    prefs.preset = preset;
+    prefs.mask = match[2];
+    applyMasks();
   }
 
   const actions = {
     top: goTop,
+    'card-density': () => changeFields(prefs.fields & ~compactFields ? compactFields : allFields),
+    'scale-down': () => changeScale(-1),
+    'scale-up': () => changeScale(1),
     auto: toggleAuto,
     'auto-miss': () => mark(focusId, 2),
     'hide-help': () => {
@@ -1106,9 +1266,9 @@
   document.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
-    const { action, book, filter, mask, preset, layout, tab: nextTab, wordAction } = button.dataset;
+    const { action, book, filter, mask, preset, layout, field, fields, tab: nextTab, wordAction } = button.dataset;
     if (action) actions[action]?.();
-    if (wordAction === 'speak' && detailId !== undefined) speak(detailId);
+    if (wordAction === 'speak' && button.closest('#detail-panel') && detailId !== undefined) speak(detailId);
     if (nextTab && nextTab !== tab) {
       tab = nextTab;
       save('tab', tab);
@@ -1120,21 +1280,24 @@
     });
     if (filter) changeList(() => { prefs.filters[filter] = !prefs.filters[filter]; });
     if (layout && layout !== prefs.layout) {
+      if (layout === 'card') closeDetail();
       prefs.layout = layout;
       applyMasks();
     }
+    if (field !== undefined) changeFields(prefs.fields ^ (1 << Number(field)));
+    if (fields) changeFields(fields === 'all' ? allFields : 0);
     if (mask !== undefined) {
       prefs.mask ^= 1 << Number(mask);
       prefs.preset = '';
       applyMasks();
     }
-    if (preset) {
-      prefs.preset = preset;
-      prefs.mask = presets.find(([key]) => key === preset)[2];
-      applyMasks();
-    }
+    if (preset) selectPreset(preset);
   });
 
+  $('preset-select').replaceChildren(...presets.map(([key, label]) => new Option(key === 'all' ? 'Không che' : label, key)),
+    new Option('Tùy chỉnh', ''));
+  $('preset-select').lastElementChild.disabled = true;
+  $('preset-select').addEventListener('change', event => selectPreset(event.target.value));
   $('order').addEventListener('change', event => changeList(() => {
     prefs[tab === 'review' ? 'reviewOrder' : 'order'] = event.target.value;
   }));
@@ -1154,7 +1317,7 @@
     const i = $('jump-number').valueAsNumber;
     if (!Number.isInteger(i)) return;
     stopAuto();
-    jumpTo(i - 1, 'top', false);
+    jumpTo(i - 1, false);
     list.focus({ preventScroll: true });
   });
   $('search').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(searchNow, 150); });
@@ -1203,7 +1366,7 @@
       stopAuto();
       const direction = key === 'j' || key === 'arrowdown' ? 1 : -1;
       const next = Math.max(0, Math.min(Math.ceil(shown.length / columns) - 1, focusRow + direction));
-      jumpTo(next * columns + gridColumn, 'line');
+      jumpTo(next * columns + gridColumn);
     } else if ((key === 'arrowleft' || key === 'arrowright') && columns > 1) {
       event.preventDefault();
       gridColumn = Math.min(columns - 1, Math.max(0, gridColumn + (key === 'arrowright' ? 1 : -1)));

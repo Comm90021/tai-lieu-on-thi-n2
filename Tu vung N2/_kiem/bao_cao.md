@@ -63,3 +63,72 @@ OK transfer link and merge preserve s=3
 OK keyboard (K reaches first row; Space pauses with quick-red button focused)
 OK --dump-dom (34 DOM / 5796 logic)
 ```
+
+## Codex M — Thẻ đầy đủ (30/11/2026)
+
+- Thẻ là bố cục mặc định và hiện toàn bộ mục có dữ liệu. Thêm Đầy đủ/Gọn, cài đặt từng mục, A−/A+ và menu Che trên màn nhỏ. Giữ Bảng/Lưới và panel chi tiết.
+- Một danh sách ảo cho 5.796 từ với chiều cao từng thẻ. Vạch đọc theo dõi các từ đã lướt, bù vị trí khi đo, giữ từ khi đổi bố cục hoặc cỡ chữ. Thanh kéo nhanh chạy theo vị trí cuộn và tự động trượt theo số giây mỗi từ.
+- Đánh dấu bằng ✓, ✗ hoặc phím tắt. Đã bỏ thao tác vuốt ngang và giới hạn `touch-action` của dòng. Mặc định không che và đã di trú prefs v2 → v3.
+- Đã xem năm ảnh `mobile-the*.png`. Các mục xuống dòng, nhãn thẳng hàng, cỡ 150% vẫn đọc được. Pinch-zoom đã kiểm điều kiện CSS/viewport trong Edge headless, chưa thử trên máy thật.
+- Hai đường dẫn trong `D:\N2\_chung\` nằm ngoài quyền ghi của phiên. Mục 6 của `HOP_DONG.md` và tệp `giao_viec\codex_M.last.txt` chưa cập nhật. Không tạo commit.
+
+### Nội dung cập nhật mục 6
+
+- Một danh sách cuộn liền, dựng ảo theo chiều cao từng hàng. Thẻ hiện đầy đủ mặc định. Bảng và Lưới có panel chi tiết. Dùng ✓, ✗ hoặc phím tắt để đánh dấu. Bỏ thao tác vuốt ngang.
+- `prefs.layout`: `'card'` (mặc định), `'table'`, `'grid'`. `prefs.fields`: bitmask theo chỉ số trường cho Hán Việt, Đồng nghĩa, Trái nghĩa, Liên quan, Cách dùng, Nghĩa khác, Đã ra đề và Nguồn, mặc định bật hết. `prefs.scale`: 0.85, 1 (mặc định), 1.15, 1.3 hoặc 1.5.
+- Với `prefsVersion < 3`, đặt một lần `layout='card'`, `preset='all'`, `mask=0` và lưu `prefsVersion=3`. Giữ sách, thứ tự và tiến độ của bản 2.
+
+### `node "d:\N2\Tu vung N2\_kiem\test_tv.js"` — mã thoát 0
+
+```text
+OK normalize (Vietnamese, kana, dakuten)
+OK pack/unpack (5796 words including s=3, malformed codes, runs over 255)
+OK merge (all state pairs, priority 2 > 1 > 3, max misses)
+OK queues (scope, filters, search in All and Red, Unread, hide known, all sort orders)
+OK plan (29/11, 05/12, 06/12, 07/12)
+OK virtual window (start, partial row, middle, end, trailing space, short/empty, grid)
+OK variable heights (prefix sums, binary search and viewport boundaries)
+OK preferences v2 → v3 (preserves books and order, applies defaults once)
+Queue benchmark (lookup + review, all books): median 4.26 ms; max 6.74 ms
+All N2TV core checks passed.
+```
+
+### `node "d:\N2\Tu vung N2\_kiem\chup.js"` — mã thoát 0
+
+```text
+OK desktop-dau.png (1366×900, 36 DOM / 5796 logic, no horizontal overflow)
+OK desktop-giua.png (1366×900, 56 DOM / 5796 logic, no horizontal overflow)
+OK desktop-chi-tiet.png (1366×900, 51 DOM / 5796 logic, no horizontal overflow)
+OK desktop-luoi.png (1366×900, 88 DOM / 5796 logic, no horizontal overflow)
+OK desktop-toi.png (1366×900, 36 DOM / 5796 logic, no horizontal overflow)
+OK mobile-bang.png (390×844, 20 DOM / 5796 logic, no horizontal overflow)
+OK mobile-luoi.png (390×844, 68 DOM / 5796 logic, no horizontal overflow)
+OK mobile-chi-tiet.png (390×844, 20 DOM / 5796 logic, no horizontal overflow)
+OK mobile-cai-dat.png (390×844, 5 DOM / 5796 logic, no horizontal overflow)
+OK mobile-tu-dong.png (390×844, 21 DOM / 5796 logic, no horizontal overflow)
+OK mobile-the.png (390×844, 5 DOM / 5796 logic, no horizontal overflow)
+OK mobile-the-360.png (360×780, 4 DOM / 5796 logic, no horizontal overflow)
+OK mobile-the-a150.png (390×844, 3 DOM / 5796 logic, no horizontal overflow)
+OK mobile-the-toi.png (390×844, 5 DOM / 5796 logic, no horizontal overflow)
+OK desktop-the.png (1440×900, 8 DOM / 5796 logic, no horizontal overflow)
+OK mobile-the-giua.png (390×844, 10 DOM / 5796 logic, no horizontal overflow)
+OK migration (legacy s=1/2, five default sources, old keys and size removed)
+OK cards at 360/390 px (no overflow or overlap, full syn/ant/rel/use, scale/fields/layout preserve anchor)
+OK variable-height scrolling (first 300 cards tracked, reading line agrees with rowAt)
+OK end of list (last word visible: ありとあらゆる)
+OK reading line (crossing persisted as s=3 and counted in daily q)
+OK search and reload (restored the same first index and word at #2000)
+OK fast scroll (mouse drag by pixel ratio and active reading row)
+OK card pointer drag and unmasked tap leave status unchanged; ✗ and ✓ work
+OK card fields and presets (minimal, syn masking, reveal and optional marking)
+OK fast scroll (mobile touch scroll ratio and rail ≥ 28 px)
+OK red filter (correct count; known word remains until filter is rebuilt)
+OK auto-scroll (continuous movement, timed reveal, quick red, manual pause)
+Virtual update benchmark (Edge, mobile viewport, 99 frames): p95 5.20 ms; max 16.20 ms
+OK no horizontal overflow (320, 360, 390, 430, 768, 999, 1000, 1366 px)
+OK auto-scroll end (final word reaches the reading line, reveals, then stops)
+OK transfer link and merge preserve s=3
+OK keyboard (K reaches first row; Space pauses with quick-red button focused)
+OK --dump-dom (3 DOM / 5796 logic)
+```
+

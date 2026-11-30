@@ -45,6 +45,11 @@
       <label class="check"><input type="checkbox" id="flip-miss"> Lật = chưa thuộc</label>
     </section>
     <section class="setting"><label class="check"><input type="checkbox" id="hide-known"> Ẩn từ đã thuộc</label></section>
+    <section class="setting">
+      <h3>Hiện trong thẻ</h3>
+      <div class="chips"><button class="btn" data-fields="all">Bật tất cả</button><button class="btn" data-fields="minimal">Chỉ từ + nghĩa</button></div>
+      <div id="card-fields" class="chips"></div>
+    </section>
     <section class="setting compact" id="voice-mobile-option" hidden><label class="check"><input type="checkbox" id="voice-mobile"> 🔊 Đọc to khi trượt</label></section>
     <section class="setting">
       <h3>Tiến độ</h3><strong id="scanned"></strong><progress id="progress" value="0" max="1" aria-label="Đã lướt"></progress>
@@ -59,7 +64,7 @@
     <div class="compact settings-tools"><button class="btn" data-action="theme" aria-label="Đổi sáng/tối">◐ Sáng/tối</button><button class="btn" data-action="shortcuts">? Phím tắt</button></div>
   </aside>
   <main class="study" id="study">
-    <div class="help" id="help"><p>Cuộn để lướt · chạm hoặc vuốt trái từ chưa chắc → đỏ · lọc Từ đỏ để ôn lại · thanh bên phải để nhảy nhanh</p><button class="btn ghost icon" data-action="hide-help" aria-label="Đóng hướng dẫn">×</button></div>
+    <div class="help" id="help"><p>Cuộn để lướt · ✗ = chưa thuộc (đỏ), ✓ = thuộc · lọc Từ đỏ để ôn lại · A−/A+ đổi cỡ chữ · thanh bên phải để nhảy nhanh</p><button class="btn ghost icon" data-action="hide-help" aria-label="Đóng hướng dẫn">×</button></div>
     <div class="list-summary">
       <p class="small muted" id="list-status"></p>
       <form class="wide" id="jump"><input type="number" id="jump-number" min="1" aria-label="Nhảy tới số thứ tự" placeholder="Nhảy tới #"><button class="btn" type="submit">Đi</button></form>
@@ -67,7 +72,10 @@
     <div id="resume" class="resume small" hidden><span id="resume-label"></span><button class="btn ghost" data-action="top">Về đầu</button></div>
     <div class="study-tools">
       <div id="presets" class="chips" aria-label="Mẫu che cột"></div>
-      <div id="layouts" class="segmented" aria-label="Bố cục"><button data-layout="table">Bảng</button><button data-layout="grid">Lưới</button></div>
+      <label id="preset-mobile" class="compact">Che: <select id="preset-select"></select></label>
+      <div id="layouts" class="segmented" aria-label="Bố cục"><button data-layout="card">Thẻ</button><button data-layout="table">Bảng</button><button data-layout="grid">Lưới</button></div>
+      <button class="btn" id="card-density" data-action="card-density" aria-pressed="true">Đầy đủ</button>
+      <div class="segmented" aria-label="Cỡ chữ"><button id="scale-down" data-action="scale-down" aria-label="Giảm cỡ chữ">A−</button><button id="scale-up" data-action="scale-up" aria-label="Tăng cỡ chữ">A+</button></div>
     </div>
     <div class="table-head row-columns" id="table-head" aria-hidden="true"><span>Từ</span><span>Đọc</span><span>Hán Việt</span><span>Nghĩa</span><span class="syn-col">Đồng nghĩa</span><span></span></div>
     <div class="list-shell">

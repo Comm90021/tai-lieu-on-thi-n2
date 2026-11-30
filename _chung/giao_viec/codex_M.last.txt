@@ -1,0 +1,5 @@
+Đã triển khai **Thẻ đầy đủ** làm mặc định. Nội dung tự xuống dòng, không che nghĩa khi mở trang. Đã thêm Đầy đủ/Gọn, tùy chọn từng mục và A−/A+, đồng thời bỏ thao tác vuốt ngang. Bảng và Lưới vẫn dùng được.
+
+Cả `test_tv.js` và `chup.js` đều đạt. Edge xác nhận thẻ không chồng nhau, trang không cuộn ngang ở các kích thước đã thử và vạch đọc ghi đúng tiến độ qua 300 thẻ. Đã xem lại năm ảnh Thẻ trên điện thoại, gồm ảnh tối, cỡ 150% và vị trí #2.500. Pinch-zoom chưa thử trên điện thoại thật. [Kết quả kiểm tra](<D:/N2/Tu vung N2/_kiem/bao_cao.md>)
+
+Quyền ghi của phiên không bao gồm `D:\N2\_chung\`, nên mục 6 của `HOP_DONG.md` và `codex_M.last.txt` chưa được cập nhật. Nội dung đề xuất cho mục 6 đã có trong báo cáo. Không tạo commit.
