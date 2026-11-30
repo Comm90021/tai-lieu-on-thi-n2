@@ -241,6 +241,7 @@ html.is-print .doc details.fold > summary { display: block; font-weight: 600; }
 .nghe .qno { font-size: var(--fs-small); color: var(--muted); font-weight: 600; }
 .nghe .question { font-size: 1.3rem; margin: 6px 0 14px; }
 .nghe .opts { display: grid; gap: 10px; }
+.opts-img { max-width: 100%; height: auto; display: block; margin: 6px 0; }
 .nghe .opt { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; text-align: left; padding: 14px 16px; border-radius: 12px;
   border: 1.5px solid var(--border); background: var(--surface); cursor: pointer; width: 100%; }
 .nghe .opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }

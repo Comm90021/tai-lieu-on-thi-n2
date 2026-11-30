@@ -51,6 +51,103 @@ def merge_gemini(d):
     return n
 
 
+FW_DIGITS = str.maketrans("０１２３４５６７８９", "0123456789")
+OCR_FIX = {"タイブ": "タイプ"}
+TRIM = "、。,.・･ 　:："
+
+
+def _cut_merged(text, n):
+    """Tách text gộp của ① thành n mẩu theo chữ số 2..n. Trả None nếu không tách được."""
+    t = text.translate(FW_DIGITS)
+    pos, start = [], 0
+    for dg in range(2, n + 1):
+        p = t.find(str(dg), start)
+        if p < 0:
+            return None
+        pos.append(p)
+        start = p + 1
+    starts = [0] + [p + 1 for p in pos]
+    ends = pos + [None]
+    pieces = []
+    for s, e in zip(starts, ends):
+        piece = text[s:e].strip().lstrip(TRIM).strip()
+        for bad, good in OCR_FIX.items():
+            piece = piece.replace(bad, good)
+        if not piece:
+            return None
+        pieces.append(piece)
+    return pieces
+
+
+def split_merged_options(d):
+    """OCR gộp cả 4 lựa chọn vào text của ①; ②③④ chỉ là '(hình n)'. Tách lại theo chữ số."""
+    done = 0
+    for m in d["mondai"]:
+        for it in m["items"]:
+            opts = it.get("options") or []
+            if len(opts) < 2:
+                continue
+            if not all((o.get("text") or "").startswith("(hình") for o in opts[1:]):
+                continue
+            pieces = _cut_merged(opts[0].get("text") or "", len(opts))
+            if pieces is None:
+                warn(f"{d.get('id')} {it.get('id')}: không tách được lựa chọn gộp, giữ nguyên")
+                continue
+            for o, t in zip(opts, pieces):
+                o["text"] = t
+            done += 1
+    return done
+
+
+# sửa tay sau khi Opus đối chiếu bản dịch, 30/11/2026
+# khóa: (id đề, số 問題, no) -> {so: {"text": ..., "vi": ...}}
+MANUAL_OPTS = {
+    ("n2-2020-12", 1, "3"): {1: {"text": "002→開く→725"}, 2: {"text": "002→開く→725→開く"},
+                             3: {"text": "725→開く→002"}, 4: {"text": "725→開く→002→開く"}},
+    ("n2-2020-12", 2, "1"): {3: {"text": "えさが足りないから"}},
+    ("n2-2020-12", 2, "5"): {1: {"text": "精神的なゆたかさを味わえるから"}},
+    ("n2-2021-07", 1, "3"): {3: {"text": "お金を集める"}},
+    ("n2-2021-12", 1, "4"): {2: {"text": "どうにゅうの部分"}},
+    ("n2-2022-12", 2, "5"): {4: {"text": "明るく元気にあいさつすること"}},
+    ("n2-2010-07", 1, "4"): {3: {"text": "(hình 3)"}},
+    ("n2-2022-12", 1, "2"): {1: {"text": "(hình 1)", "vi": "Hình 1"}},
+    ("n2-2022-12", 5, "2-1"): {1: {"vi": "Tháng 10"}, 2: {"vi": "Tháng 11"}, 3: {"vi": "Tháng 12"}, 4: {"vi": "Tháng 1"}},
+    ("n2-2022-12", 5, "2-2"): {1: {"vi": "Tháng 10"}, 2: {"vi": "Tháng 11"}, 3: {"vi": "Tháng 12"}, 4: {"vi": "Tháng 1"}},
+    ("n2-2023-12", 5, "2-1"): {1: {"vi": "Loại 1"}, 2: {"vi": "Loại 2"}, 3: {"vi": "Loại 3"}, 4: {"vi": "Loại 4"}},
+    ("n2-2023-12", 5, "2-2"): {1: {"vi": "Loại 1"}, 2: {"vi": "Loại 2"}, 3: {"vi": "Loại 3"}, 4: {"vi": "Loại 4"}},
+    ("n2-2024-07", 5, "2-1"): {1: {"vi": "Hội trường trung tâm"}, 2: {"vi": "Hội trường phía nam"},
+                               3: {"vi": "Hội trường phía đông"}, 4: {"vi": "Hội trường phía tây"}},
+    ("n2-2024-07", 5, "2-2"): {1: {"vi": "Hội trường trung tâm"}, 2: {"vi": "Hội trường phía nam"},
+                               3: {"vi": "Hội trường phía đông"}, 4: {"vi": "Hội trường phía tây"}},
+}
+
+
+def apply_manual_opts(d):
+    """Ghi đè text/vi theo MANUAL_OPTS. Trả về số mục đã áp."""
+    applied = 0
+    for (did, n, no), fix in MANUAL_OPTS.items():
+        if did != d.get("id"):
+            continue
+        found = None
+        for m in d["mondai"]:
+            if m.get("n") == n:
+                for it in m["items"]:
+                    if str(it.get("no")) == no:
+                        found = it
+        if found is None:
+            warn(f"{did} 問題{n} no={no}: MANUAL_OPTS không tìm thấy item")
+            continue
+        by_so = {o.get("so"): o for o in found.get("options") or []}
+        for so, val in fix.items():
+            o = by_so.get(so)
+            if o is None:
+                warn(f"{did} 問題{n} no={no}: không có option so={so}")
+                continue
+            o.update(val)
+        applied += 1
+    return applied
+
+
 def check(d, fn):
     for k in ("id", "ky", "label", "status", "mondai"):
         if k not in d:
@@ -114,6 +211,12 @@ def main():
             warn(f"{fn}: không có id, bỏ qua")
             continue
         g = merge_gemini(d)
+        sp = split_merged_options(d)
+        if sp:
+            print("  tách lựa chọn gộp:", sp, "câu")
+        ms = apply_manual_opts(d)
+        if ms:
+            print("  sửa tay lựa chọn:", ms, "mục")
         check(d, fn)
         counts = {}
         for m in d["mondai"]:

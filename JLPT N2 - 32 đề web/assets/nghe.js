@@ -150,6 +150,17 @@
     return o;
   }
   function mondaiOf(exam, n) { return exam.mondai.filter(function (m) { return m.n === n; })[0]; }
+  /* Đề thật chỉ in lựa chọn ở 問題1, 問題2 và 問題5 phần 2 (質問1/質問2: số câu có gạch nối "2-1", "3-2"…). Câu hỏi không bao giờ in. */
+  function printedOpts(m, it) { return m.n === 1 || m.n === 2 || (m.n === 5 && String(it.no).indexOf("-") >= 0); }
+  function listText(m, it, answered) { return (answered && printedOpts(m, it) && it.question_ja) || "(nghe và chọn)"; }
+  /* Chữ giữ chỗ của câu chọn hình (ảnh chung đã hiện), không in ra. */
+  var PLACEHOLDER_TEXT = /^\(hình \d+\)$/;
+  /* Mọi lựa chọn cùng một ảnh = ảnh chụp cả khối lựa chọn: hiện một lần, không lặp trong từng nút. */
+  function sharedImg(it) {
+    var o = it.options || [];
+    if (!o.length || !o[0].img) return null;
+    return o.every(function (x) { return x.img === o[0].img; }) ? o[0].img : null;
+  }
   function itemOf(exam, n, no) {
     var m = mondaiOf(exam, n);
     if (!m) return null;
@@ -246,7 +257,7 @@
               h("span", { class: "muted small" }, "đúng " + ok + " · " + done + "/" + m.items.length)),
             h("div", { class: "cells" }, m.items.map(function (it) {
               var p = vong.picks[it.id];
-              return h("a", { class: "cell " + (p == null ? "todo" : p === it.answer ? "ok" : "bad"), href: href(id, m.n, it.no), title: it.question_ja }, it.no);
+              return h("a", { class: "cell " + (p == null ? "todo" : p === it.answer ? "ok" : "bad"), href: href(id, m.n, it.no), title: listText(m, it, p != null) }, it.no);
             })), srcList(m));
         }),
         h("div", { class: "legend small muted" }, h("span", { class: "cell todo sm" }, ""), " chưa làm ", h("span", { class: "cell ok sm" }, ""), " đúng ", h("span", { class: "cell bad sm" }, ""), " sai"));
@@ -294,7 +305,7 @@
 
       var state = { sel: null, unlocked: false, showVi: store.get("showvi", "1") === "1" };
       var prevRec = getAns(it.id);
-      var hideOptText = (m.n === 3 || m.n === 4);
+      var hideOptText = !printedOpts(m, it);
 
       /* trình phát */
       var playerHost = h("div", { class: "sticky-player" });
@@ -350,19 +361,21 @@
       function drawQ() {
         qCard.textContent = "";
         var answered = state.sel != null;
+        var sharedSrc = sharedImg(it);
         qCard.append(...[
           h("div", { class: "row between" }, h("span", { class: "qno" }, "問題" + m.n + " · " + it.no + "番"),
             prevRec ? h("span", { class: "chip " + (prevRec.ok ? "ok" : "bad") }, "Lần trước: " + (prevRec.ok ? "đúng" : "sai") + " (" + prevRec.n + " lần)") : null),
           srcChip(it),
           m.instr_ja ? h("details", { class: "fold" }, h("summary", null, "Hướng dẫn đề"), h("div", { class: "ja small" }, m.instr_ja)) : null,
-          it.question_ja ? h("p", { class: "ja question" }, it.question_ja) : h("p", { class: "muted" }, "Nghe và chọn đáp án đúng."),
+          answered && it.question_ja ? h("p", { class: "ja question" }, it.question_ja) : h("p", { class: "muted" }, hideOptText ? "Nghe rồi chọn đáp án — đề thật không in câu hỏi lẫn lựa chọn ở phần này." : "Nghe câu hỏi rồi chọn đáp án — đề thật chỉ in các lựa chọn."),
+          sharedSrc && (!hideOptText || answered) ? h("img", { src: sharedSrc, alt: "", class: "opts-img" }) : null,
           h("div", { class: "opts" }, it.options.map(function (o, i) {
             var cls = "opt";
             if (answered) { if (o.so === it.answer) cls += " right"; else if (o.so === state.sel) cls += " wrong"; }
             var showText = !hideOptText || answered;
             var body = [h("span", { class: "num" }, CIRC[o.so - 1] || o.so)];
-            if (showText && o.text) body.push(h("span", { class: "ja otext" }, o.text));
-            if (showText && o.img) body.push(h("img", { src: o.img, alt: "" }));
+            if (showText && o.text && !PLACEHOLDER_TEXT.test(o.text)) body.push(h("span", { class: "ja otext" }, o.text));
+            if (showText && o.img && !sharedSrc) body.push(h("img", { src: o.img, alt: "" }));
             if (answered && state.showVi && o.vi) body.push(h("span", { class: "vi ovi" }, o.vi));
             return h("button", { class: cls, type: "button", disabled: answered ? true : null, onclick: function () { choose(o.so); } }, body);
           }))].filter(Boolean));
@@ -462,7 +475,7 @@
         root.append(h("div", { class: "card" }, h("h3", null, (g.ex.du_doan ? "" : "Kỳ ") + g.ex.label),
           h("div", { class: "qlist" }, g.m.items.map(function (it) {
             return h("div", { class: "qitem" }, h("a", { class: "qrow", href: href(g.ex.id, n, it.no) }, h("span", { class: "cell sm " + cellClass(ans[it.id]) }, it.no),
-              h("span", { class: "ja small qtxt" }, it.question_ja || "(nghe và chọn)")), srcChip(it));
+              h("span", { class: "ja small qtxt" }, listText(g.m, it, !!ans[it.id]))), srcChip(it));
           }))));
       });
     });
@@ -500,7 +513,7 @@
           body.append(h("div", { class: "card" }, h("h3", null, key), h("div", { class: "qlist" }, groups[key].map(function (r) {
             return h("div", { class: "qitem" }, h("a", { class: "qrow", href: href(r.ex.id, r.m.n, r.it.no) },
               h("span", { class: "cell sm bad" }, mode === "ky" ? "m" + r.m.n + "-" + r.it.no : r.ex.label + " " + r.it.no),
-              h("span", { class: "ja small qtxt" }, r.it.question_ja || "(nghe và chọn)"),
+              h("span", { class: "ja small qtxt" }, listText(r.m, r.it, true)),
               h("span", { class: "muted small" }, "đúng liên tiếp " + (r.rec.s || 0) + "/2")), srcChip(r.it));
           }))));
         });
@@ -574,11 +587,15 @@
       sheet.replaceChildren(...ex.mondai.map(m => {
         const maxO = Math.max(3, ...m.items.map(it => it.options.length));
         const boxes = m.items.map((it, i) => {
-          const printed = !!config && [1, 2, 5].includes(m.n) && it.options.some(o => o.text || o.img);
+          const printed = printedOpts(m, it) && it.options.some(o => o.text || o.img);
           const box = h("div", { class: "qbox" + (printed ? " printed-options" : ""), "data-id": it.id },
             h("div", { class: "qn" }, config ? i + 1 : it.no));
+          const shared = printed ? sharedImg(it) : null;
           const answers = printed ? h("div", { class: "printed-answers" }) : box;
-          if (printed) box.append(answers);
+          if (printed) {
+            if (shared) box.append(h("img", { src: shared, alt: "", class: "opts-img" }));
+            box.append(answers);
+          }
           const options = it.options.length ? it.options : Array.from({ length: maxO }, (_, j) => ({ so: j + 1 }));
           for (const [j, option] of options.entries()) {
             const so = option.so;
@@ -594,8 +611,8 @@
                 const next = [...sheet.querySelectorAll(".qbox")].find(b => b.dataset.id === it.id);
                 next?.querySelectorAll("button")[j]?.focus({ preventScroll: true });
               } }, CIRC[so - 1],
-              printed && option.text ? h("span", { class: "ja small" }, option.text) : null,
-              printed && option.img ? h("img", { src: option.img, alt: "" }) : null));
+              printed && option.text && !PLACEHOLDER_TEXT.test(option.text) ? h("span", { class: "ja small" }, option.text) : null,
+              printed && option.img && !shared ? h("img", { src: option.img, alt: "" }) : null));
           }
           return box;
         });
