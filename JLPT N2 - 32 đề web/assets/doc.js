@@ -309,7 +309,7 @@
           h('span', { class: 'so' }, CIRC[i + 1]), h('span', { class: 'ja ot', html: optText(o) })))));
   }
 
-  async function viewPractice(id, qid, wrong, tok) {
+  async function viewPractice(id, qid, wrong, tok, random) {
     if (!EXAM[id]) return notFound();
     const ex = await loadExam(id);
     if (tok !== A.token) return;
@@ -334,19 +334,24 @@
         : choiceCard(q, q.no, null, so => {
           const key = 'ans:' + q.id;
           store.set(key, JSON.stringify(A.nghe.applyAnswer(store.json(key), so, so === q.a, Date.now())));
+          random?.answer(so, so === q.a);
           draw(so);
         }) }));
       if (answered) {
         body.prepend(h('p', { role: 'status', class: pick === q.a ? 'ok' : 'bad' },
           (pick === q.a ? 'Đúng' : 'Sai') + ' · Đáp án đúng ' + CIRC[q.a]));
-        body.append(h('button', { class: 'btn', onclick: () => draw(null) }, 'Làm lại câu này'));
+        body.append(h('div', { class: 'row' },
+          A.understoodButton('doc', q.id, body.querySelector('.q')),
+          h('button', { class: 'btn', onclick: () => draw(null) }, 'Làm lại câu này')));
       }
     }
-    draw(null);
+    draw(random?.pick);
     app.replaceChildren(h('div', { class: 'practice stack' },
-      h('a', { href: wrong ? '#/sai' : '#/de/' + id + '/' + SEC_OF_MONDAI(m.n) + '/' + q.no }, wrong ? '‹ Mục đã sai' : '‹ Xem đề'),
+      random?.status,
+      h('a', { href: random ? '#/luyen' : wrong ? '#/sai' : '#/de/' + id + '/' + SEC_OF_MONDAI(m.n) + '/' + q.no },
+        random ? '‹ Chọn phần' : wrong ? '‹ Mục đã sai' : '‹ Xem đề'),
       h('h1', null, 'Luyện từng câu · ' + EXAM[id].label), mondaiHead(one), body,
-      h('nav', { class: 'row' }, pos > 0 && h('a', { class: 'btn', href: practiceUrl(ids[pos - 1], wrong) }, '‹ Câu trước'),
+      random?.nav || h('nav', { class: 'row' }, pos > 0 && h('a', { class: 'btn', href: practiceUrl(ids[pos - 1], wrong) }, '‹ Câu trước'),
         pos + 1 < ids.length && h('a', { class: 'btn primary', href: practiceUrl(ids[pos + 1], wrong) }, 'Câu tiếp ›'))));
   }
 

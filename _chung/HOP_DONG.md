@@ -42,8 +42,10 @@ audio\…, pdf\…
 ### Bổ sung route và lưu tiến độ (02/12/2026)
 
 - `#/lamlai/<id>` mở kết quả lần nộp đọc hoặc nghe, gồm cả đề bốc. Khóa hiện có `n2de:kq:<set>` chứa mảng mới nhất trước. Mỗi lần nộp bổ sung `id` duy nhất và `picks: { [qid]: so }` vào các trường `t, part, ok, max, per, sc, sec`. Mã bộ đề nằm ở hậu tố khóa. Khi nộp, giữ tổng cộng 30 lần mới nhất trên mọi bộ đề. Bản ghi cũ thiếu picks chỉ hiện điểm.
-- `#/luyen/<exam_id>/<qid>` luyện một câu đọc. Tham số `?sai=1` di chuyển trong danh sách câu sai. Hai phần ở `#/sai` dùng lại `n2de:ans:<qid>` và `n2nghe:ans:<itemId>`. Trường bổ sung `lastWrong` lưu lựa chọn sai gần nhất, kể cả sau lần trả lời đúng đầu tiên. Hai lần đúng liên tiếp bỏ câu khỏi danh sách. Không thêm tiền tố hoặc khóa localStorage riêng cho các route này.
+- `#/luyen/<exam_id>/<qid>` luyện một câu đọc. Tham số `?sai=1` di chuyển trong danh sách câu sai. Trường `lastWrong` trong `n2de:ans:<qid>` và `n2nghe:ans:<itemId>` lưu lựa chọn sai gần nhất, kể cả sau lần trả lời đúng đầu tiên. Hai lần đúng liên tiếp bỏ câu khỏi danh sách.
 - Lần nộp qua route cũ `#/lam/sai` lưu thêm `qids` trong `n2de:kq:sai` để dựng lại đúng bộ câu ban đầu, kể cả câu bỏ trống và câu đã luyện đúng sau đó.
+- `#/luyen` chọn phần để bốc câu. `#/luyen/ngau-nhien/<phần>` bắt đầu phiên và chuyển sang route câu đọc hoặc nghe kèm `?nn=<phần>`. Mã phần gồm `doc`, `moji`, `bunpou`, `dokkai`, `ngon-ngu` (moji + bunpou), `nghe`, `m1`–`m5` và `tron` (đọc + nghe). Dùng số câu theo phần từ hai chỉ mục, nạp đề chứa câu vừa bốc và chỉ dùng kỳ thật. Lịch câu và lần trả lời đầu của từng câu nằm trong bộ nhớ phiên. Luyện nghe ngẫu nhiên cập nhật `ans:` và điểm phiên.
+- `#/sai` chỉ dựng tab đang chọn, lưu ở `n2de:sai:tab` (`doc` hoặc `nghe`). Thẻ thu gọn và lọc theo phần. “Đã hiểu” đặt `w=false, s=0` trên bản ghi `ans:` hiện có, giữ lựa chọn và lịch sử điểm. Trang câu sai giữ dấu trong phiên trang để có thể bỏ đánh dấu, rồi ghi khi đổi route hoặc rời tài liệu. Màn luyện ghi ngay và cho phép bỏ đánh dấu tại kết quả.
 
 ## 3. Giao diện (token trong `base.css` — dùng biến, không viết mã màu cứng)
 

@@ -378,20 +378,21 @@
     }).sort((a, b) => a.n - b.n);
   }
 
-  async function viewWrong(tok, host) {
-    const ids = wrongIds();
-    if (!ids.length) { host.append(h('p', { class: 'muted' }, 'Chưa có câu đọc làm sai.')); return; }
-    const loading = nghe.progressBar();
-    host.append(h('div', { class: 'nghe' }, loading));
+  async function wrongRows(ids, tok, loading) {
     const groups = await wrongGroups(ids, tok, loading);
     if (!groups) return;
-    loading.parentNode.remove();
-    host.append(h('button', { class: 'btn primary', onclick: () => doc.startWrong(ids) }, 'Luyện lại các câu sai'),
-      ...questionSections(groups, m => doc.mondaiBody(m, m.ex, { card: (q, mo, group) => {
-        const rec = store.json('ans:' + q.id);
-        return doc.qCard(q, mo, group, { expanded: true, pick: rec.lastWrong ?? (rec.ok ? null : rec.sel),
-          source: q.src || { de: m.sourceId, label: label(m.sourceId), no: q.no } });
-      } })));
+    const rows = groups.flatMap(m => m.qs.map(q => {
+      const rec = store.json('ans:' + q.id);
+      return {
+        id: q.id, section: A.SEC_OF_MONDAI(m.n),
+        preview: label(m.sourceId) + ' · Câu ' + q.no + (q.s ? ' · ' + q.s.replace(/<\/?u>/g, '').replace(/\s+/g, ' ') : ''),
+        answer: 'Đúng ' + CIRC[q.a],
+        render: () => doc.mondaiBody({ ...m, qs: [q] }, m.ex, { card: (question, mo, group) =>
+          doc.qCard(question, mo, group, { expanded: true, pick: rec?.lastWrong ?? (rec?.ok ? null : rec?.sel),
+            source: q.src || { de: m.sourceId, label: label(m.sourceId), no: q.no } }) })
+      };
+    }));
+    return { rows, start: selected => doc.startWrong(selected.map(r => r.id)) };
   }
 
   async function viewSet(code, part, tok, replay) {
@@ -572,5 +573,5 @@
     if (reopened || DEMO === 'nop') review(!reopened);
   }
 
-  A.lam = { viewDraw, viewSet, viewReplay, viewWrong, recordListening, randomButton, recent, wrongIds, cleanup: () => stopTimer?.() };
+  A.lam = { viewDraw, viewSet, viewReplay, wrongRows, recordListening, randomButton, recent, wrongIds, cleanup: () => stopTimer?.() };
 })();

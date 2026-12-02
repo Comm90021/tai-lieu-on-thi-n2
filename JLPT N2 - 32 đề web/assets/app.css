@@ -213,7 +213,7 @@ html.is-print .doc details.fold > summary { display: block; font-weight: 600; }
 .nghe a.card:hover { text-decoration: none; border-color: var(--accent); }
 .nghe .kinds { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
 .nghe .kind .kj { font-size: 1.35rem; font-weight: 700; line-height: 1.4; }
-.nghe .wrongcard { border-left: 4px solid var(--bad); }
+.wrongcard { border-left: 4px solid var(--bad); }
 .nghe .exams { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .nghe .exam { display: flex !important; flex-direction: column; gap: 6px; }
 .nghe .exam.dim { opacity: .5; }
@@ -414,6 +414,36 @@ mark.hl { color: #111 !important; }
 .doc .practice .test-option { cursor: pointer; }
 .doc .practice .test-option:hover { background: var(--accent-soft); }
 
-.luyen-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 12px 16px; }
 .home-luyen { border-left: 4px solid var(--accent); }
-.home-luyen select { min-height: 34px; padding: 3px 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.luyen-options > .btn { min-height: 48px; font-weight: 700; }
+.random-status { color: var(--accent); font-weight: 700; overflow-wrap: anywhere; }
+.wrong-panel, .wrong-content { min-width: 0; overflow-wrap: anywhere; }
+.wrong-item { position: relative; padding: 8px; }
+.wrong-details > summary {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  min-height: 34px;
+  margin-inline-end: 100px;
+  cursor: pointer;
+  list-style: none;
+}
+.wrong-details > summary::-webkit-details-marker { display: none; }
+.wrong-details > summary::before { content: "▸"; }
+.wrong-details[open] > summary::before { content: "▾"; }
+.wrong-preview { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wrong-answer { flex: none; color: var(--ok); font-size: var(--fs-small); }
+.wrong-content { margin-top: 6px; }
+.wrong-content > .listen-review { padding: 0; border: 0; box-shadow: none; }
+.wrong-item > .understood-button {
+  position: absolute;
+  inset: 8px 8px auto auto;
+  min-height: 34px;
+  padding: 2px 6px;
+  font-size: var(--fs-small);
+}
+.wrong-item.understood .wrong-details > summary, .wrong-item.understood .wrong-content, .practice .understood {
+  opacity: .55;
+  text-decoration: line-through;
+}

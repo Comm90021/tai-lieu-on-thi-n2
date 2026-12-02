@@ -283,7 +283,7 @@
         h("button", { class: "btn primary", type: "button", onclick: restart }, "↻ Vòng mới"),
         h("a", { class: "btn", href: "#/de/" + ex.id + "/choukai" }, "Về kỳ")));
   }
-  function viewPractice(id, n, no, tok) {
+  function viewPractice(id, n, no, tok, random) {
     mount(progressBar("Đang tải…"));
     return loadExam(id).then(function (ex) {
       if (tok !== A.token) return;
@@ -292,7 +292,7 @@
       var m = found.m, it = found.it;
       var order = flat(ex), pos = order.map(function (x) { return x.it.id; }).indexOf(it.id);
       var prevRef = null, nextRef = null, qpos = -1;
-      if (queue) {
+      if (queue && !random) {
         qpos = queue.refs.map(function (r) { return r.ex + "|" + r.n + "|" + r.no; }).indexOf(id + "|" + n + "|" + no);
       }
       if (qpos >= 0) {
@@ -304,7 +304,8 @@
       }
       var go = function (r) { if (r) location.hash = href(r.ex, r.n, r.no); };
 
-      var state = { sel: null, unlocked: false, showVi: store.get("showvi", "1") === "1" };
+      var state = { sel: random?.pick ?? null, unlocked: random?.pick != null, showVi: store.get("showvi", "1") === "1" };
+      var understood;
       var prevRec = getAns(it.id);
       var hideOptText = !printedOpts(m, it);
 
@@ -312,8 +313,9 @@
       var playerHost = h("div", { class: "sticky-player" });
       var root = h("div", { class: "stack practice" });
       var crumbs = h("div", { class: "row between small" },
-        h("div", null, h("a", { href: "#/ky/" + id }, "← Kỳ " + ex.label), "  ·  問題" + m.n + " " + m.kind + " (" + m.kind_vi + ")"),
-        queue && qpos >= 0 ? h("span", { class: "chip on" }, queue.title + " · " + (qpos + 1) + "/" + queue.refs.length) : h("span", { class: "muted" }, "Câu " + (pos + 1) + "/" + order.length));
+        h("div", null, random ? [h("a", { href: "#/luyen" }, "‹ Chọn phần"), " · Kỳ " + ex.label]
+          : h("a", { href: "#/ky/" + id }, "← Kỳ " + ex.label), "  ·  問題" + m.n + " " + m.kind + " (" + m.kind_vi + ")"),
+        !random && (queue && qpos >= 0 ? h("span", { class: "chip on" }, queue.title + " · " + (qpos + 1) + "/" + queue.refs.length) : h("span", { class: "muted" }, "Câu " + (pos + 1) + "/" + order.length)));
       var player = new N2Player(playerHost, { skipGap: store.get("skipgap", "1") === "1" });
       var origSkip = player.setSkipGap;
       player.setSkipGap = function (on) { origSkip.call(player, on); store.set("skipgap", on ? "1" : "0"); };
@@ -321,9 +323,10 @@
       player.load(it.audio || "", { answerGap: it.answer_gap || 0 });
       if (!DEMO && it.audio) player.play();
 
-      var scoreHost = h("div", { class: "card vong-bar" });
+      var scoreHost = random?.status || h("div", { class: "card vong-bar" });
       var qCard = h("div", { class: "card" }), scriptHost = h("div"), navHost = h("div", { class: "row between" });
-      root.append(crumbs, scoreHost, playerHost, qCard, scriptHost, navHost);
+      var actions = h("div", { class: "row" });
+      root.append(scoreHost, crumbs, playerHost, qCard, actions, scriptHost, random?.nav || navHost);
       var isQ = !!(queue && qpos >= 0);
 
       function choose(so) {
@@ -333,8 +336,9 @@
         var v = null;
         if (canWrite()) {
           putAns(it.id, so, okk);
-          v = vongPick(ex, it.id, so);
+          if (!random) v = vongPick(ex, it.id, so);
         }
+        random?.answer(so, okk);
         if (isQ) {
           queue.res = queue.res || {};
           if (!(it.id in queue.res)) queue.res[it.id] = (so === it.answer);
@@ -346,6 +350,7 @@
         draw();
       }
       function drawScore() {
+        if (random) return;
         scoreHost.textContent = "";
         if (isQ) {
           var qd = 0, qok = 0;
@@ -361,6 +366,7 @@
       }
       function drawQ() {
         qCard.textContent = "";
+        actions.replaceChildren();
         var answered = state.sel != null;
         var sharedSrc = sharedImg(it);
         qCard.append(...[
@@ -382,13 +388,16 @@
           }))].filter(Boolean));
         if (answered) {
           var okk = state.sel === it.answer;
-          qCard.append(h("div", { class: "result " + (okk ? "ok" : "bad") }, okk ? "✔ Đúng!" : "✘ Sai — đáp án đúng là " + (CIRC[it.answer - 1] || it.answer),
-            " ", h("button", { class: "btn", type: "button", onclick: function () { state.sel = null; prevRec = getAns(it.id); draw(); } }, "↻ Làm lại câu này")));
+          qCard.append(h("div", { class: "result " + (okk ? "ok" : "bad") }, okk ? "✔ Đúng!" : "✘ Sai — đáp án đúng là " + (CIRC[it.answer - 1] || it.answer)));
+          understood = understood || A.understoodButton("nghe", it.id, qCard);
+          actions.append(understood, h("button", { class: "btn", type: "button", onclick: function () {
+            state.sel = null; prevRec = getAns(it.id); understood = null; qCard.classList.remove("understood"); draw();
+          } }, "↻ Làm lại câu này"));
           if (it.ly_do) qCard.append(h("p", { class: "muted small ly" }, "Lý do chọn: " + it.ly_do));
         } else {
           qCard.append(h("div", { class: "muted small hint" }, "Phím 1–" + it.options.length + " để chọn · Space phát/dừng · ←/→ ±3s · A đặt A–B · L bỏ lặp · S tốc độ · R nghe lại · N/P câu sau/trước"));
         }
-        if (!isQ && answered) {
+        if (!random && !isQ && answered) {
           var rsq = roundScore(ex, getVong(ex).picks);
           if (rsq.done === rsq.max) qCard.append(vongResultCard(ex, rsq));
         }
@@ -424,6 +433,7 @@
         scriptHost.append(card);
       }
       function drawNav() {
+        if (random) return;
         navHost.textContent = "";
         navHost.append(h("button", { class: "btn", type: "button", disabled: prevRef ? null : true, onclick: function () { go(prevRef); } }, "← Câu trước ", h("span", { class: "kbd" }, "P")),
           h("button", { class: "btn primary", type: "button", disabled: nextRef ? null : true, onclick: function () { go(nextRef); } }, "Câu sau → ", h("span", { class: "kbd" }, "N")));
@@ -433,8 +443,8 @@
       mount(root);
       keyHandler = function (ev) {
         var k = ev.key;
-        if (k === "n" || k === "N") { go(nextRef); ev.preventDefault(); }
-        else if (k === "p" || k === "P") { go(prevRef); ev.preventDefault(); }
+        if (k === "n" || k === "N") { if (random) random.next(); else go(nextRef); ev.preventDefault(); }
+        else if (k === "p" || k === "P") { if (random) random.previous(); else go(prevRef); ev.preventDefault(); }
         else if (/^[1-9]$/.test(k)) { var o = it.options.filter(function (x) { return x.so === +k; })[0]; if (o) choose(o.so); }
       };
       if (DEMO === "answered") choose(it.answer % it.options.length + 1);
@@ -485,8 +495,8 @@
   /* ================= Câu đã sai ================= */
   function reviewPlayer() {
     let audio;
-    function stop() {
-      if (!audio) return;
+    function stop(within) {
+      if (!audio || (within && !within.contains(audio))) return;
       audio.pause();
       audio.removeAttribute("src");
       audio.load();
@@ -546,49 +556,29 @@
     draw(false);
   }
 
-  function viewWrong(tok, root) {
-    var ans = allAns(), ids = wrongIds(ans).map(parseItemId).filter(Boolean);
-    if (!ids.length) { root.append(h("div", { class: "card" }, "Chưa có câu sai nào. Cứ làm tiếp! 💪")); return Promise.resolve(); }
-    var exIds = [], seen = {};
-    ids.forEach(function (p) { if (!seen[p.ex] && examInfo(p.ex)) { seen[p.ex] = 1; exIds.push(p.ex); } });
-    var bar = progressBar(); root.append(bar);
-    return loadMany(exIds, function (i, n, id) { if (tok === A.token) bar.update(i, n, id); }).then(function (exams) {
+  async function wrongRows(ids, tok, progress) {
+    const refs = ids.map(parseItemId).filter(p => p && examInfo(p.ex));
+    const exams = new Map();
+    const examIds = new Set(refs.map(p => p.ex));
+    for (const id of examIds) {
       if (tok !== A.token) return;
-      bar.remove();
-      var byId = {}; exams.forEach(function (e) { byId[e.id] = e; });
-      var rows = [];
-      ids.forEach(function (p) {
-        var ex = byId[p.ex]; if (!ex) return;
-        var f = itemOf(ex, p.n, p.no); if (!f) return;
-        rows.push({ ex: ex, m: f.m, it: f.it, rec: ans[f.it.id] });
-      });
-      const player = reviewPlayer();
-      var mode = store.get("saimode", "ky");
-      var body = h("div", { class: "stack" });
-      function draw() {
-        player.stop();
-        body.textContent = "";
-        var groups = {}, order = [];
-        rows.forEach(function (r) {
-          var key = mode === "ky" ? (r.ex.du_doan ? "" : "Kỳ ") + r.ex.label : "問題" + r.m.n + " " + r.m.kind + " · " + r.m.kind_vi;
-          if (!groups[key]) { groups[key] = []; order.push(key); }
-          groups[key].push(r);
-        });
-        order.sort();
-        order.forEach(function (key) {
-          body.append(h("div", { class: "card" }, h("h3", null, key), h("div", { class: "qlist" }, groups[key].map(function (r) {
-            return reviewCard(r.ex, r.m, r.it, r.rec.lastWrong ?? (r.rec.ok ? null : r.rec.sel), player);
-          }))));
-        });
-      }
-      root.append(h("div", { class: "row" },
-        h("button", { class: "btn primary", type: "button", onclick: function () { startQueue("Câu sai", shuffle(rows).map(function (r) { return { ex: r.ex.id, n: r.m.n, no: r.it.no }; })); } }, "Luyện lại các câu sai (" + rows.length + ")"),
-        h("span", { class: "muted small" }, "Nhóm theo:"),
-        h("button", { class: "chip" + (mode === "ky" ? " on" : ""), type: "button", onclick: function () { mode = "ky"; store.set("saimode", mode); sync(); } }, "Kỳ"),
-        h("button", { class: "chip" + (mode === "dang" ? " on" : ""), type: "button", onclick: function () { mode = "dang"; store.set("saimode", mode); sync(); } }, "Dạng")));
-      function sync() { var chips = root.querySelectorAll(".chip"); chips[0].classList.toggle("on", mode === "ky"); chips[1].classList.toggle("on", mode === "dang"); draw(); }
-      root.append(body); draw();
+      progress.update(exams.size, examIds.size, id);
+      exams.set(id, await loadExam(id));
+    }
+    if (tok !== A.token) return;
+    const player = reviewPlayer();
+    const rows = refs.flatMap(ref => {
+      const ex = exams.get(ref.ex), found = itemOf(ex, ref.n, ref.no);
+      if (!found) return [];
+      const { it, m } = found, rec = getAns(it.id);
+      return {
+        id: it.id, ref, section: "m" + m.n,
+        preview: ex.label + " · 問題" + m.n + " · Câu " + it.no + (it.question_ja ? " · " + it.question_ja : ""),
+        answer: "Đúng " + CIRC[it.answer - 1],
+        render: () => reviewCard(ex, m, it, rec?.lastWrong ?? (rec?.ok ? null : rec?.sel), player)
+      };
     });
+    return { rows, stop: player.stop, start: selected => startQueue("Câu sai", shuffle(selected).map(r => r.ref)) };
   }
 
   /* ================= Nghe liền như thi thật ================= */
@@ -754,5 +744,5 @@
       }
     });
   }
-  A.nghe = { ...PURE, allAns, putAns, realExams, examInfo, examStats, wrongIds, href, progressBar, cleanup, viewExam, viewPractice, viewKind, viewWrong, viewMock, renderMock, showReview, viewPrint };
+  A.nghe = { ...PURE, allAns, putAns, realExams, examInfo, examStats, wrongIds, href, progressBar, cleanup, viewExam, viewPractice, viewKind, wrongRows, viewMock, renderMock, showReview, viewPrint };
 })();

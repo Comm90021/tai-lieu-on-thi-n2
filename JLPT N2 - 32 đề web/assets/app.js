@@ -1,7 +1,7 @@
 /* Vỏ chung, trang chủ và định tuyến bằng hash. */
 (function (A) {
   'use strict';
-  const { app, h, PRINT, DEMO, IDX, N, DD, EXAM, SEC_KEYS, store, doc, nghe, lam } = A;
+  const { app, h, PRINT, DEMO, IDX, N, DD, EXAM, SEC_KEYS, store, ngheStore, doc, nghe, lam } = A;
 
   const pct = (n, max) => max ? Math.round(100 * n / max) : 0;
   const bar = (n, max) => h('div', { class: 'bar', 'aria-hidden': 'true' }, h('i', { style: 'width:' + pct(n, max) + '%' }));
@@ -37,7 +37,6 @@
     const recent = lam.recent();
     const recentList = recent.length ? h('ol', { class: 'recent-results' }, recent) : h('p', { class: 'small muted' }, 'Chưa có lần làm bài nào.');
     const select = h('select', { 'aria-label': 'Chọn kỳ thi' }, IDX.exams.map(e => h('option', { value: e.id }, e.label)));
-    const luyenSelect = h('select', { 'aria-label': 'Chọn đề để luyện' }, IDX.exams.map(e => h('option', { value: e.id }, 'Đề ' + e.label)));
     const root = h('div', { class: 'home stack' },
       h('section', { class: 'hero' },
         h('div', null, h('h1', null, 'JLPT N2 · 32 đề'), h('p', { class: 'muted' }, 'Đọc và nghe đề thật từ 7/2010 đến 7/2026, kèm giải thích.'),
@@ -52,12 +51,10 @@
             select, h('button', { class: 'btn', type: 'submit' }, 'Làm nguyên đề này'))),
         h('h3', null, 'Lần làm gần nhất'), recentList),
       h('section', { class: 'card stack home-luyen' }, h('h2', null, '🎯 Luyện từng câu'),
-        h('p', { class: 'muted small' }, 'Làm từng câu một: chọn xong hiện ngay đáp án + giải thích, rồi bấm “Câu tiếp ›”.'),
-        h('div', { class: 'row' }, luyenSelect,
-          h('a', { class: 'btn primary', href: 'javascript:void(0)', onclick: e => { e.preventDefault(); location.hash = '#/luyen/' + luyenSelect.value + '/moji'; } }, 'Ngôn ngữ'),
-          h('a', { class: 'btn primary', href: 'javascript:void(0)', onclick: e => { e.preventDefault(); location.hash = '#/luyen/' + luyenSelect.value + '/dokkai'; } }, 'Đọc hiểu'),
-          h('a', { class: 'btn primary', href: 'javascript:void(0)', onclick: e => { e.preventDefault(); location.hash = '#/ky/' + luyenSelect.value + '/m1/1'; } }, 'Nghe')),
-        link('#/luyen', 'Xem bảng chọn theo từng đề ›', 'small')));
+        h('div', { class: 'row' }, [['ngon-ngu', 'Ngôn ngữ'], ['dokkai', 'Đọc hiểu'], ['nghe', 'Nghe'], ['tron', 'Trộn tất cả']]
+          .map(([key, label]) => link(randomStart(key), '🎲 ' + label, 'btn primary')))),
+      h('a', { class: 'card wrongcard', href: '#/sai' }, h('b', null, '❌ Câu đã sai'), ' ',
+        h('span', { class: 'chip' }, nghe.wrongIds(answers).length + lam.wrongIds().length + ' câu')));
 
     if (DD.length) root.append(h('h2', { class: 'sh' }, '🎯 Đề dự đoán 12/2026'),
       h('div', { class: 'examgrid' }, DD.slice().sort((a, b) => (a.id !== 'du-doan-chot') - (b.id !== 'du-doan-chot')).map(e => examCard(e, read, answers))),
@@ -90,33 +87,219 @@
           h('div', null, '問題' + k.n + ' · ' + k.kind_vi),
           h('div', { class: 'muted small' }, 'Đã làm ' + stat.done + '/' + count + (stat.done ? ' · đúng ' + pct(stat.ok, stat.done) + '%' : '')));
       }))),
-      h('div', { class: 'nghe' }, h('a', { class: 'card wrongcard', href: '#/sai' }, h('b', null, '❌ Câu đã sai'), ' ',
-        h('span', { class: 'chip' }, nghe.wrongIds(answers).length + lam.wrongIds().length + ' câu'),
-        h('span', { class: 'muted small' }, ' · Làm lại đúng 2 lần liên tiếp để bỏ khỏi danh sách'))),
       h('footer', { class: 'small' }, link('../index.html', '← Tất cả tài liệu N2', 'muted')));
     app.replaceChildren(root);
   }
 
+  const listenKeys = N.__index.kinds.map(k => 'm' + k.n);
+  const labels = {
+    doc: 'Tất cả đọc', 'ngon-ngu': 'Ngôn ngữ', nghe: 'Nghe', tron: 'Trộn tất cả',
+    ...Object.fromEntries(SEC_KEYS.map(k => [k, IDX.sec[k].ja])),
+    ...Object.fromEntries(listenKeys.map(k => [k, '問題' + k.slice(1)]))
+  };
+  const randomPart = key => Object.prototype.hasOwnProperty.call(labels, key);
+  const chip = (label, active, onclick) => h('button', {
+    class: 'chip' + (active ? ' on' : ''), type: 'button', 'aria-pressed': String(active), onclick
+  }, label);
+
+  const pendingUnderstood = new Map();
+  function clearWrong(storage, key) {
+    const rec = storage.json(key);
+    if (rec?.w) storage.set(key, JSON.stringify({ ...rec, w: false, s: 0 }));
+  }
+  function flushUnderstood() {
+    for (const apply of pendingUnderstood.values()) apply();
+    pendingUnderstood.clear();
+  }
+  A.understoodButton = (part, id, target, defer = false) => {
+    const storage = part === 'nghe' ? ngheStore : store;
+    const key = 'ans:' + id, pendingKey = part + ':' + id;
+    let marked = defer && pendingUnderstood.has(pendingKey);
+    let before, cleared;
+    const button = h('button', { class: 'btn understood-button', type: 'button', onclick() {
+      marked = !marked;
+      if (defer) {
+        if (marked) pendingUnderstood.set(pendingKey, () => clearWrong(storage, key));
+        else pendingUnderstood.delete(pendingKey);
+      } else if (marked) {
+        before = storage.get(key);
+        clearWrong(storage, key);
+        cleared = storage.get(key);
+      } else if (before !== cleared && storage.get(key) === cleared) storage.set(key, before);
+      sync();
+    } });
+    function sync() {
+      target.classList.toggle('understood', marked);
+      button.textContent = marked ? '↶ Bỏ đánh dấu' : '✓ Đã hiểu';
+    }
+    sync();
+    return button;
+  };
+  let refreshWrong = false;
+  window.addEventListener('pagehide', event => {
+    refreshWrong = event.persisted && pendingUnderstood.size > 0;
+    flushUnderstood();
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && refreshWrong) A.route();
+    refreshWrong = false;
+  });
+
   async function viewWrong(tok) {
     document.title = 'Câu đã sai · JLPT N2';
-    const listening = h('section', { class: 'nghe stack' }, h('h2', null, 'Nghe'));
-    const reading = h('section', { class: 'doc stack' }, h('h2', null, 'Ngôn ngữ + Đọc hiểu'));
+    const part = store.get('sai:tab') === 'nghe' ? 'nghe' : 'doc';
+    const ids = { doc: lam.wrongIds(), nghe: nghe.wrongIds(nghe.allAns()) };
+    const tabs = h('div', { class: 'row wrong-tabs', 'aria-label': 'Nhóm câu sai' },
+      [['doc', 'Ngôn ngữ + Đọc hiểu'], ['nghe', 'Nghe']].map(([key, title]) =>
+        chip(title + ' (' + ids[key].length + ')', key === part, () => {
+          if (key === part) return;
+          store.set('sai:tab', key);
+          A.route();
+        })));
+    const host = h('section', { class: part + ' stack wrong-panel', 'aria-label': part === 'doc' ? 'Ngôn ngữ + Đọc hiểu' : 'Nghe' });
     app.replaceChildren(h('div', { class: 'stack' }, link('#/', '← Trang chủ', 'small'),
-      h('h1', null, '❌ Câu đã sai'), reading, listening));
-    await Promise.all([nghe.viewWrong(tok, listening), lam.viewWrong(tok, reading)]);
+      h('h1', null, '❌ Câu đã sai'), tabs, host));
+    const progress = nghe.progressBar();
+    host.append(h('div', { class: 'nghe' }, progress));
+    const data = await (part === 'doc' ? lam : nghe).wrongRows(ids[part], tok, progress);
+    if (tok !== A.token || !data) return;
+    const { rows, start, stop } = data;
+    const filters = h('div', { class: 'row wrong-filters', 'aria-label': 'Lọc theo phần' });
+    const list = h('div', { class: 'stack wrong-list' });
+    const actions = h('div', { class: 'row' });
+    let filter = 'all', visible = rows;
+    const retry = h('button', { class: 'btn primary', type: 'button', onclick: () =>
+      start(visible.filter(r => !pendingUnderstood.has(part + ':' + r.id))) }, 'Luyện lại các câu sai');
+    actions.append(retry,
+      h('button', { class: 'btn', type: 'button', onclick: () => list.querySelectorAll('.wrong-details').forEach(d => { d.open = true; }) }, 'Mở hết'),
+      h('button', { class: 'btn', type: 'button', onclick: () => {
+        stop?.();
+        list.querySelectorAll('.wrong-details').forEach(d => { d.open = false; });
+      } }, 'Gấp hết'));
+    function draw() {
+      stop?.();
+      filters.replaceChildren(...['all', ...(part === 'doc' ? SEC_KEYS : listenKeys)].map(key =>
+        chip(key === 'all' ? 'Tất cả' : labels[key], key === filter, () => { filter = key; draw(); })));
+      visible = rows.filter(r => filter === 'all' || r.section === filter);
+      list.replaceChildren(...visible.map(row => {
+        const article = h('article', { class: 'card wrong-item', 'data-id': row.id });
+        const details = h('details', { class: 'wrong-details', ontoggle() {
+          if (details.open && !content.hasChildNodes()) content.append(row.render());
+          else if (!details.open) stop?.(content);
+        } }, h('summary', null, h('span', { class: 'wrong-preview' }, row.preview),
+          h('span', { class: 'wrong-answer' }, row.answer)));
+        const content = h('div', { class: 'wrong-content' });
+        details.append(content);
+        const button = A.understoodButton(part, row.id, article, true);
+        button.addEventListener('click', syncRetry);
+        article.append(details, button);
+        return article;
+      }));
+      if (!visible.length) list.append(h('p', { class: 'muted' }, 'Chưa có câu sai ở phần này.'));
+      syncRetry();
+    }
+    function syncRetry() {
+      retry.disabled = !visible.some(r => !pendingUnderstood.has(part + ':' + r.id));
+    }
+    host.replaceChildren(filters, actions, list);
+    draw();
   }
 
   function viewLuyenChon() {
     document.title = 'Luyện từng câu · JLPT N2';
-    const rows = [...DD, ...IDX.exams].map(e => h('div', { class: 'card luyen-row' },
-      h('b', null, (e.du_doan ? '' : 'Đề ') + e.label),
-      h('div', { class: 'row' },
-        link('#/luyen/' + e.id + '/moji', '文字・語彙', 'btn'), link('#/luyen/' + e.id + '/bunpou', '文法', 'btn'),
-        link('#/luyen/' + e.id + '/dokkai', '読解', 'btn'),
-        N[e.id] || (N.__index && N.__index.exams.some(x => x.id === e.id)) ? link('#/ky/' + e.id + '/m1/1', '聴解 (nghe)', 'btn') : null)));
-    app.replaceChildren(h('div', { class: 'stack' }, link('#/', '← Trang chủ', 'small'), h('h1', null, '🎯 Luyện từng câu'),
-      h('p', { class: 'muted' }, 'Chọn đề và phần. Mỗi câu: chọn đáp án → hiện ngay đúng/sai, đáp án, giải thích → “Câu tiếp ›”. Bấm số câu bất kỳ trong trang đề cũng vào luyện câu đó.'),
-      ...rows));
+    let part = 'doc', listening = 'nghe';
+    const options = h('div', { class: 'card stack luyen-options' });
+    function draw() {
+      options.replaceChildren(h('div', { class: 'row', 'aria-label': 'Phần luyện' },
+        ['doc', ...SEC_KEYS, 'nghe'].map(key => chip(labels[key], part === key, () => { part = key; draw(); }))),
+        part !== 'nghe' ? '' : h('div', { class: 'row', 'aria-label': 'Dạng nghe' },
+          ['nghe', ...listenKeys].map(key => chip(key === 'nghe' ? 'Tất cả' : labels[key], listening === key,
+            () => { listening = key; draw(); }))),
+        link(randomStart(part === 'nghe' ? listening : part), '▶ Bắt đầu', 'btn primary'));
+    }
+    draw();
+    app.replaceChildren(h('div', { class: 'stack' }, link('#/', '← Trang chủ', 'small'), h('h1', null, '🎯 Luyện từng câu'), options));
+  }
+
+  const randomStart = part => '#/luyen/ngau-nhien/' + part;
+  let random;
+  function newRandom(part) {
+    const pool = [];
+    const add = (type, exams, sections) => {
+      for (const exam of exams) {
+        if (!exam.id.startsWith('n2-')) continue;
+        for (const section of sections) {
+          for (let i = 0; i < (exam.counts[section] || 0); i++) pool.push({ type, id: exam.id, section, i });
+        }
+      }
+    };
+    const read = part === 'doc' || part === 'tron' ? SEC_KEYS : part === 'ngon-ngu' ? SEC_KEYS.slice(0, 2) : SEC_KEYS.filter(k => k === part);
+    const listen = part === 'nghe' || part === 'tron' ? listenKeys : listenKeys.filter(k => k === part);
+    add('doc', IDX.exams, read);
+    add('nghe', nghe.realExams(), listen);
+    return { part, pool, history: [], picks: new Map() };
+  }
+
+  async function drawRandom(session, tok, replace = false) {
+    while (session.pool.length && tok === A.token) {
+      const i = Math.floor(Math.random() * session.pool.length);
+      const ref = session.pool[i];
+      const ex = await A.load(ref.type, ref.id);
+      if (tok !== A.token) return;
+      session.pool[i] = session.pool[session.pool.length - 1];
+      session.pool.pop();
+      const question = ref.type === 'doc' ? ex.sections.find(s => s.key === ref.section)?.mondai.flatMap(m => m.qs)[ref.i]
+        : ex.mondai.find(m => 'm' + m.n === ref.section)?.items[ref.i];
+      if (!question) continue;
+      const url = (ref.type === 'doc' ? '#/luyen/' + ref.id + '/' + question.id : nghe.href(ref.id, ref.section.slice(1), question.no))
+        + '?nn=' + session.part;
+      if (session.history.includes(url)) continue;
+      session.history.push(url);
+      if (replace) location.replace(url);
+      else location.hash = url;
+      return;
+    }
+  }
+
+  function randomContext(part, tok) {
+    if (!randomPart(part)) return null;
+    if (random?.part !== part) random = newRandom(part);
+    const session = random, url = location.hash;
+    if (!session.history.includes(url)) session.history.push(url);
+    const pos = session.history.indexOf(url);
+    let busy = false;
+    const status = h('div', { class: 'small random-status', role: 'status' });
+    const nav = h('nav', { class: 'row' });
+    const next = h('button', { class: 'btn primary', type: 'button', onclick: goNext }, 'Câu tiếp ›');
+    function sync() {
+      const picks = [...session.picks.values()];
+      status.textContent = 'Ngẫu nhiên · ' + labels[part] + ' · đã làm ' + picks.length + ' · đúng ' + picks.filter(p => p.ok).length;
+    }
+    function syncNav() {
+      const more = pos + 1 < session.history.length || session.pool.length;
+      next.disabled = busy || !more;
+      if (!more) next.textContent = 'Đã hết câu trong phiên';
+    }
+    async function goNext() {
+      if (busy || tok !== A.token) return;
+      if (pos + 1 < session.history.length) { location.hash = session.history[pos + 1]; return; }
+      busy = true;
+      syncNav();
+      try { await drawRandom(session, tok); }
+      catch (error) { status.textContent = error.message; }
+      finally { busy = false; syncNav(); }
+    }
+    function previous() { if (pos > 0) location.hash = session.history[pos - 1]; }
+    nav.append(pos > 0 && link(session.history[pos - 1], '‹ Câu trước'), next);
+    sync();
+    syncNav();
+    return {
+      status, nav, previous, next: goNext, pick: session.picks.get(url)?.so,
+      answer(so, ok) {
+        session.picks.set(url, { so, ok: session.picks.get(url)?.ok ?? ok });
+        sync();
+      }
+    };
   }
 
   A.notFound = () => app.replaceChildren(h('p', null, 'Không tìm thấy trang. ', link('#/', 'Về trang chủ', '')));
@@ -135,8 +318,11 @@
     const params = new URLSearchParams(queryAt < 0 ? '' : hash.slice(queryAt + 1));
     let parts;
     try { parts = path.split('/').filter(Boolean).map(decodeURIComponent); }
-    catch (_) { return A.notFound(); }
+    catch (_) { flushUnderstood(); return A.notFound(); }
     const [screen, id, section, no] = parts;
+    if (screen !== 'sai') flushUnderstood();
+    const nn = params.get('nn');
+    if (!nn && !(screen === 'luyen' && id === 'ngau-nhien')) random = null;
     function run(fn, cls) {
       if (cls) app.classList.add(cls);
       return Promise.resolve().then(() => { if (tok === A.token) return fn(); }).catch(error => {
@@ -151,7 +337,7 @@
     }
     if (screen === 'ky' && id) {
       if (PRINT) return run(() => nghe.viewPrint(id, tok), 'nghe');
-      if (section && /^m[1-5]$/.test(section)) return run(() => nghe.viewPractice(id, Number(section.slice(1)), no || '1', tok), 'nghe');
+      if (section && /^m[1-5]$/.test(section)) return run(() => nghe.viewPractice(id, Number(section.slice(1)), no || '1', tok, randomContext(nn, tok)), 'nghe');
       if (!section) return location.replace('#/de/' + id + '/choukai');
     }
     if (screen === 'thi' && id) return run(() => nghe.viewMock(id, tok), 'nghe');
@@ -161,7 +347,13 @@
     }
     if (screen === 'lamlai' && id) return run(() => lam.viewReplay(id, tok), 'lam');
     if (screen === 'luyen' && !id) return run(viewLuyenChon, 'doc');
-    if (screen === 'luyen' && id && section) return run(() => doc.viewPractice(id, section, params.get('sai') === '1', tok), 'doc');
+    if (screen === 'luyen' && id === 'ngau-nhien' && randomPart(section)) return run(async () => {
+      random = newRandom(section);
+      app.replaceChildren(h('p', { class: 'muted' }, 'Đang bốc câu…'));
+      await drawRandom(random, tok, true);
+      if (tok === A.token && !random.history.length) app.replaceChildren(h('p', null, 'Chưa có câu ở phần này.'), link('#/luyen', '‹ Chọn phần'));
+    });
+    if (screen === 'luyen' && id && section) return run(() => doc.viewPractice(id, section, params.get('sai') === '1', tok, randomContext(nn, tok)), 'doc');
     if (screen === 'sai') return run(() => viewWrong(tok));
     if (screen === 'sao') return run(doc.viewStars, 'doc');
     if (screen === 'tim') return run(() => doc.viewSearch(params.get('q') || ''), 'doc');

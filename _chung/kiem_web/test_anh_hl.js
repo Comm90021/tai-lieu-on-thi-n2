@@ -12,8 +12,10 @@ let fails = 0;
 const ok = (c, msg) => { console.log((c ? 'OK   ' : 'FAIL ') + msg); if (!c) fails++; };
 
 (async () => {
-  const child = spawn(edge, ['--headless', '--disable-gpu', '--no-first-run', '--disable-extensions', '--user-data-dir=' + profile,
-    '--allow-file-access-from-files', '--remote-debugging-port=0', 'about:blank'], { windowsHide: true, stdio: 'ignore' });
+  const flags = ['--headless', '--disable-gpu', '--no-first-run', '--disable-extensions', '--user-data-dir=' + profile,
+    '--allow-file-access-from-files', '--remote-debugging-port=0'];
+  if (process.env.N2_EDGE_NO_SANDBOX === '1') flags.push('--no-sandbox');
+  const child = spawn(edge, [...flags, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
   const marker = path.join(profile, 'DevToolsActivePort');
   for (let i = 0; i < 150 && !fs.existsSync(marker); i++) await delay(100);
   const port = fs.readFileSync(marker, 'utf8').split(/\r?\n/)[0];
@@ -54,21 +56,24 @@ const ok = (c, msg) => { console.log((c ? 'OK   ' : 'FAIL ') + msg); if (!c) fai
     const lw = await waitFor(`document.querySelector('.pbody') && [document.documentElement.scrollWidth, Math.max(...[...document.querySelectorAll('body *')].map(e=>e.getBoundingClientRect().right))]`);
     ok(lw && lw[0] === 390 && lw[1] <= 391, 'luyện từng câu 390px: ' + JSON.stringify(lw));
     fs.writeFileSync(path.join(shots, 'luyen-mobile.png'), Buffer.from((await call('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
-    // 2c) lối vào luyện từng câu: thanh trên, trang chủ, bảng chọn, link phần -> câu đầu
+    // 2c) lối vào luyện từng câu: thanh trên, nút trang chủ, chọn phần và bốc câu
     await go('#/', 390, 900);
-    ok(await waitFor(`!!document.querySelector('.topbar a[href="#/luyen"]') && !!document.querySelector('.home-luyen')`), 'có nút Luyện từng câu ở thanh trên + trang chủ');
+    ok(await waitFor(`!!document.querySelector('.topbar a[href="#/luyen"]') &&
+      document.querySelectorAll('.home-luyen a[href^="#/luyen/ngau-nhien/"]').length === 4 &&
+      !document.querySelector('.home-luyen select')`), 'có lối vào luyện ở thanh trên và 4 nút bốc câu ở trang chủ');
     await go('#/luyen', 390, 900);
-    const nr = await waitFor(`document.querySelectorAll('.luyen-row').length`);
-    ok(nr >= 32, 'bảng chọn luyện: ' + nr + ' đề');
-    await go('#/luyen/n2-2019-07/dokkai', 390, 900);
-    const lh = await waitFor(`location.hash.startsWith('#/luyen/n2-2019-07/n2-2019-07-') && document.querySelector('h1') && document.querySelector('.test-option') && [location.hash, document.documentElement.scrollWidth]`);
-    ok(lh && lh[1] === 390, 'link phần đọc hiểu -> câu đầu: ' + JSON.stringify(lh));
+    ok(await waitFor(`document.querySelectorAll('.luyen-options .chip').length === 5 &&
+      document.documentElement.scrollWidth === 390`), 'trang chọn phần gọn ở 390px');
+    await ev(`[...document.querySelectorAll('.luyen-options button')].find(el => el.textContent === '読解').click();
+      document.querySelector('.luyen-options .primary').click()`);
+    const lh = await waitFor(`location.hash.endsWith('?nn=dokkai') && document.querySelector('.test-option') &&
+      document.querySelector('.pbody[data-hl]') && [location.hash, document.documentElement.scrollWidth]`);
+    ok(lh && lh[1] === 390, 'bốc câu đọc hiểu có bài đọc ở 390px: ' + JSON.stringify(lh));
     // 3) tô sáng bài đọc + lưu lại sau khi tải lại
     await go('#/de/n2-2026-07/dokkai', 1280, 1000);
-    await waitFor(`document.querySelector('.pbody[data-hl] p')`);
-    await ev(`localStorage.clear(); (()=>{const w=document.createTreeWalker(document.querySelector('.pbody[data-hl]'),NodeFilter.SHOW_TEXT); let t; while((t=w.nextNode())&&t.data.length<10); const r=document.createRange(); r.setStart(t,2); r.setEnd(t,8);
+    await waitFor(`document.querySelector('.esec .pbody[data-hl] p')`);
+    await ev(`localStorage.clear(); (()=>{const w=document.createTreeWalker(document.querySelector('.esec .pbody[data-hl]'),NodeFilter.SHOW_TEXT); let t; while((t=w.nextNode())&&t.data.length<10); const r=document.createRange(); r.setStart(t,2); r.setEnd(t,8);
       const s=getSelection(); s.removeAllRanges(); s.addRange(r);})()`);
-    await delay(400); console.log('dbg', await ev(`[getSelection().toString(), !!document.querySelector('.hlbar'), document.querySelector('.hlbar')&&document.querySelector('.hlbar').hidden, typeof N2HL]`));
     const shown = await waitFor(`!document.querySelector('.hlbar').hidden && document.querySelectorAll('.hlbar .hlbtn').length`);
     ok(shown === 4, 'thanh tô sáng hiện khi bôi đen: ' + shown);
     await ev(`document.querySelector('.hlbar .hlbtn.hl-y').click()`);

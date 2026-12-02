@@ -45,7 +45,7 @@ const routes = [
   ['#/lam/' + real + '/doc', 'Nộp bài', { q: readCount(), mondai: 14, 'test-toolbar': 1 }],
   ['#/lam/' + mixed + '/doc', 'Thiếu dữ liệu nguồn', { q: mixedDoc, mondai: 13 }],
   ['#/lam/' + mixed + '/nghe', 'Nộp bài', { qbox: mixedNghe, 'test-clock': 1 }],
-  ['#/sai', 'Câu đã sai', { nghe: 1, doc: 1 }],
+  ['#/sai', 'Câu đã sai', { 'wrong-tabs': 1, 'wrong-panel': 1, doc: 1 }],
   ['#/sao', 'Chưa có câu nào', {}],
   ['#/tim?q=ため', 'kết quả cho', { hit: Math.min(150, search.filter(r => r[4].includes('ため') || r[5].includes('ため')).length) }],
   ['?print=1#/de/' + real, 'Vì sao', { q: readCount(), esec: 3 }],
