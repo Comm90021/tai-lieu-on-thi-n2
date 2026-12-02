@@ -66,8 +66,9 @@
     const starBtn = h('button', { class: 'starbtn no-print' + (isStar(qid) ? ' on' : ''), type: 'button', title: 'Đánh dấu câu này', 'aria-label': 'Đánh dấu',
       onclick: e => { const b = e.currentTarget; const on = !isStar(qid); if (on) store.set('star:' + qid, '1'); else store.del('star:' + qid); b.classList.toggle('on', on); b.textContent = on ? '★' : '☆'; } }, isStar(qid) ? '★' : '☆');
     card.append(h('header', { class: 'qh' },
-      h('span', { class: 'no' }, q.no),
-      h('div', { class: 'stem ja' + (longStem ? ' long' : ''), html: stemHtml }),
+      PRINT || review ? h('span', { class: 'no' }, q.no) :
+        h('a', { class: 'no', href: practiceUrl(q.id), title: 'Luyện câu ' + q.no }, q.no),
+      h('div', { class: 'stem ja' + (longStem ? ' long' : ''), html: stemHtml, 'data-hl': 's:' + qid }),
       starBtn));
     const src = review?.source || q.src;
     if (src) card.append(h('div', { class: 'srcline' }, h('a', { class: 'chip src', href: '#/de/' + src.de + '/' + SEC_OF_MONDAI(mo.n) + '/' + src.no, title: 'Xem câu gốc trong đề thật' },
@@ -117,6 +118,7 @@
     if (q.can && group && group.passageEl) {
       card.append(h('button', { class: 'btn ghost cuebtn no-print', type: 'button', onclick: () => group.passageEl.markCue(q.can) }, '🔎 Xem câu then chốt trong bài'));
     }
+    if (review?.expanded) card.querySelectorAll('details').forEach(d => { d.open = true; });
     if (observer) observer.observe(card);
     return card;
   }
@@ -146,7 +148,7 @@
   }
   function passageEl(pas, id, testing = false) {
     const paras = pas.p;
-    const body = h('div', { class: 'pbody ja' });
+    const body = h('div', { class: 'pbody ja', 'data-hl': 'p:' + id });
     const root = h('details', { class: 'passage card', open: true }, h('summary', null, 'Bài đọc'), body);
     function paint(frags) {
       body.innerHTML = '';
@@ -170,6 +172,7 @@
         body.append(h('p', { html: html != null ? html : withU(esc(t)) }));
       });
       firstMark = body.querySelector('mark.cue');
+      if (window.N2HL) N2HL.apply(body);
       return firstMark;
     }
     paint(null);
@@ -177,7 +180,7 @@
       root.open = true;
       const m = paint(cueFragments(can));
       if (m) m.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      else { body.insertAdjacentElement('afterbegin', h('p', { class: 'muted small cuemiss' }, 'Không khớp được câu then chốt trong bài: ' + can)); }
+      else { body.insertAdjacentElement('afterbegin', h('p', { class: 'muted small cuemiss no-hl' }, 'Không khớp được câu then chốt trong bài: ' + can)); }
     };
     if (!testing && pas.vi && pas.vi.length) {
       const vi = h('div', { class: 'tvi pvi' }, pas.vi.map(x => h('p', { class: 'vi' }, x)));
@@ -200,7 +203,7 @@
     });
     groups.forEach(g => {
       if (g.p && ex.passages[g.p]) {
-        const grp = { passageEl: passageEl(ex.passages[g.p], g.p, testing) };
+        const grp = { passageEl: passageEl(ex.passages[g.p], (ex.id || '') + ':' + g.p, testing) };
         const right = h('div', { class: 'rqs' }, g.qs.map(q => card(q, mo, grp)));
         wrap.append(h('div', { class: 'rgroup' }, h('div', { class: 'pcol' }, grp.passageEl), right));
       } else {
@@ -262,7 +265,8 @@
     const head = h('div', { class: 'ehead' }, h('h1', null, (meta.du_doan ? '' : 'Đề ') + meta.label), h('a', { class: 'muted small no-print', href: '#/' }, '← Tất cả đề'));
     root.append(head);
     if (!PRINT) root.append(tabs);
-    if (!PRINT) root.append(toolbar());
+    const first = show.flatMap(s => s.mondai).find(m => m.qs.length)?.qs[0];
+    if (!PRINT) root.append(toolbar(first && h('a', { class: 'btn primary', href: practiceUrl(first.id) }, 'Luyện từng câu')));
 
     const layout = h('div', { class: 'elayout' });
     const side = h('aside', { class: 'sidebar mside no-print' }, h('div', { class: 'sidetitle muted small' }, 'Nhảy nhanh'));
@@ -287,6 +291,61 @@
     if (PRINT) { document.body.dataset.ready = '1'; return; }
     if (no) gotoQ(no); else window.scrollTo(0, 0);
   }
+  const examOf = qid => qid.replace(/-\d+$/, '');
+  const practiceUrl = (qid, wrong = false) => '#/luyen/' + examOf(qid) + '/' + qid + (wrong ? '?sai=1' : '');
+  let wrongQueue = [];
+  function startWrong(ids) {
+    wrongQueue = ids.slice();
+    location.hash = practiceUrl(ids[0], true);
+  }
+
+  function choiceCard(q, number, pick, choose) {
+    return h('article', { class: 'q', id: 'test-' + q.id, 'data-qid': q.id },
+      h('header', { class: 'qh' }, h('span', { class: 'no' }, number),
+        h('div', { class: 'stem ja', html: fmtStem(q.s || '（' + q.no + '）'), 'data-hl': 's:' + q.id })),
+      h('div', { class: 'opts' + (q.o.some(o => (o.t || '').length > 22) ? ' one' : '') }, q.o.map((o, i) =>
+        h('div', { class: 'opt test-option', role: 'button', tabindex: '0', 'aria-pressed': String(pick === i + 1),
+          onclick: event => choose(i + 1, event.currentTarget) },
+          h('span', { class: 'so' }, CIRC[i + 1]), h('span', { class: 'ja ot', html: optText(o) })))));
+  }
+
+  async function viewPractice(id, qid, wrong, tok) {
+    if (!EXAM[id]) return notFound();
+    const ex = await loadExam(id);
+    if (tok !== A.token) return;
+    const groups = ex.sections.flatMap(s => s.mondai);
+    const m = groups.find(m => m.qs.some(q => q.id === qid));
+    if (!m) return notFound();
+    const q = m.qs.find(q => q.id === qid);
+    if (wrong && !wrongQueue.includes(qid)) wrongQueue = [...new Set([qid, ...A.lam.wrongIds()])];
+    const ids = wrong ? wrongQueue : groups.flatMap(m => m.qs.map(q => q.id));
+    const pos = ids.indexOf(qid);
+    const one = { ...m, qs: [q] };
+    document.title = 'Luyện câu ' + q.no + ' · ' + EXAM[id].label;
+    const body = h('div');
+    function draw(pick) {
+      const answered = pick != null;
+      body.replaceChildren(mondaiBody(one, ex, { testing: !answered, card: (q, mo, group) => answered
+        ? qCard(q, mo, group, { pick, expanded: true })
+        : choiceCard(q, q.no, null, so => {
+          const key = 'ans:' + q.id;
+          store.set(key, JSON.stringify(A.nghe.applyAnswer(store.json(key), so, so === q.a, Date.now())));
+          draw(so);
+        }) }));
+      if (answered) {
+        body.prepend(h('p', { role: 'status', class: pick === q.a ? 'ok' : 'bad' },
+          (pick === q.a ? 'Đúng' : 'Sai') + ' · Đáp án đúng ' + CIRC[q.a]));
+        body.append(h('button', { class: 'btn', onclick: () => draw(null) }, 'Làm lại câu này'));
+      }
+    }
+    draw(null);
+    app.replaceChildren(h('div', { class: 'practice stack' },
+      h('a', { href: wrong ? '#/sai' : '#/de/' + id + '/' + SEC_OF_MONDAI(m.n) + '/' + q.no }, wrong ? '‹ Mục đã sai' : '‹ Xem đề'),
+      h('h1', null, 'Luyện từng câu · ' + EXAM[id].label), mondaiHead(one), body,
+      h('nav', { class: 'row' }, pos > 0 && h('a', { class: 'btn', href: practiceUrl(ids[pos - 1], wrong) }, '‹ Câu trước'),
+        pos + 1 < ids.length && h('a', { class: 'btn primary', href: practiceUrl(ids[pos + 1], wrong) }, 'Câu tiếp ›'))));
+  }
+
   function findQ(ex, no) {
     for (const s of ex.sections) for (const mo of s.mondai) for (const q of mo.qs) if (String(q.no) === String(no)) return { q, sec: s.key };
     return null;
@@ -395,5 +454,5 @@
   function notFound() { app.replaceChildren(h('p', null, 'Không tìm thấy trang. ', h('a', { href: '#/' }, 'Về trang chủ'))); }
   function fail(e) { app.replaceChildren(h('p', { class: 'bad' }, String(e.message || e)), h('p', null, h('a', { href: '#/' }, 'Về trang chủ'))); }
 
-  A.doc = { applyViPref, resetObserver, countReadByExam, mondaiBody, mondaiHead, qCard, fmtStem, optText, resultItem, viewExam, viewKind, viewSearch, viewStars };
+  A.doc = { applyViPref, resetObserver, countReadByExam, mondaiBody, mondaiHead, qCard, choiceCard, startWrong, viewPractice, fmtStem, optText, resultItem, viewExam, viewKind, viewSearch, viewStars };
 })(window.N2APP);

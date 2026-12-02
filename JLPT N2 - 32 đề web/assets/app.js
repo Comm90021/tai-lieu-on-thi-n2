@@ -91,10 +91,10 @@
 
   async function viewWrong(tok) {
     document.title = 'Câu đã sai · JLPT N2';
-    const listening = h('section', { class: 'nghe stack' }, h('h2', null, '聴解'));
-    const reading = h('section', { class: 'doc stack' }, h('h2', null, 'Đọc'));
+    const listening = h('section', { class: 'nghe stack' }, h('h2', null, 'Nghe'));
+    const reading = h('section', { class: 'doc stack' }, h('h2', null, 'Ngôn ngữ + Đọc hiểu'));
     app.replaceChildren(h('div', { class: 'stack' }, link('#/', '← Trang chủ', 'small'),
-      h('h1', null, '❌ Câu đã sai'), listening, reading));
+      h('h1', null, '❌ Câu đã sai'), reading, listening));
     await Promise.all([nghe.viewWrong(tok, listening), lam.viewWrong(tok, reading)]);
   }
 
@@ -138,6 +138,8 @@
       if (/^m[1-5]$/.test(id)) return run(() => nghe.viewKind(Number(id.slice(1)), tok), 'nghe');
       return run(() => doc.viewKind(id, tok), 'doc');
     }
+    if (screen === 'lamlai' && id) return run(() => lam.viewReplay(id, tok), 'lam');
+    if (screen === 'luyen' && id && section) return run(() => doc.viewPractice(id, section, params.get('sai') === '1', tok), 'doc');
     if (screen === 'sai') return run(() => viewWrong(tok));
     if (screen === 'sao') return run(doc.viewStars, 'doc');
     if (screen === 'tim') return run(() => doc.viewSearch(params.get('q') || ''), 'doc');

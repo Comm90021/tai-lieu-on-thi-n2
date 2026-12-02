@@ -121,6 +121,63 @@ MANUAL_OPTS = {
                                3: {"vi": "Hội trường phía đông"}, 4: {"vi": "Hội trường phía tây"}},
 }
 
+# 02/12/2026: rà toàn bộ 52 câu có ảnh. Chỉ 10 câu lựa chọn thật sự là HÌNH (giữ ảnh đã cắt gọn c-*.png,
+# sinh bởi cat_anh_nghe.py); mọi câu còn lại ảnh chỉ là chụp chữ -> bỏ ảnh, hiện lựa chọn bằng chữ.
+PICTURE = {
+    ("n2-2011-12", 1, "2"), ("n2-2012-07", 1, "3"), ("n2-2012-12", 1, "4"), ("n2-2014-07", 1, "4"),
+    ("n2-2018-12", 1, "1"), ("n2-2019-12", 1, "5"), ("n2-2021-12", 1, "5"), ("n2-2023-12", 1, "2"),
+    ("n2-2024-12", 1, "2"), ("n2-2025-12", 1, "2"),
+}
+# chữ chép từ ảnh của các câu hình-chứa-chữ (Opus đọc ảnh 02/12/2026)
+MANUAL_OPTS.update({
+    ("n2-2010-07", 1, "4"): {
+        1: {"text": "田中さんへ　会議の時間が変わりました", "vi": "Gửi anh Tanaka: Giờ họp đã thay đổi"},
+        2: {"text": "田中さんへ　明日の会議に出席してください", "vi": "Gửi anh Tanaka: Hãy dự cuộc họp ngày mai"},
+        3: {"text": "田中さんへ　サクラ印刷の山川さんに電話してください", "vi": "Gửi anh Tanaka: Hãy gọi điện cho anh Yamakawa bên In Sakura"},
+        4: {"text": "田中さんへ　サクラ印刷の山川さんが再度電話をくださいます", "vi": "Gửi anh Tanaka: Anh Yamakawa bên In Sakura sẽ gọi lại"}},
+    ("n2-2021-07", 1, "2"): {
+        1: {"text": "新幹線・指定席", "vi": "Shinkansen – ghế chỉ định"},
+        2: {"text": "新幹線・自由席", "vi": "Shinkansen – ghế tự do"},
+        3: {"text": "特急・指定席", "vi": "Tàu tốc hành đặc biệt – ghế chỉ định"},
+        4: {"text": "特急・自由席", "vi": "Tàu tốc hành đặc biệt – ghế tự do"}},
+    ("n2-2021-07", 1, "4"): {
+        1: {"text": "「つき」の袋", "vi": "Túi \"Tsuki\" (mặt trăng)"},
+        2: {"text": "「ほし」の袋", "vi": "Túi \"Hoshi\" (ngôi sao)"},
+        3: {"text": "「にじ」の袋", "vi": "Túi \"Niji\" (cầu vồng)"},
+        4: {"text": "「そら」の袋", "vi": "Túi \"Sora\" (bầu trời)"}},
+    ("n2-2022-12", 1, "2"): {
+        1: {"text": "生け花の絵", "vi": "Hình vẽ bình cắm hoa"},
+        2: {"text": "題名「第三回 さくら町生け花の会 生け花展」", "vi": "Tiêu đề \"Triển lãm cắm hoa lần 3 – Hội cắm hoa phố Sakura\""},
+        3: {"text": "日時：6/2（土）6/3（日）10:00～16:00", "vi": "Thời gian: 2/6 (T7), 3/6 (CN) 10:00–16:00"},
+        4: {"text": "場所：さくら町コミュニティーセンター 1階ホール", "vi": "Địa điểm: Hội trường tầng 1, Trung tâm cộng đồng phố Sakura"}},
+    ("n2-2023-12", 1, "2"): {1: {"text": "アイウ"}, 2: {"text": "アイエ"}, 3: {"text": "アウエ"}, 4: {"text": "イウエ"}},
+    ("n2-2017-12", 1, "1"): {1: {"text": "002→開く→725"}, 2: {"text": "002→開く→725→開く"},
+                             3: {"text": "725→開く→002"}, 4: {"text": "725→開く→002→開く"}},
+})
+
+
+def apply_images(d):
+    """Câu trong PICTURE: trỏ ảnh đã cắt gọn; câu khác: bỏ ảnh. Trả về (giữ, bỏ)."""
+    keep = drop = 0
+    for m in d["mondai"]:
+        for it in m["items"]:
+            opts = it.get("options") or []
+            if not any(o.get("img") for o in opts):
+                continue
+            if (d.get("id"), m.get("n"), str(it.get("no"))) in PICTURE:
+                src = "audio/%s/img/c-m%s-%s.png" % (d["ky"], m["n"], it["no"])
+                if not os.path.exists(os.path.join(SITE, src)):
+                    warn(f"{d['id']} 問題{m['n']} {it['no']}: thiếu ảnh cắt {src} (chạy cat_anh_nghe.py)")
+                    src = opts[0]["img"]
+                for o in opts:
+                    o["img"] = src
+                keep += 1
+            else:
+                for o in opts:
+                    o["img"] = None
+                drop += 1
+    return keep, drop
+
 
 def apply_manual_opts(d):
     """Ghi đè text/vi theo MANUAL_OPTS. Trả về số mục đã áp."""
@@ -217,6 +274,9 @@ def main():
         ms = apply_manual_opts(d)
         if ms:
             print("  sửa tay lựa chọn:", ms, "mục")
+        kp, dr = apply_images(d)
+        if kp or dr:
+            print("  ảnh: giữ", kp, "· bỏ (chuyển chữ)", dr)
         check(d, fn)
         counts = {}
         for m in d["mondai"]:
@@ -238,4 +298,5 @@ def main():
     return 0
 
 
-sys.exit(main())
+if __name__ == "__main__":
+    sys.exit(main())

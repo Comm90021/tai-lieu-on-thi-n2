@@ -234,17 +234,46 @@
   const timeText = t => new Date(t).toLocaleString('vi-VN');
   const duration = seconds => [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, '0')).join(':');
 
-  function recent() {
+  function allResults() {
     return store.keys('kq:').flatMap(code => history(code).map(r => ({ ...r, code })))
-      .sort((a, b) => b.t - a.t).slice(0, 3).map(r =>
-        h('li', null, h('a', { href: url(r.code) }, title(r.code)), ' · ', scoreText(r), ' · ', timeText(r.t),
-          totalText(history(r.code)) ? h('div', null, totalText(history(r.code))) : null));
+      .sort((a, b) => b.t - a.t);
+  }
+  function reviewLink(r) {
+    return r.id && r.picks ? h('a', { class: 'btn', href: '#/lamlai/' + r.id }, 'Xem lại') :
+      h('span', { class: 'muted small' }, 'không có dữ liệu chi tiết');
+  }
+  function recent(limit = 3) {
+    return allResults().slice(0, limit).map(r =>
+      h('li', null, h('a', { href: url(r.code) }, title(r.code)), ' · ', scoreText(r), ' · ', timeText(r.t), ' ', reviewLink(r),
+        totalText(history(r.code)) ? h('div', null, totalText(history(r.code))) : null));
   }
 
-  function record(code, part, result, sec) {
-    if (DEMO || code === 'sai') return;
+  function record(code, part, result, sec, picks, qids) {
+    if (DEMO) return;
     const { ok, max, per, sc } = result;
-    store.set('kq:' + code, JSON.stringify([{ t: Date.now(), part, ok, max, per, sc, sec }, ...history(code)]));
+    const t = Date.now();
+    const id = t.toString(36) + '-' + Math.random().toString(36).slice(2);
+    const rows = [{ t, id, part, ok, max, per, sc, sec, picks, qids }, ...history(code)];
+    store.set('kq:' + code, JSON.stringify(rows));
+    const counts = new Map();
+    for (const r of allResults().slice(30)) counts.set(r.code, (counts.get(r.code) || 0) + 1);
+    for (const [key, n] of counts) {
+      const kept = history(key).slice(0, -n);
+      if (kept.length) store.set('kq:' + key, JSON.stringify(kept));
+      else store.del('kq:' + key);
+    }
+  }
+
+  function recordListening(code, groups, picks, sec) {
+    const result = scoreNghe(groups, picks);
+    record(code, 'nghe', result, sec, picks);
+    return scoreText({ ...result, part: 'nghe' }) + ' · ' + estimate;
+  }
+
+  function viewReplay(id, tok) {
+    const r = allResults().find(r => r.id === id && r.picks);
+    if (!r) return A.notFound();
+    return viewSet(r.code, r.part, tok, r);
   }
 
   function viewDraw(tok) {
@@ -326,7 +355,7 @@
       finally { button.disabled = false; progress.replaceChildren(); }
     };
     app.replaceChildren(h('div', { class: 'stack' }, h('a', { href: '#/' }, '← Trang chủ'), h('h1', null, '🎲 Bốc đề'),
-      form, progress, status, chosen, historyHost));
+      form, progress, status, chosen, h('h2', null, 'Kết quả gần đây'), h('ol', null, recent(30)), historyHost));
     showHistory();
   }
 
@@ -357,16 +386,19 @@
     const groups = await wrongGroups(ids, tok, loading);
     if (!groups) return;
     loading.parentNode.remove();
-    const rows = groups.flatMap(m => m.qs.map(q => [m.sourceId, q.no, m.n, m.n <= 6 ? 1 : m.n <= 9 ? 2 : 3, q.s || '']));
-    host.append(h('a', { class: 'btn primary', href: url('sai') }, 'Làm lại các câu sai (tối đa 30)'),
-      h('div', { class: 'hits' }, rows.map(r => doc.resultItem(r, A.esc(r[4].slice(0, 160))))));
+    host.append(h('button', { class: 'btn primary', onclick: () => doc.startWrong(ids) }, 'Luyện lại các câu sai'),
+      ...questionSections(groups, m => doc.mondaiBody(m, m.ex, { card: (q, mo, group) => {
+        const rec = store.json('ans:' + q.id);
+        return doc.qCard(q, mo, group, { expanded: true, pick: rec.lastWrong ?? (rec.ok ? null : rec.sel),
+          source: q.src || { de: m.sourceId, label: label(m.sourceId), no: q.no } });
+      } })));
   }
 
-  async function viewSet(code, part, tok) {
+  async function viewSet(code, part, tok, replay) {
     document.title = title(code) + " · Làm bài · JLPT N2";
     let groups, skipped;
     if (code === 'sai') {
-      groups = await wrongGroups(wrongIds().slice(0, 30), tok);
+      groups = await wrongGroups(replay?.qids || wrongIds().slice(0, 30), tok);
       if (!groups) return;
     } else {
       const set = decodeSet(code, code.startsWith("b~") ? null : exams);
@@ -385,6 +417,10 @@
         h('a', { href: code === 'sai' ? '#/sai' : url(code) }, '← Quay lại'));
       return;
     }
+    if (replay) {
+      if (part === 'doc') return showDocResult(code, groups, replay.picks, scoreDoc(groups, replay.picks), true);
+      return nghe.showReview({ mondai: groups, id: code, label: title(code) }, replay.picks, scoreText(replay) + ' · ' + estimate, url(code));
+    }
     if (code === 'sai' || part === 'doc') return viewTestDoc(code, groups, skipped);
     if (part === 'nghe') {
       app.classList.add('nghe');
@@ -394,12 +430,7 @@
         notice: skipped,
         picks: store.json(key, { picks: {} }).picks,
         save: picks => store.set(key, JSON.stringify({ picks })),
-        onSubmit: (picks, sec) => {
-          const result = scoreNghe(groups, picks);
-          record(code, 'nghe', result, sec);
-          if (!DEMO) store.del(key);
-          return scoreText(result) + ' · ' + estimate;
-        }
+        onSubmit: () => { if (!DEMO) store.del(key); }
       });
     }
 
@@ -418,7 +449,7 @@
     root.append(h('h2', null, 'Các lần làm trước'));
     const overall = totalText(results);
     if (overall) root.append(h('p', { class: 'total-score' }, overall));
-    root.append(results.length ? h('ol', null, results.map(r => h('li', null, timeText(r.t), ' · ', r.ok + '/' + r.max, ' · ', scoreText(r)))) :
+    root.append(results.length ? h('ol', null, results.map(r => h('li', null, timeText(r.t), ' · ', r.ok + '/' + r.max, ' · ', scoreText(r), ' ', reviewLink(r)))) :
         h('p', { class: 'muted' }, 'Chưa có kết quả.'), h('p', { class: 'muted small' }, estimate));
     app.replaceChildren(root);
   }
@@ -465,22 +496,12 @@
     }
     let number = 0;
     function chooseCard(q) {
-      const buttons = [];
-      function choose(so) {
+      return doc.choiceCard(q, ++number, picks[q.id], (so, target) => {
         picks[q.id] = so;
-        for (const [i, button] of buttons.entries()) button.setAttribute('aria-pressed', String(i + 1 === so));
+        for (const [i, option] of [...target.parentNode.children].entries()) option.setAttribute('aria-pressed', String(i + 1 === so));
         refresh();
         persist();
-      }
-      const card = h('article', { class: 'q', id: 'test-' + q.id, 'data-qid': q.id },
-        h('header', { class: 'qh' }, h('span', { class: 'no' }, ++number), h('div', { class: 'stem ja', html: doc.fmtStem(q.s || '（' + q.no + '）') })),
-        h('div', { class: 'opts' + (q.o.some(o => (o.t || '').length > 22) ? ' one' : '') }, q.o.map((o, i) => {
-          const btn = h('button', { class: 'opt test-option', type: 'button', 'aria-pressed': String(picks[q.id] === i + 1), onclick: () => choose(i + 1) },
-            h('span', { class: 'so' }, CIRC[i + 1]), h('span', { class: 'ja ot', html: doc.optText(o) }));
-          buttons.push(btn);
-          return btn;
-        })));
-      return card;
+      });
     }
     function refresh() {
       pickedCount.textContent = 'Đã chọn ' + questions.filter(q => picks[q.id] != null).length + '/' + questions.length;
@@ -509,7 +530,7 @@
       if (result.blank && !demo && !confirm('Còn ' + result.blank + ' câu chưa chọn. Vẫn nộp?')) return;
       stopTimer?.();
       if (!DEMO) {
-        record(code, 'doc', result, elapsed());
+        record(code, 'doc', result, elapsed(), picks, code === 'sai' ? questions.map(q => q.id) : undefined);
         for (const q of questions) {
           const p = picks[q.id];
           if (p == null) continue;
@@ -528,7 +549,7 @@
     }
   }
 
-  function showDocResult(code, groups, picks, result) {
+  function showDocResult(code, groups, picks, result, reopened = false) {
     const reviews = h('div', { class: 'review-list' });
     function review(wrongOnly) {
       const selected = groups.map(m => ({ ...m, qs: m.qs.filter(q => !wrongOnly || picks[q.id] !== q.a) })).filter(m => m.qs.length);
@@ -548,8 +569,8 @@
     app.replaceChildren(h('div', { class: 'doc stack test-doc wide' }, h('a', { href: code === 'sai' ? '#/sai' : url(code) }, '← Quay lại'),
       h('h1', null, title(code)), summary, reviews));
     window.scrollTo(0, 0);
-    if (DEMO === 'nop') review(true);
+    if (reopened || DEMO === 'nop') review(!reopened);
   }
 
-  A.lam = { viewDraw, viewSet, viewWrong, randomButton, recent, wrongIds, cleanup: () => stopTimer?.() };
+  A.lam = { viewDraw, viewSet, viewReplay, viewWrong, recordListening, randomButton, recent, wrongIds, cleanup: () => stopTimer?.() };
 })();

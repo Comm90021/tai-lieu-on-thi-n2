@@ -93,7 +93,8 @@ async function mobileShots(captures) {
     const marker = path.join(profile, 'DevToolsActivePort');
     for (let i = 0; i < 120 && !fs.existsSync(marker); i++) await delay(100);
     const port = fs.readFileSync(marker, 'utf8').split(/\r?\n/)[0];
-    const [tab] = await (await fetch('http://127.0.0.1:' + port + '/json/list')).json();
+    const tabs = await (await fetch('http://127.0.0.1:' + port + '/json/list')).json();
+    const tab = tabs.find(t => t.type === 'page');
     ws = new WebSocket(tab.webSocketDebuggerUrl);
     await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
     let seq = 0;
