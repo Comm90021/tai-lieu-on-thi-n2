@@ -262,10 +262,10 @@
 
     // tab phần
     const tabs = examTabs(id, sec);
-    const head = h('div', { class: 'ehead' }, h('h1', null, (meta.du_doan ? '' : 'Đề ') + meta.label), h('a', { class: 'muted small no-print', href: '#/' }, '← Tất cả đề'));
+    const head = h('div', { class: 'ehead' }, h('h1', null, (meta.du_doan ? '' : 'Đề ') + meta.label), PRINT ? null : no ? A.back('#/de/' + id + '/' + sec, 'Kỳ ' + meta.label) : A.back());
     root.append(head);
     if (!PRINT) root.append(tabs);
-    const first = show.flatMap(s => s.mondai).find(m => m.qs.length)?.qs[0];
+    const first = (no && findQ(ex, no)?.q) || show.flatMap(s => s.mondai).find(m => m.qs.length)?.qs[0];
     if (!PRINT) root.append(toolbar(first && h('a', { class: 'btn primary', href: practiceUrl(first.id) }, 'Luyện từng câu')));
 
     const layout = h('div', { class: 'elayout' });
@@ -293,12 +293,6 @@
   }
   const examOf = qid => qid.replace(/-\d+$/, '');
   const practiceUrl = (qid, wrong = false) => '#/luyen/' + examOf(qid) + '/' + qid + (wrong ? '?sai=1' : '');
-  let wrongQueue = [];
-  function startWrong(ids) {
-    wrongQueue = ids.slice();
-    location.hash = practiceUrl(ids[0], true);
-  }
-
   function choiceCard(q, number, pick, choose) {
     return h('article', { class: 'q', id: 'test-' + q.id, 'data-qid': q.id },
       h('header', { class: 'qh' }, h('span', { class: 'no' }, number),
@@ -315,14 +309,16 @@
     if (tok !== A.token) return;
     if (SEC_KEYS.includes(qid)) {
       const sec = ex.sections.find(s => s.key === qid), q0 = sec && sec.mondai.flatMap(mo => mo.qs)[0];
-      return q0 ? location.replace(practiceUrl(q0.id)) : notFound();
+      return q0 ? A.redirect(practiceUrl(q0.id)) : notFound();
     }
     const groups = ex.sections.flatMap(s => s.mondai);
     const m = groups.find(m => m.qs.some(q => q.id === qid));
     if (!m) return notFound();
     const q = m.qs.find(q => q.id === qid);
-    if (wrong && !wrongQueue.includes(qid)) wrongQueue = [...new Set([qid, ...A.lam.wrongIds()])];
-    const ids = wrong ? wrongQueue : groups.flatMap(m => m.qs.map(q => q.id));
+    const kind = IDX.kinds.find(k => A.sourceHash() === '#/dang/' + k.key);
+    const hits = A.sourceData()?.hits;
+    const ids = hits?.includes(qid) ? hits : kind ? IDX.search.filter(r => r[2] === kind.n).map(r => r[0] + '-' + r[1])
+      : groups.flatMap(m => m.qs.map(q => q.id));
     const pos = ids.indexOf(qid);
     const one = { ...m, qs: [q] };
     document.title = 'Luyện câu ' + q.no + ' · ' + EXAM[id].label;
@@ -339,7 +335,7 @@
         }) }));
       if (answered) {
         body.prepend(h('p', { role: 'status', class: pick === q.a ? 'ok' : 'bad' },
-          (pick === q.a ? 'Đúng' : 'Sai') + ' · Đáp án đúng ' + CIRC[q.a]));
+          (pick === q.a ? (wrong ? '✔ Đúng — đã bỏ khỏi danh sách câu sai' : 'Đúng') : 'Sai') + ' · Đáp án đúng ' + CIRC[q.a]));
         body.append(h('div', { class: 'row' },
           A.understoodButton('doc', q.id, body.querySelector('.q')),
           h('button', { class: 'btn', onclick: () => draw(null) }, 'Làm lại câu này')));
@@ -347,9 +343,7 @@
     }
     draw(random?.pick);
     app.replaceChildren(h('div', { class: 'practice stack' },
-      random?.status,
-      h('a', { href: random ? '#/luyen' : wrong ? '#/sai' : '#/de/' + id + '/' + SEC_OF_MONDAI(m.n) + '/' + q.no },
-        random ? '‹ Chọn phần' : wrong ? '‹ Mục đã sai' : '‹ Xem đề'),
+      A.back('#/de/' + id + '/' + SEC_OF_MONDAI(m.n), 'Kỳ ' + EXAM[id].label), random?.status,
       h('h1', null, 'Luyện từng câu · ' + EXAM[id].label), mondaiHead(one), body,
       random?.nav || h('nav', { class: 'row' }, pos > 0 && h('a', { class: 'btn', href: practiceUrl(ids[pos - 1], wrong) }, '‹ Câu trước'),
         pos + 1 < ids.length && h('a', { class: 'btn primary', href: practiceUrl(ids[pos + 1], wrong) }, 'Câu tiếp ›'))));
@@ -373,7 +367,7 @@
     resetObserver();
     const root = h('div', { class: 'kindview' + (k.sec === 'dokkai' ? ' wide' : '') });
     const chips = h('div', { class: 'kchips' }, IDX.kinds.map(x => h('a', { class: 'chip' + (x.key === key ? ' on' : ''), href: '#/dang/' + x.key }, x.ja)));
-    root.append(h('div', { class: 'ehead' }, h('h1', null, h('span', { class: 'ja' }, k.ja), ' ', h('span', { class: 'kvi' }, k.vi)), h('a', { class: 'muted small', href: '#/' }, '← Trang chủ')),
+    root.append(h('div', { class: 'ehead' }, h('h1', null, h('span', { class: 'ja' }, k.ja), ' ', h('span', { class: 'kvi' }, k.vi)), A.back()),
       chips, A.lam.randomButton('doc', k.n), toolbar(), h('p', { class: 'muted small' }, k.count + ' câu qua 32 đề, nhóm theo đề (mới nhất trước).'));
     const list = h('div', { class: 'klist' });
     const status = h('p', { class: 'muted loading' }, 'Đang tải các đề…');
@@ -425,7 +419,7 @@
   function viewSearch(q) {
     document.title = 'Tìm: ' + q + ' · JLPT N2';
     const inp = document.getElementById('searchInput'); if (inp && document.activeElement !== inp) inp.value = q;
-    const root = h('div', { class: 'stack' }, h('div', { class: 'ehead' }, h('h1', null, 'Tìm kiếm'), h('a', { class: 'muted small', href: '#/' }, '← Trang chủ')));
+    const root = h('div', { class: 'stack' }, h('div', { class: 'ehead' }, h('h1', null, 'Tìm kiếm'), A.back()));
     const fq = foldStr(q.trim());
     if (!fq) { root.append(h('p', { class: 'muted' }, 'Nhập từ khóa (tiếng Nhật hoặc tiếng Việt, có dấu hoặc không).')); app.replaceChildren(root); return; }
     buildFold();
@@ -439,6 +433,7 @@
     }
     root.append(h('p', { class: 'muted' }, hits.length + ' kết quả cho “' + q + '”' + (hits.length > 150 ? ' (hiện 150 đầu)' : '')));
     const list = h('div', { class: 'hits' });
+    A.remember('hits', hits.slice(0, 150).map(([r]) => r[0] + '-' + r[1]));
     hits.slice(0, 150).forEach(x => list.append(resultItem(x[0], x[1])));
     root.append(list);
     app.replaceChildren(root);
@@ -448,12 +443,13 @@
   function viewStars() {
     document.title = 'Đã đánh dấu · JLPT N2';
     const ids = new Set(store.keys('star:'));
-    const root = h('div', { class: 'stack' }, h('div', { class: 'ehead' }, h('h1', null, '⭐ Câu đã đánh dấu'), h('a', { class: 'muted small', href: '#/' }, '← Trang chủ')));
+    const root = h('div', { class: 'stack' }, h('div', { class: 'ehead' }, h('h1', null, '⭐ Câu đã đánh dấu'), A.back()));
     const hits = IDX.search.filter(r => ids.has(r[0] + '-' + r[1]));
     if (!hits.length) root.append(h('p', { class: 'muted' }, 'Chưa có câu nào. Bấm ☆ ở góc phải mỗi câu để đánh dấu.'));
     else {
       root.append(h('p', { class: 'muted' }, hits.length + ' câu'));
       const list = h('div', { class: 'hits' });
+      A.remember('hits', hits.map(r => r[0] + '-' + r[1]));
       hits.forEach(r => list.append(resultItem(r, esc(r[4].slice(0, 160)))));
       root.append(list);
     }
@@ -463,5 +459,5 @@
   function notFound() { app.replaceChildren(h('p', null, 'Không tìm thấy trang. ', h('a', { href: '#/' }, 'Về trang chủ'))); }
   function fail(e) { app.replaceChildren(h('p', { class: 'bad' }, String(e.message || e)), h('p', null, h('a', { href: '#/' }, 'Về trang chủ'))); }
 
-  A.doc = { applyViPref, resetObserver, countReadByExam, mondaiBody, mondaiHead, qCard, choiceCard, startWrong, viewPractice, fmtStem, optText, resultItem, viewExam, viewKind, viewSearch, viewStars };
+  A.doc = { applyViPref, resetObserver, countReadByExam, mondaiBody, mondaiHead, qCard, choiceCard, viewPractice, fmtStem, optText, resultItem, viewExam, viewKind, viewSearch, viewStars };
 })(window.N2APP);

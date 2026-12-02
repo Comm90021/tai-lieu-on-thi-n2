@@ -2,7 +2,8 @@
   'use strict';
 
   const [W, R, HV, M, SYN, ANT, REL, USE, MX, SRC, DE] = Array.from({ length: 11 }, (_, i) => i);
-  const wordKey = word => word[W] + '|' + word[R];
+  // word[11] = cách đọc gốc khi trang đã sửa cách đọc lỗi (N2TN.r): khóa tiến độ vẫn theo bản gốc
+  const wordKey = word => word[W] + '|' + (word[11] ?? word[R]);
   const entry = (state, key) => state[key] || [0, 0, 0];
 
   function normalize(value) {
@@ -216,7 +217,21 @@
     return;
   }
   const words = data.words;
+  // Sửa cách đọc lỗi trong dữ liệu gốc (trợ từ を/が dính đầu, lỗi chép) theo N2TN.r — 02/12/2026
+  if (window.N2TN && window.N2TN.src_v === data.v && window.N2TN.r) {
+    for (const [i, r] of Object.entries(window.N2TN.r)) {
+      const w = words[+i];
+      if (w && w[11] == null) { w[11] = w[R]; w[R] = r; }
+    }
+  }
   const index = indexWords(words);
+  const bank = window.N2TN;
+  const tnKinds = [['mix', 'Trộn'], ['doc', 'Cách đọc'], ['nghia', 'Nghĩa'],
+    ['dong', 'Đồng nghĩa'], ['trai', 'Trái nghĩa']];
+  const tnSources = [['priority', 'Ưu tiên'], ['red', 'Chỉ từ đỏ'],
+    ['exam', 'Chỉ đã ra đề'], ['books', 'Theo sách đang bật']];
+  const tnReady = bank?.src_v === data.v && tnKinds.slice(1).every(([key]) => Array.isArray(bank[key]));
+  const n2Books = new Set(data.books.filter(book => book.lv === 'N2' && book.key !== 'DE').map(book => book.key));
   const bookNames = new Map(data.books.map(book => [book.key, book.name]));
   const allBooks = data.books.map(book => book.key);
   const demo = new URLSearchParams(location.search).has('demo');
@@ -279,6 +294,17 @@
   let jaVoice = null, trackingScroll = 0;
   const revealed = new Set(), rowNodes = new Map(), groupNodes = new Map();
   const unmeasured = new Map();
+  const tnSaved = load('tn', {});
+  const tnStats = Object.fromEntries(tnKinds.slice(1).map(([kind]) => {
+    const counts = tnSaved.d?.[kind];
+    return [kind, Array.isArray(counts) && counts.length === 2 &&
+      counts.every(n => Number.isSafeInteger(n) && n >= 0) && counts[1] <= counts[0] ? counts : [0, 0]];
+  }));
+  const tnSeen = new Set(Array.isArray(tnSaved.seen) ? tnSaved.seen.filter(key => typeof key === 'string') : []);
+  const tnDrawn = new Set();
+  const tnHistory = [];
+  let tnMode = 'mix', tnSource = 'priority', tnReverse = false, tnCursor = -1;
+  let tnActive = false, tnChangedState = false, tnChangedScale = false;
 
   function notify(message) {
     $('notice').textContent = message;
@@ -619,6 +645,7 @@
 
   function updateFrame(now) {
     frame = 0;
+    if (tnActive) return;
     if (running) advance(now);
     renderScroll();
     measureRows();
@@ -631,6 +658,7 @@
   }
 
   function renderScroll(track = true) {
+    if (tnActive) return;
     const top = list.scrollTop;
     if (keyboardLine?.top !== top) keyboardLine = undefined;
     const line = keyboardLine ? keyboardLine.y - top : offset;
@@ -776,7 +804,7 @@
     focusRow = -1;
     gridColumn = 0;
     list.scrollTop = 0;
-    if (shown.length) jumpTo(i, !i && initial && tab === 'all' && !query);
+    if (shown.length) jumpTo(i, !i && initial && tab === 'all' && !query && location.hash !== '#tn');
     else renderScroll(false);
     $('resume').hidden = !(initial && shown.length && i > 0);
     if (!$('resume').hidden) {
@@ -855,10 +883,7 @@
       const ja = field === SYN || field === ANT || field === REL;
       const hidden = card && !open && prefs.preset === 'syn';
       let content;
-      if (field === DE) content = word[DE].map(([exam, q, mon, type]) =>
-        '<a class="chip' + (type === 'a' ? ' on' : ' exam-other') + '" href="../JLPT%20N2%20-%2032%20%C4%91%E1%BB%81%20web/index.html#/de/' +
-        encodeURIComponent(exam) + '/moji/' + encodeURIComponent(q) + '"' + (hidden ? ' tabindex="-1"' : '') +
-        '>Đề ' + esc(data.exams[exam] || exam) + ' · 問題' + esc(mon) + '</a>').join('');
+      if (field === DE) content = examLinks(word[DE], hidden);
       else if (field === SRC) content = word[SRC].map(([key, n]) => esc(bookNames.get(key) || key) + ' · ' + num(n)).join(', ');
       else if (field === MX) content = word[MX].map(esc).join(card ? '; ' : '<br>');
       else content = esc(word[field]);
@@ -871,6 +896,236 @@
     return '<dl>' + entries.join('') + '</dl><button class="btn" data-word-action="speak" aria-label="Đọc từ">🔊 Đọc từ</button>';
   }
 
+  function examLinks(refs, hidden = false) {
+    return refs.map(([exam, q, mon, type]) =>
+      '<a class="chip' + (type === 'a' ? ' on' : ' exam-other') + '" href="../JLPT%20N2%20-%2032%20%C4%91%E1%BB%81%20web/index.html#/de/' +
+      encodeURIComponent(exam) + '/moji/' + encodeURIComponent(q) + '"' + (hidden ? ' tabindex="-1"' : '') +
+      '>Đề ' + esc(data.exams[exam] || exam) + ' · 問題' + esc(mon) + '</a>').join('');
+  }
+
+  function tnWeight(id) {
+    const item = index[id], red = entry(state, item.key)[0] === 2;
+    if (tnSource === 'red') return Number(red);
+    if (tnSource === 'exam') return Number(!!item.exams);
+    if (tnSource === 'books') return Number(item.books.some(key => prefs.books.includes(key)));
+    if (!(item.exams || red || item.books.some(key => n2Books.has(key)))) return 0;
+    return (item.exams ? 3 : 1) * (red ? 3 : 1);
+  }
+
+  function tnDraw() {
+    let total = 0;
+    const candidates = [];
+    for (const [kind] of tnKinds.slice(1)) {
+      if (tnMode !== 'mix' && kind !== tnMode) continue;
+      for (const [id, answer, wrong] of bank[kind]) {
+        const key = kind + '|' + index[id].key;
+        if (tnDrawn.has(key)) continue;
+        const weight = tnWeight(id);
+        if (!weight) continue;
+        total += weight;
+        candidates.push({ kind, id, key, answer, wrong, total });
+      }
+    }
+    if (!total) return null;
+    const target = Math.random() * total;
+    const { kind, id, key, answer, wrong } = candidates.find(row => row.total > target);
+    const options = [answer, ...wrong];
+    for (let i = options.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [options[i], options[j]] = [options[j], options[i]];
+    }
+    tnDrawn.add(key);
+    return { kind, id, key, answer, options, picked: null };
+  }
+
+  function tnScale() {
+    $('tn').style.setProperty('--tv-scale', prefs.scale);
+    $('tn-scale-down').disabled = prefs.scale === scales[0];
+    $('tn-scale-up').disabled = prefs.scale === scales.at(-1);
+  }
+
+  function tnOptionLabel(question, option) {
+    return typeof option === 'number' ? words[option][question.kind === 'nghia' && !tnReverse ? M : W] : option;
+  }
+
+  function tnExplanation(question, option) {
+    const word = words[question.id];
+    if (typeof option === 'number') {
+      const choice = words[option];
+      return '<span class="ja" lang="ja">' + esc(choice[W]) + (choice[R] && choice[R] !== choice[W] ? ' · ' + esc(choice[R]) : '') + '</span> · ' + esc(choice[M]);
+    }
+    if (question.kind === 'doc') {
+      return option === question.answer ? esc(word[M]) :
+        'Cách đọc nhiễu của từ hỏi · ' + esc(word[M]);
+    }
+    const kana = /^[ぁ-ゖァ-ヺー]+$/.test(option);
+    return (kana ? '<span class="ja" lang="ja">' + esc(option) + '</span>' : 'Chưa có cách đọc trong kho') +
+      ' · ' + (option === question.answer ? (question.kind === 'dong' ? 'Gần nghĩa với ' : 'Trái nghĩa với ') +
+        '<span class="ja" lang="ja">' + esc(word[W]) + '</span> (' + esc(word[M]) + ')' : 'Chưa có nghĩa trong kho');
+  }
+
+  function tnRenderAnswer(question) {
+    const answered = question.picked !== null;
+    const options = $('tn-options').children;
+    for (const [i, option] of question.options.entries()) {
+      const correct = answered && option === question.answer;
+      const wrong = answered && option === question.picked && !correct;
+      options[i].classList.toggle('tn-correct', correct);
+      options[i].classList.toggle('tn-wrong', wrong);
+      options[i].setAttribute('aria-disabled', answered);
+      options[i].querySelector('.tn-option-meta').innerHTML = answered ?
+        (correct ? '<strong class="ok">✓ Đáp án · </strong>' : wrong ? '<strong class="bad">✗ Đã chọn · </strong>' : '') +
+        tnExplanation(question, option) : '';
+    }
+    $('tn-known').hidden = !answered;
+    $('tn-known').disabled = entry(state, index[question.id].key)[0] === 1;
+    if (!answered) {
+      $('tn-answer').replaceChildren();
+      return;
+    }
+    const word = words[question.id];
+    const correct = question.picked === question.answer;
+    const ja = question.kind !== 'nghia' || tnReverse;
+    const refs = word[DE].filter(ref => ref[3] === 'a');
+    $('tn-answer').innerHTML = '<p><strong class="' + (correct ? 'ok">✓ Đúng' : 'bad">✗ Sai') +
+      '</strong> · Đáp án: <strong' + (ja ? ' class="ja" lang="ja"' : '') + '>' +
+      esc(tnOptionLabel(question, question.answer)) + '</strong></p><p><span class="ja" lang="ja">' +
+      [word[W], word[R]].map(esc).join(' · ') + '</span> · ' + [word[HV], word[M]].filter(Boolean).map(esc).join(' · ') + '</p>' +
+      (refs.length ? '<div class="chips"><span class="word-badge exam-badge">Đã ra đề</span>' + examLinks(refs) + '</div>' : '');
+  }
+
+  function tnRenderStatus(question) {
+    const kind = question?.kind ?? tnMode;
+    const [done, correct] = tnStats[kind] || Object.values(tnStats).reduce(
+      ([done, correct], [n, k]) => [done + n, correct + k], [0, 0]);
+    const label = tnKinds.find(([key]) => key === kind)[1];
+    $('tn-status').textContent = 'Trắc nghiệm · ' + label + ' · đã làm ' + num(done) +
+      ' · đúng ' + num(correct) + ' (' + (done ? Math.round(100 * correct / done) : 0) + '%)';
+  }
+
+  function tnRender(focus = true) {
+    const question = tnHistory[tnCursor];
+    tnRenderStatus(question);
+    $('tn-direction').hidden = tnMode !== 'nghia' && question?.kind !== 'nghia';
+    $('tn-reverse').setAttribute('aria-pressed', tnReverse);
+    $('tn-prev').disabled = tnCursor <= 0;
+    $('tn-next').disabled = !question;
+    $('tn-card').hidden = !question;
+    $('tn-empty').hidden = !!question;
+    $('tn-known').hidden = true;
+    if (question) {
+      const { id, kind, options } = question;
+      const word = words[id], vi = kind === 'nghia' && tnReverse;
+      const prompt = $('tn-prompt');
+      $('tn-card').dataset.kind = kind;
+      $('tn-card').dataset.id = id;
+      $('tn-instruction').textContent = {
+        doc: 'Chọn cách đọc đúng', nghia: vi ? 'Chọn từ tiếng Nhật' : 'Chọn nghĩa tiếng Việt',
+        dong: 'Từ gần nghĩa nhất với', trai: 'Từ trái nghĩa với'
+      }[kind];
+      prompt.lang = vi ? 'vi' : 'ja';
+      prompt.textContent = vi ? word[M] : kind === 'doc' ? word[W].trim().replace(/[（(][^()（）]*[）)]$/, '').trim() : word[W];
+      const optionLang = kind === 'nghia' && !tnReverse ? 'vi' : 'ja';
+      $('tn-options').innerHTML = options.map((option, i) =>
+        '<div class="tn-option" role="button" tabindex="0" data-tn-option="' + i + '"><span class="tn-option-num">' +
+        (i + 1) + '</span><div><span class="tn-option-label" lang="' + optionLang + '">' +
+        esc(tnOptionLabel(question, option)) + '</span><div class="tn-option-meta"></div></div></div>').join('');
+      tnRenderAnswer(question);
+      if (focus) prompt.focus({ preventScroll: true });
+    } else {
+      $('tn-empty').textContent = 'Hết câu mới cho dạng và nguồn này trong phiên. Hãy đổi dạng hoặc nguồn.';
+    }
+    $('tn-scroll').scrollTop = 0;
+  }
+
+  function tnMove(direction) {
+    const next = tnCursor + direction;
+    if (next < 0 || direction > 0 && tnHistory[tnCursor] === null) return;
+    if (next === tnHistory.length) tnHistory.push(tnDraw());
+    tnCursor = next;
+    tnRender();
+  }
+
+  function tnSelect(i) {
+    const question = tnHistory[tnCursor];
+    if (!question || question.picked !== null || i < 0 || i >= question.options.length) return;
+    question.picked = question.options[i];
+    const correct = question.picked === question.answer;
+    tnStats[question.kind][0]++;
+    if (correct) tnStats[question.kind][1]++;
+    else tnMark(question.id, 2);
+    tnSeen.add(question.key);
+    save('tn', { d: tnStats, seen: [...tnSeen] });
+    tnRenderStatus(question);
+    tnRenderAnswer(question);
+  }
+
+  function tnMark(id, status) {
+    if (!setState(id, status, Date.now())) return;
+    tnChangedState = true;
+    flush();
+    updateProgress();
+  }
+
+  function tnFilters() {
+    $('tn-kinds').innerHTML = tnKinds.map(([key, label]) => chip(label, 'tn-kind', key, tnMode === key)).join('');
+    $('tn-sources').innerHTML = tnSources.map(([key, label]) => chip(label, 'tn-source', key, tnSource === key)).join('');
+  }
+
+  function tnRoute() {
+    const active = tnReady && location.hash === '#tn';
+    if (active === tnActive) return;
+    if (active) {
+      remember();
+      stopAuto();
+      closeDetail();
+      setSettings(false, false);
+      tnActive = true;
+      topbar.inert = $('workspace').inert = true;
+      $('tn').hidden = false;
+      tnScale();
+      tnFilters();
+      if (tnCursor < 0) tnMove(1);
+      else tnRender();
+    } else {
+      tnActive = false;
+      $('tn').hidden = true;
+      topbar.inert = $('workspace').inert = false;
+      if (tnChangedState && (tab !== 'all' || prefs.hideKnown)) rebuild({ preserve: true });
+      else if (tnChangedScale || list.clientWidth !== width || list.clientHeight !== viewport) reflow(firstIndex(), true);
+      requestFrame();
+      tnChangedState = tnChangedScale = false;
+      $('tn-open').focus({ preventScroll: true });
+    }
+  }
+
+  function tnExit() {
+    if (history.state?.n2tvQuiz) history.back();
+    else {
+      history.replaceState(null, '', location.href.split('#')[0]);
+      tnRoute();
+    }
+  }
+
+  function tnKey(event, key) {
+    if (key === 'escape') {
+      event.preventDefault();
+      tnExit();
+    } else if (/^[1-4]$/.test(key)) {
+      event.preventDefault();
+      tnSelect(Number(key) - 1);
+    } else {
+      const option = event.target.closest('[data-tn-option]');
+      const answered = tnHistory[tnCursor]?.picked != null;
+      if ((key === ' ' || key === 'enter' && !answered) && option) {
+        event.preventDefault();
+        tnSelect(Number(option.dataset.tnOption));
+      } else if (key === 'enter' && (option || !event.target.closest('button, a'))) {
+        event.preventDefault();
+        if (!$('tn-next').disabled) tnMove(1);
+      }
+    }
+  }
 
   function updateVoice() {
     jaVoice = window.speechSynthesis?.getVoices().find(voice => /^ja(?:[-_]|$)/i.test(voice.lang)) || null;
@@ -1219,7 +1474,10 @@
     prefs.scale = next;
     save('prefs', prefs);
     renderControls();
-    reflow(firstIndex(), true);
+    if (tnActive) {
+      tnChangedScale = true;
+      tnScale();
+    } else reflow(firstIndex(), true);
   }
 
   function selectPreset(preset) {
@@ -1235,6 +1493,24 @@
     'card-density': () => changeFields(prefs.fields & ~compactFields ? compactFields : allFields),
     'scale-down': () => changeScale(-1),
     'scale-up': () => changeScale(1),
+    'tn-open': () => {
+      if (!tnReady || tnActive) return;
+      history.pushState({ n2tvQuiz: true }, '', '#tn');
+      tnRoute();
+    },
+    'tn-close': tnExit,
+    'tn-prev': () => tnMove(-1),
+    'tn-next': () => tnMove(1),
+    'tn-reverse': () => {
+      tnReverse = !tnReverse;
+      tnRender(false);
+    },
+    'tn-known': () => {
+      const question = tnHistory[tnCursor];
+      if (!question || question.picked === null) return;
+      tnMark(question.id, 1);
+      $('tn-known').disabled = true;
+    },
     auto: toggleAuto,
     'auto-miss': () => mark(focusId, 2),
     'hide-help': () => {
@@ -1264,6 +1540,25 @@
   };
 
   document.addEventListener('click', event => {
+    if (tnActive) {
+      const option = event.target.closest('[data-tn-option]');
+      if (option) {
+        const selection = window.getSelection();
+        if (selection.isCollapsed || !option.contains(selection.anchorNode)) tnSelect(Number(option.dataset.tnOption));
+        return;
+      }
+      const { tnKind, tnSource: source } = event.target.closest('button')?.dataset || {};
+      if (tnKind && tnKind !== tnMode || source && source !== tnSource) {
+        if (tnKind) tnMode = tnKind;
+        if (source) tnSource = source;
+        tnHistory.length = 0;
+        tnCursor = -1;
+        tnFilters();
+        tnMove(1);
+        if (tnHistory[tnCursor] === null)
+          document.querySelector(tnKind ? '#tn-kinds .on' : '#tn-sources .on').focus();
+      }
+    }
     const button = event.target.closest('button');
     if (!button) return;
     const { action, book, filter, mask, preset, layout, field, fields, tab: nextTab, wordAction } = button.dataset;
@@ -1348,6 +1643,10 @@
   document.addEventListener('keydown', event => {
     if (dialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
     const key = event.key.toLowerCase();
+    if (tnActive) {
+      tnKey(event, key);
+      return;
+    }
     if (key === 'escape') {
       if (detailId !== undefined) closeDetail();
       else if ($('settings').classList.contains('open')) setSettings(false);
@@ -1394,7 +1693,7 @@
     remember();
     flush();
   });
-  const resize = new ResizeObserver(() => reflow());
+  const resize = new ResizeObserver(() => { if (!tnActive) reflow(); });
 
   $('workspace').hidden = false;
   renderControls();
@@ -1404,6 +1703,10 @@
   resize.observe(topbar);
   updateVoice();
   window.speechSynthesis?.addEventListener('voiceschanged', updateVoice);
+  $('tn-open').hidden = !tnReady;
+  $('tn-unavailable').hidden = tnReady;
+  window.addEventListener('hashchange', tnRoute);
   window.addEventListener('hashchange', checkImportHash);
+  tnRoute();
   checkImportHash();
 })();

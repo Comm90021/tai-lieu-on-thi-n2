@@ -11,7 +11,7 @@
   } catch (error) {}
 </script>
 <link rel="stylesheet" href="assets/base.css?v=20261130">
-<link rel="stylesheet" href="assets/tv.css?v=20261130">
+<link rel="stylesheet" href="assets/tv.css?v=20261202b">
 </head>
 <body>
 <header class="topbar">
@@ -23,6 +23,7 @@
       <button data-tab="review">Từ đỏ <span id="review-count"></span></button>
       <button data-tab="unread">Chưa lướt</button>
     </nav>
+    <button class="btn" id="tn-open" data-action="tn-open" aria-label="Trắc nghiệm" hidden>📝 <span>Trắc nghiệm</span></button>
     <div class="search-box"><input type="search" id="search" aria-label="Tìm từ vựng" placeholder="Tìm từ, cách đọc, nghĩa…"></div>
     <button class="btn ghost compact icon" id="search-toggle" aria-label="Mở tìm kiếm" aria-expanded="false">🔍</button>
     <button class="btn ghost compact icon" id="settings-toggle" aria-label="Cài đặt" aria-expanded="false">⚙</button>
@@ -31,6 +32,7 @@
   </div>
 </header>
 <noscript>Hãy bật JavaScript để mở trang từ vựng.</noscript>
+<p class="wrap small" id="tn-unavailable" role="status" hidden>Chưa mở được trắc nghiệm. Hãy tải lại trang để đồng bộ dữ liệu từ vựng và ngân hàng câu hỏi.</p>
 <div class="wrap workspace" id="workspace" hidden>
   <div class="settings-shade compact" id="settings-shade" hidden></div>
   <aside class="card sidebar settings" id="settings" aria-labelledby="settings-title">
@@ -112,6 +114,44 @@
   </aside>
 </div>
 <p class="wrap" id="missing" hidden>Chưa tải được dữ liệu từ vựng. Hãy kiểm tra file data/tuvung.js và tải lại trang.</p>
+<section id="tn" aria-label="Trắc nghiệm từ vựng" hidden>
+  <header class="tn-top">
+    <div class="wrap tn-top-inner">
+      <button class="btn ghost" id="tn-close" data-action="tn-close">‹ Về trang quét</button>
+      <p id="tn-status"></p>
+      <div class="segmented" aria-label="Cỡ chữ">
+        <button id="tn-scale-down" data-action="scale-down" aria-label="Giảm cỡ chữ">A−</button>
+        <button id="tn-scale-up" data-action="scale-up" aria-label="Tăng cỡ chữ">A+</button>
+      </div>
+    </div>
+  </header>
+  <main class="tn-scroll" id="tn-scroll">
+    <div class="wrap tn-body">
+      <div class="tn-settings">
+        <div class="chips" id="tn-kinds" role="group" aria-label="Dạng câu"></div>
+        <div class="chips" id="tn-sources" role="group" aria-label="Nguồn câu"></div>
+      </div>
+      <div class="tn-direction" id="tn-direction" hidden>
+        <button class="btn ghost" id="tn-reverse" data-action="tn-reverse" aria-pressed="false">⇄ Đảo chiều nghĩa</button>
+      </div>
+      <section class="card tn-card" id="tn-card" aria-labelledby="tn-prompt" hidden>
+        <p class="muted tn-instruction" id="tn-instruction"></p>
+        <h1 id="tn-prompt" tabindex="-1"></h1>
+        <div id="tn-options" class="tn-options" role="group" aria-label="Lựa chọn"></div>
+        <div id="tn-answer" class="tn-answer" aria-live="polite"></div>
+      </section>
+      <p class="card tn-empty" id="tn-empty" role="status" hidden></p>
+      <a class="btn ghost tn-exam-practice" href="../JLPT%20N2%20-%2032%20%C4%91%E1%BB%81%20web/index.html#/luyen/ngau-nhien/moji">Câu 文字・語彙 đề thật ↗</a>
+    </div>
+  </main>
+  <footer class="tn-footer">
+    <div class="wrap tn-actions">
+      <button class="btn" id="tn-prev" data-action="tn-prev">‹ Câu trước</button>
+      <button class="btn ok" id="tn-known" data-action="tn-known" hidden>✓ Đã hiểu</button>
+      <button class="btn primary" id="tn-next" data-action="tn-next">Câu tiếp ›</button>
+    </div>
+  </footer>
+</section>
 <div id="notice" role="status" hidden></div>
 <dialog class="card" id="dialog" aria-labelledby="dialog-title">
   <header><h2 id="dialog-title"></h2><button class="btn ghost icon" data-action="close" aria-label="Đóng">×</button></header>
@@ -119,6 +159,7 @@
 </dialog>
 <section id="print-sheet"></section>
 <script src="data/tuvung.js?v=3a044cc6"></script>
-<script src="assets/tv.js?v=20261130"></script>
+<script src="data/tracnghiem.js?v=3585cda5"></script>
+<script src="assets/tv.js?v=20261202b"></script>
 </body>
 </html>

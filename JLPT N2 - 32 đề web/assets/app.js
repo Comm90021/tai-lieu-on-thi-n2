@@ -54,7 +54,7 @@
         h('div', { class: 'row' }, [['ngon-ngu', 'Ngôn ngữ'], ['dokkai', 'Đọc hiểu'], ['nghe', 'Nghe'], ['tron', 'Trộn tất cả']]
           .map(([key, label]) => link(randomStart(key), '🎲 ' + label, 'btn primary')))),
       h('a', { class: 'card wrongcard', href: '#/sai' }, h('b', null, '❌ Câu đã sai'), ' ',
-        h('span', { class: 'chip' }, nghe.wrongIds(answers).length + lam.wrongIds().length + ' câu')));
+        h('span', { class: 'chip' }, nghe.wrongIds(answers).length + lam.wrongIds().length + ' câu'), h('span', { class: 'small' }, 'Làm đúng 1 lần là tự bỏ khỏi danh sách')));
 
     if (DD.length) root.append(h('h2', { class: 'sh' }, '🎯 Đề dự đoán 12/2026'),
       h('div', { class: 'examgrid' }, DD.slice().sort((a, b) => (a.id !== 'du-doan-chot') - (b.id !== 'du-doan-chot')).map(e => examCard(e, read, answers))),
@@ -148,43 +148,50 @@
   async function viewWrong(tok) {
     document.title = 'Câu đã sai · JLPT N2';
     const part = store.get('sai:tab') === 'nghe' ? 'nghe' : 'doc';
+    entry.tab = part; saveEntry();
     const ids = { doc: lam.wrongIds(), nghe: nghe.wrongIds(nghe.allAns()) };
     const tabs = h('div', { class: 'row wrong-tabs', 'aria-label': 'Nhóm câu sai' },
       [['doc', 'Ngôn ngữ + Đọc hiểu'], ['nghe', 'Nghe']].map(([key, title]) =>
         chip(title + ' (' + ids[key].length + ')', key === part, () => {
           if (key === part) return;
-          store.set('sai:tab', key);
+          entry.tab = key; entry.filter = null; saveEntry(); store.set('sai:tab', key);
           A.route();
         })));
     const host = h('section', { class: part + ' stack wrong-panel', 'aria-label': part === 'doc' ? 'Ngôn ngữ + Đọc hiểu' : 'Nghe' });
-    app.replaceChildren(h('div', { class: 'stack' }, link('#/', '← Trang chủ', 'small'),
+    app.replaceChildren(h('div', { class: 'stack' }, A.back(),
       h('h1', null, '❌ Câu đã sai'), tabs, host));
     const progress = nghe.progressBar();
     host.append(h('div', { class: 'nghe' }, progress));
     const data = await (part === 'doc' ? lam : nghe).wrongRows(ids[part], tok, progress);
     if (tok !== A.token || !data) return;
-    const { rows, start, stop } = data;
+    const { rows, stop } = data;
     const filters = h('div', { class: 'row wrong-filters', 'aria-label': 'Lọc theo phần' });
     const list = h('div', { class: 'stack wrong-list' });
     const actions = h('div', { class: 'row' });
-    let filter = 'all', visible = rows;
+    let filter = entry.filter || 'all', visible = rows;
     const retry = h('button', { class: 'btn primary', type: 'button', onclick: () =>
-      start(visible.filter(r => !pendingUnderstood.has(part + ':' + r.id))) }, 'Luyện lại các câu sai');
+      begin(visible.find(r => !pendingUnderstood.has(part + ':' + r.id))?.id) }, 'Luyện lại các câu sai');
     actions.append(retry,
       h('button', { class: 'btn', type: 'button', onclick: () => list.querySelectorAll('.wrong-details').forEach(d => { d.open = true; }) }, 'Mở hết'),
       h('button', { class: 'btn', type: 'button', onclick: () => {
         stop?.();
         list.querySelectorAll('.wrong-details').forEach(d => { d.open = false; });
       } }, 'Gấp hết'));
+    function begin(id) {
+      if (!id) return;
+      entry.retry = visible.filter(r => !pendingUnderstood.has(part + ':' + r.id)).map(r => r.id);
+      saveEntry();
+      location.hash = retryUrl(part, id);
+    }
     function draw() {
       stop?.();
       filters.replaceChildren(...['all', ...(part === 'doc' ? SEC_KEYS : listenKeys)].map(key =>
-        chip(key === 'all' ? 'Tất cả' : labels[key], key === filter, () => { filter = key; draw(); })));
+        chip(key === 'all' ? 'Tất cả' : labels[key], key === filter, () => { entry.filter = filter = key; saveEntry(); draw(); })));
       visible = rows.filter(r => filter === 'all' || r.section === filter);
       list.replaceChildren(...visible.map(row => {
         const article = h('article', { class: 'card wrong-item', 'data-id': row.id });
         const details = h('details', { class: 'wrong-details', ontoggle() {
-          if (details.open && !content.hasChildNodes()) content.append(row.render());
+          if (details.open && !content.hasChildNodes()) content.append(row.render(), h('button', { class: 'btn', onclick: () => begin(row.id) }, 'Luyện câu này'));
           else if (!details.open) stop?.(content);
         } }, h('summary', null, h('span', { class: 'wrong-preview' }, row.preview),
           h('span', { class: 'wrong-answer' }, row.answer)));
@@ -193,6 +200,11 @@
         const button = A.understoodButton(part, row.id, article, true);
         button.addEventListener('click', syncRetry);
         article.append(details, button);
+        details.addEventListener('click', e => {
+          if (e.target.closest('a.no, .listen-review h3 a') && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+            e.preventDefault(); begin(row.id);
+          }
+        });
         return article;
       }));
       if (!visible.length) list.append(h('p', { class: 'muted' }, 'Chưa có câu sai ở phần này.'));
@@ -207,22 +219,23 @@
 
   function viewLuyenChon() {
     document.title = 'Luyện từng câu · JLPT N2';
-    let part = 'doc', listening = 'nghe';
+    let part = entry.part || 'doc', listening = entry.listening || 'nghe';
     const options = h('div', { class: 'card stack luyen-options' });
     function draw() {
       options.replaceChildren(h('div', { class: 'row', 'aria-label': 'Phần luyện' },
-        ['doc', ...SEC_KEYS, 'nghe'].map(key => chip(labels[key], part === key, () => { part = key; draw(); }))),
+        ['doc', ...SEC_KEYS, 'nghe'].map(key => chip(labels[key], part === key, () => { entry.part = part = key; saveEntry(); draw(); }))),
         part !== 'nghe' ? '' : h('div', { class: 'row', 'aria-label': 'Dạng nghe' },
           ['nghe', ...listenKeys].map(key => chip(key === 'nghe' ? 'Tất cả' : labels[key], listening === key,
-            () => { listening = key; draw(); }))),
+            () => { entry.listening = listening = key; saveEntry(); draw(); }))),
         link(randomStart(part === 'nghe' ? listening : part), '▶ Bắt đầu', 'btn primary'));
     }
     draw();
-    app.replaceChildren(h('div', { class: 'stack' }, link('#/', '← Trang chủ', 'small'), h('h1', null, '🎯 Luyện từng câu'), options));
+    app.replaceChildren(h('div', { class: 'stack' }, A.back(), h('h1', null, '🎯 Luyện từng câu'), options));
   }
 
   const randomStart = part => '#/luyen/ngau-nhien/' + part;
   let random;
+  const randomSessions = new Map();
   function newRandom(part) {
     const pool = [];
     const add = (type, exams, sections) => {
@@ -255,7 +268,7 @@
         + '?nn=' + session.part;
       if (session.history.includes(url)) continue;
       session.history.push(url);
-      if (replace) location.replace(url);
+      if (replace) A.redirect(url);
       else location.hash = url;
       return;
     }
@@ -263,7 +276,10 @@
 
   function randomContext(part, tok) {
     if (!randomPart(part)) return null;
-    if (random?.part !== part) random = newRandom(part);
+    const key = entry.randomKey || entry.key;
+    A.remember('randomKey', key);
+    random = randomSessions.get(key) || newRandom(part);
+    randomSessions.set(key, random);
     const session = random, url = location.hash;
     if (!session.history.includes(url)) session.history.push(url);
     const pos = session.history.indexOf(url);
@@ -302,6 +318,98 @@
     };
   }
 
+  let entry, replacing = false;
+  function saveEntry() {
+    try { sessionStorage.setItem('n2de:nav:' + entry.key, JSON.stringify(entry)); } catch (_) {}
+  }
+  function listLabel(screen, id, section, no) {
+    if (!screen) return 'Trang chủ';
+    if (screen === 'de' && !no || screen === 'ky' && !section) return 'Kỳ ' + (EXAM[id]?.label || id);
+    if (screen === 'dang') return (/^m[1-5]$/.test(id) ? '問題' + id.slice(1) : IDX.kinds.find(k => k.key === id)?.ja || id) + ' (theo dạng)';
+    if (screen === 'luyen' && !id) return 'Chọn phần luyện';
+    if (screen === 'lam' && !section && id !== 'sai') return 'Bộ đề';
+    return { sai: 'Câu đã sai', sao: 'Đã đánh dấu', tim: 'Tìm kiếm', boc: 'Bốc đề', lamlai: 'Xem lại' }[screen];
+  }
+  function enter(parts) {
+    const hash = location.hash || '#/';
+    const state = history.state?.n2nav;
+    if (state?.hash === hash) {
+      entry = state;
+      try { entry = JSON.parse(sessionStorage.getItem('n2de:nav:' + state.key)) || state; } catch (_) {}
+    } else {
+      let source = entry?.label ? { hash: entry.hash, label: entry.label, index: entry.index, key: entry.key } : entry?.source;
+      if (source?.hash === hash) source = A.sourceData()?.source;
+      entry = { hash, label: listLabel(...parts), source, index: entry ? entry.index + (replacing ? 0 : 1) : 0,
+        key: crypto.randomUUID(), randomKey: hash.includes('?nn=') ? entry?.randomKey : null, y: 0 };
+      history.replaceState({ n2nav: entry }, '');
+    }
+    replacing = false;
+    if (parts[0] === 'sai' && entry.tab) store.set('sai:tab', entry.tab);
+    saveEntry();
+    return entry.y;
+  }
+  window.addEventListener('scroll', () => {
+    if (entry?.label && entry.hash === (location.hash || '#/')) { entry.y = scrollY; saveEntry(); }
+  }, { passive: true });
+  A.sourceData = () => {
+    if (!entry?.source) return null;
+    try { return JSON.parse(sessionStorage.getItem('n2de:nav:' + entry.source.key)); } catch (_) { return null; }
+  };
+  A.rememberQueueScore = queue => {
+    const source = A.sourceData();
+    if (!source) return;
+    source.queue = queue;
+    try { sessionStorage.setItem('n2de:nav:' + source.key, JSON.stringify(source)); } catch (_) {}
+  };
+  A.remember = (key, value) => { entry[key] = value; saveEntry(); };
+  A.redirect = hash => { replacing = true; location.replace(hash); };
+  A.sourceHash = () => entry?.source?.hash || '';
+  A.back = (fallback = '#/', label = 'Trang chủ', override) => {
+    const source = entry?.source;
+    const node = link(source?.hash || fallback, override || '‹ ' + (source?.label || label), 'context-back');
+    node.addEventListener('click', e => {
+      if (source && source.index < entry.index && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+        e.preventDefault();
+        history.go(source.index - entry.index);
+      }
+    });
+    return node;
+  };
+  function retryUrl(part, id) {
+    if (part === 'doc') return '#/luyen/' + id.replace(/-\d+$/, '') + '/' + id + '?sai=1';
+    const ref = nghe.parseItemId(id);
+    return nghe.href(ref.ex, ref.n, ref.no) + '?sai=1';
+  }
+  function wrongContext(part, id) {
+    const storage = part === 'doc' ? store : ngheStore;
+    let ids = A.sourceData()?.retry || (part === 'doc' ? lam.wrongIds() : nghe.wrongIds(nghe.allAns()));
+    if (!ids.includes(id)) ids = [id, ...ids];
+    const pos = ids.indexOf(id);
+    const remaining = () => ids.filter(key => storage.json('ans:' + key)?.w);
+    function move(step) {
+      const left = remaining();
+      if (!left.length) { location.hash = '#/luyen/het-sai'; return; }
+      for (let i = 1; i <= ids.length; i++) {
+        const key = ids[(pos + step * i + ids.length) % ids.length];
+        if (left.includes(key)) {
+          const url = retryUrl(part, key);
+          if (url === location.hash) route(); else location.hash = url;
+          return;
+        }
+      }
+    }
+    const nav = h('nav', { class: 'row' },
+      h('button', { class: 'btn', onclick: () => move(-1), disabled: ids.length < 2 }, '‹ Câu trước'),
+      h('button', { class: 'btn primary', onclick: () => move(1) }, 'Câu tiếp ›'));
+    const status = h('div', { class: 'small', role: 'status' });
+    function sync() { status.textContent = 'Còn ' + remaining().length + ' câu sai trong danh sách luyện'; }
+    sync();
+    function answer(so, ok) {
+      sync();
+      if (ok && !remaining().length) location.hash = '#/luyen/het-sai';
+    }
+    return { wrong: true, status, nav, answer, previous: () => move(-1), next: () => move(1) };
+  }
   A.notFound = () => app.replaceChildren(h('p', null, 'Không tìm thấy trang. ', link('#/', 'Về trang chủ', '')));
   function route() {
     const tok = A.token = (A.token || 0) + 1;
@@ -310,7 +418,7 @@
     lam.cleanup();
     app.className = 'wrap';
     delete document.body.dataset.ready;
-    window.scrollTo(0, 0);
+
     document.title = 'JLPT N2 · 32 đề';
     const hash = location.hash.slice(1) || '/';
     const queryAt = hash.indexOf('?');
@@ -321,11 +429,13 @@
     catch (_) { flushUnderstood(); return A.notFound(); }
     const [screen, id, section, no] = parts;
     if (screen !== 'sai') flushUnderstood();
+    const restoreY = enter(parts);
+    window.scrollTo(0, 0);
     const nn = params.get('nn');
     if (!nn && !(screen === 'luyen' && id === 'ngau-nhien')) random = null;
     function run(fn, cls) {
       if (cls) app.classList.add(cls);
-      return Promise.resolve().then(() => { if (tok === A.token) return fn(); }).catch(error => {
+      return Promise.resolve().then(() => { if (tok === A.token) return fn(); }).then(() => { if (tok === A.token && restoreY) window.scrollTo(0, restoreY); }).catch(error => {
         if (tok !== A.token) return;
         app.replaceChildren(h('p', { class: 'bad' }, 'Lỗi: ' + error.message), link('#/', 'Về trang chủ'));
       });
@@ -337,8 +447,8 @@
     }
     if (screen === 'ky' && id) {
       if (PRINT) return run(() => nghe.viewPrint(id, tok), 'nghe');
-      if (section && /^m[1-5]$/.test(section)) return run(() => nghe.viewPractice(id, Number(section.slice(1)), no || '1', tok, randomContext(nn, tok)), 'nghe');
-      if (!section) return location.replace('#/de/' + id + '/choukai');
+      if (section && /^m[1-5]$/.test(section)) return run(() => nghe.viewPractice(id, Number(section.slice(1)), no || '1', tok, params.has('sai') ? wrongContext('nghe', id + '-' + section + '-' + no) : randomContext(nn, tok)), 'nghe');
+      if (!section) return run(() => nghe.viewExam(id, tok), 'nghe');
     }
     if (screen === 'thi' && id) return run(() => nghe.viewMock(id, tok), 'nghe');
     if (screen === 'dang' && id) {
@@ -346,14 +456,18 @@
       return run(() => doc.viewKind(id, tok), 'doc');
     }
     if (screen === 'lamlai' && id) return run(() => lam.viewReplay(id, tok), 'lam');
+    if (screen === 'luyen' && id === 'het-sai') return run(() => app.replaceChildren(h('section', { class: 'card stack' },
+      A.back('#/sai', 'Câu đã sai', '‹ Về Câu đã sai'), h('h1', null, '🎉 Hết câu sai'), h('p', { class: 'ok', role: 'status' }, '✔ Đúng — đã bỏ khỏi danh sách câu sai'), link('#/', '🏠 Trang chủ'))));
     if (screen === 'luyen' && !id) return run(viewLuyenChon, 'doc');
     if (screen === 'luyen' && id === 'ngau-nhien' && randomPart(section)) return run(async () => {
       random = newRandom(section);
+      A.remember('randomKey', entry.key);
+      randomSessions.set(entry.key, random);
       app.replaceChildren(h('p', { class: 'muted' }, 'Đang bốc câu…'));
       await drawRandom(random, tok, true);
       if (tok === A.token && !random.history.length) app.replaceChildren(h('p', null, 'Chưa có câu ở phần này.'), link('#/luyen', '‹ Chọn phần'));
     });
-    if (screen === 'luyen' && id && section) return run(() => doc.viewPractice(id, section, params.get('sai') === '1', tok, randomContext(nn, tok)), 'doc');
+    if (screen === 'luyen' && id && section) return run(() => doc.viewPractice(id, section, params.get('sai') === '1', tok, params.has('sai') ? wrongContext('doc', section) : randomContext(nn, tok)), 'doc');
     if (screen === 'sai') return run(() => viewWrong(tok));
     if (screen === 'sao') return run(doc.viewStars, 'doc');
     if (screen === 'tim') return run(() => doc.viewSearch(params.get('q') || ''), 'doc');
@@ -382,6 +496,7 @@
     document.documentElement.dataset.theme = theme;
     store.set('theme', theme);
   });
+  history.scrollRestoration = 'manual';
   window.addEventListener('hashchange', route);
   route();
 })(window.N2APP);

@@ -6,11 +6,8 @@
 
   function applyAnswer(prev, sel, correct, now) {
     prev = prev || {};
-    var w = !!prev.w, s = prev.s || 0;
-    if (!correct) { w = true; s = 0; }
-    else if (w) { s += 1; if (s >= 2) { w = false; s = 0; } }
     const lastWrong = correct ? prev.lastWrong ?? (prev.ok === false ? prev.sel : null) : sel;
-    return { sel: sel, ok: !!correct, n: (prev.n || 0) + 1, t: now, w: w, s: s, lastWrong };
+    return { sel: sel, ok: !!correct, n: (prev.n || 0) + 1, t: now, w: !correct, s: 0, lastWrong };
   }
   function parseItemId(id) {
     var m = /^(.*)-m(\d)-(.+)$/.exec(id);
@@ -244,7 +241,7 @@
       document.title = ex.label + " · 聴解 · JLPT N2";
       var vong = getVong(ex);
       var root = h("div", { class: "stack" },
-        h("div", { class: "row between" }, h("div", null, h("a", { href: "#/" }, "← Trang chủ"), h("h1", null, (ex.du_doan ? "" : "Kỳ ") + ex.label)),
+        h("div", { class: "row between" }, h("div", null, A.back(), h("h1", null, (ex.du_doan ? "" : "Kỳ ") + ex.label)),
           h("div", { class: "row" }, h("a", { class: "btn primary", href: "#/thi/" + id }, "▶ Nghe liền như thi thật"),
             h("a", { class: "btn", href: "?print=1#/ky/" + id, target: "_blank" }, "🖨 In nghe"))),
         h("div", { class: "doc" }, A.examTabs(id, "choukai")),
@@ -280,8 +277,7 @@
       h("div", null, scoreTag(rs.sc)),
       h("div", { class: "row" }, rs.per.map(function (r) { return h("span", { class: "chip" }, "問題" + r.n + ": " + r.ok + "/" + r.max); })),
       h("div", { class: "row" },
-        h("button", { class: "btn primary", type: "button", onclick: restart }, "↻ Vòng mới"),
-        h("a", { class: "btn", href: "#/de/" + ex.id + "/choukai" }, "Về kỳ")));
+        h("button", { class: "btn primary", type: "button", onclick: restart }, "↻ Vòng mới")));
   }
   function viewPractice(id, n, no, tok, random) {
     mount(progressBar("Đang tải…"));
@@ -292,7 +288,8 @@
       var m = found.m, it = found.it;
       var order = flat(ex), pos = order.map(function (x) { return x.it.id; }).indexOf(it.id);
       var prevRef = null, nextRef = null, qpos = -1;
-      if (queue && !random) {
+      queue = A.sourceData()?.queue || null;
+      if (queue && queue.source === A.sourceHash() && !random) {
         qpos = queue.refs.map(function (r) { return r.ex + "|" + r.n + "|" + r.no; }).indexOf(id + "|" + n + "|" + no);
       }
       if (qpos >= 0) {
@@ -313,8 +310,7 @@
       var playerHost = h("div", { class: "sticky-player" });
       var root = h("div", { class: "stack practice" });
       var crumbs = h("div", { class: "row between small" },
-        h("div", null, random ? [h("a", { href: "#/luyen" }, "‹ Chọn phần"), " · Kỳ " + ex.label]
-          : h("a", { href: "#/ky/" + id }, "← Kỳ " + ex.label), "  ·  問題" + m.n + " " + m.kind + " (" + m.kind_vi + ")"),
+        h("div", null, A.back("#/ky/" + id, "Kỳ " + ex.label), "  ·  問題" + m.n + " " + m.kind + " (" + m.kind_vi + ")"),
         !random && (queue && qpos >= 0 ? h("span", { class: "chip on" }, queue.title + " · " + (qpos + 1) + "/" + queue.refs.length) : h("span", { class: "muted" }, "Câu " + (pos + 1) + "/" + order.length)));
       var player = new N2Player(playerHost, { skipGap: store.get("skipgap", "1") === "1" });
       var origSkip = player.setSkipGap;
@@ -326,7 +322,7 @@
       var scoreHost = random?.status || h("div", { class: "card vong-bar" });
       var qCard = h("div", { class: "card" }), scriptHost = h("div"), navHost = h("div", { class: "row between" });
       var actions = h("div", { class: "row" });
-      root.append(scoreHost, crumbs, playerHost, qCard, actions, scriptHost, random?.nav || navHost);
+      root.append(crumbs, scoreHost, playerHost, qCard, actions, scriptHost, random?.nav || navHost);
       var isQ = !!(queue && qpos >= 0);
 
       function choose(so) {
@@ -336,12 +332,13 @@
         var v = null;
         if (canWrite()) {
           putAns(it.id, so, okk);
-          if (!random) v = vongPick(ex, it.id, so);
+          if (!random || random.wrong) v = vongPick(ex, it.id, so);
         }
         random?.answer(so, okk);
         if (isQ) {
           queue.res = queue.res || {};
           if (!(it.id in queue.res)) queue.res[it.id] = (so === it.answer);
+          A.rememberQueueScore(queue);
         } else if (v) {
           var rs0 = roundScore(ex, v.picks);
           if (rs0.done === rs0.max && !v.logged) logVong(ex, v, false);
@@ -388,7 +385,7 @@
           }))].filter(Boolean));
         if (answered) {
           var okk = state.sel === it.answer;
-          qCard.append(h("div", { class: "result " + (okk ? "ok" : "bad") }, okk ? "✔ Đúng!" : "✘ Sai — đáp án đúng là " + (CIRC[it.answer - 1] || it.answer)));
+          qCard.append(h("div", { class: "result " + (okk ? "ok" : "bad") }, okk ? (random?.wrong ? "✔ Đúng — đã bỏ khỏi danh sách câu sai" : "✔ Đúng!") : "✘ Sai — đáp án đúng là " + (CIRC[it.answer - 1] || it.answer)));
           understood = understood || A.understoodButton("nghe", it.id, qCard);
           actions.append(understood, h("button", { class: "btn", type: "button", onclick: function () {
             state.sel = null; prevRec = getAns(it.id); understood = null; qCard.classList.remove("understood"); draw();
@@ -461,12 +458,13 @@
   }
   function startQueue(title, refs) {
     if (!refs.length) { alert("Không có câu nào để luyện."); return; }
-    queue = { title: title, refs: refs };
+    queue = { source: location.hash, title, refs };
+    A.remember("queue", queue);
     location.hash = href(refs[0].ex, refs[0].n, refs[0].no);
   }
   function viewKind(n, tok) {
     var k = IDX.kinds.filter(function (x) { return x.n === n; })[0] || { kind: "問題" + n, kind_vi: "" };
-    var root = h("div", { class: "stack" }, h("a", { href: "#/" }, "← Trang chủ"), h("h1", null, "問題" + n + " ", h("span", { class: "ja" }, k.kind), " · " + k.kind_vi));
+    var root = h("div", { class: "stack" }, A.back(), h("h1", null, "問題" + n + " ", h("span", { class: "ja" }, k.kind), " · " + k.kind_vi));
     mount(root);
     return loadUsable(tok, root).then(function (all) {
       if (tok !== A.token) return;
@@ -480,12 +478,12 @@
       var todo = refs.filter(function (r) { return !ans[r.id]; });
       root.append(h("div", { class: "row" }, A.lam.randomButton("nghe", n),
         h("button", { class: "btn primary", type: "button", onclick: function () { startQueue("Ngẫu nhiên", shuffle(refs).slice(0, 10)); } }, "🎲 Luyện ngẫu nhiên 10 câu"),
-        h("button", { class: "btn", type: "button", onclick: function () { startQueue("Chưa làm", shuffle(todo)); } }, "Luyện các câu chưa làm (" + todo.length + ")"),
+        h("button", { class: "btn", type: "button", disabled: !todo.length, onclick: function () { startQueue("Chưa làm", shuffle(todo)); } }, "Luyện các câu chưa làm (" + todo.length + ")"),
         h("span", { class: "muted small" }, refs.length + " câu · " + groups.length + " kỳ")));
       groups.forEach(function (g) {
         root.append(h("div", { class: "card" }, h("h3", null, (g.ex.du_doan ? "" : "Kỳ ") + g.ex.label),
           h("div", { class: "qlist" }, g.m.items.map(function (it) {
-            return h("div", { class: "qitem" }, h("a", { class: "qrow", href: href(g.ex.id, n, it.no) }, h("span", { class: "cell sm " + cellClass(ans[it.id]) }, it.no),
+            return h("div", { class: "qitem" }, h("a", { class: "qrow", href: href(g.ex.id, n, it.no), onclick: () => { queue = { source: location.hash, title: "問題" + n, refs }; A.remember("queue", queue); } }, h("span", { class: "cell sm " + cellClass(ans[it.id]) }, it.no),
               h("span", { class: "ja small qtxt" }, listText(g.m, it, !!ans[it.id]))), srcChip(it));
           }))));
       });
@@ -545,7 +543,7 @@
       if (!rows.length) list.append("Không có câu sai hoặc bỏ trống.");
     }
     app.classList.add("nghe");
-    mount(h("div", { class: "stack" }, h("a", { href: back }, "‹ Quay lại"), h("h1", null, ex.label + " · Nghe"),
+    mount(h("div", { class: "stack" }, A.back(back, back.startsWith("#/ky/") ? "Kỳ " + ex.label : "Bộ đề"), h("h1", null, ex.label + " · Nghe"),
       h("section", { class: "card result-card" }, h("h2", null, "Kết quả · " + res.total + "/" + res.max + " câu đúng"),
         h("p", null, estimate), h("div", { class: "row" }, res.per.map(r => h("span", { class: "chip" }, "問題" + r.n + " · " + r.ok + "/" + r.max))),
         h("div", { class: "row" }, h("button", { class: "btn", onclick: () => draw(false) }, "Xem lại tất cả"),
@@ -578,7 +576,7 @@
         render: () => reviewCard(ex, m, it, rec?.lastWrong ?? (rec?.ok ? null : rec?.sel), player)
       };
     });
-    return { rows, stop: player.stop, start: selected => startQueue("Câu sai", shuffle(selected).map(r => r.ref)) };
+    return { rows, stop: player.stop };
   }
 
   /* ================= Nghe liền như thi thật ================= */
@@ -602,7 +600,7 @@
     var sheet = h("div", { class: "stack" });
     var info = h("div", { class: "muted small" }, "Phát nối liên tục như thi thật (không bỏ khoảng lặng). Chọn đáp án ngay trên phiếu khi đang nghe; script chỉ hiện sau khi nộp.");
     const submitButton = h("button", { class: "btn primary", type: "button", onclick: submit }, "Nộp bài");
-    root.append(h("div", { class: "row between" }, h("div", null, h("a", { href: config?.href || "#/ky/" + id }, config ? "← Bộ đề" : "← Kỳ " + ex.label), h("h1", null, config ? ex.label + " · 聴解" : "Thi thật · " + ex.label)),
+    root.append(h("div", { class: "row between" }, h("div", null, A.back(config?.href || "#/ky/" + id, config ? "Bộ đề" : "Kỳ " + ex.label), h("h1", null, config ? ex.label + " · 聴解" : "Thi thật · " + ex.label)),
       h("div", { class: "row" }, clock, submitButton)), info);
     if (config?.notice) root.append(config.notice);
     root.append(playerHost, sheet);
@@ -682,10 +680,11 @@
       submitted = true; player.pause(); clearInterval(timer);
       submitButton.disabled = true;
       if (!DEMO) ex.mondai.forEach(function (m) { m.items.forEach(function (it) { if (picks[it.id] != null) putAns(it.id, picks[it.id], picks[it.id] === it.answer); }); });
-      const estimate = A.lam.recordListening(id, ex.mondai, picks, elapsed());
+      const result = A.lam.recordListening(id, ex.mondai, picks, elapsed());
       config?.onSubmit();
       cleanup();
-      showReview(ex, picks, estimate, config?.href || "#/ky/" + id);
+      if (result.id) A.redirect("#/lamlai/" + result.id);
+      else showReview(ex, picks, result.estimate, config?.href || "#/ky/" + id);
     }
     drawSheet();
     mount(root);

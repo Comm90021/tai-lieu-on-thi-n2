@@ -262,12 +262,13 @@
       if (kept.length) store.set('kq:' + key, JSON.stringify(kept));
       else store.del('kq:' + key);
     }
+    return id;
   }
 
   function recordListening(code, groups, picks, sec) {
     const result = scoreNghe(groups, picks);
-    record(code, 'nghe', result, sec, picks);
-    return scoreText({ ...result, part: 'nghe' }) + ' · ' + estimate;
+    const id = record(code, 'nghe', result, sec, picks);
+    return { id, estimate: scoreText({ ...result, part: 'nghe' }) + ' · ' + estimate };
   }
 
   function viewReplay(id, tok) {
@@ -354,7 +355,7 @@
       } catch (error) { status.textContent = error.message; }
       finally { button.disabled = false; progress.replaceChildren(); }
     };
-    app.replaceChildren(h('div', { class: 'stack' }, h('a', { href: '#/' }, '← Trang chủ'), h('h1', null, '🎲 Bốc đề'),
+    app.replaceChildren(h('div', { class: 'stack' }, A.back(), h('h1', null, '🎲 Bốc đề'),
       form, progress, status, chosen, h('h2', null, 'Kết quả gần đây'), h('ol', null, recent(30)), historyHost));
     showHistory();
   }
@@ -392,7 +393,7 @@
             source: q.src || { de: m.sourceId, label: label(m.sourceId), no: q.no } }) })
       };
     }));
-    return { rows, start: selected => doc.startWrong(selected.map(r => r.id)) };
+    return { rows };
   }
 
   async function viewSet(code, part, tok, replay) {
@@ -415,7 +416,7 @@
     }
     if (!groups.length) {
       app.replaceChildren(...(skipped ? [skipped] : []), h('p', null, code === 'sai' ? 'Chưa có câu đọc làm sai.' : 'Bộ đề này không có câu ở phần đã chọn.'),
-        h('a', { href: code === 'sai' ? '#/sai' : url(code) }, '← Quay lại'));
+        A.back(code === 'sai' ? '#/sai' : url(code), code === 'sai' ? 'Câu đã sai' : 'Bộ đề'));
       return;
     }
     if (replay) {
@@ -435,7 +436,7 @@
       });
     }
 
-    const root = h('div', { class: 'stack set-overview' }, h('a', { href: '#/boc' }, '← Bốc đề'), h('h1', null, title(code)),
+    const root = h('div', { class: 'stack set-overview' }, A.back('#/boc', 'Bốc đề'), h('h1', null, title(code)),
       skipped, table(groups), h('div', { class: 'row' }, PARTS.map(p => {
         const count = groups.filter(m => m.part === p).length;
         if (!count) return null;
@@ -474,7 +475,7 @@
     const full = code !== 'sai' && new Set(groups.map(m => m.n)).size === 14;
     const elapsed = () => (saved.elapsed || 0) + Math.floor((Date.now() - started) / 1000);
     const persist = () => store.set(key, JSON.stringify({ picks, start: saved.start, elapsed: elapsed() }));
-    const back = h('a', { href: code === 'sai' ? '#/sai' : url(code) }, '← ' + (code === 'sai' ? 'Câu đã sai' : 'Bộ đề'));
+    const back = A.back(code === 'sai' ? '#/sai' : url(code), code === 'sai' ? 'Câu đã sai' : 'Bộ đề');
     const root = h('div', { class: 'doc stack test-doc' }, back, h('h1', null, title(code) + ' · ' + names.doc));
     const clock = h('strong', { class: 'test-clock', 'aria-label': 'Đồng hồ' });
     const expired = h('span', { class: 'bad', role: 'status' });
@@ -530,8 +531,9 @@
       const result = scoreDoc(groups, picks);
       if (result.blank && !demo && !confirm('Còn ' + result.blank + ' câu chưa chọn. Vẫn nộp?')) return;
       stopTimer?.();
+      let resultId;
       if (!DEMO) {
-        record(code, 'doc', result, elapsed(), picks, code === 'sai' ? questions.map(q => q.id) : undefined);
+        resultId = record(code, 'doc', result, elapsed(), picks, code === 'sai' ? questions.map(q => q.id) : undefined);
         for (const q of questions) {
           const p = picks[q.id];
           if (p == null) continue;
@@ -540,7 +542,8 @@
         }
       }
       store.del(key);
-      showDocResult(code, groups, picks, result);
+      if (resultId) A.redirect('#/lamlai/' + resultId);
+      else showDocResult(code, groups, picks, result);
     }
     const lastPick = Object.keys(picks).pop();
     if (lastPick) requestAnimationFrame(() => document.getElementById('test-' + lastPick)?.scrollIntoView({ block: 'start' }));
@@ -567,7 +570,7 @@
       h('div', { class: 'row' },
         h('button', { class: 'btn primary', type: 'button', onclick: () => review(false) }, 'Xem lại tất cả'),
         h('button', { class: 'btn', type: 'button', onclick: () => review(true) }, 'Chỉ câu sai')));
-    app.replaceChildren(h('div', { class: 'doc stack test-doc wide' }, h('a', { href: code === 'sai' ? '#/sai' : url(code) }, '← Quay lại'),
+    app.replaceChildren(h('div', { class: 'doc stack test-doc wide' }, A.back(code === 'sai' ? '#/sai' : url(code), code === 'sai' ? 'Câu đã sai' : 'Bộ đề'),
       h('h1', null, title(code)), summary, reviews));
     window.scrollTo(0, 0);
     if (reopened || DEMO === 'nop') review(!reopened);
