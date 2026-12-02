@@ -126,6 +126,9 @@ def load_star_notes():
     return notes
 
 
+from noi_dong import noi_theo_quyet_dinh  # 02/12/2026: nối dòng ngắt giữa câu theo build/noi_dong
+
+
 def paras(ja):
     lines = [l.strip() for l in (ja or "").split("\n")]
     while lines and lines[-1] in ("", "読解.", "読解"):
@@ -236,7 +239,7 @@ def main():
                 continue
             if isinstance(p, str):
                 p = {"ja": p}
-            e = {"p": paras(p.get("ja")), "vi": [x for x in (p.get("full") or []) if x]}
+            e = {"p": noi_theo_quyet_dinh(eid, paras(p.get("ja"))), "vi": [x for x in (p.get("full") or []) if x]}
             if p.get("v"):
                 e["v"] = p["v"]
             pas[pid] = e
