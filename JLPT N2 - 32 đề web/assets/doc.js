@@ -313,6 +313,10 @@
     if (!EXAM[id]) return notFound();
     const ex = await loadExam(id);
     if (tok !== A.token) return;
+    if (SEC_KEYS.includes(qid)) {
+      const sec = ex.sections.find(s => s.key === qid), q0 = sec && sec.mondai.flatMap(mo => mo.qs)[0];
+      return q0 ? location.replace(practiceUrl(q0.id)) : notFound();
+    }
     const groups = ex.sections.flatMap(s => s.mondai);
     const m = groups.find(m => m.qs.some(q => q.id === qid));
     if (!m) return notFound();

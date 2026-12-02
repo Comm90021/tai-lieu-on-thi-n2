@@ -54,6 +54,15 @@ const ok = (c, msg) => { console.log((c ? 'OK   ' : 'FAIL ') + msg); if (!c) fai
     const lw = await waitFor(`document.querySelector('.pbody') && [document.documentElement.scrollWidth, Math.max(...[...document.querySelectorAll('body *')].map(e=>e.getBoundingClientRect().right))]`);
     ok(lw && lw[0] === 390 && lw[1] <= 391, 'luyện từng câu 390px: ' + JSON.stringify(lw));
     fs.writeFileSync(path.join(shots, 'luyen-mobile.png'), Buffer.from((await call('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
+    // 2c) lối vào luyện từng câu: thanh trên, trang chủ, bảng chọn, link phần -> câu đầu
+    await go('#/', 390, 900);
+    ok(await waitFor(`!!document.querySelector('.topbar a[href="#/luyen"]') && !!document.querySelector('.home-luyen')`), 'có nút Luyện từng câu ở thanh trên + trang chủ');
+    await go('#/luyen', 390, 900);
+    const nr = await waitFor(`document.querySelectorAll('.luyen-row').length`);
+    ok(nr >= 32, 'bảng chọn luyện: ' + nr + ' đề');
+    await go('#/luyen/n2-2019-07/dokkai', 390, 900);
+    const lh = await waitFor(`location.hash.startsWith('#/luyen/n2-2019-07/n2-2019-07-') && document.querySelector('h1') && document.querySelector('.test-option') && [location.hash, document.documentElement.scrollWidth]`);
+    ok(lh && lh[1] === 390, 'link phần đọc hiểu -> câu đầu: ' + JSON.stringify(lh));
     // 3) tô sáng bài đọc + lưu lại sau khi tải lại
     await go('#/de/n2-2026-07/dokkai', 1280, 1000);
     await waitFor(`document.querySelector('.pbody[data-hl] p')`);

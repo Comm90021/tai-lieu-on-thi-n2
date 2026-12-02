@@ -413,3 +413,7 @@ mark.hl { color: #111 !important; }
 .review-choice.bad, .doc .chosen.wrong { background: var(--bad-soft); }
 .doc .practice .test-option { cursor: pointer; }
 .doc .practice .test-option:hover { background: var(--accent-soft); }
+
+.luyen-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 12px 16px; }
+.home-luyen { border-left: 4px solid var(--accent); }
+.home-luyen select { min-height: 34px; padding: 3px 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }

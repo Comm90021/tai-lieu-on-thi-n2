@@ -37,6 +37,7 @@
     const recent = lam.recent();
     const recentList = recent.length ? h('ol', { class: 'recent-results' }, recent) : h('p', { class: 'small muted' }, 'Chưa có lần làm bài nào.');
     const select = h('select', { 'aria-label': 'Chọn kỳ thi' }, IDX.exams.map(e => h('option', { value: e.id }, e.label)));
+    const luyenSelect = h('select', { 'aria-label': 'Chọn đề để luyện' }, IDX.exams.map(e => h('option', { value: e.id }, 'Đề ' + e.label)));
     const root = h('div', { class: 'home stack' },
       h('section', { class: 'hero' },
         h('div', null, h('h1', null, 'JLPT N2 · 32 đề'), h('p', { class: 'muted' }, 'Đọc và nghe đề thật từ 7/2010 đến 7/2026, kèm giải thích.'),
@@ -49,7 +50,14 @@
         h('div', { class: 'row' }, link('#/boc', '🎲 Bốc đề ngẫu nhiên', 'btn primary'),
           h('form', { class: 'row', onsubmit: event => { event.preventDefault(); location.hash = '#/lam/' + select.value; } },
             select, h('button', { class: 'btn', type: 'submit' }, 'Làm nguyên đề này'))),
-        h('h3', null, 'Lần làm gần nhất'), recentList));
+        h('h3', null, 'Lần làm gần nhất'), recentList),
+      h('section', { class: 'card stack home-luyen' }, h('h2', null, '🎯 Luyện từng câu'),
+        h('p', { class: 'muted small' }, 'Làm từng câu một: chọn xong hiện ngay đáp án + giải thích, rồi bấm “Câu tiếp ›”.'),
+        h('div', { class: 'row' }, luyenSelect,
+          h('a', { class: 'btn primary', href: 'javascript:void(0)', onclick: e => { e.preventDefault(); location.hash = '#/luyen/' + luyenSelect.value + '/moji'; } }, 'Ngôn ngữ'),
+          h('a', { class: 'btn primary', href: 'javascript:void(0)', onclick: e => { e.preventDefault(); location.hash = '#/luyen/' + luyenSelect.value + '/dokkai'; } }, 'Đọc hiểu'),
+          h('a', { class: 'btn primary', href: 'javascript:void(0)', onclick: e => { e.preventDefault(); location.hash = '#/ky/' + luyenSelect.value + '/m1/1'; } }, 'Nghe')),
+        link('#/luyen', 'Xem bảng chọn theo từng đề ›', 'small')));
 
     if (DD.length) root.append(h('h2', { class: 'sh' }, '🎯 Đề dự đoán 12/2026'),
       h('div', { class: 'examgrid' }, DD.slice().sort((a, b) => (a.id !== 'du-doan-chot') - (b.id !== 'du-doan-chot')).map(e => examCard(e, read, answers))),
@@ -98,6 +106,19 @@
     await Promise.all([nghe.viewWrong(tok, listening), lam.viewWrong(tok, reading)]);
   }
 
+  function viewLuyenChon() {
+    document.title = 'Luyện từng câu · JLPT N2';
+    const rows = [...DD, ...IDX.exams].map(e => h('div', { class: 'card luyen-row' },
+      h('b', null, (e.du_doan ? '' : 'Đề ') + e.label),
+      h('div', { class: 'row' },
+        link('#/luyen/' + e.id + '/moji', '文字・語彙', 'btn'), link('#/luyen/' + e.id + '/bunpou', '文法', 'btn'),
+        link('#/luyen/' + e.id + '/dokkai', '読解', 'btn'),
+        N[e.id] || (N.__index && N.__index.exams.some(x => x.id === e.id)) ? link('#/ky/' + e.id + '/m1/1', '聴解 (nghe)', 'btn') : null)));
+    app.replaceChildren(h('div', { class: 'stack' }, link('#/', '← Trang chủ', 'small'), h('h1', null, '🎯 Luyện từng câu'),
+      h('p', { class: 'muted' }, 'Chọn đề và phần. Mỗi câu: chọn đáp án → hiện ngay đúng/sai, đáp án, giải thích → “Câu tiếp ›”. Bấm số câu bất kỳ trong trang đề cũng vào luyện câu đó.'),
+      ...rows));
+  }
+
   A.notFound = () => app.replaceChildren(h('p', null, 'Không tìm thấy trang. ', link('#/', 'Về trang chủ', '')));
   function route() {
     const tok = A.token = (A.token || 0) + 1;
@@ -139,6 +160,7 @@
       return run(() => doc.viewKind(id, tok), 'doc');
     }
     if (screen === 'lamlai' && id) return run(() => lam.viewReplay(id, tok), 'lam');
+    if (screen === 'luyen' && !id) return run(viewLuyenChon, 'doc');
     if (screen === 'luyen' && id && section) return run(() => doc.viewPractice(id, section, params.get('sai') === '1', tok), 'doc');
     if (screen === 'sai') return run(() => viewWrong(tok));
     if (screen === 'sao') return run(doc.viewStars, 'doc');
